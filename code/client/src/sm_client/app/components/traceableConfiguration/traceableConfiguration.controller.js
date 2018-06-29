@@ -26,7 +26,7 @@ class TraceableConfigurationController extends ComponentController {
         }
         if ( !this.domain.snSetup ) {
             let self = this;
-            this.dataService.getSnSetup().then( data => {
+            return this.dataService.getSnSetup().then( data => {
                 $log.info( 'getSnSetup: ', data );
                 let message = data.data.message;
                 if ( message ) {
@@ -50,7 +50,7 @@ class TraceableConfigurationController extends ComponentController {
             let params = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getSnPwAdmin( params ).then( data => {
+            return this.dataService.getSnPwAdmin( params ).then( data => {
                 $log.info( 'getSnPwAdmin: ', data );
                 let message = data.data.message;
                 if ( message ) {
@@ -59,7 +59,7 @@ class TraceableConfigurationController extends ComponentController {
                 } else {
                     this.domain.snPwadmin = data.data.snPwadmin;
                     if ( this.domain.externalDomain ) {
-                        this.domain.externalDomain.snPwadmin = data.data.snSetup;
+                        this.domain.externalDomain.snPwadmin = data.data.snPwadmin;
                     }
                 }
             } );

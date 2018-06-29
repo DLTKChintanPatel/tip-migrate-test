@@ -6,6 +6,7 @@ var Query = function () {
     self.url = '';
     self.scope = supplierMaster.scope.$('supplierquery');
 
+    self.supplierMasterGrid = self.scope.$('div#smListGridContainer');
     //Query Builder Header
     self.queryBuilder = self.scope.$('div#panel1');
         self.expandCollapseQueryBuilder = self.queryBuilder.$('a[data-toggle="collapse"][data-target="#collapseOne"]');

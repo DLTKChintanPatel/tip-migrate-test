@@ -18,6 +18,7 @@ class IpInspectResultController extends IpInspectController {
 
         this.ipInspectResultService = ipInspectResultService;
         this.tcDetailService = tcDetailService;
+        this.fromState = this.$state.previousState.name;
         this.ipInspectResultGridContainer = this.enums.IP_RESULT_TRACEABLE_CONTAINER;
         this.selectCriteriaGridContainer = 'selectCriteriaGridContainer';
         this.createNcPromptGridContainer = 'createNcPromptGridContainer';
@@ -46,6 +47,8 @@ class IpInspectResultController extends IpInspectController {
         this.getInspectionData();
         //this.bindDataToScreen();
         this.getTotalNcQtyForLinkedNC();
+        this.getSnSetup();
+        this.getPwadmin();
         this.ncExists = false;
         this.serialList = [];
         this.failedCriteria = [];
@@ -310,7 +313,7 @@ class IpInspectResultController extends IpInspectController {
                 this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat( this.traceableViewList[i] );
                 this.assignUILayoutDataSources( this.traceableViewList[i] );
             }
-        } else{
+        } else {
             for ( i = 0; i < this.nonTraceableViewList.length; i++ ) {
                 this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat( this.nonTraceableViewList[i] );
                 this.assignUILayoutDataSources( this.nonTraceableViewList[i] );
@@ -700,10 +703,10 @@ class IpInspectResultController extends IpInspectController {
             if ( this.completionValidations() == true ) {
                 //check Open nc's then save
                 this.checkOpenNc();
-            } else{
+            } else {
                 angular.element( '#ipWarningMessageResult' ).modal( 'show' );
             }
-        } else{
+        } else {
             //this.warningMessage = this.vari[0];
             this.warningMessage = this.vari[0].INSPECTION_OPEN_QTY_GREATER_THEN_ZERO;
             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
@@ -763,7 +766,7 @@ class IpInspectResultController extends IpInspectController {
         //Check for open Nc's
 
         let params = {
-            "partNumber": this.inspectionData.ipRec.partNumber,
+            "partNumber":   this.inspectionData.ipRec.partNumber,
             "serialNumber": this.ipResultTransRow.serialNum,
             "businessUnit": this.userData.businessUnit
         };
@@ -960,10 +963,10 @@ class IpInspectResultController extends IpInspectController {
             } else if ( validateToolsEntered == "P" ) {
                 this.warnMessage = this.vari[0].CRITERIA_MINIMUM_TOOLS_PREVENT;
                 angular.element( '#validateToolsPreventModal' ).modal( "show" );
-            } else{
+            } else {
                 this.saveInspectionRecord(); // change this to the function that records the completed inspection
             }
-        } else{
+        } else {
             this.saveInspectionRecord(); //change this to the function that records the completed inspection
         }
     }
@@ -1186,7 +1189,7 @@ class IpInspectResultController extends IpInspectController {
             this.selectCriteriaGridConfig = this.getSelectCriteriaGridConfig();
             setTimeout( () => {
                 getGridInstance( this.selectCriteriaGridContainer ).refresh();
-}
+            }
                 , 2000 );
         }
 
@@ -1696,7 +1699,7 @@ class IpInspectResultController extends IpInspectController {
                 } else {
                     super.createNewNCFromIP( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
                 }
-            } else{
+            } else {
                 this.quantitySelectPrompt( this.ncNumber, this.inspectionData, nonconformanceListDto, this.selectedNcType );
             }
 
@@ -1848,7 +1851,15 @@ class IpInspectResultController extends IpInspectController {
     }
 
     canCreateConfiguration ( selectedRows ) {
-        return ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+        let canUpdate = false;
+        let canCreate = false;
+        if ( selectedRows.length > 1 ) {
+            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+        } else if ( selectedRows.length == 1 ) {
+            canCreate = ( !this.inspectionViewOnly && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+            canUpdate = ( selectedRows[0].configCreated === 'T' && this.domain.inspectDetails.ipPwadmin.allowConfigUpdate === 'T' && this.snPwadmin.allowConfigUpdate === 'T' && this.snSetup.enableConfigUpdate === 'T' ) ? true : false;
+        }
+        return canCreate || canUpdate;
     }
 
     hasAllSerialsWithoutConfiguration ( selectedRows ) {
@@ -1863,10 +1874,38 @@ class IpInspectResultController extends IpInspectController {
     }
 
     isConfigurationRequired () {
-        if ( this.domain.inspectDetails.ipPwadmin.allowConfigCreate === 'T') {
+        if ( this.domain.inspectDetails.ipPwadmin.allowConfigCreate === 'T' ) {
             return true;
         } else {
             return false;
+        }
+    }
+
+    navigateToTc ( selectedRow ) {
+        let params = {
+            "serialNum":  selectedRow.serialNum,
+            "partNumber": selectedRow.partNumber,
+            "snSetup":    this.snSetup,
+            "snPwadmin":  this.snPwadmin
+        };
+        if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
+            this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+        } else {
+            this.$state.go( 'app.traceableconfiguration.tcdetail', params );
+        }
+    }
+
+    clickConfiguration () {
+        let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows.length > 1 ) {
+            this.createTc();
+        } else if ( selectedRows.length == 1 ) {
+            if ( selectedRows[0].configCreated === 'T' ) {
+                this.navigateToTc( selectedRows[0] );
+            } else {
+                this.createTc();
+            }
         }
     }
 
@@ -1907,7 +1946,7 @@ class IpInspectResultController extends IpInspectController {
                 if ( selectedRows[key].serialNum ) {
                     this.tccData.serialNumberList.push( selectedRows[key].serialNum );
                 }
-                this.tccData.quantity = selectedRows[key].quantity? selectedRows[key].quantity : 1;
+                this.tccData.quantity = selectedRows[key].quantity ? selectedRows[key].quantity : 1;
             }
         }
         this.tccData.lotCode = '';
@@ -1927,11 +1966,9 @@ class IpInspectResultController extends IpInspectController {
         this.tccData.usePickList = 'F';
         this.tccData.ulComments = '';
         let promise1 = this.getUserPreference();
-        let promise2 = this.getSnSetup();
-        let promise3 = this.getPwadmin();
         let self = this;
-        this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC; 
-        Promise.all( [ promise1, promise2, promise3 ] ).then( data => {
+        this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        Promise.all( [ promise1 ] ).then( data => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
@@ -1992,7 +2029,6 @@ class IpInspectResultController extends IpInspectController {
         }
         let self = this;
         let params = angular.copy( this.tccData );
-        params.serialNumberList = ["ABC", "XYZ"];
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
         params.loginId = this.userData.loginId;
         params.businessUnit = this.userData.businessUnit;
@@ -2015,7 +2051,7 @@ class IpInspectResultController extends IpInspectController {
                     self.failedSerialList = data.invalidSerialList;
                     let serial = null;
                     if ( self.failedSerialList.length > 0 ) {
-                        serial = self.failedSerialList[0];  //Always display error for first failed serial in list
+                        serial = self.failedSerialList[0]; //Always display error for first failed serial in list
                     }
                     if ( self.snSetup.cnfgUSnValidate === 'V' ) {
                         self.validationWarningMessage = self.vari[0].PREVENT_INVALID_SERIAL_NUM;
@@ -2071,10 +2107,10 @@ class IpInspectResultController extends IpInspectController {
             //Auto select first row with invalid serial number
             let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
-            if ( this.failedSerialList.length > 0 ) { 
+            if ( this.failedSerialList.length > 0 ) {
                 for ( let i = 0; i < selectedRows.length ; i++ ) {
                     if ( selectedRows[i].serialNum == this.failedSerialList[0].serialNum ) {
-                        dataGrid.selectRows(selectedRows[i], false);
+                        dataGrid.selectRows( selectedRows[i], false );
                     }
                 }
             }
@@ -2092,7 +2128,7 @@ class IpInspectResultController extends IpInspectController {
             this.operationCodeField = false;
         }
         if ( this.serialNumberValidationFailed ) {
-            if ( this.failedSerialList.length > 0 ) { 
+            if ( this.failedSerialList.length > 0 ) {
                 this.tccData.serialListToSkipValidation.push( this.failedSerialList[0] );
             }
             this.tccData.skipSerialNUmberValidation = true;

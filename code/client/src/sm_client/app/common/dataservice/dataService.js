@@ -2766,6 +2766,10 @@ class DataService {
         return this.doPut( 'tc/get', params );
     }
 
+    filterTraceableConfiguration ( params ) {
+        return this.doPut( 'tc/filter', params );
+    }
+
     getDrillUpTraceableConfig( params ){
         return this.doPut('tc/drillup', params);
     }

@@ -10,7 +10,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.scope = $scope;
         this.location = $location;
         this.$timeout = $timeout;
-        this.fromState = $stateParams.fromState;
+        this.stateParams = $stateParams;
         this.tcDetailService = tcDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
@@ -35,7 +35,14 @@ class TcDetailController extends TraceableConfigurationController {
         this.tiOnly = false;
         this.tiMissing = false;
         this.partNumFilter = '';
-
+        if ( !this.domain.snSetup ) {
+            //If user is comming from IP result screen
+            this.domain.snSetup = this.stateParams.snSetup ? this.stateParams.snSetup : null;
+        }
+        if ( !this.domain.snPwadmin ) {
+            //If user is comming from IP result screen
+            this.domain.snPwadmin = this.stateParams.snPwadmin ? this.stateParams.snPwadmin : null;
+        }
         this.allowShowConfirmRow = this.domain.snSetup.enableLowerQaConfirm === 'T';
         this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
         this.showConfirmRow = this.allowShowConfirmRow;
@@ -381,14 +388,11 @@ class TcDetailController extends TraceableConfigurationController {
                             dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
                             dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
                         }
-                        dataGrid.cellValue( i, "qaConfirmed", 'F');
-                        dataGrid.cellValue( i, "whoQaConfirmed", null);
-                        dataGrid.cellValue( i, "dateQaConfirmed", null);
-                        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
-                        this.showConfirmRow = this.allowShowConfirmRow;
-                        this.showUnconfirmRow = false;
+                        this.removeRowConfirm(e.key);
                     }
                 } );
+            } else {
+                this.removeRowConfirm(e.key);
             }
         };
         gridConfig.onInitNewRow = ( e ) => {
@@ -403,6 +407,17 @@ class TcDetailController extends TraceableConfigurationController {
         return gridConfig;
     }
 
+    removeRowConfirm(key) {
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
+        let i = dataGrid.getRowIndexByKey(key);
+        dataGrid.cellValue(i, "qaConfirmed", 'F');
+        dataGrid.cellValue(i, "whoQaConfirmed", null);
+        dataGrid.cellValue(i, "dateQaConfirmed", null);
+        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
+        this.showConfirmRow = this.allowShowConfirmRow;
+        this.showUnconfirmRow = false;        
+    }
+
     getTcDetailData(params) {
         var self = this;
         return this.tcDetailService.getTraceableConfig( params )
@@ -410,7 +425,21 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     getTcLowerLevelList () {
-        if ( this.tcdomain.tcSelectedRow ) {
+        if ( this.stateParams && this.stateParams.serialNum && this.stateParams.partNumber ) {
+            let params = {
+                "serialNumber": this.stateParams.serialNum,
+                "partNumber":   this.stateParams.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            let self = this;
+            this.getTcDetailData( params ).then( message => {
+                if ( message ) {
+                    self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                    angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                }
+            });
+        }
+        else if ( this.tcdomain.tcSelectedRow ) {
             let params = {
                 "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
                 "businessUnit": this.userData.businessUnit
@@ -728,7 +757,8 @@ class TcDetailController extends TraceableConfigurationController {
     
     updateModifiedRow(row) {
         for(let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
-            if(row.llsn = this.tcModifiedLowerLevelList.llsn) {
+            let existingRow = this.tcModifiedLowerLevelList[i];
+            if(row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn) {
                 this.tcModifiedLowerLevelList.splice(i, 1, row);
                 return;
             }

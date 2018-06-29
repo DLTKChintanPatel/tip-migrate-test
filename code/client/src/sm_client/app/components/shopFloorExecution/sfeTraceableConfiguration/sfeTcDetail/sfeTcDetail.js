@@ -33,6 +33,12 @@ let tcDetail = angular.module( 'sfeTcDetail', [
         $stateProvider
             .state( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', {
                 "url":      '/sfetcdetail',
+                "params": {
+                    "serialNum": null,
+                    "partNumber":   null,
+                    "snSetup":      null,
+                    "snPwadmin":    null
+                },
                 "template": '<sfetcdetail></sfetcdetail>'
             } );
     } )

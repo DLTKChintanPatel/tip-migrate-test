@@ -2,6 +2,7 @@
 var testId = 'AUTO-PMR-091';
 var dataSet = 'PMR001';
 var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
 var receivingDelivery = require('../../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
 
 try {
@@ -24,6 +25,8 @@ try {
             this.testFunction();
         },
         testFunction: function() {
+            processMonthlyResults.receivingDeliveryTab.click();
+
             receivingDelivery.receivedPiecesField.getAttribute('value').then(function(text) {
                 var piecesTotal = parseFloat(text);
                 // console.log('piecesTotal: ', piecesTotal);
@@ -33,7 +36,8 @@ try {
                     receivingDelivery.latePiecesField.getAttribute('value').then(function(text) {
                         var piecesLate = parseFloat(text);
                         // console.log('piecesLate: ', piecesLate);
-                        var result = ((piecesTotal - (piecesEarly + piecesLate)) / piecesTotal) * 100;
+                        //Multiplying by 10 individually then dividing result by 10 to avoid issues with Floating Point math:
+                        var result = ((((piecesTotal*10) - ((piecesEarly*10) + (piecesLate*10))) / (piecesTotal*10)) * 100)/10;
                         // console.log('result: ', result);
                         var expectedResult = (+result.toFixed(2)).toString();
                         // console.log('AUTO-PMR-091 expected result: ', expectedResult);
