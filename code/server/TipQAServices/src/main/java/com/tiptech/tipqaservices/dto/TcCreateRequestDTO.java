@@ -32,6 +32,7 @@ public class TcCreateRequestDTO {
     private boolean skipBomUpperLevelValidation;
     private boolean skipSerialPartValidation;
     private List<String> serialListToSkipValidation;
+    private boolean onlyCreateSNUpper;
 
     public String getWorkOrder() {
         return workOrder;
@@ -193,6 +194,14 @@ public class TcCreateRequestDTO {
         this.serialListToSkipValidation = serialListToSkipValidation;
     }
 
+    public boolean isOnlyCreateSNUpper() {
+        return onlyCreateSNUpper;
+    }
+
+    public void setOnlyCreateSNUpper(boolean onlyCreateSNUpper) {
+        this.onlyCreateSNUpper = onlyCreateSNUpper;
+    }
+    
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || getPartNumber() == null) {

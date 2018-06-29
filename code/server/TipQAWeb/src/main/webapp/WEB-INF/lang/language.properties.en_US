@@ -2475,7 +2475,6 @@ UPPER_LEVEL_FILTERS = Upper Level Filters
 LOWER_LEVEL_DATA_ENTRY = Lower Level Data Entry
 DEFAULT_ALL_SELECTED = Default All Selected
 BOM_PART_REV = Select BOM Part Revision
-
 INFO_SELECT_PART_REV_FROM_LIST = Please select the correct BOM Part revision from the below list.
 SFE_OP_WITNESS_REQUIRED = SFE Operation Witness Required
 LOWER_LEVEL_LOT_CODE = Lower Level Lot Code
@@ -2486,5 +2485,6 @@ LOWER_LEVEL_RECEIVER_NUMBER = Lower Level Receiver Number
 LOWER_LEVEL_WORK_ORDER = Lower Level Work Order
 LL_ULSN = LL_ULSN
 LLSN = LLSN
+SINGLE_TC_BOM_FIND_WANT_TO_YES_NO = A single Traceable BOM was found with a specific Part Revision (%1%) that can be applied to this configuration based on the Part Number. Do you wish to continue and create a Traceable Configuration with this Traceable BOM?
 INVALID_SN_CHARS = Invalid Serial Number(s) because of special characters.
 INVALID_SPECIAL_CHARS = Special Characters (%1%) cannot be used when creating Serial Numbers.
