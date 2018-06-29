@@ -38,6 +38,10 @@ class tcDetailService {
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
                 "alignment":    'center',
@@ -75,18 +79,30 @@ class tcDetailService {
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_LOT_CODE,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_DATE_CODE,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_HEAT_CODE,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
             },
             {
                 "alignment":    'center',

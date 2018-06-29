@@ -13,14 +13,6 @@
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].MANAGE_INDENTURE}}</button>
             </div>
-            <div class="col-sm-4">
-                <div>
-                    <input type="checkbox" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
-                </div>
-                <div>
-                    <input type="checkbox" ng-model="vm.deviceApproved"/>{{vm.vari[0].DEVICE_APPROVED}}
-                </div>
-            </div>
             <div class="pull-right">
                 <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
                     <span class="glyphicon glyphicon-step-backward "></span>
@@ -34,10 +26,10 @@
                 <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.apply()">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.cancel()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -63,42 +55,42 @@
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
                         <label for="user_title">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-enter="vm.filterChange()" ng-model="vm.snUpperLevelFilter.ulSerialNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulSerialNumber" type="text" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_firstname">{{vm.vari[0].HEAT_CODE}}</label>
-                        <input class="form-control" ng-enter="vm.filterChange()" ng-model="vm.snUpperLevelFilter.ulHeatCode" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulHeatCode" type="text" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_firstname">{{vm.vari[0].DATE_CODE}}</label>
-                        <input class="form-control" ng-enter="vm.filterChange()" ng-model="vm.snUpperLevelFilter.ulDateCode" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulDateCode" type="text" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input class="form-control" ng-enter="vm.filterChange()" ng-model="vm.snUpperLevelFilter.workOrder" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.workOrder" type="text" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].RECEIVER}}</label>
-                        <input class="form-control" ng-enter="vm.filterChange()" ng-model="vm.snUpperLevelFilter.ulReceiverNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulReceiverNumber" type="text" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
-                        <input class="form-control" ng-enter="vm.filterChange()" ng-model="vm.snUpperLevelFilter.ulTraceCode" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulTraceCode" type="text" />
                     </div>
                 </div>
             </div>
         </div>
-
+        <br>
         <div class='row'>   
             <div class='pull-right'>
                 <div class='col-md-2 col-sm-6 col-xs-12'>
@@ -106,7 +98,7 @@
                 </div>
             </div>
         </div>
-
+        <br>
         <div style="display: -webkit-inline-box;">
             <div class='row' style="width: 92%">
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
@@ -116,7 +108,7 @@
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary" ng-click"vm.defaultAllSelected()">{{vm.vari[0].DEFAULT_ALL_SELECTED}}</button>
+                        <button class="btn btn-primary" type="button" ng-click="vm.defaultAllSelected()">{{vm.vari[0].DEFAULT_ALL_SELECTED}}</button>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
@@ -161,30 +153,28 @@
             </div>
         </div>
         <div class='row'>
-            <div class='col-md-4 col-sm-6 col-xs-12'>
+            <div class='col-md-4 col-sm-4 col-xs-4'>
                 <label for="user_lastname">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.partNumFilter" ng-enter="vm.filterChange()" />
                 <datalist id="partNumberMRUList">
                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>
             </div>
-            <div class='col-md-3 col-sm-6 col-xs-12'>  
+            <div class='col-md-3 col-sm-3 col-xs-3'>  
                 <div>
                     <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly">{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</input>
                 </div>
             </div>
-            <div class='col-md-3 col-sm-6 col-xs-12'>  
+            <div class='col-md-3 col-sm-3 col-xs-3'>  
                 <div>
                     <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing">{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</input>
                 </div>
             </div>
-            <div class='pull-right'>
-                <div class='col-md-2 col-sm-6 col-xs-12'>
-                    <div class='row'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
-                    </div>
-                </div>
+            <div class='col-md-1 col-sm-1 col-xs-1'>
+                <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+            <div class='col-md-1 col-sm-1 col-xs-1'>
+                <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
             </div>
         </div>
         <br/>

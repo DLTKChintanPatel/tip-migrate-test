@@ -144,8 +144,6 @@ class TcMassDataEntryController extends TraceableConfigurationController {
                 this.updateModifiedRow(this.convertRow(row, false, true, false));
             }
         }
-        let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
-        dataGrid.refresh();
     }
 
     filterChange ( self ) {
