@@ -2468,4 +2468,5 @@ WARRING_ENTER_VALID_OPERATION_CODE= Please enter a valid Operation Code before c
 SOFT_OPERATION_CODE_YES_NO = The Operation Code entered is not valid. Do you wish to continue? 
 NO_TC_BOM_FIND_WANT_TO_YES_NO = No Traceable BOM was found that can be applied to this configuration based on the Part Number, Work Order, Part Revision combination. Do you wish to continue and create a Traceable Configuration with no Lower Level?
 BOM_PART_REV = Select BOM Part Revision
-INFO_SELECT_PART_REV_FROM_LIST = Please select the correct BOM Part revision from the below list.SFE_OP_WITNESS_REQUIRED = SFE Operation Witness Required
+INFO_SELECT_PART_REV_FROM_LIST = Please select the correct BOM Part revision from the below list.
+SFE_OP_WITNESS_REQUIRED = SFE Operation Witness Required
