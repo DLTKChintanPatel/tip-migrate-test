@@ -17,7 +17,13 @@ let tcDetail = angular.module( 'tcDetail', [
 
         $stateProvider
             .state( 'app.traceableconfiguration.tcdetail', {
-                "url":      '/tcdetail',
+                "url":  '/tcdetail',
+                "params": {
+                    "serialNum": null,
+                    "partNumber":   null,
+                    "snSetup":      null,
+                    "snPwadmin":    null
+                },
                 "template": '<tcdetail></tcdetail>'
             } );
     } )
