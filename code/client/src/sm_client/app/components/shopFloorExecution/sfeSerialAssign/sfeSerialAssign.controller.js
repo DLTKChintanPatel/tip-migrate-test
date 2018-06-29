@@ -1431,7 +1431,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     canCreateConfiguration ( selectedRows ) {
-        return ( this.canEditThisPage && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+        return ( this.canEditThisPage && this.isConfigurationRequired() && this.snPwadmin.allowCreateNewConfig === 'T' && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
     }
 
     hasAllSerialsWithoutConfiguration ( selectedRows ) {
