@@ -1551,8 +1551,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             "partRevision": this.workOrderData.partRevision
 
         };
-        return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( result =>{
-            this.configurationPartRev = data.partRevision;
+        return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( data =>{
+            this.configurationPartRev = data.partRev;
             if ( data.message ) { 
                     if( data.message == "NO_TC_BOM_FOUND" ){
                         this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -1565,11 +1565,12 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                         this.snBOMUpperList = data.snBOMUpperList;
                         this.multipleTCBom = true;
                         angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    }
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    }else{
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    }        
             }
-        } );
+        });
     }
 
     noTcBomModalResponseYes(){
