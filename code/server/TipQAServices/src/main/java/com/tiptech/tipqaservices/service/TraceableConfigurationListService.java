@@ -800,6 +800,7 @@ public class TraceableConfigurationListService {
                         long llsn = traceableConfigurationListDAO.getLlsn(requestDTO.getBusinessUnit());
                         long componentId = traceableConfigurationListDAO.getComponentId(requestDTO.getBusinessUnit());
                         newSnLowerLevel.setLlsn(llsn);
+                        newSnLowerLevel.setWhoModified(requestDTO.getLoginId());
                         newSnLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                         newSnLowerLevel.setComponentId(componentId);
                         newSnLowerLevel.setLlUlsn(requestDTO.getUlsn());
