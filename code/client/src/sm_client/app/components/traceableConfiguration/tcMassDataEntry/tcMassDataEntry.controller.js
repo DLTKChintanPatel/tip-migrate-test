@@ -122,7 +122,7 @@ class TcMassDataEntryController extends TraceableConfigurationController {
                 changed = true;
             }
             if(this.snLowerLevelEntry.dateCode && this.snLowerLevelEntry.dateCode !== row.dateCode) {
-                row.llDateCode = this.snLowerLevelEntry.dateCode;
+                row.dateCode = this.snLowerLevelEntry.dateCode;
                 changed = true;
             }
             if(this.snLowerLevelEntry.workOrder && this.snLowerLevelEntry.workOrder !== row.workOrder) {
@@ -130,7 +130,7 @@ class TcMassDataEntryController extends TraceableConfigurationController {
                 changed = true;
             }
             if(this.snLowerLevelEntry.receiverNumber && this.snLowerLevelEntry.receiverNumber !== row.receiverNumber) {
-                row.llReceiverNumber = this.snLowerLevelEntry.receiverNumber;
+                row.receiverNumber = this.snLowerLevelEntry.receiverNumber;
                 changed = true;
             }
             if(this.snLowerLevelEntry.traceCode && this.snLowerLevelEntry.traceCode !== row.traceCode) {
@@ -144,13 +144,6 @@ class TcMassDataEntryController extends TraceableConfigurationController {
                 this.updateModifiedRow(this.convertRow(row, false, true, false));
             }
         }
-        this.mapSource = new DevExpress.data.DataSource({
-            "store": this.tcLowerLevelList,
-            "paginate": false
-        });
-        this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(this.vari[0]);
-        // wait to apply filter so all is prepped before we do
-        this.$timeout(this.filterChange, 1000, true, this);
     }
 
     filterChange ( self ) {
@@ -420,22 +413,24 @@ class TcMassDataEntryController extends TraceableConfigurationController {
         dataGrid.cellValue(i, "qaConfirmed", 'F');
         dataGrid.cellValue(i, "whoQaConfirmed", null);
         dataGrid.cellValue(i, "dateQaConfirmed", null);
-        this.updateModifiedRow(this.convertRow(dataGrid.getVisibleRows()[i], false, true, false));                      
-        this.showConfirmRow = this.allowShowConfirmRow;
-        this.showUnconfirmRow = false;        
+        let modifiedRow = dataGrid.getVisibleRows()[i];
+        for(let field in modifiedRow.data) {
+            console.log(`field: ${field} value: ${modifiedRow.data[field]}`);
+        }
+        this.updateModifiedRow(this.convertRow(modifiedRow.data, false, true, false));
     }
 
     getTcLowerLevelList () {
         let deferred = this.$q.defer();
         let params = {
             businessUnit: this.userData.businessUnit,
-            ulLotCode: this.snUpperLevelFilter.ulLotCode,
-            ulSerialNumber: this.snUpperLevelFilter.ulSerialNumber,
-            ulHeatCode: this.snUpperLevelFilter.ulHeatCode,
-            ulDateCode: this.snUpperLevelFilter.ulDateCode,
-            workOrder: this.snUpperLevelFilter.workOrder,
-            ulReceiverNumber: this.snUpperLevelFilter.ulReceiverNumber,
-            ulTraceCode: this.snUpperLevelFilter.ulTraceCode
+            ulLotCode: this.snUpperLevelFilter.ulLotCode ? this.snUpperLevelFilter.ulLotCode : null,
+            ulSerialNumber: this.snUpperLevelFilter.ulSerialNumber ? this.snUpperLevelFilter.ulSerialNumber : null,
+            ulHeatCode: this.snUpperLevelFilter.ulHeatCode ? this.snUpperLevelFilter.ulHeatCode : null,
+            ulDateCode: this.snUpperLevelFilter.ulDateCode ? this.snUpperLevelFilter.ulDateCode : null,
+            workOrder: this.snUpperLevelFilter.workOrder ? this.snUpperLevelFilter.workOrder : null,
+            ulReceiverNumber: this.snUpperLevelFilter.ulReceiverNumber ? this.snUpperLevelFilter.ulReceiverNumber : null,
+            ulTraceCode: this.snUpperLevelFilter.ulTraceCode ? this.snUpperLevelFilter.ulTraceCode : null
         };
         this.tcMassDataEntryService.filterTraceableConfiguration(params).then(data => {
             $log.info("getTcLowerLevelList: ", data);
@@ -448,6 +443,9 @@ class TcMassDataEntryController extends TraceableConfigurationController {
                     this.tcLowerLevelList.pop();
                 }
                 for(let item of data.itemList) {
+                    if(item.snUpperLevel.rstatus !== 'A') {
+                        console.log(`HAS NON A R STATUS: ${JSON.stringify(item.snUpperLevel)}`);
+                    }
                     for(let snLowerLevel of item.lowerConfigurationList) {
                         let entry = {
                             ulSerialNumber: item.snUpperLevel.ulSerialNumber
@@ -563,7 +561,8 @@ class TcMassDataEntryController extends TraceableConfigurationController {
 
     updateModifiedRow(row) {
         for(let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
-            if(row.llsn = this.tcModifiedLowerLevelList.llsn) {
+            let existingRow = this.tcModifiedLowerLevelList[i];
+            if(row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn) {
                 this.tcModifiedLowerLevelList.splice(i, 1, row);
                 return;
             }
@@ -681,7 +680,16 @@ class TcMassDataEntryController extends TraceableConfigurationController {
             let upperLevel = this.findUpperLevel(upperLevels, this.userData.businessUnit, row.llUlsn, row.ulRev);
             upperLevel.lowerConfigurationList.push(row);
         }
-        this.actuallyUpdateRows(upperLevels);
+        let filteredUpperLevels = [];
+        for(let upperLevel of upperLevels) {
+            for(let lowerLevel of upperLevel.lowerConfigurationList) {
+                if(lowerLevel.isDeleted || lowerLevel.isModified || lowerLevel.isInserted) {
+                    filteredUpperLevels.push(upperLevel);
+                    continue;
+                }
+            }
+        }
+        this.actuallyUpdateRows(filteredUpperLevels);
     }
 
     findUpperLevel(upperLevels, businessUnit, ulsn, ulRev) {
@@ -706,7 +714,7 @@ class TcMassDataEntryController extends TraceableConfigurationController {
             this.tcMassDataEntryService.updateTcLowerLevel(upperLevels[0]).then(data => {
                 upperLevels.splice(0, 1);
                 this.actuallyUpdateRows(upperLevels);
-            })
+            });
         } else {
             this.getTcLowerLevelList();
         }
