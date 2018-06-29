@@ -1102,8 +1102,7 @@ class ComponentController {
     }
 
     regexFromCommaList ( str ) {
-        let reg = str.replace( /[.*+?^${}()|[\]\\]/g, '\\$&' );
-        reg = reg.replace( ',', '|' );
+        let reg = new RegExp( str.replace( /,/g, '|' ) );
         return reg;
     }
 }
