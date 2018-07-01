@@ -43,9 +43,7 @@
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
-            <div ng-repeat="item in vm.tcdomain.partList">
-                <li><a ui-sref="#" ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
-            </div>
+            <li ng-repeat="item in vm.tcdomain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
         </ul>    
         <div style="display: -webkit-inline-box;">
             <div class='row' style="width: 92%">

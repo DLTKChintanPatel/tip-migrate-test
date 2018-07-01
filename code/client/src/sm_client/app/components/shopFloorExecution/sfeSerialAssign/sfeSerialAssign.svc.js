@@ -48,6 +48,9 @@ class sfeSerialAssignService {
         return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
     }
 
+    getConfigurationPartRev( params ){
+        return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+    }
     getReassignListColumns ( lang ) {
         return [
             {
