@@ -527,6 +527,9 @@ class TcDetailController extends TraceableConfigurationController {
         if ( data.message ) {
             return data.message;
         } else {
+            self.currentLowerRecord = null;
+            let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
+            dataGrid.clearSelection();
             self.tcLowerLevelList = data.lowerConfigurationList;
             self.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
             self.tcModifiedLowerLevelList = [];
