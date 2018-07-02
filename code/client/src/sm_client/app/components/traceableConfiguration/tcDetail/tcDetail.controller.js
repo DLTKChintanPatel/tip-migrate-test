@@ -553,10 +553,12 @@ class TcDetailController extends TraceableConfigurationController {
                     if ( self.snUpperLevel.isConfigComplete == 'T' ) {
                         self.userCanEditLower = false;
                         this.configurationComplete = true;
+                        self.isScreenViewOnly = true;
                         self.tcLowerLevelListCanEdit = self.userCanEditLower;
                 self.domain.snUpperLevel = self.snUpperLevel;
                     }
                     self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+                    
                     // wait to apply filter so all is prepped before we do
             self.$timeout( self.filterChange, 1000, true, self );
 
@@ -926,6 +928,7 @@ class TcDetailController extends TraceableConfigurationController {
                             self.domain.snUpperLevel = self.snUpperLevel;
                         }
                         self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+                        self.isScreenViewOnly = true;
                         // wait to apply filter so all is prepped before we do
                         self.$timeout( self.filterChange, 1000, true, self );
                     }
