@@ -49,7 +49,7 @@ class IpInspectResultController extends IpInspectController {
         this.getTotalNcQtyForLinkedNC();
         this.getSnSetup();
         this.getPwadmin();
-        THIS.initGrids();
+        this.initGrids();
         this.ncExists = false;
         this.serialList = [];
         this.failedCriteria = [];
