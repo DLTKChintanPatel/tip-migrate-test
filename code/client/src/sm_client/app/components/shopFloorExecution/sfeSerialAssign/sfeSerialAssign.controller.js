@@ -336,7 +336,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
                 this.BOMPartRevRowSelectedData = e.component.getSelectedRowsData( 0 )[0];
-                if(this.multipleTCBom){
+                if ( this.multipleTCBom ) {
                     this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
                 }
             }
@@ -344,11 +344,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.BOMPartRevRowSelectedData = e.data;
-            if(this.multipleTCBom){
+            if ( this.multipleTCBom ) {
                 this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
             }
-            
-        }
+        };
         return gridConfig;
     }
 
@@ -1559,50 +1558,50 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         } );
     }
 
-    retrivePartRev(){
+    retrivePartRev () {
         let params = {
-            "loginId": this.userData.loginId,
-            "workOrder": this.workOrderData.workOrder,
-            "partNumber": this.workOrderData.partNumber,
+            "loginId":      this.userData.loginId,
+            "workOrder":    this.workOrderData.workOrder,
+            "partNumber":   this.workOrderData.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.workOrderData.partRevision
 
         };
         return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( result =>{
             this.configurationPartRev = data.partRevision;
-            if ( data.message ) { 
-                    if( data.message == "NO_TC_BOM_FOUND" ){
-                        this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' ); 
-                    }else if( data.message == "SINGLE_TC_BOM_FOUND" ){
-                        this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                        this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev);
-                        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
-                    }else if( data.message == "MULTIPLE_TC_BOM_FOUND" ){
-                        this.snBOMUpperList = data.snBOMUpperList;
-                        this.multipleTCBom = true;
-                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    }
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+            if ( data.message ) {
+                if ( data.message == "NO_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev );
+                    angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
+                    this.snBOMUpperList = data.snBOMUpperList;
+                    this.multipleTCBom = true;
+                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                }
+                this.warningMessage = data.message;
+                angular.element( '#warningMess' ).modal( 'show' );
             }
         } );
     }
 
-    noTcBomModalResponseYes(){
+    noTcBomModalResponseYes () {
         this.onlyCreateSNUpper = true;
     }
 
-    noTcBomWarningResponse(){
+    noTcBomWarningResponse () {
         angular.element( '#noTcBomWarningMessYesNo' ).modal( 'hide' );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
     }
 
-    singleTcBomWarningResponse(){
+    singleTcBomWarningResponse () {
         angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'hide' );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
     }
-    
+
     getUserPreference () {
         let params = {
             "loginId": this.userData.loginId,
