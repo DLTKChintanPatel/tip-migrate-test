@@ -871,7 +871,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     updateHeaderQtys () {
         this.headerData.totAssign = ( this.assignGridData.filter( function ( e ) {
-            return e.itemType == 'Manufacturing';
+            return e.itemType == 'Manufacturing' || e.itemType == 'Engineering';
         } ).length );
 
         this.headerData.totPhantomAssign = ( this.assignGridData.filter( function ( e ) {
