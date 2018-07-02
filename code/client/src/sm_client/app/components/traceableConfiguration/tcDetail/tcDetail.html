@@ -15,7 +15,7 @@
             </div>
             <div class="col-sm-4">
                 <div>
-                    <input type="checkbox" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
+                    <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
                 <div>
                     <input type="checkbox" ng-model="vm.deviceApproved"/>{{vm.vari[0].DEVICE_APPROVED}}
@@ -43,9 +43,7 @@
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
-            <div ng-repeat="item in vm.tcdomain.partList">
-                <li><a ui-sref="#" ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
-            </div>
+            <li ng-repeat="item in vm.tcdomain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
         </ul>    
         <div style="display: -webkit-inline-box;">
             <div class='row' style="width: 92%">
@@ -171,7 +169,7 @@
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.configurationComplete || !vm.tcdomain.snPwadmin.allowConfigComplete" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
                     </div>
                 </div>
             </div>
@@ -333,6 +331,21 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- continue model -->
+<div class="modal" id="continueMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.modelContinue()" data-dismiss="modal" ng-attr-title="{{vm.lang.YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modelCancel()" data-dismiss="modal" ng-attr-title="{{vm.lang.NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

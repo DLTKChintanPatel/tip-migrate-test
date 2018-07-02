@@ -2786,6 +2786,10 @@ class DataService {
         return this.doPut( 'tc/getLowerAudit', params );
     }
 
+    getConfigurationPartRev( params ){
+        return this.doPut( 'tc/getConfigurationPartRev', params );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
@@ -2927,6 +2931,14 @@ class DataService {
 
     updateGSerialAssign ( params ) {
         return this.doPut( '/serial/updateGSerialAssign', params );
+    }
+
+    tcUlCompletionValidation(params){
+        return this.doPut( '/tc/checkUlValidation', params );
+    }
+
+    completeTraceableConfigureation(params){
+        return this.doPut( '/tc/complete', params );
     }
 
     static factory ( $q, $http, restService ) {

@@ -19,6 +19,34 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'timedControl'" ng-show="vm.element.isVisible">
+	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+	<div class="row has-feedback" style="border:2px dotted #EBEBDB; padding-top: 11px;">
+		<div class="col-sm-12">
+			<label>Start Time</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<span ng-hide="!vm.element.canDelete" class="glyphicon glyphicon-remove pull-right" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
+			<input id="{{vm.element.id}}+'input1'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
+			<span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 83px)">
+				<button class="btn btn-default" ng-click="vm.element.startStampClickEvent(vm.element)">
+					Stamp
+				</button>
+			</span>
+		</div>
+		<div class="col-sm-12">
+			<label>End Time</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input id="{{vm.element.id}}+'input2'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
+			<span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 83px)">
+				<button class="btn btn-default" ng-click="vm.element.stopStampClickEvent(vm.element)">
+					Stamp
+				</button>
+			</span>
+		</div>
+		<div class="col-sm-12">
+			<label>Duration (In Minutes)</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<input id="{{vm.element.id}}+'input3'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue4]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue4]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
+		</div>
+	</div>
+</div>
 <div ng-if="vm.element.elementType == 'QBinput'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-xs-9 col-sm-9 col-lg-9 col-md-9">
