@@ -56,8 +56,10 @@ public class SnProcDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
     
+    @Autowired
     private ItemDAO itemDAO;
 
+    @Autowired
     private SnUpperLevelDAO snUpperLevelDAO;
     
     final static Logger logger = LogManager.getLogger(SnProcDAO.class);
@@ -854,20 +856,22 @@ public class SnProcDAO extends BaseDAO {
                     saveSnTransCurr(snTransCurrRecord);
 
                     //get SN_UPPER_LEVEL TRANSACTION
-                    SnUpperLevel test = itemDAO.getPnBySnUpperLevel(businessUnit, gSerialAssign.getSerialnum());
+                    SnUpperLevel originalSnUpper = itemDAO.getPnBySnUpperLevel(businessUnit, gSerialAssign.getSerialnum());
                     SnUpperLevel newSnUpperLevel = new SnUpperLevel();
-                    if(test != null){
-                        BeanUtils.copyProperties(test, newSnUpperLevel);
-                        if(!test.getUlPartNumber().equals(partNumber)){
-                            
+                    if(originalSnUpper != null){
+                        BeanUtils.copyProperties(originalSnUpper, newSnUpperLevel);
+                        if(!originalSnUpper.getUlPartNumber().equals(partNumber)){
+                            originalSnUpper.setRStatus("I");
+
                             newSnUpperLevel.setUlPartNumber(partNumber);
                             newSnUpperLevel.setSnUpperLevelPk(0);
                             newSnUpperLevel.setWorkOrder(workOrder);
-                        
                             BigDecimal newRev = new BigDecimal((newSnUpperLevel.getUlRev().intValue())).add(new BigDecimal("1.001"));
                             newSnUpperLevel.setUlRev(newRev);
                             newSnUpperLevel.setDeviceApproved("F");
                             newSnUpperLevel.setIsConfigComplete("F");
+
+                            snUpperLevelDAO.saveOrUpdateSnUpperLevel(originalSnUpper);
                             snUpperLevelDAO.saveOrUpdateSnUpperLevel(newSnUpperLevel);
                         }
                     }
