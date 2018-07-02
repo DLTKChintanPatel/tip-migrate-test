@@ -1232,8 +1232,23 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && !( this.itemMaster.allowSnSpecialChars == 'T' ) ) {
             // check against forbidden characters
             let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
-            if ( regExp.test( this.rangePattern ) || regExp.test( this.rangeStart ) || regExp.test( this.rangeEnd ) ) {
+            if ( regExp.test( this.rangePattern ) ) {
                 let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                this.focusId = "ARM_SnPattern";
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                return;
+            }
+            if ( regExp.test( this.rangeStart ) ) {
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                this.focusId = "ARM_StartSn";
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                return;
+            }
+            if ( regExp.test( this.rangeEnd ) ) {
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.focusId = "ARM_EndSn";
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 return;
@@ -1253,6 +1268,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         };
 
         this.dataService.getSerialNumberRange( params ).then( data => {
+            $log.info( "getSerialNumberRange: ", data );
             if ( data.data.message ) {
                 self.invalidSerialRange = true;
                 switch ( data.data.messageCode ) {
@@ -1569,24 +1585,24 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         };
         return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( data =>{
             this.configurationPartRev = data.partRev;
-            if ( data.message ) { 
-                    if( data.message == "NO_TC_BOM_FOUND" ){
-                        this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' ); 
-                    }else if( data.message == "SINGLE_TC_BOM_FOUND" ){
-                        this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                        this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev);
-                        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
-                    }else if( data.message == "MULTIPLE_TC_BOM_FOUND" ){
-                        this.snBOMUpperList = data.snBOMUpperList;
-                        this.multipleTCBom = true;
-                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    }else{
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
-                    }        
+            if ( data.message ) {
+                if ( data.message == "NO_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev );
+                    angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
+                    this.snBOMUpperList = data.snBOMUpperList;
+                    this.multipleTCBom = true;
+                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                } else {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
             }
-        });
+        } );
     }
 
     noTcBomModalResponseYes () {

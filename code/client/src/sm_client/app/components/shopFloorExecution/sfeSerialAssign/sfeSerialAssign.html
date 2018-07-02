@@ -146,13 +146,13 @@
                                 </label>
                             </div>
                             <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                                <input type="text" class="form-control" ng-disabled="vm.rangePattern != ''" ng-model="vm.rangePattern">
+                                <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.rangePattern != ''" ng-model="vm.rangePattern">
                             </label>
                             <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
-                                <input type="text" class="form-control" ng-model="vm.rangeStart">
+                                <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart">
                             </label>
                             <label>{{vm.vari[0].ENDING_SN}}
-                                <input type="text" class="form-control" ng-model="vm.rangeEnd">
+                                <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd">
                             </label>
                         </div>
 
