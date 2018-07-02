@@ -31,6 +31,14 @@ class ipInspectResultService {
         return this.dataService.ipInspectionSave(request).then(result => result.data);
     }
 
+    getTraceableBOMUpper( params ){
+        return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
+    }
+
+    getConfigurationPartRev( params ){
+        return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+    }
+
     getOpenNcData(orderNum, serialNumber, businessUnit){
         var deferred = this.$q.defer();
         this.dataService.getOpenNcData( orderNum, serialNumber, businessUnit ).then( response => {
@@ -311,6 +319,28 @@ class ipInspectResultService {
             },
         ];
         return columns;
+    }
+
+    
+    getBomPartRevListColumns ( lang ) {
+        return [
+            {
+                "alignment":    "center",
+                "dataField":    'ulPartNumber',
+                "caption":      lang.PART_NUMBER
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'ulPartRev',
+                "caption":      lang.PART_REVISION
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'workOrder',
+                "caption":      lang.WORK_ORDER
+            }
+    
+        ];
     }
 
     createTc ( params ) {

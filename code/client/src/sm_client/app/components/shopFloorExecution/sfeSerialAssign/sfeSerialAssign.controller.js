@@ -1575,7 +1575,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                         angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' ); 
                     }else if( data.message == "SINGLE_TC_BOM_FOUND" ){
                         this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                        this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev);
+                        this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev);
                         angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
                     }else if( data.message == "MULTIPLE_TC_BOM_FOUND" ){
                         this.snBOMUpperList = data.snBOMUpperList;
@@ -1746,7 +1746,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.Scope.tccData.operationCode = "";
             this.Scope.skipOperationCodeValidation = false;
             this.Scope.operationCodeField = false;
-        } else if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        }
+        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
             this.Scope.skipBomUpperLevelValidation = false;
@@ -1760,7 +1761,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             } );
             this.Scope.skipOperationCodeValidation = true;
             this.Scope.operationCodeField = false;
-        } else if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        }
+        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
             this.Scope.skipBomUpperLevelValidation = true;
