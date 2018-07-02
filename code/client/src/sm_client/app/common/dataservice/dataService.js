@@ -2917,6 +2917,14 @@ class DataService {
         return this.doPut( '/serial/updateGSerialAssign', params );
     }
 
+    tcUlCompletionValidation(params){
+        return this.doPut( '/tc/checkUlValidation', params );
+    }
+
+    completeTraceableConfigureation(params){
+        return this.doPut( '/tc/complete', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

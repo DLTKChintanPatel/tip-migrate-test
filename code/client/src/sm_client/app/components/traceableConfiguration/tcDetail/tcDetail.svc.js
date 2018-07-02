@@ -30,6 +30,14 @@ class tcDetailService {
         return this.dataService.updateTcLowerLevel( params ).then( result => result.data );
     }
 
+    tcUlCompletionValidation(params){
+        return this.dataService.tcUlCompletionValidation( params ).then( result => result.data );
+    }
+
+    completeTraceableConfigureation(params){
+        return this.dataService.completeTraceableConfigureation( params ).then( result => result.data );
+    }
+
     getLowerLevelGridColumns ( lang, userCanEdit, domain ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [
