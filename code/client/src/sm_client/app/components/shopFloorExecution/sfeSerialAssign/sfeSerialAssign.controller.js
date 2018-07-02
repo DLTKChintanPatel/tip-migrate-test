@@ -1463,7 +1463,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     autoOpenCreateConfig ( selectedRows ) {
-        debugger;
         if ( this.snSetup && this.snSetup.autoCreateConfiguration === 'T' && this.isConfigurationRequired() && this.workOrderType && this.workOrderType.suppressAutoCreateTc === 'F' ) {
             this.openCreateConfig( selectedRows );
         }
@@ -1601,6 +1600,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
+            }else{
+                this.startCreateConfig();
             }
         } );
     }
