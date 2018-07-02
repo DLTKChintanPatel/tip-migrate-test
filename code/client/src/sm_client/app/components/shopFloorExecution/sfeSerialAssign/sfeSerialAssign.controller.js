@@ -871,7 +871,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     updateHeaderQtys () {
         this.headerData.totAssign = ( this.assignGridData.filter( function ( e ) {
-            return e.itemType == 'Manufacturing';
+            return e.itemType == 'Manufacturing' || e.itemType == 'Engineering';
         } ).length );
 
         this.headerData.totPhantomAssign = ( this.assignGridData.filter( function ( e ) {
@@ -1523,54 +1523,54 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     initCreateConfig ( selectedRows ) {
-        // let dataGrid = getGridInstance( this.sfeSnAssignGridContainer );
-        // let selectedRows = dataGrid.getSelectedRowsData();
-
         //check for Part Revision
-        let promise1 = this.retrivePartRev();
-        Promise.all( [ promise1 ] ).then( data => {
-            this.tccData.workOrder = this.workOrderData.workOrder;
-            this.tccData.partNumber = this.workOrderData.partNumber;
-            this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
-            this.tccData.serialNumberList = [];
-            //When qty = 1 and workOrdser is serialized
-            if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
-                this.tccData.serialNumber = selectedRows[0].serialNum;
-                this.tccData.serialNumberList.push( this.tccData.serialNumber );
-                this.lookUpUIElementById.tccSerialNumber.isVisible = true;
-            } else if ( selectedRows ) {
-                for ( let key in selectedRows ) {
-                    if ( selectedRows[key].serialNum ) {
-                        this.tccData.serialNumberList.push( selectedRows[key].serialNum );
-                    }
+        this.createConfigRowsData  = selectedRows;
+        this.retrivePartRev();
+    }
+
+    startCreateConfig () {
+        let selectedRows = this.createConfigRowsData;
+        this.tccData.workOrder = this.workOrderData.workOrder;
+        this.tccData.partNumber = this.workOrderData.partNumber;
+        this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        this.tccData.serialNumberList = [];
+        //When qty = 1 and workOrdser is serialized
+        if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
+            this.tccData.serialNumber = selectedRows[0].serialNum;
+            this.tccData.serialNumberList.push( this.tccData.serialNumber );
+            this.lookUpUIElementById.tccSerialNumber.isVisible = true;
+        } else if ( selectedRows ) {
+            for ( let key in selectedRows ) {
+                if ( selectedRows[key].serialNum ) {
+                    this.tccData.serialNumberList.push( selectedRows[key].serialNum );
                 }
             }
-            this.tccData.quantity = 1;
-            this.tccData.lotCode = '';
-            this.tccData.dateCode = '';
-            this.tccData.heatCode = '';
-            this.tccData.traceCode = '';
-            if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
-                //TODO enable this in future sprint as per req WR-III-35482-0107.15
+        }
+        this.tccData.quantity = 1;
+        this.tccData.lotCode = '';
+        this.tccData.dateCode = '';
+        this.tccData.heatCode = '';
+        this.tccData.traceCode = '';
+        if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
+            //TODO enable this in future sprint as per req WR-III-35482-0107.15
+        } else {
+            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+        }
+        this.tccData.useTraceBom = 'T';
+        this.tccData.usePickList = 'F';
+        this.tccData.ulComments = '';
+        this.getUserPreference().then( () => {
+            if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
+                this.warningMessage = this.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+                angular.element( '#warningMessYesNoSerialAssign' ).modal( 'show' );
+            } else if ( this.enableDefaultOperationCodeForNewTC ) {
+                this.useDefaultOpCode( true );
             } else {
-                this.lookUpUIElementById.tccLotCode.isReadOnly = false;
-                this.lookUpUIElementById.tccDateCode.isReadOnly = false;
-                this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
-                this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+                this.createConfig();
             }
-            this.tccData.useTraceBom = 'T';
-            this.tccData.usePickList = 'F';
-            this.tccData.ulComments = '';
-            this.getUserPreference().then( () => {
-                if ( this.enableDefaultOperationCodeForNewTC && this.promptWhenSNAssignTCCreateIsInited ) {
-                    this.warningMessage = this.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
-                    angular.element( '#warningMessYesNoSerialAssign' ).modal( 'show' );
-                } else if ( this.enableDefaultOperationCodeForNewTC ) {
-                    this.useDefaultOpCode( true );
-                } else {
-                    this.createConfig();
-                }
-            } );
         } );
     }
 
@@ -1607,6 +1607,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
 
     noTcBomModalResponseYes () {
         this.onlyCreateSNUpper = true;
+        this.startCreateConfig();
     }
 
     noTcBomWarningResponse () {
@@ -1617,6 +1618,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     singleTcBomWarningResponse () {
         angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'hide' );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    singleTcBomModalResponseYes(){
+        this.startCreateConfig();
     }
 
     getUserPreference () {
@@ -1735,6 +1740,12 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     cancelPartRevSelect () {
         angular.element( '#bomPartRevisionModal' ).modal( 'hide' );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    partRevFromModal () {
+        if ( this.multipleTCBom ) {
+            this.startCreateConfig();
+        }
     }
 
     warningResponse () {
