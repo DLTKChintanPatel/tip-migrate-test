@@ -1454,7 +1454,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     canCreateConfiguration ( selectedRows ) {
-        return ( this.canEditThisPage && this.isConfigurationRequired() && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
+        return ( this.canEditThisPage && this.isConfigurationRequired() && this.snPwadmin.allowCreateNewConfig === 'T' && this.hasAllSerialsWithoutConfiguration( selectedRows ) );
     }
 
     hasAllSerialsWithoutConfiguration ( selectedRows ) {
@@ -1567,25 +1567,26 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             "partRevision": this.workOrderData.partRevision
 
         };
-        return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( result =>{
-            this.configurationPartRev = data.partRevision;
-            if ( data.message ) {
-                if ( data.message == "NO_TC_BOM_FOUND" ) {
-                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                    angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
-                } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
-                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev );
-                    angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
-                } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
-                    this.snBOMUpperList = data.snBOMUpperList;
-                    this.multipleTCBom = true;
-                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                }
-                this.warningMessage = data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+        return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( data =>{
+            this.configurationPartRev = data.partRev;
+            if ( data.message ) { 
+                    if( data.message == "NO_TC_BOM_FOUND" ){
+                        this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' ); 
+                    }else if( data.message == "SINGLE_TC_BOM_FOUND" ){
+                        this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                        this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev);
+                        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
+                    }else if( data.message == "MULTIPLE_TC_BOM_FOUND" ){
+                        this.snBOMUpperList = data.snBOMUpperList;
+                        this.multipleTCBom = true;
+                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    }else{
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    }        
             }
-        } );
+        });
     }
 
     noTcBomModalResponseYes () {
