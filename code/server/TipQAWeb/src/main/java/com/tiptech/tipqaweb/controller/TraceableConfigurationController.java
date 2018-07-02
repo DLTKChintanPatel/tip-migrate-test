@@ -20,11 +20,15 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
+import com.tiptech.tipqaservices.dto.TcFilterRequestDTO;
+import com.tiptech.tipqaservices.dto.TcFilterResponseDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetResponseDTO;
@@ -38,6 +42,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
+import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
@@ -448,6 +454,52 @@ public class TraceableConfigurationController {
         return response;
     }
     
+    @RequestMapping(value = "/tc/filter", method = RequestMethod.PUT)
+    public TcFilterResponseDTO traceableConfigurationFilter(@RequestBody TcFilterRequestDTO request) throws Exception {
+        TcFilterResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.filterTraceableConfiguration(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcFilterResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+	
+	@RequestMapping(value = "/tc/getConfigurationPartRev", method = RequestMethod.PUT)
+    public UpperLowerPartRevResponseDTO getConfigurationPartRev(@RequestBody UpperLowerPartRevRequestDTO request) throws Exception {
+        UpperLowerPartRevResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = traceableConfigurationListService.getConfigurationPartRev(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UpperLowerPartRevResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/getTraceableBOMUpper", method = RequestMethod.PUT)
+    public TcBOMUpperResponseDTO getTraceableBOMUpper(@RequestBody TcBOMUpperRequestDTO request) throws Exception {
+        TcBOMUpperResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableBOMUpper(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcBOMUpperResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/tc/create", method = RequestMethod.PUT)
     public TcCreateResponseDTO traceableConfigurationCreate(@RequestBody TcCreateRequestDTO request) throws Exception {
         TcCreateResponseDTO response = null;
@@ -463,6 +515,21 @@ public class TraceableConfigurationController {
         return response;
     }
 
+    @RequestMapping(value = "/tc/drillup", method = RequestMethod.PUT)
+    public TcGetResponseDTO traceableConfigurationDrillUp(@RequestBody TcGetRequestDTO request) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.drillUp(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(@RequestBody TraceableIndenturedViewRequestDTO req) throws Exception {
         TraceableIndenturedViewResponseDTO response = null;

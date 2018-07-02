@@ -6,7 +6,6 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
@@ -18,7 +17,6 @@ import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
@@ -27,7 +25,6 @@ import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
@@ -92,7 +89,7 @@ public class OperationCodeService {
         return response;
     }
     
-    public SaveOperationCodeResponseDTO saveOrUpdateOpeartionCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException{
+    public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
@@ -109,7 +106,7 @@ public class OperationCodeService {
                         request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
                         request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
                         request.getOperationRecord().setWhoModified(userInfo.getLoginId());
-                        operationDAO.saveOrUpdateOpearationCode(request.getOperationRecord(), false);
+                        operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false);
                         response.setOperationRecord(request.getOperationRecord());
                     }
                     else{
@@ -125,7 +122,7 @@ public class OperationCodeService {
                         request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
                         request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
                         request.getOperationRecord().setWhoModified(userInfo.getLoginId());
-                        operationDAO.saveOrUpdateOpearationCode(request.getOperationRecord(), true);
+                        operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true);
                         response.setOperationRecord(request.getOperationRecord());
                     }
                     else{
@@ -299,7 +296,7 @@ public class OperationCodeService {
             newOperationRecord.setBusinessUnit(userInfo.getBusinessUnit());
             newOperationRecord.setRStatus("A");
             newOperationRecord.setRevision(1);
-            operationDAO.saveOrUpdateOpearationCode(newOperationRecord, true);
+            operationDAO.saveOrUpdateOperationCode(newOperationRecord, true);
 
             SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
             operationRelationDataRequest.setOperationRecord(newOperationRecord);

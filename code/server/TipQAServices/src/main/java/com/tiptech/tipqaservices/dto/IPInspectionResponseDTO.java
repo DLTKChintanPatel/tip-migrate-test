@@ -27,7 +27,7 @@ import java.util.List;
 public class IPInspectionResponseDTO extends BaseDTO {
 
     private IPInspectRecord ipRec;
-    private List<IpTransact> serialList;
+    private List<SerialDTO> serialList;
     private List<String> processCodeList;
     private List<InspectionCriteriaDTO> specificCriteriaDTOList;
     private List<GOperationStatus> gOperationStatusList;
@@ -59,11 +59,11 @@ public class IPInspectionResponseDTO extends BaseDTO {
         this.ipRec = ipRec;
     }
 
-    public List<IpTransact> getSerialList () {
+    public List<SerialDTO> getSerialList () {
         return serialList;
     }
 
-    public void setSerialList ( List<IpTransact> serialList ) {
+    public void setSerialList ( List<SerialDTO> serialList ) {
         this.serialList = serialList;
     }
 
