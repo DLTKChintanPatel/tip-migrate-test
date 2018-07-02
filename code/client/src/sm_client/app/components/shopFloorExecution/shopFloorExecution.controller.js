@@ -2704,8 +2704,12 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customDataCaptureView[i].isReadOnly = false;
                         this.customDataCaptureView[i].isVisible = true;
                         this.customDataCaptureView[i].canDelete = false;
+                        this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
+                        this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
                         this.customDataCaptureView[i].dataSourceName = 'customElementData';
                         this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                        this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk+'v2';
+                        this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk+'v3';
                         //Convert String to JSON object
                         if ( this.customDataCaptureView[i].attributes ) {
                             let lData = JSON.parse( this.customDataCaptureView[i].attributes );
@@ -2753,6 +2757,18 @@ class ShopFloorExecutionController extends ComponentController {
             this.assignUILayoutDataSources( this.customDataCaptureView );
         } );
     }
+
+    startStampClickEvent( element ) {
+        //stamp click on start
+        element.dataSource[element.bindValue2] = new Date();
+    };
+
+    stopStampClickEvent( element ) {
+        //stamp click on stop
+        element.dataSource[element.bindValue3] = new Date();
+        let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
+        element.dataSource[element.bindValue4] = Math.floor((diff/1000)/60); // In minutes
+    };
 
     openZoomMemoForm ( element ) {
         if ( this.witnessAuthenticated ) {

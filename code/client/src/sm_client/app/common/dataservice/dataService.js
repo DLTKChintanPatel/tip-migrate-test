@@ -849,7 +849,7 @@ class DataService {
             return this.doPut( 'traceableConfiguration/configurationApplyChanges', saveRequest );
         }
     }
-    
+
     updateTcLowerLevel ( params ) {
         return this.doPut( 'traceableConfiguration/updateLowerLevel', params );
     }
@@ -1548,7 +1548,7 @@ class DataService {
     }
 
     verifyCorrectiveAction ( params ) {
-        return this.doPut( 'ca/verify',  params );
+        return this.doPut( 'ca/verify', params );
     }
 
     insertCaLinkedDocument ( params ) {
@@ -2770,15 +2770,15 @@ class DataService {
         return this.doPut( 'tc/filter', params );
     }
 
-    getDrillUpTraceableConfig( params ){
-        return this.doPut('tc/drillup', params);
+    getDrillUpTraceableConfig ( params ) {
+        return this.doPut( 'tc/drillup', params );
     }
 
     createTc ( params ) {
         return this.doPut( 'tc/create', params );
     }
 
-    getTraceableBOMUpper( params ){
+    getTraceableBOMUpper ( params ) {
         return this.doPut( 'tc/getTraceableBOMUpper', params );
     }
 
@@ -2786,8 +2786,12 @@ class DataService {
         return this.doPut( 'tc/getLowerAudit', params );
     }
 
-    getConfigurationPartRev( params ){
+    getConfigurationPartRev ( params ) {
         return this.doPut( 'tc/getConfigurationPartRev', params );
+    }
+
+    getTraceableBOMLower ( params ) {
+        return this.doPut( 'tc/getTraceableBOMLower', params );
     }
 
     // Opearation Code Maintenance
@@ -2905,20 +2909,20 @@ class DataService {
         return this.doPut( 'sf/witnessTransList', params );
     }
 
-    getOpNonWitnessedAsssignedSN ( params ){
-        return this.doPut( 'sf/OperationNotWitnessedAssignedSNList', params);
+    getOpNonWitnessedAsssignedSN ( params ) {
+        return this.doPut( 'sf/OperationNotWitnessedAssignedSNList', params );
     }
 
-    getOpWitnessedComplete( params ){
-        return this.doPut( 'sf/checkOpWitnessedComplete', params);
+    getOpWitnessedComplete ( params ) {
+        return this.doPut( 'sf/checkOpWitnessedComplete', params );
     }
-    
-    getOpNonWitnessedSn ( params ){
+
+    getOpNonWitnessedSn ( params ) {
         return this.doPut( 'sf/OperationNotWitnessedSNList', params );
     }
 
-    getOpWitnessTransList( params){
-        return this.doPut( 'sf/getOpWitnessTransList', params);
+    getOpWitnessTransList ( params ) {
+        return this.doPut( 'sf/getOpWitnessTransList', params );
     }
 
     getTcManageIndentureList ( params ) {
@@ -2933,11 +2937,11 @@ class DataService {
         return this.doPut( '/serial/updateGSerialAssign', params );
     }
 
-    tcUlCompletionValidation(params){
+    tcUlCompletionValidation ( params ) {
         return this.doPut( '/tc/checkUlValidation', params );
     }
 
-    completeTraceableConfigureation(params){
+    completeTraceableConfigureation ( params ) {
         return this.doPut( '/tc/complete', params );
     }
 
