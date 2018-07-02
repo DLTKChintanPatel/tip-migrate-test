@@ -1361,7 +1361,7 @@ public class ShopFloorService {
         SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
         List<SfeWitnessTrans> notWitnessedList = new ArrayList<SfeWitnessTrans>();
         List<SfeWitnessTrans> hasWitnessedList= new ArrayList<SfeWitnessTrans>();
-        List<SfeWitnessTrans> fullTransList = new ArrayList<SfeWitnessTrans>();
+        List<SfeWitnessTrans> fullTransList = shopFloorDAO.getWitnessOpStepTransListForWitness(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub(), req.getSerialNums(), req.getWitnessId());
 
         //notWitnessed list is for any witness transactions that were cancelled.
         for(SfeWitnessTrans trans : fullTransList){
@@ -1414,7 +1414,7 @@ public class ShopFloorService {
     }
     public SFEWitnessTransResponseDTO getActiveSfeOpWitnessTrans (SFEWitnessTransRequestDTO req){
         SFEWitnessTransResponseDTO response = new SFEWitnessTransResponseDTO();
-        List<SfeWitnessTrans> hasWitnessedList = shopFloorDAO.getActiveWitnessOpStepTransList(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        List<SfeWitnessTrans> hasWitnessedList = shopFloorDAO.getOpStepWitnessTransList(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         response.setHasWitnessedList(hasWitnessedList);
         
         return response;
@@ -1423,7 +1423,7 @@ public class ShopFloorService {
         SuccessDTO response = new SuccessDTO();
         Long fullQuantity = req.getQuantity();
         Long witnessQuantity = 0L;
-        List<SfeWitnessTrans> hasWitnessedList = shopFloorDAO.getActiveWitnessOpStepTransList(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
+        List<SfeWitnessTrans> hasWitnessedList = shopFloorDAO.getOpStepWitnessTransList(req.getWorkOrder(), req.getBusinessUnit(), req.getOperationCode(), req.getStepOrder(), req.getStepOrderSub());
         for(SfeWitnessTrans item : hasWitnessedList){
             witnessQuantity += item.getQuantity().longValue();
         }

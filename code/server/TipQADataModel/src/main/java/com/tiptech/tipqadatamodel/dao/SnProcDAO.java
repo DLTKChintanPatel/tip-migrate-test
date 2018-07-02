@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransCurrAudit;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
@@ -54,7 +55,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class SnProcDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
+    
+    private ItemDAO itemDAO;
 
+    private SnUpperLevelDAO snUpperLevelDAO;
+    
     final static Logger logger = LogManager.getLogger(SnProcDAO.class);
 
     public SnSetup getSnSetup(String businessUnit) {
@@ -847,9 +852,27 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurrRecord.setNextOperationStepOrder(0L);
                     snTransCurrRecord.setNextOperationStepOrderSub(0L);
                     saveSnTransCurr(snTransCurrRecord);
+
+                    //get SN_UPPER_LEVEL TRANSACTION
+                    SnUpperLevel test = itemDAO.getPnBySnUpperLevel(businessUnit, gSerialAssign.getSerialnum());
+                    SnUpperLevel newSnUpperLevel = new SnUpperLevel();
+                    if(test != null){
+                        BeanUtils.copyProperties(test, newSnUpperLevel);
+                        if(!test.getUlPartNumber().equals(partNumber)){
+                            
+                            newSnUpperLevel.setUlPartNumber(partNumber);
+                            newSnUpperLevel.setSnUpperLevelPk(0);
+                            newSnUpperLevel.setWorkOrder(workOrder);
+                        
+                            BigDecimal newRev = new BigDecimal((newSnUpperLevel.getUlRev().intValue())).add(new BigDecimal("1.001"));
+                            newSnUpperLevel.setUlRev(newRev);
+                            newSnUpperLevel.setDeviceApproved("F");
+                            newSnUpperLevel.setIsConfigComplete("F");
+                            snUpperLevelDAO.saveOrUpdateSnUpperLevel(newSnUpperLevel);
+                        }
+                    }
                 }
             }
-
             tx.commit();
             session.close();
             result = true;
