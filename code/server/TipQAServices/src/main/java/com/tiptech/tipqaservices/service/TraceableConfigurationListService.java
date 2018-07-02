@@ -435,12 +435,13 @@ public class TraceableConfigurationListService {
                     if(bomLowerList.size() > 0){
                         for(SnBomLower bomLower: bomLowerList ){
                             BeanUtils.copyProperties(snLowerLevel, bomLower);
+                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
                             snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                             snLowerLevel.setQaConfirmed("F");
-                            //snLowerLevel.setLlQuantity(bomLowerList.size() * snUpperLevel.getUlQuantity());
+                            snLowerLevel.setTotalQuantity(bomLower.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                             itemDAO.saveSnLowerLevel(snLowerLevel);
                         }  
                     }          
