@@ -22,6 +22,8 @@ import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
+import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcCreateResponseDTO;
@@ -40,9 +42,12 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
+import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
 import com.tiptech.tipqaservices.service.DeviceApprovalService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -464,6 +469,22 @@ public class TraceableConfigurationController {
         return response;
     }
     
+	
+	@RequestMapping(value = "/tc/getConfigurationPartRev", method = RequestMethod.PUT)
+    public UpperLowerPartRevResponseDTO getConfigurationPartRev(@RequestBody UpperLowerPartRevRequestDTO request) throws Exception {
+        UpperLowerPartRevResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = traceableConfigurationListService.getConfigurationPartRev(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UpperLowerPartRevResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/tc/getTraceableBOMUpper", method = RequestMethod.PUT)
     public TcBOMUpperResponseDTO getTraceableBOMUpper(@RequestBody TcBOMUpperRequestDTO request) throws Exception {
         TcBOMUpperResponseDTO response = null;
@@ -538,6 +559,40 @@ public class TraceableConfigurationController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TraceableIndenturedListsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/checkUlValidation", method = RequestMethod.PUT)
+    public TcCheckUlValidationResponseDTO checkUlValidation(@RequestBody TcCheckUlValidationRequestDTO req) throws Exception {
+        TcCheckUlValidationResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = traceableConfigurationListService.checkUlValidation(req);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcCheckUlValidationResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/tc/complete", method = RequestMethod.PUT)
+    public TcGetResponseDTO traceableConfigurationComplete(@RequestBody traceableConfigurationCompleteRequestDTO req) throws Exception {
+        TcGetResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = traceableConfigurationListService.traceableConfigurationComplete(req);
+            }
+
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcGetResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

@@ -160,6 +160,11 @@
         <comment>The quantity of Items for the specified BOM/Configuration row.</comment>
       </column>
     </property>
+    <property name="totalQuantity" type="big_decimal">
+      <column name="TOTAL_QUANTITY" precision="14" scale="4">
+        <comment>The total quantity of Items for the specified BOM/Configuration row.</comment>
+      </column>
+    </property>
     <property name="llQtyType" type="string">
       <column length="1" name="LL_QTY_TYPE">
         <comment>Quantity Type - A (Assembly), O (Order), R (Required).</comment>
