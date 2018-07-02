@@ -1183,4 +1183,57 @@ public class ItemDAO extends BaseDAO {
 
         return (List<SnBomLower>)  cr.list();
     }
+    
+    public void insertSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.save(snUpperLevel);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
+    }
+    
+    public void updateSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception  {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.update(snUpperLevel);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
+    }
+    
+    public void insertSnLowerLevel(SnLowerLevel snLowerLevel) throws Exception  {
+        
+        ZNextId zNext = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
+        snLowerLevel.setLlsn(zNext.getNextId());
+        
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.save(snLowerLevel);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }                
+    }    
+     
 }

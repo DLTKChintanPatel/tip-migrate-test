@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,6 +23,8 @@ public class SnUpperLevel  implements java.io.Serializable {
      private String ulOperation;
      private String RStatus;
      private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String ulPartRev;
      private String businessUnit;
@@ -27,14 +33,20 @@ public class SnUpperLevel  implements java.io.Serializable {
      private String deviceApproved;
      private String isConfigComplete;
      private String ulLotCode;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private String ulDateCode;
      private String ulHeatCode;
      private String ulTraceCode;
      private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateConfirmed;
      private String whoConfirmed;
      private String storedUid;
      private BigDecimal ulQuantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date configEffDate;
      private String workOrder;
      private String rawUid;
