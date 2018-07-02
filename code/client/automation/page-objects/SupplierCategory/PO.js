@@ -12,7 +12,7 @@ var PO = function () {
 
     //Date Type
     self.dateScheduledCheckbox = self.scope.$('input[ng-model="vm.usePoDateScheduled"]');
-    self.dateOriginallyPromisedCheckbox = self.scope.$('input[ng-model="vm.usePoDatePromised"]');
+    self.datePromisedCheckbox = self.scope.$('input[ng-model="vm.usePoDatePromised"]');
     self.dateMrpNeededCheckbox = self.scope.$('input[ng-model="vm.usePoDateMRP"]');
 
     //Delivery Weighting

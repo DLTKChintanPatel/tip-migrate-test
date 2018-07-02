@@ -5,7 +5,7 @@ var PODelivery = function () {
     self.name = "PODelivery";
     self.url = processMonthlyResults.poDeliveryUrl;
     self.scope = processMonthlyResults.scope.$('podelivery');
-    self.poDeliveriesGrid = self.scope.$('tipgrid[results="vm.domain.poDeliveriesData"]');
+    self.poDeliveryGrid = self.scope.$('tipgrid[results="vm.domain.poDeliveriesData"]');
     self.daysEarlyLateGrid = self.scope.$('tipgrid[results="vm.domain.settings.srPoScales"]');
 
     //Main section

@@ -21,5 +21,8 @@ var General = function () {
     self.lastReceiptField = self.scope.$('input#lastReceipt');
     self.dateSupplierLastLoggedInField = self.scope.$('input#dateLastLogin');
     self.commentsField = self.scope.$('textarea#comments');
+
+    self.saveButton = self.scope.$('button[ng-click="vm.saveData()"]');
+    self.cancelButton = self.scope.$('button[ng-click="vm.cancelClick()"]');
 };
 module.exports = new General();

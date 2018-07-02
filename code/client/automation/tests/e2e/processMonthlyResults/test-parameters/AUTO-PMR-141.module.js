@@ -18,18 +18,6 @@ module.exports = {
     dataSet: dataSet,
     input: data.input,
     requirements: ['SM-REQ-1151'],
-    expected: {
-        processMonthlyResults: {
-            tabs: {
-                poDelivery: {
-                }
-            }
-        }
-    },
-    changed: {
-        oldAllowableDaysEarly: 'not set',
-        newAllowableDaysEarly: 'not set'
-    },
     runTest: function() {
         this.setup();
         this.testFunction();
@@ -39,40 +27,47 @@ module.exports = {
         //Do nothing
     },
     testFunction: function() {
-        var oldAllowableDaysEarly = this.changed.oldAllowableDaysEarly;
-        var newAllowableDaysEarly = this.changed.newAllowableDaysEarly;
-        topMenu.select('supplierCategoryLink');
-        //Need to dynamically get supplier category from dataset:
-        list.selectSupplierCategory('DEFAULT');
-        supplierCategory.poTab.click();
+		var oldAllowableDaysEarly = 'not set';
+        var newAllowableDaysEarly = 'not set';
+
+		topMenu.select('supplierCategoryLink');
+		list.selectSupplierCategory(data.expected.supplier.category);
+
+		supplierCategory.poTab.click();
         po.allowableDaysEarlyField.getAttribute('value').then(function(text) {
-            oldAllowableDaysEarly = text.toString();
-            console.log('oldAllowableDaysEarly: ', oldAllowableDaysEarly);
-            if(text.toString() == '3') {
-                newAllowableDaysEarly = '5';
-                console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
-                po.allowableDaysEarlyField.click().clear().sendKeys(5);
+			oldAllowableDaysEarly = text;
+			// console.log('Set oldAllowableDaysEarly to: ', oldAllowableDaysEarly);
+			// console.log('Value pulled from po.allowableDaysEarlyField: ', text);
+			// console.log('Type of po.allowableDaysEarlyField: ' + typeof text);
+			//The below values are mostly arbitrary; Allowable days early is commonly set to 3, so I am avoiding that number to ensure it actually changes the value.
+            if(parseInt(oldAllowableDaysEarly) > 10 || parseInt(oldAllowableDaysEarly) < 4) {
+				newAllowableDaysEarly = '4';
+				// console.log('Set newAllowableDaysEarly to: ', newAllowableDaysEarly);
+                po.allowableDaysEarlyField.click().clear().sendKeys(newAllowableDaysEarly);
             } else {
-                newAllowableDaysEarly = '3';
-                console.log('newAllowableDaysEarly: ', newAllowableDaysEarly);
-                po.allowableDaysEarlyField.click().clear().sendKeys(3);
+				newAllowableDaysEarly = (parseInt(oldAllowableDaysEarly) + 1).toString();
+				// console.log('Set newAllowableDaysEarly to: ', newAllowableDaysEarly);
+                po.allowableDaysEarlyField.click().clear().sendKeys(newAllowableDaysEarly);
             }
+        }).then(function() {
+			supplierCategory.commentsTab.click();
+			comments.saveButton.click();
+		}).then(function() {
+            processMonthlyResults.goTo();
+            processMonthlyResults.enterData(data.input);
+			processMonthlyResults.calculateButton.click().then(function() {
+                processMonthlyResults.poDeliveryTab.click();
+                expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).not.toEqual(oldAllowableDaysEarly);
+                expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).toEqual(newAllowableDaysEarly);
+			});
         });
-        supplierCategory.commentsTab.click();
-        comments.saveButton.click();
-        processMonthlyResults.goTo();
-        processMonthlyResults.enterData(this.input);
-        processMonthlyResults.calculateButton.click();
-        processMonthlyResults.poDeliveryTab.click();
-        expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).not.toEqual(oldAllowableDaysEarly);
-        this.changed.oldAllowableDaysEarly = oldAllowableDaysEarly;
-        this.changed.newAllowableDaysEarly = newAllowableDaysEarly;
     },
     reset: function() {
         topMenu.select('supplierCategoryLink');
-        list.selectSupplierCategory('DEFAULT');
+        list.selectSupplierCategory(data.expected.supplier.category);
         supplierCategory.poTab.click(); 
-        po.allowableDaysEarlyField.click().clear().sendKeys(this.changed.oldAllowableDaysEarly);
+        // console.log('Resetting po.allowableDaysEarlyField back to: ' + data.expected.supplierCategory.tabs.po.fields.allowableDaysEarlyField);
+        po.allowableDaysEarlyField.click().clear().sendKeys(data.expected.supplierCategory.tabs.po.fields.allowableDaysEarlyField);
         supplierCategory.commentsTab.click();
         comments.saveButton.click();
         processMonthlyResults.goTo();

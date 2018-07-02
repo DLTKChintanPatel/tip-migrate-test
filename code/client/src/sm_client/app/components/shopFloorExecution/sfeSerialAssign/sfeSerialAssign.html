@@ -146,13 +146,13 @@
                                 </label>
                             </div>
                             <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                                <input type="text" class="form-control" ng-disabled="vm.rangePattern != ''" ng-model="vm.rangePattern">
+                                <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.rangePattern != ''" ng-model="vm.rangePattern">
                             </label>
                             <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
-                                <input type="text" class="form-control" ng-model="vm.rangeStart">
+                                <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart">
                             </label>
                             <label>{{vm.vari[0].ENDING_SN}}
-                                <input type="text" class="form-control" ng-model="vm.rangeEnd">
+                                <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd">
                             </label>
                         </div>
 
@@ -294,8 +294,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.partRevFromModal()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -367,6 +367,36 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.modalResponseYes()">{{vm.vari[0].YES}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.warningResponse()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- noTCBomWarningMessYesNo -->
+<div class="modal" id="noTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.partRevWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.noTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.noTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- singleTCBomWarningMessYesNo -->
+<div class="modal" id="singleTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.partRevWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.singleTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.singleTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
             </div>
         </div>
     </div>

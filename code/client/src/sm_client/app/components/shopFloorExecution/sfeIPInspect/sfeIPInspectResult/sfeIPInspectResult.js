@@ -7,7 +7,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import ipInspectResultService from '../../../ipInspect/ipInspectResult/ipInspectResult.svc';
-
+import tcDetailService from '../../../traceableConfiguration/tcDetail/tcDetail.svc';
 import controller from '../../../ipInspect/ipInspectResult/ipInspectResult.controller';
 import template from '../../../ipInspect/ipInspectResult/ipInspectResult.html!text';
 
@@ -35,6 +35,7 @@ let ipInspectResult = angular.module('sfeipinspectresult', [
             });
     })
 .directive('sfeipinspectresult', ipInspectResultComponent)
-.factory('ipInspectResultService', ipInspectResultService.factory);
+.factory('ipInspectResultService', ipInspectResultService.factory)
+.factory('tcDetailService', tcDetailService.factory);
 
 export default ipInspectResult;

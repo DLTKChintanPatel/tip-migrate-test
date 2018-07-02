@@ -103,7 +103,7 @@ module.exports = {
                         dateRangeScaleRadio: null
                       },
                       grids: {
-                              poDeliveriesGrid: [
+                              poDeliveryGrid: [
                                   {
                                     "Supplier": "1013",
                                     "Site Code": "SANTA CLARA",

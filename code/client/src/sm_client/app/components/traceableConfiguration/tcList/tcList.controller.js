@@ -73,8 +73,10 @@ class TcListController extends TraceableConfigurationController {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
                 this.domain.partNumberList = [];
+                this.domain.partList = [];
                 self.domain.tcSelectedRow = e.key;
                 this.domain.partNumberList.push( e.key.ulPartNumber );
+                this.domain.partList.push({ partNo: e.key.ulPartNumber, ulsn: e.key.ulsn });
                 self.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
             }
         };
