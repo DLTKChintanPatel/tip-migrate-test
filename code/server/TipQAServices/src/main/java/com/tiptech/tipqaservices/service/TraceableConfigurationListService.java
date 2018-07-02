@@ -1099,6 +1099,10 @@ public class TraceableConfigurationListService {
             //temp till further requirments 
             List<Long> ncList = itemDAO.getNc(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
             tempChart.setNcCount(ncList.size());
+            tempChart.setClassName("default");
+            if(ncList.size() > 0){
+                tempChart.setClassName("hasNc");
+            }
             List<Long> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
             tempChart.setIpCount(ipList.size());
             List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
@@ -1135,6 +1139,10 @@ public class TraceableConfigurationListService {
         //temp till further requirements 
         List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
         responseChart.setNcCount(ncList.size());
+        responseChart.setClassName("default");
+        if(ncList.size() > 0){
+           responseChart.setClassName("hasNc"); 
+        }
         List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
         responseChart.setIpCount(ipList.size());
         List<Long> riList = itemDAO.getRi(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
