@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import tcMassDataEntryComponent from './tcMassDataEntry.component';
 import tcMassDataEntryService from './tcMassDataEntry.svc';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let tcMassDataEntry = angular.module( 'tcMassDataEntry', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'tipqacomponent'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
