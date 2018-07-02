@@ -336,7 +336,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
                 this.BOMPartRevRowSelectedData = e.component.getSelectedRowsData( 0 )[0];
-                if(this.multipleTCBom){
+                if ( this.multipleTCBom ) {
                     this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
                 }
             }
@@ -344,11 +344,10 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.BOMPartRevRowSelectedData = e.data;
-            if(this.multipleTCBom){
+            if ( this.multipleTCBom ) {
                 this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
             }
-            
-        }
+        };
         return gridConfig;
     }
 
@@ -1559,11 +1558,11 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         } );
     }
 
-    retrivePartRev(){
+    retrivePartRev () {
         let params = {
-            "loginId": this.userData.loginId,
-            "workOrder": this.workOrderData.workOrder,
-            "partNumber": this.workOrderData.partNumber,
+            "loginId":      this.userData.loginId,
+            "workOrder":    this.workOrderData.workOrder,
+            "partNumber":   this.workOrderData.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.workOrderData.partRevision
 
@@ -1590,20 +1589,20 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         });
     }
 
-    noTcBomModalResponseYes(){
+    noTcBomModalResponseYes () {
         this.onlyCreateSNUpper = true;
     }
 
-    noTcBomWarningResponse(){
+    noTcBomWarningResponse () {
         angular.element( '#noTcBomWarningMessYesNo' ).modal( 'hide' );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
     }
 
-    singleTcBomWarningResponse(){
+    singleTcBomWarningResponse () {
         angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'hide' );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
     }
-    
+
     getUserPreference () {
         let params = {
             "loginId": this.userData.loginId,
