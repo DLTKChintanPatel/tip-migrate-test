@@ -20,6 +20,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
@@ -499,6 +501,22 @@ public class TraceableConfigurationController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/tc/getTraceableBOMLower", method = RequestMethod.PUT)
+    public TcBOMLowerResponseDTO getTraceableBOM(@RequestBody TcBOMLowerRequestDTO request) throws Exception {
+        TcBOMLowerResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableBOMLower(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TcBOMLowerResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     
     @RequestMapping(value = "/tc/create", method = RequestMethod.PUT)
     public TcCreateResponseDTO traceableConfigurationCreate(@RequestBody TcCreateRequestDTO request) throws Exception {
