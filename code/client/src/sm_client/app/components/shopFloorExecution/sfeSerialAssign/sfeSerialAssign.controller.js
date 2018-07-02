@@ -761,7 +761,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign );
 
-        this.canAutoAssign = ( canEditPart && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
+        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
         this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.partIsOnHold );
     }
 
@@ -977,8 +977,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     assignPhantomPart () {
-        // ToDO: For phantom parts we need to check BOM to figure out the Phantom Qty Per Assy
-        //  WR-III-35482-0004.08+
 
         if ( this.validatingPhantomPart ) {
             this.validatingPhantomPart = false;
@@ -988,6 +986,26 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.setCurrentSerialPattern();
             this.enableDisableFields();
             this.setPartHold();
+
+            // For phantom parts we need to check BOM to figure out the Phantom Qty Per Assy WR-III-35482-0004.08 - 0004.10
+            let self = this;
+            let params = {
+                "workOrder":    this.workOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "llPartNumber": this.itemMaster.partNumber,
+                "ulPartNumber": this.origWoPartNumber
+            };
+            this.sfeSerialAssignService.getTraceableBOMLower( params ).then ( ( data ) => {
+                if ( data.message ) {
+                    self.warningMessage = data.message;
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else {
+                    if ( data.snBOMLowerList != null && data.snBOMLowerList.length == 1 ) {
+                        self.headerData.phantomQty = data.snBOMLowerList[0].llQuantity;
+        }
+    }
+            } );
+
         }
     }
 
@@ -1232,8 +1250,23 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && !( this.itemMaster.allowSnSpecialChars == 'T' ) ) {
             // check against forbidden characters
             let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
-            if ( regExp.test( this.rangePattern ) || regExp.test( this.rangeStart ) || regExp.test( this.rangeEnd ) ) {
+            if ( regExp.test( this.rangePattern ) ) {
                 let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                this.focusId = "ARM_SnPattern";
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                return;
+            }
+            if ( regExp.test( this.rangeStart ) ) {
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
+                this.focusId = "ARM_StartSn";
+                angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                return;
+        }
+            if ( regExp.test( this.rangeEnd ) ) {
+                let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                this.focusId = "ARM_EndSn";
                 this.warningMessage = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                 angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 return;
@@ -1253,6 +1286,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         };
 
         this.dataService.getSerialNumberRange( params ).then( data => {
+            $log.info( "getSerialNumberRange: ", data );
             if ( data.data.message ) {
                 self.invalidSerialRange = true;
                 switch ( data.data.messageCode ) {
@@ -1447,7 +1481,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     autoOpenCreateConfig ( selectedRows ) {
-        debugger;
         if ( this.snSetup && this.snSetup.autoCreateConfiguration === 'T' && this.isConfigurationRequired() && this.workOrderType && this.workOrderType.suppressAutoCreateTc === 'F' ) {
             this.openCreateConfig( selectedRows );
         }
@@ -1569,11 +1602,11 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         };
         return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( data =>{
             this.configurationPartRev = data.partRev;
-            if ( data.message ) { 
-                    if( data.message == "NO_TC_BOM_FOUND" ){
+            if ( data.message ) {
+                if ( data.message == "NO_TC_BOM_FOUND" ) {
                         this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' ); 
-                    }else if( data.message == "SINGLE_TC_BOM_FOUND" ){
+                    angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                         this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
                         this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev);
                         angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
@@ -1584,9 +1617,11 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     }else{
                         this.warningMessage = data.message;
                         angular.element( '#warningMess' ).modal( 'show' );
-                    }        
             }
-        });
+            }else{
+                this.startCreateConfig();
+    }
+        } );
     }
 
     noTcBomModalResponseYes () {
