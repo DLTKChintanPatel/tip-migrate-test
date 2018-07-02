@@ -117,15 +117,9 @@ public class SerialNumberRangeService {
             if ( specialPat != null ) {
                 List<String> res = checkSpecialCharacters( specialPat, serials );
                 if ( !res.isEmpty() ) {
-                    for ( String s : serials ) {
-                        if ( res.contains( s ) ) {
-                            serials.remove( s );
-                        }
+                    for ( String s : res ) {
+                        serials.remove( s );
                     }
-//                    isSuccessful = false;
-//                    messageCode = 6;
-//                    errMessage = "INVALID_SN_CHARS";
-//                    messageText = res.toString();
                 }
             }
 
@@ -197,7 +191,7 @@ public class SerialNumberRangeService {
             serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), false );
 
             String lastSn = serials.get( serials.size() - 1 );
-            if ( serials.size() != quantity || !lastSn.equals( endingSn ) ) {
+            if ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) {
                 serials.clear();
                 isSuccessful = false;
                 messageCode = 1;

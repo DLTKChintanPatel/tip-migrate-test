@@ -882,7 +882,8 @@ public class ShopFloorDAO extends BaseDAO {
         List<SfeWitnessTrans> sfeWitnessTransList = cr.list();
         return sfeWitnessTransList;
     }
-    public List<SfeWitnessTrans> getActiveWitnessOpStepTransList(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub){
+
+    public List<SfeWitnessTrans> getOpStepWitnessTransList(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SfeWitnessTrans.class );
         cr.add( Restrictions.eq("workOrder", workOrder));

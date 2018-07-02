@@ -1173,7 +1173,7 @@ public class ItemDAO extends BaseDAO {
         return snBomUpper;
     }
     
-    public List<SnBomLower> getsnBomLower(String businessUnit, Long llUlsn, BigDecimal ulRev) {
+    public List<SnBomLower> getsnBomLowerList(String businessUnit, Long llUlsn, BigDecimal ulRev) {
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(SnBomLower.class);
@@ -1182,6 +1182,22 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulRev", ulRev));
 
         return (List<SnBomLower>)  cr.list();
+    }
+
+    public List<SnBomLower> getsnBomLower(String ulPartNumber, String llPartNumber, String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        List<SnBomLower> result = new ArrayList<>();
+        SnBomUpper snBomUpper = getsnBomUpperLevel(ulPartNumber, workOrder, businessUnit);        
+        if (!isNull(snBomUpper)) {
+            Criteria cr = session.createCriteria(SnBomLower.class);
+            cr.add(Restrictions.eq("llUlsn", snBomUpper.getUlsn()));
+            cr.add(Restrictions.eq("ulRev", snBomUpper.getUlRev()));
+            cr.add(Restrictions.eq("llPartNumber", llPartNumber));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            result = (List<SnBomLower>) cr.list();
+        }
+        
+        return result;
     }
     
     public void insertSnUpperLevel(SnUpperLevel snUpperLevel) throws Exception  {

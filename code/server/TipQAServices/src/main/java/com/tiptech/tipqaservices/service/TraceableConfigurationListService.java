@@ -42,6 +42,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
@@ -380,6 +382,14 @@ public class TraceableConfigurationListService {
        return response;
     }
     
+    public TcBOMLowerResponseDTO getTraceableBOMLower(TcBOMLowerRequestDTO request){
+        TcBOMLowerResponseDTO response = new TcBOMLowerResponseDTO();
+        List<SnBomLower> snBomLowerList = itemDAO.getsnBomLower(request.getUlPartNumber(), request.getLlPartNumber(), request.getWorkOrder(), request.getBusinessUnit());    
+        response.setSnBOMLowerList(snBomLowerList);
+        
+       return response;
+    }
+    
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList( requestDTO.getBusinessUnit() );
@@ -411,7 +421,7 @@ public class TraceableConfigurationListService {
                 return responseDTO;
                 }
             if(bomUpperLevel != null){
-                bomLowerList = itemDAO.getsnBomLower(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
+                bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
             }
         }        
         if(!serialNumberList.isEmpty()){
@@ -435,12 +445,13 @@ public class TraceableConfigurationListService {
                     if(bomLowerList.size() > 0){
                         for(SnBomLower bomLower: bomLowerList ){
                             BeanUtils.copyProperties(snLowerLevel, bomLower);
+                            snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
                             snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                             snLowerLevel.setQaConfirmed("F");
-                            //snLowerLevel.setLlQuantity(bomLowerList.size() * snUpperLevel.getUlQuantity());
+                            snLowerLevel.setTotalQuantity(bomLower.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                             itemDAO.saveSnLowerLevel(snLowerLevel);
                         }  
                     }          
