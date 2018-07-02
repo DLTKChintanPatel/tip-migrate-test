@@ -1309,7 +1309,7 @@ public class ShopFloorService {
         SerialListResponseDTO response = new SerialListResponseDTO();
         List<String> allNotWitnessed = getNotWitnessedSNForOperation(req).getSerialList();
         List<String> notWitnessedAssignedList = new ArrayList<String>();
-        List<String> assignedSerials = req.getSerialNums();       
+        List<String> assignedSerials = req.getSerialNums();
         for(String assigned : assignedSerials){
             boolean notWit = false;
             for(String notWitnessed : allNotWitnessed){
