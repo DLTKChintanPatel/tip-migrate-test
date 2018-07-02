@@ -2464,3 +2464,12 @@ UNCONFIRM_ROW = Unconfirm Row
 NOT_WITNESSED_NONSERIAL_QTY_PREV = The Operation cannot be completed without a Witness for each listed Serial Number (%1) as required for the Operation.
 WARRING_ENTER_VALID_OPERATION_CODE= Please enter a valid Operation Code before continuing.
 SOFT_OPERATION_CODE_YES_NO = The Operation Code entered is not valid. Do you wish to continue? 
+QA_NOT_CONFIRMED = One or more rows have not been QA Confirmed.
+DESIGN_AND_BUILD_REV_MISMATCH = One or more Lower Level records (%1%) have revision differences between the Design and Build Revisions that have not been marked as being allowed.
+ONE_OR_MORE_LL_TC_IS_NOT_COMPLETED = One or more Lower Level Traceable Configurations records (%1%) are not marked as being completed. Do you wish to continue?
+TC_REQUIRED_ASSOCIATED_FIELD = The Traceability Method being used (%1%) requires the associated field to be populated. Do you wish to continue?
+TC_LL_TC_NOT_COMPLETED = One or more Lower Level Traceable Configurations records (%1%) are not marked as being completed.
+TC_SOFTWARE_NAME_AND_VERSION_REQUIRED = Software Name and Version entry is required for one or more Lower Level Part Numbers (%1%) that have not been entered. 
+EXCLUDE_NONCONFORMANCE = Exclude Nonconformance 
+INCLUDE_NONCONFORMANCE = Include Nonconformance
+

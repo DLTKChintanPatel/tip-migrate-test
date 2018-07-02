@@ -44,6 +44,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
+import com.tiptech.tipqaservices.dto.TcCheckUlValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.TcGetLowerAuditRequestDTO;
@@ -66,6 +68,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.traceableConfigurationCompleteRequestDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 
 import java.lang.reflect.InvocationTargetException;
@@ -1244,6 +1247,82 @@ public class TraceableConfigurationListService {
             response.setLowerConfigurationList(lowerLevelConfiguration);
         }
        
+        return response;
+    }
+    
+    public TcCheckUlValidationResponseDTO checkUlValidation(TcCheckUlValidationRequestDTO req){
+        TcCheckUlValidationResponseDTO response = new TcCheckUlValidationResponseDTO();
+        List<String> records = new ArrayList<>();
+        Boolean lowerLevelCompleted = true;
+        
+        List<String> businessUnits = null;
+        if (!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
+            businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        }
+        
+        SnUpperLevel upperRec = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());   
+        List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(upperRec.getBusinessUnit(),upperRec.getUlsn(),upperRec.getUlRev(),businessUnits);
+        
+        //checking lower level upperlevel and if config is complete 
+        for(LowerLevelResponseDTO lowerList1 : lowerList){
+            boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
+            SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
+            if(upperLevel != null && upperLevel.getIsConfigComplete().equals("F")){
+                lowerLevelCompleted = false;
+                records.add(upperLevel.getUlPartNumber());
+            }
+        }
+        
+        response.setLowerLevelCompleted(lowerLevelCompleted);
+        response.setRecords(records);
+        return response;
+    }
+    
+    public TcGetResponseDTO traceableConfigurationComplete(traceableConfigurationCompleteRequestDTO req) throws Exception{
+        
+        Date now = dateUtils.getCurrentDBDate();
+        
+       
+        SnUpperLevel upperLevel = req.getSnUpperLevel();
+        
+        String busUnit = req.getBusinessUnit();
+        if ( StringUtils.isEmpty( busUnit ) ) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList( busUnit );
+        
+        //set old UL to inactive
+        SnUpperLevelDTO orgUpperLevelDTO = traceableConfigurationListDAO.getTraceableConfigurationByUlsn(upperLevel.getUlsn(), upperLevel.getBusinessUnit(), businessUnits);
+        SnUpperLevel orgUpperLevel = new SnUpperLevel();
+        BeanUtils.copyProperties(orgUpperLevel, orgUpperLevelDTO);
+        orgUpperLevel.setRStatus("I");
+        itemDAO.updateSnUpperLevel(orgUpperLevel);
+        
+        //insert new UL
+        upperLevel.setDateModified(now);
+        upperLevel.setUlRev((upperLevel.getUlRev().add(new BigDecimal(1))));
+        upperLevel.setIsConfigComplete("T");
+        itemDAO.insertSnUpperLevel(upperLevel);
+        
+        //insert new llRecords
+        List<LowerLevelResponseDTO> lowerLevelDTO = itemDAO.getSnLowerLevel(orgUpperLevel.getBusinessUnit(), orgUpperLevel.getUlsn(), orgUpperLevel.getUlRev(), businessUnits);
+        for(LowerLevelResponseDTO lowerLevel1: lowerLevelDTO){
+            SnLowerLevel lowerRecord = new SnLowerLevel();
+            BeanUtils.copyProperties(lowerRecord, lowerLevel1);
+            lowerRecord.setUlRev(upperLevel.getUlRev());
+            lowerRecord.setSnLowerLevelPk(0);
+            itemDAO.insertSnLowerLevel(lowerRecord);
+        }
+        
+        //return new tc
+        TcGetRequestDTO getReq = new TcGetRequestDTO();
+        getReq.setUlsn(upperLevel.getUlsn());
+        getReq.setSerialNumber(upperLevel.getUlSerialNumber());
+        getReq.setPartNumber(upperLevel.getUlPartNumber());
+        getReq.setBusinessUnit(upperLevel.getBusinessUnit());
+        TcGetResponseDTO response = getTraceableConfiguration(getReq);
+        
         return response;
     }
 
