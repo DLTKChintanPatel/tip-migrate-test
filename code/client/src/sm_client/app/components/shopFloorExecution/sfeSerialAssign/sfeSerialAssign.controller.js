@@ -761,7 +761,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign );
 
-        this.canAutoAssign = ( canEditPart && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
+        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
         this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.partIsOnHold );
     }
 
@@ -977,8 +977,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
     }
 
     assignPhantomPart () {
-        // ToDO: For phantom parts we need to check BOM to figure out the Phantom Qty Per Assy
-        //  WR-III-35482-0004.08+
 
         if ( this.validatingPhantomPart ) {
             this.validatingPhantomPart = false;
@@ -988,6 +986,26 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.setCurrentSerialPattern();
             this.enableDisableFields();
             this.setPartHold();
+
+            // For phantom parts we need to check BOM to figure out the Phantom Qty Per Assy WR-III-35482-0004.08 - 0004.10
+            let self = this;
+            let params = {
+                "workOrder":    this.workOrderData.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "llPartNumber": this.itemMaster.partNumber,
+                "ulPartNumber": this.origWoPartNumber
+            };
+            this.sfeSerialAssignService.getTraceableBOMLower( params ).then ( ( data ) => {
+                if ( data.message ) {
+                    self.warningMessage = data.message;
+                    angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
+                } else {
+                    if ( data.snBOMLowerList != null && data.snBOMLowerList.length == 1 ) {
+                        self.headerData.phantomQty = data.snBOMLowerList[0].llQuantity;
+                    }
+                }
+            } );
+
         }
     }
 
@@ -1597,7 +1615,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                } else {
+                    }else{
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
