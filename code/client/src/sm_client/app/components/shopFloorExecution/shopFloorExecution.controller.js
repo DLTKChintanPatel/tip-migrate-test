@@ -2704,8 +2704,8 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customDataCaptureView[i].isReadOnly = false;
                         this.customDataCaptureView[i].isVisible = true;
                         this.customDataCaptureView[i].canDelete = false;
-                        this.customDataCaptureView[0].startStampClickEventName = 'startStampClickEvent';
-                        this.customDataCaptureView[0].stopStampClickEventName = 'stopStampClickEvent';
+                        this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
+                        this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
                         this.customDataCaptureView[i].dataSourceName = 'customElementData';
                         this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
                         this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk+'v2';
