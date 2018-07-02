@@ -530,7 +530,7 @@ public class ShopFloorController {
         return response;
     }
     
-    @RequestMapping(value = "sf/OperationNotWitnessedAssignedSNList", method = RequestMethod.PUT)//assigned is for clocked on
+    @RequestMapping(value = "sf/OperationNotWitnessedAssignedSNList", method = RequestMethod.PUT)//
     public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(@RequestBody SFEWitnessTransRequestDTO req){
         SerialListResponseDTO response = new SerialListResponseDTO();
         try {

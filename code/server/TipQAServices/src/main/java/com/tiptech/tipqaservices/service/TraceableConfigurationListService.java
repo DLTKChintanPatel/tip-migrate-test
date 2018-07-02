@@ -42,6 +42,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.TcBOMLowerRequestDTO;
+import com.tiptech.tipqaservices.dto.TcBOMLowerResponseDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperRequestDTO;
 import com.tiptech.tipqaservices.dto.TcBOMUpperResponseDTO;
 import com.tiptech.tipqaservices.dto.TcCheckUlValidationRequestDTO;
@@ -385,6 +387,14 @@ public class TraceableConfigurationListService {
        return response;
     }
     
+    public TcBOMLowerResponseDTO getTraceableBOMLower(TcBOMLowerRequestDTO request){
+        TcBOMLowerResponseDTO response = new TcBOMLowerResponseDTO();
+        List<SnBomLower> snBomLowerList = itemDAO.getsnBomLower(request.getUlPartNumber(), request.getLlPartNumber(), request.getWorkOrder(), request.getBusinessUnit());    
+        response.setSnBOMLowerList(snBomLowerList);
+        
+       return response;
+    }
+    
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList( requestDTO.getBusinessUnit() );
@@ -418,7 +428,7 @@ public class TraceableConfigurationListService {
                 return responseDTO;
                 }
             if(bomUpperLevel != null){
-                bomLowerList = itemDAO.getsnBomLower(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
+                bomLowerList = itemDAO.getsnBomLowerList(requestDTO.getBusinessUnit(), bomUpperLevel.getUlsn(), bomUpperLevel.getUlRev());
             }
         }        
         if(!serialNumberList.isEmpty()){
@@ -1101,6 +1111,10 @@ public class TraceableConfigurationListService {
             //temp till further requirments 
             List<Long> ncList = itemDAO.getNc(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
             tempChart.setNcCount(ncList.size());
+            tempChart.setClassName("default");
+            if(ncList.size() > 0){
+                tempChart.setClassName("hasNc");
+            }
             List<Long> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
             tempChart.setIpCount(ipList.size());
             List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
@@ -1137,6 +1151,10 @@ public class TraceableConfigurationListService {
         //temp till further requirements 
         List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
         responseChart.setNcCount(ncList.size());
+        responseChart.setClassName("default");
+        if(ncList.size() > 0){
+           responseChart.setClassName("hasNc"); 
+        }
         List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
         responseChart.setIpCount(ipList.size());
         List<Long> riList = itemDAO.getRi(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
