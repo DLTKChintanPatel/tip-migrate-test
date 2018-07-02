@@ -140,8 +140,17 @@ class ipInspectResultService {
         return [
             {
                 "alignment": "center",
-                "dataField": 'a', //
-                "caption":   lang.CONFIGURATION_CREATED
+                "dataField": 'configCreated', //
+                "caption":   lang.CONFIGURATION_CREATED,
+                "dataType":  'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment": "center",
@@ -303,6 +312,11 @@ class ipInspectResultService {
         ];
         return columns;
     }
+
+    createTc ( params ) {
+        return this.dataService.createTc( params ).then ( data => data.data );
+    }
+    
     static factory(dataService, $q) {
         return new ipInspectResultService(dataService, $q);
     }

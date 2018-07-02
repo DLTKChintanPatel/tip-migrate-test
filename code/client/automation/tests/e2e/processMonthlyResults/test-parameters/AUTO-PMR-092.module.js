@@ -2,6 +2,10 @@
 var testId = 'AUTO-PMR-092';
 var dataSet = 'PMR001';
 var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
+var receivingDelivery = require('../../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
+var tipGrid = require('../../../../page-objects/TipGrid.js');
+
 try {
     var data = require(datapath + dataSet + '.module.js');
     module.exports = {
@@ -11,14 +15,14 @@ try {
         dataSet: dataSet,
         input: data.input,
         requirements: ['SM-REQ-306'],
-        expected: {
-            processMonthlyResults: {
-                tabs: {
-                    receivingDelivery: {
-                        custom: "autopmr092();"
-                    }
-                }
-            }
+        runTest: function() {
+            this.testFunction();
+        },
+        testFunction: function() {
+            processMonthlyResults.receivingDeliveryTab.click();
+            receivingDelivery.receivedPiecesField.getAttribute('value').then(function(value) {
+                tipGrid.sumColumn(receivingDelivery.receivingDeliveryGrid,"Lot Quantity",value);
+            });
         }
     }
 } catch(e) {

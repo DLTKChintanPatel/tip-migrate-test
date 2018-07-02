@@ -2766,12 +2766,28 @@ class DataService {
         return this.doPut( 'tc/get', params );
     }
 
+    filterTraceableConfiguration ( params ) {
+        return this.doPut( 'tc/filter', params );
+    }
+
+    getDrillUpTraceableConfig( params ){
+        return this.doPut('tc/drillup', params);
+    }
+
     createTc ( params ) {
         return this.doPut( 'tc/create', params );
     }
 
+    getTraceableBOMUpper( params ){
+        return this.doPut( 'tc/getTraceableBOMUpper', params );
+    }
+
     getTcLowerAudit ( params ) {
         return this.doPut( 'tc/getLowerAudit', params );
+    }
+
+    getConfigurationPartRev( params ){
+        return this.doPut( 'tc/getConfigurationPartRev', params );
     }
 
     // Opearation Code Maintenance

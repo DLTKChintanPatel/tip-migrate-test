@@ -10,6 +10,10 @@ class tcDetailService {
         return this.dataService.getTraceableConfig( params ).then( result => result.data );
     }
 
+    getDrillUpTraceableConfig( params ) {
+        return this.dataService.getDrillUpTraceableConfig( params ).then( result => result.data);
+    }
+
     getTcLowerAudit ( params ) {
         return this.dataService.getTcLowerAudit( params ).then( result => result.data );
     }
@@ -476,6 +480,181 @@ class tcDetailService {
 
         ];
         return columns;
+    }
+
+    getTccTop () {
+        let tccTopView = [
+            {
+                "id":               "operationCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "OPERATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "operationCode",
+                "ngClickEventName": "openOperationFind"
+            },
+            {
+                "id":               "tccWorkOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openTccWorkOrderFind",
+            },
+            {
+                "id":               "tccPartNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       true,
+                "isRequired":       true,
+                "drawRedBorder":    false,
+                "dataSourceName":   "tccData",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openTccPartFind"
+            },
+            {
+                "id":             "tccPartRevision",
+                "elementType":    "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     true,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "partRevision"
+            },
+            {
+                "id":             "tccSerialNumber",
+                "elementType":    "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible":      false,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "serialNumber"
+            }
+        ];
+        return tccTopView;
+    }
+
+    getTccMiddle () {
+        let tccMiddleView = [
+            {
+                "id":             "tccQuantity",
+                "elementType":    "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "quantity"
+            },
+            {
+                "id":             "tccLotCode",
+                "elementType":    "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "lotCode"
+            },
+            {
+                "id":             "tccDateCode",
+                "elementType":    "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "dateCode"
+            },
+            {
+                "id":             "tccHeatCode",
+                "elementType":    "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "heatCode"
+            },
+            {
+                "id":             "tccTraceCode",
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "traceCode"
+            },
+            {
+                "id":             "tccReceiverNum",
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "receiverNum"
+            }
+        ];
+        return tccMiddleView;
+    }
+
+    getTccBottom () {
+        let tccBottomView = [
+            {
+                "id":             "useTraceBom",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_TRACE_BOM",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "useTraceBom"
+            },
+            {
+                "id":             "usePickList",
+                "elementType":    "uicheckbox",
+                "displayLabelID": "USE_WO_PICK_LIST",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "usePickList"
+            },
+            {
+                "id":             "ulComments",
+                "elementType":    "textarea",
+                "displayLabelID": "UPPER_LEVEL_COMMENTS",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "tccData",
+                "bindValue":      "ulComments"
+            }
+        ];
+        return tccBottomView;
     }
 
     static factory ( dataService ) {

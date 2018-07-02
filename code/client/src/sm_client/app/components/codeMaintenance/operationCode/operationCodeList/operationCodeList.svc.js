@@ -219,6 +219,16 @@ class OperationCodeListService
                 //     return cellvalue;
                 // },
             },
+            {
+                alignment: 'center',
+                dataField: 'reqSfeWitness',
+                caption: lang.SFE_OP_WITNESS_REQUIRED,
+                dataType: 'string',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.reqSfeWitness ? data.reqSfeWitness : 'N');
+                    return cellvalue;
+                },
+            }
         ];
         return columns;
     }

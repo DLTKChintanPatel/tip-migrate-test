@@ -10,6 +10,7 @@ class TraceableConfigurationDomain {
         this.fullView = false;
         this.showTraceCodes = true;
         this.partNumberList = [];
+        this.partList = [];
         this.snUpperLevel = {};
     }
 
