@@ -266,7 +266,7 @@ class ShopFloorExecutionController extends ComponentController {
     qeQueryBegin () {
         $log.info( "qeQueryBegin" );
         this.setQuickQueryEntry( true );
-        this.QEValue = this.QEValue.trim();
+        this.QEValue = this.QEValue.toUpperCase().trim();
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
         this.domain.originalOperationGridData = [];
@@ -2230,7 +2230,8 @@ class ShopFloorExecutionController extends ComponentController {
                 this.warningMessage = message;
                 angular.element( "#baseWitnessWarnModal" ).modal("show");
             }else if(data.data.serialList.length > 0){
-                for(var serialNum in serialList){
+                let a = data.data.serialList;
+                for(var serialNum in data.data.serialList){
                     this.notWitnessWarnList += serialNum + "\n";
                 }
                 if(this.domain.currentOperationInfo.operation.reqSfeOpWitness == 'M'){
