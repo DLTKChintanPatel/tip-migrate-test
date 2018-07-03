@@ -1597,8 +1597,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             "workOrder":    this.workOrderData.workOrder,
             "partNumber":   this.workOrderData.partNumber,
             "businessUnit": this.userData.businessUnit,
-            "partRevision": this.workOrderData.partRevision
-
+            "partRevision": this.workOrderData.partRevision,
+            "itemType":     this.itemMaster.itemType
         };
         return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( data =>{
             this.configurationPartRev = data.partRev;
