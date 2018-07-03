@@ -90,7 +90,7 @@ class NcListController extends NonConformanceController {
                 }, {
                     alignment: 'center',
                     dataField: 'ncQtyNc',
-                    caption: 'Quantity'
+                    caption: 'Total NC Quantity'
                 }, {                    
                     alignment: 'center',
                     dataField: 'stepOrder',
