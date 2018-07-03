@@ -33,22 +33,22 @@ class OperationCodeQueryController extends OperationCodeController {
         };
         this.reqSfeWitnessList =['','N','M','P'];
         this.launchExternalType = "";
-        this.activeRecords = "A";
-        this.appliesToIp ="T";
-        this.appliesToNc = "F";
-        this.appliesToRouting = "T";
-        this.appliesToSpc = "F";
-        this.useAsDevhistRec = "F";
-        this.opControlFromHost = "F";
-        this.opControlInspection = "F";
-        this.opControlManufacturing = "T";
-        this.opControlOsp = "F";
-        this.reworkStep = "F";
+        this.activeRecords = true;
+        this.appliesToIp = undefined;
+        this.appliesToNc = undefined;
+        this.appliesToRouting = undefined;
+        this.appliesToSpc = undefined;
+        this.useAsDevhistRec = undefined;
+        this.opControlFromHost = undefined;
+        this.opControlInspection = undefined;
+        this.opControlManufacturing = undefined;
+        this.opControlOsp = undefined;
+        this.reworkStep = undefined;
 
         this.operationCode = "";
         this.operationDesc = "";
         this.routeCode = "";
-        this.useForFaiProcessing = "T";
+        this.useForFaiProcessing = undefined;
 
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
@@ -58,21 +58,21 @@ class OperationCodeQueryController extends OperationCodeController {
         let params ={
             operationCode: this.operationCode? this.operationCode.toUpperCase() : "",
             operationDesc: this.operationDesc,
-            rStatus: this.activeRecords,
-            appliesToIp: this.appliesToIp,
-            appliesToRouting: this.appliesToRouting,
-            appliesToNc: this.appliesToNc,
-            appliesToSpc: this.appliesToSpc,
+            rStatus: this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
+            appliesToIp: this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
+            appliesToRouting: this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
+            appliesToNc: this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
+            appliesToSpc: this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
             businessUnit: this.userData.businessUnit,
-            useAsDevhistRec: this.useAsDevhistRec,
+            useAsDevhistRec: this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
             routeCode: this.routeCode,
             launchExternalType: this.launchExternalType,
-            opControlFromHost: this.opControlFromHost,
-            opControlInspection: this.opControlInspection,
-            opControlManufacturing: this.opControlManufacturing,
-            opControlOsp: this.opControlOsp,
-            reworkStep: this.reworkStep,
-            useForFaiProcessing: this.useForFaiProcessing,
+            opControlFromHost: this.opControlFromHost == true ? 'T' : (this.opControlFromHost == false ? 'F' : this.opControlFromHost),
+            opControlInspection: this.opControlInspection == true ? 'T' : (this.opControlInspection == false ? 'F' : this.opControlInspection),
+            opControlManufacturing: this.opControlManufacturing == true ? 'T' : (this.opControlManufacturing == false ? 'F' : this.opControlManufacturing),
+            opControlOsp: this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
+            reworkStep: this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
+            useForFaiProcessing: this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
             reqSfeWitness: this.reqSfeWitness
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
