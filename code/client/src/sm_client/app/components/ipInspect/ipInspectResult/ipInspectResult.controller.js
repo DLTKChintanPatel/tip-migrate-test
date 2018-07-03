@@ -49,6 +49,7 @@ class IpInspectResultController extends IpInspectController {
         this.getTotalNcQtyForLinkedNC();
         this.getSnSetup();
         this.getPwadmin();
+        this.initGrids();
         this.ncExists = false;
         this.serialList = [];
         this.failedCriteria = [];
@@ -83,6 +84,12 @@ class IpInspectResultController extends IpInspectController {
         $scope.$on( 'IP_RECORD_SAVE', function () {
             this.checkClockOff();
         } );
+    }
+
+    initGrids () {
+        this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
+        this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
     }
 
     activate () {
@@ -228,6 +235,46 @@ class IpInspectResultController extends IpInspectController {
             self.canCreateConfig = self.canCreateConfiguration( selectedRows.selectedRowsData );
         };
 
+        return gridConfig;
+    }
+
+    getBomPartRevisionGrid ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ipInspectResultService.getBomPartRevListColumns( lang );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging.enabled = false;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.BOMPartRevRowSelectedData = e.component.getSelectedRowsData( 0 )[0];
+                if ( this.multipleTCBom ) {
+                    this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.BOMPartRevRowSelectedData = e.data;
+            if ( this.multipleTCBom ) {
+                this.configurationPartRev = this.BOMPartRevRowSelectedData.ulPartRev;
+            }
+        };
         return gridConfig;
     }
 
@@ -685,6 +732,7 @@ class IpInspectResultController extends IpInspectController {
         if ( this.inspectionData.ipTypeObj.alwDtEntOnLot == "T" ) {
             this.lookUpUIElementById.inspectStartDate.isReadOnly = false;
         }
+        this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
     }
 
     AcceptAllTraceable () {
@@ -1929,10 +1977,18 @@ class IpInspectResultController extends IpInspectController {
     }
 
     initCreateConfig ( selectedRows ) {
+
+        //check for Part Revision
+        this.createConfigRowsData  = selectedRows;
+        this.retrivePartRev();
+    }
+
+    startCreateConfig () {
         this.tccData = {};
+        let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.domain.inspectDetails.ipRec.workOrder;
         this.tccData.partNumber = this.domain.inspectDetails.ipRec.partNumber;
-        this.tccData.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : 'N/A';
+        this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
         this.tccData.serialNumberList = [];
         //When only one row is selected
         if ( selectedRows.length == 1 && selectedRows[0].serialNum ) {
@@ -1978,6 +2034,59 @@ class IpInspectResultController extends IpInspectController {
                 self.createConfig();
             }
         } );
+
+    }
+
+    retrivePartRev () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "workOrder":    this.domain.inspectDetails.ipRec.workOrder,
+            "partNumber":   this.domain.inspectDetails.ipRec.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "partRevision": this.domain.inspectDetails.ipRec.partRevision
+
+        };
+        return this.ipInspectResultService.getConfigurationPartRev( params ).then( data =>{
+            this.configurationPartRev = data.partRev;
+            if ( data.message ) { 
+                    if( data.message == "NO_TC_BOM_FOUND" ){
+                        this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' ); 
+                    }else if( data.message == "SINGLE_TC_BOM_FOUND" ){
+                        this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                        this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev);
+                        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
+                    }else if( data.message == "MULTIPLE_TC_BOM_FOUND" ){
+                        this.snBOMUpperList = data.snBOMUpperList;
+                        this.multipleTCBom = true;
+                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    }else{
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    }        
+            } else {
+                this.startCreateConfig();
+            }
+        });
+    }
+
+    noTcBomModalResponseYes () {
+        this.onlyCreateSNUpper = true;
+        this.startCreateConfig();
+    }
+
+    noTcBomWarningResponse () {
+        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'hide' );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    singleTcBomWarningResponse () {
+        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'hide' );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    singleTcBomModalResponseYes(){
+        this.startCreateConfig();
     }
 
     getUserPreference () {
@@ -2017,6 +2126,32 @@ class IpInspectResultController extends IpInspectController {
         angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'hide' );
     }
 
+    createTCConfig () {
+        if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
+            let params = {
+                "workOrder":    this.tccData.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "partNumber":   this.tccData.partNumber
+            };
+            this.ipInspectResultService.getTraceableBOMUpper( params ).then ( ( data ) => {
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    if ( data.snBOMUpperList.length > 0 ) {
+                        this.snBOMUpperList = data.snBOMUpperList;
+                        this.bomPartRevExits = true;
+                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                    } else {
+                        this.createConfig();
+                    }
+                }
+            } );
+        } else {
+            this.createConfig();
+        }
+    }
+
     createConfig ( useTraceableBomConfirmed ) {
         $log.info( "createConfig" );
         //Ask user to use traceable config BOM
@@ -2029,7 +2164,13 @@ class IpInspectResultController extends IpInspectController {
         }
         let self = this;
         let params = angular.copy( this.tccData );
+        if ( this.bomPartRevExits ) {
+            params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
+            this.bomPartRevExits = false;
+        }
         params.skipOperationCodeValidation = this.skipOperationCodeValidation ? this.skipOperationCodeValidation : false;
+        params.skipBomUpperLevelValidation = this.skipBomUpperLevelValidation ? this.skipBomUpperLevelValidation : false;
+        params.onlyCreateSNUpper = this.onlyCreateSNUpper ? this.onlyCreateSNUpper : false;
         params.loginId = this.userData.loginId;
         params.businessUnit = this.userData.businessUnit;
         this.ipInspectResultService.createTc( params ).then ( ( data ) => {
@@ -2047,6 +2188,10 @@ class IpInspectResultController extends IpInspectController {
                         self.operationCodeField = true;
                         angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                     }
+                } else if ( data.message == "NO_TRACEABLE_BOM_FOR_PN" ) {
+                    self.validationWarningMessage = self.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    self.NO_TRACEABLE_BOM_FOR_PN = true;
+                    angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "INVALID_SERIAL_NUM" ) {
                     self.failedSerialList = data.invalidSerialList;
                     let serial = null;
@@ -2087,6 +2232,18 @@ class IpInspectResultController extends IpInspectController {
         } );
     }
 
+    
+    cancelPartRevSelect () {
+        angular.element( '#bomPartRevisionModal' ).modal( 'hide' );
+        angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+    }
+
+    partRevFromModal () {
+        if ( this.multipleTCBom ) {
+            this.startCreateConfig();
+        }
+    }
+
     warningResponse () {
         debugger;
         if ( this.operationCodeField ) {
@@ -2117,6 +2274,11 @@ class IpInspectResultController extends IpInspectController {
             this.skipSerialNUmberValidation = false;
             this.serialNumberValidationFailed = false;
         }
+        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+            angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
+            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.Scope.skipBomUpperLevelValidation = false;
+        }
     }
 
     modalResponseYes () {
@@ -2133,6 +2295,11 @@ class IpInspectResultController extends IpInspectController {
             }
             this.tccData.skipSerialNUmberValidation = true;
             this.serialNumberValidationFailed = false;
+        }
+        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+            angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
+            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.Scope.skipBomUpperLevelValidation = true;
         }
     }
 

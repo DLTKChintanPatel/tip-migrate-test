@@ -1002,8 +1002,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 } else {
                     if ( data.snBOMLowerList != null && data.snBOMLowerList.length == 1 ) {
                         self.headerData.phantomQty = data.snBOMLowerList[0].llQuantity;
-                    }
-                }
+        }
+    }
             } );
 
         }
@@ -1263,7 +1263,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 this.focusId = "ARM_StartSn";
                 angular.element( '#sfeSnAssignWarnModel' ).modal( 'show' );
                 return;
-            }
+        }
             if ( regExp.test( this.rangeEnd ) ) {
                 let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
                 this.focusId = "ARM_EndSn";
@@ -1604,23 +1604,23 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.configurationPartRev = data.partRev;
             if ( data.message ) {
                 if ( data.message == "NO_TC_BOM_FOUND" ) {
-                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                        this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
-                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.warningMessage = warningMessage.replace( "%1", this.configurationPartRev );
-                    angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
-                } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
-                    this.snBOMUpperList = data.snBOMUpperList;
-                    this.multipleTCBom = true;
-                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                        this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                        this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev);
+                        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
+                    }else if( data.message == "MULTIPLE_TC_BOM_FOUND" ){
+                        this.snBOMUpperList = data.snBOMUpperList;
+                        this.multipleTCBom = true;
+                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                     }else{
-                    this.warningMessage = data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
-                }
+                        this.warningMessage = data.message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+            }
             }else{
                 this.startCreateConfig();
-            }
+    }
         } );
     }
 
@@ -1781,7 +1781,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             this.Scope.tccData.operationCode = "";
             this.Scope.skipOperationCodeValidation = false;
             this.Scope.operationCodeField = false;
-        } else if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        }
+        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
             this.Scope.skipBomUpperLevelValidation = false;
@@ -1795,7 +1796,8 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             } );
             this.Scope.skipOperationCodeValidation = true;
             this.Scope.operationCodeField = false;
-        } else if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        }
+        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
             this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
             this.Scope.skipBomUpperLevelValidation = true;
