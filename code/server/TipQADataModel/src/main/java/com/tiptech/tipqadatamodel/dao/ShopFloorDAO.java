@@ -113,7 +113,9 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( " FROM G_SERIAL_ASSIGN \n" );
         sb.append( " WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n" );
         sb.append( " AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n" );
-        sb.append( ") WO_SERIAL_COUNT \n" );
+        sb.append( ") WO_SERIAL_COUNT, \n" );
+        sb.append( "G_WORK_ORDERS.WAREHOUSE, \n" );
+        sb.append( "G_ITEM_MASTER.FACTORY_CODE \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
         
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -231,6 +233,8 @@ public class ShopFloorDAO extends BaseDAO {
             if ( item[47] != null ) {
                 dto.setWoSerialCount( ( (Number) item[47] ).longValue() );
             }
+            dto.setWarehouse( (String) item[48] );
+            dto.setFactoryCode( (String) item[49] );
 
             response.add( dto );
         }
