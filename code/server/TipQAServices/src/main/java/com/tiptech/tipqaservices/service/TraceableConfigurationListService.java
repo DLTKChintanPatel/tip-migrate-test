@@ -375,15 +375,17 @@ public class TraceableConfigurationListService {
             for(int i = 0; i< tcTempList.size(); i++){
                 if(phantomPartRev == null) {
                     List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(tcTempList.get(i).getBusinessUnit(),tcTempList.get(i).getUlsn(),tcTempList.get(i).getUlRev(), buList);
-                    for(int j = 0; j< tcTempList.size() && phantomPartRev == null; j++){
-                        if(request.getPartNumber().equals(lowerLevelConfiguration.get(i))) {
-                            phantomPartRev = lowerLevelConfiguration.get(i).getLlDesignRevision();
+                    for(int j = 0; j< lowerLevelConfiguration.size() && phantomPartRev == null; j++){
+                        if(request.getPartNumber().equals(lowerLevelConfiguration.get(j).getLlPartNumber())) {
+                            phantomPartRev = lowerLevelConfiguration.get(j).getLlPartRevision();
                         }
                     }
                 }
             }
             if(phantomPartRev != null){
                 response.setPartRev(phantomPartRev);
+            }else{
+                response.setPartRev("N/A");
             }
         }else{
             //set Part Rev to N/A when no Work Order or Receiver value is populate.
