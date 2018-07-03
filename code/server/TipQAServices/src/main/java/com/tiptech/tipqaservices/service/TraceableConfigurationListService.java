@@ -310,7 +310,7 @@ public class TraceableConfigurationListService {
         UpperLowerPartRevResponseDTO response = new UpperLowerPartRevResponseDTO();
         boolean SnBomUpperHasNA = false;
         SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
-        
+        List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
         //Substitute Value for Part Revision when part revision is not used or is Null
         if(request.getPartRevision() == null){
             request.setPartRevision(snSetup.getSubstPartRev());
@@ -318,9 +318,9 @@ public class TraceableConfigurationListService {
                 request.setPartRevision("N/A");
             }
         }
-        
+        GItemMaster item = itemDAO.getItemMaster( request.getPartNumber(), buList );
         //Check if Work Order is exist; if not then do else
-        if(request.getWorkOrder() != null && !"P".equals(request.getItemType())){
+        if(request.getWorkOrder() != null && !"P".equals(item.getItemType())){
 
             // Get the SN_BOM_UPPER_LEVEL List
             List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());
@@ -369,7 +369,6 @@ public class TraceableConfigurationListService {
             }
         } else if(request.getWorkOrder() != null) {
             //If part is phantom
-            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
             List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), buList, request.getWorkOrder());
             String phantomPartRev = null;
             for(int i = 0; i< tcTempList.size(); i++){
