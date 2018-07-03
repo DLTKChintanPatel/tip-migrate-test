@@ -75,6 +75,11 @@ class TcMassDataEntryController extends TraceableConfigurationController {
             this.tcdomain.externalDomain = null;
         }
 
+        if(this.tcdomain.externalDomain && this.tcdomain.externalDomain.selectedWorkOrderData && this.tcdomain.externalDomain.selectedWorkOrderData.workOrder) {
+            this.snUpperLevelFilter.workOrder = this.tcdomain.externalDomain.selectedWorkOrderData.workOrder;
+            this.oldSnUpperLevelFilter.workOrder = this.tcdomain.externalDomain.selectedWorkOrderData.workOrder;
+        }
+
         this.applyMenuItemAccess();
         this.tcLowerLevelListCanEdit = this.userCanEditLower;
         $log.info( "tcLowerLevelListCanEdit: ", this.tcLowerLevelListCanEdit );
