@@ -1298,7 +1298,7 @@ public class ShopFloorService {
         List<SnTransCurr> transCurrlist = shopFloorDAO.checkSnNextStep(businessUnitList, req.getSerialNumbers(), req.getWorkOrder());
         Set<String> compPriorSerial = new HashSet<>();
         for (SnTransCurr transCurrlist1 : transCurrlist) {
-            if(!transCurrlist1.getNextOperation().equals(req.getOperation())){
+            if (!StringHelper.isNullorEmpty(transCurrlist1.getNextOperation()) && !transCurrlist1.getNextOperation().equals(req.getOperation())){
                 compPriorSerial.add(transCurrlist1.getNextOperation());
             }
         }
