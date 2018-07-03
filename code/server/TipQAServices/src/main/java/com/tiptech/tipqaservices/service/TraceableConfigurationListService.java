@@ -306,7 +306,7 @@ public class TraceableConfigurationListService {
         return traceableConfigurationGetResponseDTO;
     }
     
-    public UpperLowerPartRevResponseDTO getConfigurationPartRev(UpperLowerPartRevRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+    public UpperLowerPartRevResponseDTO getConfigurationPartRev(UpperLowerPartRevRequestDTO request) throws IllegalAccessException, InvocationTargetException, Exception{
         UpperLowerPartRevResponseDTO response = new UpperLowerPartRevResponseDTO();
         boolean SnBomUpperHasNA = false;
         SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
@@ -320,7 +320,7 @@ public class TraceableConfigurationListService {
         }
         
         //Check if Work Order is exist; if not then do else
-        if(request.getWorkOrder() != null){
+        if(request.getWorkOrder() != null && !"P".equals(request.getItemType())){
 
             // Get the SN_BOM_UPPER_LEVEL List
             List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());
@@ -367,7 +367,24 @@ public class TraceableConfigurationListService {
                     response.setPartRev("N/A");
                 }
             }
-        
+        } else if(request.getWorkOrder() != null) {
+            //If part is phantom
+            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+            List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), buList, request.getWorkOrder());
+            String phantomPartRev = null;
+            for(int i = 0; i< tcTempList.size(); i++){
+                if(phantomPartRev == null) {
+                    List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(tcTempList.get(i).getBusinessUnit(),tcTempList.get(i).getUlsn(),tcTempList.get(i).getUlRev(), buList);
+                    for(int j = 0; j< tcTempList.size() && phantomPartRev == null; j++){
+                        if(request.getPartNumber().equals(lowerLevelConfiguration.get(i))) {
+                            phantomPartRev = lowerLevelConfiguration.get(i).getLlDesignRevision();
+                        }
+                    }
+                }
+            }
+            if(phantomPartRev != null){
+                response.setPartRev(phantomPartRev);
+            }
         }else{
             //set Part Rev to N/A when no Work Order or Receiver value is populate.
             response.setPartRev("N/A");

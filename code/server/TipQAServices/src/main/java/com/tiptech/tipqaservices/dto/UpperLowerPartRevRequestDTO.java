@@ -15,6 +15,7 @@ public class UpperLowerPartRevRequestDTO extends BaseRequestDTO{
         private String workOrder;
         private String partNumber;
         private String partRevision;
+        private String itemType;
         private String businessUnit;
         private String loginId;
 
@@ -56,6 +57,14 @@ public class UpperLowerPartRevRequestDTO extends BaseRequestDTO{
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
+    }
+
+    public String getItemType() {
+        return itemType;
+    }
+
+    public void setItemType(String itemType) {
+        this.itemType = itemType;
     }
     
 }
