@@ -1585,8 +1585,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 angular.element( '#warningMessYesNoSerialAssign' ).modal( 'show' );
             } else if ( this.enableDefaultOperationCodeForNewTC ) {
                 this.useDefaultOpCode( true );
-            } else {
-                this.createConfig();
             }
         } );
     }
@@ -1598,7 +1596,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             "partNumber":   this.workOrderData.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.workOrderData.partRevision
-
         };
         return this.sfeSerialAssignService.getConfigurationPartRev( params ).then( data =>{
             this.configurationPartRev = data.partRev;
