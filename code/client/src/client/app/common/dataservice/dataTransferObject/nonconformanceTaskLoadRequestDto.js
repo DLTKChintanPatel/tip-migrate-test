@@ -7,6 +7,7 @@ class NonconformanceTaskLoadRequestDto {
         this.loginId = null;
         this.ncsn = null;
         this.ncLetter = null;
+        this.ncLineNumber - null;
     }
 }
 

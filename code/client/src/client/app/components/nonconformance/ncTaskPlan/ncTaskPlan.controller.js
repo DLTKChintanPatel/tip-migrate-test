@@ -40,6 +40,7 @@ class NcTaskPlanController extends NonConformanceController {
         this.nonconformanceListDto = $stateParams.nonconformanceListDto;
         this.recordIsViewOnly = $stateParams.isViewOnly;   //Parent form indicates we are in a read-only state. e.x. nc close record lock failure. 
         this.ncLetter = $stateParams.ncLetter;
+        this.ncLineNumber = $stateParams.ncLineNumber;
                 
         this.isRowUpdated = false;
         this.currentRowIsReadOnly = false;
@@ -145,7 +146,7 @@ class NcTaskPlanController extends NonConformanceController {
         
     getNCTaskPlan() {
         $log.info('NcTaskPlanController::getNCTaskPlan');
-        this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto, this.ncLetter)
+        this.ncTaskPlanService.getNonconformanceTask(this.nonconformCloseResponseDto, this.ncLetter, this.ncLineNumber)
             .then(nonconformanceTaskLoadResponseDtoData => {
                 this.skillLevels = nonconformanceTaskLoadResponseDtoData.skillLevels;
                 this.gridDataSourceConfiguration = nonconformanceTaskLoadResponseDtoData.taskPlanData;
@@ -203,6 +204,14 @@ class NcTaskPlanController extends NonConformanceController {
                 width: 50,
                 dataType: 'string'
             }, {
+                alignment: 'center',
+                dataField: 'ncLineNumber',
+                caption: 'Line Number',
+                allowEditing: false,
+                cssClass: 'readonly',
+                width: 50,
+                dataType: 'number'
+            },{
                 alignment: 'center',
                 dataField: 'taskCompleteBool',
                 caption: 'Task Complete',

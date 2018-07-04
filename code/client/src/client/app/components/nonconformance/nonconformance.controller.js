@@ -68,14 +68,15 @@ class NonConformanceController extends ComponentController {
             $log.info('navigateToSerialNumbersAssign', data);
             this.$state.go('app.nonconformance.ncserialnumbersassign', { data: data });
         };
-        this.navigateToTaskPlan = (nonconformCloseResponseDto, nonconformanceListDto, isViewOnly, closureComments, originalClosureComments, ncLetter) => {
+        this.navigateToTaskPlan = (nonconformCloseResponseDto, nonconformanceListDto, isViewOnly, closureComments, originalClosureComments, ncLetter, ncLineNumber) => {
             var param = { 
                 nonconformCloseResponseDto: nonconformCloseResponseDto, 
                 nonconformanceListDto: nonconformanceListDto, 
                 isViewOnly: isViewOnly,
                 closureComments: closureComments, 
                 originalClosureComments: originalClosureComments,
-                ncLetter: ncLetter
+                ncLetter: ncLetter,
+                ncLineNumber: ncLineNumber
             };
             
             $log.info('navigateToTaskPlan', param);

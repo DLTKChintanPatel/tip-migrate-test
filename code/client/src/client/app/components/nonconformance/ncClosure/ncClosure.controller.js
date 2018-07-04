@@ -588,7 +588,7 @@ class NcClosureController extends NonConformanceController {
             this.saveNonconformance()
                 .then(isSaved => {
                     if (isSaved) {
-                        this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.domain.nonconformanceListDto, this.recordIsViewOnly, null, null, this.currentLineLetter.ncLetter);
+                        this.navigateToTaskPlan(this.domain.nonconformCloseResponseDto, this.domain.nonconformanceListDto, this.recordIsViewOnly, null, null, this.currentLineLetter.ncLetter, this.currentLineLetter.lineNumber);
                     }
                 });
         };

@@ -24,7 +24,7 @@ class NcTaskPlanService {
         return this.dataService.getMemo(memoRequestDto)
             .then(result => { return result.data });
     }
-    getNonconformanceTask(nonconformCloseResponseDto, ncLetter) {
+    getNonconformanceTask(nonconformCloseResponseDto, ncLetter, ncLineNumber) {
         const request = new NonconformanceTaskLoadRequestDto();
 
         request.businessUnit = this.userData.businessUnit;
@@ -33,6 +33,7 @@ class NcTaskPlanService {
         request.ncsn = nonconformCloseResponseDto.ncsn;
         if (nonconformCloseResponseDto.ncType.consolidateTaskPlan == "F"){
             request.ncLetter = ncLetter;
+            request.ncLineNumber = ncLineNumber;
         }
 
         this.allowEditKeyTaskData = nonconformCloseResponseDto.allowEditKeyTaskData;

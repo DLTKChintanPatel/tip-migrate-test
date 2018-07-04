@@ -25,7 +25,8 @@ let ncTaskPlanModule = angular.module('ncTaskPlan', [
                     isViewOnly: false,
                     closureComments: null, 
                     originalClosureComments: null,
-                    ncLetter: null
+                    ncLetter: null,
+                    ncLineNumber: null
                 }
             });
     })
