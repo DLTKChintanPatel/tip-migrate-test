@@ -14,14 +14,13 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
@@ -45,6 +44,14 @@ import org.springframework.stereotype.Service;
 public class SerialService {
 
     final static Logger logger = LogManager.getLogger( SerialService.class );
+
+    final static String GS = "~d029";  // "\035"
+    final static String RS = "~d030";  // "\036"
+    final static String EOT = "~d004"; // "\004"
+    final static String START = "[)>";
+    final static String TYPE = "06";
+    final static String PARTDI = "1P";
+    final static String SERIALDI = "S";
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -250,5 +257,63 @@ public class SerialService {
         } else {
             return null;
         }
+    }
+
+    public UidDTO buildUid ( String agencyCode, String enterpriseId, String partNumber, String serialNumber ) {
+        UidDTO response = new UidDTO();
+
+        String entDI;
+        switch ( agencyCode ) {
+            case "D":
+                entDI = "17V";
+                break;
+            case "UN":
+                entDI = "12V";
+                break;
+            case "LD":
+                entDI = "7L";
+                break;
+            default:
+                return response;
+        }
+
+        StringBuffer storedUid = new StringBuffer();
+        StringBuffer rawUid = new StringBuffer();
+        StringBuffer concatUid = new StringBuffer();
+
+        storedUid.append( START );
+        storedUid.append( TYPE );
+        storedUid.append( entDI );
+        storedUid.append(enterpriseId );
+        storedUid.append( PARTDI );
+        storedUid.append( partNumber );
+        storedUid.append( SERIALDI );
+        storedUid.append( serialNumber );
+
+        rawUid.append( START );
+        rawUid.append( RS );
+        rawUid.append( TYPE );
+        rawUid.append( GS );
+        rawUid.append( entDI );
+        rawUid.append(enterpriseId );
+        rawUid.append( GS );
+        rawUid.append( PARTDI );
+        rawUid.append( partNumber );
+        rawUid.append( GS );
+        rawUid.append( SERIALDI );
+        rawUid.append( serialNumber );
+        rawUid.append( RS );
+        rawUid.append( EOT );
+
+        concatUid.append(agencyCode );
+        concatUid.append(enterpriseId );
+        concatUid.append( partNumber );
+        concatUid.append( serialNumber );
+
+        response.setStoredUid( storedUid.toString() );
+        response.setRawUid( rawUid.toString() );
+        response.setConcatenatedUid( concatUid.toString() );
+
+        return response;
     }
 }
