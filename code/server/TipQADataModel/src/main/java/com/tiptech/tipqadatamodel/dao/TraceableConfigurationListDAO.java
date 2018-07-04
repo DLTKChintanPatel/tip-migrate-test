@@ -267,25 +267,25 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             sql.append(" AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit ");
         }
         if(ulLotCode != null) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE = :ulLotCode ");
+            sql.append(" AND SN_UPPER_LEVEL.UL_LOT_CODE LIKE :ulLotCode ");
         }
         if(ulSerialNumber != null) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");
+            sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER LIKE :ulSerialNumber ");
         }
         if(ulHeatCode != null) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE = :ulHeatCode ");
+            sql.append(" AND SN_UPPER_LEVEL.UL_HEAT_CODE LIKE :ulHeatCode ");
         }
         if(ulDateCode != null) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE = :ulDateCode ");
+            sql.append(" AND SN_UPPER_LEVEL.UL_DATE_CODE LIKE :ulDateCode ");
         }
         if(workOrder != null) {
-            sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER = :workOrder ");
+            sql.append(" AND SN_UPPER_LEVEL.WORK_ORDER LIKE :workOrder ");
         }
         if(ulReceiverNumber != null) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER = :ulReceiverNumber ");
+            sql.append(" AND SN_UPPER_LEVEL.UL_RECEIVER_NUMBER LIKE :ulReceiverNumber ");
         }
         if(ulTraceCode != null) {
-            sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE = :ulTraceCode ");
+            sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE LIKE :ulTraceCode ");
         }
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         Session session = sessionFactory.getCurrentSession();

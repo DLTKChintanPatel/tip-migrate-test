@@ -234,7 +234,6 @@ CLAUSE_ID = Clause ID
 CLAUSE_ID_NOTES = Clause Id Notes
 CLAUSE_RELATIONS = Clause Relations
 CLEAR =  Clear
-CLEAR = Clear
 CLEAR_DATA_FROM_THE_REVIEW_APPROVAL = Clear data from the Review / Approval?
 CLEAR_EXISTING_CERT_CODE = Clear Existing Cert Rev Code
 CLEAR_FILTERS = Clear Filters
