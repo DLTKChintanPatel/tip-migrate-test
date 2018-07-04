@@ -1662,8 +1662,6 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
                 angular.element( '#warningMessYesNoSerialAssign' ).modal( 'show' );
             } else if ( this.enableDefaultOperationCodeForNewTC ) {
                 this.useDefaultOpCode( true );
-            } else {
-                this.createConfig();
             }
         } );
     }

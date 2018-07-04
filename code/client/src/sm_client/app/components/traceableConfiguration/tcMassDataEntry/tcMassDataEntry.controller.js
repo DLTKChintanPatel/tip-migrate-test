@@ -75,6 +75,11 @@ class TcMassDataEntryController extends TraceableConfigurationController {
             this.tcdomain.externalDomain = null;
         }
 
+        if(this.tcdomain.externalDomain && this.tcdomain.externalDomain.selectedWorkOrderData && this.tcdomain.externalDomain.selectedWorkOrderData.workOrder) {
+            this.snUpperLevelFilter.workOrder = this.tcdomain.externalDomain.selectedWorkOrderData.workOrder;
+            this.oldSnUpperLevelFilter.workOrder = this.tcdomain.externalDomain.selectedWorkOrderData.workOrder;
+        }
+
         this.applyMenuItemAccess();
         this.tcLowerLevelListCanEdit = this.userCanEditLower;
         $log.info( "tcLowerLevelListCanEdit: ", this.tcLowerLevelListCanEdit );
@@ -471,29 +476,10 @@ class TcMassDataEntryController extends TraceableConfigurationController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
-            for(let key in e.currentSelectedRowKeys) {
-                dataGrid.byKey(key).then(data => {
-                    if(data.isConfigComplete === 'T') {
-                        e.component.deselectRows([key]);
-                    }
-                }, error => {
-                });
-            }
         };
         gridConfig.onRowPrepared = (e) => {
             if(e.rowType === 'data' && e.data.isConfigComplete === 'T') {
                 e.rowElement.addClass('disabled-row');
-            }
-        };
-        gridConfig.onCellPrepared = (e) => {
-            if(e.rowType === 'data' && e.columnIndex == 0 && e.data.isConfigComplete === 'T' && e.cellElement.hasClass('dx-command-select')) {
-                e.cellElement.find('.dx-select-checkbox').dxCheckBox('instance').option('disabled', true);
-            }
-        };
-        gridConfig.onRowClick = (e) => {
-            if(e.data.isConfigComplete === 'T') {
-                e.cancel = true;
             }
         };
         gridConfig.onEditingStart = (e) => {
