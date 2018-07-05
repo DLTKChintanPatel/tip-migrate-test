@@ -130,9 +130,7 @@ class WoListController extends ComponentController {
         }
         gridConfig.height = 500;
         gridConfig.onCellPrepared = (e) => {
-            console.log('e.rowType' + e.rowType && 'e.column.command ' + e.column.command);
             if(e.rowType === "data" && e.column.command === "edit") {
-                console.log('dx-link--------' + e.cellElement.find(".dx-link"));
                 let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
                 if(editLink){
                     editLink.text("Stop");                   
