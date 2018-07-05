@@ -2476,6 +2476,7 @@ LOWER_LEVEL_DATA_ENTRY = Lower Level Data Entry
 DEFAULT_ALL_SELECTED = Default All Selected
 BOM_PART_REV = Select BOM Part Revision
 TIMED_CONTROL = Timed Control
+DEVICE = Device
 START_TIME = Start Time
 END_TIME = End Time
 DURATION = Duration
