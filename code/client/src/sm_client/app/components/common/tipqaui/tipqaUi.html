@@ -258,7 +258,7 @@
 	<div class="row form-inline">
 		<div class="col-sm-12" style="margin-top:32px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" >
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'""/>
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'"/>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
 		</div>
 	</div>
@@ -266,7 +266,7 @@
 <div ng-if="vm.element.elementType == 'uicheckbox'" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" ng-class="{'required-field': vm.element.drawRedBorder}" >
-			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'""/>
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'"/>
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 		</div>
 	</div>

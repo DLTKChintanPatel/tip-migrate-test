@@ -85,7 +85,7 @@
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.lang.ROUTE_RELEASED}}</label>
-                                <input type="checkbox"  ng-model="vm.findForm.routeReleased" ng-true-value="'T'" ng-false-value="'F'"/>
+                                <div dx-check-box='{value: undefined}' ng-model="vm.findForm.routeReleased"></div>
                             </div>
                             <div class="col-sm-4">
                                 <label>{{vm.lang.WORK_ORDER_STATUS}}</label>
