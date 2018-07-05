@@ -2349,6 +2349,18 @@ class IpInspectResultController extends IpInspectController {
             this.tccData.operationCode = selectedRow.operationCode;
         }
     }
+
+    canEditIP () {
+        if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'E' ) {
+            return false;
+        }
+        if ( this.domain.locus === 'SFE' ) {
+            return this.domain.sfePwAdmin.shopFloorInspection === 'T' ;
+        } else {
+            return true;
+        }
+    }
+    
 }
 
 export default IpInspectResultController;
