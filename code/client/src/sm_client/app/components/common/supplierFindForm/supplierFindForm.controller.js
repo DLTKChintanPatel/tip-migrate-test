@@ -18,8 +18,6 @@ class SupplierFindFormController{
         this.supplierListGridConfig = this.getSupplierListGridConfig();
         this.supplierListGridData = [];
         this.findForm ={}
-        this.findForm.certified = 'F';
-        this.findForm.mfgOnly = 'F';
 
     }
 
@@ -49,9 +47,9 @@ class SupplierFindFormController{
             supplierType: this.findForm.supplierType,
             dateLastSurvayedFrom: this.findForm.dateLastSurvayedFrom ?  this.dateToFrmtDate(this.findForm.dateLastSurvayedFrom) : null,
             dateLastSurvayedTo: this.findForm.dateLastSurvayedTo ? this.dateToFrmtDate(this.findForm.dateLastSurvayedTo) : null,
-            certified: this.findForm.certified,
+            certified: this.findForm.certified == true ? 'T' : (this.findForm.certified == false ? 'F' : this.findForm.certified),
             mrpStatus: this.findForm.mrpStatus,
-            mfgOnly: this.findForm.mfgOnly,
+            mfgOnly: this.findForm.mfgOnly == true ? 'T' : (this.findForm.mfgOnly == false ? 'F' : this.findForm.mfgOnly),
             parentSupplierId: this.findForm.parentSupplierId,
             businessUnit: this.userData.businessUnit,
             subtierType:null
