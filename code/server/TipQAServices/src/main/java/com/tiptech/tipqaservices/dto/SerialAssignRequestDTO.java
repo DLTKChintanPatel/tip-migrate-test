@@ -15,6 +15,7 @@ public class SerialAssignRequestDTO extends RequestDTO {
     private String operator;
     private String partNumber;
     private String partRevision;
+    private String customerNumber;
     private Long lotQuantity;
     private boolean userAcceptedAllWarnings;
     private List<GSerialAssignDTO> serialAssignments;
@@ -27,46 +28,46 @@ public class SerialAssignRequestDTO extends RequestDTO {
         this.serialAssignments = serialAssignments;
     }
 
-    public String getWorkOrder() {
+    public String getWorkOrder () {
         return workOrder;
     }
 
-    public void setWorkOrder(String workOrder) {
+    public void setWorkOrder ( String workOrder ) {
         this.workOrder = workOrder;
     }
 
-    public String getBusinessUnit() {
+    public String getBusinessUnit () {
         return businessUnit;
     }
 
-    public void setBusinessUnit(String businessUnit) {
+    public void setBusinessUnit ( String businessUnit ) {
         this.businessUnit = businessUnit;
     }
 
-    public String getOperator() {
+    public String getOperator () {
         return operator;
     }
 
-    public void setOperator(String operator) {
+    public void setOperator ( String operator ) {
         this.operator = operator;
     }
 
-    public String getPartNumber() {
+    public String getPartNumber () {
         return partNumber;
     }
 
-    public void setPartNumber(String partNumber) {
+    public void setPartNumber ( String partNumber ) {
         this.partNumber = partNumber;
     }
 
-    public String getPartRevision() {
+    public String getPartRevision () {
         return partRevision;
     }
 
-    public void setPartRevision(String partRevision) {
+    public void setPartRevision ( String partRevision ) {
         this.partRevision = partRevision;
     }
-    
+
     @Override
     protected StringBuffer validateMsg () {
         StringBuffer message = null;
@@ -77,20 +78,28 @@ public class SerialAssignRequestDTO extends RequestDTO {
         return message;
     }
 
-    public Long getLotQuantity() {
+    public Long getLotQuantity () {
         return lotQuantity;
     }
 
-    public void setLotQuantity(Long lotQuantity) {
+    public void setLotQuantity ( Long lotQuantity ) {
         this.lotQuantity = lotQuantity;
     }
 
-    public boolean getUserAcceptedAllWarnings() {
+    public boolean getUserAcceptedAllWarnings () {
         return userAcceptedAllWarnings;
     }
 
-    public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
+    public void setUserAcceptedAllWarnings ( boolean userAcceptedAllWarnings ) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public String getCustomerNumber () {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber ( String customerNumber ) {
+        this.customerNumber = customerNumber;
     }
 
 }
