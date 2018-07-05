@@ -92,7 +92,7 @@ class WorkOrderFindFormController extends ComponentController {
             "workOrderType":         this.findForm.workOrderType,
             "acctClassCode":         this.findForm.acctClassCode,
             "orderQty":              this.findForm.orderQty,
-            "routeReleased":         this.findForm.routeReleased,
+            "routeReleased":         this.findForm.routeReleased == true ? 'T' : (this.findForm.routeReleased == false ? 'F' : this.findForm.routeReleased),
             "workOrderStatus":       this.findForm.workOrderStatus,
             "planner":               this.findForm.planner,
             "subjobNum":             this.findForm.subjobNum,
