@@ -253,15 +253,15 @@ class DocumentViewerQueryController extends DocumentViewerController {
             "contract": this.dataObject.contract ? this.dataObject.contract : null,
             "project": this.dataObject.project ? this.dataObject.project : null,
             "priorityRating": this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
-            "isdocSuperseded": this.dataObject.docSuperseded ? this.dataObject.docSuperseded : 'F',
-            "isObsoleteDocument": this.dataObject.showObsoleteDoc ? this.dataObject.showObsoleteDoc : 'F',
-            "isFillInTemplate": this.dataObject.docUsedAsTemplates ? this.dataObject.docUsedAsTemplates : 'F',
+            "isdocSuperseded": this.dataObject.docSuperseded == true ? 'T' : (this.dataObject.docSuperseded == false ? 'F' : this.dataObject.docSuperseded),
+            "isObsoleteDocument": this.dataObject.showObsoleteDoc == true ? 'T' : (this.dataObject.showObsoleteDoc == false ? 'F' : this.dataObject.showObsoleteDoc),
+            "isFillInTemplate": this.dataObject.docUsedAsTemplates == true ? 'T' : (this.dataObject.docUsedAsTemplates == false ? 'F' : this.dataObject.docUsedAsTemplates),
             "partNumber": this.dataObject.partNumber ? this.dataObject.partNumber : null,
             "supplier": this.dataObject.supplier ? this.dataObject.supplier : null,
             "siteCode": this.dataObject.siteCode ? this.dataObject.siteCode : null,
-            "showWhereUsed": this.dataObject.showWhereUsed ? this.dataObject.showWhereUsed : 'F',
-            "isParentDocument": this.dataObject.parentDoc ? this.dataObject.parentDoc : 'F',
-            "isOwnedByParent": this.dataObject.isOwnedByparent ? this.dataObject.isOwnedByparent : 'F'
+            "showWhereUsed": this.dataObject.showWhereUsed == true ? 'T' : (this.dataObject.showWhereUsed == false ? 'F' : this.dataObject.showWhereUsed),
+            "isParentDocument": this.dataObject.parentDoc == true ? 'T' : (this.dataObject.parentDoc == false ? 'F' : this.dataObject.parentDoc),
+            "isOwnedByParent": this.dataObject.isOwnedByparent == true ? 'T' : (this.dataObject.isOwnedByparent == false ? 'F' : this.dataObject.isOwnedByparent)
         }
     }
 
@@ -286,15 +286,15 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.dataObject.contract = "";
         this.dataObject.project = "";
         this.dataObject.priorityRating = "";
-        this.dataObject.docSuperseded = "";
-        this.dataObject.showObsoleteDoc = "";
-        this.dataObject.docUsedAsTemplates = "";
+        this.dataObject.docSuperseded = undefined;
+        this.dataObject.showObsoleteDoc = undefined;
+        this.dataObject.docUsedAsTemplates = undefined;
         this.dataObject.partNumber = "";
         this.dataObject.supplier = "";
         this.dataObject.siteCode = "";
-        this.dataObject.showWhereUsed = "";
-        this.dataObject.parentDoc = "";
-        this.dataObject.isOwnedByparent = "";
+        this.dataObject.showWhereUsed = undefined;
+        this.dataObject.parentDoc = undefined;
+        this.dataObject.isOwnedByparent = undefined;
 
     }
 
