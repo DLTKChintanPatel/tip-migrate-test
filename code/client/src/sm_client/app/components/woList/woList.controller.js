@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { gridOption } from '../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
@@ -29,10 +29,19 @@ class WoListController extends ComponentController {
         if (!this.vari){
             this.initLanguage($timeout);
         }
-       
+        
+        this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
+        this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
+        this.sfeDashboardGridCanEdit = false;
+        this.sfeDashboardGridCanDelete = true;
         $scope.$on('LANGUAGE_READY',function(event,arg){
             self.vari = self.dataService.returnLanguage();
+            self.sfeDashboardGridConfig = self.opListGetGridConfig();
         });
+
+        if(self.vari){
+            self.sfeDashboardGridConfig = self.opListGetGridConfig();  
+        }
 
         $scope.$on('UPDATE_LANG',function(event,arg){
             self.vari = self.dataService.returnLanguage();
@@ -89,7 +98,56 @@ class WoListController extends ComponentController {
         if(this.userData.isSupplier){
             this.loadSupplierPerformanceDashboard();            
         }
-         
+        this.sfeDashboardGridData = this.woListService.getDashboardGridData(this.dateToFrmtDateDetailed);
+    }
+
+    // stopTheOperation() {
+    //     //Remove the rwo from grid
+    //     let dataGrid = getGridInstance( this.sfeDashboardGridContainer );
+    //     let selectedRows = dataGrid.getSelectedRowsData();
+    //     if(selectedRows && selectedRows.length >0){
+    //         let self = this;
+    //         angular.forEach(selectedRows, (row, key) => {
+    //             $log.info('clickDelete row', row);
+    //             let rIndex = gridGetRowIndexByKey(self.sfeDashboardGridContainer, row);
+    //             gridDeleteRow(self.sfeDashboardGridContainer, rIndex);
+    //         });
+    //     }
+    // }
+
+    opListGetGridConfig () {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.woListService.getOpListGridColumns( this.vari[0] );
+        gridConfig.bindingOptions =  {
+            dataSource: 'vm.results',
+            'editing.allowDeleting': 'vm.gridcanedit'
+        }
+        gridConfig.editing = {
+            'texts' : {
+                confirmDeleteMessage : "Are you sure you want to stop?"
+            }
+        }
+        gridConfig.height = 500;
+        gridConfig.onCellPrepared = (e) => {
+            console.log('e.rowType' + e.rowType && 'e.column.command ' + e.column.command);
+            if(e.rowType === "data" && e.column.command === "edit") {
+                console.log('dx-link--------' + e.cellElement.find(".dx-link"));
+                let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
+                if(editLink){
+                    editLink.text("Stop");                   
+                }
+            } 
+        }
+        gridConfig.onRowRemoving = (e) => {
+            let gridInstance = e.component;
+            gridInstance.refresh();
+        }
+        gridConfig.stateStoring = initGridStateStoring( this, this.sfeDashboardGridContainer, this.sfeDashboardGridGenericName );
+        // gridConfig.onToolbarPreparing = ( e ) => {
+        //     getToolBarConfig( e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        // };
+        return gridConfig;
     }
 
     loadSupplierPerformanceDashboard() {
