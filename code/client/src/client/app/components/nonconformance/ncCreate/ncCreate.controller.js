@@ -1116,8 +1116,15 @@ class NcCreateController extends NonConformanceController {
         this.ncLineItem.description = (this.ncLineItem.description ? this.ncLineItem.description : ''); 
         $log.info('this.ncLineItem.description 2 : --->' +this.ncLineItem.description);
         let stdDispTxt = (this.standardDispModalValue ? this.standardDispModalValue : '');
+        if (stdDispTxt.length > 0){
+            stdDispTxt = '<pre>' + stdDispTxt + '</pre>';
+        }
         $log.info('stdDispTxt : --->' +stdDispTxt);
-        this.ncLineItem.description = (this.ncLineItem.description + '\n' + stdDispTxt);
+        if (this.ncLineItem.description.length > 0){
+            this.ncLineItem.description = (this.ncLineItem.description + '\n' + stdDispTxt);
+        } else {
+            this.ncLineItem.description = stdDispTxt;
+        }
         $log.info('this.ncLineItem.description 3 - --->' +this.ncLineItem.description);
         // if(this.isRowUpdated === false){
         //     this.isRowUpdated = (this.initialRemarks != this.resultRemarks)
