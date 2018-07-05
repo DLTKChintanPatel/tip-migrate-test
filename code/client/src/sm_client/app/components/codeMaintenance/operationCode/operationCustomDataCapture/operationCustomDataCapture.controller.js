@@ -273,10 +273,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if ( this.numMinValue ) {
             customAttributes.numMinValue = this.numMinValue;
         }
-        if ( this.maxLimitTc ) {
+        if ( this.maxLimitTc || this.maxLimitTc == 0) {
             customAttributes.maxLimitTc = this.maxLimitTc;
         }
-        if ( this.minLimitTc ) {
+        if ( this.minLimitTc || this.minLimitTc == 0) {
             customAttributes.minLimitTc = this.minLimitTc;
         }
         if ( this.defaultSelectedOption ) {

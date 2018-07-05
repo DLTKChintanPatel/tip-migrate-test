@@ -222,7 +222,7 @@
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
             <!-- for witness, remove operationStatus== 'S' if not needed-->
-            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus!='S' ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus!='S'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         </div>
         <div class="col-sm-3 pull-right">
             <!-- enable -->

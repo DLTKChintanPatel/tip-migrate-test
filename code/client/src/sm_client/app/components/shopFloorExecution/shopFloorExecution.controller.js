@@ -2775,6 +2775,10 @@ class ShopFloorExecutionController extends ComponentController {
                         if ( this.customDataCaptureView[i].defaultSelectedOption ) {
                             this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
                         }
+                        if(this.customDataCaptureView[i].maxLimitTc){
+                            this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc? this.customDataCaptureView[i].minLimitTc : 0;
+                            this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
+                        }
                     }
                     this.loadUILayout();
                 }
@@ -2815,14 +2819,14 @@ class ShopFloorExecutionController extends ComponentController {
 
     startStampClickEvent( element ) {
         //stamp click on start
-        element.dataSource[element.bindValue2] = new Date();
+        element.dataSource[element.bindValue2] = this.dateToFrmtDateDetailed(new Date());
     };
 
     stopStampClickEvent( element ) {
         //stamp click on stop
-        element.dataSource[element.bindValue3] = new Date();
-        let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
-        element.dataSource[element.bindValue4] = Math.floor((diff/1000)/60); // In minutes
+        element.dataSource[element.bindValue3] = this.dateToFrmtDateDetailed(new Date());
+        // let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
+        // element.dataSource[element.bindValue4] = Math.floor((diff/1000)/60); // In minutes
     };
 
     openZoomMemoForm ( element ) {
