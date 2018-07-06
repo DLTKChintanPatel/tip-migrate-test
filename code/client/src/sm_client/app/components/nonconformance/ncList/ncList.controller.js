@@ -29,7 +29,7 @@ class NcListController extends NonconformanceController {
         // Also want to force a reload of NC list when we switch back to NC from SFE
         let prevState = this.$state.previousState.name;
         if ( this.domain.listGridLoadModule != this.getCurrentModule( this.$state.current.name ) || !prevState.includes( "nonconformance" ) ) {
-            this.domain.setNcList( {} );
+            this.domain.setNcList( [] );
             this.domain.query = '';
             this.domain.sfeWorkOrder = {};
             this.domain.sfeOperation = {};
