@@ -136,12 +136,12 @@ public class SnSetup  implements java.io.Serializable {
      private String requireStepOrderSub;
      private String turnOffPartRevSpecInst;
      private String substPartRevSpecInst;
-     private String alwDvaprSerialAccept;   //allowDeviceApprSerialNumRtvDispoAndSubseqAccept;
-     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
-     private String pvtDvaprSerialNoAcptRidis; //prvntDeviceApprSerialNumWithoutAcceptRiDispo;
-     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
-     private String pvtDvaprSerialNoAcptIpdis; //prvntDeviceApprSerialNumWithoutAcceptIpDispo;
-     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
+//     private String alwDvaprSerialAccept;   //allowDeviceApprSerialNumRtvDispoAndSubseqAccept;
+//     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
+//     private String pvtDvaprSerialNoAcptRidis; //prvntDeviceApprSerialNumWithoutAcceptRiDispo;
+//     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
+//     private String pvtDvaprSerialNoAcptIpdis; //prvntDeviceApprSerialNumWithoutAcceptIpDispo;
+//     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
      private String prvntDevApprIncompWoRoute; //prvntDeviceApprIncompleteWoRoutingInspOps;
      private String evalLlLotCodeAsWo;
 
@@ -366,7 +366,7 @@ public class SnSetup  implements java.io.Serializable {
        this.substPartRevSpecInst = substPartRevSpecInst;
     }
 
-    public SnSetup(long snSetupPk, long snsetupSn, Date revisionDate, String revisedBy, String snValidate, String pnValidate, String woValidate, String defectValidate, String cnfgUSnValidate, String cnfgLSnValidate, String RNmbrValidate, String componentValidate, String supplierValidate, String custSnValidate, String snPrefix, String snUniqueOrSnPn, String csnUniqOrSnPn, String dfltWaveOpCode, String dfltLabelOpCode, String dfltStockOpCode, String dfltScrapOpCode, String dfltReAsgnOpcde, String skipDefectNoPF, String usingNcTrace, String updtNxtRtedOpcd, String updtQueTimeHrs, String updtWoStatus, String reqCnfmDfctInfo, String snGtrThanWoQty, String firstShiftStart, String firstShiftEnd, String secondShiftStart, String secondShiftEnd, String thirdShiftStart, String thirdShiftEnd, String snEnterOrSnAss, String employeeValidate, Long licensedUsers, String operationValidate, String allowDupLl, String setRetstReinspct, String alwRetstReinspct, String dfltEssOpCode, String checkPartRev, String dfltUnAsgnOpcde, String useSnFromRi, String lockPartRev, String revFromBomRecv, String businessUnit, String lockUlConfgCmnt, String substPartRev, String usingSpecInstructions, String invokeTraceControl, String invokeTraceControlDevice, String clearAllTiFields, Long commentsMtsn, long attachmentGrp, String receiverValidate, String dateCodeValidate, String lotCodeValidate, String substPartNumber, String useOperationToDefectRel, String workCenterValidate, String allowDateCodeEntry, String disableCompDetails, String suppressNonTraceItems, String incrementBomRevisionTrace, String updateBomFromItemMaster, String validateConfigAfterChange, String allowCommentWithZeroDefect, String promptTestInspPrint, String heatCodeValidate, String traceCodeValidate, String activateTraceItemConfig, String allowMultipleTiEntry, String enableConfigUpdate, String useEffDateToCreateConfig, String woConfigEffDate, String useRefdesigCompFromBom, String lowerWorkOrderValidate, String defaultAllowRevDiffValue, String substWorkOrder, String moveOpcodeAfterPart, String updateOpcodeInConfigChain, String filterOpcodeFindForm, String updateConfigFromBom, String autoCreateConfiguration, String allowPhantomSnAssign, String defaultOpcodeConfig, String activateRevDiffCheck, String ignoreTraceByUid, String validateLowerLevelComplete, String enableLowerQaConfirm, String useAllRevsWhenUsingBom, String useDevHistRecsOnly, String gageValidate, String toolNumbersEntered, String requireGotoUsesSnpn, String removeFailChainChildRecs, String lockOpcodeOnFailChain, String warnIfRetestInsp, String lowerRevFromBomRecv, String forceCompDetailsByDefect, String componentSnValidate, String componentHeatValidate, String componentDateValidate, String componentLotValidate, String componentTraceValidate, String componentRefDesigValidate, String validatePhantomNextAssembly, String deviceApprSkillLevel, String showAllNcViewConfig, String allowDevApprOpenNc, String allowSuppressExtParts, String showItemMasterPartRev, String showInspectionPartRev, String showWoInfoOnInspection, String useAltOpDeviceApproval, String contractValidate, String lockContractFld, String projectValidate, String lockProjectFld, String requireStepOrder, String requireStepOrderSub, String turnOffPartRevSpecInst, String substPartRevSpecInst, String alwDvaprSerialAccept, String showAllNonUniqTraceByRi, String pvtDvaprSerialNoAcptRidis, String showAllNonUniqTraceByIp, String pvtDvaprSerialNoAcptIpdis, String showSerialSntestInspFail, String prvntDevApprIncompWoRoute, String evalLlLotCodeAsWo) {
+    public SnSetup(long snSetupPk, long snsetupSn, Date revisionDate, String revisedBy, String snValidate, String pnValidate, String woValidate, String defectValidate, String cnfgUSnValidate, String cnfgLSnValidate, String RNmbrValidate, String componentValidate, String supplierValidate, String custSnValidate, String snPrefix, String snUniqueOrSnPn, String csnUniqOrSnPn, String dfltWaveOpCode, String dfltLabelOpCode, String dfltStockOpCode, String dfltScrapOpCode, String dfltReAsgnOpcde, String skipDefectNoPF, String usingNcTrace, String updtNxtRtedOpcd, String updtQueTimeHrs, String updtWoStatus, String reqCnfmDfctInfo, String snGtrThanWoQty, String firstShiftStart, String firstShiftEnd, String secondShiftStart, String secondShiftEnd, String thirdShiftStart, String thirdShiftEnd, String snEnterOrSnAss, String employeeValidate, Long licensedUsers, String operationValidate, String allowDupLl, String setRetstReinspct, String alwRetstReinspct, String dfltEssOpCode, String checkPartRev, String dfltUnAsgnOpcde, String useSnFromRi, String lockPartRev, String revFromBomRecv, String businessUnit, String lockUlConfgCmnt, String substPartRev, String usingSpecInstructions, String invokeTraceControl, String invokeTraceControlDevice, String clearAllTiFields, Long commentsMtsn, long attachmentGrp, String receiverValidate, String dateCodeValidate, String lotCodeValidate, String substPartNumber, String useOperationToDefectRel, String workCenterValidate, String allowDateCodeEntry, String disableCompDetails, String suppressNonTraceItems, String incrementBomRevisionTrace, String updateBomFromItemMaster, String validateConfigAfterChange, String allowCommentWithZeroDefect, String promptTestInspPrint, String heatCodeValidate, String traceCodeValidate, String activateTraceItemConfig, String allowMultipleTiEntry, String enableConfigUpdate, String useEffDateToCreateConfig, String woConfigEffDate, String useRefdesigCompFromBom, String lowerWorkOrderValidate, String defaultAllowRevDiffValue, String substWorkOrder, String moveOpcodeAfterPart, String updateOpcodeInConfigChain, String filterOpcodeFindForm, String updateConfigFromBom, String autoCreateConfiguration, String allowPhantomSnAssign, String defaultOpcodeConfig, String activateRevDiffCheck, String ignoreTraceByUid, String validateLowerLevelComplete, String enableLowerQaConfirm, String useAllRevsWhenUsingBom, String useDevHistRecsOnly, String gageValidate, String toolNumbersEntered, String requireGotoUsesSnpn, String removeFailChainChildRecs, String lockOpcodeOnFailChain, String warnIfRetestInsp, String lowerRevFromBomRecv, String forceCompDetailsByDefect, String componentSnValidate, String componentHeatValidate, String componentDateValidate, String componentLotValidate, String componentTraceValidate, String componentRefDesigValidate, String validatePhantomNextAssembly, String deviceApprSkillLevel, String showAllNcViewConfig, String allowDevApprOpenNc, String allowSuppressExtParts, String showItemMasterPartRev, String showInspectionPartRev, String showWoInfoOnInspection, String useAltOpDeviceApproval, String contractValidate, String lockContractFld, String projectValidate, String lockProjectFld, String requireStepOrder, String requireStepOrderSub, String turnOffPartRevSpecInst, String substPartRevSpecInst, String prvntDevApprIncompWoRoute, String evalLlLotCodeAsWo) {
         this.snSetupPk = snSetupPk;
         this.snsetupSn = snsetupSn;
         this.revisionDate = revisionDate;
@@ -493,14 +493,14 @@ public class SnSetup  implements java.io.Serializable {
         this.requireStepOrderSub = requireStepOrderSub;
         this.turnOffPartRevSpecInst = turnOffPartRevSpecInst;
         this.substPartRevSpecInst = substPartRevSpecInst;
-        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
-        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
-        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
-        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
-        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
-        this.showSerialSntestInspFail = showSerialSntestInspFail;
-//        this.prvntDevApprIncompWoRoute = prvntDevApprIncompWoRoute;
-//        this.evalLlLotCodeAsWo = evalLlLotCodeAsWo;
+//        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
+//        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
+//        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
+//        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
+//        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
+//        this.showSerialSntestInspFail = showSerialSntestInspFail;
+        this.prvntDevApprIncompWoRoute = prvntDevApprIncompWoRoute;
+        this.evalLlLotCodeAsWo = evalLlLotCodeAsWo;
     }
 
     
@@ -1398,53 +1398,53 @@ public class SnSetup  implements java.io.Serializable {
     
     
 
-    public String getAlwDvaprSerialAccept() {
-        return alwDvaprSerialAccept;
-    }
-
-    public void setAlwDvaprSerialAccept(String alwDvaprSerialAccept) {
-        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
-    }
-
-    public String getShowAllNonUniqTraceByRi() {
-        return showAllNonUniqTraceByRi;
-    }
-
-    public void setShowAllNonUniqTraceByRi(String showAllNonUniqTraceByRi) {
-        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
-    }
-
-    public String getPvtDvaprSerialNoAcptRidis() {
-        return pvtDvaprSerialNoAcptRidis;
-    }
-
-    public void setPvtDvaprSerialNoAcptRidis(String pvtDvaprSerialNoAcptRidis) {
-        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
-    }
-
-    public String getShowAllNonUniqTraceByIp() {
-        return showAllNonUniqTraceByIp;
-    }
-
-    public void setShowAllNonUniqTraceByIp(String showAllNonUniqTraceByIp) {
-        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
-    }
-
-    public String getPvtDvaprSerialNoAcptIpdis() {
-        return pvtDvaprSerialNoAcptIpdis;
-    }
-
-    public void setPvtDvaprSerialNoAcptIpdis(String pvtDvaprSerialNoAcptIpdis) {
-        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
-    }
-
-    public String getShowSerialSntestInspFail() {
-        return showSerialSntestInspFail;
-    }
-
-    public void setShowSerialSntestInspFail(String showSerialSntestInspFail) {
-        this.showSerialSntestInspFail = showSerialSntestInspFail;
-    }
+//    public String getAlwDvaprSerialAccept() {
+//        return alwDvaprSerialAccept;
+//    }
+//
+//    public void setAlwDvaprSerialAccept(String alwDvaprSerialAccept) {
+//        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
+//    }
+//
+//    public String getShowAllNonUniqTraceByRi() {
+//        return showAllNonUniqTraceByRi;
+//    }
+//
+//    public void setShowAllNonUniqTraceByRi(String showAllNonUniqTraceByRi) {
+//        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
+//    }
+//
+//    public String getPvtDvaprSerialNoAcptRidis() {
+//        return pvtDvaprSerialNoAcptRidis;
+//    }
+//
+//    public void setPvtDvaprSerialNoAcptRidis(String pvtDvaprSerialNoAcptRidis) {
+//        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
+//    }
+//
+//    public String getShowAllNonUniqTraceByIp() {
+//        return showAllNonUniqTraceByIp;
+//    }
+//
+//    public void setShowAllNonUniqTraceByIp(String showAllNonUniqTraceByIp) {
+//        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
+//    }
+//
+//    public String getPvtDvaprSerialNoAcptIpdis() {
+//        return pvtDvaprSerialNoAcptIpdis;
+//    }
+//
+//    public void setPvtDvaprSerialNoAcptIpdis(String pvtDvaprSerialNoAcptIpdis) {
+//        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
+//    }
+//
+//    public String getShowSerialSntestInspFail() {
+//        return showSerialSntestInspFail;
+//    }
+//
+//    public void setShowSerialSntestInspFail(String showSerialSntestInspFail) {
+//        this.showSerialSntestInspFail = showSerialSntestInspFail;
+//    }
 
     public String getPrvntDevApprIncompWoRoute() {
         return prvntDevApprIncompWoRoute;

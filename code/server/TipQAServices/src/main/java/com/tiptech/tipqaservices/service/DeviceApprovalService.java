@@ -453,18 +453,18 @@ public class DeviceApprovalService {
         checkList.addAll(checkItemMasterHold(snUpperLevel, masterBusinessUnit));
         logger.log(Level.DEBUG, "Check Nonconformances");
         checkList.addAll(checkNonconforms(snUpperLevel, true, aRequest));
-        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getShowAllNonUniqTraceByRi().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")){
+//        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getShowAllNonUniqTraceByRi().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")){
             logger.log(Level.DEBUG, "Check Receivers");
             checkList.addAll(checkReceivers(snUpperLevel));
-        }
-        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T") || snSetup.getShowAllNonUniqTraceByIp().equals("T")){
+//        }
+//        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T") || snSetup.getShowAllNonUniqTraceByIp().equals("T")){
             logger.log(Level.DEBUG, "Check Inspections");
             checkList.addAll(checkInspections(snUpperLevel));
-        }
-        if(isNullorEmpty(snSetup.getShowSerialSntestInspFail()) || snSetup.getShowSerialSntestInspFail().equals("T")){//if "Show all Serialized SN Test/ Inspection failures as Exceptions in Device Approval" is turned ON, then check T/I, otherwise don't
+//        }
+//        if(isNullorEmpty(snSetup.getShowSerialSntestInspFail()) || snSetup.getShowSerialSntestInspFail().equals("T")){//if "Show all Serialized SN Test/ Inspection failures as Exceptions in Device Approval" is turned ON, then check T/I, otherwise don't
             logger.log(Level.DEBUG, "Check Test Inspections");
             checkList.addAll(checkTestInspections(snUpperLevel));
-        }
+//        }
         if( isNullorEmpty(snSetup.getPrvntDevApprIncompWoRoute()) || snSetup.getPrvntDevApprIncompWoRoute().equals("T")){
             logger.log(Level.DEBUG, "Check For Incomplete Inspections");
             checkList.addAll(checkForIncompleteInspection(snUpperLevel));
@@ -640,12 +640,12 @@ public class DeviceApprovalService {
             foundException = false;
 
             if (!receiver.getAction().equalsIgnoreCase("A")) {
-                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")){ //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
+//                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptRidis()) || snSetup.getPvtDvaprSerialNoAcptRidis().equals("T") || snSetup.getAlwDvaprSerialAccept().equals("T")){ //if "Prevent Device Approval for Serial Number without Accept RI Disposition" is turned on
                     resultList.add(getExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
-                }
-                else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
-                    resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
-                }
+//                }
+//                else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
+//                    resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE RECEIVER DISPOSITION"));
+//                }
                 
                 foundException = true;
             }
@@ -704,12 +704,12 @@ public class DeviceApprovalService {
             foundException = false;
 
             if (!inspection.getMrpStatus().equalsIgnoreCase("A")) {
-                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")){ //Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
+//                if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")){ //Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
                     resultList.add(getExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
-                }
-                else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) || snSetup.getShowAllNonUniqTraceByIp().equals("T")){
-                    resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
-                }
+//                }
+//                else if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) || snSetup.getShowAllNonUniqTraceByIp().equals("T")){
+//                    resultList.add(getPotentialExcept(indentLevel, "UNACCEPTABLE IN-PROCESS DISPOSITION"));
+//                }
                 foundException = true;
             }
 

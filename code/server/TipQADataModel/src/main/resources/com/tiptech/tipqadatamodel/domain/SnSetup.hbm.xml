@@ -708,7 +708,7 @@
     <property name="substPartRevSpecInst" type="string">
       <column length="10" name="SUBST_PART_REV_SPEC_INST" not-null="true"/>
     </property>
-    <property name="alwDvaprSerialAccept" type="string">
+<!--    <property name="alwDvaprSerialAccept" type="string">
       <column length="1" name="ALW_DVAPR_SERIAL_ACCEPT" not-null="true" default="F"/>
     </property>
     <property name="showAllNonUniqTraceByRi" type="string">
@@ -725,7 +725,7 @@
     </property>
     <property name="showSerialSntestInspFail" type="string">
       <column length="1" name="SHOW_SERIAL_SNTEST_INSP_FAIL" not-null="true" default="F"/>
-    </property>
+    </property>-->
     <property name="prvntDevApprIncompWoRoute" type="string">
       <column length="1" name="PRVNT_DEV_APPR_INCOMP_WO_ROUTE" not-null="true" default="F"/>
     </property>

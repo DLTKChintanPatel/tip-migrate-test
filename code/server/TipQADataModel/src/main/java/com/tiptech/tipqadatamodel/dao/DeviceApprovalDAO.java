@@ -467,20 +467,20 @@ public class DeviceApprovalDAO {
         }
         if (!nullOrEmpty(snUpperLevel.getUlSerialNumber())) { // Check "Prevent Device Approval for Serial Number without Accept RI Disposition", if true then check combinations else no
 
-            if(isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T")){ //Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt" if true, else no
-                sb.append(" AND rs.RI_TRANSACT_SN IN \n" +
-                        " (SELECT MAX(RI_TRANSACT_SN) \n" +
-                        " FROM RI_TRANSACT\n" +
-                        " WHERE RI_TRANSACT.BUSINESS_UNIT = :BUSINESS_UNIT \n" +
-                        " AND RI_TRANSACT.R_STATUS = 'A' \n" +
-                        " AND RI_TRANSACT.BEGINNING_SN = :BEGINNING_SN) \n" );
-            }
-            else if(snSetup.getPvtDvaprSerialNoAcptRidis().equals("T")) //Check "Prevent Device Approval for Serial Number without Accept RI Disposition" if true, else Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt"
-            {
+//            if(isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T")){ //Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt" if true, else no
+//                sb.append(" AND rs.RI_TRANSACT_SN IN \n" +
+//                        " (SELECT MAX(RI_TRANSACT_SN) \n" +
+//                        " FROM RI_TRANSACT\n" +
+//                        " WHERE RI_TRANSACT.BUSINESS_UNIT = :BUSINESS_UNIT \n" +
+//                        " AND RI_TRANSACT.R_STATUS = 'A' \n" +
+//                        " AND RI_TRANSACT.BEGINNING_SN = :BEGINNING_SN) \n" );
+//            }
+//            else if(snSetup.getPvtDvaprSerialNoAcptRidis().equals("T")) //Check "Prevent Device Approval for Serial Number without Accept RI Disposition" if true, else Check "Allow Device Approval for Serial Number with RTV Disposition and subsequent Accept Receipt"
+//            {
                 sb.append("and (rs.BEGINNING_SN = :BEGINNING_SN) ");
-            }
+//            }
         }
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
+//        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
             }
@@ -493,16 +493,16 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
             }
-        }
+//        }
 
         sb.append("ORDER BY ri.DATE_INSP desc");
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) && (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
+//        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) && (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
             query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
-        }
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
+//        }
+//        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
             }
@@ -515,7 +515,7 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
                 query.setParameter("TRACE_CODE", snUpperLevel.getUlTraceCode());
             }
-        }
+//        }
 
         if (snUniquePartSerial) {
             query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
@@ -556,17 +556,17 @@ public class DeviceApprovalDAO {
         sb.append("IP.OPERATION_CODE, IP.STEP_ORDER, IP.STEP_ORDER_SUB, ");
         sb.append("IP.DATE_COMPLETED, IP.INSP_BY, IT.MRP_STATUS, IT.SERIAL_NUM, IT.LOT_CODE, IT.DATE_CODE, IT.HEAT_CODE ");
         sb.append("FROM IP_TRANSACT IT, IP_RECORD IP WHERE ");
-        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")) //Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
-        {
+//        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")) //Check Serial if "Prevent Device Approval for Serial Number without Accept IP Disposition" is on, else do not
+//        {
             sb.append(" (it.SERIAL_NUM = :SERIAL_NUM) AND ");
-        }
+//        }
         sb.append(" (it.IPSN = ip.IPSN) ");
         sb.append("and (it.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
         sb.append("and (it.R_STATUS = 'A')");
         sb.append("and (ip.BUSINESS_UNIT = :BUSINESS_UNIT) ");
         
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) ||  snSetup.getShowAllNonUniqTraceByIp().equals("T"))// Check if "Show all Non-Unique IP Trace by Exceptions in Device Approval" is on, else do not
-        { 
+//        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) ||  snSetup.getShowAllNonUniqTraceByIp().equals("T"))// Check if "Show all Non-Unique IP Trace by Exceptions in Device Approval" is on, else do not
+//        { 
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 sb.append("and (it.LOT_CODE = :LOT_CODE) ");
             }
@@ -576,7 +576,7 @@ public class DeviceApprovalDAO {
             if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
                 sb.append("and (it.DATE_CODE = :DATE_CODE) ");
             }
-        }
+//        }
         if (useDeviceHistoryOnly) {
             sb.append("and (ip.operation_code in (select OPERATION_CODE from G_OPERATION g ");
             sb.append("where g.business_unit = ip.business_unit and USE_AS_DEVHIST_REC = 'T')) ");
@@ -590,10 +590,10 @@ public class DeviceApprovalDAO {
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")){
+//        if(isNullorEmpty(snSetup.getPvtDvaprSerialNoAcptIpdis()) || snSetup.getPvtDvaprSerialNoAcptIpdis().equals("T")){
             query.setParameter("SERIAL_NUM", snUpperLevel.getUlSerialNumber());
-        }
-        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) ||  snSetup.getShowAllNonUniqTraceByIp().equals("T")){
+//        }
+//        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByIp()) ||  snSetup.getShowAllNonUniqTraceByIp().equals("T")){
             if(!nullOrEmpty(snUpperLevel.getUlLotCode())){
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
             }
@@ -603,7 +603,7 @@ public class DeviceApprovalDAO {
             if(!nullOrEmpty(snUpperLevel.getUlDateCode())){
                 query.setParameter("DATE_CODE", snUpperLevel.getUlDateCode());
             }
-        }
+//        }
         
         if (snUniquePartSerial) {
             query.setParameter("PART_NUMBER", snUpperLevel.getUlPartNumber());
