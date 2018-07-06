@@ -112,11 +112,11 @@
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'timedControl'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIN}}">{{vm.vari[0].MIN}}</label><span class="required">*</span>
-                            <input type="number" class="form-control" ng-model="vm.maxLimitTc">    
+                            <input type="number" class="form-control" ng-model="vm.minLimitTc">    
                         </div>
                         <div class="col-md-6 col-sm-6" ng-show="vm.selectedElementType.id == 'timedControl'">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MAX}}">{{vm.vari[0].MAX}}</label><span class="required">*</span>
-                            <input type="number" class="form-control" ng-model="vm.minLimitTc">    
+                            <input type="number" class="form-control" ng-model="vm.maxLimitTc">    
                         </div>
                     </div>
                 </div>
@@ -126,7 +126,7 @@
                     <div class="pull-right">
                         <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.initializeVariables()" ><div class="fixed-length" style="width: 40px;">{{vm.vari[0].CLEAR}}</div></button>
                         <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 45px;">{{vm.vari[0].CANCEL}}</div></button>
-                        <button type="button" class="btn btn-primary" ng-click="vm.addCustomElement()" ng-disabled="!vm.label || (vm.selectedElementType.id == 'radiogroup' && !vm.radioGroupOptions ) || (vm.selectedElementType.id == 'timedControl' && (!vm.maxLimitTc || !vm.minLimitTc) )  ||  (vm.selectedElementType.id == 'dropdown' && !vm.dropDownOptions)" style="margin-right: 15px;" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                        <button type="button" class="btn btn-primary" ng-click="vm.addCustomElement()" ng-disabled="!vm.label || (vm.selectedElementType.id == 'radiogroup' && !vm.radioGroupOptions ) || (vm.selectedElementType.id == 'timedControl' && ((!vm.maxLimitTc && vm.maxLimitTc != 0) || (!vm.minLimitTc && vm.minLimitTc != 0)) )  ||  (vm.selectedElementType.id == 'dropdown' && !vm.dropDownOptions)" style="margin-right: 15px;" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
                     </div>
                 </div>
             </div>

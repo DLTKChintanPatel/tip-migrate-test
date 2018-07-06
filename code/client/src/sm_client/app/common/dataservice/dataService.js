@@ -2601,6 +2601,10 @@ class DataService {
         return this.doPut( 'sf/getAssignedSerialNumbersForWO', params );
     }
 
+    getCustomerData ( params ) {
+        return this.doPut( 'customer/getCustomer', params );
+    }
+
     assignSerialNumbersToWO ( params ) {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }

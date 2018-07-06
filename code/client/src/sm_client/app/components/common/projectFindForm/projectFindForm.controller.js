@@ -38,7 +38,7 @@ class ProjectFindFormController{
             project: this.findForm.project,
             description: this.findForm.description,
             businessUnit: this.userData.businessUnit,
-            appliesToFracas: this.findForm.fracas,
+            appliesToFracas: this.findForm.fracas == true ? 'T' : (this.findForm.fracas == false ? 'F' : this.findForm.fracas),
             contract: this.findForm.contract,
             priorityRating: this.findForm.priorityRating,
             contractType: this.findForm.contractType,

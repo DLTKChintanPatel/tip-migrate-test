@@ -76,7 +76,7 @@
 
             <div class="col-sm-6">
                 <div class="row">
-                    <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -30px">
+                    <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
                         <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
                     </div>
                     <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
@@ -86,13 +86,13 @@
                         </datalist>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px;margin-right: -10px">
-                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-click="vm.openQEFind()"> <span class="fa fa-ellipsis-v"></span></button>
+                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].QUERY}}" ng-click="vm.openQEFind()"> <span class="fa fa-ellipsis-v"></span></button>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
-                        <button class="btn btn-md btn-default " ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></span></button>
+                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].CLEAR_SCREEN}}" ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></span></button>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
-                        <button class="btn btn-md btn-default " ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
+                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
                     </div>
                 </div>
             </div>
@@ -231,8 +231,8 @@
             <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
 
             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
-            <button class="btn btn-md btn-sm btn-default" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
-            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULL_SCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
+            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
         </div>
     </div>
     <ui-view></ui-view>

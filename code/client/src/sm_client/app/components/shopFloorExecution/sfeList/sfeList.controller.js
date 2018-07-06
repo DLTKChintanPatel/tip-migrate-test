@@ -257,7 +257,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'sfeList.onRowClick', e );
 
-            if ( e.key ) {
+            if ( e.key && e.rowType != 'group' ){
                 let rowData = e.key;
                 let promise1 = super.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
                 promise1.then( result => {

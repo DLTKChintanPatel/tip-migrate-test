@@ -3,7 +3,7 @@ var supplierMaster = require('../SupplierMaster.js');
 var General = function () {
     var self = this;
     self.name = "General";
-    self.url = '';
+    self.url = supplierMaster.generalUrl;
     self.scope = supplierMaster.scope.$('div#SMIdentificationParentId');
 
     //General Tab
