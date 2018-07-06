@@ -855,6 +855,9 @@ class IpInspectController extends ComponentController {
             processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
         }
         this.domain.ipDto.processCodeList = processCodeList;
+        if ( this.domain.locus == 'SFE' ) {
+            this.domain.ipDto.isFromSfe = true;
+        }
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
@@ -890,6 +893,10 @@ class IpInspectController extends ComponentController {
                         self.scope.$broadcast( 'IP_RECORD_CHANGED' );
 
                         this.navigateToInspTab();
+
+                        if ( this.domain.externalDomain ) {
+                            this.domain.externalDomain.refreshData = true;
+                        }
                     }
                     //TODO
                     this.ipDataWasSaved();
