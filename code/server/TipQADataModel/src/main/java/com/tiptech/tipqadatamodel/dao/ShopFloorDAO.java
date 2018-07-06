@@ -276,11 +276,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SN_TRANS_CURR.CONCATENATED_UID, \n" );
         sb.append( "G_ITEM_MASTER.ITEM_TYPE, \n" );
         sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,  \n" );
         sb.append( "G_WORK_ORDERS.PLANNER, \n" );
         sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );        
         sb.append( "SN_TRANS_CURR.LINE_QTY, \n" );
         sb.append( "SN_TRANS_CURR.HEAT_CODE, \n" );
         sb.append( "SN_TRANS_CURR.DATE_CODE, \n" );
@@ -390,34 +391,36 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setConcatenatedUid( (String) item[24] );
             dto.setItemType( (String) item[25] );
             dto.setProject( (String) item[26] );
-            dto.setTemplateRouterCodeUsed( (String) item[27] );
-            if ( item[28] != null ) {
-                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[28] ).longValue() );
+            dto.setOrderQty(item[27] != null ? ((BigDecimal) item[27] ).longValue() : new Long("0"));
+            dto.setTemplateRouterCodeUsed( (String) item[28] );
+            if ( item[29] != null ) {
+                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[29] ).longValue() );
             }
-            dto.setPlanner( (String) item[29] );
-            dto.setJobdate( (Date) item[30] );
-            dto.setWorkOrderStatus( (String) item[31] );
-            if ( item[32] != null ) {
-                dto.setLineQty( ( (BigDecimal) item[32] ).longValue() );
+            dto.setPlanner( (String) item[30] );
+            dto.setJobdate( (Date) item[31] );
+            dto.setWorkOrderStatus( (String) item[32] );
+            
+            if ( item[33] != null ) {
+                dto.setLineQty( ( (BigDecimal) item[33] ).longValue() );
             }
-            dto.setHeatCode( (String) item[33] );
-            dto.setDateCode( (String) item[34] );
-            dto.setLotCode( (String) item[35] );
-            dto.setTraceCode( (String) item[36] );
-            dto.setPartIsOnHold( (String) item[37] );
-            dto.setPartDesc( (String) item[38] );
-            if ( item[39] != null ) {
-                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[39] ).longValue() );
-            }
+            dto.setHeatCode( (String) item[34] );
+            dto.setDateCode( (String) item[35] );
+            dto.setLotCode( (String) item[36] );
+            dto.setTraceCode( (String) item[37] );
+            dto.setPartIsOnHold( (String) item[38] );
+            dto.setPartDesc( (String) item[39] );
             if ( item[40] != null ) {
-                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[40] ).longValue() );
+                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[40] ).longValue() );
             }
             if ( item[41] != null ) {
-                dto.setRouteRev(( (BigDecimal) item[41] ).longValue() );
+                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[41] ).longValue() );
             }
-            dto.setRStatus((String) item[42] );  
-            if ( item[43] != null ) {
-                dto.setWoSerialCount( ( (Number) item[43] ).longValue() );
+            if ( item[42] != null ) {
+                dto.setRouteRev(( (BigDecimal) item[42] ).longValue() );
+            }
+            dto.setRStatus((String) item[43] );  
+            if ( item[44] != null ) {
+                dto.setWoSerialCount( ( (Number) item[44] ).longValue() );
             }
             
             response.add( dto );
