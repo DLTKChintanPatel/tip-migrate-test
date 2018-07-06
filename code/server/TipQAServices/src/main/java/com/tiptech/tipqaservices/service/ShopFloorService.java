@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
@@ -913,10 +914,12 @@ public class ShopFloorService {
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         for(String serialNumber: request.getSerialNumbers()){
             SnTransHist  snTransHistRecord = new SnTransHist();
-            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
+//            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
             SnTransCurr snTransCurrRecord = null;
             snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
             if(!isNull(snTransCurrRecord)){
+                snTransCurrRecord.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
+                snTransCurrRecord.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
                 snTransCurrRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
                 snTransCurrRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
                 snTransCurrRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
@@ -929,6 +932,7 @@ public class ShopFloorService {
                 snProcDAO.saveSnTransCurr(snTransCurrRecord);
             }
         }
+        this.updateSnTransToSpecificInstructionRelation(request);
         response = performCompletionUpdates(request);
         return response;
     }
@@ -1065,6 +1069,29 @@ public class ShopFloorService {
         snTransHistRecord.setWorkCenter(request.getCurrentWoOperationStep().getWorkCenter());
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
         snProcDAO.saveSnTransHist(snTransHistRecord);
+    }
+    
+    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+        SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
+        //Get SnTransHist records
+        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( specInstReqest );
+        List<SnSpecInstructions> instructions = new ArrayList<>();
+        List<String> buList = businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );
+        //Get all current active instructions
+        instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
+        //Save SnTransHist to Specific Instruction relation
+        for(int i =0; i<instructions.size(); i++){
+            for(int j =0; j<transHist.size(); j++){
+                SnTransSpecInstRel snTransSpecInstRel = new SnTransSpecInstRel();
+                snTransSpecInstRel.setSnsn(transHist.get(j).getSnsn());       
+                snTransSpecInstRel.setSnrev(transHist.get(j).getRevision());
+                snTransSpecInstRel.setBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
+                snTransSpecInstRel.setSpecInstSn(instructions.get(i).getSpecInstSn());
+                snTransSpecInstRel.setSpecInstRev(instructions.get(i).getSpecInstRev());
+                shopFloorDAO.saveSnTransSpecInst(snTransSpecInstRel);   
+            }
+
+        }
     }
 
     private void createOutBoudRecordsForShopFloorWO(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
