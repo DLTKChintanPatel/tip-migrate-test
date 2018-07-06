@@ -50,6 +50,7 @@ public class SFETraceableItemDTO {
     private String concatenatedUid;
     private String itemType;
     private String project;
+    private Long orderQty;
     private String templateRouterCodeUsed;
     private Long templateRouteRevUsed;
     private String planner;
@@ -287,6 +288,14 @@ public class SFETraceableItemDTO {
 
     public void setProject ( String project ) {
         this.project = project;
+    }
+
+    public Long getOrderQty() {
+        return orderQty;
+    }
+
+    public void setOrderQty(Long orderQty) {
+        this.orderQty = orderQty;
     }
 
     public String getTemplateRouterCodeUsed () {
