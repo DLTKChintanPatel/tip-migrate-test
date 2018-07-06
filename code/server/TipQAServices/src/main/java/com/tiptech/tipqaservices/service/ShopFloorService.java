@@ -397,14 +397,16 @@ public class ShopFloorService {
         return response;
     }
 
-    public SFEClockDTO getClockState () {
+    public SFEClockDTO getClockState (SFEClockRequestDTO req) {
 
         SFEClockDTO response = new SFEClockDTO();
-
-        SfeClock res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );
-
+        SfeClock res = new SfeClock();
+        if(req.getLoginId() == null ){
+            res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );            
+        }else{
+            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit());
+        }
         response.setClock( res );
-
         return response;
     }
 

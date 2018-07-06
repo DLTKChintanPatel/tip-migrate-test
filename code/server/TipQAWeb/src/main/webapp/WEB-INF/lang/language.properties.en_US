@@ -2503,3 +2503,4 @@ TC_LL_TC_NOT_COMPLETED = One or more Lower Level Traceable Configurations record
 TC_SOFTWARE_NAME_AND_VERSION_REQUIRED = Software Name and Version entry is required for one or more Lower Level Part Numbers (%1%) that have not been entered. 
 EXCLUDE_NONCONFORMANCE = Exclude Nonconformance 
 INCLUDE_NONCONFORMANCE = Include Nonconformance
+CLOCK_ON_WITNESS_OPTIONAL = Would you like to record time while witnessing?
