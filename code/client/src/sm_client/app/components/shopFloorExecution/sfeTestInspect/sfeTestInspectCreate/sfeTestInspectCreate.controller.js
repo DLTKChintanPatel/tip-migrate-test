@@ -1519,7 +1519,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.inspQty > 0) {
             this.disableStartingSN = true;
         }
-
+        if(this.dataObject.selectedSerials == undefined){
+            this.dataObject.selectedSerials = [];
+        }
         for (var i = 0; i < selectedSerialNumbers.length; i++) {
             this.dataObject.selectedSerials.push(selectedSerialNumbers[i]);
         }
@@ -1569,7 +1571,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         });
     }
     checkforNotCompeteSnOperations(serialNumberList) {
-        if (("T").equals(this.domain.currentOperationInfo.operation.preventIfPriorIncomplete)) {
+        if ( "T" == this.domain.currentOperationInfo.operation.preventIfPriorIncomplete ) {
             let openParams = {
                 "workOrder": this.domain.selectedWorkOrderData,
                 "routeRev": this.domain.selectedWorkOrderDatarouteRev,
