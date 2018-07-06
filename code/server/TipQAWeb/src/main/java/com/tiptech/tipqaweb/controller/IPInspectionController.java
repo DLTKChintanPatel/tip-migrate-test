@@ -233,7 +233,7 @@ public class IPInspectionController {
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {
         try {
             if (req != null && req.validate()) {
-                inspectionService.saveInspectionRow(req);
+                    inspectionService.saveInspectionRow(req);
             }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
