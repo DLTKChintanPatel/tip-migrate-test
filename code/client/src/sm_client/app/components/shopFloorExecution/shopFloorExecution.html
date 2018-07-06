@@ -467,8 +467,23 @@
         </div>
     </div>
 </div>
-<!-- Clock On Modal -->
-<div class="modal" id="witnessClockOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!--witness ClockOnRequest Modal-->
+<div class="modal2 fade" id="witnessClockOnRequestModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].CLOCK_ON_WITNESS_OPTIONAL}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.witnessClockOnRequestModalClickOK()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" ng-click="vm.witnessClockOnRequestModalClickNO()">{{vm.vari[0].NO}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--witness Clock On Modal -->
+<div class="modal2" id="witnessClockOnModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -505,7 +520,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.witnessClockOnClickOk()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" ng-click="vm.witnessClockOnModalClickOk()">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>
@@ -755,8 +770,8 @@
         </div>
     </div>
 </div>
-
-<div class="modal" id="witnessModal" tabindex="-1" role="dialog" data-backdrop="static">
+<!--witness Modal-->
+<div class="modal" id="witnessModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -804,26 +819,25 @@
                     </div>
                 </div>
                     <div class="row margin-btn-rows">
-                    <div class="col-sm-4">
+                      <div class="col-sm-4">
                         <label class="ng-binding">Witness Quantity</label>
                         <input type="number" id="witnessQuantity" readonly="vm.domain.selectedWorkOrderData.woSerialCount!=0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
-            </div>
-                    <div class="col-sm-4" style="padding-top:25px">
+                      </div>
+                      <div class="col-sm-4" style="padding-top:25px">
                         <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount==0 || !vm.witnessAuthenticated" ng-click="vm.witnessSnAssign()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
-            </div>
-                    <div class="col-sm-4" style="padding-top:25px">
-                        <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated && vm.witnessQuantity <=0" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
+                      </div>
+                      <div class="col-sm-4" style="padding-top:25px">
+                        <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated || vm.witnessQuantity <=0" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
                         <button type="button" class="btn btn-sm btn-primary pull-right" style="margin-right:10px" data-dismiss="modal" ng-click="vm.cancelAddWitness()">{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
-            <!-- <div class="modal-footer">
-            </div> -->
-        </div>
-    </div>
-</div>
+
 <!-- witness same as user error modal-->
-<div class="modal2 fade" id="witnessSameUserPrevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="witnessSameUserPrevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" data-keyboard="false">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -836,8 +850,23 @@
     </div>
 </div>
 
+<!-- witness previously clocked on error modal-->
+<div class="modal" id="witnessPreviousClockOnModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.witnessPreviousClockOnModalClickNO()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.witnessPreviousClockOnModalClickYES()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Serial Number Witness Modal -->
-<div class="modal2" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal2" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -897,7 +926,7 @@
     </div>
 </div>
 <!-- Witness Comment Warning Modal -->
-<div class="modal3" id="witnessCommentRequiredModal" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal3" id="witnessCommentRequiredModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -920,7 +949,7 @@
             </div>
             <div class="modal-footer">
                     <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.notWitnessedWarnContinue()">OK</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.notWitnessedWarnContinue()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -935,7 +964,7 @@
                 </div>
             </div>
             <div class="modal-footer">                
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">OK</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -951,7 +980,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.notWitnessedQuantityWarnModalClickOk()">OK</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.notWitnessedQuantityWarnModalClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -966,7 +995,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">OK</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -981,7 +1010,7 @@
                 </div>
             </div>
             <div class="modal-footer">                
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ngclick="vm.genericWarningModalClose()">OK</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ngclick="vm.genericWarningModalClose()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

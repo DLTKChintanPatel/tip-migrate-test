@@ -175,7 +175,15 @@ class WoListService {
             {
                 "alignment": 'center',
                 "dataField": 'duration',
-                "caption":   lang.DURATION
+                "caption":   'Time Remaining (Mins)',
+                "cellTemplate": function ( container, options ) {
+                    if ( options.data.duration <= 0 ) {
+                        container.addClass( 'tip-red-background' );
+                    } else if ( options.data.duration <= 20 ) {
+                        container.addClass( 'tip-yellow-background' );
+                    } 
+                    container[0].innerText = options.data.duration;
+                },
             },
             {
                 "alignment": 'center',
@@ -245,14 +253,25 @@ class WoListService {
         }
     }
 
+    formatDateAfterSubtractingMins ( dateToFrmtDateDetailed, dateObj, minsToSubtract ) {
+        if ( dateObj && minsToSubtract) {
+            let dateToFormat =  new Date( dateObj );
+            dateToFormat.setMinutes(dateToFormat.getMinutes() - minsToSubtract);
+            return dateToFrmtDateDetailed(dateToFormat);
+        } else {
+            return null;
+        }
+    }
+
+
     getSfeDashboardGridData(dateToFrmtDateDetailed) {
         let data = [
             {
                 "workOrder": "N7.3.18.2",
                 "partNumber": "AA00-55",
                 "device":"Oven 1",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 10,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 125),
+                "duration": 19,
                 "stepSn": 31740,
                 "groupId": 2018388,
                 "routeRev": 1,
@@ -307,8 +326,8 @@ class WoListService {
                 "workOrder": "N7.3.18.2",
                 "partNumber": "AA00-55",
                 "device":"Oven 2",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 20,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 133),
+                "duration": 27,
                 "stepSn": 31741,
                 "groupId": 2018389,
                 "routeRev": 1,
@@ -363,8 +382,8 @@ class WoListService {
                 "workOrder": "N7.3.18.2",
                 "partNumber": "AA00-55",
                 "device":"Oven 3",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 30,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 201),
+                "duration": -11,
                 "stepSn": 31742,
                 "groupId": 2018390,
                 "routeRev": 1,
@@ -419,8 +438,8 @@ class WoListService {
                 "workOrder": "N7.3.18.2",
                 "partNumber": "AA00-55",
                 "device":"Oven 4",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 40,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 272),
+                "duration": 53,
                 "stepSn": 31743,
                 "groupId": 2018391,
                 "routeRev": 1,
@@ -474,8 +493,8 @@ class WoListService {
                 "workOrder": "N7.3.18.3",
                 "partNumber": "AA00-56",
                 "device":"Oven 1",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 10,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 311),
+                "duration": 43,
                 "stepSn": 31740,
                 "groupId": 2018388,
                 "routeRev": 1,
@@ -530,8 +549,8 @@ class WoListService {
                 "workOrder": "N7.3.18.3",
                 "partNumber": "AA00-56",
                 "device":"Oven 2",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 20,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 329),
+                "duration": 29,
                 "stepSn": 31741,
                 "groupId": 2018389,
                 "routeRev": 1,
@@ -586,8 +605,8 @@ class WoListService {
                 "workOrder": "N7.3.18.3",
                 "partNumber": "AA00-56",
                 "device":"Oven 3",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 30,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 167),
+                "duration": 100,
                 "stepSn": 31742,
                 "groupId": 2018390,
                 "routeRev": 1,
@@ -642,8 +661,8 @@ class WoListService {
                 "workOrder": "N7.3.18.3",
                 "partNumber": "AA00-56",
                 "device":"Oven 4",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 40,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 139),
+                "duration": 43,
                 "stepSn": 31743,
                 "groupId": 2018391,
                 "routeRev": 1,
@@ -697,8 +716,8 @@ class WoListService {
                 "workOrder": "N7.3.18.4",
                 "partNumber": "AA00-57",
                 "device":"Oven 1",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 10,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 151),
+                "duration": 36,
                 "stepSn": 31740,
                 "groupId": 2018388,
                 "routeRev": 1,
@@ -753,7 +772,7 @@ class WoListService {
                 "workOrder": "N7.3.18.4",
                 "partNumber": "AA00-57",
                 "device":"Oven 2",
-                "startTime": dateToFrmtDateDetailed(new Date()),
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 249),
                 "duration": 20,
                 "stepSn": 31741,
                 "groupId": 2018389,
@@ -809,8 +828,8 @@ class WoListService {
                 "workOrder": "N7.3.18.4",
                 "partNumber": "AA00-57",
                 "device":"Oven 3",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 30,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 183),
+                "duration": 62,
                 "stepSn": 31742,
                 "groupId": 2018390,
                 "routeRev": 1,
@@ -865,8 +884,8 @@ class WoListService {
                 "workOrder": "N7.3.18.4",
                 "partNumber": "AA00-57",
                 "device":"Oven 4",
-                "startTime": dateToFrmtDateDetailed(new Date()),
-                "duration": 40,
+                "startTime": this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 108),
+                "duration": 77,
                 "stepSn": 31743,
                 "groupId": 2018391,
                 "routeRev": 1,
