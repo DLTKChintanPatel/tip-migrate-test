@@ -522,6 +522,8 @@ public class InspectionService {
         
         IPInspectionResponseDTO response = new IPInspectionResponseDTO();
         
+        Date now = dateUtils.getCurrentDBDate();
+        
         ipDuplicateDTO duplicateReinspection = duplicateReinspection(req);
         if(duplicateReinspection.getDuplicateWarning() != null){
             response.setDuplicateWarning(duplicateReinspection);
@@ -547,6 +549,10 @@ public class InspectionService {
         }
         if ( reqRec.getInspStatus() == null ) {
             reqRec.setInspStatus( "W" );
+        }else{
+            if(reqRec.getDateInsp() == null){
+                reqRec.setDateInsp(now);
+            }
         }
         if ( reqRec.getIsKeyDataModified() == null ) {
             reqRec.setIsKeyDataModified( "F" );
@@ -600,7 +606,7 @@ public class InspectionService {
         }
         
         List<SerialDTO> list = req.getSerialList();
-        Date now = dateUtils.getCurrentDBDate();
+        
         for ( int i = 0 ; i < list.size() ; i++ ) {
             SerialDTO t = list.get( i );
             t.setBusinessUnit( reqRec.getBusinessUnit() );

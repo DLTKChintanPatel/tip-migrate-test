@@ -446,12 +446,12 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
         cr.add( Restrictions.disjunction()
                 .add( Restrictions.eq( "stepOrder", req.getStepOrder() ) )
-                .add( Restrictions.eq( "stepOrder", null ) )
+                .add(Restrictions.isNull("stepOrder"))
                 .add( Restrictions.eq( "stepOrder", 0L ) )
         );
         cr.add( Restrictions.disjunction()
                 .add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) )
-                .add( Restrictions.eq( "stepOrderSub", null ) )
+                .add(Restrictions.isNull("stepOrderSub"))
                 .add( Restrictions.eq( "stepOrderSub", 0L ) )
         );
         List<SnSpecInstructions> response = cr.list();
