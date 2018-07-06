@@ -224,4 +224,52 @@ public class TransactionDAO extends BaseDAO {
             throw exception;
         }
     }
+    
+    public List<Object[]> getTransectionList(String businessUnit, long ipsn) {
+        StringBuilder sb = new StringBuilder(1000);
+        sb.append("SELECT IP_TRANSACT.DATE_TRANSACT,\n" +
+                    "  IP_TRANSACT.IP_TRANSACT_SN,\n" +
+                    "  IP_TRANSACT.MRP_STATUS,\n" +
+                    "  IP_TRANSACT.SERIAL_NUM,\n" +
+                    "  IP_TRANSACT.CHILD_NCSN,\n" +
+                    "  IP_TRANSACT.IP_TRANSACT_PK,\n" +
+                    "  IP_TRANSACT.IPSN,\n" +
+                    "  IP_TRANSACT.PART_NUMBER,\n" +
+                    "  IP_TRANSACT.R_STATUS,\n" +
+                    "  IP_TRANSACT.WHO_RESP,\n" +
+                    "  IP_TRANSACT.BUSINESS_UNIT,\n" +
+                    "  IP_TRANSACT.UID_CONFIRMED,\n" +
+                    "  IP_TRANSACT.DATE_CONFIRMED,\n" +
+                    "  IP_TRANSACT.WHO_CONFIRMED,\n" +
+                    "  IP_TRANSACT.STORED_UID,\n" +
+                    "  IP_TRANSACT.RAW_UID,\n" +
+                    "  IP_TRANSACT.CONCATENATED_UID,\n" +
+                    "  IP_TRANSACT.QUANTITY,\n" +
+                    "  IP_TRANSACT.HEAT_CODE,\n" +
+                    "  IP_TRANSACT.DATE_CODE,\n" +
+                    "  IP_TRANSACT.LOT_CODE,\n" +
+                    "  (SELECT\n" +
+                    "    CASE\n" +
+                    "      WHEN COUNT (*) = 0\n" +
+                    "      THEN 'F'\n" +
+                    "      ELSE 'T'\n" +
+                    "    END\n" +
+                    "  FROM SN_UPPER_LEVEL\n" +
+                    "  WHERE (UL_PART_NUMBER = IP_TRANSACT.PART_NUMBER)\n" +
+                    "  AND (UL_SERIAL_NUMBER = IP_TRANSACT.SERIAL_NUM)\n" +
+                    "  AND (BUSINESS_UNIT    = IP_TRANSACT.BUSINESS_UNIT)\n" +
+                    "  AND (R_STATUS         = 'A')\n" +
+                    "  ) AS CONFIG_CREATED\n" +
+                    "FROM IP_TRANSACT IP_TRANSACT\n" +
+                    "WHERE IP_TRANSACT.BUSINESS_UNIT = :BUSINESS_UNIT\n" +
+                    "AND R_STATUS = 'A'\n"+
+                    "AND IP_TRANSACT.IPSN            = :IPSN");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("IPSN", ipsn);
+        List<Object[]> result = query.list();
+        return result;
+    }
 }

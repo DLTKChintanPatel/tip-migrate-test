@@ -41,6 +41,7 @@ public class SnLowerLevel  implements java.io.Serializable {
      private String whoConfirmed;
      private String storedUid;
      private BigDecimal llQuantity;
+     private BigDecimal totalQuantity;
      private String llQtyType;
      private String llComponentFindNumber;
      private Long llComponentLnNumber;
@@ -299,6 +300,15 @@ public class SnLowerLevel  implements java.io.Serializable {
     public void setLlQuantity(BigDecimal llQuantity) {
         this.llQuantity = llQuantity;
     }
+
+    public BigDecimal getTotalQuantity() {
+        return totalQuantity;
+    }
+
+    public void setTotalQuantity(BigDecimal totalQuantity) {
+        this.totalQuantity = totalQuantity;
+    }
+        
     public String getLlQtyType() {
         return this.llQtyType;
     }

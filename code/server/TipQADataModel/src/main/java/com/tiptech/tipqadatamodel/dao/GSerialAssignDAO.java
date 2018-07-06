@@ -24,6 +24,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -284,20 +285,26 @@ public class GSerialAssignDAO {
         return records;
     }
     
-    public void updateGSerialAssign(GSerialAssign gSerialAssign) throws Exception  {
+    public void updateGSerialAssign(GSerialAssign gSerialAssign) throws Exception  {  
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
-        Transaction tx = session.beginTransaction();
-        tx.setTimeout(10000);
-
-        try {
-            session.update(gSerialAssign);
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            GSerialAssignAudit gSerialAssignAudit = new GSerialAssignAudit();
+            BeanUtils.copyProperties(gSerialAssign, gSerialAssignAudit);
+            session.saveOrUpdate(gSerialAssign);
+            session.save(gSerialAssignAudit);
             tx.commit();
             session.close();
-        } catch (Exception e) {
-            tx.rollback();
-            session.close();
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
             throw e;
-        }                
+        } finally {
+            session.close();
+        }
     }
     
     public void addGSerialAssignAudit(GSerialAssignAudit gSerialAssignAudit) throws Exception  {

@@ -79,6 +79,8 @@ public class SFEWorkOrderDTO {
     private String rStatus;
     private String traceBySerialNumber;
     private Long woSerialCount;
+    private String warehouse;
+    private String factoryCode;
 
     public SFEWorkOrderDTO () {
     }
@@ -481,6 +483,22 @@ public class SFEWorkOrderDTO {
 
     public void setWoSerialCount ( Long woSerialCount ) {
         this.woSerialCount = woSerialCount;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
     }
 
 }

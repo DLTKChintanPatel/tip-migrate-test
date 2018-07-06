@@ -17,6 +17,8 @@ public final class StringHelper {
     
     public static final String EMPTY_STRING = "";
     
+    public static final String NEWLINE = "\n";
+    
     //lgh - 12/9/2015: reimplemented existing Pascal method from uUtilsGlobal. 
     //TODO Reimplement to be simpler and easier to read (less nested if statements).
     public static String IncRevLetter(String aLetter) {

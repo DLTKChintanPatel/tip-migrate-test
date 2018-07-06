@@ -37,10 +37,14 @@ public class SnUpperLevel  implements java.io.Serializable {
      private String ulHeatCode;
      private String ulTraceCode;
      private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateConfirmed;
      private String whoConfirmed;
      private String storedUid;
      private BigDecimal ulQuantity;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date configEffDate;
      private String workOrder;
      private String rawUid;

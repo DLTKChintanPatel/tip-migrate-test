@@ -1,5 +1,6 @@
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -8,18 +9,18 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDispositionManagerDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SerialDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
@@ -29,7 +30,10 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.regex.Pattern;
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -38,6 +42,19 @@ import org.springframework.stereotype.Service;
 @Service( value = "SerialService" )
 @Scope( "singleton" )
 public class SerialService {
+
+    final static Logger logger = LogManager.getLogger( SerialService.class );
+
+    final static String GS = "~d029";  // "\035"
+    final static String RS = "~d030";  // "\036"
+    final static String EOT = "~d004"; // "\004"
+    final static String START = "[)>";
+    final static String TYPE = "06";
+    final static String PARTDI = "1P";
+    final static String SERIALDI = "S";
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -65,13 +82,13 @@ public class SerialService {
 
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
-    
+
     @Autowired
     private DateUtils dateUtils;
-    
+
     @Autowired
     private MemoService memoService;
 
@@ -138,9 +155,9 @@ public class SerialService {
         // prep work done, time to iterate the sn list
         for ( int i = 0; i < serialList.size(); i++ ) {
             String serialNum = serialList.get( i );
-            
+
             long cnt = serialDAO.getIntSnTransTmpCount( buList, partList, serialNum, scrapOpCode );
-            
+
             if ( cnt > 0 ) {
                 response.add( serialNum );
                 continue;
@@ -182,28 +199,121 @@ public class SerialService {
 
         return response;
     }
-    
-    public updateGSerialAssignResponse updateGSerialAssign(updateGSerialAssignRequestDTO req) throws IllegalAccessException, InvocationTargetException, Exception{
+
+    public updateGSerialAssignResponse updateGSerialAssign ( updateGSerialAssignRequestDTO req ) throws IllegalAccessException, InvocationTargetException, Exception {
         updateGSerialAssignResponse response = new updateGSerialAssignResponse();
-        
+
         GSerialAssign serialAssign = req.getgSerialAssign();
-        
-        if(req.isMemoEdited() == true){
-           long mtsn =  memoService.saveMemo("SN", serialAssign.getBusinessUnit(), req.getMemoText(), serialAssign.getCustSnMtsn());
-           serialAssign.setCustSnMtsn(mtsn);
+
+        if ( req.isMemoEdited() == true ) {
+            long mtsn = memoService.saveMemo( "SN", serialAssign.getBusinessUnit(), req.getMemoText(), serialAssign.getCustSnMtsn() );
+            serialAssign.setCustSnMtsn( mtsn );
         }
-        
-        
-        serialAssign.setRevision((req.getgSerialAssign().getRevision()+1));
+
+        serialAssign.setRevision( ( req.getgSerialAssign().getRevision() + 1 ) );
         Date now = dateUtils.getCurrentDBDate();
-        serialAssign.setDateModified(now);
+        serialAssign.setDateModified( now );
         GSerialAssignAudit serialAssignAudit = new GSerialAssignAudit();
-        BeanUtils.copyProperties(serialAssignAudit, serialAssign);
-        gSerialAssignDAO.updateGSerialAssign(serialAssign);
-        gSerialAssignDAO.addGSerialAssignAudit(serialAssignAudit);
-        
-        response.setSerialAssign(serialAssign);
+        BeanUtils.copyProperties( serialAssignAudit, serialAssign );
+        gSerialAssignDAO.updateGSerialAssign( serialAssign );
+        gSerialAssignDAO.addGSerialAssignAudit( serialAssignAudit );
+
+        response.setSerialAssign( serialAssign );
         return response;
     }
 
+    public Pattern getRegexFromCommaString ( String cs ) {
+        if ( org.apache.commons.lang.StringUtils.isEmpty( cs ) ) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder( 100 );
+        String arr[] = cs.split( "," );
+        for ( String item : arr ) {
+            if ( sb.length() > 0 ) {
+                sb.append( "|" );
+            }
+            sb.append( Pattern.quote( item ) );
+        }
+        Pattern pat = Pattern.compile( sb.toString() );
+        logger.debug( "getSerialDisallowRegex :" + pat.pattern() + ":" );
+        return pat;
+    }
+
+    public Pattern getSerialDisallowedRegex ( String businessUnit ) {
+        if ( businessUnit == null ) {
+            businessUnit = userInfo.getBusinessUnit();
+        }
+        GBusinessUnit bu = businessUnitDAO.getGBusinessUnit( businessUnit );
+        StringBuilder sb = new StringBuilder( 100 );
+        if ( bu != null && "T".equals( bu.getActivateSnSpecialChars() ) ) {
+            String sc = bu.getSpecialCharacters();
+            if ( org.apache.commons.lang.StringUtils.isNotEmpty( sc ) ) {
+                Pattern pat = getRegexFromCommaString( sc );
+                logger.debug( "getSerialDisallowRegex :" + pat.pattern() + ":" );
+                return pat;
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
+    }
+
+    public UidDTO buildUid ( String agencyCode, String enterpriseId, String partNumber, String serialNumber ) {
+        UidDTO response = new UidDTO();
+
+        String entDI;
+        switch ( agencyCode ) {
+            case "D":
+                entDI = "17V";
+                break;
+            case "UN":
+                entDI = "12V";
+                break;
+            case "LD":
+                entDI = "7L";
+                break;
+            default:
+                return response;
+        }
+
+        StringBuffer storedUid = new StringBuffer();
+        StringBuffer rawUid = new StringBuffer();
+        StringBuffer concatUid = new StringBuffer();
+
+        storedUid.append( START );
+        storedUid.append( TYPE );
+        storedUid.append( entDI );
+        storedUid.append(enterpriseId );
+        storedUid.append( PARTDI );
+        storedUid.append( partNumber );
+        storedUid.append( SERIALDI );
+        storedUid.append( serialNumber );
+
+        rawUid.append( START );
+        rawUid.append( RS );
+        rawUid.append( TYPE );
+        rawUid.append( GS );
+        rawUid.append( entDI );
+        rawUid.append(enterpriseId );
+        rawUid.append( GS );
+        rawUid.append( PARTDI );
+        rawUid.append( partNumber );
+        rawUid.append( GS );
+        rawUid.append( SERIALDI );
+        rawUid.append( serialNumber );
+        rawUid.append( RS );
+        rawUid.append( EOT );
+
+        concatUid.append(agencyCode );
+        concatUid.append(enterpriseId );
+        concatUid.append( partNumber );
+        concatUid.append( serialNumber );
+
+        response.setStoredUid( storedUid.toString() );
+        response.setRawUid( rawUid.toString() );
+        response.setConcatenatedUid( concatUid.toString() );
+
+        return response;
+    }
 }

@@ -6,10 +6,14 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
 
 public class TcGetRequestDTO {
     
     private long ulsn;
+    private String serialNumber;
+    private String partNumber;
     private String businessUnit;
 
     public long getUlsn() {
@@ -28,14 +32,51 @@ public class TcGetRequestDTO {
         this.businessUnit = businessUnit;
     }
     
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+    
     public boolean validate() throws Exception {
-        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getUlsn() == 0) {
-            String message = "Traceable Configuration Get request expects a value for the following : \nReceived the values :Business Unit : " + getBusinessUnit()
-                   + "\nULSN : " + getUlsn();
-            throw new IllegalArgumentException(message);
+        boolean result=false; 
+        if(businessUnit != null) {
+            if(
+                    (this.getUlsn() > 0)|| 
+                    (this.serialNumber != null && this.partNumber != null && this.partNumber.trim().length() > 0 && this.serialNumber.trim().length() > 0)) {
+                result = true;
+            }
         }
-        result = true;
+        if(!result) {
+       
+            StringBuilder message = new StringBuilder(500);
+            message.append("Traceable Configuration request expects a value for BU, and for ULSN or for both serial and partnumbers.")
+                    .append(StringHelper.NEWLINE)
+                    .append("Received the values :")
+                    .append(StringHelper.NEWLINE)
+                    .append("Business Unit : ")
+                    .append(this.businessUnit)
+                    .append(StringHelper.NEWLINE)
+                    .append("ULSN : ")
+                    .append(this.ulsn)
+                    .append(StringHelper.NEWLINE)
+                    .append("Part Number : ")
+                    .append(this.partNumber)
+                    .append(StringHelper.NEWLINE)
+                    .append("Serial Number : ")
+                    .append(this.serialNumber);
+            throw new IllegalArgumentException(message.toString());
+        }
 
         return result;
     }

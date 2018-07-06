@@ -260,42 +260,42 @@ public class InspectionService {
         }
 
         // loading serial numbers
-        List<IpTransact> ipTransactionList = transactionDAO.getTransactionList(ipRec.getBusinessUnit(), ipRec.getIpsn());
+        List<Object[]> ipTransactionListObject = transactionDAO.getTransectionList(ipRec.getBusinessUnit(), ipRec.getIpsn());
         List<SerialDTO> serialDTOList = new ArrayList<>();
-        for (IpTransact ipTransact : ipTransactionList) {
-            Long childNcsn = ipTransact.getChildNcsn();
+        for (Object queryObject[] : ipTransactionListObject) {
             SerialDTO serialDTO = new SerialDTO();
-            serialDTO.setDateTransact(ipTransact.getDateTransact());
-            serialDTO.setIpTransactSn(ipTransact.getIpTransactSn());
-            serialDTO.setMrpStatus(ipTransact.getMrpStatus());
-            serialDTO.setSerialNum(ipTransact.getSerialNum());
-            serialDTO.setChildNcsn(childNcsn);  //JPC 4/6/16 ID#31949
+            serialDTO.setDateTransact((Date) queryObject[0]);
+            serialDTO.setIpTransactSn((queryObject[1] != null) ? ((BigDecimal) queryObject[1]).longValue() : null);
+            serialDTO.setMrpStatus((String) queryObject[2]);
+            serialDTO.setSerialNum((String) queryObject[3]);
+            Long childNcsn = (queryObject[4] != null) ? ((BigDecimal) queryObject[4]).longValue() : null;
+            serialDTO.setChildNcsn(childNcsn);
             if(!isNull(childNcsn)) {
-                Nonconform nonconform = nonconformanceDAO.getNonconformance(childNcsn, ipTransact.getBusinessUnit());
+                Nonconform nonconform = nonconformanceDAO.getNonconformance(childNcsn, (String) queryObject[10]);
                 serialDTO.setChildNcsnStatus(nonconform.getNcStatus());
             } else {
                 serialDTO.setChildNcsnStatus(null);
             }
-            serialDTO.setIpTransactPk(ipTransact.getIpTransactPk());
-            serialDTO.setIpsn(ipTransact.getIpsn());
-            serialDTO.setPartNumber(ipTransact.getPartNumber());
-            serialDTO.setRStatus(ipTransact.getRStatus());
-            serialDTO.setWhoResp(ipTransact.getWhoResp());
-            serialDTO.setIpTransactSn(ipTransact.getIpTransactSn());
-            serialDTO.setBusinessUnit(ipTransact.getBusinessUnit());
-            serialDTO.setUidConfirmed(ipTransact.getUidConfirmed());
-            serialDTO.setDateConfirmed(ipTransact.getDateConfirmed());
-            serialDTO.setWhoConfirmed(ipTransact.getWhoConfirmed());
-            serialDTO.setStoredUid(ipTransact.getStoredUid());
-            serialDTO.setRawUid(ipTransact.getRawUid());
-            serialDTO.setConcatenatedUid(ipTransact.getConcatenatedUid());
-            serialDTO.setQuantity(ipTransact.getQuantity());
-            serialDTO.setHeatCode(ipTransact.getHeatCode());
-            serialDTO.setDateCode(ipTransact.getDateCode());
-            serialDTO.setLotCode(ipTransact.getLotCode());
+            serialDTO.setIpTransactPk(((BigDecimal) queryObject[5]).longValue());
+            serialDTO.setIpsn(((BigDecimal) queryObject[6]).longValue());
+            serialDTO.setPartNumber((String) queryObject[7]);
+            serialDTO.setRStatus((String) queryObject[8]);
+            serialDTO.setWhoResp((String) queryObject[9]);
+            serialDTO.setBusinessUnit((String) queryObject[10]);
+            serialDTO.setUidConfirmed((String) queryObject[11]);
+            serialDTO.setDateConfirmed((Date) queryObject[12]);
+            serialDTO.setWhoConfirmed((String) queryObject[13]);
+            serialDTO.setStoredUid((String) queryObject[14]);
+            serialDTO.setRawUid((String) queryObject[15]);
+            serialDTO.setConcatenatedUid((String) queryObject[16]);
+            serialDTO.setQuantity((BigDecimal) queryObject[17]);
+            serialDTO.setHeatCode((String) queryObject[18]);
+            serialDTO.setDateCode((String) queryObject[19]);
+            serialDTO.setLotCode((String) queryObject[20]);
+            serialDTO.setConfigCreated(String.valueOf(queryObject[21]));
             serialDTOList.add(serialDTO);
         }
-        response.setSerialList( ipTransactionList );
+        response.setSerialList( serialDTOList );
 
         // load existing ip criteria
         List<IpResult> ipResultList = inspectionDAO.getIpResultList(ipRec.getBusinessUnit(), ipRec.getIpsn());
@@ -522,6 +522,8 @@ public class InspectionService {
         
         IPInspectionResponseDTO response = new IPInspectionResponseDTO();
         
+        Date now = dateUtils.getCurrentDBDate();
+        
         ipDuplicateDTO duplicateReinspection = duplicateReinspection(req);
         if(duplicateReinspection.getDuplicateWarning() != null){
             response.setDuplicateWarning(duplicateReinspection);
@@ -547,6 +549,10 @@ public class InspectionService {
         }
         if ( reqRec.getInspStatus() == null ) {
             reqRec.setInspStatus( "W" );
+        }else{
+            if(reqRec.getDateInsp() == null){
+                reqRec.setDateInsp(now);
+            }
         }
         if ( reqRec.getIsKeyDataModified() == null ) {
             reqRec.setIsKeyDataModified( "F" );
@@ -555,7 +561,7 @@ public class InspectionService {
             reqRec.setIsLotControlled( "F" );
         }
         if ( reqRec.getIsSerialized() == null ) {
-            List<IpTransact> serialList = req.getSerialList();
+            List<SerialDTO> serialList = req.getSerialList();
             if ( serialList != null && serialList.size() > 0 && 
                     StringUtils.isNotEmpty( serialList.get( 0 ).getSerialNum() ) ) {
                 reqRec.setIsSerialized( "T" );
@@ -599,10 +605,10 @@ public class InspectionService {
             reqRec.setHostOrganization( gWorkOrders.getHostOrganization() );
         }
         
-        List<IpTransact> list = req.getSerialList();
-        Date now = dateUtils.getCurrentDBDate();
+        List<SerialDTO> list = req.getSerialList();
+        
         for ( int i = 0 ; i < list.size() ; i++ ) {
-            IpTransact t = list.get( i );
+            SerialDTO t = list.get( i );
             t.setBusinessUnit( reqRec.getBusinessUnit() );
             if ( t.getQuantity() == null || t.getQuantity() == BigDecimal.ZERO ) {
                 t.setQuantity( BigDecimal.ONE );
@@ -683,7 +689,7 @@ public class InspectionService {
             inspectionDAO.saveIpRecordToProc(ipRecord, req.getProcessCodeList());
             
             //TODO do actual save additional items
-            List<IpTransact> list = req.getSerialList();
+            List<SerialDTO> list = req.getSerialList();
             if ( list == null ) {
                 list = new ArrayList<>();
             }
@@ -695,16 +701,18 @@ public class InspectionService {
             }
             // add ipsn
             for ( int i = 0 ; i < list.size() ; i++ ) {
-                IpTransact t = list.get( i );
+                SerialDTO t = list.get( i );
                 if ( t.getIpsn() == 0 ) {
                     t.setIpsn( ipRecord.getIpsn() );
                 }
             }
             
             for ( int i = 0 ; i < list.size() ; i++ ) {
-                IpTransact t = list.get( i );
+                SerialDTO t = list.get( i );
                 t.setIpsn( ipRecord.getIpsn() );
-                transactionDAO.saveIpTransact( t );
+                IpTransact ipTransact = new IpTransact();
+                BeanUtils.copyProperties(ipTransact, t);
+                transactionDAO.saveIpTransact( ipTransact );
             }   
             
             //
@@ -1408,7 +1416,7 @@ public class InspectionService {
                 memoRequestDTO.setrStatus("A");
 
                 memoRequestDTO.setMtsn(critCode.getInstMtsn());
-                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getText());
+                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getMemoHtml());
             } else {
                 inspectionCriteriaDTO.setResult("");
             }
@@ -2887,7 +2895,7 @@ public class InspectionService {
         ipDuplicateDTO warning = new ipDuplicateDTO();
          
         IPInspectRecord ipRec = req.getIpRec();
-        List<IpTransact> serialList = req.getSerialList();
+        List<SerialDTO> serialList = req.getSerialList();
         ipRec.setBusinessUnit(userInfo.getBusinessUnit()); 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
          
@@ -2915,7 +2923,7 @@ public class InspectionService {
            
            List<String> overlap = new ArrayList<>();
            
-           for(IpTransact serialList1 : serialList){
+           for(SerialDTO serialList1 : serialList){
                for(IpTransact transactData1 : transactData){
                    if(serialList1.getSerialNum() == transactData1.getSerialNum()){
                        overlap.add(serialList1.getSerialNum());
