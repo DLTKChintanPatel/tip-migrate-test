@@ -26,14 +26,14 @@ try {
                 var fieldStr = 'qualitative.' + field;
                 var elem = eval(fieldStr);
                 expect(elem.isPresent()).toBe(true);
-                expect(elem.getAttribute('readonly')).toEqual('readonly');
+                expect(elem.getAttribute('readonly')).toBe('true');
                 elem.getAttribute('value').then(function(originalValue) {
                     if(originalValue == testStrA) {
-                        elem.click().clear().sendKeys(testStrB);
+                        elem.sendKeys(testStrB);
                         expect(elem.getAttribute('value')).not.toBe(testStrB);
                         expect(elem.getAttribute('value')).toBe(originalValue);
                     } else {
-                        elem.click().clear().sendKeys(testStrA);
+                        elem.sendKeys(testStrA);
                         expect(elem.getAttribute('value')).not.toBe(testStrA);
                         expect(elem.getAttribute('value')).toBe(originalValue);
                     }

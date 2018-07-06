@@ -18,8 +18,8 @@ try {
         },
         testFunction: function() {
 			processMonthlyResults.poDeliveryTab.click();
-            expect(poDelivery.quantityLateField.isPresent()).toBe(true);
-            expect(poDelivery.quantityLateField.getAttribute('value')).toBeTruthy();
+            expect(poDelivery.latePiecesField.isPresent()).toBe(true);
+            expect(poDelivery.latePiecesField.getAttribute('value')).toBeTruthy();
         }
     }
 } catch(e) {
