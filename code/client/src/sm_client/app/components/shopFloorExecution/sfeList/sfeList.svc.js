@@ -160,6 +160,11 @@ class sfeListService {
                 caption: lang.WO_PROJECT
             },
             {
+                alignment:'center',
+                dataField: 'orderQty',
+                caption: lang.ORDER_QUANTITY
+            },
+            {
                 alignment: 'center',
                 dataField: 'templateRouterCodeUsed',
                 caption: lang.WO_ROUTE_TEMPLATE
@@ -187,7 +192,7 @@ class sfeListService {
             {
                 alignment: 'center',
                 dataField: 'lineQty',
-                caption: lang.QUANTITY
+                caption: lang.LINE_QUANTITY
             },
             {
                 alignment: 'center',
