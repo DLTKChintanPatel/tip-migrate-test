@@ -49,15 +49,23 @@ module.exports = {
     // 'AUTO-PMR-092': require(path+'AUTO-PMR-092.module.js'),
     // 'AUTO-PMR-093': require(path+'AUTO-PMR-093.module.js'),
     // 'AUTO-PMR-095': require(path+'AUTO-PMR-095.module.js'),
-    // 'AUTO-PMR-098': require(path+'AUTO-PMR-098.module.js'),
+    'AUTO-PMR-098': require(path+'AUTO-PMR-098.module.js'),
     // 'AUTO-PMR-139': require(path+'AUTO-PMR-139.module.js'),
     // 'AUTO-PMR-141': require(path+'AUTO-PMR-141.module.js'),
     // 'AUTO-PMR-142': require(path+'AUTO-PMR-142.module.js'),
-    // 'AUTO-PMR-145': require(path+'AUTO-PMR-145.module.js')
+    // 'AUTO-PMR-145': require(path+'AUTO-PMR-145.module.js'),
+    // 'AUTO-PMR-149': require(path+'AUTO-PMR-149.module.js'),
+    // 'AUTO-PMR-150': require(path+'AUTO-PMR-150.module.js'),
+    'AUTO-PMR-155': require(path+'AUTO-PMR-155.module.js'),
+    'AUTO-PMR-161': require(path+'AUTO-PMR-161.module.js'),
+    'AUTO-PMR-162': require(path+'AUTO-PMR-162.module.js'),
+    'AUTO-PMR-163': require(path+'AUTO-PMR-163.module.js'),
+    'AUTO-PMR-209': require(path+'AUTO-PMR-209.module.js'),
+    'AUTO-PMR-211': require(path+'AUTO-PMR-211.module.js')
+
 
     //WIP:
     // 'AUTO-PMR-094': require(path+'AUTO-PMR-094.module.js')
     // 'AUTO-PMR-123': require(path+'AUTO-PMR-123.module.js')
-    'AUTO-PMR-149': require(path+'AUTO-PMR-149.module.js'),
-    'AUTO-PMR-150': require(path+'AUTO-PMR-150.module.js')
+    // 'AUTO-PMR-152': require(path+'AUTO-PMR-152.module.js')
 }

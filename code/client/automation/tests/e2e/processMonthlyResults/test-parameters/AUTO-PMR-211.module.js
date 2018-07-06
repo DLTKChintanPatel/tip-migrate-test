@@ -1,0 +1,61 @@
+'use strict';
+var testId = 'AUTO-PMR-211';
+var dataSet = 'PMR001';
+var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
+var qualitative = require('../../../../page-objects/ProcessMonthlyResults/Qualitative.js');
+var topMenu = require('../../../../page-objects/TopMenu.js');
+var loginPage = require('../../../../page-objects/LoginPage.js');
+
+try {
+    var data = require(datapath + dataSet + '.module.js');
+    module.exports = {
+        id: testId,
+        title: 'The application shall use the existing monthly results Qualitative Analysis information when re-processing a month/year reporting period that already exists in the DB.',
+        dataSet: dataSet,
+        input: data.input,
+        requirements: ['SM-REQ-2113'],
+        runTest: function() {
+            this.testFunction();
+        },
+        testFunction: function() {
+            processMonthlyResults.qualitativeTab.click();
+            var originalValues = {
+                'effectiveWeightField': '',
+                'effectiveRankField': '',
+                'effectiveScoreField': '',
+                'stockImpactWeightField': '',
+                'stockImpactRankField': '',
+                'stockImpactScoreField': '',
+                'qualitativeRatingField': ''
+            }
+            var fieldsToCheck = ['effectiveWeightField','effectiveRankField','effectiveScoreField','stockImpactWeightField','stockImpactRankField','stockImpactScoreField','qualitativeRatingField'];
+            
+            fieldsToCheck.forEach(function(field) {
+                var fieldStr = 'qualitative.' + field;
+                var elem = eval(fieldStr);
+                elem.getAttribute('value').then(function(originalValue) {  
+                    originalValues[field] = originalValue;
+                });
+            });
+
+            topMenu.logOut();
+            loginPage.fullLogin();
+            processMonthlyResults.goTo();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click().then(function() {
+                processMonthlyResults.qualitativeTab.click();
+                fieldsToCheck.forEach(function(field) {
+                    var fieldStr = 'qualitative.' + field;
+                    var elem = eval(fieldStr);
+                    elem.getAttribute('value').then(function(currentValue) {  
+                        expect(originalValues[field]).toBe(currentValue);
+                    });
+                });
+            });
+
+        }
+    }
+} catch(e) {
+    console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
+}

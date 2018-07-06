@@ -31,9 +31,9 @@ describe('Temp Test', function() {
 		browser.wait(expect(topMenu.scope.isPresent()).toBe(true), 10000).then(function() {
 			// topMenu.select('supplierCategoryLink');
 			// supplierCategory.goTo();
-			// processMonthlyResults.goTo();
-			browser.sleep(3000);
-			sideMenu.supplierMasterLink.click();
+			processMonthlyResults.goTo();
+			// browser.sleep(3000);
+			// sideMenu.supplierMasterLink.click();
 			// supplierMaster.goTo();
 		});
 	});
@@ -93,18 +93,88 @@ describe('Temp Test', function() {
 
 	
 	it('can get grid element', function() {
-			tipGrid.getGrid(smQuery.supplierMasterGrid).then(function(testGrid) {
-
-				console.log('typeof testgrid: ' + typeof testgrid);
-				console.log("testGrid isElementFinder? " + c.isElementFinder(testGrid));
+		processMonthlyResults.enterData(data.input);
+		tipGrid.mapGrid(receivingDelivery.receivingDeliveryGrid).then(function(result) {
+			console.log('Before clicking Calculate, receivingDeliveryGrid is ',result.length,' rows long.');
+			console.log('receivingDeliveryGrid contents: ',result);
+			expect(result).toEqual([]);
+		});
+		processMonthlyResults.calculateButton.click().then(function() {
+			tipGrid.mapGrid(receivingDelivery.receivingDeliveryGrid,2,4).then(function(result) {
+				console.log('Receiving delivery grid, rows 2-4: ', result);
 			});
+
+			tipGrid.mapColumns(receivingDelivery.receivingDeliveryGrid,["Lot Quantity","PO Number"]).then(function(result) {
+				var lotSum = 0;
+				var poSum = 0;
+				for(var i=0; i<result.length; i++) {
+					lotSum += parseInt(result[i]["Lot Quantity"]);
+					poSum += parseInt(result[i]["PO Number"]);
+				}
+				var poAverage = (poSum / result.length).toFixed(2);
+				console.log('poAverage: ', poAverage);
+				console.log('lotSum: ', lotSum);
+
+			});
+			// processMonthlyResults.poDeliveryTab.click();
+			// tipGrid.mapGrid(poDelivery.poDeliveryGrid,["Quantity Late","Quantity Early"]).then(function(result) {
+			// 	var lateSum = 0;
+			// 	var earlySum = 0;
+			// 	// console.log('result: ', result);
+			// 	for(var i=0; i<result.length; i++) {
+			// 		lateSum += parseInt(result[i]["Quantity Late"]);
+			// 		earlySum += parseInt(result[i]["Quantity Early"]);
+			// 	}
+			// 	console.log('Sum of Quantity Late column: ', lateSum);
+			// 	console.log('Sum of Quantity Early column: ', earlySum);
+			// 	poDelivery.latePiecesField.getAttribute('value').then(function(actual) {
+			// 		since('Sum of Quantity Late column in PO Delivery Grid ('+lateSum+') does not match PO Late Pieces Field ('+actual+')').expect(parseInt(actual)).toEqual(lateSum);
+			// 	});
+			// 	poDelivery.earlyPiecesField.getAttribute('value').then(function(actual) {
+			// 		since('Sum of Quantity Early column in PO Delivery Grid ('+earlySum+') does not match PO Early Pieces Field ('+actual+')').expect(parseInt(actual)).toEqual(earlySum);
+			// 	});
+			// });
+
+			// tipGrid.mapGrid(poDelivery.poDeliveryGrid,-5,6587).then(function(result) {
+			// 	console.log('First row of result: ', JSON.stringify(result[0]));
+			// 	console.log('Last row of result: ',JSON.stringify(result[result.length-1]));
+			// 	console.log('result contains ',result.length,' rows.');
+			// 	var sum = 0;
+			// 	for(var i=0; i<result.length; i++) {
+			// 		// console.log(result[i]["Quantity Late"]);
+			// 		sum += parseInt(result[i]["Quantity Late"]);
+			// 	}
+			// 	// result.foreach(function(row) {
+			// 	// 	sum += parseInt(row["Quantity Late"]);
+			// 	// });
+			// 	console.log("Total of Quantity Late column: ",sum);
+			// });
+		});
+
+		// var headers = tipGrid.mapHeaders(receivingDelivery.receivingDeliveryGrid);
+		// var rows = receivingDelivery.receivingDeliveryGrid.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+		// tipGrid.mapRows(rows,headers).then(function(testRows) {
+		// 	console.log('testRows: ', testRows);
+		// 	tipGrid.findLastVisibleRow(receivingDelivery.receivingDeliveryGrid).then(function(lastRow) {
+		// 		console.log('lastRow: ', lastRow);
+		// 	});
+		// });
+
+
+		// processMonthlyResults.poDeliveryTab.click();
+		// tipGrid.testMethod(poDelivery.poDeliveryGrid);
+			// tipGrid.getGrid(smQuery.supplierMasterGrid).then(function(testGrid) {
+
+			// 	console.log('typeof testgrid: ' + typeof testgrid);
+			// 	console.log("testGrid isElementFinder? " + c.isElementFinder(testGrid));
+			// });
 			// testGrid.each(function(element,index) {
 			// 	element.getText().then(function(text) {
 			// 		console.log("Text: ",text);
 			// 	});
 			// });
 			// console.log('testGrid: ', testGrid);
-			var str = '1013';
+			// var str = '1013';
 			// testGrid.element(by.xpath('//tr//td[contains(text(), "' + str + '")]')).click();
 			// tipGrid.selectRow(smQuery.supplierMasterGrid,{"Supplier":"1013"});
 

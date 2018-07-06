@@ -12,14 +12,6 @@ module.exports = {
     dataSet: dataSet,
     input: data.input,
     requirements: ['SM-REQ-311'],
-    expected: {
-        processMonthlyResults: {
-            tabs: {
-                receivingDelivery: {
-                }
-            }
-        }
-    },
     runTest: function() {
         this.setup();
         this.testFunction(this.piecesWeight,this.lotsWeight);
