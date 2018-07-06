@@ -1177,6 +1177,7 @@ class IpInspectInspectController extends IpInspectController {
             "ipCrit":              [],
             "serialNumbers":       this.inspectionData.serialList,
             "inspBy":              this.inspectionData.ipRec.inspBy,
+            "isUpdatingOperation": true,
         };
 
         if ( rowData ) {
@@ -1253,6 +1254,7 @@ class IpInspectInspectController extends IpInspectController {
             "ipCrit":              [],
             "serialNumbers":       this.inspectionData.serialList,
             "inspBy":              this.inspectionData.ipRec.inspBy,
+            "isUpdatingOperation": true,
         };
 
         for ( let i = 0;i < rowData.length; i++ ) {
