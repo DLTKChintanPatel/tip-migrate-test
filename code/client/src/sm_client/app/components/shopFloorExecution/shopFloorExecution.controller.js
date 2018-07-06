@@ -1999,12 +1999,18 @@ class ShopFloorExecutionController extends ComponentController {
             "pageSize": 10
         };
         gridConfig.height = 500;
+
+        gridConfig.scrolling = {
+            "mode": 'standard',
+            "preloadEnabled": true
+        };
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
         // gridConfig['onSelectionChanged'] = (e) => {
         //     $log.info('onSelectionChanged', e);
         // }
+
         gridConfig.editing = false;
         gridConfig.onSelectionChanged = false;
         gridConfig.onRowClick = ( e ) => {
