@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -37,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
@@ -108,6 +110,7 @@ import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -193,6 +196,9 @@ public class InspectionService {
     
     @Autowired
     private AttachmentsService attachmentService;
+    
+    @Autowired
+    SnProcDAO snProcDAO;
     
     final static Logger logger = LogManager.getLogger(InspectionService.class);
     long displayNum = 1;
@@ -644,6 +650,20 @@ public class InspectionService {
         req.setSpecificCriteriaDTOList( criteriaDTOList );
         
         response = saveIpRecord( req, true );
+        
+        if(!isNull(req.isIsFromSfe()) && req.isIsFromSfe() == true && !isNull(req.getSerialList()) && req.getSerialList().size() > 0){
+            BigDecimal inspectQty = BigDecimal.ZERO;
+//            for(SerialDTO traceableElement : req.getSerialList()){
+//                SnTransHist snTransHist = snProcDAO.getSnTransHist(ipRec.getPartNumber(), traceableElement.getSerialNum(), ipRec.getBusinessUnit(), ipRec.getWorkOrder(), ipRec.getStepOrder(), ipRec.getStepOrderSub());
+//                inspectQty = inspectQty.add(new BigDecimal(snTransHist.getLineQty()));
+//                snTransHist.setAccepted("F");
+//                snProcDAO.changeAcceptanceInSnTransHist(snTransHist);
+//            }
+//            inspectQty = inspectQty.negate();
+            
+            inspectionUtilService.updateWOAndWOOperationStepRecords(ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), Math.toIntExact(ipRec.getStepOrder()), Math.toIntExact(ipRec.getStepOrderSub()), true, inspectQty, userInfo.getLoginId(), now);
+            
+        }
         
         return response;
     }
@@ -1409,7 +1429,7 @@ public class InspectionService {
             } 
             
             // get Instructions
-            IpCommCritIntfc critCode = inspectionDAO.getCriteria(inspectionCriteriaDTO.getCritCode(), inspectionCriteriaDTO.getCritRev(), inspectionCriteriaDTO.getBusinessUnit(), true);
+            IpCommCritIntfc critCode = inspectionDAO.getCriteria(inspectionCriteriaDTO.getCritCode(), inspectionCriteriaDTO.getCritRev(), inspectionCriteriaDTO.getBusinessUnit(), ("T".equalsIgnoreCase(ipSetup.getReqCritApproval())));
             if (!isNull(critCode) && !isNull(critCode.getInstMtsn()) && critCode.getInstMtsn() != 0) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
                 memoRequestDTO.setModuleType("IP");
@@ -2473,6 +2493,12 @@ public class InspectionService {
                     ipNumResult.setDateModified(currentDBDate);
                     long numResultSn = inspectionDAO.saveIpNumResult(ipNumResult);
                     inspectionSaveCritDTO.setNumResultSn(numResultSn);                    
+                }
+                //update current operation
+                if(!isNull(saveInspectionRowRequestDTO.isIsUpdatingOperation()) || saveInspectionRowRequestDTO.isIsUpdatingOperation() == true){
+                    ipRecord.setCurrentOperation(inspectionSaveCritDTO.getCritCode());
+                    ipRecord.setCurrentOperDesc(inspectionSaveCritDTO.getCritDesc());
+                    inspectionDAO.saveIpRecord(ipRecord);
                 }
             }
 
