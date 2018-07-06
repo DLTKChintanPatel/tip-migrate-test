@@ -60,19 +60,19 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12">
                                 <div class="col-sm-3">
-                                    <input type="checkbox" ng-model="vm.findForm.reworkStep" ng-true-value="'T'" ng-false-value="'F'" />
+                                    <div dx-check-box='{value: undefined}' ng-model="vm.findForm.reworkStep"></div>
                                     <label>{{vm.lang.REWORK_STEP}}</label>
                                 </div>
                                 <div class="col-sm-3">
-                                    <input type="checkbox" ng-model="vm.findForm.opControlInspection" ng-true-value="'T'" ng-false-value="'F'" />
+                                    <div dx-check-box='{value: undefined}' ng-model="vm.findForm.opControlInspection"></div>
                                     <label>{{vm.lang.INSPECTION}}</label>
                                 </div>
-                                <div class="col-sm-3">
-                                    <input type="checkbox" ng-model="vm.findForm.opControlManufacturing" ng-true-value="'T'" ng-false-value="'F'" />
+                                <div class="col-sm-4">
+                                    <div dx-check-box='{value: undefined}' ng-model="vm.findForm.opControlManufacturing"></div>
                                     <label>{{vm.lang.MANUFACTURING}}</label>
                                 </div>
-                                <div class="col-sm-3">
-                                    <input type="checkbox" ng-model="vm.findForm.opControlOsp" ng-true-value="'T'" ng-false-value="'F'" />
+                                <div class="col-sm-2">
+                                    <div dx-check-box='{value: undefined}' ng-model="vm.findForm.opControlOsp"></div>
                                     <label>{{vm.lang.OSP}}</label>
                                 </div>
                             </div>

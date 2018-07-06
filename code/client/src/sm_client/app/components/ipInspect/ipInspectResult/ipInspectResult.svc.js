@@ -1,5 +1,4 @@
 'use strict';
-import $log from 'hlog';
 
 class ipInspectResultService {
     constructor ( dataService, $q ) {
@@ -19,19 +18,27 @@ class ipInspectResultService {
         return this.dataService.getTotalNcQtyForLinkedNC( params ).then( data => data.data );
     }
 
-    getIpNcHistory(params){
-        return this.dataService.getIpNcHistory(params).then( data =>  data.data);
+    getIpNcHistory ( params ) {
+        return this.dataService.getIpNcHistory( params ).then( data => data.data );
     }
 
-    getNonconformList(params){
-        return this.dataService.getNonconformList(params).then( data =>  data.data);
+    getNonconformList ( params ) {
+        return this.dataService.getNonconformList( params ).then( data => data.data );
     }
 
-    ipInspectionSave(request){
-        return this.dataService.ipInspectionSave(request).then(result => result.data);
+    ipInspectionSave ( request ) {
+        return this.dataService.ipInspectionSave( request ).then( result => result.data );
     }
 
-    getOpenNcData(orderNum, serialNumber, businessUnit){
+    getTraceableBOMUpper ( params ) {
+        return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
+    }
+
+    getConfigurationPartRev ( params ) {
+        return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+    }
+
+    getOpenNcData ( orderNum, serialNumber, businessUnit ) {
         var deferred = this.$q.defer();
         this.dataService.getOpenNcData( orderNum, serialNumber, businessUnit ).then( response => {
             deferred.resolve( response.data );
@@ -139,10 +146,10 @@ class ipInspectResultService {
         //if work order is locked and nobody is using. delete the lock from G_LOCK_FILE
         return [
             {
-                "alignment": "center",
-                "dataField": 'configCreated', //
-                "caption":   lang.CONFIGURATION_CREATED,
-                "dataType":  'boolean',
+                "alignment":          "center",
+                "dataField":          'configCreated', //
+                "caption":            lang.CONFIGURATION_CREATED,
+                "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
                     return cellvalue;
@@ -184,12 +191,12 @@ class ipInspectResultService {
             },
             {
                 "alignment": "center",
-                "dataField": 'revisedBy',
+                "dataField": 'whoResp',
                 "caption":   lang.REVISED_BY
             },
             {
                 "alignment": "center",
-                "dataField": 'dateTransacted', //IP_TRANSACT.DATE_TRANSACT
+                "dataField": 'dateTransact', //IP_TRANSACT.DATE_TRANSACT
                 "caption":   lang.DATE_TRANSACTED
                 //need hours/min/seconds
             },
@@ -313,12 +320,33 @@ class ipInspectResultService {
         return columns;
     }
 
+    getBomPartRevListColumns ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'ulPartNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            }
+
+        ];
+    }
+
     createTc ( params ) {
         return this.dataService.createTc( params ).then ( data => data.data );
     }
-    
-    static factory(dataService, $q) {
-        return new ipInspectResultService(dataService, $q);
+
+    static factory ( dataService, $q ) {
+        return new ipInspectResultService( dataService, $q );
     }
 }
 

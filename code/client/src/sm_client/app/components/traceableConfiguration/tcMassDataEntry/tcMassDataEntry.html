@@ -1,0 +1,231 @@
+<style type="text/css">
+    .disabledRow {
+        foregroundColor: slategray;
+        backgroundColor: silver;
+    }
+
+    .disabledRow.dx-state-hover td {
+        foregroundColor: slategray !important;
+        backgroundColor: silver !important;
+    }
+</style>
+
+<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+    <div id="" class="white-bk">
+        <div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(false)" id="shopView" name="shopView">{{vm.vari[0].SHOP_VIEW}}</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView">{{vm.vari[0].FULL_VIEW}}</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-disabled="true">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].MANAGE_INDENTURE}}</button>
+            </div>
+            <div class="pull-right">
+                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.apply()">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </button>
+                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.cancel()">
+                    <span class="glyphicon glyphicon-remove"></span>
+                </button>
+            </div>
+        </div> 
+        <div style="display: -webkit-inline-box;">
+            <div class='row' style="width: 92%">
+                <div class="col-md-12 col-sm-12">
+                    <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.upperLevelFilterElements" style="padding: 10px;">
+                        <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.upperLevelFilterElements">
+                            <!--Directive for sourtable goes here-->
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+                <!--<div class='col-md-4 col-sm-6 col-xs-12'>    
+                    <div class='form-group'>
+                        <label for="user_title">{{vm.vari[0].UPPER_LEVEL_FILTERS}}</label>
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulLotCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' style='height: 74px;'>
+                    <div class='form-group'>
+                        <input ng-click="vm.filterChange()" ng-model="vm.opStepSub" type="checkbox">{{vm.vari[0].CURRENT_OPERATION_STEP_ORDER_SUB_STEP_ORDER}}</input>
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12'>    
+                    <div class='form-group'>
+                        <label for="user_title">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulSerialNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_firstname">{{vm.vari[0].HEAT_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulHeatCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_firstname">{{vm.vari[0].DATE_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulDateCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.workOrder" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].RECEIVER}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulReceiverNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snUpperLevelFilter.ulTraceCode" type="text" />
+                    </div>
+                </div>-->
+            </div>
+        </div>
+        <br>
+        <div class='row'>   
+            <div class='pull-right'>
+                <div class='col-md-2 col-sm-6 col-xs-12'>
+                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.filterChange()">{{vm.vari[0].QUERY}}</button>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div style="display: -webkit-inline-box;">
+            <div class='row' style="width: 92%">
+                <div class="col-md-12 col-sm-12">
+                    <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.lowerLevelEntryElements" style="padding: 10px;">
+                        <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.lowerLevelEntryElements">
+                            <!--Directive for sourtable goes here-->
+                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+                <!--<div class='col-md-4 col-sm-6 col-xs-12'>    
+                    <div class='form-group'>
+                        <label for="user_title">{{vm.vari[0].LOWER_LEVEL_DATA_ENTRY}}</label>
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12'>    
+                    <div class='form-group'>
+                        <button class="btn btn-primary" type="button" ng-click="vm.defaultAllSelected()">{{vm.vari[0].DEFAULT_ALL_SELECTED}}</button>
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' style="height: 59px;">
+                    <div class='form-group'/>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snLowerLevelEntry.lotCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_firstname">{{vm.vari[0].HEAT_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snLowerLevelEntry.heatCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_firstname">{{vm.vari[0].DATE_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snLowerLevelEntry.dateCode" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
+                        <input class="form-control" ng-model="vm.snLowerLevelEntry.workOrder" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].RECEIVER}}</label>
+                        <input class="form-control" ng-model="vm.snLowerLevelEntry.receiverNumber" type="text" />
+                    </div>
+                </div>
+                <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
+                    <div class='form-group'>
+                        <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
+                        <input class="form-control" ng-model="vm.snLowerLevelEntry.traceCode" type="text" />
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <div class='row'>
+            <div class='col-md-4 col-sm-4 col-xs-12'>
+                <label for="user_lastname">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
+                <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.partNumFilter" ng-enter="vm.filterChange()" />
+                <datalist id="partNumberMRUList">
+                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
+            </div>
+            <div class='col-md-3 col-sm-3 col-xs-12'>  
+                <div>
+                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly">{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</input>
+                </div>
+            </div>
+            <div class='col-md-3 col-sm-3 col-xs-12'>  
+                <div>
+                    <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing">{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</input>
+                </div>
+            </div>
+            <div class='col-md-2 col-sm-2 col-xs-12'>
+                <div class='pull-right'>
+                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
+                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
+                </div>
+            </div>
+        </div>
+        <br/>
+        <div class='row'>
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <tipgrid 
+                    gridcontainer= "vm.tcLowerLevelGridContainer" 
+                    gridconfig= "vm.tcLowerLevelGridConfig" 
+                    results= "vm.tcLowerLevelList" 
+                    gridcanedit= "vm.tcLowerLevelListCanEdit",
+                    stategenericname= "vm.tcLowerLevelConfigGenericName"
+                    selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerLevelGridContainer]" 
+                    lang= "vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate= "vm.saveGridConfigOkClick"
+                    deletestate= "vm.onGridConfigDeleteClick"
+                    pagescope= "vm">
+                </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessageTcMassDataEntry" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

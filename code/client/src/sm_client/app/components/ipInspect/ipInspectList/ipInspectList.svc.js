@@ -15,6 +15,7 @@ class ipInspectListService {
             {
                 alignment: "center",
                 dataField: 'dateInsp',
+                format: 'MM/DD/YYYY HH:mm',
                 caption: lang.DATE_INSPECTION_STARTED
             },
             {
@@ -85,12 +86,24 @@ class ipInspectListService {
             {
                 alignment: "center",
                 dataField: 'orderDate',
-                caption: lang.DATE_RELEASED
+                caption: lang.DATE_RELEASED,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.orderDate;
+                    if ( options.data.orderDate == "12/30/1899" ) {
+                        container[0].innerText = "";
+                    }
+                }
             },
             {
                 alignment: "center",
                 dataField: 'dueDate',
-                caption: lang.DATE_COMPLETE_SCHED
+                caption: lang.DATE_COMPLETE_SCHED,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.dueDate;
+                    if ( options.data.dueDate == "12/30/1899" ) {
+                        container[0].innerText = "";
+                    }
+                }
             },
             {
                 alignment: "center",

@@ -149,6 +149,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.label = "";
         this.numMinValue = "";
         this.numMaxValue = "";
+        this.maxLimitTc = "";
+        this.minLimitTc = "";
         this.maxlength = "";
         this.guiElementsPk = 0;
         this.defaultSelectedOption = "";
@@ -165,7 +167,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             // {id: 'lineSeparator', name: this.vari[0].LINE_SEPARATOR},   //TODO: Add
             { "id": 'sectionHeader', "name": this.vari[0].SECTION_HEADER }, //TODO: Add
             { "id": 'radiogroup', "name": this.vari[0].RADIO_SELECT }, //TODO: Add
-            { "id": 'date', "name": this.vari[0].DATE }
+            { "id": 'date', "name": this.vari[0].DATE },
+            { "id": 'timedControl', "name": this.vari[0].TIMED_CONTROL }
         ],
         this.selectedElementType = { "id": 'input', "name": 'Text Field' }; //This sets the default value of the select in the ui
     }
@@ -188,6 +191,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.maxlength = element.maxlength;
         this.numMaxValue = element.numMaxValue;
         this.numMinValue = element.numMinValue;
+        this.maxLimitTc = element.maxLimitTc;
+        this.minLimitTc = element.minLimitTc;
         this.defaultSelectedOption = element.defaultSelectedOption;
         this.radioGroupOptions = element.radioGroupOptions && element.radioGroupOptions.length > 0 ? element.radioGroupOptions.join() : "";
         this.dropDownOptions = element.dropdownselection && element.dropdownselection.length > 0 ? element.dropdownselection.join() : "";
@@ -249,6 +254,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         newElement.maxlength = this.maxlength;
         newElement.numMaxValue = this.numMaxValue;
         newElement.numMinValue = this.numMinValue;
+        newElement.maxLimitTc = this.maxLimitTc;
+        newElement.minLimitTc = this.minLimitTc;
         newElement.defaultSelectedOption = this.defaultSelectedOption;
         newElement.radioGroupOptions = this.radioGroupOptions.split( ',' );
         newElement.dropdownselection = this.dropDownOptions.split( ',' );
@@ -265,6 +272,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         }
         if ( this.numMinValue ) {
             customAttributes.numMinValue = this.numMinValue;
+        }
+        if ( this.maxLimitTc || this.maxLimitTc == 0) {
+            customAttributes.maxLimitTc = this.maxLimitTc;
+        }
+        if ( this.minLimitTc || this.minLimitTc == 0) {
+            customAttributes.minLimitTc = this.minLimitTc;
         }
         if ( this.defaultSelectedOption ) {
             customAttributes.defaultSelectedOption = this.defaultSelectedOption;
@@ -305,7 +318,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     this.deleteElement( element );
                 };
                 if ( isNewElement ) {
-                    //Add only if it's new
+                    // Add only if it's new
                     this.customDataCaptureView.push( newElement );
                 } else {
                     //Replace with existing

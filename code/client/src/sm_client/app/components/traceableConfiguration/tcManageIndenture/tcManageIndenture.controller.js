@@ -28,6 +28,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.treeListOptions = this.getTreeListGridConfig();
         let nodeView = new NodeViewController();
         nodeView.nodeViewConfig(this.tcIndenturedNodeList);
+        this.showNc = "hide";
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcManageIndenture tip:logout" );
@@ -42,6 +43,14 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 self.springlogout();
             }
         } );
+    }
+
+    ncNodeView(value){
+        if(value == "show"){
+            $(".hasNc").css("background-color", "#ff3333");
+        }else{
+            $(".hasNc").css("background-color", "steelblue");
+        }
     }
 
     getTreeListGridConfig(){
@@ -124,19 +133,6 @@ class TcManageIndentureController extends TraceableConfigurationController {
         });
 
 
-    }
-
-    chartConfig(){
-        
-        // if($('#chart-container').is(':empty')){
-        //    $('#chart-container').orgchart({
-        //         'data' : this.tcIndenturedNodeList,
-        //         'nodeTitle': 'description',
-        //         //'visibleLevel': 2,
-        //         'pan': true,
-        //         'zoom': true
-        //       });
-        // } 
     }
 
     //toggle widths

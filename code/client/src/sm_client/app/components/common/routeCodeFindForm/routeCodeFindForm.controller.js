@@ -18,7 +18,6 @@ class RouteCodeFindFormController{
         this.routeCodeListGridConfig = this.getRouteCodeListGridConfig();
         this.routeCodeListGridData = [];
         this.findForm = {};
-        this.findForm.routingReleased = true;
 
     }
 
@@ -43,7 +42,7 @@ class RouteCodeFindFormController{
             orgRouteCode: this.findForm.originalRouteCode  ,
             ncNumber: this.findForm.ncNumber,
             routingType: this.findForm.routingType,
-            routingReleased: (this.findForm.routingReleased == true) ? 'T':'F',
+            routingReleased: this.findForm.routingReleased == true ? 'T': (this.findForm.routingReleased == false ? 'F': this.findForm.routingReleased),
             businessUnit: this.userData.businessUnit
         }
 
@@ -153,7 +152,6 @@ class RouteCodeFindFormController{
 
     clearFields(){
         this.findForm ={}
-        this.findForm.routingReleased = true;
         this.routeCodeRowData = {}
     }
 }
