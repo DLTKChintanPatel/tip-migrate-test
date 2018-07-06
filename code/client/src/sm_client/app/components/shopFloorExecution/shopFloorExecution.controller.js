@@ -448,7 +448,8 @@ class ShopFloorExecutionController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'standard',
+            "preloadEnabled": true
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
