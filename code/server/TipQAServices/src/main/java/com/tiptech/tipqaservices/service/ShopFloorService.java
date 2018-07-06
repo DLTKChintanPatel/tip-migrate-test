@@ -916,6 +916,7 @@ public class ShopFloorService {
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         for(String serialNumber: request.getSerialNumbers()){
             SnTransHist  snTransHistRecord = new SnTransHist();
+            //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
             SnTransCurr snTransCurrRecord = null;
             snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
