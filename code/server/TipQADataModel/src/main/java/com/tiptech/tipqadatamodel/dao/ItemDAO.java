@@ -625,7 +625,7 @@ public class ItemDAO extends BaseDAO {
 
         if (snLowerLevel.getLlsn() == 0) {
             ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", snLowerLevel.getBusinessUnit(), "LLSN");
-            snLowerLevel.setLlUlsn(zNextIdSnUpperLevel.getNextId());
+            snLowerLevel.setLlsn(zNextIdSnUpperLevel.getNextId());
         }
         
         Session session = sessionFactory.openSession();
@@ -1166,9 +1166,6 @@ public class ItemDAO extends BaseDAO {
         cr.add(Subqueries.propertyEq("bomRevision", maxRevisionQuery));
         
         SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
-        if(snBomUpper == null && !"N/A".equals(WO)){
-            getsnBomUpperLevel(partNum, "N/A", BU);
-        }
  
         return snBomUpper;
     }

@@ -306,11 +306,11 @@ public class TraceableConfigurationListService {
         return traceableConfigurationGetResponseDTO;
     }
     
-    public UpperLowerPartRevResponseDTO getConfigurationPartRev(UpperLowerPartRevRequestDTO request) throws IllegalAccessException, InvocationTargetException{
+    public UpperLowerPartRevResponseDTO getConfigurationPartRev(UpperLowerPartRevRequestDTO request) throws IllegalAccessException, InvocationTargetException, Exception{
         UpperLowerPartRevResponseDTO response = new UpperLowerPartRevResponseDTO();
         boolean SnBomUpperHasNA = false;
         SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
-        
+        List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
         //Substitute Value for Part Revision when part revision is not used or is Null
         if(request.getPartRevision() == null){
             request.setPartRevision(snSetup.getSubstPartRev());
@@ -318,25 +318,27 @@ public class TraceableConfigurationListService {
                 request.setPartRevision("N/A");
             }
         }
-        
+        GItemMaster item = itemDAO.getItemMaster( request.getPartNumber(), buList );
         //Check if Work Order is exist; if not then do else
-        if(request.getWorkOrder() != null){
+        if(request.getWorkOrder() != null && !"P".equals(item.getItemType())){
 
             // Get the SN_BOM_UPPER_LEVEL List
             List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());
-
+            if(bomUpperLevelList.isEmpty()){
+                bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), "N/A", request.getBusinessUnit());
+            }
             if("R".equals(snSetup.getRevFromBomRecv())){
 
                 //Check if SnBomUpper has N/A Part Rev
                 for(SnBomUpper bomUpperLevel: bomUpperLevelList){
-                    if(bomUpperLevel.getUlPartRev() == "N/A"){
+                    if("N/A".equals(bomUpperLevel.getUlPartRev())){
                         SnBomUpperHasNA = true;
                     }
                 }
                 response.setSnBomUpperHasNA(SnBomUpperHasNA);
 
                 for(SnBomUpper bomUpperLevel: bomUpperLevelList){
-                    if(bomUpperLevel.getUlPartRev() == request.getPartRevision()){
+                    if(bomUpperLevel.getUlPartRev().equals(request.getPartRevision())){ 
                         response.setPartRev(request.getPartRevision());
                     }
                 }
@@ -365,7 +367,25 @@ public class TraceableConfigurationListService {
                     response.setPartRev("N/A");
                 }
             }
-        
+        } else if(request.getWorkOrder() != null) {
+            //If part is phantom
+            List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), buList, request.getWorkOrder());
+            String phantomPartRev = null;
+            for(int i = 0; i< tcTempList.size(); i++){
+                if(phantomPartRev == null) {
+                    List<LowerLevelResponseDTO> lowerLevelConfiguration = itemDAO.getSnLowerLevel(tcTempList.get(i).getBusinessUnit(),tcTempList.get(i).getUlsn(),tcTempList.get(i).getUlRev(), buList);
+                    for(int j = 0; j< lowerLevelConfiguration.size() && phantomPartRev == null; j++){
+                        if(request.getPartNumber().equals(lowerLevelConfiguration.get(j).getLlPartNumber())) {
+                            phantomPartRev = lowerLevelConfiguration.get(j).getLlPartRevision();
+                        }
+                    }
+                }
+            }
+            if(phantomPartRev != null){
+                response.setPartRev(phantomPartRev);
+            }else{
+                response.setPartRev("N/A");
+            }
         }else{
             //set Part Rev to N/A when no Work Order or Receiver value is populate.
             response.setPartRev("N/A");
@@ -377,6 +397,9 @@ public class TraceableConfigurationListService {
     public TcBOMUpperResponseDTO getTraceableBOMUpper(TcBOMUpperRequestDTO request){
         TcBOMUpperResponseDTO response = new TcBOMUpperResponseDTO();
         List<SnBomUpper> bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());    
+        if(bomUpperLevelList.isEmpty()){
+            bomUpperLevelList = itemDAO.getBomUpperLevelList(request.getPartNumber(), "N/A", request.getBusinessUnit());
+        }
         response.setSnBOMUpperList(bomUpperLevelList);
         
        return response;
@@ -393,7 +416,6 @@ public class TraceableConfigurationListService {
     public TcCreateResponseDTO createTraceableConfiguration(TcCreateRequestDTO requestDTO) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         TcCreateResponseDTO responseDTO = new TcCreateResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList( requestDTO.getBusinessUnit() );
-        SnLowerLevel snLowerLevel = new SnLowerLevel();
         List<SnBomLower> bomLowerList = new ArrayList<>();
         SnBomUpper bomUpperLevel = null;
         responseDTO.setAskToContinue(false);
@@ -413,7 +435,10 @@ public class TraceableConfigurationListService {
 
         if("T".equals(requestDTO.getUseTraceBom())){
             
-            bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());          
+            bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), requestDTO.getWorkOrder(), requestDTO.getBusinessUnit());   
+            if(bomUpperLevel == null){
+                bomUpperLevel = itemDAO.getsnBomUpperLevel(requestDTO.getPartNumber(), "N/A", requestDTO.getBusinessUnit());
+            }
             if((bomUpperLevel == null) && ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && (!requestDTO.isSkipBomUpperLevelValidation()))){
                 // return the responseDTO and ask for continue.
                 responseDTO.setAskToContinue(true);
@@ -443,18 +468,23 @@ public class TraceableConfigurationListService {
                 if(success && !requestDTO.isOnlyCreateSNUpper()){
                     //Create SnLowerLevel if BOMLover exist
                     if(bomLowerList.size() > 0){
+                        SnLowerLevel snLowerLevel = null;
                         for(SnBomLower bomLower: bomLowerList ){
+                            snLowerLevel = new SnLowerLevel();
                             BeanUtils.copyProperties(snLowerLevel, bomLower);
+                            snLowerLevel.setLlsn(0);
+                            snLowerLevel.setLlUlsn(snUpperLevel.getUlsn());
+                            snLowerLevel.setUlRev(snUpperLevel.getUlRev());
                             snLowerLevel.setLlPartRevision(bomLower.getLlPnRev());
                             snLowerLevel.setUidConfirmed("F");
                             snLowerLevel.setAllowRevDifference("F");
                             snLowerLevel.setWhoModified(requestDTO.getLoginId());
                             snLowerLevel.setDateModified(dateUtils.getCurrentDBDate());
                             snLowerLevel.setQaConfirmed("F");
-                            snLowerLevel.setTotalQuantity(bomLower.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
+                            snLowerLevel.setTotalQuantity(snLowerLevel.getLlQuantity().multiply(snUpperLevel.getUlQuantity()));
                             itemDAO.saveSnLowerLevel(snLowerLevel);
                         }  
-                    }          
+                    }      
                     snUpperLevelList.add(snUpperLevel);
                 }
             }

@@ -33,8 +33,6 @@ public class SnUpperLevel  implements java.io.Serializable {
      private String deviceApproved;
      private String isConfigComplete;
      private String ulLotCode;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
      private String ulDateCode;
      private String ulHeatCode;
      private String ulTraceCode;
