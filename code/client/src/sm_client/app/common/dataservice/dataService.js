@@ -2806,6 +2806,10 @@ class DataService {
         return this.doPut( 'tc/getTraceableBOMLower', params );
     }
 
+    checkLowerLevelRowInputs(qryParms) {
+        return this.doPut('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );

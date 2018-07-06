@@ -46,6 +46,21 @@ class tcDetailService {
         return this.dataService.completeTraceableConfigureation( params ).then( result => result.data );
     }
 
+    checkLowerLevelRowInputs(qryParms){
+        // $log.info('checkLowerLevelRowInputs()', qryParms);
+          return this.dataService.checkLowerLevelRowInputs(qryParms).then(result => result.data);            
+    }
+
+    checkTcLlDups(qryParms){
+        $log.info('checkTcLlDups()', qryParms);
+          return this.dataService.checkTcLlDups(qryParms).then(result => result.data);            
+    }
+
+    validateLowerLevel(qryParms){
+        $log.info('validateLowerLevel()', qryParms)
+        return this.dataService.validateLowerLevel(qryParms).then(result => result.data);
+    }
+
     getLowerLevelGridColumns ( lang, userCanEdit, domain ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [
