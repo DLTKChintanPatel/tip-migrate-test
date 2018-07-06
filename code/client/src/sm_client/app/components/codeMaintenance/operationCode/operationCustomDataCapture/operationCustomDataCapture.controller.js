@@ -168,7 +168,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             { "id": 'sectionHeader', "name": this.vari[0].SECTION_HEADER }, //TODO: Add
             { "id": 'radiogroup', "name": this.vari[0].RADIO_SELECT }, //TODO: Add
             { "id": 'date', "name": this.vari[0].DATE },
-            { "id": 'timedControl', "name": this.vari[0].TIMED_CONTROL }
+            { "id": 'timeControlled', "name": this.vari[0].TIME_CONTROLLED }
         ],
         this.selectedElementType = { "id": 'input', "name": 'Text Field' }; //This sets the default value of the select in the ui
     }
@@ -273,10 +273,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if ( this.numMinValue ) {
             customAttributes.numMinValue = this.numMinValue;
         }
-        if ( this.maxLimitTc ) {
+        if ( this.maxLimitTc || this.maxLimitTc == 0) {
             customAttributes.maxLimitTc = this.maxLimitTc;
         }
-        if ( this.minLimitTc ) {
+        if ( this.minLimitTc || this.minLimitTc == 0) {
             customAttributes.minLimitTc = this.minLimitTc;
         }
         if ( this.defaultSelectedOption ) {

@@ -19,9 +19,16 @@ try {
         },
         testFunction: function() {
             processMonthlyResults.poDeliveryTab.click();
-            poDelivery.latePiecesField.getAttribute('value').then(function(value) {
-                tipGrid.sumColumn(poDelivery.poDeliveryGrid,'Quantity Late',value);
-            });
+			tipGrid.mapColumns(poDelivery.poDeliveryGrid,["Quantity Late"]).then(function(result) {
+				var sum = 0;
+				for(var i=0; i<result.length; i++) {
+                    sum += parseInt(result[i]["Quantity Late"]);
+				}
+                console.log('Sum of Quantity Late column: ', sum);
+                poDelivery.latePiecesField.getAttribute('value').then(function(value){
+                    since('Sum of Quantity Late column in PO Delivery Grid (#{expected}) does not match PO Late Pieces Field (#{actual})').expect(parseInt(value)).toEqual(sum);
+                });
+			});
         }
     }
 } catch(e) {

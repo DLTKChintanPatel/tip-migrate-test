@@ -95,14 +95,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                             }
                         }
                     }
-                    this.loadUILayout();
+                    this.loadUILayoutFromDB();
                 }
             }
         });
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
-    loadUILayout() {
+    loadUILayoutFromDB() {
         let operationCode = this.domain.currentOperationInfo.operation.operationCode;
         let typeRev = this.domain.currentOperationInfo.operation.revision;
         //let operationCode = 'OPCODE1'
@@ -113,20 +113,20 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             typeRev: typeRev,
             businessUnit: this.userData.businessUnit
         }
-        super.loadUILayout(params).then(result => {
+        this.loadUILayout(params).then(result => {
             if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
                     $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([this.customDataCaptureView]);
+                    let allSavedElements = this.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
+                    let allDefaultElements = this.createAndLoadLookUpMap([this.customDataCaptureView]);
                     if (uiLayoutObj.customDataCaptureView) {
                         this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
                     }
                 }
             }
             if (this.inspectionViewOnly) {
-                super.setScreenViewOnly([this.customDataCaptureView]);
+                this.setScreenViewOnly([this.customDataCaptureView]);
             }
             this.assignUILayoutDataSources(this.customDataCaptureView);
         });

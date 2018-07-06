@@ -18,10 +18,17 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            processMonthlyResults.poDeliveryTab.click();
-            poDelivery.earlyPiecesField.getAttribute('value').then(function(value) {
-                tipGrid.sumColumn(poDelivery.poDeliveryGrid,'Quantity Early',value);
-            });
+			processMonthlyResults.poDeliveryTab.click();
+			tipGrid.mapColumns(poDelivery.poDeliveryGrid,["Quantity Early"]).then(function(result) {
+				var sum = 0;
+				for(var i=0; i<result.length; i++) {
+					sum += parseInt(result[i]["Quantity Early"]);
+                }
+                console.log('Sum of Quantity Early column: ', sum);
+                poDelivery.earlyPiecesField.getAttribute('value').then(function(value) {
+                    since('Sum of Quantity Early column in PO Delivery Grid (#{expected}) does not match PO Early Pieces Field (#{actual})').expect(parseInt(value)).toEqual(sum);
+                });
+			});
         }
     }
 } catch(e) {

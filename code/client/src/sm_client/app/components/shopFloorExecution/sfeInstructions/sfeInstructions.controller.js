@@ -120,7 +120,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             } else {
                 this.instructionImage = null;
             }
+            
             this.memoText = thisInstruction.memoText;
+            $("#instructionsMemo").html(this.memoText); 
             this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
             this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
             this.zoom = 1;

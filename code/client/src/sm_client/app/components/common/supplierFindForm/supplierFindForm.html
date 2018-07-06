@@ -126,7 +126,7 @@
                             <label for="routeCode">{{vm.lang.CERTIFIED}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="checkbox" class="input-sm " ng-model="vm.findForm.certified" ng-true-value="'T'" ng-false-value="'F'"/>
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.certified"></div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -142,7 +142,7 @@
                             <label for="routeCode">{{vm.lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY }}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="checkbox" class=" input-sm " ng-model="vm.findForm.mfgOnly" ng-true-value="'T'" ng-false-value="'F'"/>
+                            <div dx-check-box='{value: undefined}' ng-model="vm.findForm.mfgOnly"></div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

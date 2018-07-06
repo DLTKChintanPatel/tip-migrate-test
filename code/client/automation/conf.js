@@ -60,9 +60,9 @@ exports.config = {
 	],
 	//I set the timeout below to 5 minutes because sometimes loading the main app for the first time can take a *very* long time.
 	// Also for the automation VMs so that they have enough time to build the app from the WAR file.
-	allScriptsTimeout: (5*60*1000),
+	allScriptsTimeout: (15*60*1000),
 	jasmineNodeOpts: {
-		defaultTimeoutInterval: (5*60*1000),
+		defaultTimeoutInterval: (15*60*1000),
 		print: function() {}
 	},
 	onPrepare: function() {
