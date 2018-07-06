@@ -3,7 +3,7 @@ var supplierMaster = require('../SupplierMaster.js');
 var Address = function () {
     var self = this;
     self.name = "Address";
-    self.url = '';
+    self.url = supplierMaster.addressUrl;
     self.scope = supplierMaster.scope.$('div#SMAddressParentId');
 
     //Address Tab

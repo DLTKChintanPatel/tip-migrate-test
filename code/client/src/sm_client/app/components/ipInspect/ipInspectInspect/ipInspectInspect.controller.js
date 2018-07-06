@@ -36,7 +36,7 @@ class IpInspectInspectController extends IpInspectController {
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.focusId = "";
 
-        if ( this.domain.inspectDetails ) {
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn  ) {
             this.inspectionData = this.domain.inspectDetails;
             this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
             this.modified = false;

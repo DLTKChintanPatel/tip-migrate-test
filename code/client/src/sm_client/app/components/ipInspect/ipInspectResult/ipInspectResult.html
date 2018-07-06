@@ -16,7 +16,7 @@
                 </div>
             <div class="col-xs-12">
                 <div class="col-xs-12" id="resultInstructionsContainer">
-                    <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                    <textarea id="instructionsMemo" ng-readonly='!vm.canEditIP()' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
                     <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -135,7 +135,7 @@
                     </div>
                 <div class="col-xs-12">
                     <div class="col-xs-12" id="resultInstructionsContainer">
-                        <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="instructionsMemo" ng-readonly='!vm.canEditIP()' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
                         <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>

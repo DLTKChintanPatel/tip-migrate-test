@@ -879,10 +879,21 @@ class IpInspectController extends ComponentController {
                     angular.element( "#ipCreateModal" ).modal( "hide" );
                     if ( data.ipRec ) {
                         self.domain.ipInspectListGridData.push( data.ipRec );
+
+                        self.domain.currentIpRecordIndex = 0;
+                        for(var i=0;i<self.domain.ipInspectListGridData.length;i++){
+                            if(self.domain.ipInspectListGridData[i].ipsn == data.ipRec.ipsn){
+                                self.domain.currentIpRecordIndex = i;
+                            }
+                        }
+                        self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
+                        self.scope.$broadcast( 'IP_RECORD_CHANGED' );
+
+                        this.navigateToInspTab();
                     }
                     //TODO
                     this.ipDataWasSaved();
-                    this.navigateToListTab();
+                    //this.navigateToListTab();
                 }
             } );
         }
@@ -1259,6 +1270,9 @@ class IpInspectController extends ComponentController {
         this.newRec.qtyAccepted = 0;
         this.newRec.qtyRejected = 0;
         this.newRec.qtyMrb = 0;
+        this.newRec.inspStatus = 'S';
+        this.newRec.startedBy = this.userData.loginId
+        this.newRec.inspBy = this.userData.loginId
         
 
         this.newRec.ipTypes = [];
@@ -2097,6 +2111,15 @@ class IpInspectController extends ComponentController {
             this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectident', params );
         } else {
             this.$state.go( 'app.ipinspect.ipinspectident', params );
+        }
+    }
+
+    navigateToInspTab () {
+        let params = {};
+        if ( this.domain.locus === 'SFE' ) {
+            this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', params );
+        } else {
+            this.$state.go( 'app.ipinspect.ipinspectinspect', params );
         }
     }
 

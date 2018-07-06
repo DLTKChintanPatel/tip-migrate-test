@@ -44,6 +44,10 @@ describe('Process Monthly Results', function() {
             processMonthlyResults.receivingDeliveryTab.click();
         });
     });
+
+    beforeEach(function() {
+        browser.executeScript('window.scrollTo(0,0);');
+    });
     // it('has a title', function() {
 	// 	expect(browser.getTitle()).toEqual(processMonthlyResults.title);
     // });
@@ -121,7 +125,8 @@ describe('Process Monthly Results', function() {
                                     var pageObj = eval(tabName);
                                     var gridObj = eval(pageObj[gridName]);
                                     var expectedGrid = eval(tab.grids[gridName]);
-                                    tipGrid.validateGrid(gridObj,expectedGrid,gridName);
+                                    // tipGrid.validateGrid(gridObj,expectedGrid,gridName);
+                                    expect(tipGrid.mapGrid(gridObj)).toEqual(expectedGrid);
                                 }
                                 // tab.grids.forEach(function(grid, index) {
                                 //     var gridName = keys[index];

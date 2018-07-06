@@ -3,7 +3,7 @@ var supplierMaster = require('../SupplierMaster.js');
 var Query = function () {
     var self = this;
     self.name = "Query";
-    self.url = '';
+    self.url = supplierMaster.queryUrl;
     self.scope = supplierMaster.scope.$('supplierquery');
 
     self.supplierMasterGrid = self.scope.$('div#smListGridContainer');

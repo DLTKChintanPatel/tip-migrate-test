@@ -29,89 +29,19 @@ describe('Temp Test', function() {
 		browser.waitForAngularEnabled(false);
 		loginPage.fullLogin();
 		browser.wait(expect(topMenu.scope.isPresent()).toBe(true), 10000).then(function() {
-			// topMenu.select('supplierCategoryLink');
+			topMenu.select('supplierCategoryLink');
 			// supplierCategory.goTo();
 			// processMonthlyResults.goTo();
-			browser.sleep(3000);
-			sideMenu.supplierMasterLink.click();
+			// browser.sleep(3000);
+			// sideMenu.supplierMasterLink.click();
 			// supplierMaster.goTo();
 		});
 	});
 
-
-	// it('can map a table to a json object', function() {
-	// 	var testGrid;
-	// 	processMonthlyResults.enterSupplier('bySupplierRadio','1013');
-	// 	processMonthlyResults.enterMonth('5');
-	// 	processMonthlyResults.enterYear('2018');
-	// 	processMonthlyResults.calculateButton.click();
-	// 	processMonthlyResults.receivingDeliveryTab.click().then(function() {
-		
-	// 		testGrid = tipGrid.getGrid(receivingDelivery.receivingDeliveryGrid);
-	// 		console.log('testGrid: ', testGrid[0]);
-	// 		expect(tipGrid.getGrid(receivingDelivery.receivingDeliveryGrid)).toEqual('fail');
-	// 	});
-
-
-		//Below table mapping works!
-
-		// var tg = receivingQuality.receivingQualityGrid;
-        // var headers = tg.$('tr.dx-header-row').$$('td');
-        // var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
-		// var actualHeaders = [];
-
-        // headers.each(function(header) {
-        //     // c.scrollTo(header);
-        //     header.getAttribute('innerText').then(function(text) {
-        //         actualHeaders.push(text);
-        //         // console.log('Added header: "'+ text + '"');
-        //     });
-        // }).then(function() {
-		// 	var items = rows.map(function (tr) {
-		// 		var row = {};
-		// 		actualHeaders.forEach(function(header, headerIndex) {
-		// 			//headerIndex must be increased by 1 here because xpath node indexes start at 1, not 0
-		// 			//using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are big)
-		// 			row[header] = tr.element(by.xpath('td[' + (headerIndex+1) + ']')).getAttribute('innerText');
-		// 			console.log("Added: " + row[header]);
-		// 		});
-		// 		return row;
-		// 	});
-		// 	return items;
-		// }).then(function(items) {
-		// 	items.forEach(function(item, index) {
-		// 		console.log("Items row #" + index + ": " + JSON.stringify(item));
-		// 		// if(parseInt(item["Days Late"]) > 0) {
-		// 		// 	console.log('Row #' + index + ' was late by ' + item["Days Late"] + ' days.');
-		// 		// }
-		// 	});
-		// 	since('Receiving Quality grid: #{message}').expect(items).toEqual(data.expected.processMonthlyResults.tabs.receivingQuality.grids.receivingQualityGrid);
-		// });
-
-
-	// });
-
 	
 	it('can get grid element', function() {
-			tipGrid.getGrid(smQuery.supplierMasterGrid).then(function(testGrid) {
 
-				console.log('typeof testgrid: ' + typeof testgrid);
-				console.log("testGrid isElementFinder? " + c.isElementFinder(testGrid));
-			});
-			// testGrid.each(function(element,index) {
-			// 	element.getText().then(function(text) {
-			// 		console.log("Text: ",text);
-			// 	});
-			// });
-			// console.log('testGrid: ', testGrid);
-			var str = '1013';
-			// testGrid.element(by.xpath('//tr//td[contains(text(), "' + str + '")]')).click();
-			// tipGrid.selectRow(smQuery.supplierMasterGrid,{"Supplier":"1013"});
-
-
-
-
-		// supplierCategory.receivingTab.click();
+		supplierCategory.blendedTab.click();
 		// receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Scale")]')).click();
 		// expect(receiving.rateMethodDropDown.element(by.css('option:checked')).getText()).toEqual('Scale');
 		// receiving.rateMethodDropDown.element(by.xpath('option[contains(text(),"Window")]')).click();
