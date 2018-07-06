@@ -1436,7 +1436,7 @@ public class InspectionService {
                 memoRequestDTO.setrStatus("A");
 
                 memoRequestDTO.setMtsn(critCode.getInstMtsn());
-                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getText());
+                inspectionCriteriaDTO.setInstructions(memoService.getMemoText(memoRequestDTO, inspectionCriteriaDTO.getBusinessUnit(), false).getMemoHtml());
             } else {
                 inspectionCriteriaDTO.setResult("");
             }
