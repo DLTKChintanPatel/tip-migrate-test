@@ -17,13 +17,13 @@
             </div>
             <div class="equal-margin">
                 <label>{{vm.vari[0].OPERATION_METHOD }}</label>
-                <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly"></select>
+                <select ng-model="vm.launchExternalType" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()"></select>
             </div>
             <div >
-                <input type="checkbox" ng-model="vm.reworkStep" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].REWORK_STEP}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.reworkStep"></div><label>{{vm.vari[0].REWORK_STEP}}</label>
             </div>
             <div>
-                <input type="checkbox" ng-model="vm.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.useForFaiProcessing" ></div><label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
             </div>
             <div class="equal-margin">
                 <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL }}</label>
@@ -31,35 +31,43 @@
             </div>
 
             <div>
-                <input type="checkbox" ng-model="vm.opControlFromHost" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].FROM_HOST}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.opControlFromHost" ></div><label> {{vm.vari[0].FROM_HOST}}</label>
             </div>
             <div >
-                <input type="checkbox" ng-model="vm.opControlManufacturing" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].MANUFACTURING}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.opControlManufacturing" ></div><label> {{vm.vari[0].MANUFACTURING}}</label>
             </div>
             <div >
-                <input type="checkbox" ng-model="vm.opControlInspection" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].INSPECTION}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.opControlInspection" ></div><label> {{vm.vari[0].INSPECTION}}</label>
             </div>
             <div>
-                <input type="checkbox" ng-model="vm.opControlOsp" ng-true-value="'T'" ng-false-value="'F'" /> <label> {{vm.vari[0].OSP}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.opControlOsp" ></div><label> {{vm.vari[0].OSP}}</label>
+            </div>
+            <div>
+                <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
+            </div>
+            <div>
+                <select class="form-control" ng-model="vm.reqSfeWitness" ng-disabled="vm.launchExternalType != 'N'">
+                    <option ng-repeat="select in vm.reqSfeWitnessList"value="{{select}}">{{select}}</option>
+                </select>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">  
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
             <hr class="sqm-hr">
             <div >
-                <input type="checkbox" ng-model="vm.appliesToIp" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].IP_MODULE}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.appliesToIp" ></div><label>{{vm.vari[0].IP_MODULE}}</label>
             </div>
             <div >
-                <input type="checkbox" ng-model="vm.appliesToRouting" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].SN_MODULE}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.appliesToRouting" ></div><label>{{vm.vari[0].SN_MODULE}}</label>
             </div>
             <div >
-                <input type="checkbox" ng-model="vm.appliesToSpc" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].SPC_MODULE}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.appliesToSpc" ></div><label>{{vm.vari[0].SPC_MODULE}}</label>
             </div>
             <div >
-                <input type="checkbox" ng-model="vm.appliesToNc" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.appliesToNc" ></div><label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
             </div>
             <div >
-                <input type="checkbox" ng-model="vm.useAsDevhistRec" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
+                <div dx-check-box='{value: undefined}' ng-model="vm.useAsDevhistRec" ></div><label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
             </div>
             <!-- <div class="equal-margin">
                 <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
@@ -72,7 +80,7 @@
 
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <input type="checkbox" ng-model="vm.activeRecords" ng-true-value="'A'" ng-false-value="'I'" /><label>{{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.activeRecords" ></div><label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>

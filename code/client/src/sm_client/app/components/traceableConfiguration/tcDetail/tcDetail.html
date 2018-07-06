@@ -8,14 +8,14 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" ng-click="">{{vm.vari[0].FULL_VIEW}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].MANAGE_INDENTURE}}</button>
             </div>
             <div class="col-sm-4">
                 <div>
-                    <input type="checkbox" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
+                    <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"/>{{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
                 <div>
                     <input type="checkbox" ng-model="vm.deviceApproved"/>{{vm.vari[0].DEVICE_APPROVED}}
@@ -43,9 +43,7 @@
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
-            <div ng-repeat="item in vm.tcdomain.partNumberList">
-                <li><a ui-sref="#">{{item}}</a></li>
-            </div>
+            <li ng-repeat="item in vm.tcdomain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
         </ul>    
         <div style="display: -webkit-inline-box;">
             <div class='row' style="width: 92%">
@@ -58,7 +56,7 @@
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_firstname">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
@@ -171,7 +169,7 @@
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].COMPLETE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.configurationComplete || !vm.tcdomain.snPwadmin.allowConfigComplete" ng-click="vm.completeTc()">{{vm.vari[0].COMPLETE}}</button>
                     </div>
                 </div>
             </div>
@@ -232,20 +230,20 @@
             </div>
             <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
                     <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" ng-click="">{{vm.vari[0].DRILL_UP}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].DRILL_DOWN}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
                         </div>
                         <div>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
                         </div>
                         <div class="pull-right">
                             <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
@@ -364,6 +362,21 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateUserPassword()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- continue model -->
+<div class="modal" id="continueMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.modelContinue()" data-dismiss="modal" ng-attr-title="{{vm.lang.YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.modelCancel()" data-dismiss="modal" ng-attr-title="{{vm.lang.NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

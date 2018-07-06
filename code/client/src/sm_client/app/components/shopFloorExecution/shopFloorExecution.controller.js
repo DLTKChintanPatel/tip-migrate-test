@@ -91,6 +91,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessLoginId = "";
         this.nonWitnessSerialNumbers = [];
         this.witnessSkillLevelList = [];
+        this.witnessClockState = null;
+
         this.opValidateSkillFor = "";
         this.tempCompleteWitnessSerials;
 
@@ -247,26 +249,42 @@ class ShopFloorExecutionController extends ComponentController {
         this.headerPartNumber = '';
     }
 
-    getClockState () {
+    getClockState (alternateId) {
         let self = this;
-        this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
-            $log.info( 'getClockState: ', data );
-            if ( data.data.message ) {
-                self.warningMessage = data.data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                self.domain.clockState = data.data.clock;
-                if ( self.domain.clockState.transactType == '0' ) {
-                    this.assignedSerialNumbers = [];
+        if(alternateId){
+            let params = {
+                "loginId": alternateId,
+                "businessUnit": this.userData.businessUnit 
+            };
+            return this.dataService.getSfeClockState(params).then( data => {
+                $log.info( 'getClockState: ', data );
+                if ( data.data.message ) {
+                    self.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else { 
+                    self.witnessClockState = data.data.clock;
                 }
-            }
-        } );
+            });
+        }else{
+            this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
+                $log.info( 'getClockState: ', data );
+                if ( data.data.message ) {
+                    self.warningMessage = data.data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.clockState = data.data.clock;
+                    if ( self.domain.clockState.transactType == 'O' ) {
+                        this.assignedSerialNumbers = [];
+                    }
+                }
+            });
+        }
     }
 
     qeQueryBegin () {
         $log.info( "qeQueryBegin" );
         this.setQuickQueryEntry( true );
-        this.QEValue = this.QEValue.trim();
+        this.QEValue = this.QEValue.toUpperCase().trim();
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
         this.domain.originalOperationGridData = [];
@@ -430,7 +448,8 @@ class ShopFloorExecutionController extends ComponentController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'standard'
+            "mode": 'standard',
+            "preloadEnabled": true
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -1538,7 +1557,7 @@ class ShopFloorExecutionController extends ComponentController {
         if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.operationCode ) ) {
             this.clockOnOrClockOff( false );
         } else if ( this.warningMessage == this.vari[0].CLOCK_OFF_WARNING_MSG.replace( "%1%", this.domain.clockState.operationCode ) ) {
-            this.clockOffPreviousClockOnOperation();
+            this.clockOffPreviousClockOnOperation(this.domain.clockState);
         } else if ( ( hasOpenNcList && this.warningMessage == this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) || this.warningMessage == this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.domain.currentOperationInfo.operation.serialValidate.openNcList.toString() ) ) {
             this.clockOnOrClockOff( true );
             this.domain.currentOperationInfo.isOperationEditable = true;
@@ -1572,23 +1591,25 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element( "#openNcWarningModal" ).modal( "show" );
     }
 
-    clockOffPreviousClockOnOperation () {
+    clockOffPreviousClockOnOperation (clockState, alternateId) {
         let sfeClock = {
             "clockSn":        0,
             "loginid":        this.userData.loginId,
-            "workOrder":      this.domain.clockState.workOrder,
-            "operationCode":  this.domain.clockState.operationCode,
+            "workOrder":      clockState.workOrder,
+            "operationCode":  clockState.operationCode,
             "transactType":   "O",
-            "stepOrder":      this.domain.clockState.stepOrder ? this.domain.clockState.stepOrder : 0,
-            "stepOrderSub":   this.domain.clockState.stepOrderSub ? this.domain.clockState.stepOrderSub : 0,
-            "workCenter":     this.domain.clockState.workCenter,
+            "stepOrder":      clockState.stepOrder ? clockState.stepOrder : 0,
+            "stepOrderSub":   clockState.stepOrderSub ? clockState.stepOrderSub : 0,
+            "workCenter":     clockState.workCenter,
             "clockInOutTime": null,
             "businessUnit":   this.userData.businessUnit,
-            "laborType":      this.domain.clockState.laborType,
-            "rejectDocument": this.domain.clockState.ncNumber,
-            "deptNum":        this.domain.clockState.deptCode
+            "laborType":      clockState.laborType,
+            "rejectDocument": clockState.ncNumber,
+            "deptNum":        clockState.deptCode
         };
-
+        if(alternateId){
+            sfeClock.loginid = alternateId;
+        }
         let params = {
             "sfeClock":       sfeClock,
             "gWorkOrderStep": {}
@@ -1603,12 +1624,15 @@ class ShopFloorExecutionController extends ComponentController {
                 // else
                 angular.element( "#warningModalParent" ).modal( "show" );
             } else {
+                if(alternateId){
+                    this.getClockState(alternateId);
+                }
                 this.getClockState();
             }
         } );
     }
 
-    clockOnOrClockOff ( clockOn ) {
+    clockOnOrClockOff ( clockOn, witnessUserId ) {
         if ( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.operationCode ) {
             let sfeClock = {
                 "clockSn":        0,
@@ -1636,32 +1660,56 @@ class ShopFloorExecutionController extends ComponentController {
                 "mfgQty":          null,
                 "partNumber":      this.domain.selectedWorkOrderData.partNumber
             };
+            if(witnessUserId){
+                sfeClock.loginid = witnessUserId;
+                gWorkOrderStep.whoModifiedStep = witnessUserId;
+            }
             let params = {
                 "sfeClock":       sfeClock,
                 "gWorkOrderStep": gWorkOrderStep
             };
-
-            this.dataService.saveClockOnClockOffData( params ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    if ( clockOn ) {
-                        angular.element( "#clockOnModal" ).modal( "hide" );
-                    }
-                    // else
-                    angular.element( "#warningModalParent" ).modal( "show" );
-                } else {
-                    if ( clockOn ) {
-                        $log.info( "clocked on" );
-                        this.clockOnActive = true;
-                        angular.element( "#clockOnModal" ).modal( "hide" );
+            if(witnessUserId){
+                this.dataService.saveClockOnClockOffData( params ).then( data => {
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        if ( clockOn ) {
+                            angular.element( "#witnessClockOnModal" ).modal( "hide" );
+                        }
+                        // else
+                        angular.element( "#warningModalParent" ).modal( "show" );
                     } else {
-                        $log.info( "clocked off" );
-                        this.clockOnActive = false;
+                        if ( clockOn ) {
+                            $log.info( "witness clocked on" );
+                            angular.element( "#witnessClockOnModal" ).modal( "hide" );
+                        } else {
+                            $log.info( "witness clocked off" );
+                        }
+                        this.getClockState(witnessUserId);
                     }
-                    this.getClockState();
-                    // this.scope.$broadcast('LOAD_OPERATIONS');
-                }
-            } );
+                });
+            }else{
+                this.dataService.saveClockOnClockOffData( params ).then( data => {
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        if ( clockOn ) {
+                            angular.element( "#clockOnModal" ).modal( "hide" );
+                        }
+                        // else
+                        angular.element( "#warningModalParent" ).modal( "show" );
+                    } else {
+                        if ( clockOn ) {
+                            $log.info( "clocked on" );
+                            this.clockOnActive = true;
+                            angular.element( "#clockOnModal" ).modal( "hide" );
+                        } else {
+                            $log.info( "clocked off" );
+                            this.clockOnActive = false;
+                        }
+                        this.getClockState();
+                        // this.scope.$broadcast('LOAD_OPERATIONS');
+                    }
+                });
+            }
         }
     }
 
@@ -2171,7 +2219,8 @@ class ShopFloorExecutionController extends ComponentController {
                 this.warningMessage = message;
                 angular.element( "#baseWitnessWarnModal" ).modal("show");
             }else if(data.data.serialList.length > 0){
-                for(var serialNum in serialList){
+                let a = data.data.serialList;
+                for(var serialNum in data.data.serialList){
                     this.notWitnessWarnList += serialNum + "\n";
                 }
                 if(this.domain.currentOperationInfo.operation.reqSfeOpWitness == 'M'){
@@ -2437,12 +2486,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessCommentAttachSettings.attachmentGrp = 0;
         this.witnessCommentAttachSettings.isViewOnly = true;
         this.witnessComments = "";
-        if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
-            this.witnessAuthenticated = false;
-            angular.element( "#witnessModal" ).modal( "show" );
-        } else {
-            this.performClockOn();
-        }
+        this.witnessAuthenticated = false;
+        angular.element( "#witnessModal" ).modal( "show" );
+        
     }
     checkWitnessLogin () {
         if ( this.witnessLoginId == this.userData.loginId ) {
@@ -2472,48 +2518,124 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = data.data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    this.domain.witness.loginId = data.data.loginId;
                     this.witnessAuthenticated = true;
-                    this.witnessCommentAttachSettings.isViewOnly = false;
-                    if ( this.domain.selectedWorkOrderData.woSerialCount != 0 ) {
-                        this.loadSnWitnessedList();
-                    }
+                    //if witness is clocked on already...what do i do
+                    
+                    this.witnessClockOnRequestModal();
+                    
                 }
             } );
         }
     }
+
+    witnessClockOnRequestModal(){
+        let self = this;
+        if(!(self.userData.businessUnitObj.activateTimeCharging == 'F') && !self.sfeViewOnly && !self.clockOnDisable){
+            self.getClockState(self.witnessLoginId).then(data =>{
+                if(!self.witnessClockState || self.witnessClockState.transactType == 'O'){//if no clock state or last clockstate transaction is "out"
+                    angular.element('#witnessClockOnRequestModal' ).modal("show");
+                    
+                }else{//if there is a clockState that is 'I' and it is NOT part of the current opcode/stepOrder/substep
+                      //ask if they want to clock off
+                    if( self.witnessClockState.transactType == 'I' &&
+                        (!self.isWitnessClockStateCurrentOp())
+                    ){
+                        let warningMessage = self.vari[0].CLOCK_OFF_WARNING_MSG;
+                        self.warningMessage = warningMessage.replace( "%1%", self.witnessClockState.operationCode);
+                        angular.element( '#witnessPreviousClockOnModal' ).modal("show");
+                    }
+                }
+            });
+            
+        }
+    }
+    isWitnessClockStateCurrentOp(){//compare witness clockState to current Operation
+        let self = this;
+        return (self.domain.selectedWorkOrderData
+                && self.witnessClockState.workOrder == self.domain.selectedWorkOrderData.workOrder
+                && self.witnessClockState.operationCode == self.domain.currentOperationInfo.woOperationStepRecord.operationCode
+                && self.witnessClockState.stepOrder == self.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+                && self.witnessClockState.stepOrderSub == self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
+    }
+
+    
+    witnessClockOnRequestModalClickOK(){
+        angular.element('#witnessClockOnRequestModal').modal("hide");
+        
+        let self = this;
+        self.witnessClockOnModal();
+        
+    }
+
+    witnessClockOnRequestModalClickNO(){
+        angular.element('#witnessClockOnRequestModal').modal("hide");
+    }
+
+    witnessPreviousClockOnModalClickYES(){
+        angular.element('#witnessPreviousClockOnModal').modal("hide");
+        let self = this;
+        self.clockOffPreviousClockOnOperation(self.witnessClockState, self.witnessLoginId);
+        angular.element('#witnessClockOnRequestModal' ).modal("show");
+    }
+
+    witnessPreviousClockOnModalClickNO(){
+        angular.element('#witnessPreviousClockOnModal').modal("hide");
+    }
+
+    witnessClockOnModal(){
+        angular.element( '#witnessClockOnModal' ).modal( "show" );
+    }
+
+    witnessClockOnModalClickOk(){
+        if(!this.witnessClockState || this.witnessClockState.transactType == 'O'){
+            this.clockOnOrClockOff( true, this.witnessLoginId);
+        }
+    }
+
+    witnessClockOnModalClickCancel(){
+        angular.element( '#witnessClockOnModal' ).modal( "hide" );
+    }
+
     clearSameWitnessLogin () {
         angular.element( '#witnessSameUserPrevModal' ).modal( "hide" );
         this.witnessLoginId = "";
         this.witnessPassword = "";
         angular.element( '#witnessLoginId' ).focus();
     }
+
     cancelAddWitness () {
         angular.element( '#witnessModal' ).modal( "hide" );
         this.nonWitnessSerialNumbers = [];
         this.witnessSerialNumbers = [];
+        this.clockOffWitness();
         this.witnessAuthenticated = false;
         this.witnessLoginId = "";
         this.witnessPassword = "";
     }
+    
+    clockOffWitness(){
+        let self = this;
+        if(self.witnessClockState && self.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()){
+            this.clockOnOrClockOff(false, self.witnessLoginId);
+        }
+    }
 
     validateAndCompleteAddWitness () {
-        //TODO save witness record
-        //this.validateWitnessSkillLevel();
         if(this.witnessComments == ""){
             this.warningMessage = this.vari[0].WARN_ENTER_WITNESS_COMMENT;
             angular.element( '#witnessCommentRequiredModal' ).modal( "show" );
         }
         else {
             this.validateWitnessSkillLevel();
-            this.completeAddWitness();
         }
     }
+
     witnessSnAssign () {
         if ( true ) {//transaction is serializeable
             this.loadSnWitnessedList();
         }
     }
+
     loadSnWitnessedList () {
         let currentOp = this.domain.currentOperationInfo;
 
@@ -2529,10 +2651,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "operationCode": currentOp.woOperationStepRecord.operationCode,
                 "stepOrder":     currentOp.woOperationStepRecord.stepOrder,
                 "stepOrderSub":  currentOp.woOperationStepRecord.stepOrderSub,
-                "serialNums":    this.assignedSerialNumbers,
-                "witnessId":     this.domain.witness.loginId
+                "witnessId":     this.witnessLoginId
             };
-            this.dataService.getOpNonWitnessedAsssignedSN( params ).then( data =>{
+            this.dataService.getOpNonWitnessedSn( params ).then( data =>{
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
                     angular.element( '#genericWarningModal' ).modal( 'show' );
@@ -2584,7 +2705,7 @@ class ShopFloorExecutionController extends ComponentController {
     witnessInputSerial () {
         var found = false;
         var selectedOpts = $( '#witnessAssignedSerial option' );
-        for ( var i = 0 ;i < selectedOpts.length ;i++ ) {
+        for ( var i = 0; i < selectedOpts.length; i++ ) {
             if ( selectedOpts[i].value == $( '#witnessInputSerial' ).val() ) {
                 found = true;
                 this.manageAssignedUnassignedSerialsInput( this.witnessSerialNumbers, this.nonWitnessSerialNumbers, selectedOpts[i] );
@@ -2593,7 +2714,6 @@ class ShopFloorExecutionController extends ComponentController {
         }
         if ( found == false ) {
             selectedOpts = $( '#witnessUnassignedSerial option' );
-            // console.log($('#inputAssignedSerial').val());
             for ( i = 0 ;i < selectedOpts.length ;i++ ) {
                 if ( selectedOpts[i].value == $( '#witnessInputSerial' ).val() ) {
                     found = true;
@@ -2615,9 +2735,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     completeAddWitness () {
-        this.domain.witness.loginId = this.witnessLoginId;
         
-        //TODO make call to save data. use tempWitnessL
         let currentOp = this.domain.currentOperationInfo;
         let params = {
             workOrder: this.domain.selectedWorkOrderData.workOrder,
@@ -2636,11 +2754,14 @@ class ShopFloorExecutionController extends ComponentController {
                 this.warningMessage = data.messsage;
                 this.openWarningModel();
             }
+            this.clockOffWitness();
+
             this.witnessLoginId = "";
             this.witnessPassword = "";
             this.witnessSerialSet = false;            
         });
         angular.element('#witnessModal').modal( "hide" );
+        
     }
 
     validateWitnessSkillLevel () {
@@ -2704,8 +2825,12 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customDataCaptureView[i].isReadOnly = false;
                         this.customDataCaptureView[i].isVisible = true;
                         this.customDataCaptureView[i].canDelete = false;
+                        this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
+                        this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
                         this.customDataCaptureView[i].dataSourceName = 'customElementData';
                         this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                        this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk+'v2';
+                        this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk+'v3';
                         //Convert String to JSON object
                         if ( this.customDataCaptureView[i].attributes ) {
                             let lData = JSON.parse( this.customDataCaptureView[i].attributes );
@@ -2715,6 +2840,10 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                         if ( this.customDataCaptureView[i].defaultSelectedOption ) {
                             this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
+                        }
+                        if(this.customDataCaptureView[i].maxLimitTc){
+                            this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc? this.customDataCaptureView[i].minLimitTc : 0;
+                            this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                         }
                     }
                     this.loadUILayout();
@@ -2753,6 +2882,18 @@ class ShopFloorExecutionController extends ComponentController {
             this.assignUILayoutDataSources( this.customDataCaptureView );
         } );
     }
+
+    startStampClickEvent( element ) {
+        //stamp click on start
+        element.dataSource[element.bindValue2] = this.dateToFrmtDateDetailed(new Date());
+    };
+
+    stopStampClickEvent( element ) {
+        //stamp click on stop
+        element.dataSource[element.bindValue3] = this.dateToFrmtDateDetailed(new Date());
+        // let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
+        // element.dataSource[element.bindValue4] = Math.floor((diff/1000)/60); // In minutes
+    };
 
     openZoomMemoForm ( element ) {
         if ( this.witnessAuthenticated ) {

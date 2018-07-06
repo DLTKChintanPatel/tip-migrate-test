@@ -54,6 +54,12 @@
                         <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions" results="vm.tcIndenturedGridList"></tiptreelist>
                     </div>
                     <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                        <div>
+                            <input type="radio" id="showNcTrue" name="showNc" ng-model="vm.showNc" value="hide" ng-change='vm.ncNodeView(vm.showNc)'>
+                            <label for="showNcTrue">{{vm.vari[0].EXCLUDE_NONCONFORMANCE}}</label>
+                            <input type="radio" id="showNcFalse" name="showNc" ng-model="vm.showNc" value="show" ng-change='vm.ncNodeView(vm.showNc)'>
+                            <label for="showNcFalse">{{vm.vari[0].INCLUDE_NONCONFORMANCE}}</label> 
+                        </div>
                         <div id="chart-container"></div>
                     </div>
                 </div>

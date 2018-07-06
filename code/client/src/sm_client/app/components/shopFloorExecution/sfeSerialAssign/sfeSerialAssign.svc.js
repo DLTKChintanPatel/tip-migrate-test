@@ -44,6 +44,18 @@ class sfeSerialAssignService {
         return this.dataService.unassignSerialNumbersFromWO( params ).then ( data => data.data );
     }
 
+    getTraceableBOMUpper ( params ) {
+        return this.dataService.getTraceableBOMUpper( params ).then ( data => data.data );
+    }
+
+    getTraceableBOMLower ( params ) {
+        return this.dataService.getTraceableBOMLower( params ).then ( data => data.data );
+    }
+
+    getConfigurationPartRev ( params ) {
+        return this.dataService.getConfigurationPartRev( params ).then ( data => data.data );
+    }
+
     getReassignListColumns ( lang ) {
         return [
             {
@@ -212,6 +224,27 @@ class sfeSerialAssignService {
                 "dataField": 'assetId',
                 "caption":   lang.ASSET_ID
             },
+        ];
+    }
+
+    getBomPartRevListColumns ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'ulPartNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ulPartRev',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
+            }
+
         ];
     }
 

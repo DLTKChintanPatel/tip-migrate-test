@@ -811,6 +811,12 @@ class NcIdentificationController extends NonconformanceController {
                     case 3:
                         this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
                         break;
+                    case 5:
+                        this.invalidSerialRangeMessage = data.data.message + " " + data.data.messageText;
+                        break;
+                    case 6:
+                        this.invalidSerialRangeMessage = this.vari[0][data.data.message] + " " + data.data.messageText;
+                        break;
                     default:
                         this.invalidSerialRangeMessage = data.data.message;
                 }

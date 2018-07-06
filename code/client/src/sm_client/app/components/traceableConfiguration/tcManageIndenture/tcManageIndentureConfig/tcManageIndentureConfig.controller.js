@@ -40,6 +40,8 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             this.memoText = this.traceableconfigurationdomain.manageIndenturedMemoText;
             if(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation){
                 this.serialAssignAttachSettings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
+            }else{
+                this.setScreenViewOnly();
             }
             
             this.loadUi();
@@ -90,7 +92,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
     //length is erroring out in super
     setScreenViewOnly () {
         let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];
-       // super.setScreenViewOnly( combinedArrayOfAllSection );
+        super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     initAttachmentBars () {

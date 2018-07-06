@@ -3759,3 +3759,15 @@ ul.breadcrumb li a:hover {
 .dx-datagrid-group-panel .dx-group-panel-message {
   padding: 0 0 0 0 !important;
 }
+
+.disabled-row {
+  background-color: lightgray !important;
+}
+
+.disabled-row.dx-state-hover td {
+  background-color: lightgray !important;
+}
+
+.disabled-row.dx-selection td {
+  background-color: gray !important;
+}

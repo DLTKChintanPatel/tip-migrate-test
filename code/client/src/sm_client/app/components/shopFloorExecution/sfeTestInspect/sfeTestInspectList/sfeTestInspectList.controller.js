@@ -148,8 +148,10 @@ class SfeTestInspectListController extends SfeTestInspectController {
  
     navToTestInspectDetail(data, autoNavigated) {
         if(this.domain.clockState){
-            this.checkClockOn();
+            //this.checkClockOn();this.checkClockOn();
+            this.performClockOn();
         } else {
+            this.checkClockOn();
             this.createTestInspect();
         }
         
@@ -168,7 +170,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
 
     tiClockOnWarningMessYes () {
         angular.element( "#tiClockMessYesNo" ).modal( "hide" );
-        this.performClockOn();
+        this.openClockOnModal();
     }
 
     tiClockOnWarningMessNo () {
@@ -182,19 +184,18 @@ class SfeTestInspectListController extends SfeTestInspectController {
             this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
             angular.element( "#tiAlreadyClockedOnModal" ).modal( "show" );
         } else {
-            this.openClockOnModal();
+            this.checkClockOn();
         }
     }
 
     tiAlreadyClockedOnYes () {
         angular.element( "#tiAlreadyClockedOnModal" ).modal( "hide" );
         this.clockOnOrClockOff( false );
-        this.openClockOnModal();
     }
 
     tiAlreadyClockedOnNo () {
         angular.element( "#tiAlreadyClockedOnModal" ).modal( "hide" );
-        //this.ipTypeSelectCreate();
+        this.createTestInspect();
     }
 
     openClockOnModal () {

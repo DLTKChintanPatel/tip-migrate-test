@@ -10,7 +10,7 @@ class ShopFloorExecutionService {
         return this.dataService.validateUserSkillLevelForOperation( request ).then( result => result.data );
     }
 
-    getWitnessTransList(params){
+    getWitnessTransList(params){//not used, for later witness work.
         return this.dataService.getWitnessTransList(params).then(result).then(result => result.data);
     }
 
@@ -176,6 +176,11 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'priorityOverrideType',
                 "caption":   lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'reqSfeWitness',
+                caption: lang.SFE_OP_WITNESS_REQUIRED
             }
         ];
         return columns;

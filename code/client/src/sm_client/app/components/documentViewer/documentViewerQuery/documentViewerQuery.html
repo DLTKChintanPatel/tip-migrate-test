@@ -76,13 +76,13 @@
                 <label for="priorityRating">{{vm.vari[0].PRIORITY_RATING}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.priorityRating">
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox" ng-model="vm.dataObject.docSuperseded" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.dmPwadmin.alwSupersededDocPrint == 'F'" /><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
+                    <div dx-check-box="{value: undefined, bindingOptions: { disabled: 'vm.dmPwadmin.alwSupersededDocPrint == \'F\''}}" ng-model="vm.dataObject.docSuperseded"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_SUPERSEDED_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox" ng-model="vm.dataObject.showObsoleteDoc" ng-true-value="'T'" ng-false-value="'F'"  ng-disabled="vm.dmPwadmin.alwObsoleteDocPrint == 'F'"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
+                    <div dx-check-box="{value: undefined, bindingOptions: { disabled: 'vm.dmPwadmin.alwObsoleteDocPrint == \'F\''}}" ng-model="vm.dataObject.showObsoleteDoc"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_OBSOLETE_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox" ng-model="vm.dataObject.docUsedAsTemplates" ng-true-value="'T'" ng-false-value="'F'"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_DOC_USED_AS_TEMPLATES}}</label>
+                    <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.docUsedAsTemplates"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_DOC_USED_AS_TEMPLATES}}</label>
                 </div>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -101,13 +101,13 @@
                     <hr class="sqm-hr"> 
                 </div>
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox" ng-model="vm.dataObject.showWhereUsed" ng-true-value="'T'" ng-false-value="'F'"/><label style="margin-left:5px;">{{vm.vari[0].SHOW_WHERE_USED}}</label>
+                    <div dx-check-box='{value: undefined}' ng-model="vm.dataObject.showWhereUsed"></div><label style="margin-left:5px;">{{vm.vari[0].SHOW_WHERE_USED}}</label>
                 </div>
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox" ng-model="vm.dataObject.parentDoc" ng-true-value="'T'" ng-false-value="'F'"/><label style="margin-left:5px;">{{vm.vari[0].PARENT_DOC}}</label>
+                    <div dx-check-box='{value: undefined}' ng-model="vm.dataObject.parentDoc"></div><label style="margin-left:5px;">{{vm.vari[0].PARENT_DOC}}</label>
                 </div>
                 <div style="margin-top: 10px;">
-                    <input type="checkbox" class="sqm-checkbox"  ng-model="vm.dataObject.isOwnedByparent" ng-true-value="'T'" ng-false-value="'F'"/><label style="margin-left:5px;">{{vm.vari[0].OWNED_BY_PARENT}}</label>
+                    <div dx-check-box='{value: undefined}' ng-model="vm.dataObject.isOwnedByparent"></div><label style="margin-left:5px;">{{vm.vari[0].OWNED_BY_PARENT}}</label>
                 </div>
                 
             </div>

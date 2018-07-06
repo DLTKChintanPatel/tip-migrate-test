@@ -50,9 +50,10 @@ class PartNumberFindFormController{
             routeCode: this.findForm.routeCode ? (this.findForm.routeCode).toUpperCase() : this.findForm.routeCode,
             altMfgPart: null,
             isTypeAhead: false,
-            itemMake: this.findForm.itemMake,
-            inspRequired: this.findForm.inspRequired,
-            riPlanningRequired: this.findForm.riPlanningRequired,
+            itemMake: this.findForm.itemMake == true ? 'T' : (this.findForm.itemMake == false ? 'F' : this.findForm.itemMake),
+            inspRequired: this.findForm.inspRequired == true ? 'T' : (this.findForm.inspRequired == false ? 'F' : this.findForm.inspRequired),
+            itemBuy: this.findForm.itemBuy == true ? 'T' : (this.findForm.itemBuy == false ? 'F' : this.findForm.itemBuy),
+            riPlanningRequired: this.findForm.riPlanningRequired == true ? 'T' : (this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired),
             itemType: this.findForm.itemType,
             businessUnit: this.userData.businessUnit
         }

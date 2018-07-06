@@ -4,7 +4,7 @@
 var SupplierCategory = function () {
     var self = this;
     self.name = "SupplierCategory";
-    self.url = 'suppliercategory';
+    self.url = browser.params.baseUrl + browser.params.appUrl + 'suppliercategory';
     self.title = browser.params.appTitle;
 
     //Navigation
@@ -23,40 +23,8 @@ var SupplierCategory = function () {
     self.historyTab = self.scope.$('a#histTab');
     self.listTab = self.scope.$('a#lstTab');
 
-    //Receiving Tab
-    self.receiving = self.scope.$('div#receiving');
-        //Scale Factor
-        self.rateMethodDropDown = self.receiving.$('select[ng-model="vm.winOrScaleDel"]');
-        self.excludeReceiversField = self.receiving.$('input[ng-model="vm.recPurchaseTypes"]');
-        //Delivery Window
-        self.allowableDaysEarlyField = self.receiving.$('input[ng-model="vm.earlyShipDays"]');
-        self.allowableDaysLateField = self.receiving.$('input[ng-model="vm.lateShipDays"]');
-        //Date Type
-        self.dateScheduledCheckbox = self.receiving.$('input[ng-change="vm.updateRecDate(\'dateScheduled\')"]');
-        self.dateOriginallyPromisedCheckbox = self.receiving.$('input[ng-change="vm.updateRecDate(\'datePromised\')"]');
-        self.dateMrpNeededCheckbox = self.receiving.$('input[ng-change="vm.updateRecDate(\'dateMRP\')"]');
-        //Receivers with no Date
-        self.ignoreBlankDatesRadio = self.receiving.$('input[ng-model="vm.nullDateOntime"][value="F"]');
-        self.treatBlankDatesRadio = self.receiving.$('input[ng-model="vm.nullDateOntime"][value="T"]');
-        //Quality Weighting
-        self.qualityPiecesField = self.receiving.$('input[ng-model="vm.riWeightPieces"]');
-        self.qualityLotsField = self.receiving.$('input[ng-model="vm.riWeightLots"]');
-        //Delivery Weighting
-        self.deliveryPiecesField = self.receiving.$('input[ng-model="vm.riDelivPieces"]');
-        self.deliveryLotsField = self.receiving.$('input[ng-model="vm.riDelivLots"]');
-        //Scale Factor div below is inside the tipgrid element; may have to refactor TipGrid.js......
-        self.scopealeFactorGrid = self.receiving.$('div#recDeliveryGridContainer');
-
-
-    //Comments Tab
-    self.comments = self.scope.$('div#comments');
-        self.commentsField = self.comments.$('textarea[ng-model="vm.comment"]');
-        self.attachmentManagementButton = self.comments.$('button#attachment-management');
-        self.attachmentListButton = self.comments.$('button#attachment-list');
-        self.saveButton = self.comments.$('button[ng-click="vm.isSrSetupReadOnly || vm.validateAndSaveSrCategory()"]');
-
     self.goTo = function() {
-        browser.get(browser.params.baseUrl + browser.params.appUrl + self.url);
+        browser.get(self.url);
     };
 
     self.select = function(element) {

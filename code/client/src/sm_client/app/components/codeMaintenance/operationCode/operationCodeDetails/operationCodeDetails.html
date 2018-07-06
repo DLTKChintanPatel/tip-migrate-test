@@ -24,7 +24,7 @@
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].OPERATION_METHOD }}</label>
-                    <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"></select>
+                    <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.operationMethodChanged();"></select>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].REWORK_STEP}}</label>
@@ -50,6 +50,16 @@
                 </div>
                 <div>
                     <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> <label> {{vm.vari[0].OSP}}</label>
+                </div>
+                <div>
+                    <div>
+                        <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
+                    </div>
+                    <div>
+                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N'" ng-change="vm.dataModified()">
+                            <option ng-repeat="witnessReqSelect in vm.reqSfeWitnessList"value="{{witnessReqSelect}}">{{witnessReqSelect}}</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
