@@ -23,6 +23,15 @@ var SupplierCategory = function () {
     self.historyTab = self.scope.$('a#histTab');
     self.listTab = self.scope.$('a#lstTab');
 
+    //Unsaved Changes Modal
+    self.unsavedChangesModal = $('div#SrCatUpdateWarningMess');
+    self.unsavedChangesBody = self.unsavedChangesModal.$('div.modal-body');
+    self.unsavedChangesModalYesButton = self.unsavedChangesModal.$('button[ng-click="vm.validateAndSaveSrCategory(event)"]');
+    self.unsavedChangesModalNoButton = self.unsavedChangesModal.$('button[ng-click="vm.donotUpdateSrCat(event)"]');
+    //Note: The value actually in the warning modal body has tons of white space on both ends; to verify it's correct,
+    // grab the value, use a .then() and compare using .trim():
+    self.unsavedChangesWarningMessage = 'Supplier category is modified. Do you want to save?';
+
     self.goTo = function() {
         browser.get(self.url);
     };
