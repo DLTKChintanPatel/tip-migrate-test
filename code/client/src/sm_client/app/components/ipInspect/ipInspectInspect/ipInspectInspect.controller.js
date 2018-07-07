@@ -250,12 +250,14 @@ class IpInspectInspectController extends IpInspectController {
                 this.selectedCriteria = this.ipInspectInspectionGridData[this.selectedRowIndex];
                 e.component.selectRowsByIndexes( this.selectedRowIndex );
             }
+            $("#instructionsMemo").html(this.selectedCriteria.instructions);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if ( this.reqSerialMeasurement() && this.recordEdited == false && e.selectedRowsData.length > 0) {
                 let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                 this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
+                $("#instructionsMemo").html(this.selectedCriteria.instructions);
                 this.selectedRowIndex = currentRow;
                 this.loadInspectionData();
             }
@@ -272,6 +274,7 @@ class IpInspectInspectController extends IpInspectController {
                         saveDefer.then( () => {
                             let currentRow = this.ipInspectInspectionGridData.indexOf( e.selectedRowsData[0] );
                             this.selectedCriteria = this.ipInspectInspectionGridData[currentRow];
+                            $("#instructionsMemo").html(this.selectedCriteria.instructions);
                             this.selectedRowIndex = currentRow;
                             e.component.selectRowsByIndexes( this.selectedRowIndex );
                             this.loadInspectionData();
@@ -1177,6 +1180,7 @@ class IpInspectInspectController extends IpInspectController {
             "ipCrit":              [],
             "serialNumbers":       this.inspectionData.serialList,
             "inspBy":              this.inspectionData.ipRec.inspBy,
+            "isUpdatingOperation": true,
         };
 
         if ( rowData ) {
@@ -1253,6 +1257,7 @@ class IpInspectInspectController extends IpInspectController {
             "ipCrit":              [],
             "serialNumbers":       this.inspectionData.serialList,
             "inspBy":              this.inspectionData.ipRec.inspBy,
+            "isUpdatingOperation": true,
         };
 
         for ( let i = 0;i < rowData.length; i++ ) {

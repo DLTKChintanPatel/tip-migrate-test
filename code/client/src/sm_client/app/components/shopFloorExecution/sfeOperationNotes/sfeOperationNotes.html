@@ -32,7 +32,8 @@
                     <span>{{ vm.warningMessage  }}</span>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.saveOperationData()">{{vm.vari[0].OK}}</button>
+                    <butotn type="cancel" class="btn btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>
