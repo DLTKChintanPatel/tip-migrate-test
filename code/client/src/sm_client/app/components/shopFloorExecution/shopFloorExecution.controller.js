@@ -1995,9 +1995,10 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.paging = {
-            "pageSize": 10
-        };
+        gridConfig.paging.enabled = false;
+        //gridConfig.paging = {
+        //  "pageSize": 10
+        //};
         gridConfig.height = 500;
 
         gridConfig.scrolling = {
