@@ -16,7 +16,18 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long stepOrder;
     private Long subStepOrder;
 
+    public SFEInstructionDataRequestDTO() {
+        super();
+    }
 
+    public SFEInstructionDataRequestDTO(String operationCode, String partNumber, String workOrder, Long stepOrder, Long subStepOrder, String businessUnit) {
+        this.operationCode = operationCode;
+        this.partNumber = partNumber;
+        this.workOrder = workOrder;
+        this.stepOrder = stepOrder;
+        this.subStepOrder = subStepOrder;
+        super.setBusinessUnit(businessUnit);
+    }
 
     public String getOperationCode() {
         return operationCode;

@@ -8,6 +8,10 @@ public class SnTransSpecInstRel implements java.io.Serializable{
     private Long specInstSn;
     private Long specInstRev;
 
+    public SnTransSpecInstRel() {
+        super();
+    }
+
     public long getSnTransSpecInstRelPk() {
         return snTransSpecInstRelPk;
     }

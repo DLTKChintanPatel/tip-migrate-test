@@ -8,7 +8,9 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,8 +20,8 @@ import java.util.Date;
  */
 public class IPInspectRecord {
 
-    @JsonSerialize( using = JsonDateSerializer.class )
-    @JsonDeserialize( using = JsonDateDeserializer.class )
+    @JsonSerialize( using = JsonDateDetailedSerializer.class )
+    @JsonDeserialize( using = JsonDateDetailedDeserializer.class )
     private Date dateInsp;
     private String workOrder;
     private String partNumber;

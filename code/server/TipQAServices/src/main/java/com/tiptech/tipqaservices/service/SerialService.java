@@ -14,14 +14,13 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
-import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.SerialDispositionRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
@@ -30,7 +29,10 @@ import com.tiptech.tipqaservices.dto.updateGSerialAssignResponse;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -46,6 +48,16 @@ public class SerialService {
 
     final static Logger logger = LogManager.getLogger( SerialService.class );
 
+    final static String GS = "~d029";  // "\035"
+    final static String RS = "~d030";  // "\036"
+    final static String EOT = "~d004"; // "\004"
+    final static String START = "[)>";
+    final static String TYPE = "06";
+    final static String PARTDI = "1P";
+    final static String SERIALDI = "S";
+    final static Pattern RAWPAT = Pattern.compile( "^\\[\\)>(?:" + RS + "|)06(?:" + GS + "|)(?:17V|12V|7L)(.+)" + GS + "1P(.+)" + GS + "S(.+)" + RS + EOT );        
+    final static Pattern AGENCYPAT = Pattern.compile( "^(?:\\[\\)>06|)(.+)" );
+    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -250,5 +262,111 @@ public class SerialService {
         } else {
             return null;
         }
+    }
+    
+    private String getEntDI( String agencyCode ) {
+        String entDI;
+        switch ( agencyCode ) {
+            case "D":
+                entDI = "17V";
+                break;
+            case "UN":
+                entDI = "12V";
+                break;
+            case "LD":
+                entDI = "7L";
+                break;
+            default:
+                entDI = null;
+                break;
+        }
+        return entDI;
+    }
+
+    public UidDTO buildUid ( String agencyCode, String enterpriseId, String partNumber, String serialNumber ) {
+        UidDTO response = new UidDTO();
+
+        String entDI = getEntDI( agencyCode );
+        if ( StringUtils.isEmpty( entDI ) ) {
+                return response;
+        }
+
+        StringBuffer storedUid = new StringBuffer();
+        StringBuffer rawUid = new StringBuffer();
+        StringBuffer concatUid = new StringBuffer();
+
+        storedUid.append( START );
+        storedUid.append( TYPE );
+        storedUid.append( entDI );
+        storedUid.append(enterpriseId );
+        storedUid.append( PARTDI );
+        storedUid.append( partNumber );
+        storedUid.append( SERIALDI );
+        storedUid.append( serialNumber );
+
+        rawUid.append( START );
+        rawUid.append( RS );
+        rawUid.append( TYPE );
+        rawUid.append( GS );
+        rawUid.append( entDI );
+        rawUid.append(enterpriseId );
+        rawUid.append( GS );
+        rawUid.append( PARTDI );
+        rawUid.append( partNumber );
+        rawUid.append( GS );
+        rawUid.append( SERIALDI );
+        rawUid.append( serialNumber );
+        rawUid.append( RS );
+        rawUid.append( EOT );
+
+        concatUid.append(agencyCode );
+        concatUid.append(enterpriseId );
+        concatUid.append( partNumber );
+        concatUid.append( serialNumber );
+
+        response.setStoredUid( storedUid.toString() );
+        response.setRawUid( rawUid.toString() );
+        response.setConcatenatedUid( concatUid.toString() );
+
+        return response;
+    }
+    
+    public Map<String,String> deconstructUid( UidDTO uDto ) {
+        Map<String,String> response = new HashMap<>();
+        
+        String concatUid = uDto.getConcatenatedUid();
+        String rawUid = uDto.getRawUid();
+        
+        Matcher am = AGENCYPAT.matcher( concatUid );
+        if ( am.find() ) {
+            concatUid = am.group(1);
+        }
+        String agencyCode;
+        if ( concatUid.startsWith( "D") ) {
+            agencyCode = "D";
+        } else {
+            agencyCode = concatUid.substring( 0, 2 );
+        }
+        response.put( "agencyCode", agencyCode );
+        
+        Matcher m = RAWPAT.matcher( rawUid );
+        
+        String enterpriseId = null;
+        String partNumber = null;
+        String serialNumber = null;
+        if ( m.find() ) {
+            enterpriseId = m.group(1);
+            partNumber = m.group(2);
+            serialNumber = m.group(3);
+        }
+        System.out.println( "enterpriseId: " + enterpriseId );
+        System.out.println( "partNumber: " + partNumber );
+        System.out.println( "serialNumber: " + serialNumber );
+        
+        response.put( "enterpriseId", enterpriseId );
+        response.put( "partNumber", partNumber );
+        response.put( "serialNumber", serialNumber );
+        
+        return response;
     }
 }

@@ -232,10 +232,10 @@ public class ShopFloorController {
     
     // TODO this will eventually have to deal with multiple clocked on records
     @RequestMapping(value = "sf/getClockState", method = RequestMethod.PUT)
-    public SFEClockDTO getClockState() {
+    public SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
         SFEClockDTO response = null;
         try {
-            response = shopFloorService.getClockState();
+                response = shopFloorService.getClockState( req );
         } catch (Exception e) {
             response = new SFEClockDTO();
             logger.error( e.getMessage(), e );

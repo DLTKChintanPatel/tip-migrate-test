@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
@@ -25,14 +27,17 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -43,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
@@ -76,6 +82,7 @@ import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
@@ -126,6 +133,7 @@ import org.apache.commons.lang3.time.DateUtils;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -142,28 +150,7 @@ public class ShopFloorService {
     final static Logger logger = LogManager.getLogger( ShopFloorService.class );
 
     @Autowired
-    private ExportLicenseService exportLicenseSvc;
-
-    @Autowired
-    private QueryService queryService;
-
-    @Autowired
-    private ShopFloorDAO shopFloorDAO;
-
-    @Autowired
-    private SfeClockDAO sfeClockDAO;
-
-    @Autowired
-    private GRouteCodeDAO routeCodeDAO;
-
-    @Autowired
-    private WOStatusDAO woStatusDAO;
-
-    @Autowired
-    private SecurityDAO securityDAO;
-
-    @Autowired
-    private GSerialAssignDAO gSerialAssignDAO;
+    private AttachmentsService attachmentsService;
 
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
@@ -172,55 +159,85 @@ public class ShopFloorService {
     private BusinessUnitService businessUnitService;
 
     @Autowired
-    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
+    private CustomerDAO customerDAO;
+    
+    @Autowired
+    private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
+
+    @Autowired
+    private ExportLicenseService exportLicenseSvc;
+
+    @Autowired
+    private GRouteCodeDAO routeCodeDAO;
+
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
 
     @Autowired
     private GSetupDAO gSetupDAO;
 
     @Autowired
-    private SnProcDAO snProcDAO;
-
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
-
-    @Autowired
-    private UserService userService;
-
-    @Autowired
-    private UserInfo userInfo;
-
-    @Autowired
-    private MemoService memoService;
-
-    @Autowired
-    private AttachmentsService attachmentsService;
-
-    @Autowired
     private InspectionDAO inspectionDAO;
-
-    @Autowired
-    private SnSetupDAO snSetUpDAO;
-
-    @Autowired
-    private SFEToolUsageDAO sfeToolUsageDAO;
-
-    @Autowired
-    private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
-
-    @Autowired
-    private ToolUsageService toolUsageService;
-
-    @Autowired
-    private GRouteOperationStepsDAO gRouteOperationStepsDAO;
 
     @Autowired
     private ItemDAO itemDAO;
 
     @Autowired
-    private SerialNumberRangeService serialNumberRangeService;
+    private MemoService memoService;
 
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
+    
+    @Autowired
+    private OperationDAO operationDAO;
+
+    @Autowired
+    private QueryService queryService;
+
+    @Autowired
+    private SecurityDAO securityDAO;
+
+    @Autowired
+    private SerialNumberRangeService serialNumberRangeService;
+
+    @Autowired
+    private SerialService serialService;
+    
+    @Autowired
+    private SFEToolUsageDAO sfeToolUsageDAO;
+
+    @Autowired
+    private SfeClockDAO sfeClockDAO;
+
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
+
+    @Autowired
+    private SnProcDAO snProcDAO;
+
+    @Autowired
+    private SnSetupDAO snSetUpDAO;
+
+    @Autowired
+    private ToolUsageService toolUsageService;
+
+    @Autowired
+    private UserInfo userInfo;
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private WOStatusDAO woStatusDAO;
+
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+
+    @Autowired
+    private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
+
+    @Autowired
+    private GRouteOperationStepsDAO gRouteOperationStepsDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
 
@@ -397,14 +414,16 @@ public class ShopFloorService {
         return response;
     }
 
-    public SFEClockDTO getClockState () {
+    public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {
 
         SFEClockDTO response = new SFEClockDTO();
-
-        SfeClock res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );
-
+        SfeClock res = new SfeClock();
+        if(req.getLoginId() == null ){
+            res = sfeClockDAO.getClockState( userInfo.getLoginId(), userInfo.getBusinessUnit() );            
+        }else{
+            res = sfeClockDAO.getClockState(req.getLoginId(), req.getBusinessUnit());
+        }
         response.setClock( res );
-
         return response;
     }
 
@@ -438,12 +457,49 @@ public class ShopFloorService {
         }
         return response;
     }
+    
+    private void serialUids( String bu, List<String> buList, String customer, String partNum, List<GSerialAssignDTO> serials  ) {
+        boolean doUid = false;
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( bu );
+        if ( "T".equals( busUnit.getGenerateUidSnAssign() ) ) {
+            if ( "T".equals( busUnit.getGenUidOnlyUidTraceParts() ) ) {
+                GItemMaster part = itemDAO.getItemMaster( partNum, buList );
+                if ( "T".equals( part.getTraceByUid() ) ) {
+                    doUid = true;
+                }
+            } else {
+                doUid = true;
+            }
+        }
+        if ( doUid ) {
+            String agency;
+            String entId;
+            if ( StringUtils.isNotEmpty( customer ) ) {
+                GCustomer cust = customerDAO.getCustomerRecord( customer, buList );
+                agency = cust.getIssuingAgencyCode();
+                entId = cust.getEnterpriseIdentifier();
+            } else {
+                agency = busUnit.getIssuingAgencyCode();
+                entId = busUnit.getEnterpriseIdentifier();
+            }
+            if ( "D".equals( agency ) && StringUtils.isNotEmpty( entId ) ) {
+                for ( GSerialAssignDTO item : serials ) {
+                    String part = item.getPartNumber();
+                    String serial = item.getSerialNum();
+                    UidDTO  uids = serialService.buildUid( agency, entId, part, serial );
+                    item.setStoredUid( uids.getStoredUid() );
+                    item.setRawUid( uids.getRawUid() );
+                    item.setConcatenatedUid( uids.getConcatenatedUid() );
+                }
+            }
+        }
+    }
 
     public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         try {
             boolean result = false;
-
+            
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
             SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
 
@@ -456,6 +512,7 @@ public class ShopFloorService {
                 response.setMessageType(validateResp.getMessageType());
                 response.setMessage(validateResp.getMessage());
             } else {
+                serialUids( request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), request.getSerialAssignments() );
                 result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
             }
 
@@ -490,6 +547,7 @@ public class ShopFloorService {
                 response.setMessage(serialAssignResponseDTO.getMessage());
                 return response;
             }
+            serialUids( request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), serialAssignResponseDTO.getSerialAssignments() );
             result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
 
             if (result) {
@@ -591,7 +649,62 @@ public class ShopFloorService {
         try {
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-            boolean result = snProcDAO.reassignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments(), request.getPartNumber(), request.getWorkOrder() );
+            
+            GWorkOrders wo =  workOrderDAO.getGWorkOrder( request.getWorkOrder(), buList );
+            String updateUid = "F";
+            if ( wo != null && StringUtils.isNotEmpty( wo.getWorkOrderType() ) ) {
+                GWorkOrderType wot =  workOrderDAO.getGWorkOrderType( wo.getWorkOrderType(), wo.getBusinessUnit() );
+                if ( wot != null ) {
+                    updateUid = wot.getUpdateUidOnReassign();
+                }
+            }
+            
+            SnSetup snSetup = snProcDAO.getSnSetup( request.getBusinessUnit() );
+            GOperation gOperation = operationDAO.getOperation(snSetup.getDfltReAsgnOpcde(), buList);
+            String opCode = "NOOP FOUND";
+            long opRev = 1L;
+            String opCtrlIns = "F";
+            String opCtrlMfg = "F";
+            String opCtrlOsp = "F";
+
+            if (!isNull(gOperation)) {
+                opCode = gOperation.getOperationCode();
+                opRev = gOperation.getRevision();
+                opCtrlIns = gOperation.getOpControlInspection();
+                opCtrlMfg = gOperation.getOpControlManufacturing();
+                opCtrlOsp = gOperation.getOpControlOsp();
+            }
+            
+            List<GSerialAssign> gsaList = new ArrayList<>();
+            String partNumber = request.getPartNumber();
+            String partRevision = "";
+            for (GSerialAssignDTO serialAssignment: request.getSerialAssignments() ) {
+                partRevision = serialAssignment.getPartRevision();
+                GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit() );
+                if (!isNull(gSerialAssign)) {
+                    if ( "T".equals( updateUid ) ) {
+                        if ( !partNumber.equals( gSerialAssign.getPartNumber() ) ) {
+                            if ( org.apache.commons.lang.StringUtils.isNotEmpty( gSerialAssign.getRawUid() ) ) {
+                                UidDTO uDto = new UidDTO();
+                                uDto.setStoredUid( gSerialAssign.getStoredUid() );
+                                uDto.setRawUid( gSerialAssign.getRawUid() );
+                                uDto.setConcatenatedUid( gSerialAssign.getConcatenatedUid() );
+                                Map<String,String> uidParts = serialService.deconstructUid( uDto );
+                                UidDTO resDto = serialService.buildUid( uidParts.get( "agencyCode" ), uidParts.get( "enterpriseId" ), partNumber, uidParts.get( "serialNumber" ) ); ;
+                                gSerialAssign.setStoredUid( resDto.getStoredUid() );
+                                gSerialAssign.setRawUid( resDto.getRawUid() );
+                                gSerialAssign.setConcatenatedUid( resDto.getConcatenatedUid() );
+                            }
+                        }
+                    }
+                    gSerialAssign.setPartNumber(partNumber);
+                    gSerialAssign.setWorkOrder(request.getWorkOrder());
+                    gSerialAssign.setLastOperation(opCode);
+                    gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
+                }
+                gsaList.add( gSerialAssign );
+            }
+            boolean result = snProcDAO.reassignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), gsaList, request.getPartNumber(), partRevision, request.getWorkOrder(), gOperation );
 
             if (result) {
                 WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
@@ -864,10 +977,13 @@ public class ShopFloorService {
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         for(String serialNumber: request.getSerialNumbers()){
             SnTransHist  snTransHistRecord = new SnTransHist();
-            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
+            //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
+//            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
             SnTransCurr snTransCurrRecord = null;
             snTransCurrRecord = snProcDAO.getSnTranCurrRecord(request.getWorkOrderOperationStep().getPartNumber(), serialNumber, request.getWorkOrderOperationStep().getBusinessUnit());
             if(!isNull(snTransCurrRecord)){
+                snTransCurrRecord.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
+                snTransCurrRecord.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
                 snTransCurrRecord.setNextOperation(request.getNextWoOperationStep().getOperationCode());
                 snTransCurrRecord.setNextOperationStepOrder(request.getNextWoOperationStep().getStepOrder());
                 snTransCurrRecord.setNextOperationStepOrderSub(request.getNextWoOperationStep().getStepOrderSub());
@@ -880,6 +996,7 @@ public class ShopFloorService {
                 snProcDAO.saveSnTransCurr(snTransCurrRecord);
             }
         }
+        this.updateSnTransToSpecificInstructionRelation(request);
         response = performCompletionUpdates(request);
         return response;
     }
@@ -1016,6 +1133,29 @@ public class ShopFloorService {
         snTransHistRecord.setWorkCenter(request.getCurrentWoOperationStep().getWorkCenter());
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
         snProcDAO.saveSnTransHist(snTransHistRecord);
+    }
+    
+    private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
+        SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
+        //Get SnTransHist records
+        List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( specInstReqest );
+        List<SnSpecInstructions> instructions = new ArrayList<>();
+        List<String> buList = businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );
+        //Get all current active instructions
+        instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
+        //Save SnTransHist to Specific Instruction relation
+        for(int i =0; i<instructions.size(); i++){
+            for(int j =0; j<transHist.size(); j++){
+                SnTransSpecInstRel snTransSpecInstRel = new SnTransSpecInstRel();
+                snTransSpecInstRel.setSnsn(transHist.get(j).getSnsn());       
+                snTransSpecInstRel.setSnrev(transHist.get(j).getRevision());
+                snTransSpecInstRel.setBusinessUnit(request.getWorkOrderOperationStep().getBusinessUnit());
+                snTransSpecInstRel.setSpecInstSn(instructions.get(i).getSpecInstSn());
+                snTransSpecInstRel.setSpecInstRev(instructions.get(i).getSpecInstRev());
+                shopFloorDAO.saveSnTransSpecInst(snTransSpecInstRel);   
+            }
+
+        }
     }
 
     private void createOutBoudRecordsForShopFloorWO(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
