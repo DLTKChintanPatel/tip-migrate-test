@@ -337,15 +337,15 @@ public class SnProcDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT G_SERIAL_ASSIGN_PK FROM G_SERIAL_ASSIGN ");
         sql.append(" WHERE (SERIALNUM = :SERIALNUM) and BUSINESS_UNIT = :BUSINESS_UNIT ");
-        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
+//        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
             sql.append(" AND PART_NUMBER = :PART_NUMBER");
-        }
+//        }
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("SERIALNUM", serialNum);
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
+//        if ("P".equals(snSetUpSnUniqueOrSnPn)) {
             query.setParameter("PART_NUMBER", partNumber);
-        }
+//        }
         Object pk  = (Number) query.uniqueResult();
         return (pk != null);
     }

@@ -28,8 +28,10 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -47,6 +49,7 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
+import static org.hibernate.criterion.Restrictions.isNull;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -1780,5 +1783,101 @@ public class InspectionDAO extends BaseDAO {
          List<IpRecord> ipRecord = cr.list();
         return ipRecord;
     }
+    
+//    public List<IpCriteria> getIpSpecificCriteriaList(IpSpecificCriteriaRequestDTO request) {
+//        StringBuilder sb = new StringBuilder(256);
+//        
+//        sb.append("SELECT * \n");
+//        sb.append("FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT'\n" );
+//                if(!isNullorEmpty(request.getOperationCode())){
+//                    if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
+//                        sb.append("         AND (OPERATION_CODE like :operationCode)\n");
+//                    }
+//                    else{
+//                        sb.append("         AND (OPERATION_CODE = :operationCode)\n");
+//                    }   
+//                }
+//                if(request.getStepOrder() != null && !request.getStepOrder().equals(0)){
+//                    sb.append("         AND (STEP_ORDER = :stepOrder)\n"); 
+//                }
+//                if(request.getSubStepOrder() != null && !request.getSubStepOrder().equals(0)){
+//                    sb.append("         AND (STEP_ORDER_SUB = :subStepOrder)\n"); 
+//                }
+//                if(!isNullorEmpty(request.getPartNumber())){
+//                    if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")){
+//                        sb.append("         AND (PART_NUMBER like :partNumber)\n");
+//                    }
+//                    else{
+//                        sb.append("         AND (PART_NUMBER = :partNumber)\n");
+//                    }   
+//                }
+//                if(!isNullorEmpty(request.getPartRevision())){
+//                    if(request.getPartRevision().contains("%") || request.getPartRevision().contains("_")){
+//                        sb.append("         AND (PART_REVISION like :partRevision)\n");
+//                    }
+//                    else{
+//                        sb.append("         AND (PART_REVISION = :partRevision)\n");
+//                    }   
+//                }
+//                if(!isNullorEmpty(request.getCritCode())){
+//                    if(request.getCritCode().contains("%") || request.getCritCode().contains("_")){
+//                        sb.append("         AND (CRIT_CODE like :critCode)\n");
+//                    }
+//                    else{
+//                        sb.append("         AND (CRIT_CODE = :critCode)\n");
+//                    }   
+//                }
+//                if(!isNullorEmpty(request.getDefectLocation())){
+//                    if(request.getDefectLocation().contains("%") || request.getDefectLocation().contains("_")){
+//                        sb.append("         AND (DEFECT_LOCATION like :defectLocation)\n");
+//                    }
+//                    else{
+//                        sb.append("         AND (DEFECT_LOCATION = :defectLocation)\n");
+//                    }   
+//                }
+//                if(!isNullorEmpty(request.getRefrenceLocation())){
+//                    if(request.getRefrenceLocation().contains("%") || request.getRefrenceLocation().contains("_")){
+//                        sb.append("         AND (REFERENCE_LOCATION like :refrenceLocation)\n");
+//                    }
+//                    else{
+//                        sb.append("         AND (REFERENCE_LOCATION = :refrenceLocation)\n");
+//                    }   
+//                }
+//                    sb.append("         AND (CRIT_STATUS = :activeDeactive)\n" )
+//                if(!isNullorEmpty(request.getRefrenceLocation())){
+//                    if(request.getRefrenceLocation().contains("%") || request.getRefrenceLocation().contains("_")){
+//                        sb.append("         AND (REFERENCE_LOCATION like :refrenceLocation)\n");
+//                    }
+//                    else{
+//                        sb.append("         AND (REFERENCE_LOCATION = :refrenceLocation)\n");
+//                    }   
+//                }
+//                    
+////                    "         AND ( (DATE_APPROVED >= :dateApprovedFrom) AND (DATE_APPROVED < :dateApprovedTo))\n" +
+////                    "         AND ( (CRIT_DATE >= :dateRevisedFrom) AND (CRIT_DATE < :dateRevisedTo))\n" +
+//                    "         AND (REQUIRE_REVISION = :requrieRevision)\n" +
+//                    "         AND (APPROVED_BY = :approvedBy)\n" +
+//                    "         AND ( (DATE_COMPLETED >= :dateCompletedFrom) AND (DATE_COMPLETED < :dateCompletedTo))\n" +
+//                    "         AND (COMPLETED_BY = :complatedBy)\n" +
+//                    "         AND (WHO_MODIFIED = :revisedBy)\n" +
+//                    "         AND (SKILL_LEVEL = :skillLevel)\n" +
+//                    "         AND (CUSTOMER_NUMBER = :customerNumber)\n" +
+//                    "         AND (BUSINESS_UNIT IN (:buList))\n" +
+//                    "ORDER BY OPERATION_CODE\n");
+//
+//
+//        Session session = sessionFactory.getCurrentSession();
+//        
+//        NativeQuery query = session.createNativeQuery( sb.toString() );
+//        query.addEntity(IpTransact.class);
+//
+//        query.setParameterList( "buList", buList );
+//        query.setParameterList( "partList", partList );
+//        query.setParameter( "serialNum", serialNum );
+//        
+//        List<IpCriteria> response = query.list();
+//
+//        return response;
+//    }
     
 }

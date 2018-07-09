@@ -481,18 +481,18 @@ public class DeviceApprovalDAO {
 //            }
         }
 //        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){ // Check "Show all Non-Unique Receipt Trace by Exceptions in Device Approval", if true then check combinations else no
-            if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
-                sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
-                sb.append("and (rs.HEAT_CODE = :HEAT_CODE) ");
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
-                sb.append("and (rs.DATE_CODE = :DATE_CODE) ");
-            }
-            if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
-                sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
-            }
+//            if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
+//                sb.append("and (rs.LOT_CODE = :LOT_CODE) ");
+//            }
+//            if (!nullOrEmpty(snUpperLevel.getUlHeatCode())) {
+//                sb.append("and (rs.HEAT_CODE = :HEAT_CODE) ");
+//            }
+//            if (!nullOrEmpty(snUpperLevel.getUlDateCode())) {
+//                sb.append("and (rs.DATE_CODE = :DATE_CODE) ");
+//            }
+//            if (!nullOrEmpty(snUpperLevel.getUlTraceCode())) {
+//                sb.append("and (rs.TRACE_CODE = :TRACE_CODE) ");
+//            }
 //        }
 
         sb.append("ORDER BY ri.DATE_INSP desc");

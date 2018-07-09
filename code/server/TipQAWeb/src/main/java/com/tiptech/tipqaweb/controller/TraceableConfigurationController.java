@@ -57,7 +57,9 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
@@ -177,14 +179,13 @@ public class TraceableConfigurationController {
     public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         LowerLevelRowValidationResponseDTO responseDTO = null;
         try {
+            
             if (requestDTO != null && requestDTO.validate()) {
+                Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
+                Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
+                Map<Integer, String> notValidSnPnCombination = new HashMap<>();
                 responseDTO = validationService.validateLowerLevelRowInputs(
-                        requestDTO.getPartNumber(),
-                        requestDTO.getSerialNumber(),
-                        requestDTO.getLotCode(),
-                        requestDTO.getBusinessUnit(),
-                        requestDTO.getMasterBusinessUnit(),
-                        requestDTO.isValidateLotCode());
+                        requestDTO, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -218,21 +219,41 @@ public class TraceableConfigurationController {
                 responseDTO = new ValidateLowerLevelResponseDTO();
                 responseDTO.setLlCheckRows(new ArrayList());
                 boolean done = false;
+                Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
+                Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
+                Map<Integer, String> notValidSnPnCombination = new HashMap<>();
 
                 for (int i = 0; i < requestDTO.getLowerConfigurationList().size() && !done; i++) {
                     LowerConfigurationDTO lowerRec = requestDTO.getLowerConfigurationList().get(i);
-
-                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
+                    TraceableConfigurationPickListRequestDTO lowerLevelInputsCheckRequest = new TraceableConfigurationPickListRequestDTO();
+                    lowerLevelInputsCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+                    lowerLevelInputsCheckRequest.setWorkOrder(lowerRec.getWorkOrder());
+                    lowerLevelInputsCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
+                    lowerLevelInputsCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
+                    lowerLevelInputsCheckRequest.setLotCode(lowerRec.getLotCode());
+                    lowerLevelInputsCheckRequest.setDateCode(lowerRec.getDateCode());
+                    lowerLevelInputsCheckRequest.setTraceCode(lowerRec.getTraceCode());
+                    lowerLevelInputsCheckRequest.setHeatCode(lowerRec.getHeatCode());
+                    lowerLevelInputsCheckRequest.setComponentBomConfigID(lowerRec.getLlComponentBomConfigId());
+                    lowerLevelInputsCheckRequest.setValidateLotCode(lowerRec.isValidateLotCode());
+                    lowerLevelInputsCheckRequest.setValidateDateCode(lowerRec.isValidateDateCode());
+                    lowerLevelInputsCheckRequest.setValidateTraceCode(lowerRec.isValidateTraceCode());
+                    lowerLevelInputsCheckRequest.setValidateHeatCode(lowerRec.isValidateHeatCode());
+                    lowerLevelInputsCheckRequest.setValidateReceiverNumber(lowerRec.isValidateReceiverNumber());
+//                    lowerLevelInputsCheckRequest.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
+                    lowerLevelInputsCheckRequest.setId(lowerRec.getId());
+                    lowerLevelInputsCheckRequest.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
+                    
+//                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
                         //Part Number validation.
-                        LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(
-                                lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), lowerRec.isValidateLotCode());
-
+                        LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(lowerLevelInputsCheckRequest, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
+                        llRowInputValidateResponse.setId(lowerLevelInputsCheckRequest.getId());
                         done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
                         if (done) {
                             responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
                             responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
                         }
-                    }
+//                    }
                     if (!done && !StringUtils.isEmpty(lowerRec.getLlSerialNumber())) {
                         ValidateLowerLevelResponseDTO.LlCheckRows llCheckRow = new ValidateLowerLevelResponseDTO.LlCheckRows();
                         llCheckRow.setLowerConfigurationRecord(lowerRec);
@@ -248,22 +269,22 @@ public class TraceableConfigurationController {
                         llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
                         responseDTO.getLlCheckRows().add(llCheckRow);
                     }
-                    if (!done) {
-                        ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-                        if (!serialNumberValidationResult.isIsSuccessful()) {
-                            done = true;
-                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                            responseDTO.setMessage(serialNumberValidationResult.getMessage());
-                        }
-                    }
-                    if (!done) {
-                        List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
-                        if (results.size() > 0) {
-                            done = true;
-                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                            responseDTO.setMessage(results.toString());
-                        }
-                    }
+//                    if (!done) {
+//                        ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+//                        if (!serialNumberValidationResult.isIsSuccessful()) {
+//                            done = true;
+//                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                            responseDTO.setMessage(serialNumberValidationResult.getMessage());
+//                        }
+//                    }
+//                    if (!done) {
+//                        List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
+//                        if (results.size() > 0) {
+//                            done = true;
+//                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                            responseDTO.setMessage(results.toString());
+//                        }
+//                    }
                 }
             }
         } catch (Exception e) {

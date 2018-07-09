@@ -465,10 +465,10 @@ public class DeviceApprovalService {
             logger.log(Level.DEBUG, "Check Test Inspections");
             checkList.addAll(checkTestInspections(snUpperLevel));
 //        }
-        if( isNullorEmpty(snSetup.getPrvntDevApprIncompWoRoute()) || snSetup.getPrvntDevApprIncompWoRoute().equals("T")){
+//        if( isNullorEmpty(snSetup.getPrvntDevApprIncompWoRoute()) || snSetup.getPrvntDevApprIncompWoRoute().equals("T")){
             logger.log(Level.DEBUG, "Check For Incomplete Inspections");
             checkList.addAll(checkForIncompleteInspection(snUpperLevel));
-        }
+//        }
         logger.log(Level.DEBUG, "The UL Exceptions are : "+checkList.toString());
         return checkList;
     }
