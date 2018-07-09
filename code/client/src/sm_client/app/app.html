@@ -260,7 +260,7 @@
                             </li>
                         </ul> -->
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
                         <a ui-sref="app.masterdata">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
