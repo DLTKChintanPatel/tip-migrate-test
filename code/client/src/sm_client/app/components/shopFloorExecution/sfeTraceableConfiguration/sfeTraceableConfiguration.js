@@ -34,7 +34,7 @@ let sfeTraceableConfiguration = angular.module( 'sfeTraceableConfiguration', [
     tcList.name,
     tcDetail.name,
     tcManageIndenture.name,
-    deviceApproval.name
+    deviceApproval.name,
  //   tcManageIndenture.name,
     tcMassDataEntry.name
 ] )

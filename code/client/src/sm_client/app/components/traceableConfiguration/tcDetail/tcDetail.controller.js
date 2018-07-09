@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData, gridSelectRows } from '../../grid/grid.controller';
+import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
@@ -47,14 +47,13 @@ class TcDetailController extends TraceableConfigurationController {
             //If user is comming from IP result screen
             this.domain.snPwadmin = this.stateParams.snPwadmin ? this.stateParams.snPwadmin : null;
         }
-        this.newData = null ;
-
         this.allowShowConfirmRow = this.domain.snSetup.enableLowerQaConfirm === 'T';
         this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
         this.skipLowerLevelValidation = false; 
         this.skipDupRowValidation = false
+        this.newData = null ;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
@@ -93,10 +92,10 @@ class TcDetailController extends TraceableConfigurationController {
         } );
 
         this.nextId = 0;
-        this.getSnSetUp();
         this.getTcLowerLevelList();
         this.initAttachmentBars();
         this.applyMenuItemAccess();
+        this.getSnSetUp();
         //this.loadUpperLevelCommentAttachments( this.domain.tcSelectedRow );
 
         this.loadUpperLevelCommentAttachments( this.tcdomain.tcSelectedRow );
@@ -278,15 +277,15 @@ class TcDetailController extends TraceableConfigurationController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tcDetailService.getLowerLevelGridColumns( lang, this.gridCanEdit, this.tcdomain );
         gridConfig.columnAutoWidth = true;
+        gridConfig.keyExpr = "id";
         gridConfig.editing = {
-            'mode': 'row',
+            "mode":          'row',
             'allowUpdating': 'vm.gridcanedit'
-        }
+        };
         var self = this;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
-            $log.info( 'onContentReady', e );
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
 
             if ( self.tcLowerLevelList.length > 0 ) {
@@ -336,10 +335,8 @@ class TcDetailController extends TraceableConfigurationController {
                 }
                 this.currentLowerRecord = row
             }
-
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'llSerialNumber' ) {
                     e.editorOptions.dataSource = e.row.data.serialNumList;
@@ -380,7 +377,6 @@ class TcDetailController extends TraceableConfigurationController {
             }
         };
         gridConfig.onEditorPrepared = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
             if ( e.parentType === 'dataRow' ) {
                 if ( e.dataField == 'softwareCscName' ) {
                     let fld = e.editorElement[e.editorElement.data().dxComponents[0]]( 'instance' );
@@ -396,34 +392,20 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             }
         };
-        gridConfig.onRowClick = (e) =>{
-            $log.info( 'onRowClick', e );
-            if(e.component.hasEditData()){
-                e.component.saveEditData().then(data =>{
-                    e.component.editRow(e.rowIndex);
-                })
-            }
-            else {
-                e.component.editRow(e.rowIndex);
-            }
-            
-        }
         gridConfig.onRowUpdating = ( e ) => {
             $log.info( 'onRowUpdating', e );
             if(this.newData && angular.equals(this.newData, e.newData)){
                 e.cancel = true
-            } else {
-                this.removeRowConfirm(e.key);
-            }
+            } 
+            // else {
+            //     this.removeRowConfirm(e.key);
+            // }
             else if(!angular.equals(e.oldData, this.currentLowerRecord)){
                 if(this.needValidations(e)){
                     this.newData = angular.copy(e.newData)
                     this.rowUpdating(e);
                 }
             }
-            // else{
-            //     e.cancel = true
-            // }
             // if ( e.newData.llPartNumber ) {
             //     let params = {
             //         "partNumber":   e.newData.llPartNumber,
@@ -437,17 +419,28 @@ class TcDetailController extends TraceableConfigurationController {
             //         } else {
             //             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
             //             let i = dataGrid.getRowIndexByKey( e.key );
+            //             if(data.itemMaster) {
             //             dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
             //             dataGrid.cellValue( i, "partCriticality", data.itemMaster.partCriticalityCode );
             //         }
+            //             this.removeRowConfirm(e.key);
+            //         }
             //     } );
+            // } else {
+            //     this.removeRowConfirm(e.key);
             // }
         };
-        gridConfig.onCellClick = (e) => {
-            if(e.data){
-                let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
-                dataGrid.selectRows( e.data, false );
+        gridConfig.onRowClick = (e) =>{
+            $log.info( 'onRowClick', e );
+            if(e.component.hasEditData()){
+                e.component.saveEditData().then(data =>{
+                    e.component.editRow(e.rowIndex);
+                })
             }
+            else {
+                e.component.editRow(e.rowIndex);
+            }
+            
         }
         gridConfig.onRowUpdated = (e) => {
             if (!this.skipDupRowValidation) {
@@ -595,38 +588,36 @@ class TcDetailController extends TraceableConfigurationController {
             self.currentLowerRecord = null;
             let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
             dataGrid.clearSelection();
-                    self.tcLowerLevelList = data.lowerConfigurationList;
-//            self.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
-//            self.tcModifiedLowerLevelList = [];
-//            for(let row of self.tcLowerLevelList) {
-//                self.tcModifiedLowerLevelList.push(self.convertRow(row, false, false, false));
-//            }
-//            if(self.tcLowerLevelList.length >  0) {
-//                self.enableConfirmRow = self.domain.snPwadmin.allowLowerQaConfirm === 'T';
-//            } else {
-//                self.enableConfirmRow = false;
-//                self.showConfirmRow = self.allowShowConfirmRow;
-//                self.showUnconfirmRow = false;
-//            }
-                    self.tcLowerLevelList.forEach(function(element) { 
-                        element.id = this.nextId++;
-                    }, this);
-                    self.mapSource = new DevExpress.data.DataSource( {
-                        "store":    self.tcLowerLevelList,
-                        "paginate": false,
-                         key: "id"
-                    } );
-
-                    self.snUpperLevel = data.snUpperLevel;
-                    if ( self.snUpperLevel.isConfigComplete == 'T' ) {
-                        self.userCanEditLower = false;
-                        //this.configurationComplete = true;
-                        //self.isScreenViewOnly = true;
-                        //self.tcLowerLevelListCanEdit = self.userCanEditLower;
-                        self.gridCanEdit = self.userCanEditLower;
+            self.tcLowerLevelList = data.lowerConfigurationList;
+            self.tcLowerLevelList.forEach(function(element) { 
+                element.id = this.nextId++;
+            }, this);
+            self.tcOldLowerLevelList = self.tcLowerLevelList.slice(0);
+            self.tcModifiedLowerLevelList = [];
+            for(let row of self.tcLowerLevelList) {
+                self.tcModifiedLowerLevelList.push(self.convertRow(row, false, false, false));
+            }
+            if(self.tcLowerLevelList.length >  0) {
+                self.enableConfirmRow = self.domain.snPwadmin.allowLowerQaConfirm === 'T';
+            } else {
+                self.enableConfirmRow = false;
+                self.showConfirmRow = self.allowShowConfirmRow;
+                self.showUnconfirmRow = false;
+            }
+            self.mapSource = new DevExpress.data.DataSource( {
+                "store":    self.tcLowerLevelList,
+                "paginate": false,
+                key: "id"
+            } );
+            self.snUpperLevel = data.snUpperLevel;
+            if ( self.snUpperLevel.isConfigComplete == 'T' ) {
+                self.userCanEditLower = false;
+                this.configurationComplete = true;
+                self.isScreenViewOnly = true;
+                self.gridCanEdit = self.userCanEditLower;
                 self.domain.snUpperLevel = self.snUpperLevel;
-                    }
-                    self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
+            }
+            self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
                     
                     // wait to apply filter so all is prepped before we do
             self.$timeout( self.filterChange, 1000, true, self );
@@ -836,7 +827,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
-        dataGrid.selectRows( this.currentLowerRecord, false );
+        dataGrid.selectRows( [this.currentLowerRecord.id], false );
     }
 
     lowerLevelAudit () {
@@ -1048,592 +1039,6 @@ class TcDetailController extends TraceableConfigurationController {
         return deferred.promise;
     }
 
-    validateLowerLevel(){
-        if(this.snSetupObj.validateConfigAfterChange == "T"){
-            let params = {
-                "partNumber":   e.newData.llPartNumber,
-                "businessUnit": e.key.businessUnit
-            };
-            this.tcDetailService.getPartData( params ).then( partData => {
-                let message = partData.message;
-                if ( message ) {
-                    this.warningMessage = message;
-                    angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-                } else {
-                    if(partData.itemMaster.externallyManaged == "F"){}
-                }
-            } );
-        }
-
-    }
-
-    rowUpdating(e){
-        $log.info('rowUpdating:e', e);
-        // this.stopNav = true;
-        // if((e.oldData.softwareRequired == "F" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "") || (!e.oldData.softwareCscName && !e.newData.softwareCscName) || (e.oldData.softwareCscName && e.oldData.softwareCscName == "") ))){
-        //     e.cancel = true
-        //     this.warningMessage = "Software Name and Version entry is required for Lower Level Part Numbers ("+ e.oldData.llPartNumber +") that have not been entered."
-        //     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-        //     getGridInstance(this.tcLowerLevelGridContainer ).selectRows([e.oldData], false);
-        //     return
-        // }
-        if (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== ""){
-            e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-               e.oldData.validateSerialNumber = true;
-               this.skipLowerLevelValidation = false
-           }
-        }
-        if (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== ""){
-            e.newData.heatCode = angular.uppercase(e.newData.heatCode);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-               e.oldData.validateHeatCode = true;
-               this.skipLowerLevelValidation = false
-           }
-        }
-        if (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== ""){
-            e.newData.lotCode = angular.uppercase(e.newData.lotCode);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-               e.oldData.validateLotCode = true; 
-               this.skipLowerLevelValidation = false
-           }
-        }
-        if (e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== ""){
-            e.newData.traceCode = angular.uppercase(e.newData.traceCode);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-               e.oldData.validateTraceCode = true; 
-               this.skipLowerLevelValidation = false
-           }
-        }
-        if (e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== ""){
-            e.newData.dateCode = angular.uppercase(e.newData.dateCode);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-               e.oldData.validateDateCode = true; 
-               this.skipLowerLevelValidation = false
-           }
-        }
-        if (e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== ""){
-            e.newData.workOrder = angular.uppercase(e.newData.workOrder);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-               e.oldData.validateWorkOrder = true; 
-               this.skipLowerLevelValidation = false
-           }
-        }
-        if (e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== ""){
-            e.newData.receiverNumber = angular.uppercase(e.newData.receiverNumber);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-               e.oldData.validateReceiverNumber = true; 
-               this.skipLowerLevelValidation = false
-           }
-        }
-        if(!e.newData.lotCode){
-            e.oldData.validateLotCode = false;
-        }
-        if(!e.newData.heatCode){
-            e.oldData.validateHeatCode = false;
-        }
-        if(!e.newData.dateCode){
-            e.oldData.validateDateCode = false;
-        }
-        if(!e.newData.traceCode){
-            e.oldData.validateTraceCode = false;
-        }
-        if(!e.newData.workOrder){
-            e.oldData.validateWorkOrder = false;
-        }
-        if(!e.newData.receiverNumber){
-            e.oldData.validateReceiverNumber = false;
-        }
-        // if(angular.isArray(e.oldData.lotCodeList)){
-        //    if(e.oldData.lotCodeList.length > 1){
-        //        if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
-        //            e.oldData.validateLotCode = false;
-        //        }
-        //    }
-        // }
-        if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || 
-            (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "") ||
-            (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "") ||
-            (e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "") || 
-            (e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "") || 
-            (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "") ||
-            (e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "") ||
-            (e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "")){
-            // || 
-            // (e.oldData.softwareRequired == "T" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "")))) {
-           if (e.newData.llSerialNumber === undefined) {
-               e.newData.llSerialNumber = e.oldData.llSerialNumber;
-            }
-            if (e.newData.lotCode === undefined) {
-                e.newData.lotCode = e.oldData.lotCode;
-            }
-            if (e.newData.heatCode === undefined) {
-                e.newData.heatCode = e.oldData.heatCode;
-            }
-            if (e.newData.traceCode === undefined) {
-                e.newData.traceCode = e.oldData.traceCode;
-            }
-            if (e.newData.dateCode === undefined) {
-                e.newData.dateCode = e.oldData.dateCode;
-            }
-            if (e.newData.llPartNumber === undefined) {
-                e.newData.llPartNumber = e.oldData.llPartNumber;
-            }
-            if (e.newData.workOrder === undefined) {
-                e.newData.workOrder = e.oldData.workOrder;
-            }
-            if (e.newData.receiverNumber === undefined) {
-                e.newData.receiverNumber = e.oldData.receiverNumber;
-            }
-            e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
-            $log.info('rowUpdating:$stateParams', this.$stateParams);
-            if (!e.oldData.isInserted) {
-                e.oldData.isModified = true;
-            }
-            if(!this.skipLowerLevelValidation){
-                this.currentLowerRecord = e.oldData
-                let d = $.Deferred();
-                e.cancel = d.promise();
-                this.validateLowerLevelRowInputs(e)
-                .then(data => {
-                    if (data.isValid){
-                        e.oldData.traceBySerialNumber = data.traceBySerialNumber;
-                        e.oldData.traceByLotCode = data.traceByLotCode;
-                        e.oldData.traceByHeatCode = data.traceByHeatCode;
-                        e.oldData.partDesc = data.partDesc;
-                        d.resolve();
-                    }
-                    else {
-                        let errors = JSON.parse( data.invalidFieldMessage );
-                        let warnings = JSON.parse(data.notFoundFieldMessage );
-                        let inValidSnPnCombination = JSON.parse(data.notValidSnPnCombination)
-                        if(errors || inValidSnPnCombination){
-                            d.reject();
-                        }
-                        else{
-                            d.resolve();
-                        }
-                        this.handleErrorAndWarnings(errors, warnings, inValidSnPnCombination, e, null);
-                        //    this.successCheck = "F";
-                        //    angular.element('#warningMessageTcDetail').modal('show');  
-                        //    let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );               
-                        //    dataGrid.selectRows(e.oldData.id, false);
-                        //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
-                        //    dataGrid.editCell(row, 'llPartNumber');
-                    } 
-                    
-                });
-            }
-        }
-        if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== ""){
-            e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
-            if(!e.oldData.isInserted){
-               e.oldData.isModified = true;
-           }             
-        }
-    }
-
-    handleErrorAndWarnings(errorString, warningString, inValidSnPnCombination, e, failedRow){
-        let rowData = e ? e.oldData : failedRow
-        let invalidFields = ""
-        let invalidFieldsArray = []
-        let notFoundFields = ""
-        let notFoundFieldsArray = []
-        if(inValidSnPnCombination){
-            this.warningMessage = "The Following combinations of SN/PN are invalid: \n";
-            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
-            Object.keys( inValidSnPnCombination ).some(function(key, index, _arr) {
-                this.warningMessage += inValidSnPnCombination[key] +" \n";
-                dataGrid.getCellElement(key, "llPartNumber").addClass("tip-red-background");
-                dataGrid.getCellElement(key, "llSerialNumber").addClass("tip-red-background");
-            }, this);
-            getGridInstance(this.tcLowerLevelGridContainer ).selectRows([rowData], false);
-            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-        }
-        else if(errorString){
-            Object.keys( errorString ).some(function(key, index, _arr) {
-                switch(key){
-                    case "LOT_CODE":
-                        invalidFields += " Lot Code " 
-                        invalidFieldsArray.push("LOT_CODE")
-                        break;
-                    case "DATE_CODE":
-                        invalidFields += " Date Code " 
-                        invalidFieldsArray.push("DATE_CODE")
-                        break;
-                    case "TRACE_CODE":
-                        invalidFields += " Trace Code " 
-                        invalidFieldsArray.push("TRACE_CODE")
-                        break;
-                    case "HEAT_CODE":
-                        invalidFields += " Heat Code " 
-                        invalidFieldsArray.push("HEAT_CODE")
-                        break;
-                    case "WO":
-                        invalidFields += " Work Order " 
-                        invalidFieldsArray.push("WO")
-                        break;
-                    case "REC_NUM":
-                        invalidFields += " Rceiver Number " 
-                        invalidFieldsArray.push("REC_NUM")
-                        break;
-                    case "PN":
-                        invalidFields += " Part Number " 
-                        invalidFieldsArray.push("PN")
-                        break;
-                }
-                if(invalidFieldsArray.length >0){
-                    return true;
-                }
-            });
-        }
-        if(invalidFields.length > 0){
-            this.warningMessage = this.vari[0].FOLLOWING_FIELDS_ARE_INVALID + invalidFields;
-            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
-            getGridInstance(this.tcLowerLevelGridContainer ).selectRows([rowData], false);
-            this.showFailedCellRed(invalidFieldsArray, e);
-        }
-        else if(warningString && !inValidSnPnCombination){
-            Object.keys( warningString ).some(function(key, index, _arr)  {
-                switch(key){
-                    case "LOT_CODE":
-                        notFoundFields += " Lot Code " 
-                        notFoundFieldsArray.push("LOT_CODE")
-                        break;
-                    case "DATE_CODE":
-                        notFoundFields += " Date Code " 
-                        notFoundFieldsArray.push("DATE_CODE")
-                        break;
-                    case "TRACE_CODE":
-                        notFoundFields += " Trace Code " 
-                        notFoundFieldsArray.push("TRACE_CODE")
-                        break;
-                    case "HEAT_CODE":
-                        notFoundFields += " Heat Code " 
-                        notFoundFieldsArray.push("HEAT_CODE")
-                        break;
-                    case "WO":
-                        notFoundFields += " Work Order/ " 
-                        notFoundFieldsArray.push("WO")
-                        break;
-                    case "REC_NUM":
-                        notFoundFields += " Rceiver Number " 
-                        notFoundFieldsArray.push("REC_NUM")
-                        break;
-                    case "PN":
-                        notFoundFields += " Part Number " 
-                        notFoundFieldsArray.push("PN")
-                        break;
-                }
-            });
-            if(notFoundFields.length > 0){
-                this.warningMessageYesNo = this.vari[0].FOLLOWING_FIELDS_ARE_NOT_FOUND.replace("%1%",notFoundFields);
-                angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
-                getGridInstance(this.tcLowerLevelGridContainer ).selectRows([rowData], false);
-                this.showFailedCellYellow(notFoundFieldsArray, rowData)
-            }
-        }
-    }
-
-    showFailedCellRed(invalidFieldArrayList, rowData){
-        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
-        for(let i = 0 ; i< invalidFieldArrayList.length;i++){
-            dataGrid.getCellElement(rowData.id, this.fieldMap.get(invalidFieldArrayList[i])).addClass("tip-red-background");
-        }
-    }
-
-    showFailedCellYellow(notFoundFieldArrayList, rowData){
-        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
-        for(let i = 0 ; i< notFoundFieldArrayList.length;i++){
-            dataGrid.getCellElement(rowData.id, this.fieldMap.get(notFoundFieldArrayList[i])).addClass("tip-yellow-background");
-        }
-    }
-
-    validateLowerLevelRowInputs(e){
-
-        let qryParms = {};
-        qryParms.id = e.oldData.id;
-        qryParms.partNumber = e.newData.llPartNumber;
-        qryParms.serialNumber = e.newData.llSerialNumber;
-        qryParms.lotCode = e.newData.lotCode;
-        qryParms.dateCode = e.newData.dateCode;
-        qryParms.traceCode = e.newData.traceCode;
-        qryParms.heatCode = e.newData.heatCode;
-        qryParms.workOrder = e.newData.workOrder;
-        qryParms.receiverNumber = e.newData.receiverNumber;
-        qryParms.businessUnit = this.userData.businessUnit;
-        qryParms.masterBusinessUnit = this.userData.masterBusinessUnit;
-        qryParms.validateLotCode = e.oldData.validateLotCode;
-        qryParms.validateDateCode = e.oldData.validateDateCode
-        qryParms.validateTraceCode = e.oldData.validateTraceCode
-        qryParms.validateHeatCode = e.oldData.validateHeatCode
-        qryParms.validateWorkOrder = e.oldData.validateWorkOrder
-        qryParms.validateReceiverNumber = e.oldData.validateReceiverNumber
-        // qryParms.software
-        $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
-        let rtn = this.tcDetailService.checkLowerLevelRowInputs(qryParms)
-            .then( data => {
-               return data;
-            });
-       return rtn;
-    }
-
-    clickYes(){
-        // this.skipLowerLevelValidation = true
-        let selectedRowData = this.getSelectedRow();
-        // if(this.warningMessageYesNo.includes("Heat")){
-        //     selectedRowData.validateHeatCode = false
-        // }
-        // if(this.warningMessageYesNo.includes("Date")){
-        //     selectedRowData.validateDateCode= false
-        // }
-        // if(this.warningMessageYesNo.includes("Trace")){
-        //     selectedRowData.validateTraceCodee = false
-        // }
-        // if(this.warningMessageYesNo.includes("Lot")){
-        //     selectedRowData.validateLotCode = false
-        // }
-        // if(this.warningMessageYesNo.includes("Work")){
-        //     selectedRowData.validateWorkOrder = false
-        // }
-        // if(this.warningMessageYesNo.includes("Receiver")){
-        //     selectedRowData.validateReceiverNumber = false
-        // }
-        gridSaveEditData( this.tcLowerLevelGridContainer )
-        // $("*").removeClass("tip-yellow-background");
-    }
-
-    clickNo(){
-        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
-        let selectedRowData = this.getSelectedRow();
-        
-        if(this.warningMessageYesNo.includes("Heat")){
-            selectedRowData.heatCode = ""
-        }
-        if(this.warningMessageYesNo.includes("Date")){
-            selectedRowData.dateCode = ""
-        }
-        if(this.warningMessageYesNo.includes("Trace")){
-            selectedRowData.traceCode = ""
-        }
-        if(this.warningMessageYesNo.includes("Lot")){
-            selectedRowData.lotCode = ""
-        }
-        if(this.warningMessageYesNo.includes("Work")){
-            selectedRowData.workOrder = ""
-        }
-        if(this.warningMessageYesNo.includes("Part")){
-            selectedRowData.llPartNumber = ""
-        }
-        if(this.warningMessageYesNo.includes("Receiver")){
-            selectedRowData.receiverNumber = ""
-        }
-
-        selectedRowData.isModified = true;
-        dataGrid.saveEditData();
-        dataGrid.refresh();
-        // dataGrid.
-        // // let rowIndex = dataGrid.getRowIndexByKey();
-        // // if(selectedRowData && selectedRowData.length > 0){
-        // //     this.tcLowerLevelList[selectedRowData[0].id]
-        // // }
-    }
-
-    needValidations(e){
-        if(this.snSetupObj.validateConfigAfterChange == "F"){
-            return false;
-        }
-        return true
-    }
-
-    checkDoubles(data){
-        $log.info("checkDoubles", data);
-        let qryParms = {};
-        qryParms.ulsn = data.llUlsn,
-        qryParms.partNumber = data.llPartNumber,
-        qryParms.serialNumber = data.llSerialNumber,
-        // spelling issues, 2 different spellings require this 
-        qryParms.businessUnit = data.businessUnit || data.businesUnit
-        $log.info("checkDoubles:qryParms", qryParms);
-        let rtn = this.tcDetailService.checkTcLlDups(qryParms)
-            .then( data => {
-                return data;
-            });
-        return rtn;
-    }
-
-    //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
-    checkDupCount(dupCheckCount, rowdata){
-        let cont = true;
-        let dups = this.mapSource._store._array.filter((el) =>{
-            return el.llSerialNumber == rowdata.llSerialNumber &&
-                    el.llPartNumber == rowdata.llPartNumber;
-        });
-        
-        let maxDups = 1;        
-        if (dupCheckCount.allowDupLlForAQty == 'T'){
-            maxDups = dupCheckCount.allowDupLlForQty;
-        }
-        if ((this.snSetupObj.allowDupLl == "F" && dups > 1) || dups.length + dupCheckCount.duplicateCount > maxDups){   
-            this.warningMessage = '';
-            if (dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber) {
-                this.warningMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat(
-                    dupCheckCount.ulSerialNumber).concat(" Part number: ").concat(dupCheckCount.ulPartNumber).concat(" Revision: ").concat(dupCheckCount.ulRev).
-                    concat(".  \n");
-            }
-            if(this.snSetupObj.allowDupLl != "F"){
-                this.warningMessage = this.warningMessage.concat("This serial number ").concat(rowdata.llSerialNumber).concat(" / part number ").concat(rowdata.llPartNumber).
-                concat(" combination exceeded the maximum allowed of ").concat(maxDups).concat(".  \n");
-            }
-            this.warningMessage = this.warningMessage.concat("Please re-enter the correct data on the selected row.");
-            
-            let grid = getGridInstance( this.tcLowerLevelGridContainer );
-            let key = grid.keyOf(rowdata);
-            /** Clear the duplicate row so the user can re-enter */
-            grid.selectRows(key, false);
-            let rowDataToClear = grid.getSelectedRowsData()[0];
-            if (rowDataToClear) {
-                if(rowDataToClear.llSerialNumber && rowDataToClear.llSerialNumber !== "") {
-                    rowDataToClear.llSerialNumber = "";
-                }
-                if(rowDataToClear.heatCode && rowDataToClear.heatCode !== "") {
-                    rowDataToClear.heatCode = "";
-                }
-                if(rowDataToClear.lotCode && rowDataToClear.lotCode !== "") {
-                    rowDataToClear.lotCode = "";
-                }
-                if(rowDataToClear.traceCode && rowDataToClear.traceCode !== "") {
-                    rowDataToClear.traceCode = "";
-                }
-                if(rowDataToClear.dateCode && rowDataToClear.dateCode !== "") {
-                    rowDataToClear.dateCode = "";
-                }
-                $log.info('rowDataToClear', rowDataToClear);
-                rowDataToClear.isModified = true;
-                grid.saveEditData();
-                grid.refresh();
-            }
-            angular.element('#warningMessageTcDetail').modal('show');
-                
-            // this.curEditRow = key;
-            cont = false;
-        }
-        return cont;
-    }
-
-
-    clickApplyChanges(){
-        
-        this.commitRowChangesForValidate();
-        this.validateChanges().then(result =>{  //mob 7/15/16 #32909
-            if (result) { 
-                $log.info("clickApplyChanges");
-                // this.applyChanges(false);
-            }
-        })
-        // else{
-        //      this.warningMessage = "An error occured while saving changes.";
-        //      angular.element('#warningMess').modal('show'); 
-        // }
-    }
-    
-    commitRowChangesForValidate() {
-        this.skipDupRowValidation = true;  //Skip duplicate sn/pn check on row change.
-        getGridInstance(this.tcLowerLevelGridContainer ).saveEditData().then(()=>{
-            this.skipDupRowValidation = false;
-        });          
-    }
-
-
-    validateChanges(validateAll){
-        var deferred = this.$q.defer();  //mob 7/15/16 #32909
-
-        this.waitForAutoPopulatedData= () =>{
-               if (this.isPopulating) {
-                   setTimeout(this.waitForAutoPopulatedData, 500);
-               }else{
-                   let cont = true;
-                   //check if TraceBy match given info
-                   cont = true;
-                   if (cont && (validateAll)){ //|| this.isUlTextRevised || this.isUlAttachmentRevised)){
-                       cont = this.matchSnPartNumFromLlToUl();
-                   }
-                   if (cont){
-                       let rows = [];
-                       this.mapSource._store._array.forEach(function(element) {
-                           if (element.isInserted || element.isModified || validateAll){
-                               rows.push(element);
-                           }
-                       }, this);
-                       //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
-                       let qryParms = {lowerConfigurationList: rows};
-                       qryParms = this.mergeWithCommonData(qryParms);
-                       this.tcDetailService.validateLowerLevel(qryParms).then(result =>{  
-                            $log.info("validateLowerLevel",result);
-                           if (result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false) {
-                               cont = false;
-                               let dataGrid =  getGridInstance(this.tcLowerLevelGridContainer );
-                               let errors =  JSON.parse(result.lowerLevelRowValidationResponseDTO.invalidFieldMessage);
-                               let warning =  JSON.parse(result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage);
-                               let inValidSnPnCombination =  JSON.parse(result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination);
-                               let failedRow = this.tcLowerLevelList[result.lowerLevelRowValidationResponseDTO.id]
-                               this.handleErrorAndWarnings(errors, warning, inValidSnPnCombination, null, failedRow)
-                           } else {
-                               if (result.llCheckRows) {
-                                   result.llCheckRows.forEach(row =>{
-                                       cont = this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord);
-                                   });                        
-                               }
-                           }
-
-                           if (cont && (result.message) && (result.messageType == "ERROR")) {
-                               cont = false;
-                               this.warningMessage = "Cannot Complete this Configuration: " + result.message;
-                               angular.element('#warningMessageTcDetail').modal('show');
-                           }
-                           
-                           deferred.resolve(cont);
-                       });
-                   } else {
-                       deferred.resolve(cont);
-                   }
-               }
-           }
-       this.waitForAutoPopulatedData();
-       return deferred.promise;
-   }
-
-    matchSnPartNumFromLlToUl(){
-        // $log.info('matchSnPartNumFromLlToUl',  this.store);
-        let found = false;
-        let itemFound = {};
-        this.mapSource._array.forEach(function(element) {
-            if (this.snUpperLevel.ulSerialNumber == element.llSerialNumber && this.snUpperLevel.ulPartNumber == element.llPartNumber){
-                found = true;
-                itemFound = element;
-            }
-        }, this);
-        if (found){
-            this.warningMessage = "You cannot have the upper level serial number and part number as a lower level serial number and part number.";
-            //    this.successCheck = "F";
-            $("#gridContainer").dxDataGrid('instance').selectRows(itemFound.id, false);                
-            angular.element('#warningMess').modal('show');                 
-        }
-        return !found;
-    }
-
-    //Merge in the work order, business unit and master business unit. 
-    mergeWithCommonData(data) {
-        return angular.merge({}, this.userData, data);
-    }
-
     completeTc(){
         var self = this;
         if(this.configurationComplete != true){
@@ -1659,7 +1064,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if ( self.snUpperLevel.isConfigComplete == 'T' ) {
                             self.userCanEditLower = false;
                             self.configurationComplete = true;
-                            self.tcLowerLevelListCanEdit = self.userCanEditLower;
+                            self.gridCanEdit = self.userCanEditLower;
                             self.domain.snUpperLevel = self.snUpperLevel;
                         }
                         self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
@@ -1918,6 +1323,559 @@ class TcDetailController extends TraceableConfigurationController {
     modelCancel(){
         this.modalNoEvent();
         this.modalNoEvent = null;
+    }
+
+    rowUpdating(e){
+        $log.info('rowUpdating:e', e);
+        // this.stopNav = true;
+        // if((e.oldData.softwareRequired == "F" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "") || (!e.oldData.softwareCscName && !e.newData.softwareCscName) || (e.oldData.softwareCscName && e.oldData.softwareCscName == "") ))){
+        //     e.cancel = true
+        //     this.warningMessage = "Software Name and Version entry is required for Lower Level Part Numbers ("+ e.oldData.llPartNumber +") that have not been entered."
+        //     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+        //     getGridInstance(this.tcLowerLevelGridContainer ).selectRows([e.oldData], false);
+        //     return
+        // }
+        if (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== ""){
+            e.newData.llSerialNumber = angular.uppercase(e.newData.llSerialNumber);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+               e.oldData.validateSerialNumber = true;
+               this.skipLowerLevelValidation = false
+           }
+        }
+        if (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== ""){
+            e.newData.heatCode = angular.uppercase(e.newData.heatCode);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+               e.oldData.validateHeatCode = true;
+               this.skipLowerLevelValidation = false
+           }
+        }
+        if (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== ""){
+            e.newData.lotCode = angular.uppercase(e.newData.lotCode);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+               e.oldData.validateLotCode = true; 
+               this.skipLowerLevelValidation = false
+           }
+        }
+        if (e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== ""){
+            e.newData.traceCode = angular.uppercase(e.newData.traceCode);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+               e.oldData.validateTraceCode = true; 
+               this.skipLowerLevelValidation = false
+           }
+        }
+        if (e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== ""){
+            e.newData.dateCode = angular.uppercase(e.newData.dateCode);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+               e.oldData.validateDateCode = true; 
+               this.skipLowerLevelValidation = false
+           }
+        }
+        if (e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== ""){
+            e.newData.workOrder = angular.uppercase(e.newData.workOrder);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+               e.oldData.validateWorkOrder = true; 
+               this.skipLowerLevelValidation = false
+           }
+        }
+        if (e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== ""){
+            e.newData.receiverNumber = angular.uppercase(e.newData.receiverNumber);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+               e.oldData.validateReceiverNumber = true; 
+               this.skipLowerLevelValidation = false
+           }
+        }
+        if(!e.newData.lotCode){
+            e.oldData.validateLotCode = false;
+        }
+        if(!e.newData.heatCode){
+            e.oldData.validateHeatCode = false;
+        }
+        if(!e.newData.dateCode){
+            e.oldData.validateDateCode = false;
+        }
+        if(!e.newData.traceCode){
+            e.oldData.validateTraceCode = false;
+        }
+        if(!e.newData.workOrder){
+            e.oldData.validateWorkOrder = false;
+        }
+        if(!e.newData.receiverNumber){
+            e.oldData.validateReceiverNumber = false;
+        }
+        // if(angular.isArray(e.oldData.lotCodeList)){
+        //    if(e.oldData.lotCodeList.length > 1){
+        //        if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
+        //            e.oldData.validateLotCode = false;
+        //        }
+        //    }
+        // }
+        if ((e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "") || 
+            (e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "") ||
+            (e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "") ||
+            (e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "") || 
+            (e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "") || 
+            (e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "") ||
+            (e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "") ||
+            (e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "")){
+            // || 
+            // (e.oldData.softwareRequired == "T" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "")))) {
+           if (e.newData.llSerialNumber === undefined) {
+               e.newData.llSerialNumber = e.oldData.llSerialNumber;
+            }
+            if (e.newData.lotCode === undefined) {
+                e.newData.lotCode = e.oldData.lotCode;
+            }
+            if (e.newData.heatCode === undefined) {
+                e.newData.heatCode = e.oldData.heatCode;
+            }
+            if (e.newData.traceCode === undefined) {
+                e.newData.traceCode = e.oldData.traceCode;
+            }
+            if (e.newData.dateCode === undefined) {
+                e.newData.dateCode = e.oldData.dateCode;
+            }
+            if (e.newData.llPartNumber === undefined) {
+                e.newData.llPartNumber = e.oldData.llPartNumber;
+            }
+            if (e.newData.workOrder === undefined) {
+                e.newData.workOrder = e.oldData.workOrder;
+            }
+            if (e.newData.receiverNumber === undefined) {
+                e.newData.receiverNumber = e.oldData.receiverNumber;
+            }
+            e.newData.llPartNumber = angular.uppercase(e.newData.llPartNumber);
+            $log.info('rowUpdating:$stateParams', this.$stateParams);
+            if (!e.oldData.isInserted) {
+                e.oldData.isModified = true;
+            }
+            if(!this.skipLowerLevelValidation){
+                this.currentLowerRecord = e.oldData
+                let d = $.Deferred();
+                e.cancel = d.promise();
+                this.validateLowerLevelRowInputs(e)
+                .then(data => {
+                    if (data.isValid){
+                        e.oldData.traceBySerialNumber = data.traceBySerialNumber;
+                        e.oldData.traceByLotCode = data.traceByLotCode;
+                        e.oldData.traceByHeatCode = data.traceByHeatCode;
+                        e.oldData.partDesc = data.partDesc;
+                        d.resolve();
+                    }
+                    else {
+                        let errors = JSON.parse( data.invalidFieldMessage );
+                        let warnings = JSON.parse(data.notFoundFieldMessage );
+                        let inValidSnPnCombination = JSON.parse(data.notValidSnPnCombination)
+                        if(errors || inValidSnPnCombination){
+                            d.reject();
+                        }
+                        else{
+                            d.resolve();
+                        }
+                        this.handleErrorAndWarnings(errors, warnings, inValidSnPnCombination, e, null);
+                        //    this.successCheck = "F";
+                        //    angular.element('#warningMessageTcDetail').modal('show');  
+                        //    let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );               
+                        //    dataGrid.selectRows(e.oldData.id, false);
+                        //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
+                        //    dataGrid.editCell(row, 'llPartNumber');
+                    } 
+                    
+                });
+            }
+        }
+        if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== ""){
+            e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
+            if(!e.oldData.isInserted){
+               e.oldData.isModified = true;
+           }             
+        }
+    }
+
+    handleErrorAndWarnings(errorString, warningString, inValidSnPnCombination, e, failedRow){
+        let rowData = e ? e.oldData : failedRow
+        let invalidFields = ""
+        let invalidFieldsArray = []
+        let notFoundFields = ""
+        let notFoundFieldsArray = []
+        if(inValidSnPnCombination){
+            this.warningMessage = this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID+" \n";
+            let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
+            Object.keys( inValidSnPnCombination ).some(function(key, index, _arr) {
+                this.warningMessage += inValidSnPnCombination[key] +" \n";
+                dataGrid.getCellElement(dataGrid.getRowIndexByKey(key), "llPartNumber").addClass("tip-red-background");
+                dataGrid.getCellElement(dataGrid.getRowIndexByKey(key), "llSerialNumber").addClass("tip-red-background");
+            }, this);
+            getGridInstance(this.tcLowerLevelGridContainer ).selectRows([rowData.id], false);
+            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+        }
+        else if(errorString){
+            Object.keys( errorString ).some(function(key, index, _arr) {
+                switch(key){
+                    case "LOT_CODE":
+                        invalidFields += this.vari[0].LOT_CODE
+                        invalidFieldsArray.push("LOT_CODE")
+                        break;
+                    case "DATE_CODE":
+                        invalidFields += " "+this.vari[0].DATE_CODE 
+                        invalidFieldsArray.push("DATE_CODE")
+                        break;
+                    case "TRACE_CODE":
+                        invalidFields += " "+this.vari[0].TRACE_CODE
+                        invalidFieldsArray.push("TRACE_CODE")
+                        break;
+                    case "HEAT_CODE":
+                        invalidFields += " "+this.vari[0].HEAT_CODE
+                        invalidFieldsArray.push("HEAT_CODE")
+                        break;
+                    case "WO":
+                        invalidFields += " "+this.vari[0].WORK_ORDER
+                        invalidFieldsArray.push("WO")
+                        break;
+                    case "REC_NUM":
+                        invalidFields += " "+this.vari[0].REC_NUM
+                        invalidFieldsArray.push("REC_NUM")
+                        break;
+                    case "PN":
+                        invalidFields += " "+this.vari[0].PART_NUMBER
+                        invalidFieldsArray.push("PN")
+                        break;
+                }
+                if(invalidFieldsArray.length >0){
+                    return true;
+                }
+            }, this);
+        }
+        if(invalidFields.length > 0){
+            this.warningMessage = this.vari[0].FOLLOWING_FIELDS_ARE_INVALID + invalidFields;
+            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            this.showFailedCellRed(invalidFieldsArray, e);
+        }
+        else if(warningString && !inValidSnPnCombination){
+            Object.keys( warningString ).some(function(key, index, _arr)  {
+                switch(key){
+                    case "LOT_CODE":
+                        notFoundFields += this.vari[0].LOT_CODE
+                        notFoundFieldsArray.push("LOT_CODE")
+                        break;
+                    case "DATE_CODE":
+                        notFoundFields += " "+this.vari[0].DATE_CODE 
+                        notFoundFieldsArray.push("DATE_CODE")
+                        break;
+                    case "TRACE_CODE":
+                        notFoundFields += " "+this.vari[0].TRACE_CODE 
+                        notFoundFieldsArray.push("TRACE_CODE")
+                        break;
+                    case "HEAT_CODE":
+                        notFoundFields += " "+this.vari[0].HEAT_CODE 
+                        notFoundFieldsArray.push("HEAT_CODE")
+                        break;
+                    case "WO":
+                        notFoundFields += " "+this.vari[0].WORK_ORDER 
+                        notFoundFieldsArray.push("WO")
+                        break;
+                    case "REC_NUM":
+                        notFoundFields += " "+this.vari[0].RECEIVER_NUMBER 
+                        notFoundFieldsArray.push("REC_NUM")
+                        break;
+                    case "PN":
+                        notFoundFields += " "+this.vari[0].PART_NUMBER 
+                        notFoundFieldsArray.push("PN")
+                        break;
+                }
+            }, this);
+            if(notFoundFields.length > 0){
+                this.warningMessageYesNo = this.vari[0].FOLLOWING_FIELDS_ARE_NOT_FOUND.replace("%1%",notFoundFields);
+                angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
+                this.showFailedCellYellow(notFoundFieldsArray, rowData)
+            }
+        }
+    }
+
+    showFailedCellRed(invalidFieldArrayList, rowData){
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
+        let rowIndex = dataGrid.getRowIndexByKey(rowData.id);
+        getGridInstance(this.tcLowerLevelGridContainer ).selectRows([rowData.id], false);
+        for(let i = 0 ; i< invalidFieldArrayList.length;i++){
+            dataGrid.getCellElement(rowIndex, this.fieldMap.get(invalidFieldArrayList[i])).addClass("tip-red-background");
+        }
+    }
+
+    showFailedCellYellow(notFoundFieldArrayList, rowData){
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
+        let rowIndex = dataGrid.getRowIndexByKey(rowData.id);
+        getGridInstance(this.tcLowerLevelGridContainer ).selectRows([rowData.id], false);
+        for(let i = 0 ; i< notFoundFieldArrayList.length;i++){
+            dataGrid.getCellElement(rowIndex, this.fieldMap.get(notFoundFieldArrayList[i])).addClass("tip-yellow-background");
+        }
+    }
+
+    validateLowerLevelRowInputs(e){
+
+        let qryParms = {};
+        qryParms.id = e.oldData.id;
+        qryParms.partNumber = e.newData.llPartNumber;
+        qryParms.serialNumber = e.newData.llSerialNumber;
+        qryParms.lotCode = e.newData.lotCode;
+        qryParms.dateCode = e.newData.dateCode;
+        qryParms.traceCode = e.newData.traceCode;
+        qryParms.heatCode = e.newData.heatCode;
+        qryParms.workOrder = e.newData.workOrder;
+        qryParms.receiverNumber = e.newData.receiverNumber;
+        qryParms.businessUnit = this.userData.businessUnit;
+        qryParms.masterBusinessUnit = this.userData.masterBusinessUnit;
+        qryParms.validateLotCode = e.oldData.validateLotCode;
+        qryParms.validateDateCode = e.oldData.validateDateCode
+        qryParms.validateTraceCode = e.oldData.validateTraceCode
+        qryParms.validateHeatCode = e.oldData.validateHeatCode
+        qryParms.validateWorkOrder = e.oldData.validateWorkOrder
+        qryParms.validateReceiverNumber = e.oldData.validateReceiverNumber
+        // qryParms.software
+        $log.warn('validateLowerLevelRowInputs:qryParms', qryParms);
+        let rtn = this.tcDetailService.checkLowerLevelRowInputs(qryParms)
+            .then( data => {
+               return data;
+            });
+       return rtn;
+    }
+
+    clickYes(){
+        gridSaveEditData( this.tcLowerLevelGridContainer )
+    }
+
+    clickNo(){
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
+        let selectedRowData = this.getSelectedRow();
+        
+        if(this.warningMessageYesNo.includes("Heat")){
+            selectedRowData.heatCode = ""
+        }
+        if(this.warningMessageYesNo.includes("Date")){
+            selectedRowData.dateCode = ""
+        }
+        if(this.warningMessageYesNo.includes("Trace")){
+            selectedRowData.traceCode = ""
+        }
+        if(this.warningMessageYesNo.includes("Lot")){
+            selectedRowData.lotCode = ""
+        }
+        if(this.warningMessageYesNo.includes("Work")){
+            selectedRowData.workOrder = ""
+        }
+        if(this.warningMessageYesNo.includes("Part")){
+            selectedRowData.llPartNumber = ""
+        }
+        if(this.warningMessageYesNo.includes("Receiver")){
+            selectedRowData.receiverNumber = ""
+        }
+
+        selectedRowData.isModified = true;
+        dataGrid.saveEditData();
+        dataGrid.refresh();
+        // dataGrid.
+        // // let rowIndex = dataGrid.getRowIndexByKey();
+        // // if(selectedRowData && selectedRowData.length > 0){
+        // //     this.tcLowerLevelList[selectedRowData[0].id]
+        // // }
+    }
+
+    needValidations(e){
+        if(this.snSetupObj.validateConfigAfterChange == "F"){
+            return false;
+        }
+        return true
+    }
+
+    checkDoubles(data){
+        $log.info("checkDoubles", data);
+        let qryParms = {};
+        qryParms.ulsn = data.llUlsn,
+        qryParms.partNumber = data.llPartNumber,
+        qryParms.serialNumber = data.llSerialNumber,
+        // spelling issues, 2 different spellings require this 
+        qryParms.businessUnit = data.businessUnit || data.businesUnit
+        $log.info("checkDoubles:qryParms", qryParms);
+        let rtn = this.tcDetailService.checkTcLlDups(qryParms)
+            .then( data => {
+                return data;
+            });
+        return rtn;
+    }
+
+    //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
+    checkDupCount(dupCheckCount, rowdata){
+        let cont = true;
+        let dups = this.mapSource._store._array.filter((el) =>{
+            return el.llSerialNumber == rowdata.llSerialNumber &&
+                    el.llPartNumber == rowdata.llPartNumber;
+        });
+        
+        let maxDups = 1;        
+        if (dupCheckCount.allowDupLlForAQty == 'T'){
+            maxDups = dupCheckCount.allowDupLlForQty;
+        }
+        if ((this.snSetupObj.allowDupLl == "F" && dups > 1) || dups.length + dupCheckCount.duplicateCount > maxDups){   
+            this.warningMessage = '';
+            if (dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber) {
+                this.warningMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat(
+                    dupCheckCount.ulSerialNumber).concat(" Part number: ").concat(dupCheckCount.ulPartNumber).concat(" Revision: ").concat(dupCheckCount.ulRev).
+                    concat(".  \n");
+            }
+            if(this.snSetupObj.allowDupLl != "F"){
+                this.warningMessage = this.warningMessage.concat("This serial number ").concat(rowdata.llSerialNumber).concat(" / part number ").concat(rowdata.llPartNumber).
+                concat(" combination exceeded the maximum allowed of ").concat(maxDups).concat(".  \n");
+            }
+            this.warningMessage = this.warningMessage.concat("Please re-enter the correct data on the selected row.");
+            
+            let grid = getGridInstance( this.tcLowerLevelGridContainer );
+            let key = grid.keyOf(rowdata);
+            /** Clear the duplicate row so the user can re-enter */
+            grid.selectRows(key, false);
+            let rowDataToClear = grid.getSelectedRowsData()[0];
+            if (rowDataToClear) {
+                if(rowDataToClear.llSerialNumber && rowDataToClear.llSerialNumber !== "") {
+                    rowDataToClear.llSerialNumber = "";
+                }
+                if(rowDataToClear.heatCode && rowDataToClear.heatCode !== "") {
+                    rowDataToClear.heatCode = "";
+                }
+                if(rowDataToClear.lotCode && rowDataToClear.lotCode !== "") {
+                    rowDataToClear.lotCode = "";
+                }
+                if(rowDataToClear.traceCode && rowDataToClear.traceCode !== "") {
+                    rowDataToClear.traceCode = "";
+                }
+                if(rowDataToClear.dateCode && rowDataToClear.dateCode !== "") {
+                    rowDataToClear.dateCode = "";
+                }
+                $log.info('rowDataToClear', rowDataToClear);
+                rowDataToClear.isModified = true;
+                grid.saveEditData();
+                grid.refresh();
+            }
+            angular.element('#warningMessageTcDetail').modal('show');
+                
+            // this.curEditRow = key;
+            cont = false;
+        }
+        return cont;
+    }
+
+
+    clickApplyChanges(){
+        this.commitRowChangesForValidate();
+        this.validateChanges().then(result =>{  //mob 7/15/16 #32909
+            if (result) { 
+                $log.info("clickApplyChanges");
+                this.tcOldLowerLevelList = this.tcLowerLevelList.slice(0);
+                this.tcModifiedLowerLevelList = [];
+                for(let row of this.tcLowerLevelList) {
+                    this.tcModifiedLowerLevelList.push(this.convertRow(row, false, false, false));
+                }
+                this.apply();
+            }
+        })
+        // else{
+        //      this.warningMessage = "An error occured while saving changes.";
+        //      angular.element('#warningMess').modal('show'); 
+        // }
+    }
+    
+    commitRowChangesForValidate() {
+        this.skipDupRowValidation = true;  //Skip duplicate sn/pn check on row change.
+        getGridInstance(this.tcLowerLevelGridContainer ).saveEditData().then(()=>{
+            this.skipDupRowValidation = false;
+        });          
+    }
+
+
+    validateChanges(validateAll){
+        var deferred = this.$q.defer();  //mob 7/15/16 #32909
+
+        this.waitForAutoPopulatedData= () =>{
+               if (this.isPopulating) {
+                   setTimeout(this.waitForAutoPopulatedData, 500);
+               }else{
+                   let cont = true;
+                   //check if TraceBy match given info
+                   cont = true;
+                   if (cont && (validateAll)){ //|| this.isUlTextRevised || this.isUlAttachmentRevised)){
+                       cont = this.matchSnPartNumFromLlToUl();
+                   }
+                   if (cont){
+                       let rows = [];
+                       this.mapSource._store._array.forEach(function(element) {
+                           if (element.isInserted || element.isModified || validateAll){
+                               rows.push(element);
+                           }
+                       }, this);
+                       //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
+                       let qryParms = {lowerConfigurationList: rows};
+                       qryParms = this.mergeWithCommonData(qryParms);
+                       this.tcDetailService.validateLowerLevel(qryParms).then(result =>{  
+                            $log.info("validateLowerLevel",result);
+                           if (result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false) {
+                               cont = false;
+                               let dataGrid =  getGridInstance(this.tcLowerLevelGridContainer );
+                               let errors =  JSON.parse(result.lowerLevelRowValidationResponseDTO.invalidFieldMessage);
+                               let warning =  JSON.parse(result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage);
+                               let inValidSnPnCombination =  JSON.parse(result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination);
+                               let rowIndex = dataGrid.getRowIndexByKey(result.lowerLevelRowValidationResponseDTO.id);
+                               let failedRow = this.tcLowerLevelList[rowIndex]
+                               this.handleErrorAndWarnings(errors, warning, inValidSnPnCombination, null, failedRow)
+                           } else {
+                               if (result.llCheckRows) {
+                                   result.llCheckRows.forEach(row =>{
+                                       cont = this.checkDupCount(row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord);
+                                   });                        
+                               }
+                           }
+
+                           if (cont && (result.message) && (result.messageType == "ERROR")) {
+                               cont = false;
+                               this.warningMessage = "Cannot Complete this Configuration: " + result.message;
+                               angular.element('#warningMessageTcDetail').modal('show');
+                           }
+                           
+                           deferred.resolve(cont);
+                       });
+                   } else {
+                       deferred.resolve(cont);
+                   }
+               }
+           }
+       this.waitForAutoPopulatedData();
+       return deferred.promise;
+   }
+
+    matchSnPartNumFromLlToUl(){
+        // $log.info('matchSnPartNumFromLlToUl',  this.store);
+        let found = false;
+        let itemFound = {};
+        this.mapSource._array.forEach(function(element) {
+            if (this.snUpperLevel.ulSerialNumber == element.llSerialNumber && this.snUpperLevel.ulPartNumber == element.llPartNumber){
+                found = true;
+                itemFound = element;
+            }
+        }, this);
+        if (found){
+            this.warningMessage = "You cannot have the upper level serial number and part number as a lower level serial number and part number.";
+            //    this.successCheck = "F";
+            getGridInstance(this.tcLowerLevelGridContainer ).selectRows(itemFound.id, false);                
+            angular.element('#warningMess').modal('show');                 
+        }
+        return !found;
+    }
+
+    //Merge in the work order, business unit and master business unit. 
+    mergeWithCommonData(data) {
+        return angular.merge({}, this.userData, data);
     }
 }
 
