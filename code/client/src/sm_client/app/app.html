@@ -260,6 +260,13 @@
                             </li>
                         </ul> -->
                     </li>
+                    <li class="nav-item">
+                        <a ui-sref="app.masterdata">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
+                        </a>
+                    </li>
+					
                     <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.auditprocess.auditlist">
                             <i class="glyphicon glyphicon-edit"></i>
