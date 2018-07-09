@@ -121,7 +121,7 @@ public class SerialServiceTest {
         String raw3 = "[)>" + RS + "06" + GS + "12V" + entId + GS + "1P" + partNum + GS + "S" + serialNum + RS + EOT;
         String con1 = agencyCode1 + entId + partNum + serialNum;
         String con2 = agencyCode2 + entId + partNum + serialNum;
-        String con3 = agencyCode3 + entId + partNum + serialNum;
+        String con3 = "[)>06" + agencyCode3 + entId + partNum + serialNum;
         
         UidDTO req;
         Map<String,String> res;
@@ -150,6 +150,16 @@ public class SerialServiceTest {
         assertEquals( "agencyCode2", res.get( "partNumber" ), partNum );
         assertEquals( "agencyCode2", res.get( "serialNumber" ), serialNum );
         
+        req = new UidDTO();
+        req.setStoredUid( store3 );
+        req.setRawUid( raw3 );
+        req.setConcatenatedUid( con3 );
+        
+        res = serialService.deconstructUid( req );
+        assertEquals( "agencyCode3", res.get( "agencyCode" ), agencyCode3 );
+        assertEquals( "agencyCode3", res.get( "enterpriseId" ), entId );
+        assertEquals( "agencyCode3", res.get( "partNumber" ), partNum );
+        assertEquals( "agencyCode3", res.get( "serialNumber" ), serialNum );
     }
 
 }
