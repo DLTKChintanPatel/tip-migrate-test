@@ -143,7 +143,7 @@
                                         </ul>
                                     </li>
                                     <li class="pull-left">
-                                        <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">SN Paramters</a>
+                                        <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">SN Parameters</a>
                                     </li>
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <!-- <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': vm.userData.restrictSupplier}">
@@ -339,15 +339,20 @@
                             <span class="title">{{vm.vari[0].SHOP_FLOOR }}</span>
                             <span ng-if="vm.userCanViewPage('SFEfrmGSerialAssignments822')" class="arrow "></span>
                         </a>
-                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
-                            <li class="nav-item" >
+                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822' && !vm.userCanViewPage('SFEfrmSfeWorkInstructions822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822')}">
                                 <a ui-sref="app.shopfloorexecution.sfeserialassign">
                                         <i class="glyphicon glyphicon-check"></i>
                                     <span class="title">{{vm.vari[0].SERIALNUM_ASSIGNMENT}}</span>
                                 </a>
                             </li>
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeWorkInstructions822')}">
+                                <a ui-sref="app.shopfloorexecution.sfeworkinstruction">
+                                    <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].WORK_INSTRUCTION}}</span>
+                                </a>
+                            </li>
                         </ul>
-
                     </li>
                     <li class="nav-item">
                         <a ui-sref="app.documentviewer.documentviewerquery">

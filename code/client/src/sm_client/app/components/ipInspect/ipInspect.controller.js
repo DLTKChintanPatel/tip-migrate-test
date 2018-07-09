@@ -1317,6 +1317,8 @@ class IpInspectController extends ComponentController {
                     self.serialNum();
                 }
             } );
+        } else {
+            this.newRec.lotQty = woInfo.orderQty;
         }
     }
 
@@ -1708,6 +1710,7 @@ class IpInspectController extends ComponentController {
     }
 
     addTraceRow () {
+        let dataGrid = getGridInstance( this.ipTraceGridContainer );
         this.ipTraceGridData.push( {} );
         dataGrid.refresh();
     }
