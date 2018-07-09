@@ -70,6 +70,22 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
+    public List<GUiCustomRecords> getCustomRecordsByList(List<Long> moduleFk) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                    "FROM G_UI_CUSTOM_RECORDS A  \n" +
+                    "  LEFT JOIN G_UI_CUSTOM_RECORDS B  \n" +
+                    "      ON A.MODULE_FK = B.MODULE_FK AND A.REVISION < B.REVISION\n" +
+                    "WHERE B.REVISION is NULL AND A.MODULE_FK IN (:moduleFk)");
+            
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiCustomRecords.class);
+        query.setParameterList("moduleFk", moduleFk);
+        List<GUiCustomRecords> customRecords = query.list();
+        return customRecords;
+    }
+    
     public GUiCustomRecords getCustomRecordByPk(long customRecordsPk) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUiCustomRecords.class);
