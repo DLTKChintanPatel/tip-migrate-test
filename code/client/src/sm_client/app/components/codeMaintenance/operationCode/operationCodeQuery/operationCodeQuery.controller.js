@@ -44,7 +44,7 @@ class OperationCodeQueryController extends OperationCodeController {
         this.opControlManufacturing = undefined;
         this.opControlOsp = undefined;
         this.reworkStep = undefined;
-
+        this.customDataCaptureEnabled = undefined;
         this.operationCode = "";
         this.operationDesc = "";
         this.routeCode = "";
@@ -61,6 +61,7 @@ class OperationCodeQueryController extends OperationCodeController {
             rStatus: this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
             appliesToIp: this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
             appliesToRouting: this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
+            customDataCaptureEnabled: this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
             appliesToNc: this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
             appliesToSpc: this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
             businessUnit: this.userData.businessUnit,

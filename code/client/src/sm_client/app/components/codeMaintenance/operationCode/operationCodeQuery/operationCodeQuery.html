@@ -69,15 +69,14 @@
             <div >
                 <div dx-check-box='{value: undefined}' ng-model="vm.useAsDevhistRec" ></div><label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
             </div>
-            <!-- <div class="equal-margin">
+            <div class="equal-margin">
                 <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
                 <hr class="sqm-hr">
             </div>
             <div>
-                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" /><label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
-            </div> -->
+                <div dx-check-box='{value: undefined}' ng-model="vm.customDataCaptureEnabled" ></div><label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
+            </div>
         </div>
-
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.activeRecords" ></div><label>{{vm.vari[0].ACTIVE}}</label>
