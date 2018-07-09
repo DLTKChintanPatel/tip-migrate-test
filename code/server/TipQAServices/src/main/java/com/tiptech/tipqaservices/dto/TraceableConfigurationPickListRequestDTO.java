@@ -6,9 +6,20 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     private String workOrder;
     private String partNumber;
     private String serialNumber;
+    private String receiverNumber;
     private String lotCode;
+    private String dateCode;
+    private String traceCode;
+    private String heatCode;
     private String componentBomConfigID;
     private boolean validateLotCode;
+    private boolean validateDateCode;
+    private boolean validateTraceCode;
+    private boolean validateHeatCode;
+    private boolean validateReceiverNumber;
+    private boolean validateWorkOrder;
+//    private boolean validateSerialNumber;
+    private Integer id;
 
     public boolean isValidateLotCode() {
         return validateLotCode;
@@ -57,6 +68,101 @@ public class TraceableConfigurationPickListRequestDTO extends UserLoginResponseD
     public void setComponentBomConfigID(String componentBomConfigID) {
         this.componentBomConfigID = componentBomConfigID;
     }
+
+    public boolean isValidateDateCode() {
+        return validateDateCode;
+    }
+
+    public void setValidateDateCode(boolean validateDateCode) {
+        this.validateDateCode = validateDateCode;
+    }
+
+    public boolean isValidateTraceCode() {
+        return validateTraceCode;
+    }
+
+    public void setValidateTraceCode(boolean validateTraceCode) {
+        this.validateTraceCode = validateTraceCode;
+    }
+
+    public boolean isValidateHeatCode() {
+        return validateHeatCode;
+    }
+
+    public void setValidateHeatCode(boolean validateHeatCode) {
+        this.validateHeatCode = validateHeatCode;
+    }
+
+    public String getDateCode() {
+        return dateCode;
+    }
+
+    public void setDateCode(String dateCode) {
+        this.dateCode = dateCode;
+    }
+
+    public String getTraceCode() {
+        return traceCode;
+    }
+
+    public void setTraceCode(String traceCode) {
+        this.traceCode = traceCode;
+    }
+
+    public String getHeatCode() {
+        return heatCode;
+    }
+
+    public void setHeatCode(String heatCode) {
+        this.heatCode = heatCode;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getReceiverNumber() {
+        return receiverNumber;
+    }
+
+    public void setReceiverNumber(String receiverNumber) {
+        this.receiverNumber = receiverNumber;
+    }
+
+    public boolean isValidateReceiverNumber() {
+        return validateReceiverNumber;
+    }
+
+    public void setValidateReceiverNumber(boolean validateReceiverNumber) {
+        this.validateReceiverNumber = validateReceiverNumber;
+    }
+
+    public boolean isValidateWorkOrder() {
+        return validateWorkOrder;
+    }
+
+    public void setValidateWorkOrder(boolean validateWorkOrder) {
+        this.validateWorkOrder = validateWorkOrder;
+    }
+//
+//    public boolean isValidateSerialNumber() {
+//        return validateSerialNumber;
+//    }
+//
+//    public void setValidateSerialNumber(boolean validateSerialNumber) {
+//        this.validateSerialNumber = validateSerialNumber;
+//    }
+    
+    
+    
+    
+    
+    
+    
 
     @Override
     public boolean validate() throws Exception {

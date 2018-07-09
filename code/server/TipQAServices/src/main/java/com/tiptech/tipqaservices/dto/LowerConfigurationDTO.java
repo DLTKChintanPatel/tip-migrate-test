@@ -98,6 +98,12 @@ public class LowerConfigurationDTO {
     private boolean isInserted;
     private BigDecimal totalQuantity;
     private boolean validateLotCode;
+    private boolean validateDateCode;
+    private boolean validateTraceCode;
+    private boolean validateHeatCode;
+    private boolean validateSerialNumber;
+    private boolean validateReceiverNumber;
+    private int id;
 
     public String getLlCustCode() {
         return llCustCode;
@@ -700,6 +706,54 @@ public class LowerConfigurationDTO {
         this.totalQuantity = totalQuantity;
     }
 
+    public boolean isValidateDateCode() {
+        return validateDateCode;
+    }
+
+    public void setValidateDateCode(boolean validateDateCode) {
+        this.validateDateCode = validateDateCode;
+    }
+
+    public boolean isValidateTraceCode() {
+        return validateTraceCode;
+    }
+
+    public void setValidateTraceCode(boolean validateTraceCode) {
+        this.validateTraceCode = validateTraceCode;
+    }
+
+    public boolean isValidateHeatCode() {
+        return validateHeatCode;
+    }
+
+    public void setValidateHeatCode(boolean validateHeatCode) {
+        this.validateHeatCode = validateHeatCode;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public boolean isValidateSerialNumber() {
+        return validateSerialNumber;
+    }
+
+    public void setValidateSerialNumber(boolean validateSerialNumber) {
+        this.validateSerialNumber = validateSerialNumber;
+    }
+
+    public boolean isValidateReceiverNumber() {
+        return validateReceiverNumber;
+    }
+
+    public void setValidateReceiverNumber(boolean validateReceiverNumber) {
+        this.validateReceiverNumber = validateReceiverNumber;
+    }
+    
     public String getQaConfirmed() {
         return qaConfirmed;
     }
@@ -838,6 +892,13 @@ public class LowerConfigurationDTO {
         hash = hash ^ Objects.hashCode(this.phantomNextAssembly);
         hash = hash ^ Objects.hashCode(this.ecpNumber);
     
+        hash = 53 * hash + (this.validateDateCode ? 1 : 0);
+        hash = 53 * hash + (this.validateTraceCode ? 1 : 0);
+        hash = 53 * hash + (this.validateHeatCode ? 1 : 0);
+        hash = 53 * hash + (this.validateSerialNumber ? 1 : 0);
+        hash = 53 * hash + (this.validateReceiverNumber ? 1 : 0);
+        hash = 53 * hash + Objects.hashCode(this.workOrder);
+//        hash = 53 * hash + (int) (this.llsn ^ (this.llsn >>> 32));
         return hash;
     }
 
