@@ -2506,3 +2506,4 @@ INCLUDE_NONCONFORMANCE = Include Nonconformance
 NOUID_GENERATION = An Enterprise Identifier needs to be populated along with the Issuing Agency Code set to 'D'. A UID cannot be generated. Do you wish to generate Serial Number with no UID?
 CLOCK_ON_WITNESS_OPTIONAL = Would you like to record time while witnessing?
 DETAILS = Details
+MASTER_DATA = Master Data
