@@ -6,7 +6,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSerialAssignAudit;
@@ -46,6 +45,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+
 /**
  *
  * @author Rich
@@ -55,10 +55,10 @@ import org.springframework.transaction.annotation.Transactional;
 public class SnProcDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+        
     @Autowired
     private ItemDAO itemDAO;
-
+    
     @Autowired
     private SnUpperLevelDAO snUpperLevelDAO;
     
@@ -789,29 +789,29 @@ public class SnProcDAO extends BaseDAO {
         return result;
     }
 
-    public boolean reassignSerialNumbersToWO(List<String> buList, String businessUnit, List<GSerialAssignDTO> request, String partNumber, String workOrder ) throws Exception {
+    public boolean reassignSerialNumbersToWO(List<String> buList, String businessUnit, List<GSerialAssign> request, String partNumber, String partRevision, String workOrder, GOperation gOperation ) throws Exception {
         boolean result = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        
+        String opCode = "NOOP FOUND";
+        long opRev = 1L;
+        String opCtrlIns = "F";
+        String opCtrlMfg = "F";
+        String opCtrlOsp = "F";
+
+        if (!isNull(gOperation)) {
+            opCode = gOperation.getOperationCode();
+            opRev = gOperation.getRevision();
+            opCtrlIns = gOperation.getOpControlInspection();
+            opCtrlMfg = gOperation.getOpControlManufacturing();
+            opCtrlOsp = gOperation.getOpControlOsp();
+        }
 
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            SnSetup snSetup = getSnSetup(businessUnit);
-            GOperation gOperation = getOperation(snSetup.getDfltReAsgnOpcde(), buList);
-            String opCode = "NOOP FOUND";
-            long opRev = 1L;
-            String opCtrlIns = "F";
-            String opCtrlMfg = "F";
-            String opCtrlOsp = "F";
-
-            if (!isNull(gOperation)) {
-                opCode = gOperation.getOperationCode();
-                opRev = gOperation.getRevision();
-                opCtrlIns = gOperation.getOpControlInspection();
-                opCtrlMfg = gOperation.getOpControlManufacturing();
-                opCtrlOsp = gOperation.getOpControlOsp();
-            }
+            
 
             SnTransCurr snTransCurrRecord;
             SnProcRequestDTO snProcRequest = new SnProcRequestDTO();
@@ -820,18 +820,16 @@ public class SnProcDAO extends BaseDAO {
             //  When updating gSerialAssign, we want to get the old record & update it with new part number
             //  For snTransCurr, we want to find using the new part number. If record exists then update, else write a new one
             snProcRequest.setPartNumber(partNumber);
+            
+            
 
-            for (GSerialAssignDTO serialAssignment: request) {
-                GSerialAssign gSerialAssign = getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), businessUnit);
-                if (!isNull(gSerialAssign)) {
-                    gSerialAssign.setPartNumber(partNumber);
-                    gSerialAssign.setWorkOrder(workOrder);
-                    gSerialAssign.setLastOperation(opCode);
-                    gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
+            for (GSerialAssign gSerialAssign : request) {
+                if ( !isNull( gSerialAssign ) ) {
+                    
                     saveGSerialAssign(gSerialAssign, false);
-                    long revision = 0;
 
-                    snTransCurrRecord = getSnTransCurr(snProcRequest, "", serialAssignment.getSerialNum());
+                    snTransCurrRecord = getSnTransCurr( snProcRequest, "", gSerialAssign.getSerialnum() );
+                    long revision = 0;
                     if (isNull(snTransCurrRecord)) {
                         snTransCurrRecord = new SnTransCurr();
                     } else {
@@ -839,7 +837,7 @@ public class SnProcDAO extends BaseDAO {
                     }
                     BeanUtils.copyProperties(gSerialAssign, snTransCurrRecord, PropertyHelper.getNullPropertyNames(gSerialAssign));
                     snTransCurrRecord.setRevision(revision); // we do not want the gSerialAssign revision, they're different
-                    snTransCurrRecord.setPartRevision(serialAssignment.getPartRevision());
+                    snTransCurrRecord.setPartRevision( partRevision );
                     snTransCurrRecord.setOpControlInspection(opCtrlIns);
                     snTransCurrRecord.setOpControlManufacturing(opCtrlMfg);
                     snTransCurrRecord.setOpControlOsp(opCtrlOsp);
