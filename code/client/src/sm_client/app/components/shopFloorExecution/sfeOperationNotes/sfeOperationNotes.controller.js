@@ -67,6 +67,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
         // if(this.domain.getSfeOperationNotesData() != null){
         //    this.operationNotes = this.domain.getSfeOperationNotesData();
         // }else{
+            this.tabSaved = true;
             this.getOperationNotesData();
         // };
     }
@@ -125,7 +126,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                     $log.info("goingtostate=", super.getGoingToState());
                     if (!this.tabSaved) {
                         this.warningMessage = this.vari[0].OPERATION_NOTES_MODIFIED
-                        angular.element("#warningModalParent").modal("show");
+                        angular.element("#warningModalOperationNotes").modal("show");
                         event.preventDefault();
                     }
                     
@@ -140,7 +141,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                     super.cleanup();
                     if(!this.tabSaved){
                         this.warningMessage = this.vari[0].OPERATION_NOTES_MODIFIED
-                        angular.element("#warningModalParent").modal("show");
+                        angular.element("#warningModalOperationNotes").modal("show");
                         event.preventDefault();
                     }
                     doLogout = false;
@@ -148,6 +149,10 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
             }
         }
         return doLogout;
+    }
+
+    warningModalOperationNotesclickOK(){
+        this.saveOperationData();
     }
 
 }

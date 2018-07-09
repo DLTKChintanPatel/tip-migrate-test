@@ -23,6 +23,7 @@ import './ipInspect/ipInspect'
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance'
 import './documentViewer/documentViewer'
 import './traceableConfiguration/traceableConfiguration'
+import './masterData/masterData'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -50,6 +51,7 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.ipinspect',
     'app.documentviewer',
+    'app.masterdata',
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',

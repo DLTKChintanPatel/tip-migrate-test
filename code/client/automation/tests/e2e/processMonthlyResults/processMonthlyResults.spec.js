@@ -111,6 +111,11 @@ describe('Process Monthly Results', function() {
                 if(test.requirements[0] != 'None') { protractorTestName = testId + ' - ' + test.requirements + ' - ' + test.title; }
                 it(protractorTestName, function() {
                 if(test.runTest) { test.runTest(); }
+                if(!processMonthlyResults.scope.isPresent()) {
+                    processMonthlyResults.goTo();
+                    processMonthlyResults.enterData(data.input);
+                    processMonthlyResults.calculateButton.click();
+                }
                 if(test.expected && test.expected.processMonthlyResults.tabs) {
                         using(test.expected.processMonthlyResults.tabs, function(tab, tabName) {
                             eval(processMonthlyResults[(tabName+'Tab')]).click();

@@ -855,6 +855,9 @@ class IpInspectController extends ComponentController {
             processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
         }
         this.domain.ipDto.processCodeList = processCodeList;
+        if ( this.domain.locus == 'SFE' ) {
+            this.domain.ipDto.isFromSfe = true;
+        }
         this.saveFunc = this.saveNewIpRecord;
         if ( this.localCreateValidate() ) {
             this.createIpRecord( this.domain.ipDto ).then( data =>{
@@ -890,6 +893,10 @@ class IpInspectController extends ComponentController {
                         self.scope.$broadcast( 'IP_RECORD_CHANGED' );
 
                         this.navigateToInspTab();
+
+                        if ( this.domain.externalDomain ) {
+                            this.domain.externalDomain.refreshData = true;
+                        }
                     }
                     //TODO
                     this.ipDataWasSaved();
@@ -2299,10 +2306,10 @@ class IpInspectController extends ComponentController {
                 "stepOrder":      this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
                 "stepOrderSub":   this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
                 "workCenter":     this.domain.step.workCenter,
-                "clockInOutTime": null,
+                "clockInOutTime": this.domain.clockState.clockInOutTime ? this.domain.clockState.clockInOutTime : null,
                 "businessUnit":   this.userData.businessUnit,
-                "laborType":      this.laborType,
-                "rejectDocument": this.ncNumber,
+                "laborType":      this.laborType ? this.laborType : this.domain.clockState.laborType ? this.domain.clockState.laborType : "N/A",
+                "rejectDocument": this.ncNumber ? this.ncNumber : this.domain.clockState.rejectDocument ? this.domain.clockState.rejectDocument : null,
                 "deptNum":        this.domain.step.deptCode
             };
             let gWorkOrderStep = {

@@ -1,11 +1,13 @@
 'use strict';
 var testId = 'AUTO-PMR-211';
 var dataSet = 'PMR001';
+var since = require('jasmine2-custom-message');
 var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
 var qualitative = require('../../../../page-objects/ProcessMonthlyResults/Qualitative.js');
-var topMenu = require('../../../../page-objects/TopMenu.js');
-var loginPage = require('../../../../page-objects/LoginPage.js');
+//TODO: There's an issue with logging all the way out in this test module that I will need to fix later. It's probably due to how the PMR.spec file is set up.
+// var topMenu = require('../../../../page-objects/TopMenu.js');
+// var loginPage = require('../../../../page-objects/LoginPage.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -28,7 +30,7 @@ try {
                 'stockImpactRankField': '',
                 'stockImpactScoreField': '',
                 'qualitativeRatingField': ''
-            }
+            };
             var fieldsToCheck = ['effectiveWeightField','effectiveRankField','effectiveScoreField','stockImpactWeightField','stockImpactRankField','stockImpactScoreField','qualitativeRatingField'];
             
             fieldsToCheck.forEach(function(field) {
@@ -50,7 +52,7 @@ try {
                     var fieldStr = 'qualitative.' + field;
                     var elem = eval(fieldStr);
                     elem.getAttribute('value').then(function(currentValue) {  
-                        expect(originalValues[field]).toBe(currentValue);
+                        since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(originalValues[field]).toBe(currentValue);
                     });
                 });
             });

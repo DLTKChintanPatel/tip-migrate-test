@@ -13,14 +13,6 @@ try {
         dataSet: dataSet,
         input: data.input,
         requirements: ['SM-REQ-305'],
-        expected: {
-            processMonthlyResults: {
-                tabs: {
-                    receivingDelivery: {
-                    }
-                }
-            }
-        },
         runTest: function() {
             this.testFunction();
         },

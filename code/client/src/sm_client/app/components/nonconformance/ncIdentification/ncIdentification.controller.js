@@ -626,7 +626,7 @@ class NcIdentificationController extends NonconformanceController {
 
     isElementValid ( element ) {
         $log.info( "isElementValid" );
-        if ( element.isRequired && ( this.isNullOrEmpty( this.ncRecord[element.id] ) || ( element.elementType == 'number' && this.ncRecord[element.bindValue] <= 0 ) ) ) {
+        if ( element.isRequired && ( this.isNullOrEmpty( this.ncRecord[element.id] ) || ( element.elementType == 'number' && (((element.minimum == null || element.minimum == undefined) && this.ncRecord[element.bindValue] <= 0) || (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum))))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if ( this.focusId == "" ) {
@@ -1223,6 +1223,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "releaseNum",
             "ngBlurEventName":   "lookUpPO",
             "ngChangeEventName": "dataModified",
+            "minimum":           0
         },
         {
             "id":                "ncSupplier",
