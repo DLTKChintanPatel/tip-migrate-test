@@ -39,6 +39,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<GSkillsToEmp> gSkillsToEmpList;
     private List<String> userAcceptedWarnings;
     private ipDuplicateDTO duplicateWarning;
+    private boolean isFromSfe;
 
     // used if we shouldn't repeat faiComplete items
     private Long faiIpsn;
@@ -49,6 +50,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
         processCodeList = new ArrayList<>();
         specificCriteriaDTOList = new ArrayList<>();
         userAcceptedWarnings = new ArrayList<>();
+    }
+
+    public boolean isIsFromSfe() {
+        return isFromSfe;
+    }
+
+    public void setIsFromSfe(boolean isFromSfe) {
+        this.isFromSfe = isFromSfe;
     }
 
     public IPInspectRecord getIpRec () {
