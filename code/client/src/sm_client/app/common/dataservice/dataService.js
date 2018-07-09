@@ -2673,9 +2673,9 @@ class DataService {
     }
 
     getSfeClockState ( params ) {//can grab other loginId clock states, ex: witnesses.
-        if(params){
+        if ( params ) {
             return this.doPut( 'sf/getClockState', params );
-        }else{
+        } else {
             return this.doPut( 'sf/getClockState', {} );
         }
     }
