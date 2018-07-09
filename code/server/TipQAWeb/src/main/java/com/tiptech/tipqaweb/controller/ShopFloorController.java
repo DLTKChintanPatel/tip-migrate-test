@@ -235,7 +235,7 @@ public class ShopFloorController {
     public SFEClockDTO getClockState(@RequestBody SFEClockRequestDTO req) {
         SFEClockDTO response = null;
         try {
-                response = shopFloorService.getClockState(req);
+                response = shopFloorService.getClockState( req );
         } catch (Exception e) {
             response = new SFEClockDTO();
             logger.error( e.getMessage(), e );

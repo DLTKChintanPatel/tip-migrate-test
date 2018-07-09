@@ -13,7 +13,9 @@ import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDT
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -143,10 +145,12 @@ public class GSerialAssignDAO {
 
     public List<GSerialAssign> getGSerialAssignRecords(String workOrder, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        Criteria ca = session.createCriteria(GSerialAssign.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.eq("workOrder", workOrder));
-        List<GSerialAssign> records = (List<GSerialAssign>) ca.list();
+        Criteria cr = session.createCriteria(GSerialAssign.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        List<GSerialAssign> records = (List<GSerialAssign>) cr.list();
+        gSerialAssignSort(records);
+        
         return records;
     }
 
@@ -175,6 +179,7 @@ public class GSerialAssignDAO {
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("controlMfg", controlMfg);
         List<String> queryResult = query.list();
+        Collections.sort(queryResult);
         return queryResult;
     }
 
@@ -231,6 +236,7 @@ public class GSerialAssignDAO {
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GSerialAssign> records =  cr.list();
+        gSerialAssignSort(records);
         return records;
     }
 
@@ -323,4 +329,14 @@ public class GSerialAssignDAO {
         }                
     }
     
+    private void gSerialAssignSort(List<GSerialAssign> records){
+        Collections.sort(records, new Comparator() {
+            @Override
+            public int compare(Object o1, Object o2) {
+                GSerialAssign o1Gsa = (GSerialAssign)o1;
+                GSerialAssign o2Gsa = (GSerialAssign)o2;
+                return (o1Gsa.getSerialnum().compareTo(o2Gsa.getSerialnum()));
+            }
+        });
+    }
 }

@@ -27,6 +27,15 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private List<InspectionSaveCritDTO> ipCrit;
     private List<SerialNumberSaveDTO> serialNumbers;
     private String inspBy;
+    private boolean isUpdatingOperation;
+
+    public boolean isIsUpdatingOperation() {
+        return isUpdatingOperation;
+    }
+
+    public void setIsUpdatingOperation(boolean isUpdatingOperation) {
+        this.isUpdatingOperation = isUpdatingOperation;
+    }
 
     public Long getIpsn() {
         return ipsn;

@@ -29,7 +29,10 @@ import com.tiptech.tipqaservices.dto.updateGSerialAssignResponse;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
@@ -52,7 +55,9 @@ public class SerialService {
     final static String TYPE = "06";
     final static String PARTDI = "1P";
     final static String SERIALDI = "S";
-
+    final static Pattern RAWPAT = Pattern.compile( "^\\[\\)>(?:" + RS + "|)06(?:" + GS + "|)(?:17V|12V|7L)(.+)" + GS + "1P(.+)" + GS + "S(.+)" + RS + EOT );        
+    final static Pattern AGENCYPAT = Pattern.compile( "^(?:\\[\\)>06|)(.+)" );
+    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -258,10 +263,8 @@ public class SerialService {
             return null;
         }
     }
-
-    public UidDTO buildUid ( String agencyCode, String enterpriseId, String partNumber, String serialNumber ) {
-        UidDTO response = new UidDTO();
-
+    
+    private String getEntDI( String agencyCode ) {
         String entDI;
         switch ( agencyCode ) {
             case "D":
@@ -274,6 +277,17 @@ public class SerialService {
                 entDI = "7L";
                 break;
             default:
+                entDI = null;
+                break;
+        }
+        return entDI;
+    }
+
+    public UidDTO buildUid ( String agencyCode, String enterpriseId, String partNumber, String serialNumber ) {
+        UidDTO response = new UidDTO();
+
+        String entDI = getEntDI( agencyCode );
+        if ( StringUtils.isEmpty( entDI ) ) {
                 return response;
         }
 
@@ -314,6 +328,45 @@ public class SerialService {
         response.setRawUid( rawUid.toString() );
         response.setConcatenatedUid( concatUid.toString() );
 
+        return response;
+    }
+    
+    public Map<String,String> deconstructUid( UidDTO uDto ) {
+        Map<String,String> response = new HashMap<>();
+        
+        String concatUid = uDto.getConcatenatedUid();
+        String rawUid = uDto.getRawUid();
+        
+        Matcher am = AGENCYPAT.matcher( concatUid );
+        if ( am.find() ) {
+            concatUid = am.group(1);
+        }
+        String agencyCode;
+        if ( concatUid.startsWith( "D") ) {
+            agencyCode = "D";
+        } else {
+            agencyCode = concatUid.substring( 0, 2 );
+        }
+        response.put( "agencyCode", agencyCode );
+        
+        Matcher m = RAWPAT.matcher( rawUid );
+        
+        String enterpriseId = null;
+        String partNumber = null;
+        String serialNumber = null;
+        if ( m.find() ) {
+            enterpriseId = m.group(1);
+            partNumber = m.group(2);
+            serialNumber = m.group(3);
+        }
+        System.out.println( "enterpriseId: " + enterpriseId );
+        System.out.println( "partNumber: " + partNumber );
+        System.out.println( "serialNumber: " + serialNumber );
+        
+        response.put( "enterpriseId", enterpriseId );
+        response.put( "partNumber", partNumber );
+        response.put( "serialNumber", serialNumber );
+        
         return response;
     }
 }

@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
@@ -275,11 +276,12 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "SN_TRANS_CURR.CONCATENATED_UID, \n" );
         sb.append( "G_ITEM_MASTER.ITEM_TYPE, \n" );
         sb.append( "G_WORK_ORDERS.PROJECT, \n" );
+        sb.append( "G_WORK_ORDERS.ORDER_QTY, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,  \n" );
         sb.append( "G_WORK_ORDERS.PLANNER, \n" );
         sb.append( "G_WORK_ORDERS.JOBDATE, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
+        sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );        
         sb.append( "SN_TRANS_CURR.LINE_QTY, \n" );
         sb.append( "SN_TRANS_CURR.HEAT_CODE, \n" );
         sb.append( "SN_TRANS_CURR.DATE_CODE, \n" );
@@ -389,34 +391,36 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setConcatenatedUid( (String) item[24] );
             dto.setItemType( (String) item[25] );
             dto.setProject( (String) item[26] );
-            dto.setTemplateRouterCodeUsed( (String) item[27] );
-            if ( item[28] != null ) {
-                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[28] ).longValue() );
+            dto.setOrderQty(item[27] != null ? ((BigDecimal) item[27] ).longValue() : new Long("0"));
+            dto.setTemplateRouterCodeUsed( (String) item[28] );
+            if ( item[29] != null ) {
+                dto.setTemplateRouteRevUsed( ( (BigDecimal) item[29] ).longValue() );
             }
-            dto.setPlanner( (String) item[29] );
-            dto.setJobdate( (Date) item[30] );
-            dto.setWorkOrderStatus( (String) item[31] );
-            if ( item[32] != null ) {
-                dto.setLineQty( ( (BigDecimal) item[32] ).longValue() );
+            dto.setPlanner( (String) item[30] );
+            dto.setJobdate( (Date) item[31] );
+            dto.setWorkOrderStatus( (String) item[32] );
+            
+            if ( item[33] != null ) {
+                dto.setLineQty( ( (BigDecimal) item[33] ).longValue() );
             }
-            dto.setHeatCode( (String) item[33] );
-            dto.setDateCode( (String) item[34] );
-            dto.setLotCode( (String) item[35] );
-            dto.setTraceCode( (String) item[36] );
-            dto.setPartIsOnHold( (String) item[37] );
-            dto.setPartDesc( (String) item[38] );
-            if ( item[39] != null ) {
-                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[39] ).longValue() );
-            }
+            dto.setHeatCode( (String) item[34] );
+            dto.setDateCode( (String) item[35] );
+            dto.setLotCode( (String) item[36] );
+            dto.setTraceCode( (String) item[37] );
+            dto.setPartIsOnHold( (String) item[38] );
+            dto.setPartDesc( (String) item[39] );
             if ( item[40] != null ) {
-                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[40] ).longValue() );
+                dto.setWorkOrderNoteMtsn( ( (BigDecimal) item[40] ).longValue() );
             }
             if ( item[41] != null ) {
-                dto.setRouteRev(( (BigDecimal) item[41] ).longValue() );
+                dto.setTemplateRoutingSeqIdUsed(( (BigDecimal) item[41] ).longValue() );
             }
-            dto.setRStatus((String) item[42] );  
-            if ( item[43] != null ) {
-                dto.setWoSerialCount( ( (Number) item[43] ).longValue() );
+            if ( item[42] != null ) {
+                dto.setRouteRev(( (BigDecimal) item[42] ).longValue() );
+            }
+            dto.setRStatus((String) item[43] );  
+            if ( item[44] != null ) {
+                dto.setWoSerialCount( ( (Number) item[44] ).longValue() );
             }
             
             response.add( dto );
@@ -457,6 +461,28 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnSpecInstructions> response = cr.list();
 
         return response;
+    }
+    
+    public boolean saveSnTransSpecInst(SnTransSpecInstRel snTransSpecInstRel) throws Exception {
+        Transaction tx = null;
+        boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.save(snTransSpecInstRel);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( IllegalArgumentException e){
+            tx.rollback();
+            session.close();
+            Exception exception = new Exception(e);
+            throw exception;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
     public List<SnTransHist> getSnIdentHist ( SFEInstructionDataRequestDTO req ) {
@@ -742,18 +768,18 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setComponent((String) item[6]);
             temp.setDesignate((String) item[7]);
             temp.setCompvend((String) item[8]);
-            temp.setTransHistMtsn(( (Number) item[9] ).longValue() );
+            temp.setTransHistMtsn((Number) item[9] != null ? ((Number) item[9] ).longValue() : null );
             temp.setOperresp((String) item[10]);
-            temp.setQueTimeHrs(( (Number) item[11] ).longValue() );
+            temp.setQueTimeHrs((Number) item[11] != null ? ((Number) item[11] ).longValue() : null );
             temp.setRetestInsp((String) item[12]);
-            temp.setDefectQty(( (Number) item[13] ).longValue() );
-            temp.setNcsn(( (Number) item[14] ).longValue() );
+            temp.setDefectQty((Number) item[13] != null ? ((Number) item[13] ).longValue() : null );
+            temp.setNcsn((Number) item[14] != null ? ((Number) item[14] ).longValue() : null );
             temp.setSnsn(( (Number) item[15] ).longValue() );
-            temp.setFailureSn(( (Number) item[16] ).longValue() );
-            temp.setFailureGrouping(( (Number) item[17] ).longValue() );
-            temp.setFailureParent(( (Number) item[18] ).longValue() );
-            temp.setEssSetNumber(( (Number) item[19] ).longValue() );
-            temp.setEssSetPosition(( (Number) item[20] ).longValue() );
+            temp.setFailureSn((Number) item[16] != null ? ((Number) item[16] ).longValue() : null );
+            temp.setFailureGrouping((Number) item[17] != null ? ((Number) item[17] ).longValue() : null );
+            temp.setFailureParent((Number) item[18] != null ? ((Number) item[18] ).longValue() : null );
+            temp.setEssSetNumber((Number) item[19] != null ? ((Number) item[19] ).longValue() : null );
+            temp.setEssSetPosition((Number) item[20] != null ? ((Number) item[20] ).longValue() : null );
             if ( item[21] != null ) {
             temp.setEssOccuranceNum(( (Number) item[21] ).longValue() );
             }
@@ -771,11 +797,11 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setPrevWorkOrder((String) item[31]);
             temp.setNcnumber((String) item[32]);
             temp.setNcLetter((String) item[33]);
-            temp.setLineQty(( (Number) item[34] ).longValue() );
+            temp.setLineQty((Number) item[34] != null ? ((Number) item[34] ).longValue() : null );
             temp.setWorkCenter((String) item[35]);
             temp.setDateCode((String) item[36]);
             temp.setAccepted((String) item[37]);
-            temp.setDateCodeQuantity(( (Number) item[38] ).longValue() );
+            temp.setDateCodeQuantity((Number) item[38] != null ? ((Number) item[38] ).longValue() : null );
             temp.setLotCode((String) item[39]);
             temp.setRevision(( (Number) item[40] ).longValue() );
             temp.setWhoModified((String) item[41]);
@@ -783,11 +809,11 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setIsTextRevised((String) item[43]);
             temp.setIsAttachmentRevised((String)item[44]);
             temp.setSnPopupType((String) item[45]);
-            temp.setCustomPopRevision(( (Number) item[46] ).longValue() );
+            temp.setCustomPopRevision((Number) item[46] != null ? ((Number) item[46] ).longValue() : null );
             temp.setStoredUid((String) item[47]);
             temp.setRawUid((String) item[48]);
             temp.setConcatenatedUid((String) item[49]);
-            temp.setStepOrder(( (Number) item[50] ).longValue() );
+            temp.setStepOrder((Number) item[50] != null ? ((Number) item[50] ).longValue() : null );
             temp.setHeatCode((String) item[51]);
             temp.setSiteCode((String) item[52]);
             temp.setFromHost((String) item[53]);
@@ -795,13 +821,13 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setHostOrganization((String) item[55]);
             temp.setHostLastImportDate((Date) item[56]);
             temp.setTraceCode((String) item[57]);
-            temp.setNextOperationStepOrder(( (Number) item[58] ).longValue() );
+            temp.setNextOperationStepOrder((Number) item[58] != null ? ((Number) item[58] ).longValue() : null );
             temp.setLocateCode((String) item[59]);
             temp.setFactoryCode((String) item[60]);
             temp.setNextOperation((String) item[61]);
             temp.setInspectPartRevision((String) item[62]);
             temp.setStepOrderSub(( (Number) item[63] ).longValue() );
-            temp.setNextOperationStepOrderSub(( (Number) item[64] ).longValue() );
+            temp.setNextOperationStepOrderSub((Number) item[64] != null ? ((Number) item[64] ).longValue() : null );
             temp.setReworkStep((String) item[65]);
             temp.setUidConfirmed((String) item[66]);
             temp.setDateUidConfirmed((Date) item[67]);
