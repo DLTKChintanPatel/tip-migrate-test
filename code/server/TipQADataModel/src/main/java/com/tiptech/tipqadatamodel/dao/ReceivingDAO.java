@@ -79,6 +79,72 @@ public class ReceivingDAO extends BaseDAO {
         return isTraceableCodeValid;
     }
     
+    public boolean validateHeatCode(String heatCode, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(512);
+        /**
+         * The below query fits the current logic to validate for heat code
+         */
+        sql.append(" select count(*) ");
+        sql.append(" from RI_TRANSACT ");
+        sql.append(" where RI_TRANSACT.HEAT_CODE = :HEAT_CODE ");
+        sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("HEAT_CODE", heatCode);
+        query.setParameter("BU", businessUnit);
+
+        Object result = (Number)query.uniqueResult();
+        BigDecimal count = new BigDecimal(result.toString());
+        boolean isHeatCodeValid = (count.intValue() > 0);
+
+        return isHeatCodeValid;
+    }
+    
+    public boolean validateDateCode(String dateCode, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(512);
+        /**
+         * The below query fits the current logic to validate for heat code
+         */
+        sql.append(" select count(*) ");
+        sql.append(" from RI_TRANSACT ");
+        sql.append(" where RI_TRANSACT.DATE_CODE = :DATE_CODE ");
+        sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("DATE_CODE", dateCode);
+        query.setParameter("BU", businessUnit);
+
+        Object result = (Number)query.uniqueResult();
+        BigDecimal count = new BigDecimal(result.toString());
+        boolean isDateCodeValid = (count.intValue() > 0);
+
+        return isDateCodeValid;
+    }
+        
+    public boolean validateTraceCode(String traceCode, String businessUnit) {
+
+        StringBuilder sql = new StringBuilder(512);
+        /**
+         * The below query fits the current logic to validate for heat code
+         */
+        sql.append(" select count(*) ");
+        sql.append(" from RI_TRANSACT ");
+        sql.append(" where RI_TRANSACT.TRACE_CODE = :TRACE_CODE ");
+        sql.append("  and RI_TRANSACT.BUSINESS_UNIT =:BU ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("TRACE_CODE", traceCode);
+        query.setParameter("BU", businessUnit);
+
+        Object result = (Number)query.uniqueResult();
+        BigDecimal count = new BigDecimal(result.toString());
+        boolean isTraceCodeValid = (count.intValue() > 0);
+
+        return isTraceCodeValid;
+    }
+    
     public boolean validateTraceablePart(String lotCode, String partNumber, String businessUnit) {
 
         StringBuilder sql = new StringBuilder(512);

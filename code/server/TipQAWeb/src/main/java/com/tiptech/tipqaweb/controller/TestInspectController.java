@@ -218,9 +218,9 @@ public class TestInspectController {
     SnPwAdminResponseDTO getPwAdmin(@RequestBody pwAdminRequestDTO req) {
         SnPwAdminResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+//            if (req != null && req.validate()) {
                 response = testInspectService.getPwAdmin();
-            }
+//            }
         } catch (Exception e) {
             response = new SnPwAdminResponseDTO();
             logger.error(e.getMessage(), e);

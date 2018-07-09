@@ -136,6 +136,14 @@ public class SnSetup  implements java.io.Serializable {
      private String requireStepOrderSub;
      private String turnOffPartRevSpecInst;
      private String substPartRevSpecInst;
+//     private String alwDvaprSerialAccept;   //allowDeviceApprSerialNumRtvDispoAndSubseqAccept;
+//     private String showAllNonUniqTraceByRi; //showAllNonUniqueRiTraceByException;
+//     private String pvtDvaprSerialNoAcptRidis; //prvntDeviceApprSerialNumWithoutAcceptRiDispo;
+//     private String showAllNonUniqTraceByIp; //showAllNonUniqueIpTraceByException;
+//     private String pvtDvaprSerialNoAcptIpdis; //prvntDeviceApprSerialNumWithoutAcceptIpDispo;
+//     private String showSerialSntestInspFail; //showAllSerializedSnTestInspectionFailuresAsException;
+     private String prvntDevApprIncompWoRoute; //prvntDeviceApprIncompleteWoRoutingInspOps;
+     private String evalLlLotCodeAsWo;
 
     public SnSetup() {
     }
@@ -357,7 +365,146 @@ public class SnSetup  implements java.io.Serializable {
        this.turnOffPartRevSpecInst = turnOffPartRevSpecInst;
        this.substPartRevSpecInst = substPartRevSpecInst;
     }
-   
+
+    public SnSetup(long snSetupPk, long snsetupSn, Date revisionDate, String revisedBy, String snValidate, String pnValidate, String woValidate, String defectValidate, String cnfgUSnValidate, String cnfgLSnValidate, String RNmbrValidate, String componentValidate, String supplierValidate, String custSnValidate, String snPrefix, String snUniqueOrSnPn, String csnUniqOrSnPn, String dfltWaveOpCode, String dfltLabelOpCode, String dfltStockOpCode, String dfltScrapOpCode, String dfltReAsgnOpcde, String skipDefectNoPF, String usingNcTrace, String updtNxtRtedOpcd, String updtQueTimeHrs, String updtWoStatus, String reqCnfmDfctInfo, String snGtrThanWoQty, String firstShiftStart, String firstShiftEnd, String secondShiftStart, String secondShiftEnd, String thirdShiftStart, String thirdShiftEnd, String snEnterOrSnAss, String employeeValidate, Long licensedUsers, String operationValidate, String allowDupLl, String setRetstReinspct, String alwRetstReinspct, String dfltEssOpCode, String checkPartRev, String dfltUnAsgnOpcde, String useSnFromRi, String lockPartRev, String revFromBomRecv, String businessUnit, String lockUlConfgCmnt, String substPartRev, String usingSpecInstructions, String invokeTraceControl, String invokeTraceControlDevice, String clearAllTiFields, Long commentsMtsn, long attachmentGrp, String receiverValidate, String dateCodeValidate, String lotCodeValidate, String substPartNumber, String useOperationToDefectRel, String workCenterValidate, String allowDateCodeEntry, String disableCompDetails, String suppressNonTraceItems, String incrementBomRevisionTrace, String updateBomFromItemMaster, String validateConfigAfterChange, String allowCommentWithZeroDefect, String promptTestInspPrint, String heatCodeValidate, String traceCodeValidate, String activateTraceItemConfig, String allowMultipleTiEntry, String enableConfigUpdate, String useEffDateToCreateConfig, String woConfigEffDate, String useRefdesigCompFromBom, String lowerWorkOrderValidate, String defaultAllowRevDiffValue, String substWorkOrder, String moveOpcodeAfterPart, String updateOpcodeInConfigChain, String filterOpcodeFindForm, String updateConfigFromBom, String autoCreateConfiguration, String allowPhantomSnAssign, String defaultOpcodeConfig, String activateRevDiffCheck, String ignoreTraceByUid, String validateLowerLevelComplete, String enableLowerQaConfirm, String useAllRevsWhenUsingBom, String useDevHistRecsOnly, String gageValidate, String toolNumbersEntered, String requireGotoUsesSnpn, String removeFailChainChildRecs, String lockOpcodeOnFailChain, String warnIfRetestInsp, String lowerRevFromBomRecv, String forceCompDetailsByDefect, String componentSnValidate, String componentHeatValidate, String componentDateValidate, String componentLotValidate, String componentTraceValidate, String componentRefDesigValidate, String validatePhantomNextAssembly, String deviceApprSkillLevel, String showAllNcViewConfig, String allowDevApprOpenNc, String allowSuppressExtParts, String showItemMasterPartRev, String showInspectionPartRev, String showWoInfoOnInspection, String useAltOpDeviceApproval, String contractValidate, String lockContractFld, String projectValidate, String lockProjectFld, String requireStepOrder, String requireStepOrderSub, String turnOffPartRevSpecInst, String substPartRevSpecInst, String prvntDevApprIncompWoRoute, String evalLlLotCodeAsWo) {
+        this.snSetupPk = snSetupPk;
+        this.snsetupSn = snsetupSn;
+        this.revisionDate = revisionDate;
+        this.revisedBy = revisedBy;
+        this.snValidate = snValidate;
+        this.pnValidate = pnValidate;
+        this.woValidate = woValidate;
+        this.defectValidate = defectValidate;
+        this.cnfgUSnValidate = cnfgUSnValidate;
+        this.cnfgLSnValidate = cnfgLSnValidate;
+        this.RNmbrValidate = RNmbrValidate;
+        this.componentValidate = componentValidate;
+        this.supplierValidate = supplierValidate;
+        this.custSnValidate = custSnValidate;
+        this.snPrefix = snPrefix;
+        this.snUniqueOrSnPn = snUniqueOrSnPn;
+        this.csnUniqOrSnPn = csnUniqOrSnPn;
+        this.dfltWaveOpCode = dfltWaveOpCode;
+        this.dfltLabelOpCode = dfltLabelOpCode;
+        this.dfltStockOpCode = dfltStockOpCode;
+        this.dfltScrapOpCode = dfltScrapOpCode;
+        this.dfltReAsgnOpcde = dfltReAsgnOpcde;
+        this.skipDefectNoPF = skipDefectNoPF;
+        this.usingNcTrace = usingNcTrace;
+        this.updtNxtRtedOpcd = updtNxtRtedOpcd;
+        this.updtQueTimeHrs = updtQueTimeHrs;
+        this.updtWoStatus = updtWoStatus;
+        this.reqCnfmDfctInfo = reqCnfmDfctInfo;
+        this.snGtrThanWoQty = snGtrThanWoQty;
+        this.firstShiftStart = firstShiftStart;
+        this.firstShiftEnd = firstShiftEnd;
+        this.secondShiftStart = secondShiftStart;
+        this.secondShiftEnd = secondShiftEnd;
+        this.thirdShiftStart = thirdShiftStart;
+        this.thirdShiftEnd = thirdShiftEnd;
+        this.snEnterOrSnAss = snEnterOrSnAss;
+        this.employeeValidate = employeeValidate;
+        this.licensedUsers = licensedUsers;
+        this.operationValidate = operationValidate;
+        this.allowDupLl = allowDupLl;
+        this.setRetstReinspct = setRetstReinspct;
+        this.alwRetstReinspct = alwRetstReinspct;
+        this.dfltEssOpCode = dfltEssOpCode;
+        this.checkPartRev = checkPartRev;
+        this.dfltUnAsgnOpcde = dfltUnAsgnOpcde;
+        this.useSnFromRi = useSnFromRi;
+        this.lockPartRev = lockPartRev;
+        this.revFromBomRecv = revFromBomRecv;
+        this.businessUnit = businessUnit;
+        this.lockUlConfgCmnt = lockUlConfgCmnt;
+        this.substPartRev = substPartRev;
+        this.usingSpecInstructions = usingSpecInstructions;
+        this.invokeTraceControl = invokeTraceControl;
+        this.invokeTraceControlDevice = invokeTraceControlDevice;
+        this.clearAllTiFields = clearAllTiFields;
+        this.commentsMtsn = commentsMtsn;
+        this.attachmentGrp = attachmentGrp;
+        this.receiverValidate = receiverValidate;
+        this.dateCodeValidate = dateCodeValidate;
+        this.lotCodeValidate = lotCodeValidate;
+        this.substPartNumber = substPartNumber;
+        this.useOperationToDefectRel = useOperationToDefectRel;
+        this.workCenterValidate = workCenterValidate;
+        this.allowDateCodeEntry = allowDateCodeEntry;
+        this.disableCompDetails = disableCompDetails;
+        this.suppressNonTraceItems = suppressNonTraceItems;
+        this.incrementBomRevisionTrace = incrementBomRevisionTrace;
+        this.updateBomFromItemMaster = updateBomFromItemMaster;
+        this.validateConfigAfterChange = validateConfigAfterChange;
+        this.allowCommentWithZeroDefect = allowCommentWithZeroDefect;
+        this.promptTestInspPrint = promptTestInspPrint;
+        this.heatCodeValidate = heatCodeValidate;
+        this.traceCodeValidate = traceCodeValidate;
+        this.activateTraceItemConfig = activateTraceItemConfig;
+        this.allowMultipleTiEntry = allowMultipleTiEntry;
+        this.enableConfigUpdate = enableConfigUpdate;
+        this.useEffDateToCreateConfig = useEffDateToCreateConfig;
+        this.woConfigEffDate = woConfigEffDate;
+        this.useRefdesigCompFromBom = useRefdesigCompFromBom;
+        this.lowerWorkOrderValidate = lowerWorkOrderValidate;
+        this.defaultAllowRevDiffValue = defaultAllowRevDiffValue;
+        this.substWorkOrder = substWorkOrder;
+        this.moveOpcodeAfterPart = moveOpcodeAfterPart;
+        this.updateOpcodeInConfigChain = updateOpcodeInConfigChain;
+        this.filterOpcodeFindForm = filterOpcodeFindForm;
+        this.updateConfigFromBom = updateConfigFromBom;
+        this.autoCreateConfiguration = autoCreateConfiguration;
+        this.allowPhantomSnAssign = allowPhantomSnAssign;
+        this.defaultOpcodeConfig = defaultOpcodeConfig;
+        this.activateRevDiffCheck = activateRevDiffCheck;
+        this.ignoreTraceByUid = ignoreTraceByUid;
+        this.validateLowerLevelComplete = validateLowerLevelComplete;
+        this.enableLowerQaConfirm = enableLowerQaConfirm;
+        this.useAllRevsWhenUsingBom = useAllRevsWhenUsingBom;
+        this.useDevHistRecsOnly = useDevHistRecsOnly;
+        this.gageValidate = gageValidate;
+        this.toolNumbersEntered = toolNumbersEntered;
+        this.requireGotoUsesSnpn = requireGotoUsesSnpn;
+        this.removeFailChainChildRecs = removeFailChainChildRecs;
+        this.lockOpcodeOnFailChain = lockOpcodeOnFailChain;
+        this.warnIfRetestInsp = warnIfRetestInsp;
+        this.lowerRevFromBomRecv = lowerRevFromBomRecv;
+        this.forceCompDetailsByDefect = forceCompDetailsByDefect;
+        this.componentSnValidate = componentSnValidate;
+        this.componentHeatValidate = componentHeatValidate;
+        this.componentDateValidate = componentDateValidate;
+        this.componentLotValidate = componentLotValidate;
+        this.componentTraceValidate = componentTraceValidate;
+        this.componentRefDesigValidate = componentRefDesigValidate;
+        this.validatePhantomNextAssembly = validatePhantomNextAssembly;
+        this.deviceApprSkillLevel = deviceApprSkillLevel;
+        this.showAllNcViewConfig = showAllNcViewConfig;
+        this.allowDevApprOpenNc = allowDevApprOpenNc;
+        this.allowSuppressExtParts = allowSuppressExtParts;
+        this.showItemMasterPartRev = showItemMasterPartRev;
+        this.showInspectionPartRev = showInspectionPartRev;
+        this.showWoInfoOnInspection = showWoInfoOnInspection;
+        this.useAltOpDeviceApproval = useAltOpDeviceApproval;
+        this.contractValidate = contractValidate;
+        this.lockContractFld = lockContractFld;
+        this.projectValidate = projectValidate;
+        this.lockProjectFld = lockProjectFld;
+        this.requireStepOrder = requireStepOrder;
+        this.requireStepOrderSub = requireStepOrderSub;
+        this.turnOffPartRevSpecInst = turnOffPartRevSpecInst;
+        this.substPartRevSpecInst = substPartRevSpecInst;
+//        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
+//        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
+//        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
+//        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
+//        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
+//        this.showSerialSntestInspFail = showSerialSntestInspFail;
+        this.prvntDevApprIncompWoRoute = prvntDevApprIncompWoRoute;
+        this.evalLlLotCodeAsWo = evalLlLotCodeAsWo;
+    }
+
+    
+    
     public long getSnSetupPk() {
         return this.snSetupPk;
     }
@@ -1241,8 +1388,76 @@ public class SnSetup  implements java.io.Serializable {
         this.substPartRevSpecInst = substPartRevSpecInst;
     }
 
+    public String getEvalLlLotCodeAsWo() {
+        return evalLlLotCodeAsWo;
+    }
 
+    public void setEvalLlLotCodeAsWo(String evalLlLotCodeAsWo) {
+        this.evalLlLotCodeAsWo = evalLlLotCodeAsWo;
+    }
+    
+    
 
+//    public String getAlwDvaprSerialAccept() {
+//        return alwDvaprSerialAccept;
+//    }
+//
+//    public void setAlwDvaprSerialAccept(String alwDvaprSerialAccept) {
+//        this.alwDvaprSerialAccept = alwDvaprSerialAccept;
+//    }
+//
+//    public String getShowAllNonUniqTraceByRi() {
+//        return showAllNonUniqTraceByRi;
+//    }
+//
+//    public void setShowAllNonUniqTraceByRi(String showAllNonUniqTraceByRi) {
+//        this.showAllNonUniqTraceByRi = showAllNonUniqTraceByRi;
+//    }
+//
+//    public String getPvtDvaprSerialNoAcptRidis() {
+//        return pvtDvaprSerialNoAcptRidis;
+//    }
+//
+//    public void setPvtDvaprSerialNoAcptRidis(String pvtDvaprSerialNoAcptRidis) {
+//        this.pvtDvaprSerialNoAcptRidis = pvtDvaprSerialNoAcptRidis;
+//    }
+//
+//    public String getShowAllNonUniqTraceByIp() {
+//        return showAllNonUniqTraceByIp;
+//    }
+//
+//    public void setShowAllNonUniqTraceByIp(String showAllNonUniqTraceByIp) {
+//        this.showAllNonUniqTraceByIp = showAllNonUniqTraceByIp;
+//    }
+//
+//    public String getPvtDvaprSerialNoAcptIpdis() {
+//        return pvtDvaprSerialNoAcptIpdis;
+//    }
+//
+//    public void setPvtDvaprSerialNoAcptIpdis(String pvtDvaprSerialNoAcptIpdis) {
+//        this.pvtDvaprSerialNoAcptIpdis = pvtDvaprSerialNoAcptIpdis;
+//    }
+//
+//    public String getShowSerialSntestInspFail() {
+//        return showSerialSntestInspFail;
+//    }
+//
+//    public void setShowSerialSntestInspFail(String showSerialSntestInspFail) {
+//        this.showSerialSntestInspFail = showSerialSntestInspFail;
+//    }
+
+    public String getPrvntDevApprIncompWoRoute() {
+        return prvntDevApprIncompWoRoute;
+    }
+
+    public void setPrvntDevApprIncompWoRoute(String prvntDevApprIncompWoRoute) {
+        this.prvntDevApprIncompWoRoute = prvntDevApprIncompWoRoute;
+    }
+    
+    
+    
+    
+    
 
 }
 
