@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.SFEToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
@@ -29,12 +30,14 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
@@ -184,6 +187,9 @@ public class ShopFloorService {
 
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
+    
+    @Autowired
+    private OperationDAO operationDAO;
 
     @Autowired
     private QueryService queryService;
@@ -408,7 +414,7 @@ public class ShopFloorService {
         return response;
     }
 
-    public SFEClockDTO getClockState (SFEClockRequestDTO req) {
+    public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {
 
         SFEClockDTO response = new SFEClockDTO();
         SfeClock res = new SfeClock();
@@ -643,7 +649,62 @@ public class ShopFloorService {
         try {
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-            boolean result = snProcDAO.reassignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments(), request.getPartNumber(), request.getWorkOrder() );
+            
+            GWorkOrders wo =  workOrderDAO.getGWorkOrder( request.getWorkOrder(), buList );
+            String updateUid = "F";
+            if ( wo != null && StringUtils.isNotEmpty( wo.getWorkOrderType() ) ) {
+                GWorkOrderType wot =  workOrderDAO.getGWorkOrderType( wo.getWorkOrderType(), wo.getBusinessUnit() );
+                if ( wot != null ) {
+                    updateUid = wot.getUpdateUidOnReassign();
+                }
+            }
+            
+            SnSetup snSetup = snProcDAO.getSnSetup( request.getBusinessUnit() );
+            GOperation gOperation = operationDAO.getOperation(snSetup.getDfltReAsgnOpcde(), buList);
+            String opCode = "NOOP FOUND";
+            long opRev = 1L;
+            String opCtrlIns = "F";
+            String opCtrlMfg = "F";
+            String opCtrlOsp = "F";
+
+            if (!isNull(gOperation)) {
+                opCode = gOperation.getOperationCode();
+                opRev = gOperation.getRevision();
+                opCtrlIns = gOperation.getOpControlInspection();
+                opCtrlMfg = gOperation.getOpControlManufacturing();
+                opCtrlOsp = gOperation.getOpControlOsp();
+            }
+            
+            List<GSerialAssign> gsaList = new ArrayList<>();
+            String partNumber = request.getPartNumber();
+            String partRevision = "";
+            for (GSerialAssignDTO serialAssignment: request.getSerialAssignments() ) {
+                partRevision = serialAssignment.getPartRevision();
+                GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit() );
+                if (!isNull(gSerialAssign)) {
+                    if ( "T".equals( updateUid ) ) {
+                        if ( !partNumber.equals( gSerialAssign.getPartNumber() ) ) {
+                            if ( org.apache.commons.lang.StringUtils.isNotEmpty( gSerialAssign.getRawUid() ) ) {
+                                UidDTO uDto = new UidDTO();
+                                uDto.setStoredUid( gSerialAssign.getStoredUid() );
+                                uDto.setRawUid( gSerialAssign.getRawUid() );
+                                uDto.setConcatenatedUid( gSerialAssign.getConcatenatedUid() );
+                                Map<String,String> uidParts = serialService.deconstructUid( uDto );
+                                UidDTO resDto = serialService.buildUid( uidParts.get( "agencyCode" ), uidParts.get( "enterpriseId" ), partNumber, uidParts.get( "serialNumber" ) ); ;
+                                gSerialAssign.setStoredUid( resDto.getStoredUid() );
+                                gSerialAssign.setRawUid( resDto.getRawUid() );
+                                gSerialAssign.setConcatenatedUid( resDto.getConcatenatedUid() );
+                            }
+                        }
+                    }
+                    gSerialAssign.setPartNumber(partNumber);
+                    gSerialAssign.setWorkOrder(request.getWorkOrder());
+                    gSerialAssign.setLastOperation(opCode);
+                    gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
+                }
+                gsaList.add( gSerialAssign );
+            }
+            boolean result = snProcDAO.reassignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), gsaList, request.getPartNumber(), partRevision, request.getWorkOrder(), gOperation );
 
             if (result) {
                 WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
