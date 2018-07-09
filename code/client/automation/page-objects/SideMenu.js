@@ -12,7 +12,7 @@ var SideMenu = function() {
     self.sourceInspectionLink = self.scope.$(self.navStr).$('a[href=""]');
     self.supplierMasterLink = self.scope.$('a[ui-sref="app.suppliermaster.supplierquery"]');
     self.letterDistributionLink = self.scope.$(self.navStr).$('a[href=""]');
-    self.processMonthlyResultsLink = self.scope.$(self.navStr).$('a[href="#!/app/processmonthlyresults/receivingdelivery"]');
+    self.processMonthlyResultsLink = self.scope.$('a[ui-sref="app.processmonthlyresults.receivingdelivery"]');
     self.purchasingDetailLink = self.scope.$(self.navStr).$('a[href=""]');
     self.supplierRecoveryLink = self.scope.$(self.navStr).$('a[href=""]');
     self.viewMonthlyResultsLink = self.scope.$(self.navStr).$('a[href=""]');

@@ -2309,10 +2309,10 @@ class IpInspectController extends ComponentController {
                 "stepOrder":      this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
                 "stepOrderSub":   this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
                 "workCenter":     this.domain.step.workCenter,
-                "clockInOutTime": null,
+                "clockInOutTime": this.domain.clockState.clockInOutTime ? this.domain.clockState.clockInOutTime : null,
                 "businessUnit":   this.userData.businessUnit,
-                "laborType":      this.laborType,
-                "rejectDocument": this.ncNumber,
+                "laborType":      this.laborType ? this.laborType : this.domain.clockState.laborType ? this.domain.clockState.laborType : "N/A",
+                "rejectDocument": this.ncNumber ? this.ncNumber : this.domain.clockState.rejectDocument ? this.domain.clockState.rejectDocument : null,
                 "deptNum":        this.domain.step.deptCode
             };
             let gWorkOrderStep = {

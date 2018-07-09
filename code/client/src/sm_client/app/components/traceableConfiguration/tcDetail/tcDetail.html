@@ -159,7 +159,7 @@
             <div class="rotate-left-180" ng-if="vm.tcdomain.fullView">
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].APPROVE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F'" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
                     </div>
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
@@ -243,7 +243,7 @@
                             <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
                         </div>
                         <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()">{{vm.vari[0].APPLY}}</button>
                         </div>
                         <div class="pull-right">
                             <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
@@ -280,7 +280,7 @@
                     gridcontainer= "vm.tcLowerLevelGridContainer" 
                     gridconfig= "vm.tcLowerLevelGridConfig" 
                     results= "vm.tcLowerLevelList" 
-                    gridcanedit= "vm.tcLowerLevelListCanEdit",
+                    gridcanedit= "vm.gridCanEdit"
                     stategenericname= "vm.tcLowerLevelConfigGenericName"
                     selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerLevelGridContainer]" 
                     lang= "vm.vari[0]"
@@ -323,14 +323,60 @@
 
 
 <!-- General warning model -->
-<div class="modal" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes No warning model -->
+<div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageYesNo}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickNo()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickYes()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Force password Modal -->
+<div class="modal" id="forcePasswordModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].FORCE_PASSWORD_VALIDATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label>{{ vm.vari[0].LOGIN_ID }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" ng-model="vm.userData.loginId" class="form-control" readonly>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{ vm.vari[0].PASSWORD }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="password" ng-model="vm.password" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateUserPassword()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

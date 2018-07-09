@@ -31,8 +31,8 @@ module.exports = {
     'AUTO-PMR-023': require(path+'AUTO-PMR-023.module.js'),
     'AUTO-PMR-024': require(path+'AUTO-PMR-024.module.js'),
     'AUTO-PMR-030': require(path+'AUTO-PMR-030.module.js'),
-    // //The difference between AUTO-PMR-051 and AUTO-PMR-024 is that this one needs to specifically use a supplier with a category that is set to "Active" months.
-    // //TODO: Code a method that verifies the supplier category is set correctly/corrects it, THEN tests this.
+    //The difference between AUTO-PMR-051 and AUTO-PMR-024 is that this one needs to specifically use a supplier with a category that is set to "Active" months.
+    //TODO: Code a method that verifies the supplier category is set correctly/corrects it, THEN tests this.
     'AUTO-PMR-051': require(path+'AUTO-PMR-051.module.js'),
     'AUTO-PMR-060': require(path+'AUTO-PMR-060.module.js'),
     'AUTO-PMR-076': require(path+'AUTO-PMR-076.module.js'),
@@ -60,8 +60,18 @@ module.exports = {
     'AUTO-PMR-162': require(path+'AUTO-PMR-162.module.js'),
     'AUTO-PMR-163': require(path+'AUTO-PMR-163.module.js'),
     'AUTO-PMR-209': require(path+'AUTO-PMR-209.module.js'),
-    'AUTO-PMR-211': require(path+'AUTO-PMR-211.module.js')
-
+    'AUTO-PMR-211': require(path+'AUTO-PMR-211.module.js'),
+    'AUTO-PMR-212': require(path+'AUTO-PMR-212.module.js'),
+    'AUTO-PMR-213': require(path+'AUTO-PMR-213.module.js'),
+    'AUTO-PMR-214': require(path+'AUTO-PMR-214.module.js'),
+    'AUTO-PMR-215': require(path+'AUTO-PMR-215.module.js'),
+    'AUTO-PMR-216': require(path+'AUTO-PMR-216.module.js'),
+    'AUTO-PMR-217': require(path+'AUTO-PMR-217.module.js'),
+    'AUTO-PMR-218': require(path+'AUTO-PMR-218.module.js'),
+    'AUTO-PMR-219': require(path+'AUTO-PMR-219.module.js'),
+    'AUTO-PMR-224': require(path+'AUTO-PMR-224.module.js'),
+    'AUTO-PMR-225': require(path+'AUTO-PMR-225.module.js'),
+    'AUTO-PMR-226': require(path+'AUTO-PMR-226.module.js')
 
     //WIP:
     // 'AUTO-PMR-094': require(path+'AUTO-PMR-094.module.js')

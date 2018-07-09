@@ -87,12 +87,21 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         this.customDataCaptureView[i].canDelete = false;
                         this.customDataCaptureView[i].dataSourceName = 'customElementData';
                         this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                        this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk+'v2';
+                        this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk+'v3';
                         //Convert String to JSON object
                         if (this.customDataCaptureView[i].attributes) {
                             let lData = JSON.parse(this.customDataCaptureView[i].attributes);
                             for (var key in lData) {
                                 this.customDataCaptureView[i][key] = lData[key];
                             }
+                        }
+                        if ( this.customDataCaptureView[i].defaultSelectedOption ) {
+                            this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
+                        }
+                        if(this.customDataCaptureView[i].maxLimitTc){
+                            this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc? this.customDataCaptureView[i].minLimitTc : 0;
+                            this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                         }
                     }
                     this.loadUILayoutFromDB();

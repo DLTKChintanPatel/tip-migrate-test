@@ -2572,6 +2572,10 @@ class DataService {
         return this.doPut( 'deviceApproval/saveSnsetup', params );
     }
 
+    getSnUpperLevelHistory (params) {
+        return this.doPut( 'deviceApproval/snUpperLevelHistory', params  );
+    }
+
     // SFE services
     getSFEWorkOrderList ( params ) {
         return this.doPut( 'sf/getWorkOrderList', params );
@@ -2673,9 +2677,9 @@ class DataService {
     }
 
     getSfeClockState ( params ) {//can grab other loginId clock states, ex: witnesses.
-        if(params){
+        if ( params ) {
             return this.doPut( 'sf/getClockState', params );
-        }else{
+        } else {
             return this.doPut( 'sf/getClockState', {} );
         }
     }
@@ -2800,6 +2804,10 @@ class DataService {
 
     getTraceableBOMLower ( params ) {
         return this.doPut( 'tc/getTraceableBOMLower', params );
+    }
+
+    checkLowerLevelRowInputs(qryParms) {
+        return this.doPut('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
     }
 
     // Opearation Code Maintenance
