@@ -105,14 +105,17 @@
                                 <a tabindex="-1" href="#">Administration</a>
                                 <ul class="dropdown-menu">
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
-                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467  && !vm.userData.menuAccessMap.SFEfrmGOperation828}">
+                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467  && !vm.userData.menuAccessMap.SFEfrmGOperation828 && !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
                                         <a>Code Maintenance</a>
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467}">
                                                 <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGOperation828}">
-                                                    <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">Operation Code</a>
+                                                <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">Operation Code</a>
+                                            </li>
+                                            <li ng-class="{ 'ng-hide': !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
+                                                <a ng-click="vm.setURL('app.specificcriteria.specificcriteriaquery')" href="#">Specific Criteria</a>
                                             </li>
                                             <li>
                                                 <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
@@ -363,13 +366,13 @@
                         </a>
                     </li>
 					
-					<li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
-                        <!-- <a ui-sref="app.deviceapprovals"> -->
+					<!-- <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ui-sref="app.deviceapprovals">
                         <a ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DEVICE_APPROVAL}}</span>
                         </a>
-                    </li>
+                    </li> -->
 
 
                 </ul>

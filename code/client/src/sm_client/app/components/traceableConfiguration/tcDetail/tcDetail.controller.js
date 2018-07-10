@@ -1646,6 +1646,31 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     clickYes(){
+        let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
+        let selectedRowData = this.getSelectedRow();
+        
+        if(this.warningMessageYesNo.includes(this.vari[0].HEAT_CODE)){
+            selectedRowData.validateHeatCode = false;
+        }
+        if(this.warningMessageYesNo.includes(this.vari[0].DATE_CODE)){
+            selectedRowData.validateDateCode = false;
+        }
+        if(this.warningMessageYesNo.includes(this.vari[0].TRACE_CODE)){
+            selectedRowData.validateTraceCode = false;
+        }
+        if(this.warningMessageYesNo.includes(this.vari[0].LOT_CODE)){
+            selectedRowData.validateLotCode = false;
+        }
+        if(this.warningMessageYesNo.includes(this.vari[0].WORK_ORDER)){
+            selectedRowData.validateWorkOrder = false;
+        }
+        if(this.warningMessageYesNo.includes(this.vari[0].SERIAL_NUMBER)){
+            selectedRowData.validateSerialNumber = false;
+        }
+        if(this.warningMessageYesNo.includes(this.vari[0].RECEIVER_NUMBER)){
+            selectedRowData.validateReceiverNumber = false;
+        }
+
         gridSaveEditData( this.tcLowerLevelGridContainer )
     }
 
@@ -1653,25 +1678,25 @@ class TcDetailController extends TraceableConfigurationController {
         let dataGrid = getGridInstance(this.tcLowerLevelGridContainer );
         let selectedRowData = this.getSelectedRow();
         
-        if(this.warningMessageYesNo.includes("Heat")){
+        if(this.warningMessageYesNo.includes(this.vari[0].HEAT_CODE)){
             selectedRowData.heatCode = ""
         }
-        if(this.warningMessageYesNo.includes("Date")){
+        if(this.warningMessageYesNo.includes(this.vari[0].DATE_CODE)){
             selectedRowData.dateCode = ""
         }
-        if(this.warningMessageYesNo.includes("Trace")){
+        if(this.warningMessageYesNo.includes(this.vari[0].TRACE_CODE)){
             selectedRowData.traceCode = ""
         }
-        if(this.warningMessageYesNo.includes("Lot")){
+        if(this.warningMessageYesNo.includes(this.vari[0].LOT_CODE)){
             selectedRowData.lotCode = ""
         }
-        if(this.warningMessageYesNo.includes("Work")){
+        if(this.warningMessageYesNo.includes(this.vari[0].WORK_ORDER)){
             selectedRowData.workOrder = ""
         }
-        if(this.warningMessageYesNo.includes("Part")){
+        if(this.warningMessageYesNo.includes(this.vari[0].PART_NUMBER)){
             selectedRowData.llPartNumber = ""
         }
-        if(this.warningMessageYesNo.includes("Receiver")){
+        if(this.warningMessageYesNo.includes(this.vari[0].RECEIVER_NUMBER)){
             selectedRowData.receiverNumber = ""
         }
 
