@@ -1,14 +1,15 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../grid/grid.controller';
+import TraceableConfigurationController from '../traceableConfiguration.controller';
+import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
-class DeviceApprovalController extends ComponentController {
-    constructor ( dataService, deviceapprovalservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( 'deviceApproval', dataService, $state, $q, $scope );
+class DeviceApprovalController extends TraceableConfigurationController {
+        constructor ( deviceapprovalservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+        super( 'deviceApproval', dataService, traceableconfigurationdomain, deviceapprovalservice, $state, $stateParams, $q, $scope, $timeout, $location );
         this.deviceapprovalservice = deviceapprovalservice;
+        this.traceableconfigurationdomain = traceableconfigurationdomain;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.$scope = $scope;
@@ -19,7 +20,9 @@ class DeviceApprovalController extends ComponentController {
         this.isCheckClosedNonAcceptedDispoNC = true;
         this.preventMessageDeviceAppr = ""
         this.snSetupObj = null
-
+        this.deviceApprHistGridContainer = "deviceApprHistGridContainer"
+        this.deviceApprHistGridData = []
+    
         this.setWarningVisitedFlags();
 
         if ( !this.vari ) {
@@ -87,14 +90,14 @@ class DeviceApprovalController extends ComponentController {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit, 
-            orderNum: this.workOrder,
-            partNumber: this.ulPartNumber,     
-            serialNumber: this.ulSerialNumber,
-            dateCode: this.ulDateCode,
-            heatCode: this.ulHeatCode,
-            lotCode: this.ulLotCode,
+            orderNum: this.traceableconfigurationdomain.snUpperLevel.workOrder,
+            partNumber: this.traceableconfigurationdomain.snUpperLevel.ulPartNumber,     
+            serialNumber: this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber,
+            dateCode: this.traceableconfigurationdomain.snUpperLevel.ulDateCode,
+            heatCode: this.traceableconfigurationdomain.snUpperLevel.ulHeatCode,
+            lotCode: this.traceableconfigurationdomain.snUpperLevel.ulLotCode,
             // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode, 
-            traceCode: this.ulTraceCode,
+            traceCode: this.traceableconfigurationdomain.snUpperLevel.ulTraceCode,
             checkException: true,
             useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly,
             // isSerialised : this.tcdata.isSerialized          
@@ -142,6 +145,10 @@ class DeviceApprovalController extends ComponentController {
                 this.approveDeviceHistoryButtonDisabled = true;     
             }
         });
+    }
+
+    onclickDone(){
+        this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
     }
 
     onclickClear(){
@@ -299,6 +306,48 @@ class DeviceApprovalController extends ComponentController {
     itemMasterClickOk(){
         this.warningClickNo();
     }
+
+    getDeviceApprHistGridConfig () {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.deviceapprovalservice.getDeviceApprHistGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        // gridConfig['editing'] = {
+        //     mode: 'row'
+        // }
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.height = 400;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        // gridConfig.stateStoring = initGridStateStoring( self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
+        // gridConfig['onToolbarPreparing'] = (e) => {
+        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
+        // }
+        return gridConfig;
+    }
+
+    openDeviceApprHistoryModal(){
+        let params ={
+            ulsn: 1071,
+            businessUnit: this.userData.businessUnit
+        }
+        this.deviceapprovalservice.getSnUpperLevelHistory(params).then(data =>{
+            if(data.message){
+                this.warningMessageDeviceAppr = data.message;
+                angular.element("#warningModalDeviceAppr").modal('show');
+            }
+            else{
+                angular.element("#upperLevelHistoryModal").modal('show')
+                this.deviceApprHistGridConfig = this.getDeviceApprHistGridConfig();
+                this.deviceApprHistGridData = data.snUpperLevelHistList;
+            }
+        })
+    }
+
 
 }
 

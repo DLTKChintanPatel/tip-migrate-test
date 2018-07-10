@@ -8,6 +8,7 @@ import './auditscheduling/auditscheduling'
 import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
 import './codeMaintenance/operationCode/operationCode'
+import './codeMaintenance/specificInstruction/specificInstruction'
 import './auditAdministration/auditAdministration'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
@@ -16,7 +17,7 @@ import './processMonthlyResults/processMonthlyResults'
 import './supplierMaster/supplierMaster'
 import './shopFloorExecution/shopFloorExecution'
 import './supplierManagement/supplierManagement'
-import './deviceApproval/deviceApproval'
+// import './deviceApproval/deviceApproval'
 import './woList/dataManager/dataManager'
 import './woList/chartWizard/chartWizard'
 import './ipInspect/ipInspect'
@@ -34,6 +35,7 @@ export default angular.module('app.components', [
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
+    'app.specificinstruction',
     'woList',
     'transfer',
     "app.suppliercategory",
@@ -53,7 +55,7 @@ export default angular.module('app.components', [
     'app.documentviewer',
     'app.masterdata',
     'app.traceableconfiguration',
-    'app.deviceapproval',
+    // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
      error.name,
      'angularjs-dropdown-multiselect'
