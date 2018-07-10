@@ -1,6 +1,9 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class LowerLevelRowValidationResponseDTO extends BaseDTO {
 
@@ -10,6 +13,11 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
     String traceByLotCode;
     String traceByHeatCode;
     String partDesc;
+    String invalidFieldMessage;
+    String notFoundFieldMessage;
+    String notValidSnPnCombination;
+    Integer id;
+    
 
     public boolean isIsValid() {
         return isValid;
@@ -56,4 +64,39 @@ public class LowerLevelRowValidationResponseDTO extends BaseDTO {
     public void setPartDesc(String partDesc) {
         this.partDesc = partDesc;
     }
+
+    public String getInvalidFieldMessage() {
+        return invalidFieldMessage;
+    }
+
+    public void setInvalidFieldMessage(String invalidFieldMessage) {
+        this.invalidFieldMessage = invalidFieldMessage;
+    }
+
+    public String getNotFoundFieldMessage() {
+        return notFoundFieldMessage;
+    }
+
+    public void setNotFoundFieldMessage(String notFoundFieldMessage) {
+        this.notFoundFieldMessage = notFoundFieldMessage;
+    }
+
+    public String getNotValidSnPnCombination() {
+        return notValidSnPnCombination;
+    }
+
+    public void setNotValidSnPnCombination(String notValidSnPnCombination) {
+        this.notValidSnPnCombination = notValidSnPnCombination;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+    
+    
+    
 }

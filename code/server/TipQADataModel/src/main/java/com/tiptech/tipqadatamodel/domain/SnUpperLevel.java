@@ -23,8 +23,8 @@ public class SnUpperLevel  implements java.io.Serializable {
      private String ulOperation;
      private String RStatus;
      private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String ulPartRev;
      private String businessUnit;

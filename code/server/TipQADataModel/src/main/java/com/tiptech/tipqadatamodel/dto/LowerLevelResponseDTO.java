@@ -110,6 +110,11 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private List<String> dateCodeList;
     private List<String> heatCodeList;
     
+    // flags    
+    private boolean isDeleted;
+    private boolean isModified;
+    private boolean isInserted;
+    
     public LowerLevelResponseDTO(Object[] queryResult) {
         this.llUlsn = queryResult[0]!=null ? ((BigDecimal) queryResult[0]).longValue() : 0L;
         this.llSerialNumber = (String) queryResult[1];
@@ -191,6 +196,9 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.operationCode = (String)queryResult[77];
         this.stepOrder = queryResult[78]!=null ?((BigDecimal)queryResult[78]).longValue() : null;
         this.stepOrderSub = queryResult[79]!=null ?((BigDecimal)queryResult[79]).longValue() : null;
+        this.isDeleted = false;
+        this.isModified = false;
+        this.isInserted = false;
     }
 
     public long getSnLowerLevelPk() {
@@ -864,5 +872,31 @@ public class LowerLevelResponseDTO extends BaseDTO {
     public void setHeatCodeList ( List<String> heatCodeList ) {
         this.heatCodeList = heatCodeList;
     }
+
+    public boolean isIsDeleted() {
+        return isDeleted;
+    }
+
+    public void setIsDeleted(boolean isDeleted) {
+        this.isDeleted = isDeleted;
+    }
+
+    public boolean isIsModified() {
+        return isModified;
+    }
+
+    public void setIsModified(boolean isModified) {
+        this.isModified = isModified;
+    }
+
+    public boolean isIsInserted() {
+        return isInserted;
+    }
+
+    public void setIsInserted(boolean isInserted) {
+        this.isInserted = isInserted;
+    }
+    
+    
     
 }

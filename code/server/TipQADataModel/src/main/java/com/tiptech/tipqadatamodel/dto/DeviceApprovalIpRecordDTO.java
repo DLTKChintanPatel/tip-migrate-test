@@ -21,6 +21,10 @@ public class DeviceApprovalIpRecordDTO {
     private Long stepOrder;
     private Long stepOrderSub;
     private String mrpStatus;
+    private String serialNumber;
+    private String lotCode;
+    private String dateCode;
+    private String heatCode;
 
     public long getIpsn() {
         return ipsn;
@@ -97,5 +101,39 @@ public class DeviceApprovalIpRecordDTO {
     public void setMrpStatus(String mrpStatus) {
         this.mrpStatus = mrpStatus;
     }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
+
+    public String getLotCode() {
+        return lotCode;
+    }
+
+    public void setLotCode(String lotCode) {
+        this.lotCode = lotCode;
+    }
+
+    public String getDateCode() {
+        return dateCode;
+    }
+
+    public void setDateCode(String dateCode) {
+        this.dateCode = dateCode;
+    }
+
+    public String getHeatCode() {
+        return heatCode;
+    }
+
+    public void setHeatCode(String heatCode) {
+        this.heatCode = heatCode;
+    }
+    
+    
     
 }
