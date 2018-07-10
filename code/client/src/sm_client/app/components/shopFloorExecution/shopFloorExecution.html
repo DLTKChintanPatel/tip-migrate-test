@@ -67,10 +67,10 @@
 
             <div class="col-sm-3">
                 <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
-                    <i class="glyphicon glyphicon-search noMargin"></i>
+                    <i class="fa fa-ellipsis-v noMargin"></i>
                 </button>
 <!--            <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
-                    <i class="glyphicon glyphicon-search noMargin"></i>
+                    <i class="fa fa-ellipsis-v noMargin"></i>
                 </button> -->
             </div>
 
@@ -324,7 +324,7 @@
                     </div>
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
-                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -456,7 +456,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{vm.vari[0].NC_NUMBER}}</label>
-                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
                     </div>
                 </div>
             </div>
@@ -514,7 +514,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 has-feedback">
                             <label>{{vm.vari[0].NC_NUMBER}}</label>
-                            <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                            <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
                         </div>
                     </div>
                 </div>
