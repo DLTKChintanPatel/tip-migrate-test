@@ -1,0 +1,118 @@
+<div role="tabpanel" class="tab-pane active">
+    <div class="white-bk" id="panelTest">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-sm-12 form-group has-feedback">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control input" list="workOrderMRUList" ng-model="vm.header.workOrder" />
+                        <datalist id="workOrderMRUList">
+                            <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
+                        </datalist>
+                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px);top: 45%;"
+                            ng-click="vm.openWorkOrderFindForm()"></span>
+                    </div>
+                    <div class="col-sm-12 form-group has-feedback">
+                        <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <input type="text" class="form-control input" list="routeCodeMRUList" ng-model="vm.header.routeCode" />
+                        <datalist id="routeCodeMRUList">
+                            <option ng-repeat="routeCodeMRUData in vm.routeCodeMRUValues" value="{{routeCodeMRUData}}"></option>
+                        </datalist>
+                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); top: 45%;"
+                            ng-click="vm.openRouteCodeFindForm()"></span>
+                    </div>
+                    <div class="col-sm-12 form-group has-feedback">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control input" list="partNumberMRUList" ng-model="vm.header.partNumber" />
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
+                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); top: 45%;"
+                            ng-click="vm.openPartNumberFindForm()"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4 col-xs-12">
+                <div class="row" style="margin-left: 5px;">
+                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.clear()">
+                        <i class="glyphicon glyphicon-erase "></i>
+                    </button>
+                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.refresh()">
+                        <i class="glyphicon glyphicon-refresh "></i>
+                    </button>
+                </div>
+                <div class="row" style="margin-top: 10px; margin-bottom: 10px;">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <div>
+                            <input type="text" class="input" ng-model="vm.header.routingNumber" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="margin-left: 5px;">
+                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.putSomethingHere()">
+                        <i class="glyphicon glyphicon-tasks "></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="Header-drawable-wrapper">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="sfeWorkInstructionQuery" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <a id="sfe_workinstruction_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.query"
+                            aria-controls="tab_disposition" role="tab">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                    </li>
+                    <li id="sfeWorkInstructionList" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <a id="sfe_workinstruction_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.list"
+                            aria-controls="tab_disposition" role="tab">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                    </li>
+                    <li id="sfeWorkInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel"
+                            ui-sref="app.shopfloorexecution.sfeworkinstruction.operationsteprelation" aria-controls="tab_disposition"
+                            role="tab">
+                            {{vm.vari[0].OPERATION_STEP_RELATION}}
+                        </a>
+                    </li>
+                    <li id="sfeWorkInstructionSpecificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
+                            ui-sref="app.shopfloorexecution.sfeworkinstruction.specificinstructions" aria-controls="tab_disposition"
+                            role="tab">
+                            {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                        </a>
+                    </li>
+                    <li id="sfeWorkInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
+                        <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel"
+                            ui-sref="app.shopfloorexecution.sfeworkinstruction.ipspecificcriteria" aria-controls="tab_disposition"
+                            role="tab">
+                            {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="white-bk" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipworkorderfindform lang="vm.vari[0]" pageScope="vm"></tipworkorderfindform>
+<tiproutecodefindform lang="vm.vari[0]" pageScope="vm"></tiproutecodefindform>

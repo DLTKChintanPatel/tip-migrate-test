@@ -20,7 +20,7 @@
                         <div class="col-sm-5" align="right"><label for="loginId">{{vm.vari[0].USERNAME}}</label></div>
                         <div class="col-sm-7">
                             <input type="text" id="loginId" ng-model="vm.loginId" readonly />
-                            <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.loginId, vm.vari[0].USERNAME, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                            <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.loginId, vm.vari[0].USERNAME, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                         </div>
                         <div class="col-sm-5" align="right"><label for="passWord">{{vm.vari[0].OLD_PASSWORD}}</label></div>
                         <div class="col-sm-7"><input type="password" id="passWord" ng-model="vm.password" /></div>

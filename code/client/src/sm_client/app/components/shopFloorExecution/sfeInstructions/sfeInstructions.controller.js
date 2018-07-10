@@ -89,6 +89,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             let request = {
                 operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 partNumber: this.domain.selectedWorkOrderData.partNumber,
+                partRevision: this.domain.selectedWorkOrderData.partRevision,
                 workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
                 stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,

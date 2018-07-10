@@ -35,6 +35,7 @@ export default angular.module('app.components', [
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
+    'app.specificinstruction',
     'woList',
     'transfer',
     "app.suppliercategory",
