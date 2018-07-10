@@ -7,28 +7,28 @@ import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Disjunction;
-import org.hibernate.criterion.ProjectionList;
-import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
-import org.hibernate.criterion.Subqueries;
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,6 +39,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "OperationDAO")
 @Transactional
 public class OperationDAO extends BaseDAO {
+    
+    @Autowired
+    CustomElementDAO customElementDao;
 
     public GOperation getOperation(String operationCode, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -217,6 +220,31 @@ public class OperationDAO extends BaseDAO {
             //set any null extension parameters to default values
             if(isNullorEmpty(gOp.getReqSfeWitness())){
                 gOp.setReqSfeWitness("N");
+            }
+        }
+        List<Long> operationPkList = operations.stream().map(GOperation::getGOperationPk).collect(Collectors.toList());
+        List<GUiCustomRecords> customRecords = new ArrayList<>();
+        if(!operationPkList.isEmpty()){
+            customRecords = customElementDao.getCustomRecordsByList(operationPkList);
+        }
+//        List<GOperation> respOperations = new ArrayList<>();
+        for(GOperation gOperation : operations){
+            for(GUiCustomRecords customRecord : customRecords){
+                if(customRecord.getModuleFk() == gOperation.getGOperationPk() && "T".equals(customRecord.getEnableCustomDataCapture())){
+                    gOperation.setCustomDataCaptureEnabled("T");
+                } 
+            }
+            if(StringHelper.isNullorEmpty(gOperation.getCustomDataCaptureEnabled())) {
+                gOperation.setCustomDataCaptureEnabled("F");
+            }
+        }
+        
+        if(!isNullorEmpty(request.getCustomDataCaptureEnabled())){//remove any that do not have the right custom data capture status
+            for(Iterator<GOperation> iterator = operations.iterator(); iterator.hasNext(); ){            
+                GOperation currentGOp = iterator.next();
+                if(!currentGOp.getCustomDataCaptureEnabled().equals(request.getCustomDataCaptureEnabled())){
+                    iterator.remove();
+                }
             }
         }
         
