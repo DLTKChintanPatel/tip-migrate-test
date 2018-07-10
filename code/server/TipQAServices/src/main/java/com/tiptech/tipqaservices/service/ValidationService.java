@@ -1632,41 +1632,41 @@ public class ValidationService {
                 }
             }
             
-//            if(!(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))){
-//                if(snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")){
-//                    isSerialNumberValid = true;
-//                }
-//                else{
-//                    if(!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()){
-//                        isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
-//                        if(!isSerialNumberValid){
-//                            if(snSetup.getUseSnFromRi().equals("T")){
-//                                Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
-//                                if(riRecords != null && riRecords.size() > 0) {
-//                                    isSerialNumberValid = true;
-//                                }
-//                                else{
-//                                    isSerialNumberValid = false;
-//                                }   
-//                            }
-//                        }
-//                    }
-//                    else{
-//                        isSerialNumberValid = false;
-//                    }
-//                    if(!isSerialNumberValid){
-//                        if(ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))){
-//                            setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
-//                        }
-//                        else{
-//                            setValueinInvalidAndNotFoundFieldHashMaps("SN", notFoundFieldResultMap, requestDTO.getId());
-//                        }
-//                        if(!isNull(serialNumber) && !serialNumber.isEmpty()){
-//                            notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
-//                        }
-//                    }
-//                }
-//            }
+            if(!(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))){
+                if(snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")){
+                    isSerialNumberValid = true;
+                }
+                else{
+                    if(!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()){
+                        isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
+                        if(!isSerialNumberValid){
+                            if(snSetup.getUseSnFromRi().equals("T")){
+                                Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
+                                if(riRecords != null && riRecords.size() > 0) {
+                                    isSerialNumberValid = true;
+                                }
+                                else{
+                                    isSerialNumberValid = false;
+                                }   
+                            }
+                        }
+                    }
+                    else{
+                        isSerialNumberValid = false;
+                    }
+                    if(!isSerialNumberValid){
+                        if(ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))){
+                            setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
+                        }
+                        else{
+                            setValueinInvalidAndNotFoundFieldHashMaps("SN", notFoundFieldResultMap, requestDTO.getId());
+                        }
+                        if(!isNull(serialNumber) && !serialNumber.isEmpty()){
+                            notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
+                        }
+                    }
+                }
+            }
             
             
 //            if (serialNumber != null && !serialNumber.isEmpty()) {

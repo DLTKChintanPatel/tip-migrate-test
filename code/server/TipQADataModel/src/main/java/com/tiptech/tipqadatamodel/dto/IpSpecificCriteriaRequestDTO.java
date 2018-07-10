@@ -11,7 +11,7 @@ import java.util.Date;
  *
  * @author Dhaivat
  */
-public class IpSpecificCriteriaRequestDTO {
+public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     private String critCode;
     private String operationCode;
     private String skillLevel;
@@ -33,7 +33,8 @@ public class IpSpecificCriteriaRequestDTO {
     private Date dateApprovedTo;
     private Date dateCompletedFrom;
     private Date dateCompletedTo;
-    private String businessUnit;
+    private String processCode;
+    private String activeDeactive;
 
     public String getCritCode() {
         return critCode;
@@ -205,12 +206,20 @@ public class IpSpecificCriteriaRequestDTO {
         this.dateCompletedTo = dateCompletedTo;
     }
 
-    public String getBusinessUnit() {
-        return businessUnit;
+    public String getProcessCode() {
+        return processCode;
     }
 
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getActiveDeactive() {
+        return activeDeactive;
+    }
+
+    public void setActiveDeactive(String activeDeactive) {
+        this.activeDeactive = activeDeactive;
     }
     
     

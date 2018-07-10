@@ -2541,3 +2541,7 @@ CLOCK_ON_WITNESS_OPTIONAL = Would you like to record time while witnessing?
 THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID = The Following combinations of SN/PN are invalid:
 DETAILS = Details
 MASTER_DATA = Master Data
+SPECIFIC_CRIT_CODE = Criteria Code
+REFERENCE_LOCATION = Reference Location
+REVISION_REQUIRED = Revision Required
+CRITERIA_APPROVAL = Criteria Approval
