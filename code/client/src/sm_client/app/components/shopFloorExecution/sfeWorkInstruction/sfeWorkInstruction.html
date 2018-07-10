@@ -1,54 +1,59 @@
 <div role="tabpanel" class="tab-pane active">
     <div class="white-bk" id="panelTest">
-        <div class="col-md-6 col-sm-8 col-xs-12">
-            <div class="row">
-                <div class="form-group col-sm-12 col-xs-12">
-                    <label>{{vm.vari[0].WORK_ORDER}}</label>
-                    <div class="row">
-                        <input type="text" class="form-control input-sm " list="workOrderMRUList" ng-model="vm.header.workOrder" />
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="row">
+                    <div class="col-sm-12 form-group has-feedback">
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
+                        <input type="text" class="form-control input" list="workOrderMRUList" ng-model="vm.header.workOrder" />
                         <datalist id="workOrderMRUList">
                             <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                         </datalist>
-                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 65px)" ng-click="vm.openWorkOrderFindForm()"></span>
+                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px);top: 45%;"
+                            ng-click="vm.openWorkOrderFindForm()"></span>
                     </div>
-                </div>
-                <div class="form-group col-sm-12 col-xs-12">
-                    <label>{{vm.vari[0].ROUTE_CODE}}</label>
-                    <div class="row">
-                        <input type="text" class="form-control input-sm " list="routeCodeMRUList" ng-model="vm.header.routeCode" />
+                    <div class="col-sm-12 form-group has-feedback">
+                        <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <input type="text" class="form-control input" list="routeCodeMRUList" ng-model="vm.header.routeCode" />
                         <datalist id="routeCodeMRUList">
                             <option ng-repeat="routeCodeMRUData in vm.routeCodeMRUValues" value="{{routeCodeMRUData}}"></option>
                         </datalist>
-                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 65px)" ng-click="vm.openRouteCodeFindForm()"></span>
+                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); top: 45%;"
+                            ng-click="vm.openRouteCodeFindForm()"></span>
                     </div>
-                </div>
-                <div class="form-group col-sm-12 col-xs-12">
-                    <label>{{vm.vari[0].PART_NUMBER}}</label>
-                    <div class="row">
-                        <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.header.partNumber" />
+                    <div class="col-sm-12 form-group has-feedback">
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control input" list="partNumberMRUList" ng-model="vm.header.partNumber" />
                         <datalist id="partNumberMRUList">
                             <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
-                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 65px)" ng-click="vm.openPartNumberFindForm()"></span>
+                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); top: 45%;"
+                            ng-click="vm.openPartNumberFindForm()"></span>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-6 col-sm-4 col-xs-12">
-            <div class="row">
-                <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.clear()"><i class="glyphicon glyphicon-erase noMargin"></i></button>
-                <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.refresh()"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
-            </div>
-            <div class="row">
-                <div class="col-sm-12 col-xs-12">
-                    <label>{{vm.vari[0].ROUTE_CODE}}</label>
-                    <div>
-                        <input type="text" class="input-sm" ng-model="vm.header.routingNumber"/>
+            <div class="col-sm-4 col-xs-12">
+                <div class="row" style="margin-left: 5px;">
+                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.clear()">
+                        <i class="glyphicon glyphicon-erase "></i>
+                    </button>
+                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.refresh()">
+                        <i class="glyphicon glyphicon-refresh "></i>
+                    </button>
+                </div>
+                <div class="row" style="margin-top: 10px; margin-bottom: 10px;">
+                    <div class="col-sm-12">
+                        <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <div>
+                            <input type="text" class="input" ng-model="vm.header.routingNumber" />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.putSomethingHere()"><i class="glyphicon glyphicon-tasks noMargin"></i></button>
+                <div class="row" style="margin-left: 5px;">
+                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.putSomethingHere()">
+                        <i class="glyphicon glyphicon-tasks "></i>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
