@@ -2,6 +2,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -25,6 +26,7 @@ import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
@@ -63,7 +65,12 @@ public class OperationCodeService {
     
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request){
         OperationCodeQueryResponseDTO response = null;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<String>();
+        if(request.getAllowQueryLbuCodeMaint() != null){
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response = operationDAO.getOperationCodeQueryResult(request, businessUnits);
         return response;
     }
