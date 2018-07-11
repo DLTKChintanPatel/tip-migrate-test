@@ -8,7 +8,7 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" ng-click="">{{vm.vari[0].FULL_VIEW}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].MANAGE_INDENTURE}}</button>
@@ -42,10 +42,10 @@
                 </button>
             </div>
         </div>
-        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
+        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
             <li ng-repeat="item in vm.tcdomain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
         </ul>    
-        <div style="display: -webkit-inline-box;">
+        <div style="display: -webkit-inline-box;" ng-if="!vm.massDataEntry">
             <div class='row' style="width: 92%">
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
@@ -175,7 +175,7 @@
             </div>
         </div>
 
-        <div class="row">
+        <div class="row" ng-if="!vm.massDataEntry">
             <div class="slimAttachmentBar col-md-4 col-sm-12">
                 <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">
                     <span>
@@ -197,7 +197,7 @@
                 </div>
             </div>
         </div>
-        <div class='row'>
+        <div class='row' ng-if="!vm.massDataEntry">
             <div class='col-md-4 col-sm-6 col-xs-12'>  
                 <div>
                     <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub"/>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}
@@ -219,58 +219,95 @@
                 </div>
             </div>
         </div>
+        <div ng-if="vm.massDataEntry">
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.upperLevelFilterElements" style="padding: 10px;">
+                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.upperLevelFilterElements">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class='row'>   
+                <div class='pull-right'>
+                    <div class='col-md-2 col-sm-6 col-xs-12'>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.filterChange()">{{vm.vari[0].QUERY}}</button>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.lowerLevelEntryElements" style="padding: 10px;">
+                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.lowerLevelEntryElements">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="row" style="position:relative;">
-            <!--div class="col-sm-4">
+            <div class="col-sm-4">
                 <div>
                     <label for="user_title">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 </div>
                 <div>
                     <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()"/>
                 </div>
-            </div -->
-            <div class="col-sm-12">
+            </div>
+            <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
+                    </div>
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
+                    </div>
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
+                    </div>
                     <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()">{{vm.vari[0].APPLY}}</button>
-                        </div>
-                        <div class="pull-right">
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
-                                <span class="glyphicon glyphicon-step-backward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
-                                <span class="glyphicon glyphicon-backward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
-                                <span class="glyphicon glyphicon-forward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
-                                <span class="glyphicon glyphicon-step-forward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T'"  ng-click="vm.clickAddLower()">
-                                <span class="glyphicon glyphicon-plus"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T'"  ng-click="vm.clickDeleteLower()">
-                                <span class="glyphicon glyphicon-minus"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
-                                <span class="glyphicon glyphicon-remove"></span>
-                            </button>
-                        </div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()">{{vm.vari[0].APPLY}}</button>
+                    </div>
+                    <div class="pull-right">
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                            <span class="glyphicon glyphicon-step-backward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
+                            <span class="glyphicon glyphicon-backward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
+                            <span class="glyphicon glyphicon-forward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
+                            <span class="glyphicon glyphicon-step-forward "></span>
+                        </button>
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T'"  ng-click="vm.clickAddLower()">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </button>
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T'"  ng-click="vm.clickDeleteLower()">
+                            <span class="glyphicon glyphicon-minus"></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                            <span class="glyphicon glyphicon-ok"></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                            <span class="glyphicon glyphicon-remove"></span>
+                        </button>
+                    </div>
             </div>
         </div>
         <br/>
@@ -396,3 +433,19 @@
         </div>
     </div>
 </div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessageTcMassDataEntry" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

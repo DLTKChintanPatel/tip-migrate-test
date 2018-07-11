@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import tcDetailComponent from './tcDetail.component';
 import tcDetailService from './tcDetail.svc';
+import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 
 let tcDetail = angular.module( 'tcDetail', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'zoommemoform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

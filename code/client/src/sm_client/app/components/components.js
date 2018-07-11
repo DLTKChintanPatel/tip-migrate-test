@@ -8,7 +8,8 @@ import './auditscheduling/auditscheduling'
 import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
 import './codeMaintenance/operationCode/operationCode'
-import './codeMaintenance/specificCriteria/specificCriteria'
+import './codeMaintenance/specificInstruction/specificInstruction' 
+//import './codeMaintenance/specificCriteria/specificCriteria'
 import './auditAdministration/auditAdministration'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
@@ -25,6 +26,7 @@ import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance'
 import './documentViewer/documentViewer'
 import './traceableConfiguration/traceableConfiguration'
 import './masterData/masterData'
+import './operationToCommonRelation/operationToCommonRelation'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -35,7 +37,7 @@ export default angular.module('app.components', [
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
-    // 'app.specificinstruction',
+    'app.specificinstruction',
     'woList',
     'transfer',
     "app.suppliercategory",
@@ -58,6 +60,7 @@ export default angular.module('app.components', [
     'app.traceableconfiguration',
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
+    'app.operationtocommonrelation',
      error.name,
      'angularjs-dropdown-multiselect'
     ])
