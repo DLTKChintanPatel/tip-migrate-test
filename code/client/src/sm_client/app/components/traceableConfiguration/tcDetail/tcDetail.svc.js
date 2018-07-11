@@ -6,7 +6,11 @@ class tcDetailService {
         this.dataService = dataService;
     }
 
-    getSnSetup() {
+    filterTraceableConfiguration ( params ) {
+        return this.dataService.filterTraceableConfiguration( params ).then( result => result.data );
+    }
+
+    getSnSetup () {
         return this.dataService.getSnSetup().then(result => result.data);                    
     }
 
@@ -61,9 +65,17 @@ class tcDetailService {
         return this.dataService.validateLowerLevel(qryParms).then(result => result.data);
     }
 
-    getLowerLevelGridColumns ( lang, userCanEdit, domain ) {
+    getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
+        let massDataEntryActivation = isMassDataEntry? true : false;
         let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'ulSerialNumber',
+                "allowEditing": false,
+                "visible":      massDataEntryActivation,
+                "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER  //MDA
+            },
             {
                 "alignment":    'center',
                 "dataField":    'llSerialNumber',
@@ -84,12 +96,14 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'partDesc',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.DESCRIPTION
             },
             {
                 "alignment":    'center',
                 "dataField":    'partCriticality',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.PART_CRITICALITY_CODE
             },
             {
@@ -109,18 +123,29 @@ class tcDetailService {
                 "dataField":    'allowRevDifference',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowEditRevDiffInConfig == 'T',
                 "caption":      lang.ALLOW_REVISION_DIFFERENCE,
-                "visible":      domain.snSetup.activateRevDeffCheck == 'T'
+                "visible":      domain.snSetup.activateRevDeffCheck == 'T',
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.allowRevDifference == 'T' || data.allowRevDifference == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'drawingRev',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.LOWER_LEVEL_DRAWING_REVISION
             },
             {
                 "alignment":    'center',
                 "dataField":    'drawingNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.LOWER_LEVEL_DRAWING_NUMBER
             },
             {
@@ -133,6 +158,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'llOrder',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.DISPLAY_ORDER
             },
             {
@@ -145,19 +171,21 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'llQtyType',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
-                "caption":      lang.QUANTITY
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.QUANTITY_TYPE
             },
             {
                 "alignment":    'center',
                 "dataField":    'totalQuantity',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.TOTAL_QUANTITY
             },
             {
                 "alignment":    'center',
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang.LOT_CODE,
+                "caption":      !massDataEntryActivation? lang.LOT_CODE : lang.LOWER_LEVEL_LOT_CODE,
                 "lookup": {
                     dataSource: null,
                     allowClearing: true
@@ -167,7 +195,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang.DATE_CODE,
+                "caption":      !massDataEntryActivation? lang.DATE_CODE : lang.LOWER_LEVEL_DATE_CODE,
                 "lookup": {
                     dataSource: null,
                     allowClearing: true
@@ -177,13 +205,13 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'receiverNumber',
                 "allowEditing": userCanEdit,
-                "caption":      lang.RECEIVER_NUMBER
+                "caption":      !massDataEntryActivation? lang.RECEIVER_NUMBER : lang.LOWER_LEVEL_RECEIVER_NUMBER,
             },
             {
                 "alignment":    'center',
                 "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang.HEAT_CODE,
+                "caption":      !massDataEntryActivation? lang.HEAT_CODE : lang.LOWER_LEVEL_HEAT_CODE,
                 "lookup": {
                     dataSource: null,
                     allowClearing: true
@@ -193,7 +221,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'traceCode',
                 "allowEditing": userCanEdit,
-                "caption":      lang.TRACE_CODE
+                "caption":      !massDataEntryActivation? lang.TRACE_CODE : lang.LOWER_LEVEL_TRACE_CODE,
             },
             {
                 "alignment":    'center',
@@ -205,61 +233,166 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'traceBySerialNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_SERIAL_NUMBER
+                "caption":      lang.TRACE_BY_SERIAL_NUMBER,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByLotCode',
+                "dataType":     'boolean',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_LOT_CODE
+                "caption":      lang.TRACE_BY_LOT_CODE,
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByLotCode == 'T' || data.traceByLotCode == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByDateCode',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_DATE_CODE
+                "caption":      lang.TRACE_BY_DATE_CODE,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByDateCode == 'T' || data.traceByDateCode == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByReceiverNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_RECEIVER_NUMBER
+                "caption":      lang.TRACE_BY_RECEIVER_NUMBER,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByHeatCode',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_HEAT_CODE
+                "caption":      lang.TRACE_BY_HEAT_CODE,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByHeatCode == 'T' || data.traceByHeatCode == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByTraceCode',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_TRACE_CODE
+                "caption":      lang.TRACE_BY_TRACE_CODE,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByTraceCode == 'T' || data.traceByTraceCode == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByWorkOrder',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_WORK_ORDER
+                "caption":      lang.TRACE_BY_WORK_ORDER,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByUid',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeTraceMethod == 'T',
-                "caption":      lang.TRACE_BY_UID
+                "caption":      lang.TRACE_BY_UID,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByUid == 'T' || data.traceByUid == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'traceByShelfLife',
                 "allowEditing": false,
-                "caption":      lang.TRACE_BY_SHELF_LIFE
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.TRACE_BY_SHELF_LIFE,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llUlsn',
+                "allowEditing": false,
+                "visible":      massDataEntryActivation,
+                "caption":      lang.LL_ULSN    //MDA
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llsn',
+                "allowEditing": false,
+                "visible":      massDataEntryActivation,
+                "caption":      lang.LLSN       //MDA
             },
             {
                 "alignment":    'center',
                 "dataField":    'softwareRequired',
                 "allowEditing": false,
-                "caption":      lang.SOFTWARE_REQUIRED
+                "caption":      lang.SOFTWARE_REQUIRED,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.softwareRequired == 'T' || data.softwareRequired == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
@@ -289,43 +422,59 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'llComponentFindNumber',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.COMPONENT_FIND_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentLnNumber',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.COMPONENT_LINE_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentType',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.COMPONENT_TYPE
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentRelease',
                 "allowEditing": false,
-                "caption":      lang.COMPONENT_RELEASED
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.COMPONENT_RELEASED,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.llComponentRelease == 'T' || data.llComponentRelease == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'llComponentReleaseDate',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.COMPONENT_RELEASE_DATE
             },
             {
                 "alignment":    'center',
                 "dataField":    'llComponentBomConfigId',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.BOM_CONFIGURATION_ID
             },
             {
                 "alignment":    'center',
                 "dataField":    'llMakeBuy',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.MAKE_OR_BUY
             },
             {
@@ -333,6 +482,7 @@ class tcDetailService {
                 "dataType":     "date",
                 "dataField":    'llEffectStartDate',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.COMPONENT_EFFECTIVE_START_DATE
             },
             {
@@ -340,91 +490,142 @@ class tcDetailService {
                 "dataType":     "date",
                 "dataField":    'llEffectEndDate',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.COMPONENT_EFFECTIVE_END_DATE
             },
             {
                 "alignment":    'center',
                 "dataField":    'storedUid',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.STORED_UID
             },
             {
                 "alignment":    'center',
                 "dataField":    'concatenatedUid',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.CONCATENATED_UID
             },
             {
                 "alignment":    'center',
                 "dataField":    'lifeCycleDuration',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.LIFE_CYCLE_DURATION
             },
             {
                 "alignment":    'center',
                 "dataField":    'timeControlledItem',
                 "allowEditing": false,
-                "caption":      lang.TIME_CONTROLLED_ITEM
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.TIME_CONTROLLED_ITEM,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.timeControlledItem == 'T' || data.timeControlledItem == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'lineReplaceableUnit',
                 "allowEditing": false,
-                "caption":      lang.LINE_REPLACEABLE_UNIT
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.LINE_REPLACEABLE_UNIT,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.lineReplaceableUnit == 'T' || data.lineReplaceableUnit == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'customerReportable',
                 "allowEditing": false,
-                "caption":      lang.CUSTOMER_REPORTABLE
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.CUSTOMER_REPORTABLE,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.customerReportable == 'T' || data.customerReportable == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'llCustCode',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.CUSTOMER_CODE
             },
             {
                 "alignment":    'center',
                 "dataField":    'rawUid',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.RAW_UID
             },
             {
                 "alignment":    'center',
                 "dataField":    'uidConfirmed',
                 "allowEditing": false,
-                "caption":      lang.UID_CONFIRMED
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.UID_CONFIRMED,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.uidConfirmed == 'T' || data.uidConfirmed == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataType":     "date",
                 "dataField":    'dateConfirmed',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.DATE_UID_CONFIRMED
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoConfirmed',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.UID_CONFIRMED_BY
             },
             {
                 "alignment":    'center',
                 "dataField":    'buildComment',
                 "allowEditing": userCanEdit,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.BUILD_COMMENT
             },
             {
                 "alignment":    'center',
                 "dataField":    'componentRev',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.COMPONENT_REVISION
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.REVISED_BY
             },
             {
@@ -432,12 +633,14 @@ class tcDetailService {
                 "dataType":     "date",
                 "dataField":    'dateModified',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.DATE_REVISED
             },
             {
                 "alignment":    'center',
                 "dataField":    'qaConfirmed',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.CONFIRMED
             },
             {
@@ -445,48 +648,65 @@ class tcDetailService {
                 "dataType":     "date",
                 "dataField":    'dateQaConfirmed',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.DATE_CONFIRMED
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoQaConfirmed',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.CONFIRMED_BY
             },
             {
                 "alignment":    'center',
                 "dataField":    'supplier',
                 "allowEditing": userCanEdit,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.SUPPLIER
             },
             {
                 "alignment":    'center',
                 "dataField":    'externallyManaged',
                 "allowEditing": false,
-                "caption":      lang.EXTERNALLY_MANAGED
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.EXTERNALLY_MANAGED,
+                "dataType":     'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.externallyManaged == 'T' || data.externallyManaged == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                }
             },
             {
                 "alignment":    'center',
                 "dataField":    'faiNumber',
                 "allowEditing": userCanEdit,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.FAI_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'llPartPlanner',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.PART_PLANNER
             },
             {
                 "alignment":    'center',
                 "dataField":    'phantomNextAssembly',
                 "allowEditing": false,
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.PHANTOM_NEXT_ASSEMBLY
             },
             {
                 "alignment":    'center',
                 "dataField":    'ecpNumber',
                 "allowEditing": userCanEdit && domain.snPwadmin.allowChangeNontraceFields == 'T',
+                "visible":      !massDataEntryActivation,
                 "caption":      lang.ECP_NUMBER
             },
             {
@@ -495,8 +715,14 @@ class tcDetailService {
                 "allowEditing":              false,
                 "visible":                   false,
                 "caption":                   lang.OPERATION_CODE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulRev',
+                "allowEditing": false,
+                "visible":      massDataEntryActivation,
+                "caption":      lang.REVISION   //MDA
             }
-
         ];
         return columns;
     }
