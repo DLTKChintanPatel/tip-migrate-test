@@ -2507,3 +2507,4 @@ NOUID_GENERATION = An Enterprise Identifier needs to be populated along with the
 CLOCK_ON_WITNESS_OPTIONAL = Would you like to record time while witnessing?
 DETAILS = Details
 MASTER_DATA = Master Data
+OPERATION_COMMON_RELATION = IP Operation to Common Relation
