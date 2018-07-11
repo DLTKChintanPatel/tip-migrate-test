@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -22,17 +26,26 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     private String defectLocation;
     private String refrenceLocation;
     private String customer;
-    private Date dateRevisedFrom;
-    private Date dateRevisedTo;
     private String revisedBy;
     private String revisionRequired;
     private String critStatus;
     private String approvedBy;
     private String completedBy;
-    private Date dateApprovedFrom;
-    private Date dateApprovedTo;
-    private Date dateCompletedFrom;
-    private Date dateCompletedTo;
+//    private Date dateApprovedFrom;
+//    private Date dateApprovedTo;
+//    private Date dateCompletedFrom;
+//    private Date dateCompletedTo
+//    private Date dateRevisedFrom;
+//    private Date dateRevisedTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateRevised;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateApproved;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCompleted;
     private String processCode;
     private String activeDeactive;
 
@@ -118,21 +131,21 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
         this.customer = customer;
     }
 
-    public Date getDateRevisedFrom() {
-        return dateRevisedFrom;
-    }
-
-    public void setDateRevisedFrom(Date dateRevisedFrom) {
-        this.dateRevisedFrom = dateRevisedFrom;
-    }
-
-    public Date getDateRevisedTo() {
-        return dateRevisedTo;
-    }
-
-    public void setDateRevisedTo(Date dateRevisedTo) {
-        this.dateRevisedTo = dateRevisedTo;
-    }
+//    public Date getDateRevisedFrom() {
+//        return dateRevisedFrom;
+//    }
+//
+//    public void setDateRevisedFrom(Date dateRevisedFrom) {
+//        this.dateRevisedFrom = dateRevisedFrom;
+//    }
+//
+//    public Date getDateRevisedTo() {
+//        return dateRevisedTo;
+//    }
+//
+//    public void setDateRevisedTo(Date dateRevisedTo) {
+//        this.dateRevisedTo = dateRevisedTo;
+//    }
 
     public String getRevisedBy() {
         return revisedBy;
@@ -174,38 +187,6 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
         this.completedBy = completedBy;
     }
 
-    public Date getDateApprovedFrom() {
-        return dateApprovedFrom;
-    }
-
-    public void setDateApprovedFrom(Date dateApprovedFrom) {
-        this.dateApprovedFrom = dateApprovedFrom;
-    }
-
-    public Date getDateApprovedTo() {
-        return dateApprovedTo;
-    }
-
-    public void setDateApprovedTo(Date dateApprovedTo) {
-        this.dateApprovedTo = dateApprovedTo;
-    }
-
-    public Date getDateCompletedFrom() {
-        return dateCompletedFrom;
-    }
-
-    public void setDateCompletedFrom(Date dateCompletedFrom) {
-        this.dateCompletedFrom = dateCompletedFrom;
-    }
-
-    public Date getDateCompletedTo() {
-        return dateCompletedTo;
-    }
-
-    public void setDateCompletedTo(Date dateCompletedTo) {
-        this.dateCompletedTo = dateCompletedTo;
-    }
-
     public String getProcessCode() {
         return processCode;
     }
@@ -220,6 +201,30 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
 
     public void setActiveDeactive(String activeDeactive) {
         this.activeDeactive = activeDeactive;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public Date getDateApproved() {
+        return dateApproved;
+    }
+
+    public void setDateApproved(Date dateApproved) {
+        this.dateApproved = dateApproved;
+    }
+
+    public Date getDateCompleted() {
+        return dateCompleted;
+    }
+
+    public void setDateCompleted(Date dateCompleted) {
+        this.dateCompleted = dateCompleted;
     }
     
     
