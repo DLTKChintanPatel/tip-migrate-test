@@ -2806,6 +2806,7 @@ class DataService {
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
     }
+    
     getOperationCodeQueryResult ( params ) {
         return this.doPut( '/getOperationCodeQueryResult', params );
     }

@@ -369,6 +369,13 @@
                             <span class="title">{{vm.vari[0].DEVICE_APPROVAL}}</span>
                         </a>
                     </li>
+                    <!--IPfrmIpOperationToCrit121 operation common to relation-->
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && !(IPfrmIpOperationToCrit121 == 'N')"> 
+                        <a ui-sref="app.operationtocommonrelation.operationtocommonquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].OPERATION_COMMON_RELATION}}</span>
+                        </a>
+                    </li>
 
 
                 </ul>
