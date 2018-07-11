@@ -257,57 +257,57 @@
             </div>
         </div>
         <div class="row" style="position:relative;">
-            <!--div class="col-sm-4">
+            <div class="col-sm-4">
                 <div>
                     <label for="user_title">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 </div>
                 <div>
                     <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()"/>
                 </div>
-            </div -->
-            <div class="col-sm-12">
+            </div>
+            <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
+                    </div>
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
+                    </div>
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
+                    </div>
                     <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()">{{vm.vari[0].APPLY}}</button>
-                        </div>
-                        <div class="pull-right">
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
-                                <span class="glyphicon glyphicon-step-backward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
-                                <span class="glyphicon glyphicon-backward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
-                                <span class="glyphicon glyphicon-forward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
-                                <span class="glyphicon glyphicon-step-forward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T'"  ng-click="vm.clickAddLower()">
-                                <span class="glyphicon glyphicon-plus"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T'"  ng-click="vm.clickDeleteLower()">
-                                <span class="glyphicon glyphicon-minus"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
-                                <span class="glyphicon glyphicon-remove"></span>
-                            </button>
-                        </div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()">{{vm.vari[0].APPLY}}</button>
+                    </div>
+                    <div class="pull-right">
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                            <span class="glyphicon glyphicon-step-backward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
+                            <span class="glyphicon glyphicon-backward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
+                            <span class="glyphicon glyphicon-forward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
+                            <span class="glyphicon glyphicon-step-forward "></span>
+                        </button>
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T'"  ng-click="vm.clickAddLower()">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </button>
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T'"  ng-click="vm.clickDeleteLower()">
+                            <span class="glyphicon glyphicon-minus"></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                            <span class="glyphicon glyphicon-ok"></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                            <span class="glyphicon glyphicon-remove"></span>
+                        </button>
+                    </div>
             </div>
         </div>
         <br/>
@@ -447,3 +447,5 @@
         </div>
     </div>
 </div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

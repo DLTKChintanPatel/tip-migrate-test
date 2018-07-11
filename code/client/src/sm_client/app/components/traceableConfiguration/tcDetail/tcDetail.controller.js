@@ -3,6 +3,7 @@ import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
@@ -1379,14 +1380,15 @@ class TcDetailController extends TraceableConfigurationController {
             'ecpNumber',
             'partDesc',
             'llcustText',
-            'totalQuantity'
+            'totalQuantity',
+            'lowerLevelComments',
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
         rowCopy.isModified = isModified;
         rowCopy.isInserted = isInserted;
         rowCopy.validateLotCode = false;
-        rowCopy.isTextRevised = false;
+        rowCopy.isTextRevised = row.isLowerLevelTextRevised ? true : false;
         return rowCopy;
     }
 
@@ -2117,6 +2119,10 @@ class TcDetailController extends TraceableConfigurationController {
                         invalidFields += " " + this.vari[0].PART_NUMBER;
                         invalidFieldsArray.push( "PN" );
                         break;
+                    case "SN":
+                        invalidFields += this.vari[0].SERIAL_NUMBER;
+                        invalidFieldsArray.push( "SERIAL_NUMBER" );
+                        break;
                 }
                 if ( invalidFieldsArray.length > 0 ) {
                     return true;
@@ -2359,6 +2365,16 @@ class TcDetailController extends TraceableConfigurationController {
         return cont;
     }
 
+    updateLowerLevelCommentsText () {
+        $log.info( 'updateTaskPlanText ' );
+        let row = this.getSelectedRow();
+        if ( row != null ) {
+            row.isModified = true;
+            row.isLowerLevelTextRevised = true;
+            row.llcustText = this.lowerLevelComments;
+        }
+    }
+
     clickApplyChanges () {
         this.commitRowChangesForValidate();
         this.validateChanges().then( result =>{ //mob 7/15/16 #32909
@@ -2468,6 +2484,12 @@ class TcDetailController extends TraceableConfigurationController {
     //Merge in the work order, business unit and master business unit.
     mergeWithCommonData ( data ) {
         return angular.merge( {}, this.userData, data );
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 
