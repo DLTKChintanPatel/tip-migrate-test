@@ -94,59 +94,53 @@
                             <i class="fa fa-angle-down"></i-->
                         </a>
                         <ul class="dropdown-menu dropdown-menu-default multi-level">
-                            <li>
-                                <a href="#" ng-click="vm.enableLanguage()"> Enable Language </a>
-                            </li>
-                            <li>
-                                <a href="#" ng-click="vm.changeLANG()"> Change Language </a>
-                            </li>
                             <!-- If none of the child menu is visible then there is no need to display list item-->
                             <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467 && !vm.userData.menuAccessMap.SRfrmSrSetup468 && !vm.userData.menuAccessMap.SFEfrmGOperation828}">
-                                <a tabindex="-1" href="#">Administration</a>
+                                <a tabindex="-1" href="#">{{vm.vari[0].ADMINISTRATION}}</a>
                                 <ul class="dropdown-menu">
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467  && !vm.userData.menuAccessMap.SFEfrmGOperation828 && !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
-                                        <a>Code Maintenance</a>
+                                        <a>{{vm.vari[0].CODE_MAINTENANCE}}</a>
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467}">
-                                                <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">{{vm.vari[0].CAPABILITY_CODE}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGOperation828}">
-                                                <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">Operation Code</a>
+                                                <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">{{vm.vari[0].OPERATION_CODE}}</a>
                                             </li>
                                             <li ng-class="{ 'ng-hide': !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
-                                                <a ng-click="vm.setURL('app.specificcriteria.specificcriteriaquery')" href="#">Specific Criteria</a>
+                                                <a ng-click="vm.setURL('app.specificcriteria.specificcriteriaquery')" href="#">{{vm.vari[0].SPECIFIC_CRITERIA}}</a>
                                             </li>
                                             <li>
-                                                <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">{{vm.vari[0].QUALITATIVE_INDICATOR}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrStatus467}">
-                                                <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">{{vm.vari[0].SM_SUPPLIER_STATUS}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType467}">
-                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">{{vm.vari[0].SM_SUPPLIER_TYPE}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmGApprClass467 }">
-                                                <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Survey Approval Class</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</a>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
-                                        <a href="#">Set Up</a>
+                                        <a href="#">{{vm.vari[0].SET_UP}}</a>
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
-                                                <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup468 || vm.setURL('app.suppliercategory')">Supplier Category</a>
+                                                <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup468 || vm.setURL('app.suppliercategory')">{{vm.vari[0].SUPPLIER_CATEGORY}}</a>
                                             </li>
                                             <li class="nav-item">
                                                 <a ui-sref="app.suppliermanagement.suppliercommadmin.letterlist">
-                                                <span class="title">Supplier Letter Type</span>
+                                                <span class="title">{{vm.vari[0].SUPPLIER_LETTER_TYPE}}</span>
                                             </a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="pull-left">
-                                        <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">SN Parameters</a>
+                                        <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">{{vm.vari[0].SN_PARAMETERS}}</a>
                                     </li>
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <!-- <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': vm.userData.restrictSupplier}">
@@ -171,21 +165,21 @@
                                     </li> -->
                                     <!-- User Preference -->
                                     <li>
-                                        <a href="#" data-toggle="modal" ng-click="vm.userPreference()">Preference</a>
+                                        <a href="#" data-toggle="modal" ng-click="vm.userPreference()">{{vm.vari[0].USER_PREFERENCE}}</a>
                                     </li>
                                 </ul>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</a>
+                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" ng-click="vm.cleanData()">Change Password</a>
+                                <a href="#" data-toggle="modal" ng-click="vm.cleanData()">{{vm.vari[0].CHANGE_PASSWORD}}</a>
                             </li>
                             <li>
-                                <a href="#"  ng-click="vm.openAboutModal()">About</a>
+                                <a href="#"  ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
                             </li>
                             <li>
-                                <a href="#" ng-click="vm.logout()"> Log Out </a>
+                                <a href="#" ng-click="vm.logout()">{{vm.vari[0].LOGOUT}}</a>
                             </li>
                         </ul>
                     </li>
@@ -356,7 +350,7 @@
                                     <span class="title">{{vm.vari[0].SERIALNUM_ASSIGNMENT}}</span>
                                 </a>
                             </li>
-                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeWorkInstructions822')}">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeWorkInstructions822')}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
                                 <a ui-sref="app.shopfloorexecution.sfeworkinstruction">
                                     <i class="glyphicon glyphicon-check"></i>
                                     <span class="title">{{vm.vari[0].WORK_INSTRUCTION}}</span>
@@ -447,7 +441,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <h2>
-                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px;">{{vm.vari[0].CHANGE_LANGUAGE}}</div>
+                                    <div ng-attr-title="{{vm.vari[0].ENABLE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px;">{{vm.vari[0].ENABLE_LANGUAGE}}</div>
                                 </h2>
                                 <div ng-dropdown-multiselect="" selected-model="vm.selectedLanguages" options="vm.allLanguages" checkboxes="true" extra-settings="vm.dropdownSettings"
                                     style="width:300px; margin-top:20px"></div>
@@ -644,6 +638,8 @@
                 </h5>
             </div>
             <div class="modal-body" style="white-space:pre-line;">
+                <div class="row"><div class="col-sm-12"><button type="button" class="btn" data-dismiss="modal" ng-click="vm.enableLanguage()">{{vm.vari[0].ENABLE_LANGUAGE}}</button></div></div>
+                <div class="row"><div class="col-sm-12"><button type="button" class="btn" data-dismiss="modal" ng-click="vm.changeLANG()">{{vm.vari[0].CHANGE_LANGUAGE}}</button></div></div>
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ShowDashboard" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].SHOW_DASHBOARD}}</span></div></div>
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ClockOffCompletingSFEOP" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].CLOCK_OFF_SFE_COMPLETE}}</span></div></div>
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].ENABLE_DEFAULT_OPERATION_CODE_FOR_NEW_TC}}</span></div></div>
@@ -652,7 +648,7 @@
                 <div class="row" style="margin-top: -65px;">
                     <div class="col-sm-6" style="height: 30px;">
                         <input type="text" id="defaultOperationCode" style="width: 100%;" ng-model="vm.defaultOperationCode"/>
-                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 15px" ng-click="vm.openOperationFind()"></span>
+                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px" ng-click="vm.openOperationFind()"></span>
                     </div>
                 </div>
             </div>
