@@ -79,52 +79,54 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             "moduleRev": this.operationRecord.revision
         };
         this.customDataCaptureView = [];
-        this.operationCustomDataCaptureService.getAllCustomElements( params ).then( data => {
-            let message = data.message;
-            if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
-            } else {
-                if ( data.customRecordDetail ) {
-                    this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                    this.dateModified = data.customRecordDetail.dateModified;
-                    this.whoModified = data.customRecordDetail.whoModified;
-                    this.customRecordRev = data.customRecordDetail.revision;
-                }
-                if ( data.elements && data.elements.length > 0 ) {
-                    this.customDataCaptureView = data.elements;
-                    for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-                        //
-                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
-                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
-                        this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                        this.customDataCaptureView[i].isReadOnly = false;
-                        this.customDataCaptureView[i].isVisible = true;
-                        this.customDataCaptureView[i].canDelete = true;
-                        this.customDataCaptureView[i].ngClickEvent = ( element ) => {
-                            this.openCustomElementEditingModal( element );
-                        };
-                        this.customDataCaptureView[i].deleteClickEvent = ( element ) => {
-                            this.deleteElement( element );
-                        };
-                        //Convert String to JSON object
-                        if ( this.customDataCaptureView[i].attributes ) {
-                            let lData = JSON.parse( this.customDataCaptureView[i].attributes );
-                            for ( var key in lData ) {
-                                this.customDataCaptureView[i][key] = lData[key];
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            this.operationCustomDataCaptureService.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#operationCustomDataCaptureWarningModal').modal('show');
+                } else {
+                    if (data.customRecordDetail) {
+                        this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                        this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                        this.dateModified = data.customRecordDetail.dateModified;
+                        this.whoModified = data.customRecordDetail.whoModified;
+                        this.customRecordRev = data.customRecordDetail.revision;
+                    }
+                    if (data.elements && data.elements.length > 0) {
+                        this.customDataCaptureView = data.elements;
+                        for (let i = 0; i < this.customDataCaptureView.length; i++) {
+                            //
+                            this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
+                            this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                            this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
+                            this.customDataCaptureView[i].isReadOnly = false;
+                            this.customDataCaptureView[i].isVisible = true;
+                            this.customDataCaptureView[i].canDelete = true;
+                            this.customDataCaptureView[i].ngClickEvent = (element) => {
+                                this.openCustomElementEditingModal(element);
+                            };
+                            this.customDataCaptureView[i].deleteClickEvent = (element) => {
+                                this.deleteElement(element);
+                            };
+                            //Convert String to JSON object
+                            if (this.customDataCaptureView[i].attributes) {
+                                let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                                for (var key in lData) {
+                                    this.customDataCaptureView[i][key] = lData[key];
+                                }
                             }
                         }
+                        this.loadUILayout();
                     }
-                    this.loadUILayout();
+                    this.applyUserAccess();
+                    let self = this;
+                    setTimeout(function () {
+                        self.isDataModified = false;
+                    }, 250);
                 }
-                this.applyUserAccess();
-                let self = this;
-                setTimeout( function () {
-                    self.isDataModified = false;
-                }, 250 );
-            }
-        } );
+            });
+        }
         this.initUISortingOptions();
     }
 

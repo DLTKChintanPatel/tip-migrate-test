@@ -1,18 +1,18 @@
 'use strict';
 import $log from 'hlog';
-import MDWorkOrderController from '../mdWorkOrder.controller';
+//import MDWorkOrderController from '../mdWorkOrder.controller';
+import MasterDataController from '../../masterData.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
-import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller'
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
-import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
-import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
-import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
-import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
-import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
-class WOQueryController extends MDWorkOrderController {
+class WOQueryController extends MasterDataController {
     constructor(woQueryService, dataService, $state, masterdatadomain, $stateParams, $q, $scope, $location, $timeout) {
         super('woQuery', dataService, masterdatadomain, woQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
@@ -23,6 +23,7 @@ class WOQueryController extends MDWorkOrderController {
         this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
+        this.userData = this.dataService.getUser().getUserData();
 
         $scope.$on( 'tip:logout', () => {
             $log.info("woQuery tip:logout");
@@ -37,6 +38,23 @@ class WOQueryController extends MDWorkOrderController {
                 self.springlogout();
             }
         });
+
+        this.loadPreQueryData();
+
+    }
+
+    loadPreQueryData(){
+        let params = {
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.woQueryService.getFracasIdentifier( params )
+            .then( data => {
+                if ( data.message ) {
+
+                } else {
+             
+                }
+            } );
 
     }
 
@@ -74,13 +92,11 @@ class WOQueryController extends MDWorkOrderController {
         openProductSubGroupFindForm( this );
     }
 
-    
-    queryCustomer() {
-        this.handleQuery('customerQuery');
-        openCustomerFindForm(this, moduleType);
+    queryCustomer () {
+        this.handleQuery ('customerQuery');
+        openCustomerFindForm ( this, moduleType );
     }
 
-    
     openRouteCode () {
         angular.element( "#routeCodeQuery" ).modal( "show" );
         openRouteCodeFindForm( this );
@@ -98,6 +114,12 @@ class WOQueryController extends MDWorkOrderController {
     drilldownSupervisor () {
         this.viewInfoDrilldown( this.dataObject.mdWorkSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR );
     }
+
+    
+    handleQuery(id) {
+        angular.element(`#${id}`).modal('show');
+    }
+
   
 }
 

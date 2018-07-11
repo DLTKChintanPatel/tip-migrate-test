@@ -66,48 +66,50 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.customDataCaptureView = [];
         this.customElementData = {};
         this.enableCustomDataCapture = false;
-        this.service.getAllCustomElements(params).then(data => {
-            let message = data.message;
-            if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningMess').modal('show');
-            } else {
-                if (data.customRecordDetail) {
-                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                }
-                if (data.elements && data.elements.length > 0) {
-                    this.customDataCaptureView = data.elements;
-                    for (let i = 0; i < this.customDataCaptureView.length; i++) {
-                        //
-                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
-                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
-                        this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                        this.customDataCaptureView[i].isReadOnly = false;
-                        this.customDataCaptureView[i].isVisible = true;
-                        this.customDataCaptureView[i].canDelete = false;
-                        this.customDataCaptureView[i].dataSourceName = 'customElementData';
-                        this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
-                        this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk+'v2';
-                        this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk+'v3';
-                        //Convert String to JSON object
-                        if (this.customDataCaptureView[i].attributes) {
-                            let lData = JSON.parse(this.customDataCaptureView[i].attributes);
-                            for (var key in lData) {
-                                this.customDataCaptureView[i][key] = lData[key];
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            this.service.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.customRecordDetail) {
+                        this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                    }
+                    if (data.elements && data.elements.length > 0) {
+                        this.customDataCaptureView = data.elements;
+                        for (let i = 0; i < this.customDataCaptureView.length; i++) {
+                            //
+                            this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
+                            this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                            this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
+                            this.customDataCaptureView[i].isReadOnly = false;
+                            this.customDataCaptureView[i].isVisible = true;
+                            this.customDataCaptureView[i].canDelete = false;
+                            this.customDataCaptureView[i].dataSourceName = 'customElementData';
+                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk + 'v2';
+                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk + 'v3';
+                            //Convert String to JSON object
+                            if (this.customDataCaptureView[i].attributes) {
+                                let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                                for (var key in lData) {
+                                    this.customDataCaptureView[i][key] = lData[key];
+                                }
+                            }
+                            if (this.customDataCaptureView[i].defaultSelectedOption) {
+                                this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
+                            }
+                            if (this.customDataCaptureView[i].maxLimitTc) {
+                                this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc ? this.customDataCaptureView[i].minLimitTc : 0;
+                                this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                             }
                         }
-                        if ( this.customDataCaptureView[i].defaultSelectedOption ) {
-                            this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
-                        }
-                        if(this.customDataCaptureView[i].maxLimitTc){
-                            this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc? this.customDataCaptureView[i].minLimitTc : 0;
-                            this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
-                        }
+                        this.loadUILayoutFromDB();
                     }
-                    this.loadUILayoutFromDB();
                 }
-            }
-        });
+            });
+        }
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */

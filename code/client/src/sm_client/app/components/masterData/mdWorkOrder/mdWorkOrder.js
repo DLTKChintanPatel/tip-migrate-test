@@ -8,11 +8,17 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import mdWorkOrderComponent from './mdWorkOrder.component';
 import mdWorkOrderService from './mdWorkOrder.svc';
+import woQuery from './woQuery/woQuery';
 
 let mdWorkOrder = angular.module('mdWorkOrder', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router',
+    'dx',
+    'ngSanitize',
+    'app.common',
+    'grid',
+    woQuery.name
 ])
-    .config(($stateProvider, $urlRouterProvider)=>{
+    .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
@@ -21,7 +27,7 @@ let mdWorkOrder = angular.module('mdWorkOrder', [
                 template: '<mdworkorder></mdworkorder>'
             });
     })
-.directive('mdworkorder', mdWorkOrderComponent)
-.factory('mdWorkOrderService', mdWorkOrderService.factory);
+    .directive('mdworkorder', mdWorkOrderComponent)
+    .factory('mdWorkOrderService', mdWorkOrderService.factory);
 
 export default mdWorkOrder;

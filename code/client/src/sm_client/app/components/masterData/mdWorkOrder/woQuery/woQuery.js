@@ -9,13 +9,12 @@ import Grid from '../../../grid/grid';
 import woQueryComponent from './woQuery.component';
 import woQueryService from './woQuery.svc';
 import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
-import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
-import ContractFindForm from '../../common/contractFindForm/contractFindForm';
-import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
-import ProductGroupFindForm from '../../common/productGroupFindForm/productGroupFindForm';
-import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
-import RouteCodeFindForm from '../../common/routeCodeFindForm/routeCodeFindForm';
-import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
+import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import ContractFindForm from '../../../common/contractFindForm/contractFindForm';
+import ProjectFindForm from '../../../common/projectFindForm/projectFindForm';
+import ProductGroupFindForm from '../../../common/productGroupFindForm/productGroupFindForm';
+import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
+import RouteCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 
 let woQuery = angular.module('woQuery', [
     'ui.router',
@@ -30,7 +29,6 @@ let woQuery = angular.module('woQuery', [
     'productgroupfindform',
     'customerfindform',
     'routecodefindform',
-    'workorderfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

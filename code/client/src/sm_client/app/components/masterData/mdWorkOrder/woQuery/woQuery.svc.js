@@ -5,7 +5,9 @@ class woQueryService {
         this.dataService = dataService;
     }
 
-    
+    getFracasIdentifier(request) {
+        return this.dataService.getFracasIdentifier(request).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new woQueryService( dataService );
