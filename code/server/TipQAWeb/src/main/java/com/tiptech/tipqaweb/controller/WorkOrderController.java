@@ -12,6 +12,8 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
@@ -142,5 +144,21 @@ public class WorkOrderController {
              response.setMessage(th.getMessage()); 
          }
          return response;
-     }    
+     }
+     
+    @RequestMapping(value = "/getFracasIdentifier", method = RequestMethod.PUT)
+     public WorkOrderPreQueryResponseDTO getFracasIdentifier(@RequestBody WorkOrderQueryRequestDTO request){
+         WorkOrderPreQueryResponseDTO response = null;
+         try{
+             if (request.validate()) {
+                response = workOrderService.getGFracasIdentifier(request);
+             }
+         }catch(Throwable th){
+             response = new WorkOrderPreQueryResponseDTO();
+             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+             logger.error(th.getMessage(), th);
+             response.setMessage(th.getMessage()); 
+         }
+         return response;
+     }
 }

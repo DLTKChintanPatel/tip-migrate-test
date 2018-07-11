@@ -2547,5 +2547,6 @@ SPECIFIC_INSTRUCTIONS = Specific Instructions
 SUB_JOB_NUMBER = Sub Job Number
 DATE_COMPLETION_SCHEDULED = Date Completion Scheduled
 CONTRACT = Contract
-WORK_ORDER_PRIORITY = Work Order Priority
 IP_SPECIFIC_CRITERIA = IP Specific Criteria
+WORK_ORDER_TEMPLATE_USED = Work Order Template Used
+ROUTING_TEMPLATE_USED = Routing Template Used
