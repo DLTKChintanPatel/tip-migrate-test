@@ -196,6 +196,9 @@ class Enums {
             "PLANNER":    3
         };
 
+        //Operation to Common Relation
+        this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER= "operationToCommonListGridContainer";
+        this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";
         // nonconformance
         this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
         this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";

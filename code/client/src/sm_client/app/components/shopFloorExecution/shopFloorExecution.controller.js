@@ -936,7 +936,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.enableCompletion( self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive );
             self.enableClockOn( self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive );
             self.enableShopData( self, isNotAlt && self.canInitiateOp && self.woIsActive );
-            self.enableSerialNumbers( self, isNotAlt && self.woIsActive );
+            self.enableSerialNumbers( self, self.woIsActive );
             self.enableViewTime( self, isNotAlt );
         }
     }
@@ -964,17 +964,11 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.userHasSkill = true;
 
                     if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
-                        if ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" ) {
                             //process
                             self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
-                            self.domain.currentOperationInfo.isOperationEditable = true;
-                            self.domain.currentOperationInfo.isOperationReadOnly = false;
-                        } else {
-                            self.disableSubMenu( self );
-                            self.domain.currentOperationInfo.isOperationEditable = false;
-                            self.domain.currentOperationInfo.isOperationReadOnly = true;
-                            //Do nothing : No Message provided in Requirments or Wireframe
-                        }
+                            self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I");
+                            self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus != "I" );
+                      
                     } else {
                         self.domain.currentOperationInfo.hasBeenOverridden = false;
                         self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
@@ -1767,6 +1761,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
         this.loadCustomElements();
+        recordIsViewOnly = this.self.domain.currentOperationInfo.isOperationReadOnly;
+        
     }
 
     fullScreenModal () {
@@ -2818,50 +2814,52 @@ class ShopFloorExecutionController extends ComponentController {
         this.customDataCaptureView = [];
         this.customElementData = {};
         this.enableCustomDataCapture = false;
-        this.shopFloorExecutionService.getAllCustomElements( params ).then( data => {
-            let message = data.message;
-            if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                if ( data.customRecordDetail ) {
-                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                }
-                if ( data.elements && data.elements.length > 0 ) {
-                    this.customDataCaptureView = data.elements;
-                    for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-                        //
-                        this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
-                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
-                        this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                        this.customDataCaptureView[i].isReadOnly = false;
-                        this.customDataCaptureView[i].isVisible = true;
-                        this.customDataCaptureView[i].canDelete = false;
-                        this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
-                        this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
-                        this.customDataCaptureView[i].dataSourceName = 'customElementData';
-                        this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
-                        this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk+'v2';
-                        this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk+'v3';
-                        //Convert String to JSON object
-                        if ( this.customDataCaptureView[i].attributes ) {
-                            let lData = JSON.parse( this.customDataCaptureView[i].attributes );
-                            for ( var key in lData ) {
-                                this.customDataCaptureView[i][key] = lData[key];
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            this.shopFloorExecutionService.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.customRecordDetail) {
+                        this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                    }
+                    if (data.elements && data.elements.length > 0) {
+                        this.customDataCaptureView = data.elements;
+                        for (let i = 0; i < this.customDataCaptureView.length; i++) {
+                            //
+                            this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
+                            this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                            this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
+                            this.customDataCaptureView[i].isReadOnly = false;
+                            this.customDataCaptureView[i].isVisible = true;
+                            this.customDataCaptureView[i].canDelete = false;
+                            this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
+                            this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
+                            this.customDataCaptureView[i].dataSourceName = 'customElementData';
+                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk + 'v2';
+                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk + 'v3';
+                            //Convert String to JSON object
+                            if (this.customDataCaptureView[i].attributes) {
+                                let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                                for (var key in lData) {
+                                    this.customDataCaptureView[i][key] = lData[key];
+                                }
+                            }
+                            if (this.customDataCaptureView[i].defaultSelectedOption) {
+                                this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
+                            }
+                            if (this.customDataCaptureView[i].maxLimitTc) {
+                                this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc ? this.customDataCaptureView[i].minLimitTc : 0;
+                                this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                             }
                         }
-                        if ( this.customDataCaptureView[i].defaultSelectedOption ) {
-                            this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
-                        }
-                        if(this.customDataCaptureView[i].maxLimitTc){
-                            this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc? this.customDataCaptureView[i].minLimitTc : 0;
-                            this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
-                        }
+                        this.loadUILayout();
                     }
-                    this.loadUILayout();
                 }
-            }
-        } );
+            });
+        }
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -2888,7 +2886,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             }
-            if ( this.inspectionViewOnly ) {
+            if ( this.self.domain.currentOperationInfo.isOperationReadOnly ) {
                 super.setScreenViewOnly( [ this.customDataCaptureView ] );
             }
             this.assignUILayoutDataSources( this.customDataCaptureView );
