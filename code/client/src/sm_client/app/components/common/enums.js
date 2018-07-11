@@ -199,6 +199,10 @@ class Enums {
         // nonconformance
         this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
         this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";
+
+        // specificCriteria
+        this.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer";
+        this.SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaList"
     }
 }
 

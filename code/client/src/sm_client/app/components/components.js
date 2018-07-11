@@ -8,7 +8,7 @@ import './auditscheduling/auditscheduling'
 import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
 import './codeMaintenance/operationCode/operationCode'
-//import './codeMaintenance/specificCriteria/specificCriteria'
+import './codeMaintenance/specificCriteria/specificCriteria'
 import './auditAdministration/auditAdministration'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
@@ -35,7 +35,7 @@ export default angular.module('app.components', [
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
-    'app.specificinstruction',
+    // 'app.specificinstruction',
     'woList',
     'transfer',
     "app.suppliercategory",
@@ -53,7 +53,7 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.ipinspect',
     'app.documentviewer',
-    //'app.specificcriteria',
+    'app.specificcriteria',
     'app.masterdata',
     'app.traceableconfiguration',
     // 'app.deviceapproval',

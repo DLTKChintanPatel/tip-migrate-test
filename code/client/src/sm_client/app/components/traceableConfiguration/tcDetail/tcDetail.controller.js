@@ -47,8 +47,8 @@ class TcDetailController extends TraceableConfigurationController {
             //If user is comming from IP result screen
             this.domain.snPwadmin = this.stateParams.snPwadmin ? this.stateParams.snPwadmin : null;
         }
-        this.allowShowConfirmRow = (this.domain.snSetup && this.domain.snSetup.enableLowerQaConfirm === 'T');
-        this.enableConfirmRow = (this.domain.snPwadmin && this.domain.snPwadmin.allowLowerQaConfirm === 'T');
+        this.allowShowConfirmRow = this.domain.snSetup.enableLowerQaConfirm === 'T';
+        this.enableConfirmRow = this.domain.snPwadmin.allowLowerQaConfirm === 'T';
         this.showConfirmRow = this.allowShowConfirmRow;
         this.showUnconfirmRow = false;
         this.skipLowerLevelValidation = false; 
