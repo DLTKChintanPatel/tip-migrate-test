@@ -308,7 +308,10 @@ public class ShopFloorService {
         if ( transHist.size() > 0 ) {
             instructions = shopFloorDAO.getSpecificInstructionsInstRel( transHist.get( 0 ), req.getBusinessUnit() );
         } else {
-            instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+            instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
+            if(instructions.isEmpty()){
+                 instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+            }
         }
 
         for ( SnSpecInstructions temp : instructions ) {
@@ -1136,13 +1139,16 @@ public class ShopFloorService {
     }
     
     private void updateSnTransToSpecificInstructionRelation(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception {
-        SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
+        SFEInstructionDataRequestDTO specInstReqest = new SFEInstructionDataRequestDTO(request.getCurrentWoOperationStep().getOperationCode(), request.getWorkOrderOperationStep().getPartNumber(), request.getWorkOrderOperationStep().getPartRevision(), request.getWorkOrderOperationStep().getWorkOrder(), request.getCurrentWoOperationStep().getStepOrder(), request.getCurrentWoOperationStep().getStepOrderSub(), request.getCurrentWoOperationStep().getBusinessUnit());
         //Get SnTransHist records
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( specInstReqest );
         List<SnSpecInstructions> instructions = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList( request.getCurrentWoOperationStep().getBusinessUnit() );
         //Get all current active instructions
-        instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
+        instructions = shopFloorDAO.getSpecificInstructionsByWo( specInstReqest, buList );
+        if(instructions.isEmpty()){
+            instructions = shopFloorDAO.getSpecificInstructions( specInstReqest, buList );
+        }
         //Save SnTransHist to Specific Instruction relation
         for(int i =0; i<instructions.size(); i++){
             for(int j =0; j<transHist.size(); j++){

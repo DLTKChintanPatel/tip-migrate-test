@@ -439,7 +439,7 @@ public class ShopFloorDAO extends BaseDAO {
                 .add( Restrictions.eq( "partNumber", "N/A" ) )
         );
         cr.add( Restrictions.disjunction()
-                .add( Restrictions.eq( "partRevision", "A" ) )
+                .add( Restrictions.eq( "partRevision", req.getPartRevision()) )
                 .add( Restrictions.eq( "partRevision", "N/A" ) )
         );
         cr.add( Restrictions.disjunction()
@@ -460,6 +460,22 @@ public class ShopFloorDAO extends BaseDAO {
         );
         List<SnSpecInstructions> response = cr.list();
 
+        return response;
+    }
+    
+    public List<SnSpecInstructions> getSpecificInstructionsByWo ( SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
+
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
+        cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
+        cr.add( Restrictions.eq( "partRevision", req.getPartRevision()) );
+        cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.eq( "stepOrder", req.getStepOrder() ) );
+        cr.add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) );
+        List<SnSpecInstructions> response = cr.list();
         return response;
     }
     

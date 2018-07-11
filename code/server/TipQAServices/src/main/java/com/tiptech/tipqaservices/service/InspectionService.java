@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeSubsetDTO;
@@ -109,6 +110,7 @@ import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
@@ -2972,5 +2974,13 @@ public class InspectionService {
         }
         
         return warning;
+     }
+     
+     
+     public IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult(IpSpecificCriteriaRequestDTO request){
+        IpSpecificCriteriaResponseDTO response = new IpSpecificCriteriaResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setIpCriteriaList(inspectionDAO.getSpecificCriteriaList(request, businessUnits));
+        return response;
      }
 }
