@@ -203,7 +203,7 @@
                             <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
                             <div class="col-sm-4 col-xs-6">
                                 <input type="text"  class="form-control" ng-disabled="true"ng-model="vm.currentPhysAccountability.checkedOutBy">
-                                <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="row" style="margin-top:10px; margin-left:0px">
@@ -214,7 +214,7 @@
                             <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_IN_BY}}</label>
                             <div class="col-sm-4 col-xs-6">
                                 <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy">
-                                <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='I') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='I') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="row" style="margin-top:10px; margin-left:0px">
@@ -225,14 +225,14 @@
                             <label class="col-sm-2 col-xs-12">{{vm.vari[0].RELEASED_BY}}</label>
                             <div class="col-sm-4 col-xs-6">
                                 <input type="text"  class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy">
-                                <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='R') || vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="!(vm.currentPhysAccountability.checkedStatus=='R') || vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="row" style="margin-top:10px; margin-left:0px">
                             <label class="col-sm-3 col-xs-12">{{vm.vari[0].LOCATION_CODE}}</label>
                             <div class=" col-xs-6">
                                 <input type="text" class="form-control" ng-model="vm.currentPhysAccountability.ncLocation">
-                                <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"  ng-click="vm.openLocationForm()"></span>
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"  ng-click="vm.openLocationForm()"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="row">

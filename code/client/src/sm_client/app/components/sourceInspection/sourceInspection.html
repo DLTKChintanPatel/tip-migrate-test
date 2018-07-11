@@ -96,7 +96,7 @@
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                     <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
                                         <input type="text" ng-model="vm.supplier" class="form-control" ng-disabled="vm.disableSupplierField" ng-change="vm.updateSiteCode()" />
-                                        <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
+                                        <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                                         <br/>
                                     </div>
                                     <div ng-show="vm.invalidSupplier" class="alert alert-danger">
@@ -129,7 +129,7 @@
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase">
-                                        <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
+                                        <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                                         <br/>
                                     </div>
                                 </div>
@@ -230,7 +230,7 @@
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" ng-model="vm.internalContact" class="form-control" maxlength="8">
-                                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.internalContact, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                        <span class="form-control-feedback glyphicon glyphicon-question-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.internalContact, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                                     </div>
                                 </div>
                                 <div class="col-sm-12" ng-if="vm.invalidContacts">
