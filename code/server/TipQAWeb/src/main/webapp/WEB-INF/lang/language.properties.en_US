@@ -2559,4 +2559,5 @@ SUPPLIER_CATEGORY = Supplier Category
 SUPPLIER_LETTER_TYPE = Supplier Letter Type
 SN_PARAMETERS = SN Parameters
 CHANGE_BUSINESS_UNIT = Change Business Unit
-ABOUT = AboutOPERATION_COMMON_RELATION = IP Operation to Common Relation
+ABOUT = About
+OPERATION_COMMON_RELATION = IP Operation to Common Relation
