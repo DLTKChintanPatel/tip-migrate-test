@@ -27,6 +27,7 @@ public class FindAssigneeRequestDTO {
     private String title;
     private String buyer;
     private String planner;
+    private String supervisor;
 
     public boolean isIsSearchByPerson() {
         return isSearchByPerson;
@@ -154,6 +155,14 @@ public class FindAssigneeRequestDTO {
 
     public void setPlanner(String planner) {
         this.planner = planner;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
     }
     
     public boolean validate() throws Exception {

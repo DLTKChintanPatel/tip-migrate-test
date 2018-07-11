@@ -52,9 +52,10 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         GOperation gOp = (GOperation) cr.uniqueResult();
         //grab and add any extension parameters (or default the value) to GOperation
-        GOperationExt ext = null; //getOperationCodeExtension(gOp);
-        gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
-        
+        if(gOp != null){
+            GOperationExt ext = null; //getOperationCodeExtension(gOp);
+            gOp.setReqSfeWitness(ext != null ? ext.getReqSfeWitness() : "N" );
+        }
         return gOp;
     }
 

@@ -30,6 +30,8 @@ public class OperationCodeQueryRequestDTO {
     private String useForFaiProcessing;
     private String useFactoryToOperation;
     private String factory;
+    //optional query parameter
+    private String allowQueryLbuCodeMaint;
     //extension table
     private String reqSfeWitness;
     private String customDataCaptureEnabled;
@@ -192,7 +194,16 @@ public class OperationCodeQueryRequestDTO {
 
     public void setFactory(String factory) {
         this.factory = factory;
-    }        
+    }
+
+    public String getAllowQueryLbuCodeMaint() {
+        return allowQueryLbuCodeMaint;
+    }
+
+    public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
+        this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
+    }
+    
     //extension table
     public String getReqSfeWitness() {
         return reqSfeWitness;
