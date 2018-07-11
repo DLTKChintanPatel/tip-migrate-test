@@ -2363,11 +2363,13 @@ class TcDetailController extends TraceableConfigurationController {
         this.commitRowChangesForValidate();
         this.validateChanges().then( result =>{ //mob 7/15/16 #32909
             if ( result ) {
-                $log.info( "clickApplyChanges" );
-                this.tcOldLowerLevelList = this.tcLowerLevelList.slice( 0 );
-                this.tcModifiedLowerLevelList = [];
-                for ( let row of this.tcLowerLevelList ) {
-                    this.tcModifiedLowerLevelList.push( this.convertRow( row, row.isDeleted, row.isModified, row.isInserted ) );
+                if ( !this.massDataEntry ) {
+                    $log.info( "clickApplyChanges" );
+                    this.tcOldLowerLevelList = this.tcLowerLevelList.slice( 0 );
+                    this.tcModifiedLowerLevelList = [];
+                    for ( let row of this.tcLowerLevelList ) {
+                        this.tcModifiedLowerLevelList.push( this.convertRow( row, row.isDeleted, row.isModified, row.isInserted ) );
+                    }
                 }
                 this.apply();
             }
