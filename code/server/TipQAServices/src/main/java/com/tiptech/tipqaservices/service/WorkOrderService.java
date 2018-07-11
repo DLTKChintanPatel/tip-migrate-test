@@ -7,10 +7,12 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -24,6 +26,8 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
@@ -60,7 +64,10 @@ public class WorkOrderService {
     private SnProcDAO snProcDAO;
     
     @Autowired
-    private UserInfo userInfo;  
+    private UserInfo userInfo;
+    
+    @Autowired
+    private ItemDAO itemDAO;
     
     @Autowired
     private WorkOrderDAO workOrderDAO;  
@@ -259,5 +266,17 @@ public class WorkOrderService {
         }        
 
         return response;
-    }    
+    }
+
+    public WorkOrderPreQueryResponseDTO getGFracasIdentifier(WorkOrderQueryRequestDTO req) throws Exception {
+        WorkOrderPreQueryResponseDTO response = new WorkOrderPreQueryResponseDTO();
+        List<String> businessUnits = null;
+        String busUnit = req.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
+        
+        List<GFracasIdentifier> fracasIdentifierList = itemDAO.getGFracasIdentifierList( buList );
+        response.setgFracasIdentifierList(fracasIdentifierList);
+        
+        return response;
+    }
 }

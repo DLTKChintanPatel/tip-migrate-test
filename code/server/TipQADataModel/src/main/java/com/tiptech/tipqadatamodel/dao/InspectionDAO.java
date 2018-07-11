@@ -1861,7 +1861,22 @@ public class InspectionDAO extends BaseDAO {
         }
 
         if(!isNullorEmpty(request.getRevisionRequired())){
-            sb.append("         AND (REQUIRE_REVISION = :requrieRevision)\n" );
+            sb.append("         AND (REQUIRE_REVISION = :requireRevision)\n" );
+        }
+        
+        if(request.getDateApproved() != null){
+            sb.append("         AND (DATE_APPROVED >= :dateApprovedFrom)\n" );
+            sb.append("         AND (DATE_APPROVED < :dateApprovedTo)\n" );
+        }
+        
+        if(request.getDateCompleted()!= null){
+            sb.append("         AND (DATE_COMPLETED >= :dateCompletedFrom)\n" );
+            sb.append("         AND (DATE_COMPLETED < :dateCompletedTo)\n" );
+        }
+        
+        if(request.getDateRevised()!= null){
+            sb.append("         AND (CRIT_DATE >= :dateRevisedFrom)\n" );
+            sb.append("         AND (CRIT_DATE < :dateRevisedTo)\n" );
         }
 
 
@@ -1912,11 +1927,11 @@ public class InspectionDAO extends BaseDAO {
 //                    "         AND ( (CRIT_DATE >= :dateRevisedFrom) AND (CRIT_DATE < :dateRevisedTo))\n" +
 //                    "         AND ( (DATE_COMPLETED >= :dateCompletedFrom) AND (DATE_COMPLETED < :dateCompletedTo))\n" +
 
-        sb.append("ORDER BY OPERATION_CODE\n");
+        sb.append("ORDER BY CRIT_CODE\n");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity(IpTransact.class);
+        query.addEntity(IpCriteria.class);
 
         query.setParameterList( "buList", buList );
         if(!isNullorEmpty(request.getOperationCode())){
@@ -1963,6 +1978,21 @@ public class InspectionDAO extends BaseDAO {
         }
         if(!isNullorEmpty(request.getCritStatus())){
             query.setParameter( "critStatus", request.getCritStatus());
+        }        
+        if(!isNullorEmpty(request.getRevisionRequired())){
+            query.setParameter( "requireRevision", request.getRevisionRequired());
+        }
+        if(request.getDateApproved() != null){
+            query.setParameter( "dateApprovedFrom", request.getDateApproved());
+            query.setParameter( "dateApprovedTo", dateUtils.addDay(request.getDateApproved(), 1));
+        }
+        if(request.getDateCompleted()!= null){
+            query.setParameter( "dateCompletedFrom", request.getDateCompleted());
+            query.setParameter( "dateCompletedTo", dateUtils.addDay(request.getDateCompleted(), 1));
+        }
+        if(request.getDateRevised()!= null){
+            query.setParameter( "dateRevisedFrom", request.getDateRevised());
+            query.setParameter( "dateRevisedTo", dateUtils.addDay(request.getDateRevised(), 1));
         }
 //        query.setParameter( "activeDeactive", request.getActiveDeactive());
         
