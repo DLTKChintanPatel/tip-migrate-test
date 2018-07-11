@@ -8,7 +8,7 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" ng-click="">{{vm.vari[0].FULL_VIEW}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].MANAGE_INDENTURE}}</button>
@@ -42,10 +42,10 @@
                 </button>
             </div>
         </div>
-        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
+        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
             <li ng-repeat="item in vm.tcdomain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
         </ul>    
-        <div style="display: -webkit-inline-box;">
+        <div style="display: -webkit-inline-box;" ng-if="!vm.massDataEntry">
             <div class='row' style="width: 92%">
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
@@ -175,7 +175,7 @@
             </div>
         </div>
 
-        <div class="row">
+        <div class="row" ng-if="!vm.massDataEntry">
             <div class="slimAttachmentBar col-md-4 col-sm-12">
                 <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">
                     <span>
@@ -197,7 +197,7 @@
                 </div>
             </div>
         </div>
-        <div class='row'>
+        <div class='row' ng-if="!vm.massDataEntry">
             <div class='col-md-4 col-sm-6 col-xs-12'>  
                 <div>
                     <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub"/>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}
@@ -216,6 +216,43 @@
             <div class='col-md-2 col-sm-6 col-xs-12'>    
                 <div class='form-group pull-right'>
                     <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.lowerLevelAudit()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                </div>
+            </div>
+        </div>
+        <div ng-if="vm.massDataEntry">
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.upperLevelFilterElements" style="padding: 10px;">
+                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.upperLevelFilterElements">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class='row'>   
+                <div class='pull-right'>
+                    <div class='col-md-2 col-sm-6 col-xs-12'>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.filterChange()">{{vm.vari[0].QUERY}}</button>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.lowerLevelEntryElements" style="padding: 10px;">
+                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.lowerLevelEntryElements">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -392,6 +429,20 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.modelContinue()" data-dismiss="modal" ng-attr-title="{{vm.lang.YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-click="vm.modelCancel()" data-dismiss="modal" ng-attr-title="{{vm.lang.NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessageTcMassDataEntry" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
             </div>
         </div>
     </div>
