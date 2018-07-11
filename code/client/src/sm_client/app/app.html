@@ -638,8 +638,16 @@
                 </h5>
             </div>
             <div class="modal-body" style="white-space:pre-line;">
-                <div class="row"><div class="col-sm-12"><button type="button" class="btn" data-dismiss="modal" ng-click="vm.enableLanguage()">{{vm.vari[0].ENABLE_LANGUAGE}}</button></div></div>
-                <div class="row"><div class="col-sm-12"><button type="button" class="btn" data-dismiss="modal" ng-click="vm.changeLANG()">{{vm.vari[0].CHANGE_LANGUAGE}}</button></div></div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn" data-dismiss="modal" ng-click="vm.enableLanguage()">{{vm.vari[0].ENABLE_LANGUAGE}}</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn" data-dismiss="modal" ng-click="vm.changeLANG()">{{vm.vari[0].CHANGE_LANGUAGE}}</button>
+                    </div>
+                </div>
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ShowDashboard" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].SHOW_DASHBOARD}}</span></div></div>
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ClockOffCompletingSFEOP" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].CLOCK_OFF_SFE_COMPLETE}}</span></div></div>
                 <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].ENABLE_DEFAULT_OPERATION_CODE_FOR_NEW_TC}}</span></div></div>
