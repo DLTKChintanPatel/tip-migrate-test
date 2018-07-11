@@ -39,13 +39,13 @@
         <div class="col-sm-8 " ng-show="vm.resultType == 'bySupplier'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
             <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierBySupp" ng-model="vm.supplier"/>
-            <span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class=" glyphicon glyphicon-search"></span>
+            <span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class=" fa fa-ellipsis-v"></span>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionBySupplier" readonly ng-model="vm.supplierDescription">
         </div>
         <div class="col-sm-8" ng-show="vm.resultType == 'byPartNumber'">
              <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
             <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierByPartNum" ng-model="vm.supplier">
-            <span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class=" glyphicon glyphicon-search"></span>
+            <span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class=" fa fa-ellipsis-v"></span>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByPartNum" readonly ng-model="vm.supplierDescription">
             <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
             <input type="text" size="30" class="form-control input-sm" id="partNumber" placeholder="{{vm.vari[0].PART_NUMBER}}" ng-model="vm.partNumber">
@@ -53,7 +53,7 @@
         <div class="col-sm-8" ng-show="vm.resultType == 'byCommodityCode'">
             <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
             <input type="text" placeholder="{{vm.vari[0].SUPPLIER}}" ng-change="vm.findSupplier()" size="15" class="form-control input-sm" id="supplierByCommodityCode" ng-model="vm.supplier">
-            <span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class=" glyphicon glyphicon-search"></span>
+            <span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer" class=" fa fa-ellipsis-v"></span>
             <input type="text" size="30" class="form-control input-sm" id="supplierDescriptionByCommodityCode" readonly ng-model="vm.supplierDescription">
             <label for="commodityCode">{{vm.vari[0].COMMODITY_CODE}}</label>
             <input type="text" size="30" class="form-control input-sm" id="commodityCode" placeholder="{{vm.vari[0].COMMODITY_CODE}}"

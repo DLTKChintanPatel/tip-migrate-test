@@ -5,14 +5,14 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import Grid from '../grid/grid';
+import Grid from '../../grid/grid';
 import deviceApprovalComponent from './deviceApproval.component';
 import deviceApprovalService from './deviceApproval.svc';
-import itemMasterControlForm from '../common/itemMasterControlForm/itemMasterControlForm';
+import itemMasterControlForm from '../../common/itemMasterControlForm/itemMasterControlForm';
 
 import 'angular-ui-sortable';
 
-let deviceApproval = angular.module('app.deviceapproval', [
+let deviceApproval = angular.module('deviceapproval', [
     'ui.router','dx','ngSanitize', 'grid',
     itemMasterControlForm.name,
 ])
@@ -20,7 +20,7 @@ let deviceApproval = angular.module('app.deviceapproval', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.deviceapproval', {
+            .state('app.traceableconfiguration.deviceapproval', {
                 url: '/deviceapproval',
                 template: '<deviceapproval></deviceapproval>'
             });

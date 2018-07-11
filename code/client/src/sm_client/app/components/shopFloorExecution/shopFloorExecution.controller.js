@@ -53,6 +53,7 @@ class ShopFloorExecutionController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        this.domain.showSfeHeader = true;
 
         this.sfeViewOnly = ( this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
         this.sfeIPAccess = this.userCanViewPage( this.userData.menuAccessMap.IPfrmIpInspect4 );
@@ -169,6 +170,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+    }
+
+    setShowSfeHeader(showSfeHeader) {
+        this.showSfeHeader = showSfeHeader;
     }
 
     getQuickQueryEntry () {

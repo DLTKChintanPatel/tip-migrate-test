@@ -201,13 +201,13 @@ class OperationCodeListService
             },
             {            
                 alignment: 'center',
-                dataField: '',
+                dataField: 'customDataCaptureEnabled',
                 caption: lang.CUSTOM_DATA_CAPTURE,
-                // dataType: 'boolean',
-                // calculateCellValue: function (data) {
-                //     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
-                //     return cellvalue;
-                // },
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.customDataCaptureEnabled == 'T' || data.customDataCaptureEnabled == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
