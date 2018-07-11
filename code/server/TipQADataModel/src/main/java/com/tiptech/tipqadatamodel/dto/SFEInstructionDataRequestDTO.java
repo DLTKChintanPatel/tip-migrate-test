@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private String operationCode;
     private String partNumber;
+    private String partRevision;
     private String workOrder;
     private Long stepOrder;
     private Long subStepOrder;
@@ -20,9 +21,10 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         super();
     }
 
-    public SFEInstructionDataRequestDTO(String operationCode, String partNumber, String workOrder, Long stepOrder, Long subStepOrder, String businessUnit) {
+    public SFEInstructionDataRequestDTO(String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long subStepOrder, String businessUnit) {
         this.operationCode = operationCode;
         this.partNumber = partNumber;
+        this.partRevision = partRevision;
         this.workOrder = workOrder;
         this.stepOrder = stepOrder;
         this.subStepOrder = subStepOrder;
@@ -68,10 +70,18 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     public void setSubStepOrder(Long subStepOrder) {
         this.subStepOrder = subStepOrder;
     }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
     
-     public boolean validate() throws Exception {
+    public boolean validate() throws Exception {
         boolean result;
-        if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {
+        if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getPartRevision() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {
             String message = "Query request expects a value for the following : \nReceived the values :\nConditions : ";
             throw new IllegalArgumentException(message);
         } 

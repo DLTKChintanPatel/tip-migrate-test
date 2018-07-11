@@ -55,8 +55,9 @@ public class SerialService {
     final static String TYPE = "06";
     final static String PARTDI = "1P";
     final static String SERIALDI = "S";
-    final static String RAWPAT = "^\\[\\)>(?:" + RS + "|)06(?:" + GS +"|)(?:17V|12V|7L)(.+)" + GS + "1P(.+)" + GS +"S(.+)" + RS + EOT ;        
-
+    final static Pattern RAWPAT = Pattern.compile( "^\\[\\)>(?:" + RS + "|)06(?:" + GS + "|)(?:17V|12V|7L)(.+)" + GS + "1P(.+)" + GS + "S(.+)" + RS + EOT );        
+    final static Pattern AGENCYPAT = Pattern.compile( "^(?:\\[\\)>06|)(.+)" );
+    
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
@@ -336,6 +337,10 @@ public class SerialService {
         String concatUid = uDto.getConcatenatedUid();
         String rawUid = uDto.getRawUid();
         
+        Matcher am = AGENCYPAT.matcher( concatUid );
+        if ( am.find() ) {
+            concatUid = am.group(1);
+        }
         String agencyCode;
         if ( concatUid.startsWith( "D") ) {
             agencyCode = "D";
@@ -344,8 +349,7 @@ public class SerialService {
         }
         response.put( "agencyCode", agencyCode );
         
-        Pattern pat = Pattern.compile( RAWPAT );
-        Matcher m = pat.matcher( rawUid );
+        Matcher m = RAWPAT.matcher( rawUid );
         
         String enterpriseId = null;
         String partNumber = null;

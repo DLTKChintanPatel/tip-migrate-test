@@ -4,6 +4,7 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
@@ -26,6 +27,7 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
 import org.apache.logging.log4j.Logger;
@@ -434,6 +436,22 @@ public class IPInspectionController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GetProcessCodesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ipMaintenance/getIpSpecificCrit", method = RequestMethod.PUT)
+    public IpSpecificCriteriaResponseDTO getAutoFillingInspectionProcessCodes(@RequestBody IpSpecificCriteriaRequestDTO request){
+        IpSpecificCriteriaResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getIpSpecificCriteriaQueryResult(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpSpecificCriteriaResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

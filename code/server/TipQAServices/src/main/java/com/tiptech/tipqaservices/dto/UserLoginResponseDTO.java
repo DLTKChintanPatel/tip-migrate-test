@@ -50,6 +50,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     private Map<String, Set<String>> approvalGroups;
     private boolean showDashboard;
     private String moduleId;
+    private List<String> empSkillLevel;
     
     public UserLoginResponseDTO() {
         isAuthenticated = false;
@@ -355,5 +356,15 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setModuleId(String moduleId) {
         this.moduleId = moduleId;
     }
+
+    public List<String> getEmpSkillLevel() {
+        return empSkillLevel;
+    }
+
+    public void setEmpSkillLevel(List<String> empSkillLevel) {
+        this.empSkillLevel = empSkillLevel;
+    }
+    
+    
     
 }

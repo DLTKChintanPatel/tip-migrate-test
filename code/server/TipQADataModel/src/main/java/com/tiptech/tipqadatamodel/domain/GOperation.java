@@ -62,7 +62,8 @@ public class GOperation  implements java.io.Serializable {
      private String reqSfeWitness; // default "N"
      // Non DB Field
      private String isAttachmentGrpTemplateRevised;
-
+     private String customDataCaptureEnabled;
+     
     public GOperation() {
     }
 
@@ -543,6 +544,14 @@ public class GOperation  implements java.io.Serializable {
 
     public void setReqSfeWitness(String reqSfeWitness) {
         this.reqSfeWitness = reqSfeWitness;
+    }
+
+    public String getCustomDataCaptureEnabled() {
+        return customDataCaptureEnabled;
+    }
+
+    public void setCustomDataCaptureEnabled(String customDataCaptureEnabled) {
+        this.customDataCaptureEnabled = customDataCaptureEnabled;
     }
 
 }

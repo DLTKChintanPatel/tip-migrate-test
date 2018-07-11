@@ -34,6 +34,7 @@ public class OperationCodeQueryRequestDTO {
     private String allowQueryLbuCodeMaint;
     //extension table
     private String reqSfeWitness;
+    private String customDataCaptureEnabled;
 
     public String getOperationCode() {
         return operationCode;
@@ -210,6 +211,14 @@ public class OperationCodeQueryRequestDTO {
 
     public void setReqSfeWitness(String reqSfeWitness) {
         this.reqSfeWitness = reqSfeWitness;
+    }
+
+    public String getCustomDataCaptureEnabled() {
+        return customDataCaptureEnabled;
+    }
+
+    public void setCustomDataCaptureEnabled(String customDataCaptureEnabled) {
+        this.customDataCaptureEnabled = customDataCaptureEnabled;
     }
     
 }

@@ -73,6 +73,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
@@ -428,6 +429,10 @@ public class UserService {
         userLoginResponseDTO.setCanEnableLanguages(this.canEnableLanguages(loginId)); 
         // Need to be able to check for site code enabled
         userLoginResponseDTO.setActivateSupplierBySiteCode(gBusinessUnit.getActivateSupplierBySiteCode().equals("T"));
+        
+        //Set Skill Level list
+        List<GSkillsToEmp> skillToEmpList = getGSkillsToEmpList(userLoginResponseDTO.getLoginId(), userLoginResponseDTO.getBusinessUnit());
+        userLoginResponseDTO.setEmpSkillLevel(getListOfSkill(skillToEmpList));
 
         // ---------------------------------------
         // Adding menu security
@@ -1042,5 +1047,16 @@ public class UserService {
         response.setHasSkills(hasSkill);
         response.setClockOn(clockOn);
         return response;
+    }
+    
+    private List<String> getListOfSkill(List<GSkillsToEmp> gSkillsToEmpList){
+        List<String> skillList = new ArrayList<>();
+        if(isNull(gSkillsToEmpList)){
+            for(GSkillsToEmp record: gSkillsToEmpList){
+                skillList.add(record.getSkillLevel());
+            }
+        }
+
+        return skillList;
     }
 }
