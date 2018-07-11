@@ -1124,6 +1124,11 @@ class DataService {
         };
         return this.doPut( 'ip/getIPInspectListForPartNumber', params, true );
     }
+
+    getSpecificCriteriaList(params){
+        return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
+    }
+
     getNCListForPartNumber ( partNumber ) {
         const params = {
             "partNum":            partNumber,

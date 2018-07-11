@@ -17,7 +17,7 @@
 </div>
 
 <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
-<div id="shopFloorUiTop">
+<div id="shopFloorUiTop" ng-hide="!vm.domain.showSfeHeader">
 <div class="header-contents row white-bk" style="margin: 0px;">
     <div class="col-sm-12">
         <div class="row">
@@ -208,14 +208,13 @@
     </ul>
 </div>
 </div>
-    <div class="row margin-btn-rows" style="margin-left: -15px;margin-right: -15px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
-        <!-- <div class="col-md-1 col-sm-1">
-        </div> -->
-        <div class="col-md-12 col-sm-12 col-xs-12">
-                <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
-
+    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC' || !vm.domain.showSfeHeader">
+        <div class="col-md-1 col-sm-1">
+            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+        </div>
+        <div class="col-md-8 col-sm-8">
             <i class="tasks"></i>
-            <button style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
@@ -224,16 +223,17 @@
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
             <!-- for witness, remove operationStatus== 'S' if not needed-->
             <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus!='S'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
-            <div class="pull-right" style="display: -webkit-inline-box">
-                <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-                <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
-                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
-                <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
-                <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
-            </div>            
         </div>
-        <!-- <div class="col-md-3 col-sm-4 col-xs-12 pull-right">
-            </div> -->
+        <div class="col-sm-3 pull-right">
+            <!-- enable -->
+            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
+            <!-- disabled -->
+            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+
+            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
+            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
+            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+        </div>
     </div>
     <ui-view></ui-view>
     <!-- <div class="example-6 white-bk">
@@ -309,7 +309,7 @@
 </div>
 
 
-<!-- Supervisor Override Modal -->
+<!-- Skill Level Warning Modal -->
 <div class="modal" id="supervisorOverride" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">

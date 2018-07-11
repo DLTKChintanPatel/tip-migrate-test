@@ -23,6 +23,8 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
             routeCode: "",
             partNumber: ""
         };
+        this.domain.showSfeHeader = false;
+
 
         this.activate();
 
@@ -39,30 +41,36 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
     }
 
     openWorkOrderFindForm() {
+        angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this, null, null);
     }
 
     openRouteCodeFindForm() {
+        angular.element("#routeCodeQuery").modal("show");
         openRouteCodeFindForm(this);
     }
 
     openPartNumberFindForm() {
+        angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 
     selectWorkOrderFind(row) {
+        angular.element('#WorkOrderFind').modal('hide');
         if(row) {
-            this.header.workOrder = workOrder;
+            this.header.workOrder = row.workOrder;
         }
     }
 
     routeCodeFindFormGridClickOK(row) {
+        angular.element("#routeCodeQuery").modal("hide");
         if(row) {
             this.header.routeCode = row.routeCode;
         }
     }
 
     partNumberFindFormGridClickOK(rows) {
+        angular.element('#partNumberQuery').modal('hide');
         if(rows && rows.length > 0) {
             this.header.partNumber = rows[0].partNumber;
         }
