@@ -2549,3 +2549,6 @@ DATE_COMPLETION_SCHEDULED = Date Completion Scheduled
 CONTRACT = Contract
 WORK_ORDER_PRIORITY = Work Order Priority
 IP_SPECIFIC_CRITERIA = IP Specific Criteria
+COMMON_CRITERIA_CODE = Common Criteria Code
+REVIEW_APPROVAL = Review/Approval
+CRITERIA_USAGE = Criteria Usage
