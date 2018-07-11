@@ -52,6 +52,9 @@ public class InfoDrilldownService {
             case PLANNER:
                 response.setItems(getPlannerInfo(request, buList));
                 break;
+            case SUPERVISOR:
+                response.setItems(getSupervisorInfo(request, buList));
+                break;
 //            case ITEMMASTER:
 //                break;               
             default:  
@@ -146,6 +149,23 @@ public class InfoDrilldownService {
         req.setPlanner(request.getDrilldownValue());
         response.put("PART_PLANNER", request.getDrilldownValue());
 
+        LinkedHashMap<String, String> info = getLoginAndResponse(req, businessUnitList);
+        Set<String> keys = info.keySet();
+        keys.forEach((k) -> {
+            response.put(k, info.get(k));
+        });        
+                
+        return response;
+    }
+    
+    private LinkedHashMap<String, String> getSupervisorInfo(InfoDrilldownRequestDTO request, List<String> businessUnitList) {
+        LinkedHashMap<String,String> response = new LinkedHashMap();
+        FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
+
+        req.setBusinessUnit(request.getBusinessUnit());
+        req.setBuyer(request.getDrilldownValue());
+        response.put("WORK_SUPERVISOR", request.getDrilldownValue());
+        
         LinkedHashMap<String, String> info = getLoginAndResponse(req, businessUnitList);
         Set<String> keys = info.keySet();
         keys.forEach((k) -> {
