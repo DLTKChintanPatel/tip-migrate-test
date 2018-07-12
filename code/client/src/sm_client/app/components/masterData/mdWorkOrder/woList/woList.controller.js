@@ -1,10 +1,11 @@
 'use strict';
 import $log from 'hlog';
-import MDWorkOrderController from '../mdWorkOrder.controller';
+// import MDWorkOrderController from '../mdWorkOrder.controller';
+import MasterDataController from '../../masterData.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
-class WOListController extends MDWorkOrderController {
+class WOListController extends MasterDataController {
     constructor(woListService, dataService, $state, masterdatadomain, $stateParams, $q, $scope, $location, $timeout) {
         super('woList', dataService, masterdatadomain, woListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;

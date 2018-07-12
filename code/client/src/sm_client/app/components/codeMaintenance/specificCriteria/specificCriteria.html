@@ -1,0 +1,76 @@
+
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].OPERATION_CODE}}</label>
+            <input type="text" ng-model="vm.domain.selectedListRow.critCode" class="form-control" readonly>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].STEP_ORDER}}</label>
+            <input type="number" ng-model="vm.domain.selectedListRow.stepOrder" class="form-control" readonly>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+            <input type="number" ng-model="vm.domain.selectedListRow.subStepOrder" class="form-control" readonly>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].CUSTOMER}}</label>
+            <input type="text" ng-model="vm.domain.selectedListRow.customer" class="form-control" readonly>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].PART_NUMBER}}</label>
+            <input type="text" ng-model="vm.domain.selectedListRow.critCode" class="form-control" readonly>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].PART_REVISION}}</label>
+            <input type="number" ng-model="vm.domain.selectedListRow.partRev" class="form-control" readonly>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].PROCESS_CODE}}</label>
+            <input type="number" ng-model="vm.domain.selectedListRow.processCode" class="form-control" readonly>
+        </div>
+        <div class="col-md-3 col-sm-3">
+            <label>{{ vm.vari[0].CRITERIA_STATUS}}</label>
+            <input type="text" ng-model="vm.domain.selectedListRow.critStatus" class="form-control" readonly>
+        </div>
+    </div>
+</div>
+
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="specCritQuery" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.specificcriteria.specificcriteriaquery" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].QUERY}}
+            </a>
+        </li>
+        <li id="specCritList" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.specificcriteria.specificcriterialist" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].LIST}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>

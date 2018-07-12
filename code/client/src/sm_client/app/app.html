@@ -356,6 +356,12 @@
                                     <span class="title">{{vm.vari[0].WORK_INSTRUCTION}}</span>
                                 </a>
                             </li>
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('IPfrmIpCommCrit121') || vm.vari[0].ENVIRONMENT === 'PROD'}">
+                                <a ui-sref="app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria">
+                                    <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].COMMON_CRITERIA}}</span>
+                                </a>
+                            </li>
                         </ul>
                     </li>
                     <li class="nav-item">

@@ -2824,6 +2824,11 @@ class DataService {
         return this.doPut( '/getOperationCodeQueryResult', params );
     }
 
+    // Specific Instruction
+    getSpecificInstructionQueryResult ( params ) {
+        return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
@@ -2965,6 +2970,10 @@ class DataService {
 
     completeTraceableConfigureation ( params ) {
         return this.doPut( '/tc/complete', params );
+    }
+
+    getFracasIdentifier ( params ) {
+        return this.doPut( '/getFracasIdentifier', params );
     }
 
     static factory ( $q, $http, restService ) {

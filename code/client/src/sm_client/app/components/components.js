@@ -9,7 +9,7 @@ import './supplierCategory/supplierCategory'
 import './codeMaintenance/codeMaintenance'
 import './codeMaintenance/operationCode/operationCode'
 import './codeMaintenance/specificInstruction/specificInstruction' 
-//import './codeMaintenance/specificCriteria/specificCriteria'
+import './codeMaintenance/specificCriteria/specificCriteria'
 import './auditAdministration/auditAdministration'
 import './correctiveAction/correctiveAction'
 import './nonconformance/nonconformance'
@@ -55,7 +55,7 @@ export default angular.module('app.components', [
     'app.shopfloorexecution',
     'app.ipinspect',
     'app.documentviewer',
-    //'app.specificcriteria',
+    'app.specificcriteria',
     'app.masterdata',
     'app.traceableconfiguration',
     // 'app.deviceapproval',
