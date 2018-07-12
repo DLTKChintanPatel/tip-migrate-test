@@ -1140,7 +1140,7 @@ public class TraceableConfigurationListService {
             List<Long> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
             tempChart.setTiCount(tiList.size()); 
             
-            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(),lowerList1.getPartDesc(),null,tempChart.getNcCount(),tempChart.getIpCount(),tempChart.getRiCount(),tempChart.getTiCount(),null));
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(),lowerList1.getPartDesc(),null,tempChart.getNcCount(),tempChart.getIpCount(),tempChart.getRiCount(),tempChart.getTiCount(),null, req.getUlLotCode()));
             
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
@@ -1180,7 +1180,7 @@ public class TraceableConfigurationListService {
         List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(),req.getUlSerialNumber(),req.getUlLotCode(),req.getUlHeatCode(),req.getUlDateCode(),req.getBusinessUnit());
         responseChart.setTiCount(tiList.size()); 
         
-        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(),req.getUlPartNumber(),null, req.getUlOperation(),responseChart.getNcCount(),responseChart.getIpCount(),responseChart.getRiCount(),responseChart.getTiCount(),req.getWorkOrder()));
+        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(),req.getUlPartNumber(),null, req.getUlOperation(),responseChart.getNcCount(),responseChart.getIpCount(),responseChart.getRiCount(),responseChart.getTiCount(),req.getWorkOrder(), req.getUlLotCode()));
         responseChart.setChildren(chartChildren);
         
         response.setTraceableIndenturedTreeView(responseTree);
@@ -1190,10 +1190,13 @@ public class TraceableConfigurationListService {
         return response;
     }
      
-    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op,int nc,int ip, int ri,int ti, String wo){
+    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op,int nc,int ip, int ri,int ti, String wo, String lotCode){
         String response = "";
         if(sn != null){
             response += ("S/N: " + sn + "</br>"); 
+        }
+        if(StringHelper.isNullorEmpty(lotCode)){
+            response += ("L/C: " + lotCode + "</br>"); 
         }
         if(pn != null){
             response += ("P/N: " + pn + "</br>"); 
@@ -1201,24 +1204,25 @@ public class TraceableConfigurationListService {
         if(partDesc != null){
             response += (partDesc + "</br>"); 
         }
-        if(op != null){
-            response += ("Operation Code: " + op + "</br>"); 
-        }
-        if(nc > 0){
-            response += ("Nonconformances: " + nc + "</br>"); 
-        }
+//        if(op != null){
+//            response += ("Operation Code: " + op + "</br>"); 
+//        }
+
         if(ip > 0){
-            response += ("Inprocess Inspections: " + ip + "</br>"); 
-        }
-        if(ri > 0){
-            response += ("Receiving Inspections: " + ri + "</br>"); 
+            response += ("IP Count: " + ip + "</br>"); 
         }
         if(ti > 0){
-            response += ("Test/Inspections: " + ti + "</br>"); 
+            response += ("T/I Count: " + ti + "</br>"); 
         }
-        if(wo != null){
-            response += ("</br>" + "Work Order: " + wo + "</br>"); 
+        if(ri > 0){
+            response += ("R/I Count: " + ri + "</br>"); 
         }
+        if(nc > 0){
+            response += ("NC Count: " + nc + "</br>"); 
+        }
+//        if(wo != null){
+//            response += ("</br>" + "Work Order: " + wo + "</br>"); 
+//        }
         
         return response;
     }
