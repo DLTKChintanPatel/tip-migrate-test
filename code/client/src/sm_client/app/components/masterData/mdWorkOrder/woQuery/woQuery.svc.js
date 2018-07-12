@@ -5,8 +5,12 @@ class woQueryService {
         this.dataService = dataService;
     }
 
-    getFracasIdentifier(request) {
-        return this.dataService.getFracasIdentifier(request).then(result => result.data);
+    getPreWOQueryData(request) {
+        return this.dataService.getPreWOQueryData(request).then(result => result.data);
+    }
+
+    getWOQueryResult(request) {
+        return this.dataService.getWOQueryResult(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

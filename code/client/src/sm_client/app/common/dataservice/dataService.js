@@ -2972,8 +2972,12 @@ class DataService {
         return this.doPut( '/tc/complete', params );
     }
 
-    getFracasIdentifier ( params ) {
-        return this.doPut( '/getFracasIdentifier', params );
+    getPreWOQueryData ( params ) {
+        return this.doPut( '/getPreWOQueryData', params );
+    }
+
+    getWOQueryResult ( params ) {
+        return this.doPut( '/getWOQueryResult', params );
     }
 
     static factory ( $q, $http, restService ) {
