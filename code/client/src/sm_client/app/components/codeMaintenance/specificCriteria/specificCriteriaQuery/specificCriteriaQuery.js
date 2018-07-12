@@ -8,9 +8,14 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import specificCriteriaQueryComponent from './specificCriteriaQuery.component';
 import specificCriteriaQueryService from './specificCriteriaQuery.svc';
+import operationFindForm from '../../../common/operationFindForm/operationFindForm';
+import processCodeFindForm from '../../../common/processCodeFindForm/processCodeFindForm';
+import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
 
 let specificCriteriaQuery = angular.module('specificCriteriaQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
+    'partnumberfindform','customerfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

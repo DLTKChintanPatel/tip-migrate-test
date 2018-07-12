@@ -2,6 +2,10 @@
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
 import GridController from '../../../grid/grid.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaQueryController extends SpecificCriteriaController {
@@ -113,6 +117,49 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
 
     clear(){
         this.initializeVariables();
+    }
+
+    openOperationFind () {
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.appliesTo.push( "APPLIES_TO_IP" );
+        openOperationFindForm( this, findFormParams );
+        angular.element( '#operationQuery' ).modal( 'show' );
+    }
+
+    selectOperationFind ( rowData ) {
+        angular.element( '#operationQuery' ).modal( 'hide' );
+        this.operationCode = rowData.operationCode;
+    }
+
+    openProcessCodeFindForm () {
+        angular.element( '#processCodeQuery' ).modal( 'show' );
+        openProcessCodeFindForm( this );
+    }
+
+    processCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        this.processCode = selectedRow[0].processCode;
+    }
+
+    openPartFind () {
+        openPartNumberFindForm( this, true );
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        this.partNumber = rowData[0].partNumber;
+    }
+
+    openCustomerFindForm () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        this.customer = selectedRow[0].customer;
     }
     
   
