@@ -8,6 +8,7 @@ class IpCommonCriteriaDomain {
         this.oldCommonCriteriaList = [];
         this.deletedCommonCriteriaList = [];
         this.commonCriteriaIndex = 0;
+        this.currentCommonCriterion = {};
         this.editAccess = false;
         this.viewAccess = false;
         this.changeMade = false;
@@ -19,6 +20,7 @@ class IpCommonCriteriaDomain {
         this.oldCommonCriteriaList.splice(0, this.oldCommonCriteriaList.length);
         this.deletedCommonCriteriaList.splice(0, this.deletedCommonCriteriaList.length);
         this.commonCriteriaIndex = 0;
+        this.currentCommonCriterion = {};
         this.editAccess = false;
         this.viewAccess = false;
         this.changeMade = false;

@@ -10,10 +10,13 @@ import Grid from '../../../grid/grid';
 import ipCommonCriteriaService from '../../../ipInspect/ipCommonCriteria/ipCommonCriteria.svc';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
+import sfeIpCommonCriteriaQuery from './sfeIpCommonCriteriaQuery/sfeIpCommonCriteriaQuery';
+import sfeIpCommonCriteriaCommonCriteria from './sfeIpCommonCriteriaCommonCriteria/sfeIpCommonCriteriaCommonCriteria';
+import sfeIpCommonCriteriaReviewApproval from './sfeIpCommonCriteriaReviewApproval/sfeIpCommonCriteriaReviewApproval';
 
 import controller from '../../../ipInspect/ipCommonCriteria/ipCommonCriteria.controller';
 import domain from '../../../ipInspect/ipCommonCriteria/ipCommonCriteria.domain';
-import template from '../../../ipInspect/ipCommonCriteria/ipCommonCriteria.html!text';
+import template from './sfeIpCommonCriteria.html!text';
 
 let ipCommonCriteriaComponent = function () {
     return {
@@ -27,16 +30,21 @@ let ipCommonCriteriaComponent = function () {
 };
 
 let ipCommonCriteria = angular.module( 'sfeipcommoncriteria', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'programfindform', 'loginidfindform',
-    'partnumberfindform', 'commodityfindform', 'partgroupfindform', 'productgroupfindform',
-    'productsubgroupfindform', 'customerfindform', 'workorderfindform', 'workcenterfindform',
-    'projectfindform', 'contractfindform'
+    'ui.router',
+    'dx',
+    'ngSanitize',
+    'app.common',
+    'grid',
+    sfeIpCommonCriteriaQuery.name,
+    sfeIpCommonCriteriaCommonCriteria.name,
+    sfeIpCommonCriteriaReviewApproval.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria', {
+                "abstract": true,
                 "url":      '/sfeipcommoncriteria',
                 "template": '<sfeipcommoncriteria></sfeipcommoncriteria>'
             } );

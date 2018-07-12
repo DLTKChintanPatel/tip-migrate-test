@@ -12,15 +12,26 @@ import ipCommonCriteriaService from './ipCommonCriteria.svc';
 import ipCommonCriteriaDomain from './ipCommonCriteria.domain';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
+import ipCommonCriteriaQuery from './ipCommonCriteriaQuery/ipCommonCriteriaQuery';
+import ipCommonCriteriaCommonCriteria from './ipCommonCriteriaCommonCriteria/ipCommonCriteriaCommonCriteria';
+import ipCommonCriteriaReviewApproval from './ipCommonCriteriaReviewApproval/ipCommonCriteriaReviewApproval';
 
 let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
+    'ui.router',
+    'dx',
+    'ngSanitize',
+    'app.common',
+    'grid',
+    ipCommonCriteriaQuery.name,
+    ipCommonCriteriaCommonCriteria.name,
+    ipCommonCriteriaReviewApproval.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.ipinspect.ipcommoncriteria', {
+                "abstract": true,
                 "url":      '/ipcommoncriteria',
                 "template": '<ipcommoncriteria></ipcommoncriteria>'
             } );
