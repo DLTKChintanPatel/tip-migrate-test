@@ -71,6 +71,12 @@
                 {{vm.vari[0].LIST}}
             </a>
         </li>
+        <li id="specCritDetail" role="presentation" ui-sref-active="active" style="max-width:10em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.specificcriteria.specificcriteriadetail" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].SPECIFIC_CRITERIA}}
+            </a>
+        </li>
     </ul>
     <ui-view></ui-view>
 </div>

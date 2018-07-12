@@ -5,26 +5,26 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.critCode" maxlength="15">
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.operationCode"  ng-change="vm.updateField()">
+                <input type="text" class="form-control" ng-model="vm.operationCode"  ng-change="vm.updateField()"><span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].SUB_STEP_ORDER }}</label>
                 <input type="number" ng-model="vm.subStepOrder" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].PART_NUMBER }}</label>
-                <input type="text" ng-model="vm.partNumber" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" ng-model="vm.partNumber" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <select ng-model="vm.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].DEFECT_LOCATION }}</label>
                 <input type="text" ng-model="vm.defectLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
-                <input type="text" ng-model="vm.customer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" ng-model="vm.customer" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].REVISED_BY }}</label>
@@ -40,9 +40,9 @@
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
                 <input type="number" class="form-control" ng-model="vm.stepOrder" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
             </div>
-            <div class=" equal-margin ">
+            <div class=" equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE }}</label>
-                <input type="text" ng-model="vm.processCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+                <input type="text" ng-model="vm.processCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"/><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION }}</label>
@@ -111,6 +111,14 @@
         </div>
     </div>
 </div>
+
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
 
 <!-- Warning Modal -->
 <div class="modal fade" id="specCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

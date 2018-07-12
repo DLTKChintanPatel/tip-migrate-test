@@ -6,6 +6,29 @@ class woListService {
     }
 
     
+    getListGridColumns(lang){
+        let columns = [
+           {
+               alignment: 'center',
+               dataField: 'workOrder',
+               caption: lang.WORK_ORDER
+           },
+           {
+               alignment: 'center',
+               dataField: 'partNumber',
+               caption: lang.PART_NUMBER
+           },
+           {
+               alignment: 'center',
+               dataField: 'partRevision',
+               caption: lang.PART_REVISION
+           },
+       ];
+       return columns;
+   }
+
+
+    
 
     static factory ( dataService ) {
         return new woListService( dataService );

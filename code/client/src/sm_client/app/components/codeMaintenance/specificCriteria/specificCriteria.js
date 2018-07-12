@@ -9,6 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import specificCriteriaService from './specificCriteria.svc';
 import specificCriteriaQuery from './specificCriteriaQuery/specificCriteriaQuery';
+import specificCriteriaDetail from './specificCriteriaDetail/specificCriteriaDetail';
 import specificCriteriaList from './specificCriteriaList/specificCriteriaList';
 /// import auditResult from './auditResult/auditResult';
 import specificCriteriaDomain from './specificCriteria.domain';
@@ -19,6 +20,7 @@ let specificCriteria = angular.module('app.specificcriteria', [
     'ui.router',
     'ui.bootstrap',
     specificCriteriaQuery.name,
+    specificCriteriaDetail.name,
     specificCriteriaList.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
