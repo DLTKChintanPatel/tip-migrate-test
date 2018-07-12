@@ -1761,7 +1761,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
         this.loadCustomElements();
-        recordIsViewOnly = this.self.domain.currentOperationInfo.isOperationReadOnly;
+        recordIsViewOnly = self.domain.currentOperationInfo.isOperationReadOnly;
         
     }
 
@@ -2852,7 +2852,7 @@ class ShopFloorExecutionController extends ComponentController {
                             }
                             if (this.customDataCaptureView[i].maxLimitTc) {
                                 this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc ? this.customDataCaptureView[i].minLimitTc : 0;
-                                this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
+                                //this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                             }
                         }
                         this.loadUILayout();
@@ -2886,7 +2886,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
             }
-            if ( this.self.domain.currentOperationInfo.isOperationReadOnly ) {
+            if ( this.domain.currentOperationInfo.isOperationReadOnly ) {
                 super.setScreenViewOnly( [ this.customDataCaptureView ] );
             }
             this.assignUILayoutDataSources( this.customDataCaptureView );
