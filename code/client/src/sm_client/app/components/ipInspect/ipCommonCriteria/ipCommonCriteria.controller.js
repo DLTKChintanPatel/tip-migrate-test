@@ -24,6 +24,7 @@ class IpCommonCriteriaController extends IpInspectController {
             businessUnit: ""
         };
 
+
         this.determineAccess();
 
         $log.info( "ipInspectController-state: ", $state );
@@ -77,9 +78,18 @@ class IpCommonCriteriaController extends IpInspectController {
         return !this.domain.editAccess || !this.domain.changeMade;
     }
 
+    updateCurrentRecord() {
+        if (this.domain.commonCriteriaList.length > 0) {
+            this.domain.currentCommonCriterion = this.commonCriterionList[this.domain.commonCriteriaIndex];
+        } else {
+            this.domain.currentCommonCriterion = {};
+        }
+    }
+
     firstRecord() {
         if(this.allowPrevRecord()) {
             this.domain.commonCriteriaIndex = 0;
+            this.updateCurrentRecord();
             this.updateHeader();
             this.scope.$broadcast('SELECTED_COMMON_CRITERION');
         }
@@ -88,6 +98,7 @@ class IpCommonCriteriaController extends IpInspectController {
     prevRecord() {
         if(this.allowPrevRecord()) {
             this.domain.commonCriteriaIndex--;
+            this.updateCurrentRecord();
             this.updateHeader();
             this.scope.$broadcast('SELECTED_COMMON_CRITERION');
         }
@@ -96,6 +107,7 @@ class IpCommonCriteriaController extends IpInspectController {
     nextRecord() {
         if(this.allowNextRecord()) {
             this.domain.commonCriteriaIndex++;
+            this.updateCurrentRecord();
             this.updateHeader();
             this.scope.$broadcast('SELECTED_COMMON_CRITERION');
         }
@@ -104,6 +116,7 @@ class IpCommonCriteriaController extends IpInspectController {
     lastRecord() {
         if(this.allowNextRecord()) {
             this.domain.commonCriteriaIndex = this.domain.commonCriteriaList.length - 1;
+            this.updateCurrentRecord();
             this.updateHeader();
             this.scope.$broadcast('SELECTED_COMMON_CRITERION');
         }
@@ -113,6 +126,7 @@ class IpCommonCriteriaController extends IpInspectController {
         if(this.canEditRecord()) {
             this.domain.commonCriteriaList.push(this.newCommonCriteria());
             this.domain.commonCriteriaIndex = this.domain.commonCriteriaList.length - 1;
+            this.updateCurrentRecord();
             this.domain.changeMade = true;
             this.updateHeader();
             this.scope.$broadcast('CREATED_COMMON_CRITERION');
@@ -128,6 +142,7 @@ class IpCommonCriteriaController extends IpInspectController {
             if(this.domain.commonCriteriaIndex > 0) {
                 this.domain.commonCriteriaIndex--;
             }
+            this.updateCurrentRecord();
             this.domain.changeMade = true;
             this.updateHeader();
             this.scope.$broadcast('DELETED_COMMON_CRITERION');
@@ -188,12 +203,6 @@ class IpCommonCriteriaController extends IpInspectController {
         }
         return doLogout;
     }
-
-    setScreenViewOnly () {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-        super.setScreenViewOnly( combinedArrayOfAllSection );
-    }
-
 }
 
 export default IpCommonCriteriaController;

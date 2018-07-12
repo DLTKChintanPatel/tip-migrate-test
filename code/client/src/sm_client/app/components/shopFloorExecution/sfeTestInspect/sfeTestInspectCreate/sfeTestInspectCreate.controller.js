@@ -55,7 +55,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
         });
     }
-
+/*
     loadCustomElements() {
         let params = {
             moduleFk: this.domain.currentOperationInfo.operation.goperationPk,
@@ -110,37 +110,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
             });
         }
-    }
+    } */
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayoutFromDB() {
-        let operationCode = this.domain.currentOperationInfo.operation.operationCode;
-        let typeRev = this.domain.currentOperationInfo.operation.revision;
-        //let operationCode = 'OPCODE1'
-        let params = {
-            loginId: this.userData.loginId,
-            screenName: 'operationCustomDataCapture',
-            typeCode: operationCode,
-            typeRev: typeRev,
-            businessUnit: this.userData.businessUnit
-        }
-        this.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = this.createAndLoadLookUpMap([uiLayoutObj.customDataCaptureView]);
-                    let allDefaultElements = this.createAndLoadLookUpMap([this.customDataCaptureView]);
-                    if (uiLayoutObj.customDataCaptureView) {
-                        this.customDataCaptureView = this.mergeUiLayout(uiLayoutObj.customDataCaptureView, this.customDataCaptureView, allSavedElements, allDefaultElements);
-                    }
-                }
-            }
-            if (this.inspectionViewOnly) {
-                this.setScreenViewOnly([this.customDataCaptureView]);
-            }
-            this.assignUILayoutDataSources(this.customDataCaptureView);
-        });
+        this.loadUILayout();
     }
 
     validateCustomElementData() {
@@ -272,6 +246,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         } else {
             this.inspectionViewOnly = true;
         }
+        this.domain.currentOperationInfo.isOperationReadOnly = this.inspectionViewOnly;
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.tiBOMRefDesGridConfiguration = this.service.gettiBOMRefDesGridConfiguration(this);
