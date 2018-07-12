@@ -137,12 +137,14 @@ public class TestInspectService {
         }
         responseDTO.setDefectCodeList(defectCodesDAO.getDefectCodesSN(responseDTO.getSnSetup(), requestDTO.getOperationCode(), requestDTO.getMasterBusinessUnit()));
         
-        if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev()) && responseDTO.getgWorkOrders().getPartNumber() != null){
+        if(responseDTO.getgWorkOrders().getPartNumber() != null){
             GItemMaster itemMaster = itemDAO.getItemMaster(responseDTO.getgWorkOrders().getPartNumber(), businessUnits);
             if(isNull(itemMaster)){
                 throw new IllegalArgumentException(objToString(itemMaster, GItemMaster.class));
             }
-            responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
+            if("T".equals(responseDTO.getSnSetup().getShowItemMasterPartRev())) {
+                responseDTO.setItemMasterPartRev(itemMaster.getPartRevision());
+            }
             responseDTO.setTraceBySerialNumber(itemMaster.getTraceBySerialNumber());
         }
 

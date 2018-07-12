@@ -2598,4 +2598,7 @@ MINIMUM_NUM_OF_TOOL_REQUIRED = Minimum Number of Tool Required
 REVISION_APPR_COMMENT_REVISED = Revision/Approval Comment Revised
 FORCE_COMPONENT_REPLACEMENT_VALUE = Force Component Replacement Value
 PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP = Prevent Processing If Prior Criteria Code Incomplete
+READY_FOR_APPROVAL = Ready for Approval
+COMPLETION = Completion
+REVIEW_APPROVAL_COMMENTS = Review/Approval Comments
 CURRENT_SN_ASSIG_ONLY = Current SN Assigment only
