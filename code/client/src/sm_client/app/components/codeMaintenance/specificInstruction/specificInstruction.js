@@ -12,11 +12,15 @@ import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import specificInstructionQuery from './specificInstructionQuery/specificInstructionQuery';
+import specificInstructionList from './specificInstructionList/specificInstructionList'
+import specificInstructionDetails from './specificInstructionDetails/specificInstructionDetails';
 
 let specificInstruction = angular.module('app.specificinstruction', [
     'ui.router',
     'ui.bootstrap',
-    specificInstructionQuery.name
+    specificInstructionQuery.name,
+    specificInstructionList.name,
+    specificInstructionDetails.name
 ])
 .config(($stateProvider, $urlRouterProvider)=>{
     $urlRouterProvider.otherwise('/');

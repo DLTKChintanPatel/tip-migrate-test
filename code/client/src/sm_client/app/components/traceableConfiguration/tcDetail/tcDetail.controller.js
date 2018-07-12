@@ -2375,6 +2375,20 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
+    saveLowerLevelAttachments ( attachmentGrp ) {
+        $log.info( 'updateTaskPlanText ' );
+        let row = this.getSelectedRow();
+        if ( row != null ) {
+            row.isModified = true;
+            row.attachmentGrp = attachmentGrp;
+        }
+    }
+
+    saveUpperLevelAttachments ( attachmentGrp ) {
+        this.snUpperLevel.attachmentGrp = attachmentGrp;
+        //Need to save this.snUpperLevel in order to save attachment
+    }
+
     clickApplyChanges () {
         this.commitRowChangesForValidate();
         this.validateChanges().then( result =>{ //mob 7/15/16 #32909

@@ -9,6 +9,7 @@ import Grid from '../../grid/grid';
 import mdWorkOrderComponent from './mdWorkOrder.component';
 import mdWorkOrderService from './mdWorkOrder.svc';
 import woQuery from './woQuery/woQuery';
+import woList from './woList/woList';
 
 let mdWorkOrder = angular.module('mdWorkOrder', [
     'ui.router',
@@ -16,7 +17,8 @@ let mdWorkOrder = angular.module('mdWorkOrder', [
     'ngSanitize',
     'app.common',
     'grid',
-    woQuery.name
+    woQuery.name,
+    woList.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

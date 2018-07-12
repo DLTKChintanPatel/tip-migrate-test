@@ -32,6 +32,7 @@ class IpInspectController extends ComponentController {
         this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
         this.inspectionProcessCodeGridData = [];
         this.disableProcessCodeDelete = true;
+        this.domain.showIpInspectHeader = true;
 
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );

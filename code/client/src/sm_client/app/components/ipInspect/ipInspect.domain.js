@@ -13,8 +13,9 @@ class IpInspectDomain {
         this.ipSelectRow = { };
         this.ipInspectListGridData = [];
         this.flagChange = false;
-        this.ncPwAdmin = {}
-        this.isShopFloorIP = false
+        this.ncPwAdmin = {};
+        this.isShopFloorIP = false;
+        this.showIpInspectHeader = true;
     }
 
     clear() {
