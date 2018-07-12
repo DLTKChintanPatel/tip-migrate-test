@@ -6,6 +6,10 @@ class SpecificInstructionQueryService {
         this.dataService = dataService;
     }
 
+    getSpecificInstructionQueryResult(params) {
+        return this.dataService.getSpecificInstructionQueryResult(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new SpecificInstructionQueryService(dataService);
     }

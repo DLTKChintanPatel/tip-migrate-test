@@ -2824,6 +2824,11 @@ class DataService {
         return this.doPut( '/getOperationCodeQueryResult', params );
     }
 
+    // Specific Instruction
+    getSpecificInstructionQueryResult ( params ) {
+        return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
