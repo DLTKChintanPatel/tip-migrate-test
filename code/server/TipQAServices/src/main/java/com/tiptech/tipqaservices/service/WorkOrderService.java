@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcType;
@@ -27,7 +28,9 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
-import com.tiptech.tipqaservices.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
@@ -268,15 +271,33 @@ public class WorkOrderService {
         return response;
     }
 
-    public WorkOrderPreQueryResponseDTO getGFracasIdentifier(WorkOrderQueryRequestDTO req) throws Exception {
+    public WorkOrderPreQueryResponseDTO getPreWOQueryData(WorkOrderQueryRequestDTO req) throws Exception {
         WorkOrderPreQueryResponseDTO response = new WorkOrderPreQueryResponseDTO();
         List<String> businessUnits = null;
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
         
         List<GFracasIdentifier> fracasIdentifierList = itemDAO.getGFracasIdentifierList( buList );
+        List<GWarehouse> GWarehouseList = itemDAO.getGWarehouseList( buList );
+        
         response.setgFracasIdentifierList(fracasIdentifierList);
+        response.setgWarehouseList(GWarehouseList);
         
         return response;
     }
+    
+    public WorkOrderQueryResponseDTO getWOQueryResult(WorkOrderQueryRequestDTO req) throws Exception {
+        WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
+        List<String> businessUnits = null;
+        String busUnit = req.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList( busUnit );
+        
+        List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList( req, buList );
+        
+        response.setWorkOrderQueryResult(workOrderQueryResult);
+        return response;
+    }
+    
+    
+    
 }
