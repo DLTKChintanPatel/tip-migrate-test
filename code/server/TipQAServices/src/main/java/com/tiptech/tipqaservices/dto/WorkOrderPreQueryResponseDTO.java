@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -16,6 +17,7 @@ import java.util.List;
 public class WorkOrderPreQueryResponseDTO extends BaseDTO{
     
    private List<GFracasIdentifier> gFracasIdentifierList;
+   private List<GWarehouse> gWarehouseList;
 
     public List<GFracasIdentifier> getgFracasIdentifierList() {
         return gFracasIdentifierList;
@@ -24,6 +26,12 @@ public class WorkOrderPreQueryResponseDTO extends BaseDTO{
     public void setgFracasIdentifierList(List<GFracasIdentifier> gFracasIdentifierList) {
         this.gFracasIdentifierList = gFracasIdentifierList;
     }
-   
-    
+
+    public List<GWarehouse> getgWarehouseList() {
+        return gWarehouseList;
+    }
+
+    public void setgWarehouseList(List<GWarehouse> gWarehouseList) {
+        this.gWarehouseList = gWarehouseList;
+    }
 }
