@@ -938,10 +938,59 @@ public class WorkOrderDAO extends BaseDAO {
         return gWorkOrderType;
     }
     
-    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList){
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("SELECT * ");
-        sb.append("FROM (  SELECT G_WORK_ORDERS.*, \n ");
+        sb.append("FROM (  SELECT G_WORK_ORDERS.WORK_ORDER, \n ");
+        sb.append("G_WORK_ORDERS.PART_NUMBER, \n ");
+        sb.append("G_WORK_ORDERS.SUBJOB_NUM, \n ");
+        sb.append("G_WORK_ORDERS.ADDDATE, \n ");
+        sb.append("G_WORK_ORDERS.JOBDATE, \n ");
+        sb.append("G_WORK_ORDERS.PROJECT, \n ");
+        sb.append("G_WORK_ORDERS.ORDER_QTY, \n ");
+        sb.append("G_WORK_ORDERS.PART_REVISION, \n ");
+        sb.append("G_WORK_ORDERS.PLANNER, \n ");
+        sb.append("G_WORK_ORDERS.R_STATUS, \n ");
+        sb.append("G_WORK_ORDERS.SCH_COMPLETE_DATE, \n ");
+        sb.append("G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n ");
+        sb.append("G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n ");
+        sb.append("G_WORK_ORDERS.CUSTOMER_ID, \n ");
+        sb.append("G_WORK_ORDERS.WO_PRIORITY, \n ");
+        sb.append("G_WORK_ORDERS.WO_OFFSET, \n ");
+        sb.append("G_WORK_ORDERS.SN_PATTERN, \n ");
+        sb.append("G_WORK_ORDERS.BUSINESS_UNIT, \n ");
+        sb.append("G_WORK_ORDERS.PART_STD_COST, \n ");
+        sb.append("G_WORK_ORDERS.WORK_ORDER_TYPE, \n ");
+        sb.append("G_WORK_ORDERS.CONFIG_EFF_DATE, \n ");
+        sb.append("G_WORK_ORDERS.BOM_CONFIG_ID, \n ");
+        sb.append("G_WORK_ORDERS.PRODUCT_GROUP, \n ");
+        sb.append("G_WORK_ORDERS.PRODUCT_SUBGROUP, \n ");
+        sb.append("G_WORK_ORDERS.FRACAS_IDENTIFIER, \n ");
+        sb.append("G_WORK_ORDERS.ACTUAL_COST, \n ");
+        sb.append("G_WORK_ORDERS.WORK_SUPERVISOR, \n ");
+        sb.append("G_WORK_ORDERS.MRP_ROUTE_REV, \n ");
+        sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n ");
+        sb.append("G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n ");
+        sb.append("G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n ");
+        sb.append("G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n ");
+        sb.append("G_WORK_ORDERS.ROUTE_REV, \n ");
+        sb.append("G_WORK_ORDERS.ROUTING_FROM_HOST, \n ");
+        sb.append("G_WORK_ORDERS.ACCT_CLASS_CODE, \n ");
+        sb.append("G_WORK_ORDERS.TOTAL_INCURRED_COST, \n ");
+        sb.append("G_WORK_ORDERS.REPAIR_NUMBER, \n ");
+        sb.append("G_WORK_ORDERS.HOST_MRP_TYPE, \n ");
+        sb.append("G_WORK_ORDERS.HOST_ORGANIZATION, \n ");
+        sb.append("G_WORK_ORDERS.HOST_LAST_IMPORT_DATE, \n ");
+        sb.append("G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n ");
+        sb.append("G_WORK_ORDERS.ATTACHMENT_GRP, \n ");
+        sb.append("G_WORK_ORDERS.WORK_ORDER_STATUS, \n ");
+        sb.append("G_WORK_ORDERS.ROUTE_TYPE, \n ");
+        sb.append("G_WORK_ORDERS.ROUTE_RELEASED, \n ");
+        sb.append("G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED, \n ");
+        sb.append("G_WORK_ORDERS.CONTRACT, \n ");
+        sb.append("G_WORK_ORDERS.FACTORY_CODE, \n ");
+        sb.append("G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n ");
+        sb.append("G_WORK_ORDERS.WAREHOUSE, \n ");
         sb.append("G_ITEM_MASTER.PROPRIETARY, \n ");
         sb.append("G_ITEM_MASTER.COUNTRY_CODE, \n ");
         sb.append("G_ITEM_MASTER.PART_DESC, \n ");
@@ -962,7 +1011,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("AND G_WORK_ORDERS.r_status = 'A' \n ");
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER) \n ");
         sb.append("WHERE ROWNUM <= 1000 \n ");
-        
+
 //        
 //        if ( StringUtils.isNotEmpty( operation ) ) {
 //            sb.append("AND LAST_OPERATION = :op \n ");
@@ -970,33 +1019,71 @@ public class WorkOrderDAO extends BaseDAO {
 //        if ( step != null ) {
 //            sb.append("AND STEP_ORDER = :stepOrder \n ");
 //        }
-//        if ( substep != null ) {
-//            sb.append("AND STEP_ORDER_SUB = :stepOrderSub \n ");
-//        }
-//        sb.append("ORDER BY SERIALNUM " );
-
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        //Execute query and get response:
+        List<Object[]> queryResponseList = query.list();
+        List<WorkOrderQueryResult> response = new ArrayList<>();
+        for (Object[] element : queryResponseList) {
+            WorkOrderQueryResult record = new WorkOrderQueryResult();
+            record.setWorkOrder((String) element[0]);
+            record.setPartNumber((String) element[1]);
+            record.setSubjobNum((String) element[2]);
+            record.setAdddate(( element[3] != null ) ? (Date) element[3] : null);
+            record.setJobdate(( element[4] != null ) ? (Date) element[4] : null);
+            record.setProject((String) element[5]);
+            record.setOrderQty(((BigDecimal) element[6]));
+            record.setPartRevision((String) element[7]);
+            record.setPlanner((String) element[8]);
+            record.setRStatus((String) element[9]);
+            record.setSchCompleteDate(( element[10] != null ) ? (Date) element[10] : null);
+            record.setTemplateRouteCodeUsed((String) element[11]);
+            record.setTemplateRouteRevUsed(( element[12] != null ) ? ( (BigDecimal) element[12] ).longValue() : 0);
+            record.setCustomerId((String) element[13]);
+            record.setWoPriority((element[14] != null ) ? ( (BigDecimal) element[14] ).longValue() : 0);
+            record.setWoOffset(((BigDecimal) element[15]));
+            record.setSnPattern((String) element[16]);
+            record.setBusinessUnit((String) element[17]);
+            record.setPartStdCost(((BigDecimal) element[18]));
+            record.setWorkOrderType((String) element[19]);
+            record.setConfigEffDate(( element[20] != null ) ? (Date) element[20] : null);
+            record.setBomConfigId((String) element[21]);
+            record.setProductGroup((String) element[22]);
+            record.setProductSubgroup((String) element[23]);
+            record.setFracasIdentifier((String) element[24]);
+            record.setActualCost(((BigDecimal) element[25]));
+            record.setWorkSupervisor((String) element[26]);
+            record.setMrpRouteRev((String) element[27]);
+            record.setWoRoutingTemplate((String) element[28]);
+            record.setWoRoutingTemplateRev((element[29] != null ) ? ( (BigDecimal) element[29] ).longValue() : 0);
+            record.setWhoModifiedRouting((String) element[30]);
+            record.setDateModifiedRouting(( element[31] != null ) ? (Date) element[31] : null);
+            record.setRouteRev((element[32] != null ) ? ( (BigDecimal) element[32] ).longValue() : 0);
+            record.setRoutingFromHost((String) element[33]);
+            record.setAcctClassCode((String) element[34]);
+            record.setTotalIncurredCost(((BigDecimal) element[35]));
+            record.setRepairNumber((String) element[36]);
+            record.setHostMrpType((String) element[37]);
+            record.setHostOrganization((String) element[38]);
+            record.setHostLastImportDate(( element[39] != null ) ? (Date) element[39] : null);
+            record.setWorkOrderNoteMtsn((element[40] != null ) ? ( (BigDecimal) element[40] ).longValue() : 0);
+            record.setAttachmentGrp((element[41] != null ) ? ( (BigDecimal) element[41] ).longValue() : 0);
+            record.setWorkOrderStatus((String) element[42]);
+            record.setRouteType((String) element[43]);
+            record.setRouteReleased((String) element[44]);
+            record.setTemplateRouteNumberUsed((element[45] != null ) ? ( (BigDecimal) element[45] ).longValue() : 0);
+            record.setContract((String) element[46]);
+            record.setFactoryCode((String) element[47]);
+            record.setTemplateRoutingSeqIdUsed((element[48] != null ) ? ( (BigDecimal) element[48] ).longValue() : 0);
+            record.setWarehouse((String) element[49]);
+            record.setProprietary((String) element[50]);
+            record.setCountryCode((String) element[51]);
+            record.setPartDesc((String) element[52]);
+            record.setPriority((String) element[53]);
+            response.add(record);
 
-//        query.setParameter( "busUnit", businessUnit );
-//        query.setParameter( "wo", workOrder );
-//        if ( StringUtils.isNotEmpty( operation ) ) {
-//            query.setParameter( "op", operation );
-//        }
-//        if ( step != null ) {
-//            query.setParameter( "stepOrder", step );
-//        }
-//        if ( substep != null ) {
-//            query.setParameter( "stepOrderSub", substep);
-//        }
-
-        List<WorkOrderQueryResult> list = query.list();
-
-        if ( list == null ) {
-            list = new ArrayList<>();
         }
-        return list;
-    
+        return response;
     }
-
 }
