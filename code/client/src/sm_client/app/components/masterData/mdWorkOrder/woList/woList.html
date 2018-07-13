@@ -1,10 +1,23 @@
 <div id="woListGrid" class="white-bk margin-betn-divs">
-        <tipgrid
-           gridcontainer="vm.woListGridContainer"
-           gridconfig="vm.woListGridConfig"
-           results="vm.woListGridData"
-           gridcanedit="vm.woListgridCanEdit"
-           lang="vm.vari[0]"
-           pagescope="vm">
-       </tipgrid>
+    <div class="row">
+        <div class="col-sm-12 col-md-4  col-lg-4">
+            <button class="btn btn-default" ng-click="vm.clickFirst()">
+                <span class="glyphicon glyphicon-step-backward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.clickPrevious()">
+                <span class="glyphicon glyphicon-backward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.clickNext()">
+                <span class="glyphicon glyphicon-forward "></span>
+            </button>
+            <button class="btn btn-default" ng-click="vm.clickLast()">
+                <span class="glyphicon glyphicon-step-forward "></span>
+            </button>
+        </div>
+    </div>
+    <div style="margin-top: 5px;">
+        <tipgrid gridcontainer="vm.woListGridContainer" gridconfig="vm.woListGridConfig" results="vm.woListGridData" gridcanedit="vm.woListgridCanEdit"
+            lang="vm.vari[0]" pagescope="vm">
+        </tipgrid>
+    </div>
 </div>

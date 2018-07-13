@@ -27,7 +27,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
     // }
     performQuery(){
         let params={
-            "operationCode": this.operationCode,
+            "operationCode": this.operationCode ? this.operationCode.toUpperCase() : "",
             "operationDesc": this.operationDesc,
             "businessUnit": this.userData.businessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
