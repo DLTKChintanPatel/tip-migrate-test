@@ -63,7 +63,7 @@
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">

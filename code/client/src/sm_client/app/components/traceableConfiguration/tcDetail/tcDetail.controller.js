@@ -196,15 +196,40 @@ class TcDetailController extends TraceableConfigurationController {
        */
 
         let isLockUlConfigCmnt = true;
-        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T') {
+        if (this.tcdomain.snSetup.lockUlConfigCmnt == 'T') {
             isLockUlConfigCmnt = true;
         }
 
-        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F') {
+        if (this.tcdomain.snSetup.lockUlConfigCmnt == 'F') {
             isLockUlConfigCmnt = false;
         }
         console.log('lockUlConfigCmnt');
    return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isLockUlConfigCmnt == false) ? false : true);
+   }
+
+    lockPartRev (configurationComplete) {
+    
+             /*
+             when  "Lock Part Revision" is selected
+             this.tcdomain.snSetup.lockPartRev == 'T';
+             then
+           isLockPartRev = true;
+           
+             when  "Lock Part Revision" is not selected
+             this.tcdomain.snSetup.lockPartRev == 'F';
+             then
+           isLockPartRev = false;
+           */
+        let isLockPartRev = true;
+        if (this.tcdomain.snSetup.lockPartRev == 'T') {
+            isLockPartRev = true;
+        }
+
+        if (this.tcdomain.snSetup.lockPartRev == 'F') {
+            isLockPartRev = false;
+        }
+    console.log('lockPartRev');
+   return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isLockPartRev == false) ? false : true);
    }
 
     defaultUiFields () {
