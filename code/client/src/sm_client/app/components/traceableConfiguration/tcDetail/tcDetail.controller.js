@@ -181,6 +181,32 @@ class TcDetailController extends TraceableConfigurationController {
    return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isAllowChangeNontraceFields == true) ? false : true);
    }
 
+    lockUlConfigCmnt (configurationComplete) {
+
+         /*
+         when  "Lock Upper Level Comments" is selected
+         this.tcdomain.snSetup.lockUlConfigCmnt == 'T';
+         then
+        isLockUlConfigCmnt = true;
+       
+         when  "Lock Upper Level Comments" is not selected
+         this.tcdomain.snSetup.lockUlConfigCmnt == 'F';
+         then
+        isLockUlConfigCmnt = false;
+       */
+
+        let isLockUlConfigCmnt = true;
+        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T') {
+            isLockUlConfigCmnt = true;
+        }
+
+        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F') {
+            isLockUlConfigCmnt = false;
+        }
+        console.log('lockUlConfigCmnt');
+   return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isLockUlConfigCmnt == false) ? false : true);
+   }
+
     defaultUiFields () {
         let showTraceCodes = this.tcdomain.showTraceCodes;
 

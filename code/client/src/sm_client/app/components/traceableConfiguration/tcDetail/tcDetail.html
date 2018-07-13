@@ -183,7 +183,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete"></textarea>
+                    <textarea id="" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.lockUlConfigCmnt(vm.configurationComplete)"></textarea>
                     <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
