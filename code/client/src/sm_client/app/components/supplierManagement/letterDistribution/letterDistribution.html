@@ -108,7 +108,7 @@
                 <label for="supplier" style="float:right">{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="col-sm-4">
-                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly" ng-blur="vm.updateSiteCode()"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
+                <input type="text" class="form-control input-sm" id="supplier" placeholder="" ng-model="vm.supplier"  ng-disabled="vm.isLetterDisViewOnly" ng-blur="vm.updateSiteCode()"><span ng-click="vm.openAmSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
             </div>
             <div class="col-sm-2" ng-if="vm.reportOption == 'siteCode'">
                 <label for="siteCode" style="float:right">{{vm.vari[0].SITE_CODE}}</label>

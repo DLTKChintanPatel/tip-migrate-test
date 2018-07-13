@@ -1,0 +1,63 @@
+<!--User Preference Modal-->
+<div class="modal" id="userPref" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top:165px;">
+        <div class="modal-content" style="width:450px;">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].USER_PREFERENCE}}">
+                    <div class="fixed-length" style="width: 420px;">{{vm.vari[0].USER_PREFERENCE}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <button type="button" class="btn" data-dismiss="modal" ng-click="vm.enableLanguage()">{{vm.vari[0].ENABLE_LANGUAGE}}</button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn" data-dismiss="modal" ng-click="vm.changeLANG()">{{vm.vari[0].CHANGE_LANGUAGE}}</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-model="vm.ShowDashboard" class="sqm-checkbox">
+                        <span style="margin-left:5px;">{{vm.vari[0].SHOW_DASHBOARD}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-model="vm.ClockOffCompletingSFEOP" class="sqm-checkbox">
+                        <span style="margin-left:5px;">{{vm.vari[0].CLOCK_OFF_SFE_COMPLETE}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-model="vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox">
+                        <span style="margin-left:5px;">{{vm.vari[0].ENABLE_DEFAULT_OPERATION_CODE_FOR_NEW_TC}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="checkbox" ng-model="vm.promptWhenSNAssignTCCreateIsInited" ng-disabled="!vm.enableDefaultOperationCodeForNewTC"
+                            class="sqm-checkbox">
+                        <span style="margin-left:5px;">{{vm.vari[0].PROMPT_WHEN_SN_ASSIGN_TC_CREATE_IS_INITED}}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-5">
+                        <label>{{vm.vari[0].OPERATION_CODE}}</label>
+                    </div>
+                    <div class="col-sm-7" style="height: 30px;">
+                        <input type="text" id="defaultOperationCode" style="width: 100%;" ng-model="vm.defaultOperationCode"
+                        />
+                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 5px"
+                            ng-click="vm.openOperationFind()"></span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUserPreference()">{{vm.vari[0].SAVE}}</button>
+                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>

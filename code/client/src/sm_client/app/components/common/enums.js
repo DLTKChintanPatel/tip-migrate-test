@@ -81,7 +81,9 @@ class Enums {
         this.TC_LOWER_LEVEL_GRID_GENERIC_NAME = 'tclowerlevel';
         this.TC_LOWER_AUDIT_GRID_CONTAINER = 'tcLowerAuditGridContainer';
         this.TC_LOWER_AUDIT_GRID_GENERIC_NAME = 'tcloweraudit';
-
+        this.TC_UPPER_LEVEL_GRID_CONTAINER = 'tcUpperLevelGridContainer';
+        this.TC_UPPER_LEVEL_GRID_GENERIC_NAME = 'tcUpperLevel';
+        
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
@@ -202,6 +204,14 @@ class Enums {
         // nonconformance
         this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
         this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";
+
+        // specificCriteria
+        this.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer";
+        this.SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaList"
+
+        //Specific Instruction
+        this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
+        this.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME = "specificInstructionList";
     }
 }
 

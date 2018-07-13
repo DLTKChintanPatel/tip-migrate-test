@@ -86,7 +86,7 @@
                         </datalist>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px;margin-right: -10px">
-                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].QUERY}}" ng-click="vm.openQEFind()"> <span class="fa fa-ellipsis-v"></span></button>
+                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].QUERY}}" ng-click="vm.openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
                     </div>
                     <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
                         <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].CLEAR_SCREEN}}" ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></span></button>
@@ -324,7 +324,7 @@
                     </div>
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
-                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                        <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -456,7 +456,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{vm.vari[0].NC_NUMBER}}</label>
-                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                     </div>
                 </div>
             </div>
@@ -514,7 +514,7 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-5 has-feedback">
                             <label>{{vm.vari[0].NC_NUMBER}}</label>
-                            <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
+                            <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                 </div>

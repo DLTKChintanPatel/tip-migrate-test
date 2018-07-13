@@ -3,6 +3,7 @@ import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridClearFilter, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridSaveEditData } from '../../grid/grid.controller';
+import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
     constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
@@ -23,6 +24,12 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcLowerLevelGridContainer = this.enums.TC_LOWER_LEVEL_GRID_CONTAINER;
         this.tcLowerLevelConfigGenericName = this.enums.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
 
+        this.tcUpperLevelAuditGridContainer = this.enums.TC_UPPER_LEVEL_GRID_CONTAINER;
+        this.tcUpperLevelAuditGridGenericName = this.enums.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
+        this.tcUpperLevelAuditList = [];
+
+        this.continueWithoutSaving = true;
+        
         var self = this;
         this.snUpperLevelFilter = {
             "ulLotCode":        null,
@@ -146,6 +153,84 @@ class TcDetailController extends TraceableConfigurationController {
         this.fieldMap.set( "WO", "workOrder" );
         this.fieldMap.set( "PN", "llPartNumber" );
     }
+
+    allowChangeNontraceFields (configurationComplete) {
+        
+         /*
+         when  "Allow non-traceability fields to be changed on a traceable configuration" is selected
+         this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T';
+         then
+       isAllowChangeNontraceFields = true;
+
+        when  "Allow non-traceability fields to be changed on a traceable configuration" is not selected 
+         this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F';
+         then
+       isAllowChangeNontraceFields = false;
+       */ 
+
+        let isAllowChangeNontraceFields = true;
+        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T') {
+            isAllowChangeNontraceFields = true;
+        }
+
+        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F') {
+            isAllowChangeNontraceFields = false;
+        }
+
+        console.log('allowChangeNontraceFields');
+   return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isAllowChangeNontraceFields == true) ? false : true);
+   }
+
+    lockUlConfigCmnt (configurationComplete) {
+
+         /*
+         when  "Lock Upper Level Comments" is selected
+         this.tcdomain.snSetup.lockUlConfigCmnt == 'T';
+         then
+        isLockUlConfigCmnt = true;
+       
+         when  "Lock Upper Level Comments" is not selected
+         this.tcdomain.snSetup.lockUlConfigCmnt == 'F';
+         then
+        isLockUlConfigCmnt = false;
+       */
+
+        let isLockUlConfigCmnt = true;
+        if (this.tcdomain.snSetup.lockUlConfigCmnt == 'T') {
+            isLockUlConfigCmnt = true;
+        }
+
+        if (this.tcdomain.snSetup.lockUlConfigCmnt == 'F') {
+            isLockUlConfigCmnt = false;
+        }
+        console.log('lockUlConfigCmnt');
+   return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isLockUlConfigCmnt == false) ? false : true);
+   }
+
+    lockPartRev (configurationComplete) {
+    
+             /*
+             when  "Lock Part Revision" is selected
+             this.tcdomain.snSetup.lockPartRev == 'T';
+             then
+           isLockPartRev = true;
+           
+             when  "Lock Part Revision" is not selected
+             this.tcdomain.snSetup.lockPartRev == 'F';
+             then
+           isLockPartRev = false;
+           */
+        let isLockPartRev = true;
+        if (this.tcdomain.snSetup.lockPartRev == 'T') {
+            isLockPartRev = true;
+        }
+
+        if (this.tcdomain.snSetup.lockPartRev == 'F') {
+            isLockPartRev = false;
+        }
+    console.log('lockPartRev');
+   return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isLockPartRev == false) ? false : true);
+   }
 
     defaultUiFields () {
         let showTraceCodes = this.tcdomain.showTraceCodes;
@@ -1001,14 +1086,49 @@ class TcDetailController extends TraceableConfigurationController {
             }
         }
     }
+        
+    clickSave(snUpperLevel, sfeTcDetailFrom){
+        this.dataService.updateTraceableConfigutration(snUpperLevel).then(result =>{
+        let message = result.data.message;
+        console.log(message);
+            if(message == "SUCCESS"){
+                console.log("SUCCESS")
+            } else {
+                console.log(message);
+            }
+                sfeTcDetailFrom.$pristine = true;
+            }).catch(error => {
+                console.log(error)
+            });
+    }
+
+    clickCancel(sfeTcDetailFrom){
+        window.history.back();
+        sfeTcDetailFrom.$pristine = true;
+    }
+
+    changeState () {
+        this.continueWithoutSaving = true;
+        angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
+        if ( this.goingToStateWithoutSaving ) {
+            this.$state.go( this.goingToStateWithoutSaving, {} );
+        }
+    }
 
     cleanup ( eventType ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                 if ( !this.continueWithoutSaving ) {
+                    this.goingToStateWithoutSaving = super.getGoingToState();
+                    event.preventDefault();
+                    doLogout = false;
+                    this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                    angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                }
                 super.cleanup();
-                doLogout = false;
+                doLogout = false
                 break;
             case "tip:download":
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
@@ -1024,6 +1144,80 @@ class TcDetailController extends TraceableConfigurationController {
                 break;
         }
         return doLogout;
+    }
+
+    upperLevelAudit () {
+         
+        this.tcUpperLevelAuditGridConfig = this.getUpperAuditGridConfig( this.vari[0] );
+        let params = {};
+        params.businessUnit =  'ORA';
+        params.ulSerialNumber = 'JDJ101-095';
+        var self = this;
+        this.tcDetailService.getTcUpperLevelAudit( params ).then ( data => {
+            $log.info( "getTcUpperLevelAudit: ", data );
+            let message = data.message;
+            if ( message ) {
+                self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            } else {
+                self.tcUpperLevelAuditList = data.upperLevelHistList;
+
+                 angular.element( '#upperLevelAuditModal' ).modal( 'show' );
+            }
+        } );       
+    }
+
+    getUpperAuditGridConfig ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang, false, this.tcdomain );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady( e );
+        };
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            if ( e.selectedRowsData.length > 0 ) {
+                let row = e.selectedRowsData;
+                console.log(row);
+                console.log(this.snUpperLevel);
+                this.tcLowerAuditGridConfig = this.getLowerLevelAuditGridConfig( this.vari[0] );
+                // get data from server       
+                let params = {};
+                params.businessUnit = this.snUpperLevel.businessUnit;
+                params.ulsn = this.snUpperLevel.ulsn;
+                params.ulRev = row[0].ulRev;
+                var self = this;
+                this.tcDetailService.getTcLowerLevelAudit( params ).then ( data => {
+                    $log.info( "getTcLowerLevelAudit: ", data );
+                    let message = data.message;
+                        if ( message ) {
+                            console.log('message',message);
+                        } else {
+                            self.tcLowerAuditList = data.lowerLevelHistList;               
+                        }
+                } );
+            }
+        };
+
+        return gridConfig;
+    }
+
+    getLowerLevelAuditGridConfig(lang){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.tcDetailService.getLowerLevelAuditGridColumns( lang, false, this.tcdomain );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady( e );
+        };
+        return gridConfig;    
     }
 
     getIndenturedList () {
@@ -1379,14 +1573,15 @@ class TcDetailController extends TraceableConfigurationController {
             'ecpNumber',
             'partDesc',
             'llcustText',
-            'totalQuantity'
+            'totalQuantity',
+            'lowerLevelComments',
         ];
         let rowCopy = this.cloneFields( row, fields );
         rowCopy.isDeleted = isDeleted;
         rowCopy.isModified = isModified;
         rowCopy.isInserted = isInserted;
         rowCopy.validateLotCode = false;
-        rowCopy.isTextRevised = false;
+        rowCopy.isTextRevised = row.isLowerLevelTextRevised ? true : false;
         return rowCopy;
     }
 
@@ -2117,6 +2312,10 @@ class TcDetailController extends TraceableConfigurationController {
                         invalidFields += " " + this.vari[0].PART_NUMBER;
                         invalidFieldsArray.push( "PN" );
                         break;
+                    case "SN":
+                        invalidFields += this.vari[0].SERIAL_NUMBER;
+                        invalidFieldsArray.push( "SERIAL_NUMBER" );
+                        break;
                 }
                 if ( invalidFieldsArray.length > 0 ) {
                     return true;
@@ -2359,15 +2558,41 @@ class TcDetailController extends TraceableConfigurationController {
         return cont;
     }
 
+    updateLowerLevelCommentsText () {
+        $log.info( 'updateTaskPlanText ' );
+        let row = this.getSelectedRow();
+        if ( row != null ) {
+            row.isModified = true;
+            row.isLowerLevelTextRevised = true;
+            row.llcustText = this.lowerLevelComments;
+        }
+    }
+
+    saveLowerLevelAttachments ( attachmentGrp ) {
+        $log.info( 'updateTaskPlanText ' );
+        let row = this.getSelectedRow();
+        if ( row != null ) {
+            row.isModified = true;
+            row.attachmentGrp = attachmentGrp;
+        }
+    }
+
+    saveUpperLevelAttachments ( attachmentGrp ) {
+        this.snUpperLevel.attachmentGrp = attachmentGrp;
+        //Need to save this.snUpperLevel in order to save attachment
+    }
+
     clickApplyChanges () {
         this.commitRowChangesForValidate();
         this.validateChanges().then( result =>{ //mob 7/15/16 #32909
             if ( result ) {
-                $log.info( "clickApplyChanges" );
-                this.tcOldLowerLevelList = this.tcLowerLevelList.slice( 0 );
-                this.tcModifiedLowerLevelList = [];
-                for ( let row of this.tcLowerLevelList ) {
-                    this.tcModifiedLowerLevelList.push( this.convertRow( row, row.isDeleted, row.isModified, row.isInserted ) );
+                if ( !this.massDataEntry ) {
+                    $log.info( "clickApplyChanges" );
+                    this.tcOldLowerLevelList = this.tcLowerLevelList.slice( 0 );
+                    this.tcModifiedLowerLevelList = [];
+                    for ( let row of this.tcLowerLevelList ) {
+                        this.tcModifiedLowerLevelList.push( this.convertRow( row, row.isDeleted, row.isModified, row.isInserted ) );
+                    }
                 }
                 this.apply();
             }
@@ -2466,6 +2691,12 @@ class TcDetailController extends TraceableConfigurationController {
     //Merge in the work order, business unit and master business unit.
     mergeWithCommonData ( data ) {
         return angular.merge( {}, this.userData, data );
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 

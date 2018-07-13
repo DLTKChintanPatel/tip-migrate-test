@@ -23,7 +23,7 @@
                             <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
-                            <input type="text" class="form-control" ng-model="vm.newWhoResp" id="newAssigneeId" ng-change="vm.validateAssignee()"><span ng-click="vm.findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
+                            <input type="text" class="form-control" ng-model="vm.newWhoResp" id="newAssigneeId" ng-change="vm.validateAssignee()"><span ng-click="vm.findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             <span ng-if="vm.errorShow" style="color:red">{{ vm.lang.INVALID_ASSIGNEE }}</span>
                         </div>
                     </div>

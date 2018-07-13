@@ -1,0 +1,39 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import specificCriteriaComponent from './specificCriteria.component';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import specificCriteriaService from './specificCriteria.svc';
+import specificCriteriaQuery from './specificCriteriaQuery/specificCriteriaQuery';
+import specificCriteriaDetail from './specificCriteriaDetail/specificCriteriaDetail';
+import specificCriteriaList from './specificCriteriaList/specificCriteriaList';
+/// import auditResult from './auditResult/auditResult';
+import specificCriteriaDomain from './specificCriteria.domain';
+
+import 'angular-ui-sortable';
+
+let specificCriteria = angular.module('app.specificcriteria', [
+    'ui.router',
+    'ui.bootstrap',
+    specificCriteriaQuery.name,
+    specificCriteriaDetail.name,
+    specificCriteriaList.name
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.specificcriteria', {
+                abstract: true,
+                url: '/specificcriteria',
+                template: '<specificcriteria></specificcriteria>'
+            });
+    })
+.directive('specificcriteria', specificCriteriaComponent)
+.factory('specificcriteriadomain', specificCriteriaDomain.factory)
+.factory('specificcriteriaservice', specificCriteriaService.factory);
+export default specificCriteria;

@@ -1,4 +1,4 @@
-<div>
+<div ng-hide="!vm.domain.showIpInspectHeader">
     <h4 class="header-contents" style="margin: 0px;">
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
@@ -32,7 +32,7 @@
 </div>
 
 <div>
-    <div class="Header-drawable-wrapper">
+    <div class="Header-drawable-wrapper" ng-hide="!vm.domain.showIpInspectHeader">
         <ul class="nav nav-tabs" role="tablist">
             <li id="sfeipTypes" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active">
                 <a id="sfeiptype" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.shopfloorexecution.sfeipinspect.sfeiptypelist"
@@ -357,7 +357,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{vm.vari[0].NC_NUMBER}}</label>
-                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback fa fa-ellipsis-v"></span>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                     </div>
                 </div>
             </div>

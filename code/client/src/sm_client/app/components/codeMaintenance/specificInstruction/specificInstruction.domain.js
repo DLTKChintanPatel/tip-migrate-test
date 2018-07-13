@@ -5,11 +5,19 @@ const OC = new WeakMap();
 class SpecificInstructionDomain {
     constructor(){
         OC.set(this, {});
-        this.specificInstructionGridData = [];
+        this.initializeDomain();
     }
 
-    clearDomain(){
+    initializeDomain() {
         this.specificInstructionGridData = [];
+        this.firstLoad = true;
+        this.currentRecordIndex = 0;
+        this.currentSelectedSpecificInstructionRecord = {};
+        this.currentSpecificInstructionGridResults = [];
+    }
+
+    clearDomain() {
+        this.initializeDomain();
     }
 
     dumpToLog() {

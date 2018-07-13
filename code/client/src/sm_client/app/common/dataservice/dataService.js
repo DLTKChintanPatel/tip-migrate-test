@@ -2802,7 +2802,13 @@ class DataService {
     getTcLowerAudit ( params ) {
         return this.doPut( 'tc/getLowerAudit', params );
     }
+    getTcLowerLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snLowerLevelAuditTrail', params );
+    }
 
+    getTcUpperLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snUpperLevelAuditTrail', params );
+    }
     getConfigurationPartRev ( params ) {
         return this.doPut( 'tc/getConfigurationPartRev', params );
     }
@@ -2822,6 +2828,11 @@ class DataService {
     
     getOperationCodeQueryResult ( params ) {
         return this.doPut( '/getOperationCodeQueryResult', params );
+    }
+
+    // Specific Instruction
+    getSpecificInstructionQueryResult ( params ) {
+        return this.doPut( '/getspecificinstructionqueryresult', params );
     }
 
     getOperationCodeAuditTrail ( params ) {
@@ -2967,10 +2978,18 @@ class DataService {
         return this.doPut( '/tc/complete', params );
     }
 
+    getPreWOQueryData ( params ) {
+        return this.doPut( '/getPreWOQueryData', params );
+    }
+
+    getWOQueryResult ( params ) {
+        return this.doPut( '/getWOQueryResult', params );
+    }
+
     getOperationToCommonCriteria ( params ) {
         return this.doPut( '/getOperationToCommonCriteria', params );
     }
-    
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

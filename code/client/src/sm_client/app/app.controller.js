@@ -445,7 +445,7 @@ class AppController extends ComponentController {
             this.dataService.getUserPref(params).then(result =>{
                 if(result.data.message){
                     this.warningMessage = result.data.message;
-                    angular.element('#appWarningMess').modal('show');
+                    angular.element('#warningMess').modal('show');
                 }else if(result.data.ldata){
                     let userPrefdata = JSON.parse(result.data.ldata);
                     this.ShowDashboard = userPrefdata.ShowDashboard;
@@ -483,7 +483,7 @@ class AppController extends ComponentController {
             this.dataService.saveUserPref(params).then(result =>{
                 if(result.message){
                     this.warningMessage = result.message;
-                    angular.element('#appWarningMess').modal('show');
+                    angular.element('#warningMess').modal('show');
                 }
             });
         };
@@ -743,7 +743,7 @@ class AppController extends ComponentController {
                     $log.info('getClockState: ', data);
                     if(data.data.message){
                         self.warningMessage = data.data.message;
-                        angular.element('#appWarningMess').modal('show');
+                        angular.element('#warningMess').modal('show');
                     } else {
                         self.clock = data.data.clock;
                         if ( self.clock ) {
@@ -876,7 +876,7 @@ class AppController extends ComponentController {
         this.dataService.saveClockOnClockOffData(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element( "#appWarningMess" ).modal( "show" );
+                angular.element( "#warningMess" ).modal( "show" );
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
                 console.log("app.controller logout invoked");

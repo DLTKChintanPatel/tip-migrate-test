@@ -8,14 +8,21 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
     constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout) {
         super('specificinstructionquery', dataService, specificInstructionDomain, specificInstructionQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
-        this.domain = specificInstructionDomain;
         this.specificInstructionQueryService = specificInstructionQueryService;
+        this.dataService = dataService;
+        this.domain = specificInstructionDomain;
         this.vari = this.dataService.returnLanguage();
         this.initializeVariables();
     }
 
     initializeVariables() {
-        this.activeRecords = true;
+        this.specificInstructionQuery = {
+            activeRecords: true
+        };
+    }
+
+    clear() {
+        this.initializeVariables();
     }
 
     operationCodeSet() {
@@ -23,11 +30,32 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
     }
 
     performQuery() {
+        let params = {
+            operationCode: this.specificInstructionQuery.operationCode,
+	        stepOrder: this.specificInstructionQuery.stepOrder,
+	        subStepOrder: this.specificInstructionQuery.subStepOrder,
+	        partNumber: this.specificInstructionQuery.partNumber,
+	        partRevision: this.specificInstructionQuery.partRevision,
+	        workOrder: this.specificInstructionQuery.workOrder,
+	        rStatus: this.specificInstructionQuery.activeRecords == true ? "A" : (this.specificInstructionQuery.activeRecords == false ? "I" : this.specificInstructionQuery.activeRecords),
+	        businessUnit: this.userData.businessUnit
+        }
 
-    }
-
-    clear() {
-        
+        this.specificInstructionQueryService.getSpecificInstructionQueryResult(params).then(data => {
+            if(data.message) {
+                this.warningMessage = data.message
+                angular.element("#specificInstructionQueryWarningModal").modal("show");
+            } else {
+                if(data.specificInstructionList) {
+                    this.domain.specificInstructionGridData = data.specificInstructionList;
+                } else {
+                    this.domain.specificInstructionGridData = [];
+                }
+                this.domain.firstLoad = true;
+                this.domain.currentSelectedSpecificInstructionRecord = {};
+                this.$state.go("app.specificinstruction.specificinstructionlist");
+            }
+        })
     }
 }
 

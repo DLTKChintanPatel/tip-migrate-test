@@ -27,6 +27,7 @@ import ipInspectList from './ipInspectList/ipInspectList';
 import ipInspectIdent from './ipInspectIdent/ipInspectIdent';
 import ipInspectInspect from './ipInspectInspect/ipInspectInspect';
 import ipInspectResult from './ipInspectResult/ipInspectResult';
+import ipCommonCriteria from './ipCommonCriteria/ipCommonCriteria';
 
 import ipInspectDomain from './ipInspect.domain';
 import ipInspectService from './ipInspect.svc';
@@ -41,7 +42,8 @@ let ipInspectModule = angular.module( 'app.ipinspect', [
     ipInspectResult.name,
     ipInspectInspect.name,
     ipInspectIdent.name,
-    ipInspectList.name
+    ipInspectList.name,
+    ipCommonCriteria.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

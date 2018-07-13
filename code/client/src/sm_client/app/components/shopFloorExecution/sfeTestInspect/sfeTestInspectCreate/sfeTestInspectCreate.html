@@ -38,7 +38,7 @@
                         <input type="radio" name="radioOptions" id="Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-disabled="!vm.dataObject.isTraceBySerialNumber || vm.inspectionViewOnly" ng-value="true"> {{vm.vari[0].SERIALIZED}}
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" ng-disabled="vm.dataObject.isTraceBySerialNumber || vm.inspectionViewOnly" id="Non-Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-value="false"> {{vm.vari[0].NON_SERIALIZED}}
+                        <input type="radio" name="radioOptions" id="Non-Serialized" ng-model="vm.dataObject.isTraceBySerialNumber" ng-disabled="vm.dataObject.isTraceBySerialNumber || vm.inspectionViewOnly" ng-value="false"> {{vm.vari[0].NON_SERIALIZED}}
                     </label>
                 </div>
             </div>
@@ -86,7 +86,7 @@
                                 <label>{{vm.vari[0].OPERATOR}}</label>
                                 <div class="col-sm-4 col-xs-6">
                                     <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.loginId">
-                                    <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.dataObject.loginId, vm.vari[0].OPERATOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                    <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.dataObject.loginId, vm.vari[0].OPERATOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                                 </div>
                             </div>
                             <div>
@@ -324,7 +324,7 @@
                                 <div class="row">
                                     <div class="col-sm-12 col-md-12 col-lg-12">
                                         <input class="form-control text-lowercase input-sm" id="operatorResp" ng-model="vm.componentDetails.operatorResponsible" ng-disabled="vm.inspectionViewOnly">
-                                        <span class="form-control-feedback fa fa-ellipsis-v" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.componentDetails.operatorResponsible, vm.vari[0].OPERATOR_RESPONSIBLE, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                        <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.componentDetails.operatorResponsible, vm.vari[0].OPERATOR_RESPONSIBLE, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                                     </div>
                                 </div>
                             </div>
@@ -563,16 +563,16 @@
                         </div>
                         <div class="col-sm-2 text-center" style="margin-top: 100px">
                             <div>
-                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
                             </div>
                             <div>
-                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                             </div> 
                             <div>
-                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRight()" ng-disabled=""> <i class="fa fa-angle-right"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionRight()" ng-disabled=""> <i class="fa fa-angle-right"></i></button>
                             </div>  
                             <div>
-                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
                             </div> 
                         </div>
                         <div class="col-sm-5">
@@ -585,7 +585,7 @@
                     </div>
                     <div class="row">
                         <div style="padding-top:10px; margin-left:auto;margin-right:auto ;display:block;width:40%">
-                            <label>Serial Number</label><input id="inputAssignedSerial" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" class="form-control input-sm" type="text" />
+                            <label>Serial Number</label><input id="inputAssignedSerial" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputSerial()" class="form-control input-sm" type="text" />
                         </div>
                     </div>
                 </div>

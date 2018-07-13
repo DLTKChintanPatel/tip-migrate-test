@@ -1,0 +1,97 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="row">
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.query.commonCriteriaCode" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].SKILL_LEVEL}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.query.skillLevel" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.query.defectLocation" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].REFERENCE_LOCATION}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.query.referenceLocation" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].DATE_REVISED}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.query.dateRevised" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback">
+                        <label>{{vm.vari[0].REVISED_BY}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.query.revisedBy" />
+                    </div>
+                    <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                        <input type="checkbox" class="input" ng-model="vm.query.revisionRequired" /><label>{{vm.vari[0].REVISION_REQUIRED}}</label>
+                    </div>
+                    <div class="col-sm-12 tipitem margin-betn-divs" style="margin-left: 5px; margin-right: 5px;">
+                        <div class="row">
+                            <div class="col-sm-6 form-group has-feedback" style="height: 57px;">
+                                <label>{{vm.vari[0].CRITERIA_APPROVAL}}</label>
+                            </div>
+                            <div class="col-sm-6 form-group has-feedback">
+                                <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
+                                <input type="text" class="form-control input" ng-model="vm.query.criteriaStatus" />
+                            </div>
+                            <div class="col-sm-6 form-group has-feedback">
+                                <label>{{vm.vari[0].DATE_APPROVED}}</label>
+                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.dateApproved" ng-readonly="true" />
+                            </div>
+                            <div class="col-sm-6 form-group has-feedback">
+                                <label>{{vm.vari[0].APPROVED_BY}}</label>
+                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.approvedBy" ng-readonly="true" />
+                            </div>
+                            <div class="col-sm-6 form-group has-feedback">
+                                <label>{{vm.vari[0].DATE_COMPLETED}}</label>
+                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.dateCompleted" ng-readonly="true" />
+                            </div>
+                            <div class="col-sm-6 form-group has-feedback">
+                                <label>{{vm.vari[0].COMPLETED_BY}}</label>
+                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.completedBy" ng-readonly="true" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-5">
+                <div class="row">
+                        <div class="col-sm-6 col-xs-0"></div>
+                        <div class="col-sm-3 col-xs-6">
+                            <div class="row">
+                                <input type="checkbox" class="input" ng-model="vm.query.active" />
+                                <label>{{vm.vari[0].ACTIVE}}</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 col-xs-6">
+                            <div class="row">
+                                <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                                <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
