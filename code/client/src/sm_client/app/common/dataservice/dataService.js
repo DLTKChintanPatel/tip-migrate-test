@@ -2967,6 +2967,10 @@ class DataService {
         return this.doPut( '/tc/complete', params );
     }
 
+    getOperationToCommonCriteria ( params ) {
+        return this.doPut( '/getOperationToCommonCriteria', params );
+    }
+    
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
