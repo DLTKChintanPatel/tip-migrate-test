@@ -1,0 +1,16 @@
+<!-- Session timeout / logout message and redirect to home.html -->
+<div class="modal fade" id="loggedoutMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}">
+                {{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" ng-click="vm.goHome()">
+                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

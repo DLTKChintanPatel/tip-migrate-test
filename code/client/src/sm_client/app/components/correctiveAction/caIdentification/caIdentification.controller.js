@@ -1883,7 +1883,7 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openSupPartFindForm () {
-        this.focusId = 'ncSupPn';
+        this.focusId = 'caSupPn';
         angular.element( '#alternatePartQuery' ).modal( 'show' );
         openAlternatePartFindForm( this, this.caRecord.caPn );
     }
