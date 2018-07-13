@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
@@ -128,6 +129,20 @@ public class OperationCodeController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+    @RequestMapping(value = "/getOperationToCommonCriteria", method = RequestMethod.PUT)
+    public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(@RequestBody OperationCodeRequestDTO request){
+        OperationCodeToCommonCriteriaResponseListDTO response = null;
+        try {
+            response = operationCodeService.getOperationToCommonCriteriaList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OperationCodeToCommonCriteriaResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
     }
 }
