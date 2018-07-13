@@ -27,6 +27,8 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
@@ -81,6 +83,23 @@ public class IPInspectionController {
             System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
             response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/setup", method = RequestMethod.PUT)
+    public IPSetupResponseDTO getIPSetup(@RequestBody IPSetupRequestDTO req) {
+        IPSetupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIPSetup(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IPSetupResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

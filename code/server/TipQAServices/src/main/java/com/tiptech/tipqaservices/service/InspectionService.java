@@ -38,7 +38,6 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
@@ -110,9 +109,10 @@ import com.tiptech.tipqaservices.dto.IpFaiDetaillistResponseDTO;
 import com.tiptech.tipqaservices.dto.IpNcHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
-import com.tiptech.tipqaservices.dto.TraceableElementDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -375,6 +375,27 @@ public class InspectionService {
             
         }
         response.setSerialList( serialList );
+        return response;
+    }
+    
+    public IPSetupResponseDTO getIPSetup(IPSetupRequestDTO req) throws Exception {
+        
+        IPSetupResponseDTO response = new IPSetupResponseDTO();
+        
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        
+        IpPwadmin ipPwadmin = securityDAO.getIpPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit());
+        if (ipPwadmin == null) {
+            logger.error("Could not load IP Pwadmin data. Security groups= "+userInfo.getSecurityGroups().toString() + ". BU = "+userInfo.getBusinessUnit());
+            response.setMessage("Could not load IP Pwadmin data.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);   
+            return response;
+        }
+        response.setIpPwadmin( ipPwadmin );
+        
+        IpSetup ipSetup = inspectionDAO.getIpSetup(userInfo.getBusinessUnit());
+        response.setIpSetup(ipSetup);
+
         return response;
     }
     
