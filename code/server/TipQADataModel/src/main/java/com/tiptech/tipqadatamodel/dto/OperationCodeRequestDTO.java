@@ -5,6 +5,7 @@ public class OperationCodeRequestDTO {
     
     private String operation;
     private String businessUnit;
+    private String allowQueryLbuCodeMaint;
 
     public String getOperation() {
         return operation;
@@ -20,6 +21,14 @@ public class OperationCodeRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getAllowQueryLbuCodeMaint() {
+        return allowQueryLbuCodeMaint;
+    }
+
+    public void setAllowQueryLbuCodeMaint(String allowQueryLbuCodeMaint) {
+        this.allowQueryLbuCodeMaint = allowQueryLbuCodeMaint;
     }
     
     public boolean validate() throws Exception {

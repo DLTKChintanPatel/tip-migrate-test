@@ -5,10 +5,516 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
+import java.util.Date;
+
 /**
  *
  * @author Anand
  */
 public class WorkOrderQueryResult extends BaseDTO{
+    
+    //GWorkOrders
+    private long GWorkOrdersPk;
+    private String workOrder;
+    private String partNumber;
+    private String subjobNum;
+    private Date adddate;
+    private Date jobdate;
+    private String project;
+    private BigDecimal orderQty;
+    private String partRevision;
+    private String planner;
+    private String RStatus;
+    private Date schCompleteDate;
+    private String templateRouteCodeUsed;
+    private Long templateRouteRevUsed;
+    private String customerId;
+    private Long woPriority;
+    private BigDecimal woOffset;
+    private String snPattern;
+    private String businessUnit;
+    private BigDecimal partStdCost;
+    private String workOrderType;
+    private Date configEffDate;
+    private String bomConfigId;
+    private String productGroup;
+    private String productSubgroup;
+    private String fracasIdentifier;
+    private BigDecimal actualCost;
+    private String workSupervisor;
+    private String mrpRouteRev;
+    private String woRoutingTemplate;
+    private Long woRoutingTemplateRev;
+    private String whoModifiedRouting;
+    private Date dateModifiedRouting;
+    private Long routeRev;
+    private String routingFromHost;
+    private String acctClassCode;
+    private BigDecimal totalIncurredCost;
+    private String repairNumber;
+    private String hostMrpType;
+    private String hostOrganization;
+    private Date hostLastImportDate;
+    private long workOrderNoteMtsn;
+    private long attachmentGrp;
+    private String workOrderStatus;
+    private String routeType;
+    private String routeReleased;
+    private long templateRouteNumberUsed;
+    private String contract;
+    private String factoryCode;
+    private Long templateRoutingSeqIdUsed;
+    private String warehouse;
+    
+    //GItemMaster
+    private String proprietary;
+    private String countryCode;
+    private String partDesc;
+    
+    //SfePriority
+    private String priority;
+    
+
+    public long getGWorkOrdersPk() {
+        return GWorkOrdersPk;
+    }
+
+    public void setGWorkOrdersPk(long GWorkOrdersPk) {
+        this.GWorkOrdersPk = GWorkOrdersPk;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getSubjobNum() {
+        return subjobNum;
+    }
+
+    public void setSubjobNum(String subjobNum) {
+        this.subjobNum = subjobNum;
+    }
+
+    public Date getAdddate() {
+        return adddate;
+    }
+
+    public void setAdddate(Date adddate) {
+        this.adddate = adddate;
+    }
+
+    public Date getJobdate() {
+        return jobdate;
+    }
+
+    public void setJobdate(Date jobdate) {
+        this.jobdate = jobdate;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public BigDecimal getOrderQty() {
+        return orderQty;
+    }
+
+    public void setOrderQty(BigDecimal orderQty) {
+        this.orderQty = orderQty;
+    }
+
+    public String getPartRevision() {
+        return partRevision;
+    }
+
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
+    }
+
+    public String getPlanner() {
+        return planner;
+    }
+
+    public void setPlanner(String planner) {
+        this.planner = planner;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public Date getSchCompleteDate() {
+        return schCompleteDate;
+    }
+
+    public void setSchCompleteDate(Date schCompleteDate) {
+        this.schCompleteDate = schCompleteDate;
+    }
+
+    public String getTemplateRouteCodeUsed() {
+        return templateRouteCodeUsed;
+    }
+
+    public void setTemplateRouteCodeUsed(String templateRouteCodeUsed) {
+        this.templateRouteCodeUsed = templateRouteCodeUsed;
+    }
+
+    public Long getTemplateRouteRevUsed() {
+        return templateRouteRevUsed;
+    }
+
+    public void setTemplateRouteRevUsed(Long templateRouteRevUsed) {
+        this.templateRouteRevUsed = templateRouteRevUsed;
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public Long getWoPriority() {
+        return woPriority;
+    }
+
+    public void setWoPriority(Long woPriority) {
+        this.woPriority = woPriority;
+    }
+
+    public BigDecimal getWoOffset() {
+        return woOffset;
+    }
+
+    public void setWoOffset(BigDecimal woOffset) {
+        this.woOffset = woOffset;
+    }
+
+    public String getSnPattern() {
+        return snPattern;
+    }
+
+    public void setSnPattern(String snPattern) {
+        this.snPattern = snPattern;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public BigDecimal getPartStdCost() {
+        return partStdCost;
+    }
+
+    public void setPartStdCost(BigDecimal partStdCost) {
+        this.partStdCost = partStdCost;
+    }
+
+    public String getWorkOrderType() {
+        return workOrderType;
+    }
+
+    public void setWorkOrderType(String workOrderType) {
+        this.workOrderType = workOrderType;
+    }
+
+    public Date getConfigEffDate() {
+        return configEffDate;
+    }
+
+    public void setConfigEffDate(Date configEffDate) {
+        this.configEffDate = configEffDate;
+    }
+
+    public String getBomConfigId() {
+        return bomConfigId;
+    }
+
+    public void setBomConfigId(String bomConfigId) {
+        this.bomConfigId = bomConfigId;
+    }
+
+    public String getProductGroup() {
+        return productGroup;
+    }
+
+    public void setProductGroup(String productGroup) {
+        this.productGroup = productGroup;
+    }
+
+    public String getProductSubgroup() {
+        return productSubgroup;
+    }
+
+    public void setProductSubgroup(String productSubgroup) {
+        this.productSubgroup = productSubgroup;
+    }
+
+    public String getFracasIdentifier() {
+        return fracasIdentifier;
+    }
+
+    public void setFracasIdentifier(String fracasIdentifier) {
+        this.fracasIdentifier = fracasIdentifier;
+    }
+
+    public BigDecimal getActualCost() {
+        return actualCost;
+    }
+
+    public void setActualCost(BigDecimal actualCost) {
+        this.actualCost = actualCost;
+    }
+
+    public String getWorkSupervisor() {
+        return workSupervisor;
+    }
+
+    public void setWorkSupervisor(String workSupervisor) {
+        this.workSupervisor = workSupervisor;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getWoRoutingTemplate() {
+        return woRoutingTemplate;
+    }
+
+    public void setWoRoutingTemplate(String woRoutingTemplate) {
+        this.woRoutingTemplate = woRoutingTemplate;
+    }
+
+    public Long getWoRoutingTemplateRev() {
+        return woRoutingTemplateRev;
+    }
+
+    public void setWoRoutingTemplateRev(Long woRoutingTemplateRev) {
+        this.woRoutingTemplateRev = woRoutingTemplateRev;
+    }
+
+    public String getWhoModifiedRouting() {
+        return whoModifiedRouting;
+    }
+
+    public void setWhoModifiedRouting(String whoModifiedRouting) {
+        this.whoModifiedRouting = whoModifiedRouting;
+    }
+
+    public Date getDateModifiedRouting() {
+        return dateModifiedRouting;
+    }
+
+    public void setDateModifiedRouting(Date dateModifiedRouting) {
+        this.dateModifiedRouting = dateModifiedRouting;
+    }
+
+    public Long getRouteRev() {
+        return routeRev;
+    }
+
+    public void setRouteRev(Long routeRev) {
+        this.routeRev = routeRev;
+    }
+
+    public String getRoutingFromHost() {
+        return routingFromHost;
+    }
+
+    public void setRoutingFromHost(String routingFromHost) {
+        this.routingFromHost = routingFromHost;
+    }
+
+    public String getAcctClassCode() {
+        return acctClassCode;
+    }
+
+    public void setAcctClassCode(String acctClassCode) {
+        this.acctClassCode = acctClassCode;
+    }
+
+    public BigDecimal getTotalIncurredCost() {
+        return totalIncurredCost;
+    }
+
+    public void setTotalIncurredCost(BigDecimal totalIncurredCost) {
+        this.totalIncurredCost = totalIncurredCost;
+    }
+
+    public String getRepairNumber() {
+        return repairNumber;
+    }
+
+    public void setRepairNumber(String repairNumber) {
+        this.repairNumber = repairNumber;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public long getWorkOrderNoteMtsn() {
+        return workOrderNoteMtsn;
+    }
+
+    public void setWorkOrderNoteMtsn(long workOrderNoteMtsn) {
+        this.workOrderNoteMtsn = workOrderNoteMtsn;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getWorkOrderStatus() {
+        return workOrderStatus;
+    }
+
+    public void setWorkOrderStatus(String workOrderStatus) {
+        this.workOrderStatus = workOrderStatus;
+    }
+
+    public String getRouteType() {
+        return routeType;
+    }
+
+    public void setRouteType(String routeType) {
+        this.routeType = routeType;
+    }
+
+    public String getRouteReleased() {
+        return routeReleased;
+    }
+
+    public void setRouteReleased(String routeReleased) {
+        this.routeReleased = routeReleased;
+    }
+
+    public long getTemplateRouteNumberUsed() {
+        return templateRouteNumberUsed;
+    }
+
+    public void setTemplateRouteNumberUsed(long templateRouteNumberUsed) {
+        this.templateRouteNumberUsed = templateRouteNumberUsed;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
+    public Long getTemplateRoutingSeqIdUsed() {
+        return templateRoutingSeqIdUsed;
+    }
+
+    public void setTemplateRoutingSeqIdUsed(Long templateRoutingSeqIdUsed) {
+        this.templateRoutingSeqIdUsed = templateRoutingSeqIdUsed;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+    public String getProprietary() {
+        return proprietary;
+    }
+
+    public void setProprietary(String proprietary) {
+        this.proprietary = proprietary;
+    }
+
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
+    }
+
+    public String getPartDesc() {
+        return partDesc;
+    }
+
+    public void setPartDesc(String partDesc) {
+        this.partDesc = partDesc;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+    
     
 }
