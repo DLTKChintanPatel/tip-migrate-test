@@ -154,6 +154,33 @@ class TcDetailController extends TraceableConfigurationController {
         this.fieldMap.set( "PN", "llPartNumber" );
     }
 
+    allowChangeNontraceFields (configurationComplete) {
+        
+         /*
+         when  "Allow non-traceability fields to be changed on a traceable configuration" is selected
+         this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T';
+         then
+       isAllowChangeNontraceFields = true;
+
+        when  "Allow non-traceability fields to be changed on a traceable configuration" is not selected 
+         this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F';
+         then
+       isAllowChangeNontraceFields = false;
+       */ 
+
+        let isAllowChangeNontraceFields = true;
+        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T') {
+            isAllowChangeNontraceFields = true;
+        }
+
+        if (this.tcdomain.snPwadmin.allowChangeNontraceFields == 'F') {
+            isAllowChangeNontraceFields = false;
+        }
+
+        console.log('allowChangeNontraceFields');
+   return ((((typeof(configurationComplete) == "undefined") || (configurationComplete == false)) && isAllowChangeNontraceFields == true) ? false : true);
+   }
+
     defaultUiFields () {
         let showTraceCodes = this.tcdomain.showTraceCodes;
 

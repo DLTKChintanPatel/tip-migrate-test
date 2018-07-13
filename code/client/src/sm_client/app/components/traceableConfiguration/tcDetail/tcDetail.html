@@ -123,7 +123,7 @@
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
@@ -135,13 +135,13 @@
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_VERSION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
@@ -153,7 +153,7 @@
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
             </div>
