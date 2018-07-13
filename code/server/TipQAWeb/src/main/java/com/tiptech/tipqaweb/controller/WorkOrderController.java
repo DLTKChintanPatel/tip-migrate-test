@@ -12,6 +12,9 @@ import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
+import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
@@ -142,5 +145,37 @@ public class WorkOrderController {
              response.setMessage(th.getMessage()); 
          }
          return response;
-     }    
+     }
+     
+    @RequestMapping(value = "/getPreWOQueryData", method = RequestMethod.PUT)
+    public WorkOrderPreQueryResponseDTO getFracasIdentifier(@RequestBody WorkOrderQueryRequestDTO request){
+        WorkOrderPreQueryResponseDTO response = null;
+        try{
+            if (request.validate()) {
+               response = workOrderService.getPreWOQueryData(request);
+            }
+        }catch(Throwable th){
+            response = new WorkOrderPreQueryResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage()); 
+        }
+        return response;
+    }
+     
+    @RequestMapping(value = "/getWOQueryResult", method = RequestMethod.PUT)
+    public WorkOrderQueryResponseDTO getWOQueryResult(@RequestBody WorkOrderQueryRequestDTO request){
+        WorkOrderQueryResponseDTO response = null;
+        try{
+            if (request.validate()) {
+               response = workOrderService.getWOQueryResult(request);
+            }
+        }catch(Throwable th){
+            response = new WorkOrderQueryResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage()); 
+        }
+        return response;
+    }
 }

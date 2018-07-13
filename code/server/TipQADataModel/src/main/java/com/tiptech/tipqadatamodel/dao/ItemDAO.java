@@ -1,7 +1,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
+import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
@@ -1247,6 +1249,28 @@ public class ItemDAO extends BaseDAO {
             session.close();
             throw e;
         }                
-    }    
+    }
+
+    public List<GFracasIdentifier> getGFracasIdentifierList(List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GFracasIdentifier.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("fracasIdentifier"));
+        
+        return (List<GFracasIdentifier>)  cr.list();
+    }
+    
+    public List<GWarehouse> getGWarehouseList(List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GWarehouse.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("warehouse"));
+        
+        return (List<GWarehouse>)  cr.list();
+    }
      
 }

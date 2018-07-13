@@ -9,6 +9,9 @@ import com.tiptech.tipqadatamodel.dto.WorkListRouting;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -933,6 +936,67 @@ public class WorkOrderDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         GWorkOrderType gWorkOrderType = (GWorkOrderType) cr.uniqueResult();
         return gWorkOrderType;
+    }
+    
+    public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList){
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT * ");
+        sb.append("FROM (  SELECT G_WORK_ORDERS.*, \n ");
+        sb.append("G_ITEM_MASTER.PROPRIETARY, \n ");
+        sb.append("G_ITEM_MASTER.COUNTRY_CODE, \n ");
+        sb.append("G_ITEM_MASTER.PART_DESC, \n ");
+        sb.append("SFE_PRIORITY.PRIORITY \n ");
+        sb.append("FROM G_WORK_ORDERS G_WORK_ORDERS \n ");
+        sb.append("LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER \n ");
+        sb.append("ON     (G_WORK_ORDERS.PART_NUMBER = \n ");
+        sb.append("G_ITEM_MASTER.PART_NUMBER) \n ");
+        sb.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN \n ");
+        sb.append("(G_WORK_ORDERS.BUSINESS_UNIT, 'MBU')) \n ");
+        sb.append("LEFT JOIN SFE_PRIORITY SFE_PRIORITY \n ");
+        sb.append("ON     (G_WORK_ORDERS.WORK_ORDER = SFE_PRIORITY.WORK_ORDER) \n ");
+        sb.append("AND (SFE_PRIORITY.BUSINESS_UNIT IN \n ");
+        sb.append("(G_WORK_ORDERS.BUSINESS_UNIT, 'MBU')) \n ");
+        sb.append("WHERE     (   (G_WORK_ORDERS.WORK_ORDER_STATUS = 'REL') \n ");
+        sb.append("OR (G_WORK_ORDERS.WORK_ORDER_STATUS = 'WIP')) \n ");
+        sb.append("AND (G_WORK_ORDERS.BUSINESS_UNIT IN ('MBU','ORA')) \n ");
+        sb.append("AND G_WORK_ORDERS.r_status = 'A' \n ");
+        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER) \n ");
+        sb.append("WHERE ROWNUM <= 1000 \n ");
+        
+//        
+//        if ( StringUtils.isNotEmpty( operation ) ) {
+//            sb.append("AND LAST_OPERATION = :op \n ");
+//        }
+//        if ( step != null ) {
+//            sb.append("AND STEP_ORDER = :stepOrder \n ");
+//        }
+//        if ( substep != null ) {
+//            sb.append("AND STEP_ORDER_SUB = :stepOrderSub \n ");
+//        }
+//        sb.append("ORDER BY SERIALNUM " );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+//        query.setParameter( "busUnit", businessUnit );
+//        query.setParameter( "wo", workOrder );
+//        if ( StringUtils.isNotEmpty( operation ) ) {
+//            query.setParameter( "op", operation );
+//        }
+//        if ( step != null ) {
+//            query.setParameter( "stepOrder", step );
+//        }
+//        if ( substep != null ) {
+//            query.setParameter( "stepOrderSub", substep);
+//        }
+
+        List<WorkOrderQueryResult> list = query.list();
+
+        if ( list == null ) {
+            list = new ArrayList<>();
+        }
+        return list;
+    
     }
 
 }
