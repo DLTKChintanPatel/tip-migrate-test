@@ -12,8 +12,8 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
         this.operationToCommonListService = operationToCommonListService;
         this.domain = operationtocommonrelationdomain;
         this.queryButton = false;
-        this.operationToCommonListGridContainer = this.enums.OPERATION_CODE_LIST_GRID_CONTAINER;
-        this.operationToCommonListGenericName = this.enums.OPERATION_CODE_LIST_GENERIC_NAME;
+        this.operationToCommonListGridContainer = this.enums.OPERATION_TO_COMMON_LIST_GRID_CONTAINER;
+        this.operationToCommonListGenericName = this.enums.OPERATION_TO_COMMON_LIST_GENERIC_NAME;
         this.operationToCommonListGridCanEdit = false;
         this.operationToCommonListGridData =[];
         this.warningMessage = "";
@@ -50,9 +50,6 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
         gridConfig['columns'] = this.operationToCommonListService.getListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
-        gridConfig['export'] = {
-            enabled: true
-        }
         gridConfig['scrolling'] = {
             mode: 'virtual'
         }
@@ -77,7 +74,7 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
                     e.component.selectRowsByIndexes(0);
                     self.operationToCommonRowData = e.component.getSelectedRowsData(0)[0];
                     if(self.operationToCommonRowData){
-                        this.domain.currentSelectedOperationRecord = self.operationToCommonRowData
+                        this.domain.currentSelectedOperationRecord = self.operationToCommonRowData;
                     }
                 } else if ( lastSelectedRow ){
                     this.changeSelectedRow();
@@ -114,15 +111,15 @@ class OperationToCommonListController extends OperationToCommonRelationControlle
             $log.info('onRowClick', e);
             this.domain.currentSelectedOperationRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentOperationToCommonGridResults.indexOf(e.data);
-            //this.$state.go("app.operationtocommonrelation.operationtocommoncriteria");
-        }
-        gridConfig['stateStoring'] = initGridStateStoring(self, self.operationToCommonListGridContainer, self.operationToCommonListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => {
-            getToolBarConfig(e, self, self.operationToCommonListGridContainer, self.operationToCommonListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+            this.$state.go("app.operationtocommonrelation.operationtocommoncriteria");
         }
         return gridConfig;
     }
 
+    changeSelectedRow(){
+        let dataGrid = getGridInstance(this.operationToCommonListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedOperationRecord, false);
+    }
 
 }
 

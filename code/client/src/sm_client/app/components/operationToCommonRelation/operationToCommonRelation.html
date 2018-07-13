@@ -8,10 +8,10 @@
             <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <!-- <button class="btn" title="New" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <button class="btn" title="Cancel" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-remove noMargin"></i></button>-->
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -20,8 +20,8 @@
                 <div class="col-md-3">
                     <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                 </div>    
-                <div class="col-md-5"><!--ng-model=""-->
-                    <input type="text"  class="form-control" readonly>
+                <div class="col-md-5">
+                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedOperationRecord.operationCode" readonly>
                 </div>
             </div>
         </div>
@@ -31,7 +31,7 @@
                     <label>{{ vm.vari[0].DESCRIPTION}}</label>
                 </div>    
                 <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" readonly>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedOperationRecord.operationDesc" readonly>
                 </div >
             </div>
         </div>
@@ -39,13 +39,13 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="operationCodeList" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app."
+                <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommonlist"
                     aria-controls="tab_disposition" role="tab">
                         Operation Code List<!-- {{vm.vari[0].LISTING}} -->
                 </a>
             </li>
             <li id="commonCriteriaRelation" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app."
+                <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.operationtocommonrelation.operationtocommoncriteria"
                     aria-controls="tab_disposition" role="tab">
                         Common Criteria Relation<!-- {{vm.vari[0].SFE_OPERATIONS}} -->
                 </a>

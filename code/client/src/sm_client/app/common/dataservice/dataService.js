@@ -2802,7 +2802,13 @@ class DataService {
     getTcLowerAudit ( params ) {
         return this.doPut( 'tc/getLowerAudit', params );
     }
+    getTcLowerLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snLowerLevelAuditTrail', params );
+    }
 
+    getTcUpperLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snUpperLevelAuditTrail', params );
+    }
     getConfigurationPartRev ( params ) {
         return this.doPut( 'tc/getConfigurationPartRev', params );
     }
@@ -2978,6 +2984,10 @@ class DataService {
 
     getWOQueryResult ( params ) {
         return this.doPut( '/getWOQueryResult', params );
+    }
+
+    getOperationToCommonCriteria ( params ) {
+        return this.doPut( '/getOperationToCommonCriteria', params );
     }
 
     static factory ( $q, $http, restService ) {

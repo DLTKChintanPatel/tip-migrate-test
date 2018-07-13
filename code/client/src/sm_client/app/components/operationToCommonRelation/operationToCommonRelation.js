@@ -8,10 +8,11 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import operationToCommonRelationDomain from './operationToCommonRelation.domain';
 import operationToCommonRelationService from './operationToCommonRelation.svc';
 import operationToCommonQuery from './operationToCommonQuery/operationToCommonQuery';
 import operationToCommonList from './operationToCommonList/operationToCommonList';
-import operationToCommonRelationDomain from './operationToCommonRelation.domain';
+import operationToCommonCriteria from './operationToCommonCriteria/operationToCommonCriteria';
 
 import 'angular-ui-sortable';
 
@@ -19,7 +20,8 @@ let operationToCommonRelation = angular.module('app.operationtocommonrelation', 
     'ui.router',
     'ui.bootstrap',
     operationToCommonQuery.name,
-    operationToCommonList.name
+    operationToCommonList.name,
+    operationToCommonCriteria.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

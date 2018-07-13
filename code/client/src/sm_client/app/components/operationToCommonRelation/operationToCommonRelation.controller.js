@@ -10,6 +10,7 @@ class OperationToCommonRelationController extends ComponentController {
     constructor ( name, dataService, operationtocommonrelationdomain, operationToCommonRelationService, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = operationtocommonrelationdomain;
+        this.relationScope = $scope;
         this.Scope = $scope.vm;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
@@ -25,7 +26,7 @@ class OperationToCommonRelationController extends ComponentController {
 
     setRecord(record, scope){
         this.domain.currentSelectedOperationRecord = record;
-        this.opToCommonScope.$broadcast('OPERATION_RECORD_CHANGED');
+        this.relationScope.$broadcast('OPERATION_RECORD_CHANGED');
     }
 
     // Navigation
