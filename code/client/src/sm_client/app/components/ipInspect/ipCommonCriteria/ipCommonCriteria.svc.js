@@ -6,6 +6,10 @@ class ipCommonCriteriaService {
         this.dataService = dataService;
     }
 
+    getIpSetup(params) {
+        return this.dataService.getIpSetup(params).then(data => data.data);
+    }
+
     static factory(dataService) {
         return new ipCommonCriteriaService(dataService);
     }

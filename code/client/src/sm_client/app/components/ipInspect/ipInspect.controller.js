@@ -227,7 +227,7 @@ class IpInspectController extends ComponentController {
                 }
             } );
     }
-
+nc
     getIPTypeList () {
         return this.dataService.getIPTypeList().then( result => result.data );
     }

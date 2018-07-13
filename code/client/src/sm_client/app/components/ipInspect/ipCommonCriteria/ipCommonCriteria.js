@@ -13,6 +13,7 @@ import ipCommonCriteriaDomain from './ipCommonCriteria.domain';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import ipCommonCriteriaQuery from './ipCommonCriteriaQuery/ipCommonCriteriaQuery';
+import ipCommonCriteriaList from './ipCommonCriteriaList/ipCommonCriteriaList';
 import ipCommonCriteriaCommonCriteria from './ipCommonCriteriaCommonCriteria/ipCommonCriteriaCommonCriteria';
 import ipCommonCriteriaReviewApproval from './ipCommonCriteriaReviewApproval/ipCommonCriteriaReviewApproval';
 
@@ -23,6 +24,7 @@ let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
     'app.common',
     'grid',
     ipCommonCriteriaQuery.name,
+    ipCommonCriteriaList.name,
     ipCommonCriteriaCommonCriteria.name,
     ipCommonCriteriaReviewApproval.name
 ] )

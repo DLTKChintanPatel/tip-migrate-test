@@ -475,6 +475,10 @@ class DataService {
         return this.doPut( 'ip/inspectDetail', qryParms );
     }
 
+    getIpSetup ( qryParms ) {
+        return this.doPut( 'ip/setup', qryParms );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }

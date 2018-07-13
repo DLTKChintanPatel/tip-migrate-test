@@ -38,15 +38,15 @@
                 <div class="row">
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commonCriteria.commonCriteriaCode" />
+                        <input type="text" class="form-control input" ng-model="vm.domain.currentCommonCriteria.critCode" />
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commonCriteria.criteriaStatus" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.domain.currentCommonCriterion.critStatus" ng-readonly="true" />
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commonCriteria.businessUnit" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.domain.currentCommonCriterion.businessUnit" ng-readonly="true" />
                     </div>
                 </div>
             </div>
@@ -63,9 +63,9 @@
                     </a>
             </li>
             <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriterialisting"
+                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriterialist"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].LISTING}}
+                        {{vm.vari[0].LIST}}
                     </a>
             </li>
             <li id="ipIdentification" role="presentation" ui-sref-active="active" style="max-width:18em">

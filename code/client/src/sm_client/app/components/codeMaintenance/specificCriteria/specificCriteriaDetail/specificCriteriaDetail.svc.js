@@ -159,7 +159,7 @@ class specificCriteriaListService {
            {            
                alignment: 'center',
                dataField: 'firstarticle',
-               caption: lang.FIRST_ARTICAL
+               caption: lang.FIRST_ARTICLE
            },
            {            
                alignment: 'center',
