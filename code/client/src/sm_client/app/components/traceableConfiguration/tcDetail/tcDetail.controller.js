@@ -24,6 +24,12 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcLowerLevelGridContainer = this.enums.TC_LOWER_LEVEL_GRID_CONTAINER;
         this.tcLowerLevelConfigGenericName = this.enums.TC_LOWER_LEVEL_GRID_GENERIC_NAME;
 
+        this.tcUpperLevelAuditGridContainer = this.enums.TC_UPPER_LEVEL_GRID_CONTAINER;
+        this.tcUpperLevelAuditGridGenericName = this.enums.TC_UPPER_LEVEL_GRID_GENERIC_NAME;
+        this.tcUpperLevelAuditList = [];
+
+        this.continueWithoutSaving = true;
+        
         var self = this;
         this.snUpperLevelFilter = {
             "ulLotCode":        null,
@@ -1002,14 +1008,49 @@ class TcDetailController extends TraceableConfigurationController {
             }
         }
     }
+        
+    clickSave(snUpperLevel, sfeTcDetailFrom){
+        this.dataService.updateTraceableConfigutration(snUpperLevel).then(result =>{
+        let message = result.data.message;
+        console.log(message);
+            if(message == "SUCCESS"){
+                console.log("SUCCESS")
+            } else {
+                console.log(message);
+            }
+                sfeTcDetailFrom.$pristine = true;
+            }).catch(error => {
+                console.log(error)
+            });
+    }
+
+    clickCancel(sfeTcDetailFrom){
+        window.history.back();
+        sfeTcDetailFrom.$pristine = true;
+    }
+
+    changeState () {
+        this.continueWithoutSaving = true;
+        angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
+        if ( this.goingToStateWithoutSaving ) {
+            this.$state.go( this.goingToStateWithoutSaving, {} );
+        }
+    }
 
     cleanup ( eventType ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+                 if ( !this.continueWithoutSaving ) {
+                    this.goingToStateWithoutSaving = super.getGoingToState();
+                    event.preventDefault();
+                    doLogout = false;
+                    this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                    angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                }
                 super.cleanup();
-                doLogout = false;
+                doLogout = false
                 break;
             case "tip:download":
                 if ( this.lowerLevelAttachSettings.viewingDoc || this.upperLevelAttachSettings.viewingDoc ) {
@@ -1025,6 +1066,80 @@ class TcDetailController extends TraceableConfigurationController {
                 break;
         }
         return doLogout;
+    }
+
+    upperLevelAudit () {
+         
+        this.tcUpperLevelAuditGridConfig = this.getUpperAuditGridConfig( this.vari[0] );
+        let params = {};
+        params.businessUnit =  'ORA';
+        params.ulSerialNumber = 'JDJ101-095';
+        var self = this;
+        this.tcDetailService.getTcUpperLevelAudit( params ).then ( data => {
+            $log.info( "getTcUpperLevelAudit: ", data );
+            let message = data.message;
+            if ( message ) {
+                self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            } else {
+                self.tcUpperLevelAuditList = data.upperLevelHistList;
+
+                 angular.element( '#upperLevelAuditModal' ).modal( 'show' );
+            }
+        } );       
+    }
+
+    getUpperAuditGridConfig ( lang ) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang, false, this.tcdomain );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady( e );
+        };
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            if ( e.selectedRowsData.length > 0 ) {
+                let row = e.selectedRowsData;
+                console.log(row);
+                console.log(this.snUpperLevel);
+                this.tcLowerAuditGridConfig = this.getLowerLevelAuditGridConfig( this.vari[0] );
+                // get data from server       
+                let params = {};
+                params.businessUnit = this.snUpperLevel.businessUnit;
+                params.ulsn = this.snUpperLevel.ulsn;
+                params.ulRev = row[0].ulRev;
+                var self = this;
+                this.tcDetailService.getTcLowerLevelAudit( params ).then ( data => {
+                    $log.info( "getTcLowerLevelAudit: ", data );
+                    let message = data.message;
+                        if ( message ) {
+                            console.log('message',message);
+                        } else {
+                            self.tcLowerAuditList = data.lowerLevelHistList;               
+                        }
+                } );
+            }
+        };
+
+        return gridConfig;
+    }
+
+    getLowerLevelAuditGridConfig(lang){
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = this.tcDetailService.getLowerLevelAuditGridColumns( lang, false, this.tcdomain );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady( e );
+        };
+        return gridConfig;    
     }
 
     getIndenturedList () {
