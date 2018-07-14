@@ -1279,8 +1279,8 @@ nc
         this.newRec.qtyRejected = 0;
         this.newRec.qtyMrb = 0;
         this.newRec.inspStatus = 'S';
-        this.newRec.startedBy = this.userData.loginId
-        this.newRec.inspBy = this.userData.loginId
+        this.newRec.startedBy = this.userData.loginId;
+        this.newRec.inspBy = this.userData.loginId;
         
 
         this.newRec.ipTypes = [];

@@ -19,25 +19,25 @@ import './supplierMaster/supplierMaster'
 import './shopFloorExecution/shopFloorExecution'
 import './supplierManagement/supplierManagement'
 // import './deviceApproval/deviceApproval'
-import './woList/dataManager/dataManager'
-import './woList/chartWizard/chartWizard'
-import './ipInspect/ipInspect'
-import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance'
-import './documentViewer/documentViewer'
-import './traceableConfiguration/traceableConfiguration'
-import './masterData/masterData'
+import './woList/dataManager/dataManager';
+import './woList/chartWizard/chartWizard';
+import './ipInspect/ipInspect';
+import './fai/fai';
+import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
+import './documentViewer/documentViewer';
+import './traceableConfiguration/traceableConfiguration';
+import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation'
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
 import 'angularjs-dropdown-multiselect';
 
-export default angular.module('app.components', [
+export default angular.module( 'app.components', [
     'app.nonconformance',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
-    'app.specificinstruction',
     'woList',
     'transfer',
     "app.suppliercategory",
@@ -54,6 +54,7 @@ export default angular.module('app.components', [
     'chartWizard',
     'app.shopfloorexecution',
     'app.ipinspect',
+    'app.fai',
     'app.documentviewer',
     'app.specificcriteria',
     'app.masterdata',

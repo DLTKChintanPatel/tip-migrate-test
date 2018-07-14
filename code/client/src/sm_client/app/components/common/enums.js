@@ -73,6 +73,8 @@ class Enums {
         this.IP_TRACEABLE_GRID_GENERIC_NAME = 'ipTraceList';
         this.IP_RESULT_TRACEABLE_CONTAINER = 'ipResultTraceGridContainer';
         this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
+        this.FAI_LIST_GRID_CONTAINER = 'faiGridContainer';
+        this.FAI_LIST_GRID_GENERIC_NAME = 'failist';
 
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';

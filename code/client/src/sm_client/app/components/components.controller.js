@@ -367,14 +367,14 @@ class ComponentController {
     }
 
     /** Set the screen in view only mode */
-    setScreenViewOnly(allSections) {
+    setScreenViewOnly ( allSections ) {
         let lookUpMap = {};
         let tempLayoutArray = allSections;
-        for (let j = 0; j < tempLayoutArray.length; j++) {
-            if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
-                    if (temp[i]) {
-                        temp[i].isReadOnly  = true;
+        for ( let j = 0; j < tempLayoutArray.length; j++ ) {
+            if ( tempLayoutArray[j] ) {
+                for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
+                    if ( temp[i] ) {
+                        temp[i].isReadOnly = true;
                     }
                 }
             }
@@ -388,7 +388,7 @@ class ComponentController {
         for ( let j = 0; j < this.tempLayoutArray.length; j++ ) {
             if ( this.tempLayoutArray[j] ) {
                 for ( let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++ ) {
-                    if (temp[i]) {
+                    if ( temp[i] ) {
                         this.lookUpMap[ temp[i].id ] = temp[i];
                     }
                 }
@@ -591,7 +591,7 @@ class ComponentController {
         //Case 2 - This case is handled automaticaly
         //Case 3
         for ( let i = 0; i < savedLayoutIds.length; i++ ) {
-            if ( defaultLayoutTemp.indexOf( savedLayoutIds[i] ) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]]) {
+            if ( defaultLayoutTemp.indexOf( savedLayoutIds[i] ) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]] ) {
                 //It means element is moved from other section to current section
                 mergedLayout.push( angular.copy( allDefaultElements[savedLayoutIds[i]] ) );
             }

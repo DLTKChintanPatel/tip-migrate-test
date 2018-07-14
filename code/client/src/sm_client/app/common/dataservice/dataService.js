@@ -548,6 +548,9 @@ class DataService {
         };
         return this.doPut( 'getStandardRemarks', params );
     }
+    getGStandardText ( params ) {
+        return this.doPut( 'getStandardRemarks', params );
+    }
     getStandardRemarkMemo ( qryParms ) {
         return this.doPut( 'memo', qryParms, true );
     }
@@ -1129,7 +1132,7 @@ class DataService {
         return this.doPut( 'ip/getIPInspectListForPartNumber', params, true );
     }
 
-    getSpecificCriteriaList(params){
+    getSpecificCriteriaList ( params ) {
         return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
     }
 
@@ -2581,8 +2584,8 @@ class DataService {
         return this.doPut( 'deviceApproval/saveSnsetup', params );
     }
 
-    getSnUpperLevelHistory (params) {
-        return this.doPut( 'deviceApproval/snUpperLevelHistory', params  );
+    getSnUpperLevelHistory ( params ) {
+        return this.doPut( 'deviceApproval/snUpperLevelHistory', params );
     }
 
     // SFE services
@@ -2821,15 +2824,15 @@ class DataService {
         return this.doPut( 'tc/getTraceableBOMLower', params );
     }
 
-    checkLowerLevelRowInputs(qryParms) {
-        return this.doPut('traceableConfiguration/validateLowerLevelRowInputs ', qryParms);
+    checkLowerLevelRowInputs ( qryParms ) {
+        return this.doPut( 'traceableConfiguration/validateLowerLevelRowInputs ', qryParms );
     }
 
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
     }
-    
+
     getOperationCodeQueryResult ( params ) {
         return this.doPut( '/getOperationCodeQueryResult', params );
     }
@@ -2992,6 +2995,15 @@ class DataService {
 
     getOperationToCommonCriteria ( params ) {
         return this.doPut( '/getOperationToCommonCriteria', params );
+    }
+
+    // First Article Inspection
+    queryFai ( params ) {
+        return this.doPut( 'fai/queryFai', params );
+    }
+
+    getIpSetup () {
+        return this.doPut( 'ip/ipSetup' );
     }
 
     static factory ( $q, $http, restService ) {

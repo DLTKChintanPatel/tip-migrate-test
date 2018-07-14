@@ -15,7 +15,7 @@ import specificInstructionQuery from './specificInstructionQuery/specificInstruc
 import specificInstructionList from './specificInstructionList/specificInstructionList'
 import specificInstructionDetails from './specificInstructionDetails/specificInstructionDetails';
 
-let specificInstruction = angular.module('app.specificinstruction', [
+let specificInstruction = angular.module('app.codemaintenance.specificinstruction', [
     'ui.router',
     'ui.bootstrap',
     specificInstructionQuery.name,
@@ -26,7 +26,7 @@ let specificInstruction = angular.module('app.specificinstruction', [
     $urlRouterProvider.otherwise('/');
 
     $stateProvider
-        .state('app.specificinstruction', {
+        .state('app.codemaintenance.specificinstruction', {
             url: '/specificinstruction',
             abstract: true,
             template: '<specificinstruction></specificinstruction>'

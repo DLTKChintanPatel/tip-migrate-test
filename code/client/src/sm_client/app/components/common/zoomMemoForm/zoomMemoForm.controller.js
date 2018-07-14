@@ -6,27 +6,27 @@ var parentScope = {};
 var zmf;
 
 class ZoomMemoFormController extends ComponentController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
-        super('ZoomMemoFormController', dataService, $state, $q, $scope);
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+        super( 'ZoomMemoFormController', dataService, $state, $q, $scope );
         this.name = 'zoomMemoForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         let self = this;
-        zmf = this;
+        zmf = self;
     }
 
-    setElement(element) {
+    setElement ( element ) {
         this.zoomElement = element;
-        $log.info(this.zoomElement.dataSource[this.zoomElement.bindValue]);
+        $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
 }
 
-export function openZoomMemoForm(pageScope) {
-    $log.info("openZoomMemoForm");
+export function openZoomMemoForm ( pageScope ) {
+    $log.info( "openZoomMemoForm" );
     parentScope = pageScope;
-    zmf.setElement(pageScope.zoomElement);
+    zmf.setElement( pageScope.zoomElement );
 }
 
 export default ZoomMemoFormController;

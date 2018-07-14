@@ -3,12 +3,12 @@ import $log from 'hlog';
 
 const IP = new WeakMap();
 class IpInspectDomain {
-    constructor(){
-        IP.set(this,{});
+    constructor () {
+        IP.set( this, {} );
         this.memoMap = new Map();
         this.isStateFromIpUIConfig = false;
         this.ipType = null;
-        this.inspectDetails = { "ipRec" : {} };
+        this.inspectDetails = { "ipRec": {} };
         this.origDetails = {};
         this.ipSelectRow = { };
         this.ipInspectListGridData = [];
@@ -18,67 +18,66 @@ class IpInspectDomain {
         this.showIpInspectHeader = true;
     }
 
-    clear() {
-        IP.set(this, {});
+    clear () {
+        IP.set( this, {} );
         this.isStateFromCaUIConfig = false;
-        this.inspectDetails = { "ipRec" : {} };
+        this.inspectDetails = { "ipRec": {} };
         this.origDetails = {};
         this.ipSelecRow = {};
         this.clearMemoText();
     }
 
-    getFlagChange() {
+    getFlagChange () {
         return this.flagChange;
     }
 
-    setFlagChange(newVal) {
+    setFlagChange ( newVal ) {
         this.flagChange = newVal ? true : false;
     }
 
-    setIsStateFromIpUIConfig(value){
+    setIsStateFromIpUIConfig ( value ) {
         this.isStateFromIpUIConfig = value;
     }
 
-    getIsStateFromIpUIConfig(){
+    getIsStateFromIpUIConfig () {
         return this.isStateFromIpUIConfig;
     }
 
-    getMemoText(keyString){
-        if (this.memoMap.has(keyString)) {
-            return this.memoMap.get(keyString)
+    getMemoText ( keyString ) {
+        if ( this.memoMap.has( keyString ) ) {
+            return this.memoMap.get( keyString );
         } else {
-            return null
+            return null;
         }
     }
 
-    setMemoText(keyString, keyValue){
-        this.memoMap.set(keyString, keyValue)
+    setMemoText ( keyString, keyValue ) {
+        this.memoMap.set( keyString, keyValue );
     }
 
-    clearMemoText() {
+    clearMemoText () {
         this.memoMap.clear();
     }
 
-    getIpType() {
+    getIpType () {
         return this.ipType;
     }
 
-    setIpType(type) {
+    setIpType ( type ) {
         this.ipType = type;
     }
 
-    getNcPwAdmin(){
-        return this.ncPwAdmin
+    getNcPwAdmin () {
+        return this.ncPwAdmin;
     }
 
-    setNcPwAdmin(ncPwAdmin){
-        this.ncPwAdmin = ncPwAdmin
+    setNcPwAdmin ( ncPwAdmin ) {
+        this.ncPwAdmin = ncPwAdmin;
     }
 
     static factory () {
         return new IpInspectDomain();
     }
-
 }
 
 export default IpInspectDomain;

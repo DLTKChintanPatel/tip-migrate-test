@@ -12,9 +12,10 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import partNumberFindForm from '../partNumberFindForm/partNumberFindForm';
 import workOrderFindForm from '../workOrderFindForm/workOrderFindForm';
 
-let serialAssignFindFormModule = angular.module('serialassignfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'partnumber', 'workorder'
-])
-.directive('tipserialassignfindform', serialAssignFindFormComponent);
+let serialAssignFindFormModule = angular.module( 'serialassignfindform', [
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar',
+    'documentBar', 'partnumber', 'workorder'
+] )
+    .directive( 'tipserialassignfindform', serialAssignFindFormComponent );
 
 export default serialAssignFindFormModule;
