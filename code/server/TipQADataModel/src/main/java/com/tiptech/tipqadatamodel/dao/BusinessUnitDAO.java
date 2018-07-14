@@ -8,18 +8,17 @@ import com.tiptech.tipqadatamodel.dto.ChildBUDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
-import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.hibernate.Criteria;
-import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -131,6 +130,22 @@ public class BusinessUnitDAO extends BaseDAO {
 //        query.executeUpdate();
     }
     
+    public Set<String> getUserAllowedBU ( String loginId ) {
+        Set<String> response = new HashSet<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(256);
+        sql.append( "SELECT BUSINESS_UNIT \n" );
+        sql.append( "FROM AC_IDS_BUM \n" );
+        sql.append( "WHERE LOGINID = :log \n");
+        sql.append( "AND ALLOW_BU_ACCESS = 'T' \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("log", loginId);
+        List<Object[]> queryResult = query.list();
+        for( Object[] record : queryResult ) { 
+            response.add( (String)record[0] );
+        }
+        return response;
+    }
     
     public List<MasterBUDTO> getBU(String loginId) {
         

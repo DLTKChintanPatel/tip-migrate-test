@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
+import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -49,7 +50,6 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
-import static org.hibernate.criterion.Restrictions.isNull;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,12 +59,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class InspectionDAO extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger( InspectionDAO.class );
-    
-    public void resaveIpRecord( IpRecord ipRecord ) throws Exception {
+
+    public void resaveIpRecord ( IpRecord ipRecord ) throws Exception {
         Transaction tx = null;
-        
+
         Session session = sessionFactory.openSession();
-        
+
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
@@ -183,15 +183,15 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-    
-    public void saveIpFirstReceipt( IpFirstReceipt ipFirstReceipt ) throws Exception {
+
+    public void saveIpFirstReceipt ( IpFirstReceipt ipFirstReceipt ) throws Exception {
         Transaction tx = null;
-        
+
         if ( ipFirstReceipt.getIpFirstRecptId() == 0 ) {
             ZNextId zNextIdIpRecord = getNext( "IP_FIRST_RECEIPT", ipFirstReceipt.getBusinessUnit(), "IP_FIRST_RECPT_ID" );
-            ipFirstReceipt.setIpFirstRecptId(zNextIdIpRecord.getNextId() );
+            ipFirstReceipt.setIpFirstRecptId( zNextIdIpRecord.getNextId() );
         }
-        
+
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
@@ -454,7 +454,7 @@ public class InspectionDAO extends BaseDAO {
         IpRecord ipRecord = (IpRecord) cr.uniqueResult();
         return ipRecord;
     }
-    
+
     public List<IpFirstReceipt> getFaiIpRecords ( String partNumber, String partRevision, String operationCode, List<String> buList ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecordAudit.class );
@@ -488,20 +488,20 @@ public class InspectionDAO extends BaseDAO {
         List<IpResult> ipResultList = cr.list();
         return ipResultList;
     }
-    
+
     public List<IpResult> getIpResultList ( String businessUnit, long ipsn, Map<String, Object> criteria ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpResult.class );
         cr.add( Restrictions.eq( "ipsn", ipsn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        
+
         Iterator it = criteria.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry pair = (Map.Entry)it.next();
-            System.out.println(pair.getKey() + " = " + pair.getValue());
-            cr.add( Restrictions.eq( (String)pair.getKey(), pair.getValue() ) );
+        while ( it.hasNext() ) {
+            Map.Entry pair = (Map.Entry) it.next();
+            System.out.println( pair.getKey() + " = " + pair.getValue() );
+            cr.add( Restrictions.eq( (String) pair.getKey(), pair.getValue() ) );
         }
-        
+
         List<IpResult> ipResultList = cr.list();
         if ( ipResultList == null ) {
             ipResultList = new ArrayList<>();
@@ -546,7 +546,7 @@ public class InspectionDAO extends BaseDAO {
         query.addEntity( GDefectCodes.class );
 
         query.setParameterList( "BUSINESS_UNITS", businessUnits );
-        
+
         if ( "T".equals( useProcessToDefect ) ) {
             if ( processCodeList != null && !processCodeList.isEmpty() ) {
                 query.setParameterList( "PROCESS_CODE_LIST", processCodeList );   //mob 10/4/2016 #33271
@@ -641,8 +641,8 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
-    
-    private void ipInspectSelect( StringBuilder sb ) {
+
+    private void ipInspectSelect ( StringBuilder sb ) {
         sb.append( "SELECT IP_RECORD.DATE_INSP, \n" );
         sb.append( "IP_RECORD.WORK_ORDER, \n" );
         sb.append( "IP_RECORD.PART_NUMBER, \n" );
@@ -715,8 +715,8 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.USED_IN_1916_SAMP \n" );
         return;
     }
-    
-    private IPInspectRecord arrayToIPInspectRecord(Object item[]) {
+
+    private IPInspectRecord arrayToIPInspectRecord ( Object item[] ) {
         IPInspectRecord newRec = new IPInspectRecord();
 
         newRec.setDateInsp( (Date) item[0] );
@@ -814,32 +814,32 @@ public class InspectionDAO extends BaseDAO {
 
         return newRec;
     }
-    
-    public IPInspectRecord getIPInspect( Long pk, List busUnits ) {
-        
-        if(pk == null  || busUnits == null) {
-            throw new IllegalArgumentException("The input arguments cannot be null : PK: "+pk+",Business Units: "+busUnits);
+
+    public IPInspectRecord getIPInspect ( Long pk, List busUnits ) {
+
+        if ( pk == null || busUnits == null ) {
+            throw new IllegalArgumentException( "The input arguments cannot be null : PK: " + pk + ",Business Units: " + busUnits );
         }
         StringBuilder sb = new StringBuilder( 4096 );
-        ipInspectSelect(sb);
+        ipInspectSelect( sb );
         sb.append( " FROM IP_RECORD \n" );
         sb.append( " LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
 
         query.setParameterList( "bus", busUnits );
         query.setParameter( "iprecpk", pk );
-        
+
         List<Object[]> qList = query.list();
-        
+
         IPInspectRecord newRec = null;
-        if(qList != null && !qList.isEmpty()) {
-            newRec = arrayToIPInspectRecord(qList.get(0));
+        if ( qList != null && !qList.isEmpty() ) {
+            newRec = arrayToIPInspectRecord( qList.get( 0 ) );
         }
         return newRec;
     }
@@ -848,14 +848,14 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 4096 );
         List<IPInspectRecord> records = new ArrayList<>();
 
-        ipInspectSelect(sb);
+        ipInspectSelect( sb );
         sb.append( "FROM IP_RECORD \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
-        sb.append( "AND IP_RECORD.R_Status = 'A' \n");
+        sb.append( "AND IP_RECORD.R_Status = 'A' \n" );
         if ( StringUtils.isNotBlank( workOrder ) ) {
             sb.append( "AND IP_RECORD.WORK_ORDER = :wo \n" );
         }
@@ -869,7 +869,7 @@ public class InspectionDAO extends BaseDAO {
             sb.append( "AND IP_RECORD.STEP_ORDER_SUB = :sob \n" );
         }
         if ( StringUtils.isNotBlank( partNumber ) ) {
-            sb.append( "AND IP_RECORD.PART_NUMBER = :pn \n");
+            sb.append( "AND IP_RECORD.PART_NUMBER = :pn \n" );
         }
 
         logger.debug( "IP Inspect List Query is : " + sb.toString() );
@@ -897,18 +897,18 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> qList = query.list();
 
         for ( Object item[] : qList ) {
-            IPInspectRecord newRec = arrayToIPInspectRecord(item);
+            IPInspectRecord newRec = arrayToIPInspectRecord( item );
             records.add( newRec );
         }
 
         return records;
     }
-    
+
     public List<IPInspectRecord> getIPInspectList ( List<String> busUnits, List<Long> ipsn ) {
         StringBuilder sb = new StringBuilder( 4096 );
         List<IPInspectRecord> records = new ArrayList<>();
 
-        ipInspectSelect(sb);
+        ipInspectSelect( sb );
         sb.append( "FROM IP_RECORD \n" );
         sb.append( "LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = IP_RECORD.PART_NUMBER \n" );
         sb.append( "                        AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :bus ) \n" );
@@ -916,8 +916,6 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( "WHERE IP_RECORD.BUSINESS_UNIT = :bu \n" );
         sb.append( "AND IP_RECORD.IPSN IN ( :ipsn ) \n" );
-       
-     
 
         logger.debug( "IP Inspect List Query is : " + sb.toString() );
         Session session = sessionFactory.getCurrentSession();
@@ -930,14 +928,14 @@ public class InspectionDAO extends BaseDAO {
         List<Object[]> qList = query.list();
 
         for ( Object item[] : qList ) {
-            IPInspectRecord newRec = arrayToIPInspectRecord(item);
+            IPInspectRecord newRec = arrayToIPInspectRecord( item );
             records.add( newRec );
         }
 
         return records;
     }
-    
-    public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder) {
+
+    public List<Long> getWorkOrderIpsnList ( String businessUnit, String workOrder ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecord.class );
 
@@ -945,7 +943,7 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "workOrder", workOrder ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
-        
+
         List<Long> inspections = cr.list();
         if ( inspections == null ) {
             inspections = new ArrayList<>();
@@ -983,15 +981,15 @@ public class InspectionDAO extends BaseDAO {
 
         return criteria;
     }
-    
-    public List<IpTransact> getIpTransactionData (List<String> businessUnit, List<Long> ipsn){
-        
+
+    public List<IpTransact> getIpTransactionData ( List<String> businessUnit, List<Long> ipsn ) {
+
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpTransact.class );
 
         cr.add( Restrictions.in( "businessUnit", businessUnit ) );
         cr.add( Restrictions.in( "ipsn", ipsn ) );
-        
+
         List<IpTransact> transact = cr.list();
         return transact;
     }
@@ -1699,7 +1697,7 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria( IpType.class );
         cr.add( Restrictions.eq( "businessUnit", busUnit ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.addOrder( Order.asc("typeOrder") );
+        cr.addOrder( Order.asc( "typeOrder" ) );
         List<IpType> ipTypes = cr.list();
         if ( ipTypes == null ) {
             ipTypes = new ArrayList<>();
@@ -1715,153 +1713,145 @@ public class InspectionDAO extends BaseDAO {
         List<IpFirstReceipt> response = cr.list();
         return response;
     }
-    
-    public boolean isIPHasDestroyedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+
+    public boolean isIPHasDestroyedSerialNumber ( String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("serialNum", serialNumber));
-        cr.add(Restrictions.eq("mrpStatus", "D"));
-        if("P".equals(snUniqueOrSnPn)){
-          cr.add(Restrictions.eq("partNumber", partNumber));
+        Criteria cr = session.createCriteria( IpTransact.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "serialNum", serialNumber ) );
+        cr.add( Restrictions.eq( "mrpStatus", "D" ) );
+        if ( "P".equals( snUniqueOrSnPn ) ) {
+            cr.add( Restrictions.eq( "partNumber", partNumber ) );
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
         List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
-        return (ipTransactList.size() > 0);  
+        return ( ipTransactList.size() > 0 );
     }
-    
-    public boolean isIPHasScrappedSerialNumber(String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn){
+
+    public boolean isIPHasScrappedSerialNumber ( String businessUnit, String serialNumber, String partNumber, String snUniqueOrSnPn ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpTransact.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("serialNum", serialNumber));
-        cr.add(Restrictions.eq("mrpStatus", "S"));
-        if("P".equals(snUniqueOrSnPn)){
-          cr.add(Restrictions.eq("partNumber", partNumber));
+        Criteria cr = session.createCriteria( IpTransact.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "serialNum", serialNumber ) );
+        cr.add( Restrictions.eq( "mrpStatus", "S" ) );
+        if ( "P".equals( snUniqueOrSnPn ) ) {
+            cr.add( Restrictions.eq( "partNumber", partNumber ) );
         }
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
         List<IpTransact> ipTransactList = (List<IpTransact>) cr.list();
-        return (ipTransactList.size() > 0);  
+        return ( ipTransactList.size() > 0 );
     }
-    
-    public IpTransact getLastIpTransact(List<String> buList, List<String> partList, String serialNum) {
-        StringBuilder sb = new StringBuilder(256);
-        
-        sb.append("SELECT * \n");
-        sb.append("FROM IP_TRANSACT \n");
-        sb.append("WHERE BUSINESS_UNIT IN ( :buList ) \n");
-        sb.append("AND PART_NUMBER IN ( :partList ) \n");
-        sb.append("AND SERIAL_NUM = :serialNum \n");
-        sb.append("AND R_STATUS = 'A' \n");
-        sb.append("ORDER BY DATE_TRANSACT DESC \n");
+
+    public IpTransact getLastIpTransact ( List<String> buList, List<String> partList, String serialNum ) {
+        StringBuilder sb = new StringBuilder( 256 );
+
+        sb.append( "SELECT * \n" );
+        sb.append( "FROM IP_TRANSACT \n" );
+        sb.append( "WHERE BUSINESS_UNIT IN ( :buList ) \n" );
+        sb.append( "AND PART_NUMBER IN ( :partList ) \n" );
+        sb.append( "AND SERIAL_NUM = :serialNum \n" );
+        sb.append( "AND R_STATUS = 'A' \n" );
+        sb.append( "ORDER BY DATE_TRANSACT DESC \n" );
 
         Session session = sessionFactory.getCurrentSession();
-        
+
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity(IpTransact.class);
+        query.addEntity( IpTransact.class );
 
         query.setParameterList( "buList", buList );
         query.setParameterList( "partList", partList );
         query.setParameter( "serialNum", serialNum );
-        
+
         List<IpTransact> qlist = query.list();
         IpTransact response = null;
         if ( qlist != null && qlist.size() > 0 ) {
             // most recent record
             response = qlist.get( 0 );
-        } 
+        }
         return response;
     }
-    
-    public List<IpRecord> getIpResultPerPartNum (List<String> businessUnit, String partNumber ) {
+
+    public List<IpRecord> getIpResultPerPartNum ( List<String> businessUnit, String partNumber ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpRecord.class );
         cr.add( Restrictions.in( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
 
-         List<IpRecord> ipRecord = cr.list();
+        List<IpRecord> ipRecord = cr.list();
         return ipRecord;
     }
-    
-    public List<IpCriteria> getSpecificCriteriaList(IpSpecificCriteriaRequestDTO request, List<String> buList) {
-        StringBuilder sb = new StringBuilder(256);
-        sb.append("SELECT * \n");
-        sb.append("FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT'\n" );
-        if(!isNullorEmpty(request.getOperationCode())){
-            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
-                sb.append("         AND (OPERATION_CODE like :operationCode)\n");
+
+    public List<IpCriteria> getSpecificCriteriaList ( IpSpecificCriteriaRequestDTO request, List<String> buList ) {
+        StringBuilder sb = new StringBuilder( 256 );
+        sb.append( "SELECT * \n" );
+        sb.append( "FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT'\n" );
+        if ( !isNullorEmpty( request.getOperationCode() ) ) {
+            if ( request.getOperationCode().contains( "%" ) || request.getOperationCode().contains( "_" ) ) {
+                sb.append( "         AND (OPERATION_CODE like :operationCode)\n" );
+            } else {
+                sb.append( "         AND (OPERATION_CODE = :operationCode)\n" );
             }
-            else{
-                sb.append("         AND (OPERATION_CODE = :operationCode)\n");
-            }   
         }
-        if(request.getStepOrder() != null && !request.getStepOrder().equals(0)){
-            sb.append("         AND (STEP_ORDER = :stepOrder)\n"); 
+        if ( request.getStepOrder() != null && !request.getStepOrder().equals( 0 ) ) {
+            sb.append( "         AND (STEP_ORDER = :stepOrder)\n" );
         }
-        if(request.getSubStepOrder() != null && !request.getSubStepOrder().equals(0)){
-            sb.append("         AND (STEP_ORDER_SUB = :subStepOrder)\n"); 
+        if ( request.getSubStepOrder() != null && !request.getSubStepOrder().equals( 0 ) ) {
+            sb.append( "         AND (STEP_ORDER_SUB = :subStepOrder)\n" );
         }
-        if(!isNullorEmpty(request.getPartNumber())){
-            if(request.getPartNumber().contains("%") || request.getPartNumber().contains("_")){
-                sb.append("         AND (PART_NUMBER like :partNumber)\n");
+        if ( !isNullorEmpty( request.getPartNumber() ) ) {
+            if ( request.getPartNumber().contains( "%" ) || request.getPartNumber().contains( "_" ) ) {
+                sb.append( "         AND (PART_NUMBER like :partNumber)\n" );
+            } else {
+                sb.append( "         AND (PART_NUMBER = :partNumber)\n" );
             }
-            else{
-                sb.append("         AND (PART_NUMBER = :partNumber)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getPartRevision())){
-            if(request.getPartRevision().contains("%") || request.getPartRevision().contains("_")){
-                sb.append("         AND (PART_REVISION like :partRevision)\n");
+        if ( !isNullorEmpty( request.getPartRevision() ) ) {
+            if ( request.getPartRevision().contains( "%" ) || request.getPartRevision().contains( "_" ) ) {
+                sb.append( "         AND (PART_REVISION like :partRevision)\n" );
+            } else {
+                sb.append( "         AND (PART_REVISION = :partRevision)\n" );
             }
-            else{
-                sb.append("         AND (PART_REVISION = :partRevision)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getCritCode())){
-            if(request.getCritCode().contains("%") || request.getCritCode().contains("_")){
-                sb.append("         AND (CRIT_CODE like :critCode)\n");
+        if ( !isNullorEmpty( request.getCritCode() ) ) {
+            if ( request.getCritCode().contains( "%" ) || request.getCritCode().contains( "_" ) ) {
+                sb.append( "         AND (CRIT_CODE like :critCode)\n" );
+            } else {
+                sb.append( "         AND (CRIT_CODE = :critCode)\n" );
             }
-            else{
-                sb.append("         AND (CRIT_CODE = :critCode)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getDefectLocation())){
-            if(request.getDefectLocation().contains("%") || request.getDefectLocation().contains("_")){
-                sb.append("         AND (DEFECT_LOCATION like :defectLocation)\n");
+        if ( !isNullorEmpty( request.getDefectLocation() ) ) {
+            if ( request.getDefectLocation().contains( "%" ) || request.getDefectLocation().contains( "_" ) ) {
+                sb.append( "         AND (DEFECT_LOCATION like :defectLocation)\n" );
+            } else {
+                sb.append( "         AND (DEFECT_LOCATION = :defectLocation)\n" );
             }
-            else{
-                sb.append("         AND (DEFECT_LOCATION = :defectLocation)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getRefrenceLocation())){
-            if(request.getRefrenceLocation().contains("%") || request.getRefrenceLocation().contains("_")){
-                sb.append("         AND (REFERENCE_LOCATION like :refrenceLocation)\n");
+        if ( !isNullorEmpty( request.getRefrenceLocation() ) ) {
+            if ( request.getRefrenceLocation().contains( "%" ) || request.getRefrenceLocation().contains( "_" ) ) {
+                sb.append( "         AND (REFERENCE_LOCATION like :refrenceLocation)\n" );
+            } else {
+                sb.append( "         AND (REFERENCE_LOCATION = :refrenceLocation)\n" );
             }
-            else{
-                sb.append("         AND (REFERENCE_LOCATION = :refrenceLocation)\n");
-            }   
         }
 
-        if(!isNullorEmpty(request.getProcessCode())){
-            if(request.getProcessCode().contains("%") || request.getProcessCode().contains("_")){
-                sb.append("         AND (PROCESS_CODE like :processCode)\n");
+        if ( !isNullorEmpty( request.getProcessCode() ) ) {
+            if ( request.getProcessCode().contains( "%" ) || request.getProcessCode().contains( "_" ) ) {
+                sb.append( "         AND (PROCESS_CODE like :processCode)\n" );
+            } else {
+                sb.append( "         AND (PROCESS_CODE = :processCode)\n" );
             }
-            else{
-                sb.append("         AND (PROCESS_CODE = :processCode)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getCritStatus())){
-            if(request.getCritStatus().contains("%") || request.getCritStatus().contains("_")){
-                sb.append("         AND (CRIT_STATUS like :critStatus)\n");
+        if ( !isNullorEmpty( request.getCritStatus() ) ) {
+            if ( request.getCritStatus().contains( "%" ) || request.getCritStatus().contains( "_" ) ) {
+                sb.append( "         AND (CRIT_STATUS like :critStatus)\n" );
+            } else {
+                sb.append( "         AND (CRIT_STATUS = :critStatus)\n" );
             }
-            else{
-                sb.append("         AND (CRIT_STATUS = :critStatus)\n");
-            }   
         }
 
-        if(!isNullorEmpty(request.getRevisionRequired())){
-            sb.append("         AND (REQUIRE_REVISION = :requireRevision)\n" );
+        if ( !isNullorEmpty( request.getRevisionRequired() ) ) {
+            sb.append( "         AND (REQUIRE_REVISION = :requrieRevision)\n" );
         }
         
         if(request.getDateApproved() != null){
@@ -1879,105 +1869,99 @@ public class InspectionDAO extends BaseDAO {
             sb.append("         AND (CRIT_DATE < :dateRevisedTo)\n" );
         }
 
-
-        if(!isNullorEmpty(request.getApprovedBy())){
-            if(request.getApprovedBy().contains("%") || request.getApprovedBy().contains("_")){
-                sb.append("         AND (APPROVED_BY like :approvedBy)\n");
+        if ( !isNullorEmpty( request.getApprovedBy() ) ) {
+            if ( request.getApprovedBy().contains( "%" ) || request.getApprovedBy().contains( "_" ) ) {
+                sb.append( "         AND (APPROVED_BY like :approvedBy)\n" );
+            } else {
+                sb.append( "         AND (APPROVED_BY = :approvedBy)\n" );
             }
-            else{
-                sb.append("         AND (APPROVED_BY = :approvedBy)\n");
-            }   
         }
 
-        if(!isNullorEmpty(request.getCompletedBy())){
-            if(request.getCompletedBy().contains("%") || request.getCompletedBy().contains("_")){
-                sb.append("         AND (COMPLETED_BY like :completedBy)\n");
+        if ( !isNullorEmpty( request.getCompletedBy() ) ) {
+            if ( request.getCompletedBy().contains( "%" ) || request.getCompletedBy().contains( "_" ) ) {
+                sb.append( "         AND (COMPLETED_BY like :completedBy)\n" );
+            } else {
+                sb.append( "         AND (COMPLETED_BY = :completedBy)\n" );
             }
-            else{
-                sb.append("         AND (COMPLETED_BY = :completedBy)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getRevisedBy())){
-            if(request.getRevisedBy().contains("%") || request.getRevisedBy().contains("_")){
-                sb.append("         AND (WHO_MODIFIED like :revisedBy)\n");
+        if ( !isNullorEmpty( request.getRevisedBy() ) ) {
+            if ( request.getRevisedBy().contains( "%" ) || request.getRevisedBy().contains( "_" ) ) {
+                sb.append( "         AND (WHO_MODIFIED like :revisedBy)\n" );
+            } else {
+                sb.append( "         AND (WHO_MODIFIED = :revisedBy)\n" );
             }
-            else{
-                sb.append("         AND (WHO_MODIFIED = :revisedBy)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getSkillLevel())){
-            if(request.getSkillLevel().contains("%") || request.getSkillLevel().contains("_")){
-                sb.append("         AND (SKILL_LEVEL like :skillLevel)\n");
+        if ( !isNullorEmpty( request.getSkillLevel() ) ) {
+            if ( request.getSkillLevel().contains( "%" ) || request.getSkillLevel().contains( "_" ) ) {
+                sb.append( "         AND (SKILL_LEVEL like :skillLevel)\n" );
+            } else {
+                sb.append( "         AND (SKILL_LEVEL = :skillLevel)\n" );
             }
-            else{
-                sb.append("         AND (SKILL_LEVEL = :skillLevel)\n");
-            }   
         }
-        if(!isNullorEmpty(request.getCustomer())){
-            if(request.getCustomer().contains("%") || request.getCustomer().contains("_")){
-                sb.append("         AND (CUSTOMER_NUMBER like :customerNumber)\n");
+        if ( !isNullorEmpty( request.getCustomer() ) ) {
+            if ( request.getCustomer().contains( "%" ) || request.getCustomer().contains( "_" ) ) {
+                sb.append( "         AND (CUSTOMER_NUMBER like :customerNumber)\n" );
+            } else {
+                sb.append( "         AND (CUSTOMER_NUMBER = :customerNumber)\n" );
             }
-            else{
-                sb.append("         AND (CUSTOMER_NUMBER = :customerNumber)\n");
-            }   
         }
-        sb.append("         AND (BUSINESS_UNIT IN (:buList))\n");
+        sb.append( "         AND (BUSINESS_UNIT IN (:buList))\n" );
 //        sb.append("  AND (CRIT_STATUS = :activeDeactive)\n" );
 //                    "         AND ( (DATE_APPROVED >= :dateApprovedFrom) AND (DATE_APPROVED < :dateApprovedTo))\n" +
 //                    "         AND ( (CRIT_DATE >= :dateRevisedFrom) AND (CRIT_DATE < :dateRevisedTo))\n" +
 //                    "         AND ( (DATE_COMPLETED >= :dateCompletedFrom) AND (DATE_COMPLETED < :dateCompletedTo))\n" +
 
-        sb.append("ORDER BY CRIT_CODE\n");
-        
+        sb.append( "ORDER BY OPERATION_CODE\n" );
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity(IpCriteria.class);
+        query.addEntity( IpTransact.class );
 
         query.setParameterList( "buList", buList );
-        if(!isNullorEmpty(request.getOperationCode())){
-            query.setParameter( "operationCode", request.getOperationCode());
+        if ( !isNullorEmpty( request.getOperationCode() ) ) {
+            query.setParameter( "operationCode", request.getOperationCode() );
         }
-        if(request.getStepOrder() != null && request.getStepOrder() != 0){
-            query.setParameter( "stepOrder", request.getStepOrder());
+        if ( request.getStepOrder() != null && request.getStepOrder() != 0 ) {
+            query.setParameter( "stepOrder", request.getStepOrder() );
         }
-        if(request.getSubStepOrder() != null && request.getSubStepOrder() != 0){
-            query.setParameter( "subStepOrder", request.getSubStepOrder());
+        if ( request.getSubStepOrder() != null && request.getSubStepOrder() != 0 ) {
+            query.setParameter( "subStepOrder", request.getSubStepOrder() );
         }
-        if(!isNullorEmpty(request.getPartNumber())){
-            query.setParameter( "partNumber", request.getPartNumber());
+        if ( !isNullorEmpty( request.getPartNumber() ) ) {
+            query.setParameter( "partNumber", request.getPartNumber() );
         }
-        if(!isNullorEmpty(request.getPartRevision())){
-            query.setParameter( "partRevision", request.getPartRevision());
+        if ( !isNullorEmpty( request.getPartRevision() ) ) {
+            query.setParameter( "partRevision", request.getPartRevision() );
         }
-        if(!isNullorEmpty(request.getCritCode())){
-            query.setParameter( "critCode", request.getCritCode());
+        if ( !isNullorEmpty( request.getCritCode() ) ) {
+            query.setParameter( "critCode", request.getCritCode() );
         }
-        if(!isNullorEmpty(request.getDefectLocation())){
-            query.setParameter( "defectLocation", request.getDefectLocation());
+        if ( !isNullorEmpty( request.getDefectLocation() ) ) {
+            query.setParameter( "defectLocation", request.getDefectLocation() );
         }
-        if(!isNullorEmpty(request.getRefrenceLocation())){
-            query.setParameter( "refrenceLocation", request.getRefrenceLocation());
+        if ( !isNullorEmpty( request.getRefrenceLocation() ) ) {
+            query.setParameter( "refrenceLocation", request.getRefrenceLocation() );
         }
-        if(!isNullorEmpty(request.getApprovedBy())){
-            query.setParameter( "approvedBy", request.getApprovedBy());
+        if ( !isNullorEmpty( request.getApprovedBy() ) ) {
+            query.setParameter( "approvedBy", request.getApprovedBy() );
         }
-        if(!isNullorEmpty(request.getCompletedBy())){
-            query.setParameter( "completedBy", request.getCompletedBy());
+        if ( !isNullorEmpty( request.getCompletedBy() ) ) {
+            query.setParameter( "completedBy", request.getCompletedBy() );
         }
-        if(!isNullorEmpty(request.getCustomer())){
-            query.setParameter( "customerNumber", request.getCustomer());
+        if ( !isNullorEmpty( request.getCustomer() ) ) {
+            query.setParameter( "customerNumber", request.getCustomer() );
         }
-        if(!isNullorEmpty(request.getSkillLevel())){
-            query.setParameter( "skillLevel", request.getSkillLevel());
+        if ( !isNullorEmpty( request.getSkillLevel() ) ) {
+            query.setParameter( "skillLevel", request.getSkillLevel() );
         }
-        if(!isNullorEmpty(request.getRevisedBy())){
-            query.setParameter( "revisedBy", request.getRevisedBy());
+        if ( !isNullorEmpty( request.getRevisedBy() ) ) {
+            query.setParameter( "revisedBy", request.getRevisedBy() );
         }
-        if(!isNullorEmpty(request.getProcessCode())){
-            query.setParameter( "processCode", request.getProcessCode());
+        if ( !isNullorEmpty( request.getProcessCode() ) ) {
+            query.setParameter( "processCode", request.getProcessCode() );
         }
-        if(!isNullorEmpty(request.getCritStatus())){
-            query.setParameter( "critStatus", request.getCritStatus());
+        if ( !isNullorEmpty( request.getCritStatus() ) ) {
+            query.setParameter( "critStatus", request.getCritStatus() );
         }        
         if(!isNullorEmpty(request.getRevisionRequired())){
             query.setParameter( "requireRevision", request.getRevisionRequired());
@@ -1995,9 +1979,173 @@ public class InspectionDAO extends BaseDAO {
             query.setParameter( "dateRevisedTo", dateUtils.addDay(request.getDateRevised(), 1));
         }
 //        query.setParameter( "activeDeactive", request.getActiveDeactive());
-        
+
         List<IpCriteria> response = query.list();
         return response;
     }
-    
+
+    private String faiDtoSelect () {
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append( "SELECT IP_FIRST_RECEIPT.PART_NUMBER, \n" ); // 0
+        sql.append( "IP_FIRST_RECEIPT.PART_REVISION, \n" );
+        sql.append( "IP_FIRST_RECEIPT.OPERATION_CODE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.FIRST_DATE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.FORCE_FI_ON_NEXT_R, \n" );
+        sql.append( "IP_FIRST_RECEIPT.IP_FIRST_RECPT_ID, \n" );  // 5
+        sql.append( "IP_FIRST_RECEIPT.BUSINESS_UNIT, \n" );
+        sql.append( "IP_FIRST_RECEIPT.REVISION, \n" );
+        sql.append( "IP_FIRST_RECEIPT.WHO_MODIFIED, \n" );
+        sql.append( "IP_FIRST_RECEIPT.DATE_MODIFIED, \n" );
+        sql.append( "IP_FIRST_RECEIPT.PART_TYPE, \n" );         // 10
+        sql.append( "IP_FIRST_RECEIPT.FAI_TYPE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.REASON, \n" );
+        sql.append( "IP_FIRST_RECEIPT.IPSN, \n" );
+        sql.append( "IP_FIRST_RECEIPT.SERIAL_NUM, \n" );
+        sql.append( "IP_FIRST_RECEIPT.REVIEWED_BY, \n" );       // 15
+        sql.append( "IP_FIRST_RECEIPT.REVIEW_DATE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.FAI_ORG_CODE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.PO_NUMBER, \n" );
+        sql.append( "IP_FIRST_RECEIPT.FAI_COMPLETE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.COMPLETED_BY, \n" );      // 20
+        sql.append( "IP_FIRST_RECEIPT.DATE_COMPLETED, \n" );
+        sql.append( "IP_FIRST_RECEIPT.HARD_COPY, \n" );
+        sql.append( "IP_FIRST_RECEIPT.REASON_FOR_REACTIVATION, \n" );
+        sql.append( "IP_FIRST_RECEIPT.ORIGINATING_BUSINESS_UNIT, \n" );
+        sql.append( "IP_FIRST_RECEIPT.SUPERSEDED_PART_NUMBER, \n" );  // 25
+        sql.append( "IP_FIRST_RECEIPT.SUPERSEDED_PART_REVISION, \n" );
+        sql.append( "IP_FIRST_RECEIPT.FAI_SCOPE_MTSN, \n" );
+        sql.append( "IP_FIRST_RECEIPT.FAI_SCOPE_ATTACH_GRP, \n" );
+        sql.append( "IP_FIRST_RECEIPT.IS_FAI_SCOPE_TEXT_REVISED, \n" );
+        sql.append( "IP_FIRST_RECEIPT.IS_FAI_ATTACHMENT_REVISED, \n" );  // 30
+        sql.append( "IP_FIRST_RECEIPT.CONFIG_EFFECTIVE_DATE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.DESIGN_CHANGE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.MFG_SOURCES, \n" );
+        sql.append( "IP_FIRST_RECEIPT.MFG_PROCESSES, \n" );
+        sql.append( "IP_FIRST_RECEIPT.MFG_INSP_METHODS, \n" );     // 35
+        sql.append( "IP_FIRST_RECEIPT.MFG_LOCATION, \n" );
+        sql.append( "IP_FIRST_RECEIPT.TOOLING_MATERIALS, \n" );
+        sql.append( "IP_FIRST_RECEIPT.NATURAL_MAN_MADE_EVENT, \n" );
+        sql.append( "IP_FIRST_RECEIPT.PRODUCTION_LAPSE, \n" );
+        sql.append( "IP_FIRST_RECEIPT.FAI_OTHER, \n" );              // 40
+        sql.append( "IP_FIRST_RECEIPT.CUSTOMER_APPROVAL_REQ, \n" );
+        sql.append( "IP_FIRST_RECEIPT.CUSTOMER_ENG_EVAL, \n" );
+        sql.append( "IP_FIRST_RECEIPT.CUSTOMER_OVERSIGHT_REQ, \n" );
+        sql.append( "IP_FIRST_RECEIPT.IP_FIRST_RECEIPT_PK, \n" );
+        sql.append( "IP_RECORD.WORK_ORDER, \n" );                    // 45
+        sql.append( "IP_RECORD.FACTORY_CODE, \n" );
+        sql.append( "IP_RECORD.R_STATUS \n" );
+        return sql.toString();
+    }
+
+    private FaiDTO buildFaiDTO ( Object[] item ) {
+        FaiDTO dto = new FaiDTO();
+
+        dto.setPartNumber( (String) item[0] );
+        dto.setPartRevision( (String) item[1] );
+        dto.setOperationCode( (String) item[2] );
+        if ( item[3] != null ) {
+            dto.setFirstDate( (Date) item[3] );
+        }
+        dto.setForceFiOnNextR( (String) item[4] );
+        if ( item[5] != null ) {
+            dto.setIpFirstRecptId( ( (BigDecimal) item[5] ).longValueExact() );
+        }
+        dto.setBusinessUnit( (String) item[6] );
+        if ( item[7] != null ) {
+            dto.setRevision( ( (BigDecimal) item[7] ).longValueExact() );
+        }
+        dto.setWhoModified( (String) item[8] );
+        if ( item[9] != null ) {
+            dto.setDateModified( (Date) item[9] );
+        }
+        dto.setPartType( (String) item[10] );
+        dto.setFaiType( (String) item[11] );
+        dto.setReason( (String) item[12] );
+        if ( item[13] != null ) {
+            dto.setIpsn( ( (BigDecimal) item[13] ).longValueExact() );
+        }
+        dto.setSerialNum( (String) item[14] );
+        dto.setReviewedBy( (String) item[15] );
+        if ( item[16] != null ) {
+            dto.setReviewDate( (Date) item[16] );
+        }
+        dto.setFaiOrgCode( (String) item[17] );
+        dto.setPoNumber( (String) item[18] );
+        dto.setFaiComplete( (String) item[19] );
+        dto.setCompletedBy( (String) item[20] );
+        if ( item[21] != null ) {
+            dto.setDateCompleted( (Date) item[21] );
+        }
+        dto.setHardCopy( (String) item[22] );
+        dto.setReasonForReactivation( (String) item[23] );
+        dto.setOriginatingBusinessUnit( (String) item[24] );
+        dto.setSupersededPartNumber( (String) item[25] );
+        dto.setSupersededPartRevision( (String) item[26] );
+        if ( item[27] != null ) {
+            dto.setFaiScopeMtsn( ( (BigDecimal) item[27] ).longValueExact() );
+        }
+        if ( item[28] != null ) {
+            dto.setFaiScopeAttachGrp( ( (BigDecimal) item[28] ).longValueExact() );
+        }
+        dto.setIsFaiScopeTextRevised( (String) item[29] );
+        dto.setIsFaiAttachmentRevised( (String) item[30] );
+        if ( item[31] != null ) {
+            dto.setConfigEffectiveDate( (Date) item[31] );
+        }
+        dto.setDesignChange( (String) item[32] );
+        dto.setMfgSources( (String) item[33] );
+        dto.setMfgProcesses( (String) item[34] );
+        dto.setMfgInspMethods( (String) item[35] );
+        dto.setMfgLocation( (String) item[36] );
+        dto.setToolingMaterials( (String) item[37] );
+        dto.setNaturalManMadeEvent( (String) item[38] );
+        dto.setProductionLapse( (String) item[39] );
+        dto.setFaiOther( (String) item[40] );
+        dto.setCustomerApprovalReq( (String) item[41] );
+        dto.setCustomerEngEval( (String) item[42] );
+        dto.setCustomerOversightReq( (String) item[43] );
+        if ( item[44] != null ) {
+            dto.setIpFirstReceiptPk( ( (BigDecimal) item[44] ).longValueExact() );
+        }
+        dto.setWorkOrder( (String) item[45] );
+        dto.setFactoryCode( (String) item[46] );
+        dto.setrStatus( (String) item[47] );
+        return dto;
+    }
+
+    public List<FaiDTO> queryFai ( List<String> buList, List<String> criteria, Map<String, Object> values ) {
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append( faiDtoSelect() );
+        sql.append( "FROM IP_FIRST_RECEIPT \n" );
+        sql.append( "LEFT JOIN IP_RECORD ON IP_RECORD.BUSINESS_UNIT = IP_FIRST_RECEIPT.BUSINESS_UNIT \n" );
+        sql.append( "      AND IP_RECORD.IPSN = IP_FIRST_RECEIPT.IPSN \n" );
+        sql.append( "WHERE IP_FIRST_RECEIPT.BUSINESS_UNIT in ( :bus ) \n " );
+        
+        for ( String item : criteria ) {
+            sql.append( "AND " );
+            sql.append( item );
+            sql.append( " \n" );
+        }
+
+        logger.debug( "queryFai: " + sql.toString() );
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.setParameterList( "bus", buList );
+        
+        Iterator it = values.entrySet().iterator();
+        while ( it.hasNext() ) {
+            Map.Entry pair = (Map.Entry)it.next();
+            query.setParameter( (String)pair.getKey(), pair.getValue() );
+        }
+
+        List<FaiDTO> list = new ArrayList<>();
+
+        List<Object[]> result = query.list();
+        for ( Object[] item : result ) {
+            FaiDTO dto = buildFaiDTO( item );
+            list.add( dto );
+        }
+        return list;
+    }
+
 }
