@@ -15,12 +15,15 @@ class OperationToCommonCriteriaService
             {
                 alignment: 'center',
                 dataField: 'criteriaCode',
-                caption: lang.SPECIFIC_CRIT_CODE
+                allowEditing: false,
+                caption: lang.SPECIFIC_CRIT_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'description',
-                caption: lang.DESCRIPTION
+                caption: lang.DESCRIPTION,
+                allowEditing: false,
+                cssClass: 'readonly' 
             },
             {
                 alignment: 'center',
@@ -30,22 +33,30 @@ class OperationToCommonCriteriaService
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                allowEditing: false,
+                cssClass: 'readonly' 
             },
             {
                 alignment: 'center',
                 dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
+                caption: lang.DATE_REVISED,
+                allowEditing: false,
+                cssClass: 'readonly' 
             },
             {
                 alignment: 'center',
                 dataField: 'originatingBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
+                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                allowEditing: false,
+                cssClass: 'readonly' 
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                caption: lang.BUSINESS_UNIT,
+                allowEditing: false,
+                cssClass: 'readonly' 
             },
         ];
         return columns;
