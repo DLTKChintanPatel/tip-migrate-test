@@ -10,6 +10,8 @@ import * as dx from 'DevExpress';
 import masterDataService from './masterData.svc';
 import mdWorkOrder from './mdWorkOrder/mdWorkOrder';
 import masterDataDomain from './masterData.domain';
+import mdRouting from './mdRouting/mdRouting';
+import mdRoutingList from './mdRouting/mdRoutingList/mdRoutingList';
 
 import 'angular-ui-sortable';
 
@@ -17,6 +19,8 @@ let masterData = angular.module('app.masterdata', [
     'ui.router',
     'ui.bootstrap',
      mdWorkOrder.name,
+     mdRouting.name,
+     mdRoutingList.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
