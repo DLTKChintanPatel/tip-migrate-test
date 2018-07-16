@@ -350,11 +350,7 @@ public class OperationCodeService {
     
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(OperationCodeRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        if(request.getAllowQueryLbuCodeMaint() != null){
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        }else{
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         OperationCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getOperationToCommonCriteriaList(request.getOperation(), businessUnits);
         
         return response;

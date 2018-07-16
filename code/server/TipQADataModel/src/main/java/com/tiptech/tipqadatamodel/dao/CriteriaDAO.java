@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AmPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCrit;
 import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
@@ -837,5 +838,10 @@ public class CriteriaDAO extends BaseDAO{
         }
         response.setCriteriaList(criteriaList);
         return response;
+    }
+    public boolean saveOperationCodeToCommonCriteria(){
+        IpOperationToCrit opCrit = new IpOperationToCrit();
+        //save op to common criteria relation, save to op_to_crit_ext in same transaction by grabbing new ip_operation_to_crit_pk        
+        return true;
     }
 }
