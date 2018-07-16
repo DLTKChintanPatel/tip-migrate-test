@@ -1,16 +1,66 @@
 <div id="DM-viewer-container">
+    <div class="row white-bk">
+        <div class="col-sm-12 col-md-8 col-lg-8">
+            <label style="font-size: 18px;"> {{vm.vari[0].WORK_ORDER}}</label>
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div class="pull-right">
+                <!-- ng-disabled="!vm.allowPrev()"  -->
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <!-- ng-disabled="!vm.allowPrev()" -->
+                <button class="btn" title="Back" ng-click="vm.prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <!-- ng-disabled="!vm.allowNext()" -->
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <!-- ng-disabled="!vm.allowNext()" -->
+                <button class="btn" title="End"  ng-click="vm.lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" title="New" ng-disabled="!vm.canCreateCorrectiveAction()" ng-hide="vm.domain.getQuery().rStatus == 'I'"
+                    ng-click="vm.createCorrectiveAction()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row white-bk">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
+            <input class="form-control  text-uppercase input-sm">
+        </div>
+    </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tabquery">
             <li id="woQuery" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woquery" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woquery"
+                    aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].QUERY}}
                 </a>
             </li>
             <li id="woList" role="presentation" ui-sref-active="active" style="max-width:7em">
-                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wolist" aria-controls="tab_disposition"
-                    role="tab">
+                <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wolist"
+                    aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].LIST}}
+                </a>
+            </li>
+            <li id="workOrder" role="presentation" ui-sref-active="active" style="max-width:10em">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.workorder"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].WORK_ORDER}}
                 </a>
             </li>
         </ul>
