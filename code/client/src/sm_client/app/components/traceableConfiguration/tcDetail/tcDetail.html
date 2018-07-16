@@ -34,10 +34,10 @@
                 <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                <button class="btn btn-default btn-sm" ng-disabled="sfeTcDetailFrom.$pristine" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                <button class="btn btn-default btn-sm" ng-disabled="!sfeTcDetailFrom.$pristine"  ng-click="vm.clickCancel(sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>

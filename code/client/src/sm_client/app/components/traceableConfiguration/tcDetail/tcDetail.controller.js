@@ -1115,7 +1115,7 @@ class TcDetailController extends TraceableConfigurationController {
         }
     }
 
-    cleanup ( eventType ) {
+     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
