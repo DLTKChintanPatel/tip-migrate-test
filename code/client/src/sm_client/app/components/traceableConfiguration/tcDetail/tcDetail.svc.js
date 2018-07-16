@@ -21,6 +21,14 @@ class tcDetailService {
     getDrillUpTraceableConfig ( params ) {
         return this.dataService.getDrillUpTraceableConfig( params ).then( result => result.data );
     }
+    
+    getTcLowerLevelAudit ( params ) {
+        return this.dataService.getTcLowerLevelAudit( params ).then( result => result.data );
+    }
+
+    getTcUpperLevelAudit ( params ) {
+        return this.dataService.getTcUpperLevelAudit( params ).then( result => result.data );
+    }
 
     getTcLowerAudit ( params ) {
         return this.dataService.getTcLowerAudit( params ).then( result => result.data );
@@ -902,6 +910,78 @@ class tcDetailService {
         return tccBottomView;
     }
 
+getUpperLevelGridColumns ( lang, userCanEdit, domain ) {
+        $log.info( "getUpperLevelGridColumns: ", userCanEdit );
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'ulRev',
+                "allowEditing": userCanEdit,
+                "caption":      lang.UL_REV,
+                "lookup": {
+                    dataSource: null,
+                    allowClearing: true
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulPartNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang.UL_PART_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulOperation',
+                "allowEditing": false,
+                "caption":      lang.UL_OPERATION
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulPartRev',
+                "allowEditing": false,
+                "caption":      lang.UL_PART_REV
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulBomRev',
+                "allowEditing": userCanEdit,
+                "caption":      lang.UL_BOM_REV
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulQuantity',
+                "allowEditing": userCanEdit,
+                "caption":      lang.UL_QUANTITY
+            }]}
+            
+            
+            
+    getLowerLevelAuditGridColumns ( lang, userCanEdit, domain ) {
+        $log.info( "getLowerLevelAuditGridColumns: ", userCanEdit );
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'llSerialNumber',
+                "allowEditing": false,
+                "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llPartNumber',
+                "allowEditing": userCanEdit && domain.snPwadmin.allowLowerConfigInsert == 'T',
+                "caption":      lang.LOWER_LEVEL_PART_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llDesignRevision',
+                "allowEditing": false,
+                "caption":      lang.LOWER_LEVEL_DESIGN_REVISION
+            }          
+
+        ];
+        return columns;
+    }
+    
     static factory ( dataService ) {
         return new tcDetailService( dataService );
     }

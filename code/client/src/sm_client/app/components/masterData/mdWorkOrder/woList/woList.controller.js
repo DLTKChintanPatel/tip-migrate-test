@@ -49,8 +49,7 @@ class WOListController extends MasterDataController {
         });
 
     }
-
-
+    
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.woListService.getListGridColumns( this.vari[0] );
@@ -75,9 +74,6 @@ class WOListController extends MasterDataController {
             'editing.allowUpdating': false,
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
-        };
-        gridConfig.selection = {
-            "mode": 'multiple'
         };
         gridConfig.onContentReady = ( e ) => {
            

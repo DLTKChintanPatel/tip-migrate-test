@@ -11,6 +11,7 @@ import ipCommonCriteriaService from '../../../ipInspect/ipCommonCriteria/ipCommo
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import sfeIpCommonCriteriaQuery from './sfeIpCommonCriteriaQuery/sfeIpCommonCriteriaQuery';
+import sfeIpCommonCriteriaList from './sfeIpCommonCriteriaList/sfeIpCommonCriteriaList';
 import sfeIpCommonCriteriaCommonCriteria from './sfeIpCommonCriteriaCommonCriteria/sfeIpCommonCriteriaCommonCriteria';
 import sfeIpCommonCriteriaReviewApproval from './sfeIpCommonCriteriaReviewApproval/sfeIpCommonCriteriaReviewApproval';
 
@@ -36,6 +37,7 @@ let ipCommonCriteria = angular.module( 'sfeipcommoncriteria', [
     'app.common',
     'grid',
     sfeIpCommonCriteriaQuery.name,
+    sfeIpCommonCriteriaList.name,
     sfeIpCommonCriteriaCommonCriteria.name,
     sfeIpCommonCriteriaReviewApproval.name
 ] )

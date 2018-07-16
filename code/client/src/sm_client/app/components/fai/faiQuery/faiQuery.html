@@ -1,0 +1,81 @@
+<div role="tabpanel" class="tab-pane active" id="fai_query" style="margin-bottom: 100px">
+    <div class="white-bk">
+        <div class="row white-bk">
+            <div class="pull-right margin-betn-divs">
+                <div class="div-display-inline">
+                    <input type="checkbox" ng-model="vm.selectActive"  ng-attr-title="{{vm.vari[0].ACTIVE}}"/> <label>{{vm.vari[0].ACTIVE}}</label>
+                </div>
+                <div class="div-display-inline">
+                    <button class="btn btn-md btn-primary"ng-click="vm.clearFaiQuery()">{{vm.vari[0].CLEAR}}</button>
+                </div>
+                <div class="div-display-inline">
+                    <button class="btn btn-md btn-primary" ng-click="vm.runFaiQuery()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="white-bk">
+            <div class="tipitem margin-betn-divs" ng-model="vm.criticalView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.criticalView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div class="white-bk">
+            <div class="tipitem margin-betn-divs" ng-model="vm.eventView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.eventView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div class="white-bk">
+            <div class="tipitem margin-betn-divs" ng-model="vm.mfgView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.mfgView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div class="white-bk">
+            <div class="tipitem margin-betn-divs" ng-model="vm.customerView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.customerView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+        <div class="white-bk">
+            <div class="tipitem margin-betn-divs" ng-model="vm.standardView">
+                <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.standardView">
+                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                </div>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>

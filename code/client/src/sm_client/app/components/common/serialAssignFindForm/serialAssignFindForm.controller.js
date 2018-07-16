@@ -2,187 +2,184 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
-import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller'
-import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller'
+import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller';
 var parentScope = {};
 
-class SerialAssignFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class SerialAssignFindFormController {
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
         this.name = 'serialAssignFindForm';
-        this.dataService = dataService
-        this.serialAssignListGridContainer = 'serialAssignListGridContainer'
+        this.dataService = dataService;
+        this.serialAssignListGridContainer = 'serialAssignListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
 
-    initialize(){
+    initialize () {
         this.serialAssignListGridConfig = this.getSerialAssignListGridConfig();
         this.serialAssignListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null || field == 0 ) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findSerialAssign(){
-        angular.element('#serialAssignListTab').trigger('click');
+    findSerialAssign () {
+        angular.element( '#serialAssignListTab' ).trigger( 'click' );
 
         this.serialAssignListGridData = [];
-        let params ={
-            internalSn: this.findForm.serialNumber,
-            partNumber: this.findForm.partNumber,
-            workOrder: this.findForm.workOrder,
-            operator: this.findForm.operator,
-            dateOfOperation: this.findForm.dateOfOperation,
-            lastOperation: this.findForm.lastOperation,
-            customerSerialNumber: this.findForm.customerSn,
-            assetNumber: this.findForm.assetNumber,
-            businessUnit: this.userData.businessUnit
+        let params = {
+            "internalSn":           this.findForm.serialNumber,
+            "partNumber":           this.findForm.partNumber,
+            "workOrder":            this.findForm.workOrder,
+            "operator":             this.findForm.operator,
+            "dateOfOperation":      this.findForm.dateOfOperation,
+            "lastOperation":        this.findForm.lastOperation,
+            "customerSerialNumber": this.findForm.customerSn,
+            "assetNumber":          this.findForm.assetNumber,
+            "businessUnit":         this.userData.businessUnit
 
-        }
+        };
 
-        this.dataService.findSerialAssignList(params).then(data =>{
-            if(data.data.message){
+        this.dataService.findSerialAssignList( params ).then( data =>{
+            if ( data.data.message ) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
-            }
-            else{
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
                 this.serialAssignListGridData = data.data.serialAssignList;
             }
-        });
+        } );
     }
 
-    getSerialAssignListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getSerialAssignListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.serialAssignListGridContainer);
+    getSerialAssignListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSerialAssignListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.serialAssignListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.serialAssignRowData = e.component.getSelectedRowsData(0)[0];
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.serialAssignRowData = e.component.getSelectedRowsData( 0 )[0];
             }
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             this.serialAssignRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
-    getSerialAssignListGridColumns(lang){
+    getSerialAssignListGridColumns ( lang ) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'serialnum',
-                caption: lang.INTERNAL_SERIAL_NUMBER,
+                "alignment": 'center',
+                "dataField": 'serialnum',
+                "caption":   lang.INTERNAL_SERIAL_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER,
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER,
             },
             {
-                alignment: 'center',
-                dataField: 'operator',
-                caption: lang.OPERATOR,
+                "alignment": 'center',
+                "dataField": 'operator',
+                "caption":   lang.OPERATOR,
             },
             {
-                alignment: 'center',
-                dataField: 'opdatetime',
-                caption: lang.DATE_OF_OPERATION,
+                "alignment": 'center',
+                "dataField": 'opdatetime',
+                "caption":   lang.DATE_OF_OPERATION,
             },
             {
-                alignment: 'center',
-                dataField: 'lastOperation',
-                caption: lang.LAST_OPERATION,
+                "alignment": 'center',
+                "dataField": 'lastOperation',
+                "caption":   lang.LAST_OPERATION,
             },
             {
-                alignment: 'center',
-                dataField: 'custSerialNumber',
-                caption: lang.CUSTOMER_SERIAL_NUMBER,
+                "alignment": 'center',
+                "dataField": 'custSerialNumber',
+                "caption":   lang.CUSTOMER_SERIAL_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'assetNumber',
-                caption: lang.ASSET_NUMBER,
+                "alignment": 'center',
+                "dataField": 'assetNumber',
+                "caption":   lang.ASSET_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
 
-
-        ]
+        ];
 
         return this.columns;
     }
 
-    serialAssignGridClickOK(){
-        parentScope.serialAssignFindFormGridClickOK(this.serialAssignRowData);;
+    serialAssignGridClickOK () {
+        parentScope.serialAssignFindFormGridClickOK( this.serialAssignRowData );
     }
 
-    serialAssignGridClickCancel(){
+    serialAssignGridClickCancel () {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields () {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.serialAssignRowData = {}
+        this.serialAssignRowData = {};
     }
 
     //part number select
 
-    partNumber(){
-        angular.element('#partNumberdQuery').modal('show');
-        openPartNumberFindForm(this, true);
+    partNumber () {
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+        openPartNumberFindForm( this, true );
     }
 
-    partNumberFindFormGridClickOK(rowData){
-        angular.element('#partNumberdQuery').modal('hide');
-        angular.element('#findSerialAssignQuery').trigger('click');
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        angular.element( '#findSerialAssignQuery' ).trigger( 'click' );
         this.findForm.partNumber = rowData[0].partNumber;
     }
 
     //work order select
 
-    workOrder(){
-        angular.element('#workOrderQuery').modal('show');
-        openWorkOrderFindForm(this);
+    workOrder () {
+        angular.element( '#workOrderQuery' ).modal( 'show' );
+        openWorkOrderFindForm( this );
     }
 
-    workOrderFindFormGridClickOK(rowData){
-        angular.element('#workOrderQuery').modal('hide');
-        angular.element('#findSerialAssignQuery').trigger('click');
+    workOrderFindFormGridClickOK ( rowData ) {
+        angular.element( '#workOrderQuery' ).modal( 'hide' );
+        angular.element( '#findSerialAssignQuery' ).trigger( 'click' );
         this.findForm.workOrder = rowData[0].workOrder;
     }
 }
 
-export function openSerialAssignFindForm(pageScope){
-    angular.element('#serialAssignQueryTab').trigger('click');
+export function openSerialAssignFindForm ( pageScope ) {
+    angular.element( '#serialAssignQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
 }
 

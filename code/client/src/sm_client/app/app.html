@@ -161,7 +161,7 @@
                                                 <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
                                             </li>
                                         </ul>
-                                    </li> -->
+                                    </li> 
                                     <!-- User Preference -->
                                     <li>
                                         <a href="#" data-toggle="modal" ng-click="vm.userPreference()">{{vm.vari[0].USER_PREFERENCE}}</a>
@@ -294,13 +294,13 @@
                             <span class="title">{{vm.vari[0].SM}}</span>
                         </a>
                     </li>
-                    <!-- <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.IPfrmIpInspect4}">
-                        <a ui-sref="app.ipinspect.ipinspectlist">
-                            <i class="fa fa-truck"></i>
-                            <span class="title">{{vm.vari[0].IP}}</span>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.IPfrmIpFirstReceipt121}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ui-sref="app.fai.faiquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].FAI_INSPECT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
+                    <!-- <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
                         <a ui-sref="app.suppliermanagement.bidcalculator">
                             <i class="glyphicon glyphicon-th"></i>
                             <span class="title">{{vm.vari[0].BID_CALCULATOR}}</span>
@@ -359,6 +359,12 @@
                                 <a ui-sref="app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriteriaquery">
                                     <i class="glyphicon glyphicon-check"></i>
                                     <span class="title">{{vm.vari[0].COMMON_CRITERIA}}</span>
+                                </a>
+                            </li>
+                            <li class="nav-item"  ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmIpFirstReceipt827')}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                                <a ui-sref="app.fai.faiquery">
+                                    <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].FAI_INSPECT}}</span>
                                 </a>
                             </li>
                         </ul>

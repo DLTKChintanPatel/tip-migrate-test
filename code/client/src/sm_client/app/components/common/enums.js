@@ -73,6 +73,8 @@ class Enums {
         this.IP_TRACEABLE_GRID_GENERIC_NAME = 'ipTraceList';
         this.IP_RESULT_TRACEABLE_CONTAINER = 'ipResultTraceGridContainer';
         this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
+        this.FAI_LIST_GRID_CONTAINER = 'faiGridContainer';
+        this.FAI_LIST_GRID_GENERIC_NAME = 'failist';
 
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
@@ -81,7 +83,9 @@ class Enums {
         this.TC_LOWER_LEVEL_GRID_GENERIC_NAME = 'tclowerlevel';
         this.TC_LOWER_AUDIT_GRID_CONTAINER = 'tcLowerAuditGridContainer';
         this.TC_LOWER_AUDIT_GRID_GENERIC_NAME = 'tcloweraudit';
-
+        this.TC_UPPER_LEVEL_GRID_CONTAINER = 'tcUpperLevelGridContainer';
+        this.TC_UPPER_LEVEL_GRID_GENERIC_NAME = 'tcUpperLevel';
+        
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
