@@ -552,6 +552,8 @@ class SourceInspectionController extends ComponentController{
     poNumberFindFormGridClickOK(selectedRow) {
         angular.element('#poNumberQuery').modal('hide');
         this.poNumber = selectedRow[0].poNumber;
+        this.poLineNumber = selectedRow[0].poLine;
+        this.releaseNum = selectedRow[0].releaseNum;
     }
 
     

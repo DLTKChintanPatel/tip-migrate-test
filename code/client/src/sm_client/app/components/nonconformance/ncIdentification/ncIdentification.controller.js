@@ -568,10 +568,6 @@ class NcIdentificationController extends NonconformanceController {
         super.navigateToPage( 'nclist' );
     }
 
-    isNullOrEmpty ( field ) {
-        return ( field == '' || field == null || field == 0 );
-    }
-
     getDefaultContacts () {
         let params = {
             "supplier":     this.ncRecord.ncSupplier,
@@ -626,7 +622,16 @@ class NcIdentificationController extends NonconformanceController {
 
     isElementValid ( element ) {
         $log.info( "isElementValid" );
-        if ( element.isRequired && ( this.isNullOrEmpty( this.ncRecord[element.id] ) || ( element.elementType == 'number' && (((element.minimum == null || element.minimum == undefined) && this.ncRecord[element.bindValue] <= 0) || (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum))))) {
+        if ( element.isRequired && 
+            ( 
+                (element.elementType !== 'number' && this.isNullOrEmpty( this.ncRecord[element.id] )) || 
+                ( 
+                    element.elementType == 'number' && 
+                    (
+                        ((element.minimum == null || element.minimum == undefined) && this.ncRecord[element.bindValue] <= 0) || 
+                        (typeof element.minimum === 'number' && this.ncRecord[element.bindValue] < element.minimum)
+                    )))) {
+
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if ( this.focusId == "" ) {
@@ -2620,6 +2625,8 @@ class NcIdentificationController extends NonconformanceController {
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
         this.ncRecord.ncPo = selectedRow[0].poNumber;
+        this.ncRecord.ncLn = selectedRow[0].poLine;
+        this.ncRecord.releaseNum = selectedRow[0].releaseNum;
         this.dataModified();
     }
 
