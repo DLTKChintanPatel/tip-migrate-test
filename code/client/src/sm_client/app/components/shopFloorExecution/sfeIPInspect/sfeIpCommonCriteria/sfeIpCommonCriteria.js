@@ -12,10 +12,10 @@ import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import sfeIpCommonCriteriaQuery from './sfeIpCommonCriteriaQuery/sfeIpCommonCriteriaQuery';
 import sfeIpCommonCriteriaList from './sfeIpCommonCriteriaList/sfeIpCommonCriteriaList';
-import sfeIpCommonCriteriaCommonCriteria from './sfeIpCommonCriteriaCommonCriteria/sfeIpCommonCriteriaCommonCriteria';
+import sfeIpCommonCriteriaDetail from './sfeIpCommonCriteriaDetail/sfeIpCommonCriteriaDetail';
 import sfeIpCommonCriteriaReviewApproval from './sfeIpCommonCriteriaReviewApproval/sfeIpCommonCriteriaReviewApproval';
 
-import controller from '../../../ipInspect/ipCommonCriteria/ipCommonCriteria.controller';
+import controller from '../../../ipInspect/ipCommonCriteria/ipCommonCriteriaState.controller';
 import domain from '../../../ipInspect/ipCommonCriteria/ipCommonCriteria.domain';
 import template from './sfeIpCommonCriteria.html!text';
 
@@ -38,7 +38,7 @@ let ipCommonCriteria = angular.module( 'sfeipcommoncriteria', [
     'grid',
     sfeIpCommonCriteriaQuery.name,
     sfeIpCommonCriteriaList.name,
-    sfeIpCommonCriteriaCommonCriteria.name,
+    sfeIpCommonCriteriaDetail.name,
     sfeIpCommonCriteriaReviewApproval.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

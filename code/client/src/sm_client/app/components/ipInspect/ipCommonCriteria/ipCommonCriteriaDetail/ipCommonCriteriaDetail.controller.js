@@ -2,9 +2,9 @@
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 
-class IpCommonCriteriaCommonCriteriaController extends IpCommonCriteriaController {
+class IpCommonCriteriaDetailController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout );
+        super( 'ipCommonCriteriaDetail', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
 
         this.domain = ipcommoncriteriadomain;
         this.ipdomain = ipinspectdomain;
@@ -19,4 +19,4 @@ class IpCommonCriteriaCommonCriteriaController extends IpCommonCriteriaControlle
     }
 }
 
-export default IpCommonCriteriaCommonCriteriaController;
+export default IpCommonCriteriaDetailController;

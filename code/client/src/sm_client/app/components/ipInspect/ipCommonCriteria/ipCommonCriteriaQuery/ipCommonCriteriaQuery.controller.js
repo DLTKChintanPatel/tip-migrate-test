@@ -4,7 +4,7 @@ import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 
 class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout );
+        super( 'ipCommonCriteriaQuery', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
 
         this.domain = ipcommoncriteriadomain;
         this.ipdomain = ipinspectdomain;

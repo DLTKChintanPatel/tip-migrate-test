@@ -4,9 +4,9 @@ import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 
 class IpCommonCriteriaReviewApprovalController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout );
+        super( 'ipCommonCriteriaReviewApproval', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
 
-        this.domain = ipcommoncriteriadomain;
+        this.ipcommoncriteriadomain = ipcommoncriteriadomain;
         this.ipdomain = ipinspectdomain;
         this.sfedomain = shopfloorexecutiondomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
@@ -29,18 +29,18 @@ class IpCommonCriteriaReviewApprovalController extends IpCommonCriteriaControlle
     }
 
     isReadyForApprovalEnabled() {
-        return this.domain.commonCriteriaIndex !== null && this.domain.currentCommonCriterion.critStatus !== 'W' && this.domain.currentCommonCriterion.critStatus !== 'A';
+        return this.ipcommoncriteriadomain.selectedListRow !== null && this.ipcommoncriteriadomain.selectedListRow.critStatus !== 'W' && this.domain.selectedListRow.critStatus !== 'A';
     }
 
     isMarkAsApprovedEnabled() {
-        return this.domain.commonCriteriaIndex !== null && this.domain.currentCommonCriterion.critStatus === 'W';
+        return this.ipcommoncriteriadomain.selectedListRow !== null && this.ipcommoncriteriadomain.selectedListRow.critStatus === 'W';
     }
 
     readyForApproval() {
         if(!this.ipSetup) {
             return;
         }
-        if(this.domain.currentCommonCriterion.whoModified === this.userData.loginId) {
+        if(this.ipcommoncriteriadomain.selectedListRow.whoModified === this.userData.loginId) {
             if(this.ipSetup.reqApprovalDiff === 'T') {
                 this.ipCommonCriteriaReviewApprovalMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
                 angular.element('#ipCommonCriteriaReviewApprovalWarn').modal('show');
@@ -63,12 +63,13 @@ class IpCommonCriteriaReviewApprovalController extends IpCommonCriteriaControlle
                 return;
             }
         }
-        if(this.domain.currentCommonCriterion) {
+        if(this.ipcommoncriteriadomain.selectedListRow) {
             let date = new Date();
-            this.domain.currentCommonCriterion.completedBy = this.userData.loginId;
-            this.domain.currentCommonCriterion.dateCompleted = this.dateToFrmtDate(date);
-            this.domain.currentCommonCriterion.critStatus = 'W';
-            this.domain.changeMade = true;
+            this.ipcommoncriteriadomain.selectedListRow.completedBy = this.userData.loginId;
+            this.ipcommoncriteriadomain.selectedListRow.dateCompleted = this.dateToFrmtDate(date);
+            this.ipcommoncriteriadomain.selectedListRow.critStatus = 'W';
+            this.ipcommoncriteriadomain.editingRecord = true;
+            super.saveRecordChanges();
         }
     }
 
@@ -76,7 +77,7 @@ class IpCommonCriteriaReviewApprovalController extends IpCommonCriteriaControlle
         if(!this.ipSetup) {
             return;
         }
-        if(this.domain.currentCommonCriterion.whoModified === this.userData.loginId) {
+        if(this.ipcommoncriteriadomain.currentCommonCriterion.whoModified === this.userData.loginId) {
             if(this.ipSetup.reqApprovalDiff === 'T') {
                 this.ipCommonCriteriaReviewApprovalMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
                 angular.element('#ipCommonCriteriaReviewApprovalWarn').modal('show');
@@ -99,12 +100,13 @@ class IpCommonCriteriaReviewApprovalController extends IpCommonCriteriaControlle
                 return;
             }
         }
-        if(this.domain.currentCommonCriterion) {
+        if(this.ipcommoncriteriadomain.selectedListRow) {
             let date = new Date();
-            this.domain.currentCommonCriterion.approvedBy = this.userData.loginId;
-            this.domain.currentCommonCriterion.dateApproved = this.dateToFrmtDate(date);
-            this.domain.currentCommonCriterion.critStatus = 'A';
-            this.domain.changeMade = true;
+            this.ipcommoncriteriadomain.selectedListRow.approvedBy = this.userData.loginId;
+            this.ipcommoncriteriadomain.selectedListRow.dateApproved = this.dateToFrmtDate(date);
+            this.ipcommoncriteriadomain.selectedListRow.critStatus = 'A';
+            this.ipcommoncriteriadomain.editingRecord = true;
+            super.saveRecordChanges();
         }
     }
 }

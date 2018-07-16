@@ -1,29 +1,44 @@
 'use strict';
 import $log from 'hlog';
 
+const CC = new WeakMap();
 class IpCommonCriteriaDomain {
     constructor(){
+        CC.set(this, {});
         this.memoMap = new Map();
-        this.commonCriteriaList = [];
-        this.oldCommonCriteriaList = [];
-        this.deletedCommonCriteriaList = [];
-        this.commonCriteriaIndex = 0;
-        this.currentCommonCriterion = {};
+        this.newQueryExecuted = false;
+                
+        this.mapSource = [];
+        this.criteriaGridData = [];
+        this.originalSelectedListRow = null;
+        this.selectedListRow = null;
+        this.currentCritRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+
         this.editAccess = false;
         this.viewAccess = false;
-        this.changeMade = false;
+        this.editingRecord = false;
+        this.newRecord = false;
     }
 
     clear() {
+        CC.set(this, {});
         this.memoMap.clear();
-        this.commonCriteriaList.splice(0, this.commonCriteriaList.length);
-        this.oldCommonCriteriaList.splice(0, this.oldCommonCriteriaList.length);
-        this.deletedCommonCriteriaList.splice(0, this.deletedCommonCriteriaList.length);
-        this.commonCriteriaIndex = 0;
-        this.currentCommonCriterion = {};
+        this.newQueryExecuted = false;
+                
+        this.mapSource = [];
+        this.criteriaGridData = [];
+        this.originalSelectedListRow = null;
+        this.selectedListRow = null;
+        this.currentCritRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        
         this.editAccess = false;
         this.viewAccess = false;
-        this.changeMade = false;
+        this.editingRecord = false;
+        this.newRecord = false;
     }
 
     getMemoText(keyString){
@@ -40,6 +55,26 @@ class IpCommonCriteriaDomain {
 
     clearMemoText() {
         this.memoMap.clear();
+    }
+
+    getSelectedListRow(){
+        return this.selectedListRow;
+    }
+
+    setSelectedListRow(selectedListRow){
+        this.selectedListRow = selectedListRow
+    }
+
+    getCurrentGridResults(){
+        return this.currentGridResults;
+    }
+
+    setCurrentGridResults(data){
+        this.currentGridResults = data
+    }
+
+    dumpToLog () {
+        $log.info( 'specificCriteriaDomain ', CC.get( this ) );
     }
 
     static factory () {
