@@ -495,15 +495,31 @@ public class IPInspectionController {
     }
 
     @RequestMapping(value = "fai/queryFai", method = RequestMethod.PUT)
-    public FaiListDTO queryFai (@RequestBody FaiDTO req){
+    public FaiListDTO queryFai ( @RequestBody FaiDTO req ) {
         FaiListDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if ( req != null && req.validate() ) {
                 response = inspectionService.queryFai(req);
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new FaiListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "fai/saveFirstReceipt", method = RequestMethod.PUT)
+    public FaiDTO saveFirstReceipt( @RequestBody FaiDTO req ) {
+        FaiDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = inspectionService.saveFirstReceipt(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FaiDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

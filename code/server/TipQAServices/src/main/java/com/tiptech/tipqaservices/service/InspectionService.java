@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -165,6 +167,9 @@ public class InspectionService {
     
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
+    
+    @Autowired
+    private MemosDAO memosDAO;
     
     @Autowired
     private MemoService memoService;
@@ -3100,6 +3105,253 @@ public class InspectionService {
         
         List<FaiDTO> list = inspectionDAO.queryFai( buList, criteria, values );
         response.setFaiList( list );
+        
+        return response;
+    }
+    
+    private String validateFirstReceipt ( IpFirstReceipt rec, boolean isCreate, List<String> warningsAccepted ) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        String businessUnit = rec.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
+        
+        ValidationType validationType = ValidationType.Validation;
+        
+        // validate required
+        resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
+        addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+        
+        if ( StringUtils.isEmpty( rec.getFaiType() ) || "X".equals( rec.getFaiType() ) ) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful( false );
+            resultPair.setMessage( "FAITYPE_REQUIRED" );
+            addThisFailure( fails, resultPair, validationType, "faiType", warningsAccepted );
+        }
+        if ( StringUtils.isEmpty( rec.getPartType() ) || "X".equals( rec.getPartType() ) ) {
+            resultPair = new ResultAndMessage();
+            resultPair.setIsSuccessful( false );
+            resultPair.setMessage( "PARTTYPE_REQUIRED" );
+            addThisFailure( fails, resultPair, validationType, "partType", warningsAccepted );
+        }
+        if ( StringUtils.isEmpty( rec.getOperationCode() ) || "N/A".equals( rec.getOperationCode() )  ) {
+            List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
+            // WARNING_ENTER_VALID_OPERATION_CODE
+            int cntO = 0;
+            int cntP = 0;
+            for ( IpType item : list ) {
+                if ( "T".equals( item.getFirstReceipt() ) ) {
+                    switch ( item.getFirstArticleKeyRel() ) {
+                        case "O":
+                            cntO++;
+                            break;
+                        case "P":
+                            cntP++;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+                if ( cntP == 0 && cntO > 0 ) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful( false );
+                    resultPair.setMessage( "WARNING_ENTER_VALID_OPERATION_CODE" );
+                    addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
+                }
+            }
+        }
+        if ( StringUtils.isEmpty( rec.getPartRevision() ) ) {
+            IpSetup ipSetup = inspectionDAO.getIpSetup( rec.getBusinessUnit() );
+            // PARTREV_REQUIRED
+            if ( !"T".equals( ipSetup.getIgnorePartRev() ) ) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "PARTREV_REQUIRED" );
+                addThisFailure( fails, resultPair, validationType, "partRevision", warningsAccepted );
+            }
+        }
+        
+        // check for duplicate
+        List<IpFirstReceipt> result = inspectionDAO.getFaiIpRecords ( rec.getPartNumber(), rec.getPartRevision(), rec.getOperationCode(), buList );
+        if ( result != null ) {
+            // check if my record 
+            boolean foundMe = false;
+            for ( IpFirstReceipt item : result ) {
+                if ( item.getIpFirstReceiptPk() == rec.getIpFirstReceiptPk() ) {
+                    foundMe = true;
+                }
+            }
+            if ( ! foundMe ) {
+                resultPair = new ResultAndMessage();
+                resultPair.setIsSuccessful( false );
+                resultPair.setMessage( "DUPLICATE_FIRST_RECEIPT" );
+                addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
+            }
+        }
+        
+        String tempMessage = "";
+        if ( fails.size() > 0 ) {
+            tempMessage = new ObjectMapper().writeValueAsString( fails );
+        }
+        
+        return tempMessage.trim();
+    }
+    
+    private FaiDTO createFirstReceipt( FaiDTO req ) throws Exception {
+        List<String> warningsAccepted = new ArrayList<>();
+        FaiDTO response = new FaiDTO();
+        
+        // set up defaults for not null
+        if ( StringUtils.isEmpty( req.getCustomerApprovalReq() ) ) {
+            req.setCustomerApprovalReq( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getCustomerEngEval() ) ) {
+            req.setCustomerEngEval( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getCustomerOversightReq() ) ) {
+            req.setCustomerOversightReq( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getDesignChange() ) ) {
+            req.setDesignChange( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getFaiComplete() ) ) {
+            req.setFaiComplete( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getForceFiOnNextR() ) ) {
+            req.setForceFiOnNextR( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getHardCopy() ) ) {
+            req.setHardCopy( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getIsFaiAttachmentRevised() ) ) {
+            req.setIsFaiAttachmentRevised( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getIsFaiScopeTextRevised() ) ) {
+            req.setIsFaiScopeTextRevised( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getMfgInspMethods() ) ) {
+            req.setMfgInspMethods( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getMfgLocation() ) ) {
+            req.setMfgLocation( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getMfgProcesses() ) ) {
+            req.setMfgProcesses( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getMfgSources() ) ) {
+            req.setMfgSources( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getNaturalManMadeEvent() ) ) {
+            req.setNaturalManMadeEvent( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getOperationCode() ) ) {
+            req.setOperationCode( "N/A" );
+        }
+        if ( StringUtils.isEmpty( req.getProductionLapse() ) ) {
+            req.setProductionLapse( "F" );
+        }
+        if ( StringUtils.isEmpty( req.getToolingMaterials() ) ) {
+            req.setToolingMaterials( "F" );
+        }
+        req.setRevision( Long.valueOf( 1 ) );
+        if ( StringUtils.isEmpty( req.getFaiType() ) ) {
+            req.setFaiType( "X" );
+        }
+        if ( StringUtils.isEmpty( req.getPartType() ) ) {
+            req.setPartType( "X" );
+        }
+        if ( req.getFaiScopeAttachGrp() == null ) {
+            req.setFaiScopeAttachGrp( Long.valueOf( 0 ) );
+        }
+        
+        IpFirstReceipt rec = new IpFirstReceipt();
+        PropertyHelper.copyProperties( req, rec );
+        
+        // check for duplicate / required
+        String errors = validateFirstReceipt( rec, true, warningsAccepted );
+        if ( StringUtils.isNotEmpty( errors ) ) {
+            response.setMessage( errors ); 
+            return response;
+        }
+        long mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), null );
+        rec.setFaiScopeMtsn( mtsn );
+        
+        inspectionDAO.saveIpFirstReceipt ( rec );
+        Long id = rec.getIpFirstRecptId();
+        
+        IpFirstReceipt newrec = inspectionDAO.getIpFirstReceipt( id, rec.getRevision(), rec.getBusinessUnit() );
+        if ( newrec != null ) {
+            PropertyHelper.copyProperties( newrec, response );
+        }
+        
+        return response;
+    }
+    
+    private FaiDTO updateFirstReceipt( FaiDTO req ) throws Exception {
+        List<String> warningsAccepted = new ArrayList<>();
+        IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
+        FaiDTO response = new FaiDTO();
+        
+        PropertyHelper.copyProperties( req, rec, PropertyHelper.getNullPropertyNames( req ) );
+        
+        // check for duplicate / required
+        String errors = validateFirstReceipt( rec, true, warningsAccepted );
+        if ( StringUtils.isNotEmpty( errors ) ) {
+            response.setMessage( errors ); 
+            return response;
+        }
+        
+        if ( "T".equals( req.getIsFaiScopeTextRevised() ) ) {
+            Long reqMtsn = req.getFaiScopeMtsn();
+            if ( reqMtsn == null ) {
+                reqMtsn = Long.valueOf( 0L );
+            }
+            long mtsn = 0;
+            if ( reqMtsn > 0 ) {
+                MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(req.getBusinessUnit(), "IP", "A", reqMtsn, false );
+                if ( ! memoTextIntfc.getMemoText().equals( req.getFaiScope() ) ) {
+                    mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+                } else {
+                    mtsn = reqMtsn;
+                }
+            } else {
+                mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), reqMtsn );
+            }
+            rec.setFaiScopeMtsn( mtsn );
+        }
+        // increment revision
+        rec.setRevision( rec.getRevision() + 1 );
+        
+        inspectionDAO.saveIpFirstReceipt ( rec );
+        
+        PropertyHelper.copyProperties( rec, response );
+        
+        return response;
+    }
+    
+    public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
+        FaiDTO response = new FaiDTO();
+        // check for required
+        if ( StringUtils.isEmpty( req.getFaiType() ) ) {
+            // FAITYPE_REQUIRED
+        }
+        if ( StringUtils.isEmpty( req.getPartType() ) ) {
+            // PARTTYPE_REQUIRED
+        }
+        if ( StringUtils.isEmpty( req.getOperationCode() ) ) {
+            List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
+            // WARNING_ENTER_VALID_OPERATION_CODE
+        }
+        if ( StringUtils.isEmpty( req.getPartRevision() ) ) {
+            IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
+            // PARTREV_REQUIRED
+        }
+        
+        // continue
+        if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
+            response = createFirstReceipt( req );
+        } else {
+            response = updateFirstReceipt( req );
+        }
         
         return response;
     }

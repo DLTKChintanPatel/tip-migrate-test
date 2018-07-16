@@ -183,6 +183,26 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    public IpFirstReceipt getIpFirstReceipt( long ipFirstReceiptPk ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpFirstReceipt.class );
+        cr.add( Restrictions.eq( "ipFirstReceiptPk", ipFirstReceiptPk ) );
+        
+        IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
+        return ipFirstReceipt;
+    }
+    
+    public IpFirstReceipt getIpFirstReceipt( long ipFirstRecptId, long revision, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpFirstReceipt.class );
+        cr.add( Restrictions.eq( "ipFirstRecptId", ipFirstRecptId ) );
+        cr.add( Restrictions.eq( "revision", revision ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+
+        IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
+        return ipFirstReceipt;
+    }
 
     public void saveIpFirstReceipt ( IpFirstReceipt ipFirstReceipt ) throws Exception {
         Transaction tx = null;
@@ -202,14 +222,13 @@ public class InspectionDAO extends BaseDAO {
             session.saveOrUpdate( ipFirstReceipt );
             session.save( ipFirstReceiptAudit );
             tx.commit();
-            session.close();
-
         } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
             }
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
     }
 
@@ -457,7 +476,7 @@ public class InspectionDAO extends BaseDAO {
 
     public List<IpFirstReceipt> getFaiIpRecords ( String partNumber, String partRevision, String operationCode, List<String> buList ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( IpRecordAudit.class );
+        Criteria cr = session.createCriteria( IpFirstReceipt.class );
         cr.add( Restrictions.eq( "partNumber", partNumber ) );
         cr.add( Restrictions.in( "businessUnit", buList ) );
         if ( StringUtils.isNotEmpty( partRevision ) ) {
