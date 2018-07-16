@@ -2634,7 +2634,8 @@ ATTRIBUTE_VARIABLE = Attribute/Variable
 PRELOAD_DATA_CAPTURE_GRID = Preload Data Capture Grid
 CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON = Criteria cannot be revised and approved by the same person.
 NOT_BELONG_TO_APPROVAL_GROUP_DATA_REQUIRED_IN_SETUP = You do not belong to the Approval Group (Data) as required in the Setup Parameters.
-CURRENT_SN_ASSIG_ONLY = Current SN Assigment onlyIP_SPECIFIC_CRITERIA = IP Specific Criteria
+CURRENT_SN_ASSIG_ONLY = Current SN Assigment only
+IP_SPECIFIC_CRITERIA = IP Specific Criteria
 MASTER_DATA = Master Data
 FAI_INSPECT = First Article Inspection
 DATE_FAI = Date of First Article Inspection
