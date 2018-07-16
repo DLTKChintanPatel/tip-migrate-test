@@ -2953,6 +2953,22 @@ class DataService {
         return this.doPut( '/tc/complete', params );
     }
 
+    getRoutingList( params ) {
+        return this.doPut('getRoutingList', params );
+    }
+
+    getRoutingData(params){
+        return this.doPut('getRoutingData',params);
+    }
+
+    saveUpdateRouting(params){
+        return this.doPut('createSaveRoutingData',params);
+    }
+
+    deleteRoutingData(params){
+        return this.doPut('deleteRoutingData',params);
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

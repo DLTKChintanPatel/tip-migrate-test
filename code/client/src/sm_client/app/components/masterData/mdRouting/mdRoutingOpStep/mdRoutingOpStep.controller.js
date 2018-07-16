@@ -1,0 +1,300 @@
+'use strict';
+import mdRoutingController from '../mdRouting.controller';
+import GridController from '../../../grid/grid.controller';
+import {gridAddRow, getGridInstance } from '../../../grid/grid.controller';
+import $log from 'hlog';
+
+class mdRoutingOpStepController extends mdRoutingController {
+    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout ) {
+        super( dataService, mdroutingdomain, mdroutingOpStepservice, $state,$stateParams, $q, $scope, $timeout );
+        this.domain = mdroutingdomain;
+        this.Scope = $scope;
+        // this.$stateParams = $stateParams;
+        this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.mdRoutingOpStepService = mdroutingOpStepservice;
+        this.vari = this.dataService.returnLanguage();
+
+        this.opStepListGridData = [];
+        this.gridListContainer = 'gridListContainer';
+        this.gridListConfig = this.getListGridConfigs();
+
+        this.opStepListGridData = this.domain.routingData.operationSteps;
+        this.opRecordedEdited = false;
+        this.newRec = 0;
+
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
+
+        var self = this;
+
+        $scope.$on('ROUTING_CREATE', function(event,arg){
+            self.navigateToRouteTab();
+        });
+        
+        $scope.$on('ROUTING_CHANGED', function(event,arg){
+            self.opStepListGridData = self.domain.routingData.operationSteps;
+            if(self.opStepListGridData.length > 0){
+                self.selectedStepIndex = 0;
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                let dataGrid = getGridInstance( self.gridListContainer );
+                dataGrid.selectRows(self.selectedStep, false );
+            }
+        });
+
+    }
+
+    addStepRelation(){
+        this.domain.recordEdited = true;
+        this.opRecordedEdited = true;
+        gridAddRow(this.gridListContainer);
+
+    }
+
+    deleteStepRelation(){
+        this.domain.recordEdited = true;
+        this.opStepListGridData.splice(this.selectedStepIndex,1);
+        if(this.opStepListGridData.length > 0){
+            if(this.selectedStepIndex == 0){
+                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+            }else{
+                this.selectedStepIndex--;
+                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+            }
+            let dataGrid = getGridInstance( this.gridListContainer );
+            dataGrid.selectRows(this.selectedStep, false );
+        }
+    }
+    
+
+    applyStepRelation(){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            isNew: false,
+            routeCode: this.domain.routingData.routeCode,
+            operationSteps: this.opStepListGridData,
+        }
+        this.dataService.saveUpdateRouting(params)
+        .then(data => {
+            $log.info('routingList: ', data);
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#generalRoutingWarningModal').modal('show');
+            }
+            else{
+                if(this.domain.newRecord == true){
+                    this.domain.routingList.push(data.data.routeCode);
+                    this.domain.selectedRouting = data.data.routeCode;
+                    this.domain.selectedRoutingIndex = (this.domain.routingList.length - 1);
+                }else{
+                    this.domain.routingList[this.domain.selectedRoutingIndex] = data.data.routeCode;
+                    this.domain.selectedRouting = data.data.routeCode;
+                }
+                this.domain.routingData = data.data;
+                this.opStepListGridData = data.data.operationSteps;
+                this.domain.newRecord = false;
+                this.domain.recordEdited = false; 
+            }
+        });
+
+    }
+
+    cancelStepRelation(){
+        this.cancelRouting();
+    }
+
+
+    getListGridConfigs () {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": true,
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e ); 
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                self.selectedStepIndex = 0;
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+            }else{
+                e.component.selectRowsByIndexes( self.newRec );
+            }  
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
+            self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+
+        gridConfig.onInitNewRow = ( e ) => {
+            e.data.stepOrderSub = 1;
+            e.data.routingNumber = this.domain.routingData.routeCode.routingNumber;
+            e.data.altOperation = "N";
+            e.data.operationStatus = "N";
+            e.data.routingSequenceId = this.domain.routingData.routeCode.routingSequenceId;
+        }
+        gridConfig.onEditingStart = ( e ) => {
+            $log.info( 'onEditingStart', e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length != 0 ) {
+                self.newRec = self.opStepListGridData.indexOf( e.data );
+                console.log(self.newRec);
+            }
+            
+        };
+
+        return gridConfig;
+    }
+
+    getListGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'stepOrder',
+               caption: lang.STEP_ORDER
+           }, 
+           {            
+                alignment: 'center',
+                dataField: 'stepOrderDesc',
+                caption: lang.STEP_ORDER_DESCRIPTION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'operationCode',
+                caption: lang.OPERATION_CODE
+            },
+            // {            
+            //     alignment: 'center',
+            //     dataField: '',
+            //     caption: lang.DESCRIPTION,
+            //     allowEditing: false,
+            //     cssClass:     'readonly',
+            //  },
+            {            
+                alignment: 'center',
+                dataField: 'operationStatus',
+                caption: lang.OPERATION_METHOD
+            },
+            {            
+                alignment: 'center',
+                dataField: 'opControlInspection',
+                caption: lang.INSPECTION,
+                dataType: 'boolean',
+            },
+            {            
+                alignment: 'center',
+                dataField: 'opControlManufacturing',
+                caption: lang.MANUFACTURING,
+                dataType: 'boolean',
+            },
+            {            
+                alignment: 'center',
+                dataField: 'opControlOsp',
+                caption: lang.OSP,
+                dataType: 'boolean',
+            },
+            {            
+                alignment: 'center',
+                dataField: 'deptCode',
+                caption: lang.DEPARTMENT_CODE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'workCenter',
+                caption: lang.WORK_CENTER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'reworkStep',
+                caption: lang.REWORK_STEP,
+                dataType: 'boolean',
+            },
+            {            
+                alignment: 'center',
+                dataField: 'reworkType',
+                caption: lang.REWORK_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'operationHours',
+                caption: lang.OPERATION_HOURS
+            },
+            {            
+                alignment: 'center',
+                dataField: 'altOperation',
+                caption: lang.ALTERNATE_OPERATION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'priorityOverrideType',
+                caption: lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'opcodeRevision',
+                caption: lang.OPERATION_CODE_REVISION,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'fromHost',
+                caption: lang.FROM_HOST,
+                dataType: 'boolean',
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'hostMrpType',
+                caption: lang.HOST_MRP_TYPE,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'hostOrganization',
+                caption: lang.HOST_ORG,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'hostLastImportDate',
+                caption: lang.HOST_IMPORT_DATE,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'routeNumber',
+                caption: lang.ROUTING_NUMBER,
+                allowEditing: false,
+                cssClass:     'readonly'
+            },
+            {            
+                alignment: 'center',
+                dataField: 'routingSequenceId',
+                caption: lang.ROUTE_SEQ_ID
+            },                      
+       ];
+       return columns;
+   }
+
+}
+
+export default mdRoutingOpStepController;

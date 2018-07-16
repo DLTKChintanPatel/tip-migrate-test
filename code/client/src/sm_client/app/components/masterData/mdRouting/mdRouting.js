@@ -10,6 +10,9 @@ import * as dx from 'DevExpress';
 import mdRoutingService from './mdRouting.svc';
 import mdRoutingDomain from './mdRouting.domain';
 import mdRoutingList from './mdRoutingList/mdRoutingList';
+import mdRoutingQuery from './mdRoutingQuery/mdRoutingQuery';
+import mdRoutingRoute from './mdRoutingRoute/mdRoutingRoute';
+import mdRoutingOpStep from './mdRoutingOpStep/mdRoutingOpStep';
 
 import 'angular-ui-sortable';
 
@@ -17,6 +20,9 @@ let mdRouting = angular.module('mdrouting', [
     'ui.router',
     'ui.bootstrap',
     mdRoutingList.name,
+    mdRoutingQuery.name,
+    mdRoutingRoute.name,
+    mdRoutingOpStep.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

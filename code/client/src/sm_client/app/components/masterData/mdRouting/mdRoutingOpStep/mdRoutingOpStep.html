@@ -1,0 +1,37 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-12">
+            <div style="padding-bottom: 10px" class="pull-right">
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.cancelStepRelation()">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.applyStepRelation()">{{vm.vari[0].APPLY}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="" ng-click="vm.addStepRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="" ng-click="vm.deleteStepRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="" ng-click="vm.saveStepRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="" ng-click="">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <tipgrid 
+            gridcontainer="vm.gridListContainer" 
+            gridconfig="vm.gridListConfig" 
+            results="vm.opStepListGridData"
+            stategenericname= "vm.opStepListGenericName"
+            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.gridContainer]" 
+            lang= "vm.vari[0]"
+            securitygroups= "vm.securityGroups"
+            savestate= "vm.saveGridConfigOkClick"
+            deletestate= "vm.onGridConfigDeleteClick"
+            pagescope= "vm"></tipgrid>     
+        </div>
+    </div>
+</div>
