@@ -49,9 +49,19 @@ class FaiController extends ComponentController {
         }
     }
 
-    canSaveCancelFai () {
+    canSaveFai () {
         if ( this.$state.current.name == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
                 this.domain.currentRecord && this.domain.currentModifed ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    canCancelFai () {
+        if ( this.$state.current.name == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
+                this.domain.currentRecord &&
+                ( this.domain.currentModifed || this.domain.isNewRecord ) ) {
             return true;
         } else {
             return false;
@@ -88,6 +98,10 @@ class FaiController extends ComponentController {
             this.domain.isNewRecord = true;
             this.$state.go( 'app.fai.faiinspect' );
         }
+    }
+
+    deleteFaiButton () {
+        //?? should maybe just call delete from here.
     }
 
     saveFaiChanges () {

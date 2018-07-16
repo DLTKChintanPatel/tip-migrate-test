@@ -19,6 +19,10 @@ class faiQueryService {
         return this.dataService.getIPPwAdmin().then( result => result.data );
     }
 
+    getIpTypeList () {
+        return this.dataService.getIPTypeList().then( result => result.data );
+    }
+
     static factory ( dataService ) {
         return new faiQueryService( dataService );
     }

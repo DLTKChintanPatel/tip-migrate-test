@@ -26,6 +26,9 @@ class FaiInspectController extends FaiController {
         this.turnOffPartRev = this.domain.ipSetup.ignorePartRev == 'T' ? true : false;
         this.turnOffComplete = this.domain.ipPwadmin.allowCheckFaiRecComplete != 'T' ? true : false;
 
+        this.opCodeRequired = this.domain.opCodeRequired;
+        this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
+
         this.setSelections();
 
         this.activate();
@@ -93,6 +96,7 @@ class FaiInspectController extends FaiController {
     newRecord ( self ) {
         self.domain.setCurrentRecordToNew();
         self.setSelections();
+        this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         self.initAttachmentBars();
         self.loadUILayout( self );
     }
@@ -161,7 +165,7 @@ class FaiInspectController extends FaiController {
                 "displayLabelID":    "PART_NUMBER",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly,
-                "isRequired":        false,
+                "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "partNumber",
@@ -199,7 +203,7 @@ class FaiInspectController extends FaiController {
                 "displayLabelID":    "OPERATION_CODE",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly,
-                "isRequired":        false,
+                "isRequired":        this.opCodeRequired,
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "operationCode",
@@ -271,7 +275,7 @@ class FaiInspectController extends FaiController {
                 "elementType":      "button",
                 "displayLabelID":   "REVIEW",
                 "isVisible":        this.userCanEdit,
-                "isReadOnly":       false,
+                "isReadOnly":       this.noReview,
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "ngClickEventName": "doReview"
@@ -311,7 +315,7 @@ class FaiInspectController extends FaiController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.currentRecord",
                 "bindValue":         "faiComplete",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "completeChanged"
             },
             {
                 "id":                "completedBy",
@@ -601,6 +605,7 @@ class FaiInspectController extends FaiController {
     changeSelectedRow () {
         this.domain.setCurrentRecordFromSelected();
         this.setSelections();
+        this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
         this.loadUILayout( this );
     }
@@ -623,12 +628,194 @@ class FaiInspectController extends FaiController {
         this.domain.setCurrentModified();
     }
 
+    completeChanged () {
+        this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
+        this.lookUpUIElementById.review.isReadOnly = this.noReview;
+        this.valChanged();
+    }
+
     saveRecord ( self ) {
-        $log.info( "saveRecord" );
+        // validate required fields
+        if ( this.validateRecord( self ) ) {
+            $log.info( "saveRecord" );
+            // save
+            if ( self.domain.isNewRecord ) {
+                // new record
+            } else {
+                // existing record
+                if ( self.domain.currentRecord.faiScope != self.domain.selectedRow.faiScope ) {
+                    self.domain.currentRecord.isFaiScopeTextRevised = 'T';
+                }
+                this.service.saveFirstReceipt( self.domain.currentRecord ).then( data => {
+                    $log.info( "saveRecord: ", data );
+                    //
+                } );
+            }
+        }
     }
 
     validateRecord ( self ) {
         $log.info( "validateRecord" );
+        let res = true;
+
+        if ( !this.domain.currentRecord.partNumber ) {
+            self.warningMessage = self.vari[0].PARTREV_REQUIRED;
+            self.focusId = "partNumber";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        if ( this.domain.ipSetup.ignorePartRev != 'T' && !this.domain.currentRecord.partRevision ) {
+            self.warningMessage = self.vari[0].PARTREV_REQUIRED;
+            self.focusId = "partRevision";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        if ( !this.domain.currentRecord.faiType ) {
+            self.warningMessage = self.vari[0].FAITYPE_REQUIRED;
+            self.focusId = "faiType";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        if ( !this.domain.currentRecord.partType ) {
+            self.warningMessage = self.vari[0].PARTTYPE_REQUIRED;
+            self.focusId = "partType";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        if ( this.opCodeRequired && !this.domain.currentRecord.operationCode ) {
+            self.warningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+            self.focusId = "operationCode";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        if ( this.domain.currentRecord.faiType == 'P' && !this.domain.currentRecord.reason ) {
+            self.warningMessage = self.vari[0].PARTIALREASON_REQUIRED;
+            self.focusId = "reason";
+            res = false;
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+
+        return res;
+    }
+
+    warningClickOk () {
+        this.doFocus();
+    }
+
+    handleValidationErrors ( message ) {
+        let errors;
+        let isJson = true;
+        var self = this;
+        try {
+            errors = JSON.parse( message );
+        } catch ( e ) {
+            isJson = false;
+        }
+        if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
+            if ( this.vari[0][message] ) {
+                this.warningMessage( this.vari[0][message] );
+            } else {
+                this.warningMessage( message );
+            }
+            angular.element( '#warningMess' ).modal( 'show' );
+        } else {
+            this.warningMessage( '' );
+            this.focusId = "";
+            this.validData = true;
+            this.savedDataWarningMsgs = [];
+            this.domain.ipDto.userAcceptedWarnings = [];
+
+            let str = "";
+            let errorMsg = "";
+            let ekey = "";
+            let dkey = "";
+
+            Object.keys( errors ).forEach( key => {
+                let valType = errors[key][0];
+                if ( valType == 'V' || valType == 'N' ) {
+                    self.validData = false;
+                    self.lookUpUIElementById[key].drawRedBorder = true;
+                    //
+                    ekey = errors[key][1];
+                    str = self.vari[0][ekey];
+                    dkey = self.lookUpUIElementById[key].displayLabelID;
+                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    if ( self.focusId == "" ) {
+                        self.focusId = key;
+                    }
+                } else {
+                    ekey = errors[key][1];
+                    let pair = [ key, ekey ];
+                    self.savedDataWarningMsgs.push( pair );
+                }
+            } );
+
+            if ( !this.validData ) {
+                // If there are Errors, user cannot continue.
+                this.savedDataWarningMsgs = [];
+                this.warningMessage( errorMsg );
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if ( this.savedDataWarningMsgs != [] ) {
+                    this.showNextWarningMessage();
+                }
+            }
+        }
+    }
+
+    showNextWarningMessage () {
+        if ( this.savedDataWarningMsgs.length ) {
+            let key = this.savedDataWarningMsgs[0][0];
+            let ekey = this.savedDataWarningMsgs[0][1];
+            let dkey = this.getLookupObj()[key].displayLabelID;
+
+            this.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            this.warningMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            angular.element( '#warningMessYesNo' ).modal( 'show' );
+            return false;
+        } else {
+            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            this.saveRecord( this );
+            return true;
+        }
+    }
+
+    clickWarningYes () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            default:
+                var self = this;
+                let index = this.savedDataWarningMsgs.findIndex( function ( element ) {
+                    return element[0] == self.focusId;
+                } );
+
+                if ( index > -1 ) {
+                    this.savedDataWarningMsgs.splice( index, 1 );
+                    this.domain.currentRecord.userAcceptedWarnings.push( this.domain.focusId );
+                }
+                this.showNextWarningMessage();
+                break;
+        }
+        this.ynSelect = "";
+    }
+
+    clickWarningNo () {
+        angular.element( '#warningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            default:
+                this.doFocus();
+                break;
+        }
+        this.ynSelect = "";
+    }
+
+    doFocus () {
+        if ( this.focusId ) { //set focus for validation.
+            $( '#' + this.focusId ).focus();
+            this.focusId = "";
+        }
     }
 
     doReview () {

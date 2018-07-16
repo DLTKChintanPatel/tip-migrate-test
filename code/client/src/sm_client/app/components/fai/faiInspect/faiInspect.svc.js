@@ -11,6 +11,10 @@ class faiInspectService {
         return this.dataService.getMemo( request ).then( result => result.data );
     }
 
+    saveFirstReceipt( params ) {
+        return this.dataService.saveFirstReceipt( params ).then( result => result.data );
+    }
+
     static factory ( dataService ) {
         return new faiInspectService( dataService );
     }

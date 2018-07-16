@@ -19,6 +19,9 @@ class FaiDomain {
         this.recAreActive = false;
         this.isNewRecord = false;
 
+        this.ipTypes = [];
+        this.opCodeRequired = false;
+
         $log.info( "FaiDomain" );
     }
 
@@ -31,7 +34,7 @@ class FaiDomain {
     }
 
     getUserCanEdit () {
-        return this.userCanEdit && this.recAreActive;
+        return this.userCanEdit && ( this.recAreActive || this.isNewRecord );
     }
 
     getUserViewOnly () {
@@ -82,6 +85,27 @@ class FaiDomain {
         }
         this.currentModifed = false;
         this.isNewRecord = false;
+    }
+
+    processTypesForFAI () {
+        if ( this.ipTypes && this.ipTypes.length > 0 ) {
+            let typeOcnt = 0;
+            let typePcnt = 0;
+            let limit = this.ipTypes.length;
+            for ( let i = 0 ; i < limit ; i++ ) {
+                if ( this.ipTypes[i].firstReceipt == 'T' ) {
+                    if ( this.ipTypes[i].firstArticleKeyRel == 'O' ) {
+                        typeOcnt++;
+                    }
+                    if ( this.ipTypes[i].firstArticleKeyRel == 'P' ) {
+                        typePcnt++;
+                    }
+                }
+            }
+            this.opCodeRequired = ( typePcnt == 0 && typeOcnt > 0 ) ? true : false;
+        } else {
+            this.opCodeRequired = false;
+        }
     }
 
     static factory () {

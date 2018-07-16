@@ -60,6 +60,21 @@ class FaiQueryController extends FaiController {
             }
         } );
 
+        this.service.getIpTypeList().then( data => {
+            $log.info( "getIpTypeList: ", data );
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.ipTypes = data.types;
+                self.domain.processTypesForFAI();
+            }
+        } );
+
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "faiQuery tip:logout", event );
             this.removeOrAddListeners( false );
