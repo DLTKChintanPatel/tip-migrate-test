@@ -274,6 +274,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":         "releaseNum",
                 "ngBlurEventName":   "lookUpPO",
                 "ngChangeEventName": "dataModified",
+                "minimum":           0
             },
             {
                 "id":                "mfgPartNumber",
@@ -1282,20 +1283,22 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     isElementValid ( element ) {
-        $log.info( "isElementValid" );
-        // ReleaseNum == 0 is valid, need to handle that condition. Required qtys cannot be 0
-        let invalidValue = ( this.caRecord[element.id] == null || ( element.elementType != 'number' && this.caRecord[element.id] == '' ) );
-        if ( !invalidValue && element.id == 'releaseNum' ) {
-            invalidValue = ( this.caRecord[element.bindValue] < 0 );
-        } else if ( !invalidValue && element.elementType == 'number' ) {
-            invalidValue = ( this.caRecord[element.bindValue] <= 0 );
-        }
 
-        if ( element.isRequired && invalidValue ) {
+        $log.info( "isElementValid" );
+        if ( element.isRequired && 
+            ( 
+                (element.elementType !== 'number' && this.isNullOrEmpty( this.caRecord[element.id] )) || 
+                ( 
+                    element.elementType == 'number' && 
+                    (
+                        ((element.minimum == null || element.minimum == undefined) && this.caRecord[element.bindValue] <= 0) || 
+                        (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
+                    )))) {
+
             this.lookUpUIElementById[element.id].drawRedBorder = true;
             this.validData = false;
             if ( this.focusId == "" ) {
-                if ( element.elementType == 'number' && element.id != 'releaseNum' ) {
+                if ( element.elementType == 'number' ) {
                     this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
                 } else {
                     this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
