@@ -45,6 +45,43 @@ class ComponentController {
             this.cleanup( "stateChange", event );
         } );
 
+        /**
+         * Following function handles the DX-Check-Box events 
+         * and toggles to the appropriate value/state.
+         * 
+         * @param {*} e - value changed event
+         */
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if(e.value == undefined) {
+                /** 
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    value: false
+                });
+
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                   $("#" + e.element.context.id).dxCheckBox({
+                        value: undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        value: true
+                    });
+                }
+            }
+
+        };
+
         //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
         $( '#auditTrailGrid' ).on( 'shown.bs.collapse', '.panel', function ( e ) {
             self.refreshGrids();
