@@ -13,14 +13,15 @@ import { openProductSubGroupFindForm } from '../../../common/productSubGroupFind
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 class WOQueryController extends MasterDataController {
-    constructor(woQueryService, dataService, $state, masterdatadomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('woQuery', dataService, masterdatadomain, woQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(woQueryService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('woQuery', dataService, mdworkorderdomain, woQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.domain.clear();
         this.woQueryService = woQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.initMiscProperties();
 
         var self = this;
         this.userData = this.dataService.getUser().getUserData();
@@ -43,8 +44,16 @@ class WOQueryController extends MasterDataController {
 
     }
 
+    initMiscProperties() {
+        this.dataObject = {};
+        this.userData = {};
+    }
+
     loadPreQueryData() {
         this.workOrderStatusList = ["REL Released", "WIP Work In Progress", "CLS Closed"];
+        this.dataObject.mdWOStatus = "REL Released";
+        this.dataObject.mdActive = true;
+        this.dataObject.mdCurrentSNAssignment = true;
         let params = {
             "businessUnit": this.userData.businessUnit
         };
@@ -83,7 +92,9 @@ class WOQueryController extends MasterDataController {
                     angular.element('#warningMessWOQuery').modal('show');
                 } else {
                     this.workOrderQueryResult = data.workOrderQueryResult;
-                    this.domain.setWoList( this.workOrderQueryResult );
+                    this.domain.setCurrentGridResults( this.workOrderQueryResult );
+                    this.domain.setIsWoUpdating( false );
+                    this.domain.setIsWoCreating( false );
                     this.$state.go("app.masterdata.mdworkorder.wolist");
 
                 }
@@ -100,9 +111,20 @@ class WOQueryController extends MasterDataController {
         openPartNumberFindForm(this, true);
     }
 
+    partNumberFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        this.dataObject.mdPartNumber = selectedRow[0].partNumber;
+        this.dataObject.mdPartRevision = selectedRow[0].partRevision;
+    }
+
     openContractFindForm() {
         angular.element('#contractQuery').modal('show');
         openContractFindForm(this);
+    }
+
+    contractFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#contractQuery' ).modal( 'hide' );
+        this.dataObject.mdContract = selectedRow[0].contract;
     }
 
     openProjectFindForm() {
@@ -112,6 +134,11 @@ class WOQueryController extends MasterDataController {
 
         angular.element('#projectQuery').modal('show');
         openProjectFindForm(this, findFormParams);
+    }
+
+    projectFindFormGridClickOK ( rowData ) {
+        angular.element( '#projectQuery' ).modal( 'hide' );
+        this.dataObject.mdProject = rowData[0].project;
     }
 
     queryProductGroup() {
@@ -124,14 +151,33 @@ class WOQueryController extends MasterDataController {
         openProductSubGroupFindForm(this);
     }
 
-    queryCustomer() {
-        this.handleQuery('customerQuery');
-        openCustomerFindForm(this, moduleType);
+    productSubGroupFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
+        this.dataObject.mdProdSubGroup = selectedRow[0].productSubgroup;
+    }
+
+    productGroupFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#productGroupQuery' ).modal( 'hide' );
+        dataObject.mdProductGroup = selectedRow[0].productGroup;
+    }
+
+    openCustomerFindForm () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        this.dataObject.mdCustomerNumber = selectedRow[0].customer;
     }
 
     openRouteCode() {
         angular.element("#routeCodeQuery").modal("show");
         openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
+        this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
     }
 
     openWorkOrderFindForm() {

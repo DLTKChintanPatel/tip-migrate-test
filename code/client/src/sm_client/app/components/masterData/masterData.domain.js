@@ -6,19 +6,10 @@ class MasterDataDomain {
     constructor () {
         AP.set( this, {} );
         this.mapSource = [];
-        this.ncResults = [];
+        
         this.memoMap = new Map();
        
     }
-
-    setWoList ( woList ) {
-        this.woResults = woList;
-    }
-
-    getWoList () {
-        return this.woResults;
-    }
-    
 
     clear () {
         AP.set( this, {} );
