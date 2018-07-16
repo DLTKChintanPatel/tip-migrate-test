@@ -1759,6 +1759,8 @@ class CaIdentificationController extends CorrectiveActionController {
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
         this.caRecord.caPo = selectedRow[0].poNumber;
+        this.caRecord.caLn = selectedRow[0].poLine;
+        this.caRecord.releaseNum = selectedRow[0].releaseNum;
         this.dataModified();
     }
 

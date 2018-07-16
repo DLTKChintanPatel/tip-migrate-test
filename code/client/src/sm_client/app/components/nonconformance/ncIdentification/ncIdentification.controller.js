@@ -2620,6 +2620,8 @@ class NcIdentificationController extends NonconformanceController {
     poNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#poNumberQuery' ).modal( 'hide' );
         this.ncRecord.ncPo = selectedRow[0].poNumber;
+        this.ncRecord.ncLn = selectedRow[0].poLine;
+        this.ncRecord.releaseNum = selectedRow[0].releaseNum;
         this.dataModified();
     }
 
