@@ -16,6 +16,12 @@ class TcListController extends TraceableConfigurationController {
         this.tcListGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
         this.tcListConfigGenericName = this.enums.TC_LIST_GRID_GENERIC_NAME;
         var self = this;
+//user to navigate between Traceable Configuration records using the navigation function
+        $scope.$on('OPERATION_CHANGED',function(event,arg){
+            $log.info("getTcList OPERATION_CHANGED");
+            self.getTcList();
+        });
+
         this.traceableConfigList = [];
 
         $scope.$on( 'tip:logout', () => {

@@ -8,7 +8,7 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" ng-click="">{{vm.vari[0].FULL_VIEW}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].MANAGE_INDENTURE}}</button>
@@ -34,137 +34,138 @@
                 <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                <button class="btn btn-default btn-sm" ng-disabled="sfeTcDetailFrom.$pristine" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                <button class="btn btn-default btn-sm" ng-disabled="!sfeTcDetailFrom.$pristine"  ng-click="vm.clickCancel(sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
         </div>
-        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
+        <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
             <li ng-repeat="item in vm.tcdomain.partList"><a ng-click="vm.onGetPart(item)">{{item.partNo}}</a></li>
-        </ul>    
-        <div style="display: -webkit-inline-box;">
+        </ul>  
+        <form id="sfeTcDetailFrom" name="sfeTcDetailFrom" ng-keyup="vm.continueWithoutSaving = false"  novalidate>  
+        <div style="display: -webkit-inline-box;" ng-if="!vm.massDataEntry">
             <div class='row' style="width: 92%">
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
                         <label for="user_title">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_firstname">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].HEAT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DATE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].OPERATION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_DESCRIPTION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_VERSION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].BOM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" ng-readonly="vm.configurationComplete" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
                     </div>
                 </div>
             </div>
             <div class="rotate-left-180" ng-if="vm.tcdomain.fullView">
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].APPROVE}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-disabled="vm.snPwadmin.allowDeviceApprConfig == 'F'" ng-click="vm.deviceApproveClick()">{{vm.vari[0].APPROVE}}</button>
                     </div>
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
                     <div class='form-group'>
-                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.upperLevelAudit()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class='col-md-12 col-sm-12 col-xs-12 rotate-left-180'>    
@@ -175,14 +176,14 @@
             </div>
         </div>
 
-        <div class="row">
+        <div class="row" ng-if="!vm.massDataEntry">
             <div class="slimAttachmentBar col-md-4 col-sm-12">
                 <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">
                     <span>
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="false"></textarea>
+                    <textarea id="" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.lockUlConfigCmnt(vm.configurationComplete)"></textarea>
                     <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -192,12 +193,13 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="!vm.allowChangeNontraceFields()"></textarea>
+                    <textarea id="" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || !vm.allowChangeNontraceFields()"></textarea>
                     <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
         </div>
-        <div class='row'>
+        </form>
+        <div class='row' ng-if="!vm.massDataEntry">
             <div class='col-md-4 col-sm-6 col-xs-12'>  
                 <div>
                     <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub"/>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}
@@ -219,6 +221,43 @@
                 </div>
             </div>
         </div>
+        <div ng-if="vm.massDataEntry">
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.upperLevelFilterElements" style="padding: 10px;">
+                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.upperLevelFilterElements">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class='row'>   
+                <div class='pull-right'>
+                    <div class='col-md-2 col-sm-6 col-xs-12'>
+                        <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.filterChange()">{{vm.vari[0].QUERY}}</button>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div style="display: -webkit-inline-box;">
+                <div class='row' style="width: 92%">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="tipitem" ui-sortable="vm.sortableObptions3" ng-model="vm.lowerLevelEntryElements" style="padding: 10px;">
+                            <div class="form-group col-xs-6 col-sm-4" ng-repeat="element in vm.lowerLevelEntryElements">
+                                <!--Directive for sourtable goes here-->
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                            <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div class="row" style="position:relative;">
             <div class="col-sm-4">
                 <div>
@@ -229,48 +268,48 @@
                 </div>
             </div>
             <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
+                    </div>
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
+                    </div>
+                    <div ng-if="!vm.massDataEntry">
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
+                    </div>
                     <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()">{{vm.vari[0].DRILL_UP}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillDownData()">{{vm.vari[0].DRILL_DOWN}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.confirmRow()" ng-if="vm.showConfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].CONFIRM_ROW}}</button>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.unconfirmRow()" ng-if="vm.showUnconfirmRow" ng-disabled="!vm.enableConfirmRow">{{vm.vari[0].UNCONFIRM_ROW}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
-                        </div>
-                        <div>
-                            <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.apply()">{{vm.vari[0].APPLY}}</button>
-                        </div>
-                        <div class="pull-right">
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
-                                <span class="glyphicon glyphicon-step-backward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
-                                <span class="glyphicon glyphicon-backward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
-                                <span class="glyphicon glyphicon-forward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
-                                <span class="glyphicon glyphicon-step-forward "></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T'"  ng-click="vm.clickAddLower()">
-                                <span class="glyphicon glyphicon-plus"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T'"  ng-click="vm.clickDeleteLower()">
-                                <span class="glyphicon glyphicon-minus"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </button>
-                            <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
-                                <span class="glyphicon glyphicon-remove"></span>
-                            </button>
-                        </div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancel()">{{vm.vari[0].CANCEL}}</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.clickApplyChanges()">{{vm.vari[0].APPLY}}</button>
+                    </div>
+                    <div class="pull-right">
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                            <span class="glyphicon glyphicon-step-backward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
+                            <span class="glyphicon glyphicon-backward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
+                            <span class="glyphicon glyphicon-forward "></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
+                            <span class="glyphicon glyphicon-step-forward "></span>
+                        </button>
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.allowLowerConfigInsert != 'T'"  ng-click="vm.clickAddLower()">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </button>
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-sm" ng-disabled="vm.tcdomain.snPwadmin.lowerConfigDel != 'T'"  ng-click="vm.clickDeleteLower()">
+                            <span class="glyphicon glyphicon-minus"></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickSave()">
+                            <span class="glyphicon glyphicon-ok"></span>
+                        </button>
+                        <button class="btn btn-default btn-sm" ng-disabled=""  ng-click="vm.clickCancel()">
+                            <span class="glyphicon glyphicon-remove"></span>
+                        </button>
+                    </div>
             </div>
         </div>
         <br/>
@@ -280,7 +319,7 @@
                     gridcontainer= "vm.tcLowerLevelGridContainer" 
                     gridconfig= "vm.tcLowerLevelGridConfig" 
                     results= "vm.tcLowerLevelList" 
-                    gridcanedit= "vm.tcLowerLevelListCanEdit",
+                    gridcanedit= "vm.gridCanEdit"
                     stategenericname= "vm.tcLowerLevelConfigGenericName"
                     selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerLevelGridContainer]" 
                     lang= "vm.vari[0]"
@@ -323,14 +362,60 @@
 
 
 <!-- General warning model -->
-<div class="modal" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="warningMessageTcDetail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes No warning model -->
+<div class="modal2" id="warningMessageYesNoModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessageYesNo}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.clickNo()" ng-attr-title="{{vm.vari[0].NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.clickYes()" ng-attr-title="{{vm.vari[0].YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Force password Modal -->
+<div class="modal" id="forcePasswordModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].FORCE_PASSWORD_VALIDATION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-2">
+                        <label>{{ vm.vari[0].LOGIN_ID }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="text" ng-model="vm.userData.loginId" class="form-control" readonly>
+                    </div>
+                    <div class="col-sm-2">
+                        <label>{{ vm.vari[0].PASSWORD }}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="password" ng-model="vm.password" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateUserPassword()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -346,6 +431,124 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.modelContinue()" data-dismiss="modal" ng-attr-title="{{vm.lang.YES}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
                 <button type="button" class="btn btn-primary" ng-click="vm.modelCancel()" data-dismiss="modal" ng-attr-title="{{vm.lang.NO}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMessageTcMassDataEntry" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+
+
+<!--Saving Confirmation-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].SERIAL_SELECT_WARNING }} {{vm.vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- upper level audit modal -->
+<div class="modal" id="upperLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 0px">>
+        <div class="modal-content">
+            <div class="modal-body">
+                
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                             
+                        <div class="row">
+                           <div class="col-md-6 col-sm-6 col-xs-6">    
+                                <div class="form-group">
+                                    <label for="user_title" class="ng-binding">Serial Number</label>
+                                    <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" readonly="">
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-6">    
+                                <div class="form-group">
+                                <label for="user_title" class="ng-binding">Part Number</label>
+                                <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulPartNumber" type="text" readonly="">
+                            </div>
+                        </div>
+                        </div>                
+                        <tipgrid 
+                            gridcontainer= "vm.tcUpperLevelAuditGridContainer" 
+                            gridconfig= "vm.tcUpperLevelAuditGridConfig" 
+                            results= "vm.tcUpperLevelAuditList" 
+                            gridcanedit= false
+                            stategenericname= "vm.tcUpperLevelAuditGridGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcUpperLevelAuditGridContainer]" 
+                            lang= "vm.vari[0]"
+                            pagescope= "vm" style="margin-bottom: -100px;"> 
+                        </tipgrid>
+                        
+                        <div class="row">               
+                            <div class="slimAttachmentBar col-md-12 col-sm-12" >
+                                <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}" title="Upper Level Comments">
+                                    <span>
+                                        <label class="wrap-lablel ng-binding" style="width:95px">Upper Level Comments</label>
+                                        <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    </span>
+                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.upperLevelComments" readonly="">
+                                    </textarea>
+                                    <attachmentbar class="dropdown ng-isolate-scope" settings="" save-parent="">
+                                    </attachmentbar>
+                                </div>
+                            </div>
+                        </div>                       
+                        
+                        <tipgrid 
+                            gridcontainer= "vm.tcLowerAuditGridContainer" 
+                            gridconfig= "vm.tcLowerAuditGridConfig" 
+                            results= "vm.tcLowerAuditList" 
+                            gridcanedit= false
+                            stategenericname= "vm.tcLowerAuditGridGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.tcLowerAuditGridContainer]" 
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>                  
+                        
+                        <div class="row">               
+                            <div class="slimAttachmentBar col-md-12 col-sm-12">
+                                <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}" title="Lower Level Comments">
+                                    <span>
+                                        <label class="wrap-lablel ng-binding" style="width:95px">Lower Level Comments</label>
+                                        <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    </span>
+                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.lowerLevelComments" readonly=""></textarea>
+                                    <attachmentbar class="dropdown ng-isolate-scope" settings="" save-parent="">
+                                    </attachmentbar>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            <div class="col-md-6">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" >{{vm.vari[0].OK}}</button>
+            </div>
             </div>
         </div>
     </div>

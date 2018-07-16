@@ -45,6 +45,43 @@ class ComponentController {
             this.cleanup( "stateChange", event );
         } );
 
+        /**
+         * Following function handles the DX-Check-Box events 
+         * and toggles to the appropriate value/state.
+         * 
+         * @param {*} e - value changed event
+         */
+        $scope.checkBoxToggled = function (e) {
+            $log.info(e);
+            if(e.value == undefined) {
+                /** 
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if (e.previousValue) {
+                /** Handles the case when the previous value is true */
+                $("#" + e.element.context.id).dxCheckBox({
+                    value: false
+                });
+
+            } else {
+                if (e.previousValue === false) {
+                    /** Handles the case when the previous value is defined and is false */
+                   $("#" + e.element.context.id).dxCheckBox({
+                        value: undefined
+                    });
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $("#" + e.element.context.id).dxCheckBox({
+                        value: true
+                    });
+                }
+            }
+
+        };
+
         //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
         $( '#auditTrailGrid' ).on( 'shown.bs.collapse', '.panel', function ( e ) {
             self.refreshGrids();
@@ -371,8 +408,12 @@ class ComponentController {
         let lookUpMap = {};
         let tempLayoutArray = allSections;
         for ( let j = 0; j < tempLayoutArray.length; j++ ) {
-            for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
-                temp[i].isReadOnly = true;
+            if ( tempLayoutArray[j] ) {
+                for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
+                    if ( temp[i] ) {
+                        temp[i].isReadOnly = true;
+                    }
+                }
             }
         }
     }
@@ -384,7 +425,9 @@ class ComponentController {
         for ( let j = 0; j < this.tempLayoutArray.length; j++ ) {
             if ( this.tempLayoutArray[j] ) {
                 for ( let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++ ) {
-                    this.lookUpMap[ temp[i].id ] = temp[i];
+                    if ( temp[i] ) {
+                        this.lookUpMap[ temp[i].id ] = temp[i];
+                    }
                 }
             }
         }
@@ -585,7 +628,7 @@ class ComponentController {
         //Case 2 - This case is handled automaticaly
         //Case 3
         for ( let i = 0; i < savedLayoutIds.length; i++ ) {
-            if ( defaultLayoutTemp.indexOf( savedLayoutIds[i] ) == -1 && allSavedElements[savedLayoutIds[i]] ) {
+            if ( defaultLayoutTemp.indexOf( savedLayoutIds[i] ) == -1 && allSavedElements[savedLayoutIds[i]] && allDefaultElements[savedLayoutIds[i]] ) {
                 //It means element is moved from other section to current section
                 mergedLayout.push( angular.copy( allDefaultElements[savedLayoutIds[i]] ) );
             }

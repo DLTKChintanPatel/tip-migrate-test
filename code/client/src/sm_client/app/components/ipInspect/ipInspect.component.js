@@ -3,14 +3,14 @@
 import template from './ipInspect.html!text';
 import controller from './ipInspectState.controller';
 
-let IpInspectComponent = function(){
+let IpInspectComponent = function () {
     return {
         template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 

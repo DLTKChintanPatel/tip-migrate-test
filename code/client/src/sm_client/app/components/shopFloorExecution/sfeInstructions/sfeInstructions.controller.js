@@ -89,6 +89,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             let request = {
                 operationCode: this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 partNumber: this.domain.selectedWorkOrderData.partNumber,
+                partRevision: this.domain.selectedWorkOrderData.partRevision,
                 workOrder: this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
                 stepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 subStepOrder: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
@@ -122,7 +123,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
             
             this.memoText = thisInstruction.memoText;
-            $("#instructionsMemo").html(this.memoText); 
+            $("#instructionsMemo").html(this.memoText);
             this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
             this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
             this.zoom = 1;

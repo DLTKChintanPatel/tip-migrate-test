@@ -475,6 +475,10 @@ class DataService {
         return this.doPut( 'ip/inspectDetail', qryParms );
     }
 
+    getIpSetup ( qryParms ) {
+        return this.doPut( 'ip/setup', qryParms );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }
@@ -542,6 +546,9 @@ class DataService {
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
             "module":             moduleType
         };
+        return this.doPut( 'getStandardRemarks', params );
+    }
+    getGStandardText ( params ) {
         return this.doPut( 'getStandardRemarks', params );
     }
     getStandardRemarkMemo ( qryParms ) {
@@ -1124,6 +1131,11 @@ class DataService {
         };
         return this.doPut( 'ip/getIPInspectListForPartNumber', params, true );
     }
+
+    getSpecificCriteriaList ( params ) {
+        return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
+    }
+
     getNCListForPartNumber ( partNumber ) {
         const params = {
             "partNum":            partNumber,
@@ -2572,6 +2584,10 @@ class DataService {
         return this.doPut( 'deviceApproval/saveSnsetup', params );
     }
 
+    getSnUpperLevelHistory ( params ) {
+        return this.doPut( 'deviceApproval/snUpperLevelHistory', params );
+    }
+
     // SFE services
     getSFEWorkOrderList ( params ) {
         return this.doPut( 'sf/getWorkOrderList', params );
@@ -2793,7 +2809,13 @@ class DataService {
     getTcLowerAudit ( params ) {
         return this.doPut( 'tc/getLowerAudit', params );
     }
+    getTcLowerLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snLowerLevelAuditTrail', params );
+    }
 
+    getTcUpperLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snUpperLevelAuditTrail', params );
+    }
     getConfigurationPartRev ( params ) {
         return this.doPut( 'tc/getConfigurationPartRev', params );
     }
@@ -2802,12 +2824,22 @@ class DataService {
         return this.doPut( 'tc/getTraceableBOMLower', params );
     }
 
+    checkLowerLevelRowInputs ( qryParms ) {
+        return this.doPut( 'traceableConfiguration/validateLowerLevelRowInputs ', qryParms );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
     }
+
     getOperationCodeQueryResult ( params ) {
         return this.doPut( '/getOperationCodeQueryResult', params );
+    }
+
+    // Specific Instruction
+    getSpecificInstructionQueryResult ( params ) {
+        return this.doPut( '/getspecificinstructionqueryresult', params );
     }
 
     getOperationCodeAuditTrail ( params ) {
@@ -2951,6 +2983,31 @@ class DataService {
 
     completeTraceableConfigureation ( params ) {
         return this.doPut( '/tc/complete', params );
+    }
+
+    getPreWOQueryData ( params ) {
+        return this.doPut( '/getPreWOQueryData', params );
+    }
+
+    getWOQueryResult ( params ) {
+        return this.doPut( '/getWOQueryResult', params );
+    }
+
+    getOperationToCommonCriteria ( params ) {
+        return this.doPut( '/getOperationToCommonCriteria', params );
+    }
+
+    // First Article Inspection
+    queryFai ( params ) {
+        return this.doPut( 'fai/queryFai', params );
+    }
+
+    getIpSetup () {
+        return this.doPut( 'ip/ipSetup' );
+    }
+
+    saveFirstReceipt ( params ) {
+        return this.doPut( 'fai/saveFirstReceipt', params );
     }
 
     getRoutingList( params ) {

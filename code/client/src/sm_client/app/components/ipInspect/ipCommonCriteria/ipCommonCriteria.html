@@ -1,0 +1,107 @@
+<div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <div class="white-bk">
+        <div class="row">
+            <div class="col-sm-3">
+                <label>{{vm.vari[0].COMMON_CRITERIA}}</label>
+            </div>
+            <div class="col-sm-9">
+                <div class="row pull-right">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevRecord()" ng-click="vm.firstRecord()">
+                        <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevRecord()" ng-click="vm.prevRecord()">
+                        <i class="glyphicon glyphicon-backward noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextRecord()" ng-click="vm.nextRecord()">
+                        <i class="glyphicon glyphicon-forward noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextRecord()" ng-click="vm.lastRecord()">
+                        <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditRecord()" ng-click="vm.createRecord()">
+                        <i class="glyphicon glyphicon-plus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.canEditRecord()" ng-click="vm.deleteRecord()">
+                        <i class="glyphicon glyphicon-minus noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveRecordChanges()">
+                        <i class="glyphicon glyphicon-ok noMargin"></i>
+                    </button>
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelRecordChanges()">
+                        <i class="glyphicon glyphicon-remove noMargin"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-9">
+                <div class="row">
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.currentCommonCriteria.critCode" />
+                    </div>
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.currentCommonCriterion.critStatus" ng-readonly="true" />
+                    </div>
+                    <div class="col-sm-4 form-group has-feedback">
+                        <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.domain.currentCommonCriterion.businessUnit" ng-readonly="true" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div>
+<div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="ipTypes" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <a id="iptype" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriteriaquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].QUERY}}
+                    </a>
+            </li>
+            <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriterialist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].LIST}}
+                    </a>
+            </li>
+            <li id="ipIdentification" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <a id="ipIdent" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriteriacommoncriteria"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].COMMON_CRITERIA}}
+                    </a>
+            </li>
+            <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <a id="ipInspect" ng-attr-title="{{vm.vari[0].REVIEWER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriteriareviewapproval"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].REVIEW_APPROVAL}}
+                    </a>
+            </li>
+            <li id="ipResult" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <a id="ipRes" ng-attr-title="{{vm.vari[0].RESULT}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriteriacriteriausage"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].CRITERIA_USAGE}}
+                    </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<ui-view></ui-view>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

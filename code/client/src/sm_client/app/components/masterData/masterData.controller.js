@@ -10,7 +10,7 @@ class MasterDataController extends ComponentController {
         super( name, dataService, $state, $q, $scope );
         this.domain = masterdatadomain;
         this.Scope = $scope.vm;
-        // this.$stateParams = $stateParams;
+        this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.masterDataService = masterdataservice;
@@ -22,6 +22,10 @@ class MasterDataController extends ComponentController {
 
     }
 
+    workOrderScreen () {
+        this.$state.go("app.masterdata.mdworkorder.woquery");
+    }
 }
+
 
 export default MasterDataController;

@@ -1,0 +1,61 @@
+<div class="row">
+    <h4 class="header-contents" style="margin: 0px;">
+        <div class="hidden-xs" style="display: inline-block;">
+            <span><i class="glyphicon glyphicon-remove-circle"></i></span>
+        </div>
+        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}}">{{vm.vari[0].INSPECTION_SEQUENCE_NUMBER}} : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
+
+        <div class="pull-right">
+            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevFai()" ng-click="vm.firstFai()">
+                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrevFai()" ng-click="vm.prevFai()">
+                <i class="glyphicon glyphicon-backward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNextFai()" ng-click="vm.nextFai()">
+                <i class="glyphicon glyphicon-forward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextFai()" ng-click="vm.lastFai()">
+                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canCreateFai()" ng-click="vm.createFaiButton()">
+                <i class="glyphicon glyphicon-plus noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.canDeleteFai()" ng-click="vm.deleteFaiButton()">
+                <i class="glyphicon glyphicon-minus noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveFai()" ng-click="vm.saveFaiChanges()">
+                <i class="glyphicon glyphicon-ok noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canCancelFai()" ng-click="vm.cancelFaiChanges()">
+                <i class="glyphicon glyphicon-remove noMargin"></i>
+            </button>
+        </div>
+    </h4>
+</div>
+
+<div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="faiQueryTab" role="presentation" ui-sref-active="active">
+                <a id="faiquery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.fai.faiquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].QUERY}}
+                    </a>
+            </li>
+            <li id="faiListing" role="presentation" ui-sref-active="active">
+                <a id="failist" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.fai.failist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].LIST}}
+                    </a>
+            </li>
+            <li id="faiInspection" role="presentation" ui-sref-active="active">
+                <a id="faiinspect" ng-attr-title="{{vm.vari[0].FAI_INSPECT}}" class="inner_tab wrap-lablel" ui-sref="app.fai.faiinspect"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].FAI_INSPECT}}
+                    </a>
+            </li>
+        </ul>
+    </div>
+    <ui-view></ui-view>
+</div>

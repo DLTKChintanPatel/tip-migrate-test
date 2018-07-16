@@ -55,6 +55,9 @@ class CustomerFindFormController {
                 if ( !this.customerListGridData || !( this.customerListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
                 }
+                else if(this.customerListGridData.length > 0){
+                    this.isOKDisabled = false;
+                }
             }
         } );
     }

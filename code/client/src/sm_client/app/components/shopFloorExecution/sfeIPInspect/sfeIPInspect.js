@@ -24,6 +24,7 @@ import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
 import sfeIpInspectIdent from './sfeIpInspectIdent/sfeIpInspectIdent';
 import sfeIpInspectInspect from './sfeIpInspectInspect/sfeIpInspectInspect';
 import sfeIpInspectResult from './sfeIpInspectResult/sfeIpInspectResult';
+import sfeIpCommonCriteria from './sfeIpCommonCriteria/sfeIpCommonCriteria';
 
 import ipInspectDomain from '../../ipInspect/ipInspect.domain';
 import ipInspectService from '../../ipInspect/ipInspect.svc';
@@ -54,7 +55,8 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,
     sfeIpInspectIdent.name,
-    sfeIpInspectList.name
+    sfeIpInspectList.name,
+    sfeIpCommonCriteria.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

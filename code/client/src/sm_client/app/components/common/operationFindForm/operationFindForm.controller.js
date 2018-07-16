@@ -65,10 +65,10 @@ class OperationFindFormController extends ComponentController {
             "operationCode":          this.findForm.operationCode,
             "operationDesc":          this.findForm.operationDesc,
             "launchExternalType":     this.findForm.launchExternalType,
-            "reworkStep":             this.findForm.reworkStep == true ? 'T' : (this.findForm.reworkStep == false ? 'F' : this.findForm.reworkStep),
-            "opControlInspection":    this.findForm.opControlInspection == true ? 'T' : (this.findForm.opControlInspection == false ? 'F' : this.findForm.opControlInspection),
-            "opControlManufacturing": this.findForm.opControlManufacturing == true ? 'T' : (this.findForm.opControlManufacturing == false ? 'F' : this.findForm.opControlManufacturing),
-            "opControlOsp":           this.findForm.opControlOsp == true ? 'T' : (this.findForm.opControlOsp == false ? 'F' : this.findForm.opControlOsp),
+            "reworkStep":             this.findForm.reworkStep == true ? 'T' : ( this.findForm.reworkStep == false ? 'F' : this.findForm.reworkStep ),
+            "opControlInspection":    this.findForm.opControlInspection == true ? 'T' : ( this.findForm.opControlInspection == false ? 'F' : this.findForm.opControlInspection ),
+            "opControlManufacturing": this.findForm.opControlManufacturing == true ? 'T' : ( this.findForm.opControlManufacturing == false ? 'F' : this.findForm.opControlManufacturing ),
+            "opControlOsp":           this.findForm.opControlOsp == true ? 'T' : ( this.findForm.opControlOsp == false ? 'F' : this.findForm.opControlOsp ),
             "appliesTo":              lookupParams.appliesTo,
             "useFactoryToOperation":  ( lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T" ) ? "T" : "F",
             "factory":                ( lookupParams.factory ) ? lookupParams.factory : "",
@@ -188,14 +188,14 @@ class OperationFindFormController extends ComponentController {
         $log.info( "clickOperationOkFunction" );
         let dataGrid = getGridInstance( this.operationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        angular.element('#OperationFind').modal('hide');
+        angular.element( '#OperationFind' ).modal( 'hide' );
         if ( selectedRows && selectedRows.length > 0 ) {
             parentScope.selectOperationFind( selectedRows[0] );
         }
     }
 
     operationGridClickCancel () {
-        angular.element('#OperationFind').modal('hide');
+        angular.element( '#OperationFind' ).modal( 'hide' );
         this.clearFields();
     }
 
@@ -215,7 +215,7 @@ export function openOperationFindForm ( pageScope, params ) {
     // ffo.lang = parentScope.vari[0];
     // ffo.setup();
     // ffo.appliesTo = applyModules;
-    angular.element('#OperationFind').modal('show');
+    angular.element( '#OperationFind' ).modal( 'show' );
     angular.element( '#ffoQueryTab' ).trigger( 'click' );
 }
 

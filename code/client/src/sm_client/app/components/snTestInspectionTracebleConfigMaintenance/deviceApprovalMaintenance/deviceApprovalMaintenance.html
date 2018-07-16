@@ -52,7 +52,7 @@
                             <label>{{vm.vari[0].PREVENT_DEVICE_APPROVAL_FOR_INCOMPLETE_WO_ROUTING_INSPECTION_OPERATIONS}} <input type="checkbox" ng-model="vm.snSetupObj.prvntDevApprIncompWoRoute" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
                         </div>
                         <div class="equal-margin">
-                            <label>{{vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}} <input type="checkbox" ng-model="vm.snSetupObj.useAltOpDeviceApproval" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
+                            <label>{{vm.vari[0].USE_ROUTING_ALTERNATE_OPERATION_INDICATOR_DURING_DEVICE_APPROVAL}} <input type="checkbox" ng-model="vm.snSetupObj.useAltOpDeviceApproval" ng-disabled="vm.screenIsViewOnly || vm.snSetupObj.prvntDevApprIncompWoRoute == 'F'" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/> </label>
                         </div>
                     </div>
                     <!-- <div class="equal-margin">
