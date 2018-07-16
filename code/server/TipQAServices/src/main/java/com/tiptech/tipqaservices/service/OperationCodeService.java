@@ -1,7 +1,9 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -9,7 +11,9 @@ import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
@@ -25,6 +29,7 @@ import com.tiptech.tipqaservices.dto.SaveOperationCodeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import static java.util.Objects.isNull;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
@@ -38,6 +43,9 @@ public class OperationCodeService {
     
     @Autowired
     private OperationDAO operationDAO;
+    
+    @Autowired
+    private CriteriaDAO criteriaDAO;
     
     @Autowired
     private DateUtils dateUtils;
@@ -63,7 +71,12 @@ public class OperationCodeService {
     
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request){
         OperationCodeQueryResponseDTO response = null;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<String>();
+        if(request.getAllowQueryLbuCodeMaint() != null){
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
         response = operationDAO.getOperationCodeQueryResult(request, businessUnits);
         return response;
     }
@@ -335,4 +348,15 @@ public class OperationCodeService {
         return response;
     }
     
+    public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(OperationCodeRequestDTO request){
+        List<String> businessUnits = new ArrayList<String>();
+        if(request.getAllowQueryLbuCodeMaint() != null){
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        }else{
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        OperationCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getOperationToCommonCriteriaList(request.getOperation(), businessUnits);
+        
+        return response;
+    }
 }

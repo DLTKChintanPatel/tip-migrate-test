@@ -189,9 +189,6 @@ public class GWarehouse  implements java.io.Serializable {
         this.locationDit = locationDit;
     }
 
-
-
-
 }
 
 

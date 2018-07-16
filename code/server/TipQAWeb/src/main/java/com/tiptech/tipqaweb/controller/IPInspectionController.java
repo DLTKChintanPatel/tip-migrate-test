@@ -4,10 +4,13 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FaiDTO;
+import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
@@ -26,6 +29,10 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
+import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
+import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.IpSetupDTO;
+import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
 import com.tiptech.tipqaservices.service.InspectionService;
 import org.apache.logging.log4j.Logger;
@@ -67,6 +74,20 @@ public class IPInspectionController {
 
     @Autowired
     private UserService userService;
+    
+    @RequestMapping(value = "ip/ipSetup", method = RequestMethod.PUT)
+    public IpSetupDTO getIpSetup() {
+        IpSetupDTO response = null;
+        try {
+            response = inspectionService.getIpSetup();
+        } catch (Throwable th) {
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IpSetupDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "ip/inspectDetail", method = RequestMethod.PUT)
     public IPInspectionResponseDTO getIPInspectDetail(@RequestBody IPInspectDetailRequestDTO req) {
@@ -79,6 +100,23 @@ public class IPInspectionController {
             System.out.println(req.toString());
             logger.error("Exception Occured : " + th.getMessage(), th);
             response = new IPInspectionResponseDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/setup", method = RequestMethod.PUT)
+    public IPSetupResponseDTO getIPSetup(@RequestBody IPSetupRequestDTO req) {
+        IPSetupResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIPSetup(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IPSetupResponseDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -439,5 +477,52 @@ public class IPInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ipMaintenance/getIpSpecificCrit", method = RequestMethod.PUT)
+    public IpSpecificCriteriaResponseDTO getAutoFillingInspectionProcessCodes(@RequestBody IpSpecificCriteriaRequestDTO request){
+        IpSpecificCriteriaResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = inspectionService.getIpSpecificCriteriaQueryResult(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpSpecificCriteriaResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
+    @RequestMapping(value = "fai/queryFai", method = RequestMethod.PUT)
+    public FaiListDTO queryFai ( @RequestBody FaiDTO req ) {
+        FaiListDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = inspectionService.queryFai(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FaiListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "fai/saveFirstReceipt", method = RequestMethod.PUT)
+    public FaiDTO saveFirstReceipt( @RequestBody FaiDTO req ) {
+        FaiDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = inspectionService.saveFirstReceipt(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FaiDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

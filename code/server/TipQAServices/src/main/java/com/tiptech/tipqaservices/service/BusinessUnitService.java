@@ -7,10 +7,11 @@
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
-import com.tiptech.tipqaservices.service.ConfigurationService;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.apache.maven.shared.utils.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -55,6 +56,7 @@ public class BusinessUnitService {
         }
         return stringList;
     }
+    
     /* If current BU is MBU and Security Group Param "Allow user to Query Local Business Unit data from the Master Business Unit" being enabled then return MBU as well as all CBU or only MBU. If current BU is CBU then return CBU and its MBU*/
     public List<String> getChildrenOrParentBusinessUnits(String businessUnit) {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
@@ -79,6 +81,32 @@ public class BusinessUnitService {
             businessUnitList.add(gBusinessUnit.getBusinessUnit());
         }
         return businessUnitList;
+    }
+    
+    // returns list with this businessunit and parent if it has one or
+    // if master bu, then children that the user has.
+    public List<String> getExtendedBusinessUnitList( String businessUnit ) {
+        List<String> buList = new ArrayList<>();
+        buList.add( businessUnit );
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit);
+        if ( StringUtils.isNotEmpty( gBusinessUnit.getParentBu() ) ) {
+            buList.add( gBusinessUnit.getParentBu() );
+        } else {
+            Set<String> childBus = new HashSet<>();
+            String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+            if ( "T".equals(allowQueryLbuCodeMaint ) ) {
+                List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren( businessUnit );
+                for (GBusinessUnit bu : childBusinessUnits) {
+                    childBus.add(bu.getBusinessUnit());
+                }
+                // get ac_ids_bum list
+                Set<String> allowed = businessUnitDao.getUserAllowedBU( userInfo.getLoginId() );
+                // intersect
+                childBus.retainAll( allowed );
+                buList.addAll( childBus );
+            }
+        }
+        return buList;
     }
     
     public List<String> getAmListOfCBUAndMBU(){

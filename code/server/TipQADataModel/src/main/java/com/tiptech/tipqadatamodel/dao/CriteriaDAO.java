@@ -18,6 +18,8 @@ import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.facade.CriteriaIntfc;
 import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -791,6 +793,49 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         List<IpCommCrit> response = cr.list();
+        return response;
+    }
+    
+    public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(String operationCode, List<String> businessUnits){
+        StringBuilder sb = new StringBuilder();    
+        sb.append("SELECT IP_OPERATION_TO_CRIT.CRIT_CODE \n");
+        sb.append(",ICC.CRIT_DESC \n");
+        sb.append(",IP_OPERATION_TO_CRIT.CRIT_CODE_ORDER \n");
+        sb.append(",IP_OPERATION_TO_CRIT_EXT.REVISED_BY");
+        sb.append(",IP_OPERATION_TO_CRIT_EXT.DATE_REVISED");
+        sb.append(",ICC.BUSINESS_UNIT AS ORIGINATED_BUSINESS_UNIT");
+        sb.append(",IP_OPERATION_TO_CRIT.BUSINESS_UNIT \n");
+        sb.append(",IP_OPERATION_TO_CRIT.WAREHOUSE \n");
+        sb.append("FROM IP_OPERATION_TO_CRIT \n");
+        sb.append("LEFT JOIN IP_COMM_CRIT ICC \n");
+        sb.append("ON IP_OPERATION_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
+        sb.append("LEFT JOIN IP_OPERATION_TO_CRIT_EXT \n");
+        sb.append("ON IP_OPERATION_TO_CRIT_EXT.IP_OPERATION_TO_CRIT_PK = IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
+        sb.append("WHERE IP_OPERATION_TO_CRIT.OPERATION_CODE = :operationCode \n");
+        sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
+        sb.append("AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM IP_COMM_CRIT CRT WHERE CRT.CRIT_CODE = ICC.CRIT_CODE)");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("businessUnits", businessUnits);
+
+        List<Object[]> qlist = query.list();
+        OperationCodeToCommonCriteriaResponseListDTO response = new OperationCodeToCommonCriteriaResponseListDTO();
+        List<OperationCodeToCommonCriteriaResponseDTO> criteriaList = new ArrayList<OperationCodeToCommonCriteriaResponseDTO>();
+        for ( Object item[] : qlist ){
+            OperationCodeToCommonCriteriaResponseDTO opCodeComCrit = new OperationCodeToCommonCriteriaResponseDTO();
+            opCodeComCrit.setCriteriaCode( (String) item[0] );
+            opCodeComCrit.setDescription( (String) item[1] );
+            opCodeComCrit.setCritCodeOrder( item[2] != null ? ((BigDecimal) item[2]).longValue() : null);
+            opCodeComCrit.setRevisedBy((String) item[3]);
+            opCodeComCrit.setDateRevised( (item[4] != null) ? (Date)item[4] : null);
+            opCodeComCrit.setOriginatingBusinessUnit( (String) item[5] );
+            opCodeComCrit.setBusinessUnit( (String) item[6] );
+                        
+            criteriaList.add(opCodeComCrit);
+        }
+        response.setCriteriaList(criteriaList);
         return response;
     }
 }

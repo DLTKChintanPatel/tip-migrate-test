@@ -1,8 +1,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import java.util.Date;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,5 +27,29 @@ public class SnSetupDAO extends BaseDAO{
         query.addEntity(SnSetup.class);
         query.setParameter("BUSINESS_UNIT", businessUnit);
         return (SnSetup) query.uniqueResult();
+    }
+    
+    public void saveSnSetup(SnSetup snSetup) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        
+        try {  //This list should never be so big we need to commit in batches. 
+            Date currentDate = dateUtils.getCurrentDBDate();
+            snSetup.setRevisionDate(currentDate);
+            snSetup.setSnsetupSn(snSetup.getSnsetupSn() + 1);
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.save( snSetup );
+            tx.commit();
+//                session.flush();  //Hibernate doesn't connect to the pk generator so a flush after each save is needed.
+            session.clear();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

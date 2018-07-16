@@ -39,8 +39,12 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesRequestDT
 import com.tiptech.tipqaservices.dto.TraceableConfigurationApplyChangesResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationLotHeatCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRepsonseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationLowerLevelAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelResponseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRepsonseDTO;
+import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
@@ -57,7 +61,9 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
@@ -81,22 +87,54 @@ public class TraceableConfigurationController {
 
     @Autowired
     DeviceApprovalService deviceApprovalService;
-    
+
     @Autowired
     ValidationService validationService;
 
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private ServletContext context;
-    
+
     @Autowired
     private RecordLockingService recordLockingService;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
+    @RequestMapping(value = "/traceableConfiguration/snLowerLevelAuditTrail", method = RequestMethod.PUT)
+    public TraceableConfigurationLowerLevelAuditTrailRepsonseDTO getTraceableConfigurationLowerLevelAuditTrail(@RequestBody TraceableConfigurationLowerLevelAuditTrailRequestDTO request) throws Exception {
+        TraceableConfigurationLowerLevelAuditTrailRepsonseDTO response = null;
+
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableConfigurationLowerLevelAuditTrail(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TraceableConfigurationLowerLevelAuditTrailRepsonseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/traceableConfiguration/snUpperLevelAuditTrail", method = RequestMethod.PUT)
+    public TraceableConfigurationUpperLevelAuditTrailRepsonseDTO getTraceableConfigurationUpperLevelAuditTrail(@RequestBody TraceableConfigurationUpperLevelAuditTrailRequestDTO request) throws Exception {
+        TraceableConfigurationUpperLevelAuditTrailRepsonseDTO response = null;
+
+        try {
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableConfigurationUpperLevelAuditTrail(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TraceableConfigurationUpperLevelAuditTrailRepsonseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/getTraceableConfigurationList", method = RequestMethod.PUT)
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(@RequestBody TraceableConfigurationListRequestDTO request) throws Exception {
         TraceableConfigurationListResponseDTO response = null;
@@ -156,7 +194,7 @@ public class TraceableConfigurationController {
         }
         return traceableConfigurationGetResponseDTO;
     }
-    
+
     @RequestMapping(value = "/traceableConfiguration/getPickListValues", method = RequestMethod.PUT)
     public TraceableConfigurationPickListResponseDTO getPickListValues(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         TraceableConfigurationPickListResponseDTO responseDTO = null;
@@ -172,19 +210,18 @@ public class TraceableConfigurationController {
         }
         return responseDTO;
     }
-    
+
     @RequestMapping(value = "/traceableConfiguration/validateLowerLevelRowInputs", method = RequestMethod.PUT)
     public LowerLevelRowValidationResponseDTO validateLowerLevelRowInputs(@RequestBody TraceableConfigurationPickListRequestDTO requestDTO) throws Exception {
         LowerLevelRowValidationResponseDTO responseDTO = null;
         try {
+
             if (requestDTO != null && requestDTO.validate()) {
+                Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
+                Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
+                Map<Integer, String> notValidSnPnCombination = new HashMap<>();
                 responseDTO = validationService.validateLowerLevelRowInputs(
-                        requestDTO.getPartNumber(),
-                        requestDTO.getSerialNumber(),
-                        requestDTO.getLotCode(),
-                        requestDTO.getBusinessUnit(),
-                        requestDTO.getMasterBusinessUnit(),
-                        requestDTO.isValidateLotCode());
+                        requestDTO, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -208,7 +245,7 @@ public class TraceableConfigurationController {
         }
         return responseDTO;
     }
-    
+
     //Check part numbers and duplicate SN/PN for groups of lower levels.
     @RequestMapping(value = "/traceableConfiguration/validateLowerLevel", method = RequestMethod.PUT)
     public ValidateLowerLevelResponseDTO validateLowerLevel(@RequestBody ValidateLowerLevelRequestDTO requestDTO) throws Exception {
@@ -218,21 +255,41 @@ public class TraceableConfigurationController {
                 responseDTO = new ValidateLowerLevelResponseDTO();
                 responseDTO.setLlCheckRows(new ArrayList());
                 boolean done = false;
+                Map<String, List<Integer>> invalidFieldResultMap = new HashMap<>();
+                Map<String, List<Integer>> notFoundFieldResultMap = new HashMap<>();
+                Map<Integer, String> notValidSnPnCombination = new HashMap<>();
 
                 for (int i = 0; i < requestDTO.getLowerConfigurationList().size() && !done; i++) {
                     LowerConfigurationDTO lowerRec = requestDTO.getLowerConfigurationList().get(i);
+                    TraceableConfigurationPickListRequestDTO lowerLevelInputsCheckRequest = new TraceableConfigurationPickListRequestDTO();
+                    lowerLevelInputsCheckRequest.setBusinessUnit(requestDTO.getBusinessUnit());
+                    lowerLevelInputsCheckRequest.setWorkOrder(lowerRec.getWorkOrder());
+                    lowerLevelInputsCheckRequest.setPartNumber(lowerRec.getLlPartNumber());
+                    lowerLevelInputsCheckRequest.setSerialNumber(lowerRec.getLlSerialNumber());
+                    lowerLevelInputsCheckRequest.setLotCode(lowerRec.getLotCode());
+                    lowerLevelInputsCheckRequest.setDateCode(lowerRec.getDateCode());
+                    lowerLevelInputsCheckRequest.setTraceCode(lowerRec.getTraceCode());
+                    lowerLevelInputsCheckRequest.setHeatCode(lowerRec.getHeatCode());
+                    lowerLevelInputsCheckRequest.setComponentBomConfigID(lowerRec.getLlComponentBomConfigId());
+                    lowerLevelInputsCheckRequest.setValidateLotCode(lowerRec.isValidateLotCode());
+                    lowerLevelInputsCheckRequest.setValidateDateCode(lowerRec.isValidateDateCode());
+                    lowerLevelInputsCheckRequest.setValidateTraceCode(lowerRec.isValidateTraceCode());
+                    lowerLevelInputsCheckRequest.setValidateHeatCode(lowerRec.isValidateHeatCode());
+                    lowerLevelInputsCheckRequest.setValidateReceiverNumber(lowerRec.isValidateReceiverNumber());
+//                    lowerLevelInputsCheckRequest.setValidateSerialNumber(lowerRec.isValidateSerialNumber());
+                    lowerLevelInputsCheckRequest.setId(lowerRec.getId());
+                    lowerLevelInputsCheckRequest.setMasterBusinessUnit(userInfo.getMasterBusinessUnit());
 
-                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
-                        //Part Number validation.
-                        LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(
-                                lowerRec.getLlPartNumber(), lowerRec.getLlSerialNumber(), lowerRec.getLotCode(), requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit(), lowerRec.isValidateLotCode());
-
-                        done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
-                        if (done) {
-                            responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
-                            responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
-                        }
+//                    if (lowerRec.isIsInserted() || "0".equals(lowerRec.getLlComponentBomConfigId())) {
+                    //Part Number validation.
+                    LowerLevelRowValidationResponseDTO llRowInputValidateResponse = validationService.validateLowerLevelRowInputs(lowerLevelInputsCheckRequest, invalidFieldResultMap, notFoundFieldResultMap, notValidSnPnCombination);
+                    llRowInputValidateResponse.setId(lowerLevelInputsCheckRequest.getId());
+                    done = !llRowInputValidateResponse.isIsValid();  //Stop checking if the part is not valid. 
+                    if (done) {
+                        responseDTO.setLowerLevelRowValidationResponseDTO(llRowInputValidateResponse);
+                        responseDTO.setLlPartNumber(lowerRec.getLlPartNumber());
                     }
+//                    }
                     if (!done && !StringUtils.isEmpty(lowerRec.getLlSerialNumber())) {
                         ValidateLowerLevelResponseDTO.LlCheckRows llCheckRow = new ValidateLowerLevelResponseDTO.LlCheckRows();
                         llCheckRow.setLowerConfigurationRecord(lowerRec);
@@ -248,22 +305,22 @@ public class TraceableConfigurationController {
                         llCheckRow.setUlLlDupCheckResponseDTO(dupCheckResponse);
                         responseDTO.getLlCheckRows().add(llCheckRow);
                     }
-                    if (!done) {
-                        ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
-                        if (!serialNumberValidationResult.isIsSuccessful()) {
-                            done = true;
-                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                            responseDTO.setMessage(serialNumberValidationResult.getMessage());
-                        }
-                    }
-                    if (!done) {
-                        List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
-                        if (results.size() > 0) {
-                            done = true;
-                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                            responseDTO.setMessage(results.toString());
-                        }
-                    }
+//                    if (!done) {
+//                        ResultAndMessage serialNumberValidationResult = validationService.validateLLSerialNumber(lowerRec, requestDTO.getBusinessUnit(), requestDTO.getMasterBusinessUnit());
+//                        if (!serialNumberValidationResult.isIsSuccessful()) {
+//                            done = true;
+//                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                            responseDTO.setMessage(serialNumberValidationResult.getMessage());
+//                        }
+//                    }
+//                    if (!done) {
+//                        List<String> results = traceableConfigurationListService.getCheckNonconform(requestDTO, lowerRec);
+//                        if (results.size() > 0) {
+//                            done = true;
+//                            responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+//                            responseDTO.setMessage(results.toString());
+//                        }
+//                    }
                 }
             }
         } catch (Exception e) {
@@ -304,7 +361,7 @@ public class TraceableConfigurationController {
         }
         return responseDTO;
     }
-    
+
     @RequestMapping(value = "/traceableConfiguration/updateLowerLevel", method = RequestMethod.PUT)
     public TraceableConfigurationUpdateLowerLevelResponseDTO updateLowerLevel(@RequestBody TraceableConfigurationUpdateLowerLevelRequestDTO requestDTO) throws Exception {
         TraceableConfigurationUpdateLowerLevelResponseDTO responseDTO = null;
@@ -319,9 +376,9 @@ public class TraceableConfigurationController {
         }
         return responseDTO;
     }
-    
+
     @RequestMapping(value = "/traceableConfiguration/cleanup", method = RequestMethod.PUT)
-    public TraceableConfigurationApplyChangesResponseDTO configurationCleanup(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO, HttpServletRequest request){
+    public TraceableConfigurationApplyChangesResponseDTO configurationCleanup(@RequestBody TraceableConfigurationApplyChangesRequestDTO requestDTO, HttpServletRequest request) {
         TraceableConfigurationApplyChangesResponseDTO responseDTO = null;
         try {
             if (requestDTO != null && requestDTO.validate()) {
@@ -358,8 +415,8 @@ public class TraceableConfigurationController {
             responseDTO.setMessage(th.getMessage());
         }
         return responseDTO;
-    }    
-    
+    }
+
     @RequestMapping(value = "/checkDeviceApproval", method = RequestMethod.PUT)
     public @ResponseBody
     DeviceApprovalResponseDTO getDeviceApproval(@RequestBody DeviceApprovalRequestDTO req) {
@@ -391,14 +448,14 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/validatePartNumber", method = RequestMethod.PUT)
     public @ResponseBody
     PartNumberValidationResponseDTO validatePartNumber(@RequestBody ValidatePNReqestDTO req) {
         PartNumberValidationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = validationService.validatePartNumber(req.getPartNumber(),userInfo.getBusinessUnit());
+                response = validationService.validatePartNumber(req.getPartNumber(), userInfo.getBusinessUnit());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -407,7 +464,7 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/tc/list", method = RequestMethod.PUT)
     public TcConfigListResponseDTO traceableConfigurationList(@RequestBody TcListRequestDTO request) throws Exception {
         TcConfigListResponseDTO response = null;
@@ -416,7 +473,6 @@ public class TraceableConfigurationController {
                 response = traceableConfigurationListService.getTcList(request);
             }
 
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcConfigListResponseDTO();
@@ -424,23 +480,22 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "tc/getLowerAudit", method = RequestMethod.PUT)
-    public TcGetResponseDTO traceableConfigurationGet( @RequestBody TcGetLowerAuditRequestDTO request ) throws Exception {
+    public TcGetResponseDTO traceableConfigurationGet(@RequestBody TcGetLowerAuditRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
         try {
-            if ( request != null && request.validate() ) {
-                response = traceableConfigurationListService.getTraceableLowerAudit( request );
+            if (request != null && request.validate()) {
+                response = traceableConfigurationListService.getTraceableLowerAudit(request);
             }
-        } catch ( Exception e ) {
-            logger.error( e.getMessage(), e );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
             response = new TcGetResponseDTO();
-            response.setMessage( e.getMessage() );
+            response.setMessage(e.getMessage());
         }
         return response;
     }
 
-    
     @RequestMapping(value = "/tc/get", method = RequestMethod.PUT)
     public TcGetResponseDTO traceableConfigurationGet(@RequestBody TcGetRequestDTO request) throws Exception {
         TcGetResponseDTO response = null;
@@ -455,7 +510,7 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/tc/filter", method = RequestMethod.PUT)
     public TcFilterResponseDTO traceableConfigurationFilter(@RequestBody TcFilterRequestDTO request) throws Exception {
         TcFilterResponseDTO response = null;
@@ -470,9 +525,8 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
-	
-	@RequestMapping(value = "/tc/getConfigurationPartRev", method = RequestMethod.PUT)
+
+    @RequestMapping(value = "/tc/getConfigurationPartRev", method = RequestMethod.PUT)
     public UpperLowerPartRevResponseDTO getConfigurationPartRev(@RequestBody UpperLowerPartRevRequestDTO request) throws Exception {
         UpperLowerPartRevResponseDTO response = null;
         try {
@@ -486,7 +540,7 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/tc/getTraceableBOMUpper", method = RequestMethod.PUT)
     public TcBOMUpperResponseDTO getTraceableBOMUpper(@RequestBody TcBOMUpperRequestDTO request) throws Exception {
         TcBOMUpperResponseDTO response = null;
@@ -517,13 +571,12 @@ public class TraceableConfigurationController {
         return response;
     }
 
-    
     @RequestMapping(value = "/tc/create", method = RequestMethod.PUT)
     public TcCreateResponseDTO traceableConfigurationCreate(@RequestBody TcCreateRequestDTO request) throws Exception {
         TcCreateResponseDTO response = null;
         try {
             //if (request != null && request.validate()) {
-                response = traceableConfigurationListService.createTraceableConfiguration(request);
+            response = traceableConfigurationListService.createTraceableConfiguration(request);
             //}
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -547,7 +600,7 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getTraceableIndenturedView", method = RequestMethod.PUT)
     public TraceableIndenturedViewResponseDTO getTraceableIndenturedView(@RequestBody TraceableIndenturedViewRequestDTO req) throws Exception {
         TraceableIndenturedViewResponseDTO response = null;
@@ -556,7 +609,6 @@ public class TraceableConfigurationController {
                 response = traceableConfigurationListService.getTraceableIndenturedView(req);
             }
 
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TraceableIndenturedViewResponseDTO();
@@ -564,7 +616,7 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getTraceableIndenturedLists", method = RequestMethod.PUT)
     public TraceableIndenturedListsResponseDTO getTraceableIndenturedLists(@RequestBody TraceableIndenturedListsRequestDTO req) throws Exception {
         TraceableIndenturedListsResponseDTO response = null;
@@ -573,7 +625,6 @@ public class TraceableConfigurationController {
                 response = traceableConfigurationListService.getTraceableIndenturedLists(req);
             }
 
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TraceableIndenturedListsResponseDTO();
@@ -581,7 +632,7 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/tc/checkUlValidation", method = RequestMethod.PUT)
     public TcCheckUlValidationResponseDTO checkUlValidation(@RequestBody TcCheckUlValidationRequestDTO req) throws Exception {
         TcCheckUlValidationResponseDTO response = null;
@@ -590,7 +641,6 @@ public class TraceableConfigurationController {
                 response = traceableConfigurationListService.checkUlValidation(req);
             }
 
-
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new TcCheckUlValidationResponseDTO();
@@ -598,7 +648,7 @@ public class TraceableConfigurationController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/tc/complete", method = RequestMethod.PUT)
     public TcGetResponseDTO traceableConfigurationComplete(@RequestBody traceableConfigurationCompleteRequestDTO req) throws Exception {
         TcGetResponseDTO response = null;
@@ -606,7 +656,6 @@ public class TraceableConfigurationController {
             if (req != null && req.validate()) {
                 response = traceableConfigurationListService.traceableConfigurationComplete(req);
             }
-
 
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
