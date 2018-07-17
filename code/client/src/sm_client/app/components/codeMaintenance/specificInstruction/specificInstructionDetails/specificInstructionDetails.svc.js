@@ -14,6 +14,10 @@ class SpecificInstructionDetailsService {
         return this.dataService.saveOrUpdateSpecificInstructionData(params).then(result => result.data);
     }
 
+    getSnSetup () {
+        return this.dataService.getSnSetup().then( result => result.data );
+    }
+
     static factory(dataService) {
         return new SpecificInstructionDetailsService(dataService);
     }

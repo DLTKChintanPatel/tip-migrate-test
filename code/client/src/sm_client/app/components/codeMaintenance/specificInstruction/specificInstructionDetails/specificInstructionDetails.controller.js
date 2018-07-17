@@ -12,6 +12,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.dataService = dataService;
         this.initAttachmentBars();
         this.initializeVariables();
+        this.getSnSetUp ();
         let self = this;
         $scope.$on( 'SAVE_DATA', function (event,arg) {
             self.saveData();
@@ -166,8 +167,18 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         }
     }
 
-    warningModalClickOk() {
+    getSnSetUp () {
+        this.specificInstructionDetailsService.getSnSetup().then( data =>{
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                angular.element( "#specificInstructionDetailsWarningModal" ).modal( 'show' );
+            } else {
+                this.domain.snSetupObj = data.snSetup;
+            }
+        } );
+    }
 
+    warningModalClickOk() {
     }
 }
 

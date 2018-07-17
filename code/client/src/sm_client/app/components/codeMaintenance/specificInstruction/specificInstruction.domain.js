@@ -18,6 +18,7 @@ class SpecificInstructionDomain {
         this.isDataModified = false;
         this.deleteDisable = true;
         this.isCreatingNewSpecificInstruction = false;
+        this.snSetupObj = {};
     }
 
     clearDomain() {
