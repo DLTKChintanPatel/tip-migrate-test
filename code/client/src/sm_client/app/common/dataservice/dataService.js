@@ -3018,6 +3018,10 @@ class DataService {
         return this.doPut( 'fai/saveFirstReceipt', params );
     }
 
+    deleteFirstReceipt ( params ) {
+        return this.doPut( 'fai/deleteFirstReceipt', params );
+    }
+
     getRoutingList( params ) {
         return this.doPut('getRoutingList', params );
     }
