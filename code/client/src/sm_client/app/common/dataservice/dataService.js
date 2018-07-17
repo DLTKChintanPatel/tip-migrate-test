@@ -2859,7 +2859,7 @@ class DataService {
     }
 
     saveOrUpdateSpecificInstructionData(params) {
-        return this.doPut('saveOrUpdateSpecificInstructionData', params);
+        return this.doPut('saveorupdatespecificinstructiondata', params);
     }
 
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting ( params ) {
