@@ -18,7 +18,7 @@ class WOQueryController extends MasterDataController {
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
-        this.domain.clear();
+        this.domain = mdworkorderdomain;
         this.woQueryService = woQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.initMiscProperties();
@@ -50,8 +50,21 @@ class WOQueryController extends MasterDataController {
     }
 
     loadPreQueryData() {
-        this.workOrderStatusList = ["REL Released", "WIP Work In Progress", "CLS Closed"];
-        this.dataObject.mdWOStatus = "REL Released";
+        this.workOrderStatusList = [
+            {
+                "name": "REL Released",
+                "code": "REL"
+            },
+            {
+                "name": "WIP Work In Progress",
+                "code": "WIP"
+            },
+            {
+                "name": "CLS Closed",
+                "code": "CLS"
+            }
+        ];
+        this.dataObject.mdWOStatus = this.workOrderStatusList[0].code;
         this.dataObject.mdActive = true;
         this.dataObject.mdCurrentSNAssignment = true;
         let params = {
@@ -84,6 +97,7 @@ class WOQueryController extends MasterDataController {
     }
 
     queryApply() {
+        this.domain.isWOActiveList = this.dataObject.mdActive;
         let params = this.setBaseParams();
         this.woQueryService.getWOQueryResult(params)
             .then(data => {
@@ -92,9 +106,9 @@ class WOQueryController extends MasterDataController {
                     angular.element('#warningMessWOQuery').modal('show');
                 } else {
                     this.workOrderQueryResult = data.workOrderQueryResult;
-                    this.domain.setCurrentGridResults( this.workOrderQueryResult );
-                    this.domain.setIsWoUpdating( false );
-                    this.domain.setIsWoCreating( false );
+                    this.domain.setCurrentGridResults(this.workOrderQueryResult);
+                    this.domain.setIsWoUpdating(false);
+                    this.domain.setIsWoCreating(false);
                     this.$state.go("app.masterdata.mdworkorder.wolist");
 
                 }
@@ -111,8 +125,8 @@ class WOQueryController extends MasterDataController {
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
         this.dataObject.mdPartNumber = selectedRow[0].partNumber;
         this.dataObject.mdPartRevision = selectedRow[0].partRevision;
     }
@@ -122,8 +136,8 @@ class WOQueryController extends MasterDataController {
         openContractFindForm(this);
     }
 
-    contractFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#contractQuery' ).modal( 'hide' );
+    contractFindFormGridClickOK(selectedRow) {
+        angular.element('#contractQuery').modal('hide');
         this.dataObject.mdContract = selectedRow[0].contract;
     }
 
@@ -136,8 +150,8 @@ class WOQueryController extends MasterDataController {
         openProjectFindForm(this, findFormParams);
     }
 
-    projectFindFormGridClickOK ( rowData ) {
-        angular.element( '#projectQuery' ).modal( 'hide' );
+    projectFindFormGridClickOK(rowData) {
+        angular.element('#projectQuery').modal('hide');
         this.dataObject.mdProject = rowData[0].project;
     }
 
@@ -151,23 +165,23 @@ class WOQueryController extends MasterDataController {
         openProductSubGroupFindForm(this);
     }
 
-    productSubGroupFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#productSubGroupQuery' ).modal( 'hide' );
+    productSubGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productSubGroupQuery').modal('hide');
         this.dataObject.mdProdSubGroup = selectedRow[0].productSubgroup;
     }
 
-    productGroupFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#productGroupQuery' ).modal( 'hide' );
+    productGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productGroupQuery').modal('hide');
         dataObject.mdProductGroup = selectedRow[0].productGroup;
     }
 
-    openCustomerFindForm () {
-        angular.element( '#customerQuery' ).modal( 'show' );
-        openCustomerFindForm( this );
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
     }
 
-    customerFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#customerQuery' ).modal( 'hide' );
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
         this.dataObject.mdCustomerNumber = selectedRow[0].customer;
     }
 
@@ -176,7 +190,7 @@ class WOQueryController extends MasterDataController {
         openRouteCodeFindForm(this);
     }
 
-    routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
         this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
     }
 
@@ -198,10 +212,11 @@ class WOQueryController extends MasterDataController {
         angular.element(`#${id}`).modal('show');
     }
 
-    setBaseParams(){
-        return{
+    setBaseParams() {
+        return {
             "loginId": this.userData.loginId ? this.userData.loginId : null,
             "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
+            "rStatus": this.dataObject.mdActive ? "A" : "I",
             "workOrder": this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
             "workOrderStatus": this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : null,
             "workOrderType": this.dataObject.mdWOType ? this.dataObject.mdWOType : null,
@@ -244,7 +259,7 @@ class WOQueryController extends MasterDataController {
         }
     }
 
-    clearAllFields(){
+    clearAllFields() {
         this.dataObject.mdWorkOrder = "";
         this.dataObject.mdWOStatus = "";
         this.dataObject.mdWOType = "";

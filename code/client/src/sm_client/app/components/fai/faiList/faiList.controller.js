@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 import FaiController from '../fai.controller';
 
@@ -11,6 +11,7 @@ class FaiListController extends FaiController {
 
         this.faiListSvc = faiListService;
         this.gridContainer = this.enums.FAI_LIST_GRID_CONTAINER;
+        this.faiListGridName = this.enums.FAI_LIST_GRID_GENERIC_NAME;
 
         this.domain.mapSource = new DevExpress.data.DataSource( {
             "store":    this.domain.faiListData,
@@ -109,10 +110,12 @@ class FaiListController extends FaiController {
             if ( e.key ) {
                 self.domain.selectedRow = e.key;
                 self.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
-                this.domain.setCurrentRecordFromSelected();
+                this.setCurrentRecordFromSelected();
                 this.$state.go( 'app.fai.faiinspect' );
             }
         };
+        gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.faiListGridName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gridContainer, this.faiListGridName, this.gridConfigList, this.vari[0] );
 
         return gridConfig;
     }

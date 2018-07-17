@@ -3000,6 +3000,10 @@ class DataService {
     getWOQueryResult ( params ) {
         return this.doPut( '/getWOQueryResult', params );
     }
+    
+    saveOrUpdateWorkOrderData ( params ) {
+        return this.doPut( 'saveOrUpdateWorkOrderData', params );
+    }
 
     getOperationToCommonCriteria ( params ) {
         return this.doPut( '/getOperationToCommonCriteria', params );
@@ -3016,6 +3020,10 @@ class DataService {
 
     saveFirstReceipt ( params ) {
         return this.doPut( 'fai/saveFirstReceipt', params );
+    }
+
+    deleteFirstReceipt ( params ) {
+        return this.doPut( 'fai/deleteFirstReceipt', params );
     }
 
     getRoutingList( params ) {

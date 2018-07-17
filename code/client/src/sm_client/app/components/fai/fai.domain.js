@@ -11,12 +11,12 @@ class FaiDomain {
         this.selectedRow = null;
         this.gridResults = [];
         this.currentRecord = {};
-        this.currentModifed = false;
+        this.currentModified = false;
         this.mapSource;
 
         this.userCanEdit = false;
         this.userViewOnly = true;
-        this.recAreActive = false;
+        this.recAreActive = true;
         this.isNewRecord = false;
 
         this.ipTypes = [];
@@ -34,7 +34,7 @@ class FaiDomain {
     }
 
     getUserCanEdit () {
-        return this.userCanEdit && ( this.recAreActive || this.isNewRecord );
+        return this.userCanEdit;
     }
 
     getUserViewOnly () {
@@ -51,7 +51,7 @@ class FaiDomain {
 
     setCurrentModified () {
         $log.info( "setCurrentModified" );
-        this.currentModifed = true;
+        this.currentModified = true;
     }
 
     getCurrentModified () {
@@ -61,30 +61,6 @@ class FaiDomain {
     setCurrentRecordToNew () {
         this.currentRecord = {};
         this.isNewRecord = true;
-    }
-
-    setCurrentRecordFromSelected () {
-        this.currentRecord = angular.copy( this.selectedRow );
-        // handle dates
-        let sr = this.selectedRow;
-        let cr = this.currentRecord;
-        if ( sr.firstDate ) {
-            cr.firstDate = new Date( sr.firstDate );
-        }
-        if ( sr.dateModified ) {
-            cr.dateModified = new Date( sr.dateModified );
-        }
-        if ( sr.reviewDate ) {
-            cr.reviewDate = new Date( sr.reviewDate );
-        }
-        if ( sr.dateCompleted ) {
-            cr.dateCompleted = new Date( sr.dateCompleted );
-        }
-        if ( sr.configEffectiveDate ) {
-            cr.configEffectiveDate = new Date( sr.configEffectiveDate );
-        }
-        this.currentModifed = false;
-        this.isNewRecord = false;
     }
 
     processTypesForFAI () {

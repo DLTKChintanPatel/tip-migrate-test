@@ -12,6 +12,7 @@ class MDWorkOrderController extends MasterDataController {
         this.fromState = $stateParams.fromState;
         this.domain.clear();
         this.mdWorkOrderService = mdWorkOrderService;
+        this.userData = this.dataService.getUser().getUserData();
         this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
@@ -63,8 +64,10 @@ class MDWorkOrderController extends MasterDataController {
 
     
     selectWoGridRow ( index ) {
-        this.domain.currentWoRecordIndex = index;
-        this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.Scope, this.domain.currentWoRecordIndex );
+        if ( index > -1 ) {
+            this.domain.currentWoRecordIndex = index;
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.Scope, this.domain.currentWoRecordIndex );
+        }
     }
     isEditingRecord () {
         return ( this.domain.currentGridResults && ( this.domain.getIsWoUpdating() || this.domain.getIsWoCreating() ) );
@@ -86,6 +89,42 @@ class MDWorkOrderController extends MasterDataController {
         self.domain.setSelectedListRow = rowData;
         //self.setHeaderInfo( rowData, self );
       
+    }
+
+
+    reactiveWorkOrder(){
+        this.domain.currentSelectedOperationRecord.rstatus ="A";
+        let params ={
+            businessUnit: this.userData.businessUnit,
+            isWorkOrderDetailUpdated : true,
+            workOrderRecord: this.domain.selectedListRow,
+        }
+        this.dataService.saveOrUpdateWorkOrderData(params).then(data =>{
+            if(data.data.message == "DUPLICATE_OPERATION_CODE"){
+                // this.warningMessage = this.vari[0][data.data.message]
+                // angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else if(data.data.message ){
+                // this.warningMessage = data.data.message
+                // angular.element("#operationCodeDetailsWarningModal").modal("show")
+            }
+            else{
+                // if(this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0){
+                //     let rowIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
+                //     if(rowIndex > -1){
+                //         this.domain.operationCodeGridData.splice(rowIndex, 1)
+                //     }
+                // }
+                // if(this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0){
+                //     let rowIndex = this.domain.currentOperationCodeGridResults.indexOf(this.domain.currentSelectedOperationRecord);
+                //     if(rowIndex > -1){
+                //         this.domain.currentOperationCodeGridResults.splice(rowIndex, 1)
+                //     }
+                // }
+                // this.domain.currentSelectedOperationRecord = {}
+                // this.$state.go("app.operationcode.operationcodelist")
+            }
+        })
     }
 }
 

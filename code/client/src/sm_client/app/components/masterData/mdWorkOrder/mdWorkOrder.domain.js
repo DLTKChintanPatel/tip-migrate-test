@@ -10,6 +10,7 @@ class MdWorkOrderDomain {
         this.currentGridResults = [];
         this.selectedListRow = null;
         this.currentWoRecordIndex = 0;
+        this.isWOActiveList = true;
         this.memoMap = new Map();
        
     }
