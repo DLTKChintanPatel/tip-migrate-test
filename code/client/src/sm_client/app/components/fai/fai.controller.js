@@ -32,17 +32,70 @@ class FaiController extends ComponentController {
         super.activate();
     }
 
+    clickFaiWarningYes () {
+        angular.element( '#warningMessFaiYesNo' ).modal( 'hide' );
+        switch ( this.faiYN ) {
+            case "deleteRecord":
+                this.deleteRecord();
+                break;
+            case "createRecord":
+                this.domain.currentModified = false;
+                this.createFaiButton();
+                break;
+            default:
+                break;
+        }
+        this.faiYN = "";
+    }
+
+    clickFaiWarningNo () {
+        angular.element( '#warningMessFaiYesNo' ).modal( 'hide' );
+        switch ( this.faiYN ) {
+            default:
+                break;
+        }
+        this.faiYN = "";
+    }
+
     canCreateFai () {
-        if ( this.domain.userCanEdit ) {
+        if ( this.domain.userCanEdit && !this.domain.isNewRecord && !this.domain.currentModified ) {
             return true;
         } else {
             return false;
         }
     }
 
+    setCurrentRecordFromSelected () {
+        if ( this.domain.selectedRow ) {
+            this.domain.currentRecord = angular.copy( this.domain.selectedRow );
+        } else {
+            this.domain.currentRecord = {};
+        }
+        // handle dates
+        let sr = this.domain.selectedRow;
+        let cr = this.domain.currentRecord;
+        if ( sr && sr.firstDate ) {
+            cr.firstDate = new Date( sr.firstDate );
+        }
+        if ( sr && sr.dateModified ) {
+            cr.dateModified = new Date( sr.dateModified );
+        }
+        if ( sr && sr.reviewDate ) {
+            cr.reviewDate = new Date( sr.reviewDate );
+        }
+        if ( sr && sr.dateCompleted ) {
+            cr.dateCompleted = new Date( sr.dateCompleted );
+        }
+        if ( sr && sr.configEffectiveDate ) {
+            cr.configEffectiveDate = new Date( sr.configEffectiveDate );
+        }
+        this.currentModified = false;
+        this.isNewRecord = false;
+    }
+
     canDeleteFai () {
         if ( this.$state.current.name != 'app.fai.faiquery' && this.domain.userCanEdit &&
-                this.domain.selectedRow ) {
+                this.domain.selectedRow && !this.domain.isNewRecord ) {
             return true;
         } else {
             return false;
@@ -51,7 +104,7 @@ class FaiController extends ComponentController {
 
     canSaveFai () {
         if ( this.$state.current.name == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
-                this.domain.currentRecord && this.domain.currentModifed ) {
+                this.domain.currentRecord && this.domain.currentModified ) {
             return true;
         } else {
             return false;
@@ -61,7 +114,25 @@ class FaiController extends ComponentController {
     canCancelFai () {
         if ( this.$state.current.name == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
                 this.domain.currentRecord &&
-                ( this.domain.currentModifed || this.domain.isNewRecord ) ) {
+                ( this.domain.currentModified || this.domain.isNewRecord ) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    canViewAudits () {
+        if ( this.$state.current.name != 'app.fai.faiquery' && this.domain.selectedRow &&
+                !this.domain.currentModified && !this.domain.isNewRecord ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    canDownload () {
+        if ( this.$state.current.name != 'app.fai.faiquery' && this.domain.selectedRow &&
+                !this.domain.currentModified && !this.domain.isNewRecord ) {
             return true;
         } else {
             return false;
@@ -70,7 +141,8 @@ class FaiController extends ComponentController {
 
     allowPrevFai () {
         if ( this.domain.gridResults.length > 0 && this.domain.faiListIdx > 0 &&
-                this.$state.current.name != 'app.fai.faiquery' ) {
+                this.$state.current.name != 'app.fai.faiquery' && !this.domain.currentModified &&
+                !this.domain.isNewRecord ) {
             return true;
         } else {
             return false;
@@ -80,7 +152,8 @@ class FaiController extends ComponentController {
     allowNextFai () {
         if ( this.domain.gridResults.length > 0 &&
                 this.domain.faiListIdx < this.domain.gridResults.length - 1 &&
-                this.$state.current.name != 'app.fai.faiquery' ) {
+                this.$state.current.name != 'app.fai.faiquery' && !this.domain.currentModified &&
+                !this.domain.isNewRecord ) {
             return true;
         } else {
             return false;
@@ -88,12 +161,25 @@ class FaiController extends ComponentController {
     }
 
     cancelFaiChanges () {
-        this.domain.setCurrentRecordFromSelected();
+        $log.info( "cancelFaiChanges" );
+        if ( !this.domain.selectedRow ) {
+            this.domain.currentModified = false;
+            this.domain.isNewRecord = false;
+            this.$state.go( 'app.fai.faiquery' );
+        } else {
+            this.scope.$broadcast( 'FAI_RECORD_CHANGED' );
+        }
     }
 
     createFaiButton () {
         if ( this.$state.current.name == 'app.fai.faiinspect' ) {
-            this.scope.$broadcast( 'FAI_NEW_RECORD' );
+            if ( this.domain.currentModified ) {
+                this.faiWarningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                this.faiYN = "createRecord";
+                angular.element( '#warningMessFaiYesNo' ).modal( 'show' );
+            } else {
+                this.scope.$broadcast( 'FAI_NEW_RECORD' );
+            }
         } else {
             this.domain.isNewRecord = true;
             this.$state.go( 'app.fai.faiinspect' );
@@ -101,11 +187,58 @@ class FaiController extends ComponentController {
     }
 
     deleteFaiButton () {
+        // confirm delete
+        this.faiWarningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.faiYN = "deleteRecord";
+        angular.element( '#warningMessFaiYesNo' ).modal( 'show' );
+
         //?? should maybe just call delete from here.
+    }
+
+    deleteRecord () {
+        $log.info( "deleteRecord" );
+        var self = this;
+        this.dataService.deleteFirstReceipt( this.domain.selectedRow ).then( result => {
+            $log.info( "deleteRecord", result );
+            if ( result.data.message ) {
+                if ( self.vari[0][result.data.message] ) {
+                    self.faiWarningMessage = self.vari[0][result.data.message];
+                } else {
+                    self.faiWarningMessage = result.data.message;
+                }
+                angular.element( '#warningFaiMess' ).modal( 'show' );
+            } else {
+                let fai = result.data;
+                if ( fai.ipFirstReceiptPk ) {
+                    //delete row from list, update idx if needed
+                    let idx = this.domain.faiListData.findIndex( function ( element ) {
+                        return element.ipFirstReceiptPk == fai.ipFirstReceiptPk;
+                    } );
+                    if ( idx > -1 ) {
+                        self.domain.faiListData.splice( idx, 1 );
+                        self.domain.faiListIdx = -1;
+                        self.domain.selectedRow = null;
+                        if ( self.domain.faiListData.length > 0 ) {
+                            this.$state.go( 'app.fai.failist' );
+                        } else {
+                            this.$state.go( 'app.fai.faiquery' );
+                        }
+                    }
+                } else {
+                    // we failed to delete for some reason...
+                    self.faiWarningMessage = self.vari[0].DELETE_FAILED;
+                    angular.element( '#warningFaiMess' ).modal( 'show' );
+                }
+            }
+        } );
     }
 
     saveFaiChanges () {
         this.scope.$broadcast( 'FAI_SAVE_RECORD' );
+    }
+
+    downloadReport () {
+        $log.info( "downloadReport" );
     }
 
     firstFai () {
