@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineClsHist;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
@@ -115,7 +116,11 @@ public class AuditTrailService {
         ipHistTables.put(IpRecordAudit.class, "ipsn");
         ipHistTables.put(IpResultAudit.class, "ipsn");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.IP.toString(), ipHistTables);
-
+        
+        //IP FAI audit trail config
+        Map faiHistTables = new LinkedHashMap();
+        faiHistTables.put( IpFirstReceiptAudit.class, "ipFirstRecptId" );
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.FAI.toString(), faiHistTables);
     }
 
     public AuditTrailResponseDTO getAuditTrailRecords(long moduleSn, String moduleName, String businessUnit) throws Exception{

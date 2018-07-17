@@ -203,7 +203,7 @@ public class InspectionDAO extends BaseDAO {
         IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
         return ipFirstReceipt;
     }
-
+    
     public void saveIpFirstReceipt ( IpFirstReceipt ipFirstReceipt ) throws Exception {
         Transaction tx = null;
 
@@ -230,6 +230,31 @@ public class InspectionDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+    
+    public boolean deleteIpFirstReceipt( long pk ) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("DELETE FROM IP_FIRST_RECEIPT \n");
+        sql.append("WHERE IP_FIRST_RECEIPT_PK = :pkey ");
+        Session session = sessionFactory.openSession();
+        
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        boolean response = false;
+        
+        try {
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("pkey", pk);
+            query.executeUpdate();
+            tx.commit();
+            response = true;
+        } catch (Exception e) {
+            tx.rollback();
+        } finally {
+            session.close();
+        }
+        
+        return response;
     }
 
     public void deleteIpResult ( IpResult ipResult, List<IpResultAudit> ipResultAudit ) throws Exception {
