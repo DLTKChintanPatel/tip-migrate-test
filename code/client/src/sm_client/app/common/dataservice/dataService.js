@@ -2996,6 +2996,10 @@ class DataService {
     getWOQueryResult ( params ) {
         return this.doPut( '/getWOQueryResult', params );
     }
+    
+    saveOrUpdateWorkOrderData ( params ) {
+        return this.doPut( 'saveOrUpdateWorkOrderData', params );
+    }
 
     getOperationToCommonCriteria ( params ) {
         return this.doPut( '/getOperationToCommonCriteria', params );

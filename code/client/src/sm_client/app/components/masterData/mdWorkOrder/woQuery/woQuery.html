@@ -24,7 +24,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="mdWOStatus">{{vm.vari[0].WO_STATUS}}</label>
-                <select ng-model="vm.dataObject.mdWOStatus" class="form-control input-sm" ng-options="woStatus for woStatus in vm.workOrderStatusList"></select>
+                <select ng-model="vm.dataObject.mdWOStatus" class="form-control input-sm" ng-options="woStatus.code as woStatus.name for woStatus in vm.workOrderStatusList"></select>
                 
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">

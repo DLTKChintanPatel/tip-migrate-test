@@ -5,6 +5,9 @@ class workOrderService {
         this.dataService = dataService;
     }
     
+    getPreWOQueryData(request) {
+        return this.dataService.getPreWOQueryData(request).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new workOrderService( dataService );

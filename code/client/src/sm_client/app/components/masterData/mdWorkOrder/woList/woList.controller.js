@@ -12,6 +12,7 @@ class WOListController extends MasterDataController {
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.userData = dataService.getUser().getUserData();
+        this.domain = mdworkorderdomain;
         this.woListService = woListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.woListGridContainer = 'woListGridContainer';
@@ -29,6 +30,10 @@ class WOListController extends MasterDataController {
 
         if(this.domain.getCurrentGridResults()){
             this.woListGridData = this.domain.getCurrentGridResults();
+            this.mapSource = new DevExpress.data.DataSource( {
+                "store":    this.woListGridData,
+                "paginate": false
+            } );
         }else{
             this.woListGridData = [];
         }
@@ -120,7 +125,8 @@ class WOListController extends MasterDataController {
         gridConfig.onRowClick = ( e ) => {
             if( e.data){
                 this.domain.currentWORecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                this.domain.setSelectedListRow( this.domain.currentGridResults[this.domain.currentWORecordIndex] );
+                //this.domain.currentGridResults([this.domain.currentWORecordIndex]);
+                this.domain.setSelectedListRow(e.data);
             }
         };
         gridConfig.onRowRemoving = ( e ) => {

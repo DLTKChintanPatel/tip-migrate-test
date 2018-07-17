@@ -34,6 +34,8 @@
                 <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
+                <button class="btn btn-md btn-primary" ng-click="vm.reactiveWorkOrder()">{{vm.vari[0].REACTIVATE}} 
+                </button>
             </div>
         </div>
     </div>
