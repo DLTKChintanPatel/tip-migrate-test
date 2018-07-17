@@ -2672,3 +2672,4 @@ HOST_IMPORT_DATE = Host Import Date
 ROUTE_SEQ_ID = Route Seq ID
 COPY_ROUTING = Copy Routing
 NC_LETTER = NC Letter
+COPY_HEADER = Copy Header
