@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,13 +23,19 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String workOrder;
     private String partNumber;
     private String subjobNum;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class) 
     private Date adddate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class) 
     private Date jobdate;
     private String project;
     private BigDecimal orderQty;
     private String partRevision;
     private String planner;
     private String RStatus;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class) 
     private Date schCompleteDate;
     private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
@@ -36,6 +46,8 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String businessUnit;
     private BigDecimal partStdCost;
     private String workOrderType;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class) 
     private Date configEffDate;
     private String bomConfigId;
     private String productGroup;
@@ -47,6 +59,8 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
     private String whoModifiedRouting;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class) 
     private Date dateModifiedRouting;
     private Long routeRev;
     private String routingFromHost;
@@ -55,6 +69,8 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String repairNumber;
     private String hostMrpType;
     private String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class) 
     private Date hostLastImportDate;
     private long workOrderNoteMtsn;
     private long attachmentGrp;

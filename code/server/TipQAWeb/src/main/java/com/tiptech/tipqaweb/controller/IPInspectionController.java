@@ -525,4 +525,20 @@ public class IPInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "fai/deleteFirstReceipt", method = RequestMethod.PUT)
+    public FaiDTO deleteFirstReceipt( @RequestBody FaiDTO req ) {
+        FaiDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = inspectionService.deleteFirstReceipt(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FaiDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
