@@ -16,6 +16,18 @@ class IpCommonCriteriaDomain {
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
 
+        this.query = {
+            critCode: null,
+            skillLevel: null,
+            defectLocation: null,
+            referenceLocation: null,
+            critDate: null,
+            whoModified: null,
+            critStatus: null,
+            revisionRequired: false,
+            active: false
+        };
+
         this.editAccess = false;
         this.viewAccess = false;
         this.editingRecord = false;
@@ -34,6 +46,18 @@ class IpCommonCriteriaDomain {
         this.currentCritRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        
+        this.query = {
+            critCode: null,
+            skillLevel: null,
+            defectLocation: null,
+            referenceLocation: null,
+            critDate: null,
+            whoModified: null,
+            critStatus: null,
+            revisionRequired: false,
+            active: false
+        };
         
         this.editAccess = false;
         this.viewAccess = false;

@@ -479,6 +479,10 @@ class DataService {
         return this.doPut( 'ip/setup', qryParms );
     }
 
+    queryIpCommonCriteria ( params ) {
+        return this.doPut( 'find/queryIpCommonCriteriaList', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }

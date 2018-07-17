@@ -18,16 +18,16 @@
                     <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNextRecord()" ng-click="vm.lastRecord()">
                         <i class="glyphicon glyphicon-step-forward noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditRecord()" ng-click="vm.createRecord()">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canCreateRecord()" ng-click="vm.createRecord()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.canEditRecord()" ng-click="vm.deleteRecord()">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.canDeleteRecord()" ng-click="vm.deleteRecord()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveRecordChanges()">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.!canSaveCancel()" ng-click="vm.saveRecordChanges()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.cancelRecordChanges()">
+                    <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.!canSaveCancel()" ng-click="vm.cancelRecordChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
                 </div>
@@ -38,15 +38,15 @@
                 <div class="row">
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commonCriteria.commonCriteriaCode" />
+                        <input id="commonCriteriaCode" type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.selectedListRow.critCode" ng-readonly="!vm.ipcommoncriteriadomain.newRecord" />
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commonCriteria.criteriaStatus" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.selectedListRow.critStatus" ng-readonly="true" />
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.commonCriteria.businessUnit" ng-readonly="true" />
+                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.selectedListRow.businessUnit" ng-readonly="true" />
                     </div>
                 </div>
             </div>
@@ -93,14 +93,29 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipCommonCriteriaWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.ipCommonCriteriaWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="ipCommonCriteriaWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

@@ -75,8 +75,8 @@
                     </a>
             </li>
             <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="ipInspect" ng-attr-title="{{vm.vari[0].REVIEWER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriteriareviewapproval"
-                    aria-controls="tab_disposition" role="tab">
+                <a id="ipInspect" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.ipinspect.ipcommoncriteria.ipcommoncriteriareviewapproval"
+                    aria-controls="tab_disposition" role="tab" ng-disabled="!vm.isReviewApprovalEnabled()">
                         {{vm.vari[0].REVIEW_APPROVAL}}
                     </a>
             </li>
@@ -100,7 +100,22 @@
                 {{vm.ipCommonCriteriaWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;" ng-click="vm.warningOk()">{{vm.vari[0].OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Warning Model -->
+<div class="modal2" id="ipCommonCriteriaWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
             </div>
         </div>
     </div>

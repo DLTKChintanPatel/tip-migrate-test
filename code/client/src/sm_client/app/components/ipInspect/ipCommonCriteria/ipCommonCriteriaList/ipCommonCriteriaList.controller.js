@@ -42,11 +42,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         });
 
         if ( this.vari ) {
-            this.ipCommonCriteriaGridConfig = this.listGetGridConfig();
+            this.ipCommonCriteriaListGridConfig = this.listGetGridConfig();
         } else {
             $scope.$on( 'LANGUAGE_READY', () => {
                 this.vari = this.dataService.returnLanguage();
-                this.ipCommonCriteriaGridConfig = this.listGetGridConfig();
+                this.ipCommonCriteriaListGridConfig = this.listGetGridConfig();
             } );
         }
 
@@ -79,7 +79,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     
     listGetGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        this.gridConfigList = [gridConfig];
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -178,7 +177,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //     this.listGridSelect(e, false);
             // }
             this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
-            this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.domain.currentCritRecordIndex];
+            this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
             this.changeSelectedRow()
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -331,16 +330,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //    dataField: 'attribute',
             //    caption: lang.ATTRIBUTE_VARIABLE
             //},
-            //{
-            //    alignment: 'center',
-            //    dataField: 'toleranceControl',
-            //    caption: lang.TOLERANCE_CONTROL
-            //},
-            //{
-            //    alignment: 'center',
-            //    dataField: 'method',
-            //    caption: lang.METHOD
-            //},
+            {
+                alignment: 'center',
+                dataField: 'toleranceType',
+                caption: lang.TOLERANCE_CONTROL
+            },
+            {
+                alignment: 'center',
+                dataField: 'measurementType',
+                caption: lang.METHOD
+            },
             {
                 alignment: 'center',
                 dataField: 'units2',

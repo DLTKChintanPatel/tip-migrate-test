@@ -29,11 +29,15 @@ class IpCommonCriteriaReviewApprovalController extends IpCommonCriteriaControlle
     }
 
     isReadyForApprovalEnabled() {
-        return this.ipcommoncriteriadomain.selectedListRow !== null && this.ipcommoncriteriadomain.selectedListRow.critStatus !== 'W' && this.domain.selectedListRow.critStatus !== 'A';
+        return this.ipcommoncriteriadomain.selectedListRow !== null && this.ipcommoncriteriadomain.selectedListRow.critStatus !== 'W' && this.ipcommoncriteriadomain.selectedListRow.critStatus !== 'A';
     }
 
     isMarkAsApprovedEnabled() {
         return this.ipcommoncriteriadomain.selectedListRow !== null && this.ipcommoncriteriadomain.selectedListRow.critStatus === 'W';
+    }
+
+    isCommentsEditAllowed() {
+        return this.ipcommoncriteriadomain.editAccess;
     }
 
     readyForApproval() {
