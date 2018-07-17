@@ -53,7 +53,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedSpecificInstructionRecord = {};
-                this.$state.go("app.specificinstruction.specificinstructionlist");
+                this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
             }
         })
     }

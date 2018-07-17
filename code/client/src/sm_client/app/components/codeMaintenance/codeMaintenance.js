@@ -13,6 +13,7 @@ import qualitativeIndicator from './qualitativeIndicator/qualitativeIndicator';
 import supplierStatus from './supplierStatus/supplierStatus';
 import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
+import specificInstruction from './specificInstruction/specificInstruction';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -22,7 +23,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         qualitativeIndicator.name,
         supplierStatus.name,
         supplierType.name,
-        surveyApproval.name
+        surveyApproval.name,
+        specificInstruction.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
