@@ -17,6 +17,7 @@ class SpecificInstructionDomain {
         this.saveDataDisable = true;
         this.isDataModified = false;
         this.deleteDisable = true;
+        this.isCreatingNewSpecificInstruction = false;
     }
 
     clearDomain() {
