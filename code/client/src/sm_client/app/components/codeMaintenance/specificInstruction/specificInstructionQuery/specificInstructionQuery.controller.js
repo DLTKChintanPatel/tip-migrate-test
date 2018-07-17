@@ -52,8 +52,13 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                     this.domain.specificInstructionGridData = [];
                 }
                 this.domain.firstLoad = true;
-                this.domain.currentSelectedSpecificInstructionRecord = {};
-                this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
+                if(this.domain.specificInstructionGridData.length == 1) {
+                    this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
+                    this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
+                } else {
+                    this.domain.currentSelectedSpecificInstructionRecord = {};
+                    this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
+                }
             }
         })
     }
