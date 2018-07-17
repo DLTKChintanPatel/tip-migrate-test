@@ -39,7 +39,7 @@ class SpecificInstructionController extends ComponentController{
     }
 
     createNewSpecificInstruction() {
-
+        this.specificInstructionScope.$broadcast('CREATE_SPECIFIC_INSTRUCTION');
     }
 
     deleteSpecificInstruction() {
@@ -47,11 +47,11 @@ class SpecificInstructionController extends ComponentController{
     }
 
     saveData() {
-
+        this.specificInstructionScope.$broadcast('SAVE_DATA');
     }
 
     cancelData() {
-
+        this.specificInstructionScope.$broadcast('CANCEL_CHANGES');
     }
 
     dateToFrmtDate(dateObj) {

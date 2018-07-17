@@ -14,6 +14,9 @@ class SpecificInstructionDomain {
         this.currentRecordIndex = 0;
         this.currentSelectedSpecificInstructionRecord = {};
         this.currentSpecificInstructionGridResults = [];
+        this.saveDataDisable = true;
+        this.isDataModified = false;
+        this.deleteDisable = true;
     }
 
     clearDomain() {

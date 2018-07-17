@@ -2858,6 +2858,10 @@ class DataService {
         return this.doPut( 'saveOrUpdateOperationCodeData', params );
     }
 
+    saveOrUpdateSpecificInstructionData(params) {
+        return this.doPut('saveOrUpdateSpecificInstructionData', params);
+    }
+
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting ( params ) {
         return this.doPut( 'sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params );
     }

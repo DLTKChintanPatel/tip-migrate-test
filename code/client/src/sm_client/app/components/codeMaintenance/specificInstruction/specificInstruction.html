@@ -16,29 +16,35 @@
             <button class="btn" title="Delete" ng-click="vm.deleteSpecificInstruction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-5 col-sm-5">
-            <div class="row">
-                <div class="col-md-3">
-                    <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-                </div>    
-                <div class="col-md-5">
-                    <input type="text" class="form-control" readonly>
-                </div>
-            </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].OPERATION_CODE}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control">
         </div>
-        <div class="col-md-5 col-sm-5">
-            <div class="row">
-                <div class="col-md-3">
-                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
-                </div>    
-                <div class="col-md-7">
-                    <input type="text" class="form-control" readonly>
-                </div >
-            </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].STEP_ORDER}}</label>
+            <input type="number" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder" class="form-control">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].PART_NUMBER}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].PART_REVISION}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].WORK_ORDER}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control">
         </div>
     </div>
 </div>
