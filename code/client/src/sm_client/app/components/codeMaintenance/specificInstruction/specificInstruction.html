@@ -21,8 +21,8 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control">
+            <label>{{ vm.vari[0].OPERATION_CODE}}</label><span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
+            <input id="operationCodeField" type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
         </div>
         <div class="col-md-4 col-sm-4">
             <label>{{ vm.vari[0].STEP_ORDER}}</label>
@@ -40,7 +40,7 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control">
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'">
         </div>
         <div class="col-md-4 col-sm-4">
             <label>{{ vm.vari[0].WORK_ORDER}}</label>
