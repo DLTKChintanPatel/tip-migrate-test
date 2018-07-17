@@ -797,6 +797,58 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
     
+    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, boolean requireRevision){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpCommCrit.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!StringHelper.isNullorEmpty(critCode)){
+           if(critCode.contains("%") || critCode.contains("_")){
+               cr.add(Restrictions.like("critCode", critCode));
+           }else{
+               cr.add(Restrictions.eq("critCode", critCode));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(skillLevel)){
+           if(skillLevel.contains("%") || skillLevel.contains("_")){
+               cr.add(Restrictions.like("skillLevel", skillLevel));
+           }else{
+               cr.add(Restrictions.eq("skillLevel", skillLevel));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(defectLocation)){
+           if(defectLocation.contains("%") || defectLocation.contains("_")){
+               cr.add(Restrictions.like("defectLocation", defectLocation));
+           }else{
+               cr.add(Restrictions.eq("defectLocation", defectLocation));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(referenceLocation)){
+           if(referenceLocation.contains("%") || referenceLocation.contains("_")){
+               cr.add(Restrictions.like("referenceLocation", referenceLocation));
+           }else{
+               cr.add(Restrictions.eq("referenceLocation", referenceLocation));
+           }
+        }
+        if(critDate != null){
+           cr.add(Restrictions.like("critDate", critDate));
+        }
+        if(!StringHelper.isNullorEmpty(whoModified)){
+           if(whoModified.contains("%") || whoModified.contains("_")){
+               cr.add(Restrictions.like("whoModified", whoModified));
+           }else{
+               cr.add(Restrictions.eq("whoModified", whoModified));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(critStatus)) {
+            cr.add(Restrictions.eq("critStatus", critStatus));
+        }
+        if(requireRevision) {
+            cr.add(Restrictions.eq("requireRevision", "T"));
+        }
+        List<IpCommCrit> response = cr.list();
+        return response;
+    }
+    
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(String operationCode, List<String> businessUnits){
         StringBuilder sb = new StringBuilder();    
         sb.append("SELECT IP_OPERATION_TO_CRIT.CRIT_CODE \n");
