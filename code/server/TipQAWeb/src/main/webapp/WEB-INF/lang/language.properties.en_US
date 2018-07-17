@@ -2673,3 +2673,6 @@ ROUTE_SEQ_ID = Route Seq ID
 COPY_ROUTING = Copy Routing
 NC_LETTER = NC Letter
 COPY_HEADER = Copy Header
+USE_ROUTING_TEMPLATE = Use Routing Template
+USE_WORK_ORDER_ROUTING = Use Work Order Routing
+ORDER_CLOSE_VERIFICATION = Order Close Verification
