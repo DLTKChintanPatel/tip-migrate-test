@@ -2708,3 +2708,4 @@ APPLY_SESSION_CHANGES = You have made changes to this record which will be saved
 ROUTING_HISTORY_EXISTS = This Routing already exists in the history record. Do you want to use the history data?
 MANAGE_BY_ROUTING = Manage By Routing
 MANAGE_BY_WORK_ORDER = Manage By Work Order
+DUPLICATE_WORK_ORDER_EXISTS = A duplicate Work Order already exists. Please review and re-enter.

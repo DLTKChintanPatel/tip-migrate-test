@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -190,6 +191,22 @@ public class WorkOrderController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/deleteWorkOrderData", method = RequestMethod.PUT)
+    public BaseDTO deleteRoutingData(@RequestBody WorkOrderQueryRequestDTO req){
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.deleteWorkOrderData(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
