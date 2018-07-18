@@ -214,6 +214,10 @@ class Enums {
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
         this.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME = "specificInstructionList";
+
+        // IP Common Criteria
+        this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
+        this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
     }
 }
 

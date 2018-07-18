@@ -19,6 +19,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         this.loadData();
+        this.gridClean = true;
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
@@ -39,7 +40,6 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             let params={
                 operation : this.domain.currentSelectedOperationRecord.operationCode,
                 businessUnit : this.userData.businessUnit,
-                allowQueryLbuCodeMaint : this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
             }
             this.operationToCommonCriteriaService.getOperationToCommonCriteria(params).then(data =>{
                 if(data.message){
@@ -48,6 +48,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 }else{
                     if(data.criteriaList){
                         this.operationToCommonCriteriaGridData = data.criteriaList;
+                        this.originalOperationToCommonCriteriaGridData = angular.copy(this.operationToCommonCriteriaGridData);
                     }
                     else{
                         this.originalOperationToCommonCriteriaGridData = angular.copy(this.operationToCommonCriteriaGridData);
@@ -66,21 +67,129 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig['export'] = {
             enabled: true
         }
+        gridConfig['enableAppearanceFocusedRow'] = false;
         gridConfig['scrolling'] = {
             mode: 'infinite'
         }
         gridConfig['height'] = 500
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowDeleting': 'vm.gridcanedit',
+            'editing.allowAdding': 'vm.gridcanedit', 
         }
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
-            e.component.selectRowsByIndexes(0);            
-        }  
-
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes(0);
+        }
+        gridConfig['onEditorPreparing'] = (e) => {
+            $log.info('onEditorPreparing',e);
+            if(e.parentType == 'dataRow'){
+                if(e.dataField == 'criteriaCode'){
+                    e.editorOptions.maxLength = 20;
+                    //idea was to figure out some way to load description on criteria code load. this does NOT work on insert..which is the only point it should matter
+                    //however. the focusOut also happens in edit mode, something I have not figured out.
+                    //also, the criteriaCode column should be editable on insert only. I have not figured out how to keep it gray otherwise.
+                    // e.editorOptions.onFocusOut = function(args){
+                    //     if(e.row.data.criteriaCode === "pizza"){
+                    //         e.row.data.description = "yum";
+                    //     }
+                    // }
+                }
+                if(e.dataField == 'critCodeOrder'){
+                    e.editorOptions.maxLength = 10;
+                }
+            }
+        }
+        gridConfig['onEditingStart'] = (e) => {
+            $log.info('onEditingStart',e);
+            e.component.columnOption("statusCode", "allowEditing", false);
+        }
+        gridConfig['onRowInserted'] = (e) => {
+            this.gridClean = false;
+        }
+        gridConfig['onRowDeleted'] = (e) => {
+            this.gridClean = false;
+        }
+        gridConfig['onRowUpdated'] = (e) =>{
+            this.saveRow(e.key);
+            this.gridClean = false;
+        }
+        gridConfig['onInitNewRow'] = (e) =>{
+            $log.info('onInitNewRow', e);
+            e.component.columnOption("criteriaCode", "allowEditing", true);
+        }
+        gridConfig['onCellPrepared'] = (e) =>{
+            if (e.rowType != "data" || !e.row.isEditing){
+                return;
+            }
+            if (e.column.dataField === 'criteriaCode' && !e.row.inserted){
+                e.element.find('input').prop('readonly', true);
+            }
+            
+        }
+        gridConfig['onRowInserting'] = (e) => {
+            $log.info('onRowInserting', e);
+            e.data.criteriaCode = e.data.criteriaCode.toUpperCase();
+            //put in code to pull information for criteriaCode
+            if(!e.data.description){
+                e.data.description = "yum";
+            }
+        }
+        gridConfig['onRowRemoving'] = (e) => {
+            $log.info('onRowRemoving', e);
+            if(e.data.businessUnit == this.userData.businessUnit){
+                e.cancel = true;
+                alert('cannot delete');
+            }else{
+                this.deleteRow();
+            }
+        }
         return gridConfig;
+    }
+    saveRow(row){
+        let params = {
+            operation : this.domain.currentSelectedOperationRecord.operationCode,
+            criteriaCode : row.criteriaCode,
+            description : row.description,
+            displayOrder : row.displayOrder ? row.displayOrder : null,
+            originatingBusinessUnit : row.originalBusinessUnit,
+            businessUnit : row.businessUnit,
+            RevisedBy : this.userData.businessUnit
+        }
+        this.dataService.saveOpToCriteriaRelation(params).then(data =>{
+            $log.info('Received: ', data);
+            if(data.message) {
+                this.warningMessage = data.message;
+                defer.reject(this.warningMessage);
+            }else{
+                defer.resolve();
+            }
+        });
+        alert('saving row');
+    }
+    insertRow(row, defer, e){
+
+    }
+    deleteRow(row, defer){
+        let params = {
+            operation : this.domain.currentSelectedOperationRecord.operationCode,
+            criteriaCode : row.criteriacode,
+            description : row.description,
+            businessUnit : businessUnit
+        }
+        alert('=)');
+    }
+    saveCriteria(){
+        this.loadOpCommonCriteriaList();
+        this.gridClean = true;
+    }
+    cancelCriteria(){
+        this.operationToCommonCriteriaGridData = angular.copy(this.originalOperationToCommonCriteriaGridData);
+        this.gridClean = true;
+       // this.loadOpCommonCriteriaList();
     }
 }
 

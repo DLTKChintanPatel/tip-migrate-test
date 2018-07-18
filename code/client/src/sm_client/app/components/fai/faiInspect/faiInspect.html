@@ -75,6 +75,22 @@
     </div>
 </div>
 
+<!--Warn on leaving screen-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].WARN_ON_NAVIGATION }}">
+                {{vm.warningMessage}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipstandardtextfindform lang="vm.vari[0]" pagescope="vm"></tipstandardtextfindform>
 
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>

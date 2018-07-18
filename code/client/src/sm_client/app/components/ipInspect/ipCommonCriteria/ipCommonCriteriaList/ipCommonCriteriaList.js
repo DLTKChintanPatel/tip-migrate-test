@@ -8,7 +8,6 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import ipCommonCriteriaListComponent from './ipCommonCriteriaList.component';
-import ipCommonCriteriaListService from './ipCommonCriteriaList.svc';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
@@ -24,7 +23,6 @@ let IpCommonCriteriaList = angular.module( 'ipcommoncriterialist', [
                 "template": '<ipcommoncriterialist></ipcommoncriterialist>'
             } );
     } )
-    .directive('ipcommoncriterialist', ipCommonCriteriaListComponent)
-    .factory( 'ipCommonCriteriaListService', ipCommonCriteriaListService.factory );
+    .directive('ipcommoncriterialist', ipCommonCriteriaListComponent);
 
 export default IpCommonCriteriaList;

@@ -16,29 +16,35 @@
             <button class="btn" title="Delete" ng-click="vm.deleteSpecificInstruction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
     <div class="row margin-btn-rows">
-        <div class="col-md-5 col-sm-5">
-            <div class="row">
-                <div class="col-md-3">
-                    <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-                </div>    
-                <div class="col-md-5">
-                    <input type="text" class="form-control" readonly>
-                </div>
-            </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].OPERATION_CODE}}</label><span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
+            <input id="operationCodeField" type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
         </div>
-        <div class="col-md-5 col-sm-5">
-            <div class="row">
-                <div class="col-md-3">
-                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
-                </div>    
-                <div class="col-md-7">
-                    <input type="text" class="form-control" readonly>
-                </div >
-            </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].STEP_ORDER}}</label>
+            <input type="number" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder" class="form-control">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].PART_NUMBER}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].PART_REVISION}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].WORK_ORDER}}</label>
+            <input type="text" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control">
         </div>
     </div>
 </div>
@@ -53,13 +59,13 @@
                 </a>
         </li>
         <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.specificinstruction.specificinstructionquery"
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.specificinstruction.specificinstructionlist"
                 aria-controls="" role="tab">
                     {{vm.vari[0].LIST}}
                 </a>
         </li>
         <li id="specificinstruction" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.specificinstruction.specificinstructionquery"
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.specificinstruction.specificinstructiondetails"
                 aria-controls="" role="tab">
                     {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
                 </a>

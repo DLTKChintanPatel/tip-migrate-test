@@ -16,7 +16,7 @@ let specificInstructionList = angular.module('specificinstructionlist', [
     $urlRouterProvider.otherwise('/');
 
     $stateProvider
-        .state('app.specificinstruction.specificinstructionlist', {
+        .state('app.codemaintenance.specificinstruction.specificinstructionlist', {
             url: '/specificinstructionlist',
             template: '<specificinstructionlist></specificinstructionlist>'
         });

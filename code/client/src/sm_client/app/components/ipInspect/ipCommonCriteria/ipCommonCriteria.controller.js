@@ -3,15 +3,17 @@ import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 
 class IpCommonCriteriaController extends IpInspectController {
-    constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteria', dataService, ipinspectdomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $timeout );
-
-        this.domain = ipcommoncriteriadomain;
+    constructor ( name, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout ) {
+        super( name, dataService, ipinspectdomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $timeout );
+        this.ipcommoncriteriadomain = ipcommoncriteriadomain;
         this.ipdomain = ipinspectdomain;
         this.sfedomain = shopfloorexecutiondomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
-        this.scope = $scope;
+        this.critCodeScope = $scope;
+        this.ipCommonCriteriaWarningMessage = '';
+        this.focusId = null;
+        this.yesAction = null;
 
         this.ipdomain.showIpInspectHeader = false;
         if(this.sfedomain) {
@@ -24,6 +26,13 @@ class IpCommonCriteriaController extends IpInspectController {
             businessUnit: ""
         };
 
+        this.ipCommonCriteriaService.getIpSetup({}).then(data => {
+            if ( data.message ) {
+                this.$state.go( 'error', { "data": data.message } );
+            } else {
+                this.ipSetup = data.ipSetup;
+            }
+        });
 
         this.determineAccess();
 
@@ -63,114 +72,199 @@ class IpCommonCriteriaController extends IpInspectController {
     }
 
     allowPrevRecord() {
-        return this.domain.commonCriteriaIndex != 0;
+        return this.ipcommoncriteriadomain.currentGridResults && this.ipcommoncriteriadomain.currentGridResults.length > 1 && this.ipcommoncriteriadomain.currentCritRecordIndex > 0;
     }
 
     allowNextRecord() {
-        return this.domain.commonCriteriaIndex < this.domain.commonCriteriaList.length - 1;
+        return this.ipcommoncriteriadomain.currentGridResults && this.ipcommoncriteriadomain.currentGridResults.length > 1 && this.ipcommoncriteriadomain.currentCritRecordIndex < this.ipcommoncriteriadomain.currentGridResults.length - 1;
     }
 
-    canEditRecord() {
-        return this.domain.editAccess;
+    canCreateRecord() {
+        return this.ipcommoncriteriadomain.editAccess && !this.ipcommoncriteriadomain.editingRecord;
     }
 
-    noSaveCancel() {
-        return !this.domain.editAccess || !this.domain.changeMade;
+    canDeleteRecord() {
+        return this.ipcommoncriteriadomain.editAccess && this.ipcommoncriteriadomain.selectedListRow && !this.newRecord;
     }
 
-    updateCurrentRecord() {
-        if (this.domain.commonCriteriaList.length > 0) {
-            this.domain.currentCommonCriterion = this.commonCriterionList[this.domain.commonCriteriaIndex];
-        } else {
-            this.domain.currentCommonCriterion = {};
-        }
+    canSaveCancel() {
+        return this.ipcommoncriteriadomain.editAcess && this.ipcommoncriteriadomain.selectedListRow;
     }
 
-    firstRecord() {
-        if(this.allowPrevRecord()) {
-            this.domain.commonCriteriaIndex = 0;
-            this.updateCurrentRecord();
-            this.updateHeader();
-            this.scope.$broadcast('SELECTED_COMMON_CRITERION');
-        }
+    isReviewApprovalEnabled() {
+        return this.ipSetup && this.ipSetup.reqCritApproval === 'T';
     }
 
+    setRecord(record, scope){
+        this.ipcommoncriteriadomain.selectedListRow = record;
+        this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED');
+    }
+
+    // Navigation
     prevRecord() {
-        if(this.allowPrevRecord()) {
-            this.domain.commonCriteriaIndex--;
-            this.updateCurrentRecord();
-            this.updateHeader();
-            this.scope.$broadcast('SELECTED_COMMON_CRITERION');
+        $log.info( 'prevRecord');
+        if (this.allowPrevRecord()) {
+            this.ipcommoncriteriadomain.currentCritRecordIndex--;
+            this.setRecord(this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex], this.Scope);
         }
     }
 
     nextRecord() {
-        if(this.allowNextRecord()) {
-            this.domain.commonCriteriaIndex++;
-            this.updateCurrentRecord();
-            this.updateHeader();
-            this.scope.$broadcast('SELECTED_COMMON_CRITERION');
+        $log.info( 'nextRecord');
+        if (this.allowNextRecord()) {
+            this.ipcommoncriteriadomain.currentCritRecordIndex++;
+            this.setRecord(this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex], this.Scope);
         }
+
+    }
+
+    firstRecord() {
+        $log.info( 'firstRecord');
+        if (this.allowPrevRecord()) {
+            this.ipcommoncriteriadomain.currentCritRecordIndex = 0;
+            this.setRecord(this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex], this.Scope);
+        }
+
     }
 
     lastRecord() {
-        if(this.allowNextRecord()) {
-            this.domain.commonCriteriaIndex = this.domain.commonCriteriaList.length - 1;
-            this.updateCurrentRecord();
-            this.updateHeader();
-            this.scope.$broadcast('SELECTED_COMMON_CRITERION');
-        }
+        $log.info( 'lastRecord');
+        if (this.allowNextRecord()) {
+            this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.length - 1;
+            this.setRecord(this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex], this.Scope);
+        };
     }
 
     createRecord() {
-        if(this.canEditRecord()) {
-            this.domain.commonCriteriaList.push(this.newCommonCriteria());
-            this.domain.commonCriteriaIndex = this.domain.commonCriteriaList.length - 1;
-            this.updateCurrentRecord();
-            this.domain.changeMade = true;
-            this.updateHeader();
-            this.scope.$broadcast('CREATED_COMMON_CRITERION');
+        if(this.canCreateRecord()) {
+            this.ipcommoncriteriadomain.selectedListRow = this.newRecord();
         }
     }
 
     deleteRecord() {
-        if(this.canEditRecord() && this.domain.commonCriteriaList.length > 0 && this.domain.commonCriteriaIndex != null) {
-            let deleted = this.domain.commonCriteriaList.splice(this.domain.commonCriteriaIndex, 1);
-            if(deleted.length > 0) {
-                this.domain.deletedCommonCriteriaList.push(deleted[0]);
-            }
-            if(this.domain.commonCriteriaIndex > 0) {
-                this.domain.commonCriteriaIndex--;
-            }
-            this.updateCurrentRecord();
-            this.domain.changeMade = true;
-            this.updateHeader();
-            this.scope.$broadcast('DELETED_COMMON_CRITERION');
+        if(this.canDeleteRecord()) {
+            this.ipCommonCriteriaWarningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            this.yesAction = () => {
+                if (!this.ipcommoncriteriadomain.newRecord) {
+                    let params = {
+                        critCode: this.ipcommoncriteriadomain.selectedRow.critCode,
+                        critRev: this.ipcommoncriteriadomain.selectedRow.critRev,
+                        businessUnit: this.ipcommoncriteriadomain.selectedRow.businessUnit
+                    };
+                    this.ipCommonCriteriaService.deleteIpCommonCriterion({ params }).then(data => {
+                        if (data.message) {
+                            this.ipCommonCriteriaWarningMessage = this.vari[0][data.message] || data.message;
+                            this.focusId = null;
+                            angular('#ipCommonCriteriaWarningMess').modal('show');
+                        } else {
+                            this.critCodeScope.$broadcast('CRIT_LIST_UPDATED');
+                        }
+                    });
+                } else {
+                    this.cancelNewRecord();
+                }
+            };
+            angular.element('#ipCommonCriteriaWarningMessYesNo').modal('show');
         }
     }
 
     saveRecordChanges() {
-        if(!this.noSaveCancel()) {
-            this.doSave().then(() => {
-                this.domain.changeMade = false;
-                this.scope.$broadcast('SAVED_COMMON_CRITERIA_CHANGES');
-            }, () => {
-            });
+        if(this.canSaveCancel()) {
+            if(!this.ipcommoncriteriadomain.selectedListRow.critCode) {
+                this.ipCommonCriteriaWarningMessage = this.vari[0].PLEASE_ENTER_A_CRITERIA_CODE_BEFORE_CONTINUING;
+                this.focusId = "commonCriteriaCode";
+                angular.element('#ipCommonCriteriaWarningMess').modal('show');
+                return;
+            }
+            if(this.newRecord) {
+                let params = {
+                    critCode: this.ipcommoncriteriadomain.selectedListRow.critCode,
+                    businessUnit: this.ipcommoncriteriadomain.selectedListRow.businessUnit
+                }
+                this.ipCommonCriteriaService.queryIpCommonCriteria(params).then(data => {
+                    if (data.message) {
+                        this.ipCommonCriteriaWarningMessage = this.vari[0][data.message] || data.message;
+                        this.focusId = null;
+                        angular.element('#ipCommonCriteriaWarningMess').modal('show');
+                    } else if(data.commonCriteriaList.length === 0) {
+                        let critStatus = 'A';
+                        if (this.ipSetup && this.ipSetup.reqCritApproval === 'T') {
+                            if (this.ipSetup.reqNeqCritReadyAppr === 'T') {
+                                critStatus = 'N';
+                            } else {
+                                critStatus = 'W';
+                            }
+                        }
+                        this.ipcommoncriteriadomain.selectedListRow.critStatus = critStatus;
+                        this.actuallySaveRecordChanges();
+                    } else {
+                        this.ipCommonCriteriaWarningMessage = this.vari[0].DUPLICATE_CRITERIA_RECORD;
+                        this.focusId = 'commonCriteriaCode';
+                        angular.element('#ipCommonCriteriaWarningMess').modal('show');
+                    }
+                });
+            } else {
+                this.actuallySaveRecordChanges();
+            }    
         }
     }
 
-    cancelRecordChanges() {
-        if(!this.noSaveCancel()) {
-            this.domain.commonCriteriaList.splice(0, this.domain.commonCriteriaList.length);
-            this.domain.deletedCommonCriteriaList.splice(0, this.domain.deletedCommonCriteriaList.length);
-            for(let commonCriterion of this.domain.oldCommonCriteriaList) {
-                this.domain.commonCriteriaList.push(this.copyCommonCriterion(commonCriterion));
+    actuallySaveRecordChanges() {
+        let params = {
+            record: this.ipcommoncriteriadomain.selectedListRow,
+            newRecord: this.ipcommoncriteriadomain.newRecord
+        };
+        this.ipCommonCriteriaService.saveIpCommonCriterion(params).then(data => {
+            if (data.message) {
+                this.ipCommonCriteriaWarningMessage = this.vari[0][data.message] || data.message;
+                this.focusId = null;
+                angular.element('#ipCommonCriteriaWarningMess').modal('show');
+            } else {
+                let newRecord = false;
+                if (this.ipcommoncriteriadomain.newRecord) {
+                    this.ipcommoncriteriadomain.criteriaGridData.push(this.ipcommoncriteriadomain.selectedListRow);
+                    newRecord = true;
+                }
+                this.ipcommoncriteriadomain.editingRecord = false;
+                this.ipcommoncriteriadomain.newRecord = false;
+                if (newRecord) {
+                    this.critCodeScope.$broadcast('CRIT_LIST_UPDATED');
+                }
             }
-            this.domain.commonCriteriaIndex = 0;
-            this.domain.changeMade = false;
-            this.updateHeader();
-            this.scope.$broadcast('CANCELED_COMMON_CRITERIA_CHANGES');
+        }, () => {
+        });
+    }
+
+    cancelRecordChanges() {
+        if(this.canSaveCancel()) {
+            if(!this.ipcommoncriteriadomain.newRecord) {
+                this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.originalSelectedListRow;
+                this.ipcommoncriteriadomain.editingRecord = false;
+            } else {
+                this.cancelNewRecord();
+            }
         }
+    }
+
+    newRecord() {
+        return {
+            critStatus: "",
+            measurementType: this.ipSetup && this.ipSetup.sampMthdDflt ? this.ipSetup.sampMthdDflt : null,
+            aql: this.ipSetup && this.ipSetup.aqlDflt ? this.ipSetup.aqlDflt : null,
+            inspectionLevel: this.ipSetup && this.ipSetup.inspLevelDflt ? this.ipSetup.inspLevelDflt : null,
+            units2: this.ipSetup && this.ipSetup.defUnits ? this.ipSetup.defUnits : null,
+            classification: this.ipSetup && this.ipSetup.dfltClassification ? this.ipSetup.dfltClassification : null,
+            firstarticle: this.ipSetup && this.ipSetup.dfltFirstarticle === 'T' ? 'T' : 'F',
+            lotByLot: this.ipSetup && this.ipSetup.dfltLotByLot === 'T' ? 'T' : 'F',
+            rework: this.ipSetup && this.ipSetup.dfltRework === 'T' ? 'T' : 'F',
+            engineering: this.ipSetup && this.ipSetup.dfltEngineering === 'T' ? 'T' : 'F'
+        };
+    }
+
+    cancelNewRecord() {
+        this.ipcommoncriteriadomain.selectedListRow = null;
+        this.ipcommoncriteriadomain.editingRecord = false;
+        this.ipcommoncriteriadomain.newRecord = false;
     }
 
     copyCommonCriterion(commonCriterion) {
@@ -179,6 +273,25 @@ class IpCommonCriteriaController extends IpInspectController {
             newCommonCriterion[key] = commonCriterion[key];
         }
         return newCommonCriterion;
+    }
+
+    clickWarningOk() {
+        if(this.focusId) {
+            $(`#${this.focusId}`).focus();
+            this.focusId = null;
+        }
+    }
+
+    clickWarningYes() {
+        if(this.yesAction) {
+            let yesAction = this.yesAction;
+            this.yesAction = null;
+            yesAction();
+        }
+    }
+
+    clickWarningNo() {
+        this.yesAction = null;
     }
 
     cleanup ( eventType ) {

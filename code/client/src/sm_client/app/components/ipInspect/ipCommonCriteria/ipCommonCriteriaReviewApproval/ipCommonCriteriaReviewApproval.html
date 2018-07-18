@@ -55,7 +55,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].REVIEW_APPROVAL_COMMENTS}}</label>
-                        <textarea style="width: 100%;" rows="20" id="reviewApprovalComments"></textarea>
+                        <textarea style="width: 100%;" rows="20" id="reviewApprovalComments" ng-disabled="!vm.isCommentsEditAllowed()"></textarea>
                     </div>
                 </div>
             </div>
