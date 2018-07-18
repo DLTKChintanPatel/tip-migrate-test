@@ -64,10 +64,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     loadListData(){
         this.ipCommonCriteriaList = this.ipcommoncriteriadomain.criteriaGridData? this.ipcommoncriteriadomain.criteriaGridData: [];
         this.pivotGridConfig = updatePivotGridConfig( this.ipCommonCriteriaList );
-        this.mapSource = new DevExpress.data.DataSource( {
-            "store":    this.ipCommonCriteriaList,
-            "paginate": false
-        } );
+
+        // let copiedList = [];
+        // for (let row of this.ipCommonCriteriaList) {
+        //     copiedList.push(row);
+        // }
+        // this.mapSource = new DevExpress.data.DataSource({
+        //     "store": copiedList,
+        //     "paginate": false
+        // });
+
         if(this.ipcommoncriteriadomain.newQueryExecuted){
             this.firstLoad = true;
             this.repaintGrid = true;
@@ -100,7 +106,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
 
-            if ( this.ipcommoncriteriadomain.criteriaGridData && this.ipcommoncriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
+            if ( this.ipcommoncriteriadomain.criteriaGridData && this.ipcommoncriteriadomain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
@@ -117,27 +123,29 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.changeSelectedRow();
                 }
 
-                this.mapSource.filter( filter ? filter : null );
-                this.mapSource.sort( sortOptions ? sortOptions : null );
+                this.ipcommoncriteriadomain.setCurrentGridResults(this.ipcommoncriteriadomain.criteriaGridData);
 
-                this.ipcommoncriteriadomain.setCurrentGridResults( this.mapSource.store()._array );
+                // this.mapSource.filter( filter ? filter : null );
+                // this.mapSource.sort( sortOptions ? sortOptions : null );
 
-                if ( filter || sortOptions ) {
-                    this.mapSource.load()
-                        .done( items => {
-                            $log.info( 'My filtered datasource', items );
-                            this.ipcommoncriteriadomain.setCurrentGridResults( items );
-                            if ( !this.firstLoad ) {
-                                this.ipcommoncriteriadomain.currentRecordIndex = 0;
-                                this.setRecord( ( this.ipcommoncriteriadomain.getCurrentGridResults()[this.ipcommoncriteriadomain.currentRecordIndex] ), this.parentScope );
-                                this.changeSelectedRow();
-                            // } else {
-                            //     this.firstLoad = false;
-                            }
-                        } );
-                // } else {
-                //     this.firstLoad = false;
-                }
+                // this.ipcommoncriteriadomain.setCurrentGridResults( this.mapSource.store()._array );
+
+                // if ( filter || sortOptions ) {
+                //     this.mapSource.load()
+                //         .done( items => {
+                //             $log.info( 'My filtered datasource', items );
+                //             this.ipcommoncriteriadomain.setCurrentGridResults( items );
+                //             //if ( !this.firstLoad ) {
+                //             //    this.ipcommoncriteriadomain.currentRecordIndex = 0;
+                //             //    this.setRecord( ( this.ipcommoncriteriadomain.getCurrentGridResults()[this.ipcommoncriteriadomain.currentRecordIndex] ), this.parentScope );
+                //             //    this.changeSelectedRow();
+                //             // } else {
+                //             //     this.firstLoad = false;
+                //             //}
+                //         } );
+                // // } else {
+                // //     this.firstLoad = false;
+                // }
 
                 // if ( Object.keys( this.domain.getNcData() ).length == 0 ) {
                 //     this.loadSelectedListRow( this.domain.selectedListRow );

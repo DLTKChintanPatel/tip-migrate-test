@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import alternatePartFindFormComponent from './alternatePartFindForm.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let alternatePartFindFormModule = angular.module('alternatepartfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
 .directive('tipalternatepartfindform', alternatePartFindFormComponent);
 
