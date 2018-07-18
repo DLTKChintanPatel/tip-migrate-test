@@ -7,22 +7,22 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-import ipCommonCriteriaCommonCriteriaComponent from './ipCommonCriteriaCommonCriteria.component';
+import ipCommonCriteriaDetailComponent from './ipCommonCriteriaDetail.component';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
-let IpCommonCriteriaCommonCriteria = angular.module( 'ipcommoncriteriacommoncriteria', [
+let IpCommonCriteriaDetail = angular.module( 'ipcommoncriteriadetail', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.ipinspect.ipcommoncriteria.ipcommoncriteriacommoncriteria', {
-                "url":      '/ipcommoncriteriacommoncriteria',
-                "template": '<ipcommoncriteriacommoncriteria></ipcommoncriteriacommoncriteria>'
+            .state( 'app.ipinspect.ipcommoncriteria.ipcommoncriteriadetail', {
+                "url":      '/ipcommoncriteriadetail',
+                "template": '<ipcommoncriteriadetail></ipcommoncriteriadetail>'
             } );
     } )
-    .directive('ipcommoncriteriacommoncriteria', ipCommonCriteriaCommonCriteriaComponent)
+    .directive('ipcommoncriteriadetail', ipCommonCriteriaDetailComponent)
 
-export default IpCommonCriteriaCommonCriteria;
+export default IpCommonCriteriaDetail;

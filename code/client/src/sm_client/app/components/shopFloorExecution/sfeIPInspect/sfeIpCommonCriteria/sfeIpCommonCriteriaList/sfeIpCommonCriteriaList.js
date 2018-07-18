@@ -9,7 +9,6 @@ import * as dx from 'DevExpress';
 import Grid from '../../../../grid/grid';
 import TipqaUi from '../../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../../common/adminUiDrawer/adminUiDrawer';
-import ipCommonCriteriaListService from '../../../../ipInspect/ipCommonCriteria/ipCommonCriteriaList/ipCommonCriteriaList.svc';
 import controller from '../../../../ipInspect/ipCommonCriteria/ipCommonCriteriaList/ipCommonCriteriaList.controller';
 import template from '../../../../ipInspect/ipCommonCriteria/ipCommonCriteriaList/ipCommonCriteriaList.html!text';
 
@@ -36,7 +35,6 @@ let ipCommonCriteriaList = angular.module( 'sfeipcommoncriterialist', [
                 "template": '<sfeipcommoncriterialist></sfeipcommoncriterialist>'
             } );
     } )
-    .directive( 'sfeipcommoncriterialist', ipCommonCriteriaListComponent )
-    .factory( 'ipCommonCriteriaListService', ipCommonCriteriaListService.factory );
+    .directive( 'sfeipcommoncriterialist', ipCommonCriteriaListComponent );
 
 export default ipCommonCriteriaList;

@@ -1,0 +1,120 @@
+<!-- manufacturer Find Form -->
+<div class="modal3" id="manufacturerQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.lang.FIND_MANUFACTURER }} Find Manufacturer</h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findManufacturerQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findManufacturerQuery')">
+                        <a id="fmanufacQuery" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.QUERY}}
+                        </a>
+                    </li>
+                    <li id="findManufacturerQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findManufacturerQueryResult')">
+                        <a id="fmanufacResult" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.lang.LIST}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="findManufacturerQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
+                            <button type="button" class="btn btn-default"  data-dismiss="modal" ng-click="vm.manufacturerGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findManufacturer()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="manufacturer">{{vm.lang.MANUFACTURER }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.manufacturer" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="description">{{vm.lang.DESCRIPTION }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="cagecode">{{vm.lang.CAGE_CODE }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.cageCode" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="dodaac">{{vm.lang.DO_DAAC }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.doDaac" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="duns">{{vm.lang.DUNS }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.duns" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="caoadp">{{vm.lang.CAO_ADP }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.caoAdp" />
+                        </div>
+                    </div>  
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="city">{{vm.lang.CITY }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.city" />
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="state">{{vm.lang.STATE }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.state" />
+                        </div>
+                    </div> 
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label for="country">{{vm.lang.COUNTRY }}</label>
+                        </div>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.country" />
+                        </div>
+                    </div> 
+                </div>
+                <div id="findManufacturerQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-offset-8 col-sm-4">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.manufacturerGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary"  ng-click="vm.manufacturerGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.manufacturerListGridContainer" gridconfig="vm.manufacturerListGridConfig" results="vm.manufacturerListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

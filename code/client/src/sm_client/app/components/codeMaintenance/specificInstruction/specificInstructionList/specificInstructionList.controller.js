@@ -106,7 +106,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             $log.info('onRowClick', e);
             this.domain.currentSelectedSpecificInstructionRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
-            this.$state.go("app.specificinstruction.specificinstructiondetails");
+            this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
         }
 
         gridConfig['stateStoring'] = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);

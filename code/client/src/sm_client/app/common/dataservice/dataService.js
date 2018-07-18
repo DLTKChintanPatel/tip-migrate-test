@@ -479,6 +479,10 @@ class DataService {
         return this.doPut( 'ip/setup', qryParms );
     }
 
+    queryIpCommonCriteria ( params ) {
+        return this.doPut( 'find/queryIpCommonCriteriaList', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }
@@ -1350,6 +1354,10 @@ class DataService {
 
     getFracasIdentifierList ( params ) {
         return this.doPut( 'find/getActiveorDeactiveFracasIdentifierList', params );
+    }
+
+    findManufacturerList ( params ) {
+        return this.doPut( 'find/manufacturer', params );
     }
 
     // setAmData(result){
@@ -2858,6 +2866,10 @@ class DataService {
         return this.doPut( 'saveOrUpdateOperationCodeData', params );
     }
 
+    saveOrUpdateSpecificInstructionData(params) {
+        return this.doPut('saveorupdatespecificinstructiondata', params);
+    }
+
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting ( params ) {
         return this.doPut( 'sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params );
     }
@@ -2992,6 +3004,10 @@ class DataService {
     getWOQueryResult ( params ) {
         return this.doPut( '/getWOQueryResult', params );
     }
+    
+    saveOrUpdateWorkOrderData ( params ) {
+        return this.doPut( 'saveOrUpdateWorkOrderData', params );
+    }
 
     getOperationToCommonCriteria ( params ) {
         return this.doPut( '/getOperationToCommonCriteria', params );
@@ -3008,6 +3024,10 @@ class DataService {
 
     saveFirstReceipt ( params ) {
         return this.doPut( 'fai/saveFirstReceipt', params );
+    }
+
+    deleteFirstReceipt ( params ) {
+        return this.doPut( 'fai/deleteFirstReceipt', params );
     }
 
     getRoutingList( params ) {

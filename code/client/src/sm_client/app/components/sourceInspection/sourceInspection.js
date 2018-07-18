@@ -15,6 +15,7 @@ import sourceInspectionDomain from './sourceInspection.domain';
 import sourceInspectionService from './sourceInspection.svc';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import 'angular-ui-sortable';
+import ManufacturerFindForm from '../common/manufacturerFindForm/manufacturerFindForm';
 
 let sourceInspection = angular.module('app.sourceinspection', [
     'ui.router',
@@ -23,7 +24,8 @@ let sourceInspection = angular.module('app.sourceinspection', [
     sourceIdentification.name,
     sourceResult.name,
     sourceNcCriteriaSelect.name,
-    'infodrilldownform'
+    'infodrilldownform',
+    'manufacturerfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
