@@ -52,6 +52,24 @@ class WOListController extends MasterDataController {
             }
         });
 
+        $scope.$on( 'WO_RECORD_CHANGED', function (event,arg) {
+            self.changeSelectedRow();
+        } );
+
+        $scope.$on( 'WORK_ORDER_CHANGED', function (event,arg) {
+            self.updateGridRow();
+        } );
+        
+        
+        // $scope.$on('WORK_ORDER_CREATE', function(event,arg){
+        //     this.$state.go('app.masterdata.mdworkorder.workorder'); 
+        // });
+    }
+
+    
+    updateGridRow(){
+        let dataGrid = getGridInstance( this.woListGridContainer );
+        dataGrid.selectRows(this.domain.selectedListRow, false );
     }
     
     listGetGridConfig ( self ) {
