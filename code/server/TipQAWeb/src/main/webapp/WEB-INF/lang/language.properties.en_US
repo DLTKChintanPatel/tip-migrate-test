@@ -2671,3 +2671,16 @@ HOST_IMPORT_DATE = Host Import Date
 ROUTE_SEQ_ID = Route Seq ID
 COPY_ROUTING = Copy Routing
 NC_LETTER = NC Letter
+DUPLICATE_ROUTING = A duplicate Routing exists in the database. Please re-enter
+BLANK_ROUTE_CODE = Route Code cannot be blank
+BLANK_ROUTE_NUMBER = Route Number must be greater than zero
+BLANK_STEP_ORDER = The Step Order cannot be blank
+BLANK_OPERATION_CODE = The Operation Code cannot be blank
+DUPLICATE_ROUTING_STEP = A duplicate Routing Step already exists in the database. Please re-enter
+OPERATION_CODE_INSPECTION = An Operation Code with Operation Control set to "Inspection" must have an Operation Method set to I or S.
+OPERATION_CODE_NOT_INSPECTION An Operation Code with Operation Control not set to "Inspection" must have an Operation Method set to N.
+CANCEL_SESSION_CHANGES = Canceling will ignore all changes made during this session. Are you sure you want to cancel?
+APPLY_SESSION_CHANGES = You have made changes to this record which will be saved as a new revision. Do you wish to continue?
+ROUTING_HISTORY_EXISTS = This Routing already exists in the history record. Do you want to use the history data?
+MANAGE_BY_ROUTING = Manage By Routing
+MANAGE_BY_WORK_ORDER = Manage By Work Order
