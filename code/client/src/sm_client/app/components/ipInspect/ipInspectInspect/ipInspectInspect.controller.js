@@ -35,6 +35,7 @@ class IpInspectInspectController extends IpInspectController {
         this.toolNumEntry = { "toolNum": "", "toolNumDesc": "", "toolBeingValidated": false }; //Tool entered on record tools dialog
         this.criteriaToolUsageData = []; //Dataset used by the record tools grid.
         this.focusId = "";
+        this.attachmentBarSetup();
 
         if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn  ) {
             this.inspectionData = this.domain.inspectDetails;
@@ -82,7 +83,7 @@ class IpInspectInspectController extends IpInspectController {
         //this.selectedRowIndex = 0;
         this.ipType = this.inspectionData.ipTypeObj;
         this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
-        this.attachmentBarSetup();
+
     }
 
     cleanup ( eventType ) {
