@@ -1,6 +1,6 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">   
-        <div class="col-md-6 col-sm-6">
+        <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.operationCode">
@@ -13,6 +13,8 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.subStepOrder">
             </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.partNumber">
@@ -26,8 +28,7 @@
                 <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.workOrder">
             </div>
         </div>
-
-        <div class="col-md-6 col-sm-6">
+        <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.specificInstructionQuery.activeRecords" ></div><label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
