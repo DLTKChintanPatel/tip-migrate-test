@@ -1356,6 +1356,10 @@ class DataService {
         return this.doPut( 'find/getActiveorDeactiveFracasIdentifierList', params );
     }
 
+    findManufacturerList ( params ) {
+        return this.doPut( 'find/manufacturer', params );
+    }
+
     // setAmData(result){
     //     this.AmData = result;
     // }
@@ -3030,16 +3034,23 @@ class DataService {
         return this.doPut('getRoutingList', params );
     }
 
-    getRoutingData(params){
-        return this.doPut('getRoutingData',params);
+    getRoutingData( params ) {
+        return this.doPut('getRoutingData', params );
     }
 
-    saveUpdateRouting(params){
-        return this.doPut('createSaveRoutingData',params);
+    saveUpdateRouting( params ) {
+        return this.doPut('createSaveRoutingData', params );
     }
 
-    deleteRoutingData(params){
-        return this.doPut('deleteRoutingData',params);
+    deleteRoutingData( params ) {
+        return this.doPut('deleteRoutingData', params );
+    }
+    getRoutingOpCodes( params ) {
+        return this.doPut('getRoutingOpCodes', params );
+    }
+
+    reactivateRouting( params ) {
+        return this.doPut('reactivateRouting', params );
     }
 
     deleteWorkOrderData(params){

@@ -980,6 +980,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 } else {
                     //Clocked ON
+                    self.domain.currentOperationInfo.operation = data.operationRecord;
                     self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                     self.activeClockOn( self, true );
                     self.domain.currentOperationInfo.isOperationEditable = true;
@@ -1761,7 +1762,7 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
         this.loadCustomElements();
-        recordIsViewOnly = self.domain.currentOperationInfo.isOperationReadOnly;
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
         
     }
 

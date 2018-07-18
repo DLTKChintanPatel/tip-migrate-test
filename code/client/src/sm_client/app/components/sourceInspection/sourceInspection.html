@@ -207,7 +207,7 @@
                                         <label>{{vm.vari[0].MANUFACTURER}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <select type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-options="temp for temp in vm.Gmanufacturer" ng-disabled="vm.disManDropDown"></select>
+                                        <input type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-disabled="vm.disManDropDown"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                                         <div ng-show="vm.manufactureReq" class="alert alert-danger">
                                             <strong>{{vm.vari[0].MANUFACTURER_REQ}}.</strong>
                                         </div>
@@ -317,6 +317,9 @@
     
     <!-- PO Number Find Form -->
     <tipponumberfindform lang='vm.vari[0]' pagescope='vm'></tipponumberfindform>
+
+    <!-- Manufacturer find form -->
+    <tipmanufacturerfindform lang='vm.vari[0]' pagescope='vm'></tipmanufacturerfindform>
 
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

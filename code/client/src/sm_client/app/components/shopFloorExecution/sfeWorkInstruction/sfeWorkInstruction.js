@@ -12,9 +12,10 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import RouteCodeFindForm from '../../common/routeCodeFindForm/routeCodeFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import sfeWorkInstructionQuery from './sfeWorkInstructionQuery/sfeWorkInstructionQuery';
 
 let sfeWorkInstruction = angular.module('sfeworkinstruction', [
-	'ui.router','dx','ngSanitize','app.common','workorderfindform','routecodefindform','partnumberfindform'
+	'ui.router','dx','ngSanitize','app.common','workorderfindform','routecodefindform','partnumberfindform', sfeWorkInstructionQuery.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

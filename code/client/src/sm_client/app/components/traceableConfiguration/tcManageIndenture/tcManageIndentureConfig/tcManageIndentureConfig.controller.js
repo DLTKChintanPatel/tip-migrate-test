@@ -19,7 +19,9 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
         if(this.traceableconfigurationdomain.manageIndenturedListsData){
             this.manageIndenturedConfig = this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation;
-            this.serialAssignAttachSettings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
+            if(this.manageIndenturedConfig) {
+                this.serialAssignAttachSettings.attachmentGrp = this.manageIndenturedConfig.custSnAttachmentGrp;
+            }
             this.memoText = this.traceableconfigurationdomain.manageIndenturedMemoText;
             if(!this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation){
                 this.setScreenViewOnly();

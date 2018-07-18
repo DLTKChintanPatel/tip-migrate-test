@@ -13,6 +13,7 @@ class mdRoutingQueryController extends mdRoutingController {
         this.mdRoutingQueryService = mdroutingQueryservice;
         this.vari = this.dataService.returnLanguage();
         this.queryData = [];
+        this.active = true;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -27,6 +28,7 @@ class mdRoutingQueryController extends mdRoutingController {
     }
 
     queryRouting(){
+        this.domain.selectedRouting = null;
         let params = {
             businessUnit: this.userData.businessUnit,
             routeCode: this.queryData.routeCode ,
@@ -48,6 +50,7 @@ class mdRoutingQueryController extends mdRoutingController {
             processCode: this.queryData.processCode ,
             toolNumber: this.queryData.toolNumber ,
             skillLevel: this.queryData.skillLevel ,
+            rStatus: (this.active == true ? "A" : "I"),
         }
         this.dataService.getRoutingList(params)
             .then(data => {
@@ -58,6 +61,7 @@ class mdRoutingQueryController extends mdRoutingController {
                 }
                 else{
                     this.domain.routingList = data.data.routeList;
+                    this.domain.active = this.active;
                     this.navigateToListTab();
                 }
             });
