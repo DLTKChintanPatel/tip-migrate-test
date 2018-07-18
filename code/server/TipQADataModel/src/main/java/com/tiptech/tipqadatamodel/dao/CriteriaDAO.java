@@ -854,9 +854,9 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("SELECT IP_OPERATION_TO_CRIT.CRIT_CODE \n");
         sb.append(",ICC.CRIT_DESC \n");
         sb.append(",IP_OPERATION_TO_CRIT.CRIT_CODE_ORDER \n");
-        sb.append(",IP_OPERATION_TO_CRIT_EXT.REVISED_BY");
-        sb.append(",IP_OPERATION_TO_CRIT_EXT.DATE_REVISED");
-        sb.append(",ICC.BUSINESS_UNIT AS ORIGINATED_BUSINESS_UNIT");
+        sb.append(",IP_OPERATION_TO_CRIT_EXT.REVISED_BY \n");
+        sb.append(",IP_OPERATION_TO_CRIT_EXT.DATE_REVISED \n");
+        sb.append(",ICC.BUSINESS_UNIT AS ORIGINATED_BUSINESS_UNIT \n");
         sb.append(",IP_OPERATION_TO_CRIT.BUSINESS_UNIT \n");
         sb.append(",IP_OPERATION_TO_CRIT.WAREHOUSE \n");
         sb.append("FROM IP_OPERATION_TO_CRIT \n");
@@ -866,6 +866,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("ON IP_OPERATION_TO_CRIT_EXT.IP_OPERATION_TO_CRIT_PK = IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
         sb.append("WHERE IP_OPERATION_TO_CRIT.OPERATION_CODE = :operationCode \n");
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
+        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits)");
         sb.append("AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM IP_COMM_CRIT CRT WHERE CRT.CRIT_CODE = ICC.CRIT_CODE)");
 
         Session session = sessionFactory.getCurrentSession();
@@ -891,8 +892,124 @@ public class CriteriaDAO extends BaseDAO{
         response.setCriteriaList(criteriaList);
         return response;
     }
-    public boolean saveOperationCodeToCommonCriteria(){
+    //#IP_OPERATION_TO_CRIT AND IP_OPERATION_TO_CRIT_EXT
+    public IpOperationToCrit getOperationCodeToCommonCriteria(String operationCode, String criteriaCode, List<String> businessUnits){
+        StringBuilder sb = new StringBuilder();
+        Session session = sessionFactory.getCurrentSession();
+        
+        sb.append("SELECT DISTINCT IP_OPERATION_TO_CRIT.OPERATION_CODE \n");
+        sb.append(",IP_OPERATION_TO_CRIT.CRIT_CODE \n");
+        sb.append(",IP_OPERATION_TO_CRIT.CRIT_CODE_ORDER \n");
+        sb.append(",IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
+        sb.append(",IP_OPERATION_TO_CRIT.BUSINESS_UNIT \n");
+        sb.append(",IP_OPERATION_TO_CRIT.WAREHOUSE \n");
+        sb.append(",IP_OPERATION_TO_CRIT_EXT.REVISED_BY \n");
+        sb.append(",IP_OPERATION_TO_CRIT_EXT.DATE_REVISED \n");
+        sb.append("LEFT JOIN IP_OPERATION_TO_CRIT_EXT \n");
+        sb.append("ON IP_OPERATION_TO_CRIT_EXT.IP_OPERATION_TO_CRIT_PK = IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
+        sb.append("WHERE IP_OPERATION_TO_CRIT.OPERATION_CODE = :operationCode \n");
+        sb.append("AND IP_OPERATION_TO_CRIT.CRITCODE = :criteriaCode \n");
+        sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
+        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits)");
+        
+        NativeQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("criteriaCode", criteriaCode);
+        query.setParameter("businessUnits", businessUnits);
+        
+        IpOperationToCrit result = new IpOperationToCrit();
+        
+        Object[] qItem = (Object[]) query.uniqueResult();
+        if(qItem != null){
+            result.setOperationCode((String) qItem[0]);
+            result.setCritCode((String) qItem[1]);
+            result.setCritCodeOrder(qItem[2] != null ? ((BigDecimal) qItem[2]).longValue() : null);
+            result.setBusinessUnit((String) qItem[3]);
+            result.setIpOperationToCritPk(((BigDecimal) qItem[2]).longValue());
+            result.setWarehouse((String) qItem[5]); 
+            result.setRevisedBy((String) qItem[6]);
+            result.setDateRevised((qItem[4] != null) ? (Date)qItem[4] : null);
+        }
+        
+        return result;
+    }
+            
+    public boolean createOperationCodeToCommonCriteria(String operationCode, String critCode, String critCodeOrder, String businessUnit, String warehouse, String loginId) throws Exception{
+        StringBuilder sb = new StringBuilder();
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = null;
+        boolean isSuccess = false;
+        try{
+            
+            Date dateNow = dateUtils.getCurrentDBDate();
+            
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);            
+            
+            sb.append("INSERT INTO IP_OPERATION_TO_CRIT \n");
+            sb.append("(OPERATION_CODE \n");
+            sb.append(",CRIT_CODE \n");
+            sb.append(",CRIT_CODE_ORDER \n");
+            sb.append(",BUSINESS_UNIT \n");
+            sb.append(",WAREHOUSE) \n");
+            sb.append("VALUES \n");
+            sb.append("(:operationCode \n");
+            sb.append(",:critCode \n");
+            sb.append(",:critCodeOrder \n");
+            sb.append(",:businessUnit \n");
+            sb.append(",:warehouse) \n");
+
+            
+            sb.append("INSERT INTO IP_OPERATION_TO_CRIT_EXT \n");
+            sb.append("(IP_OPERATION_TO_CRIT_PK \n");
+            sb.append(",REVISED_BY \n");
+            sb.append(",DATE_REVISED \n");
+            sb.append("VALUES \n");
+            sb.append("((SELECT IP_OPERATION_TO_CRIT_EXT \n");
+            sb.append("FROM IP_OPERATION_TO_CRIT \n");
+            sb.append("WHERE OPERATION_CODE = :operationCode AND CRIT_CODE = :critCode AND BUSINESS_UNIT = businessUnit  \n");
+            if(warehouse == null){ 
+                sb.append("AND warehouse IS NULL");
+            }else{
+                sb.append("AND warehouse = :warehouse");
+            }
+            sb.append(")\n");
+            sb.append(",loginId \n");
+            sb.append(",:datetime \n");
+            sb.append(")");
+            
+            NativeQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter(":operationCode", operationCode);
+            query.setParameter(":critCode", critCode);
+            query.setParameter(":businessUnit", businessUnit);
+            query.setParameter(":warehouse", warehouse);
+            query.setParameter(":loginId", loginId);
+            query.setParameter(":dateTime", dateNow);
+            query.executeUpdate();
+            
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        }catch (Exception e){ 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            tx.rollback();
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+        
+        
+    }
+    public boolean deleteOperationCodeToCommonCriteria(){
+        return true;
+    }
+    
+    public boolean updateOperationCodeToCommonCriteria(){
         IpOperationToCrit opCrit = new IpOperationToCrit();
+        
         //save op to common criteria relation, save to op_to_crit_ext in same transaction by grabbing new ip_operation_to_crit_pk        
         return true;
     }

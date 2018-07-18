@@ -1,6 +1,7 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListD
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationToCommonCritieriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
@@ -139,6 +141,21 @@ public class OperationCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeToCommonCriteriaResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    //saveOperationToCommonCriteria
+    @RequestMapping(value = "/createOperationToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO getOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCritieriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = operationCodeService.createOperationCodeToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
@@ -19,6 +21,7 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationToCommonCritieriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -355,4 +358,26 @@ public class OperationCodeService {
         
         return response;
     }
+    public IpOperationToCrit getOperationToCommonCriteria(String operationCode, String criteriaCode, List<String> businessUnitList){
+        criteriaDAO.getOperationCodeToCommonCriteria(operationCode, criteriaCode, businessUnitList);
+        return null;
+    }
+    
+    public BaseDTO createOperationCodeToCommonCriteria(OperationToCommonCritieriaRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnits =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        try{
+            //OperationCode //needs to pass in.
+            //CriteriaCode (check if the code exists), if not then can save.
+            //critCodeOrder //can be null
+            //businessUnit //current business unit
+            //warehouse //can be null
+            //loginId //user's login id
+            boolean isSuccess = criteriaDAO.createOperationCodeToCommonCriteria("Assy", "COMMON1",null, "DEM", "1","2");
+        }catch(Exception e){
+            return response;
+        }
+        return response;
+    }
+    
 }
