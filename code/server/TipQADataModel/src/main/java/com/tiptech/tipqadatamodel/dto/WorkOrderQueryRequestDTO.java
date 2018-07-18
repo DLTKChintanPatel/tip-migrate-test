@@ -16,6 +16,7 @@ import java.util.Date;
 public class WorkOrderQueryRequestDTO extends BaseDTO{
     
     private String businessUnit;
+    private String RStatus;
     private String workOrder;
     private String workOrderStatus;
     private String workOrderType;
@@ -64,6 +65,14 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.businessUnit = businessUnit;
     }
 
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+    
     public String getWorkOrder() {
         return workOrder;
     }
