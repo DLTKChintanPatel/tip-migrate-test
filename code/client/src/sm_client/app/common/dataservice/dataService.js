@@ -1352,6 +1352,10 @@ class DataService {
         return this.doPut( 'find/getActiveorDeactiveFracasIdentifierList', params );
     }
 
+    findManufacturerList ( params ) {
+        return this.doPut( 'find/manufacturer', params );
+    }
+
     // setAmData(result){
     //     this.AmData = result;
     // }
