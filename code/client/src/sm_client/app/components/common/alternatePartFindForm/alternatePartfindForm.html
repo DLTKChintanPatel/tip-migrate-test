@@ -83,7 +83,7 @@
                             <label for="AlternatePart">{{vm.lang.MANUFACTURER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.manufacturer" />
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.manufacturer"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                         </div>
                     </div>
                     <div class="row">
@@ -122,3 +122,5 @@
 </div>
 
 <infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>
+
+<tipmanufacturerfindform lang='vm.lang' pagescope='vm'></tipmanufacturerfindform>

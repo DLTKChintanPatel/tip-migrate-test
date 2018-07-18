@@ -12,8 +12,14 @@ class mdRoutingRouteController extends mdRoutingController {
         this.userData = this.dataService.getUser().getUserData();
         this.mdRoutingRouteService = mdroutingRouteservice;
         this.vari = this.dataService.returnLanguage();
+        if(this.domain.routingData){
+          this.routeCode = this.domain.routingData.routeCode;  
+        }else{
+            this.routeCode = [];
+        }
+        
 
-        this.routeCode = this.domain.routingData.routeCode;
+        this.historyRecord = [];
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -29,14 +35,38 @@ class mdRoutingRouteController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_SAVE', function(event,arg){
-            self.saveRecord();
+            self.validateRecord();
         });
+
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+            if(self.domain.recordEdited){
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#generalRoutingRouteWarningModal').modal('show');   
+            }
+            // transitionTo() promise will be rejected with 
+            // a 'transition prevented' error
+         })
 
     }
 
     startedEditing(){
         this.domain.recordEdited = true; 
         this.domain.isNew = false;
+    }
+
+    validateRecord(){
+        if(this.routeCode.routeCode){
+            if(this.routeCode.routeNumber){
+                this.saveRecord();
+            }else{
+                this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
+                angular.element('#generalRoutingRouteWarningModal').modal('show');
+            }
+        }else{
+            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+            angular.element('#generalRoutingRouteWarningModal').modal('show');
+        }
     }
 
     saveRecord(){
@@ -46,13 +76,23 @@ class mdRoutingRouteController extends mdRoutingController {
             routeCode: this.routeCode,
             operationSteps: this.domain.routingData.operationSteps,
         }
-        //params.routeCode.routeReleased = (params.routeCode.routeReleased == true ? "T" : "F");
         this.dataService.saveUpdateRouting(params)
         .then(data => {
             $log.info('routingList: ', data);
             if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element('#generalRoutingWarningModal').modal('show');
+                if(data.data.message == "DUPLICATE_ROUTING"){
+                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                    angular.element('#generalRoutingRouteWarningModal').modal('show');
+                }else if(data.data.message == "ROUTING_HISTORY_EXISTS"){
+                    this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
+                    this.historyRecord = data.data.routeCode;
+                    angular.element('#duplicateRoutingRouteWarningModal').modal('show');
+                }else{
+                   this.warningMessage = data.data.message; 
+                   angular.element('#generalRoutingRouteWarningModal').modal('show');
+                }
+                
+                
             }
             else{
                 if(this.domain.newRecord == true){
@@ -65,7 +105,34 @@ class mdRoutingRouteController extends mdRoutingController {
                 }
                 this.domain.routingData = data.data;
                 this.routeCode = data.data.routeCode;
-                //this.routeCode.routeReleased = data.data.routeCode.routeReleased == "T" ? true : false;
+                this.domain.newRecord = false;
+                this.domain.recordEdited = false; 
+            }
+        });
+    }
+
+    usehistory(){
+        this.historyRecord.whoModified = this.userData.loginId;
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            routeCode: this.historyRecord,
+        } 
+        this.dataService.reactivateRouting(params)
+        .then(data => {
+            $log.info('routingList: ', data);
+            if (data.data.message) {
+                this.warningMessage = data.data.message; 
+                angular.element('#generalRoutingRouteWarningModal').modal('show');
+            }
+            else{
+        
+                this.domain.routingList.push(data.data.routeCode);
+                this.domain.selectedRouting = data.data.routeCode;
+                this.domain.selectedRoutingIndex = (this.domain.routingList.length - 1);
+               
+                this.domain.routingData = data.data;
+                this.routeCode = data.data.routeCode;
                 this.domain.newRecord = false;
                 this.domain.recordEdited = false; 
             }
