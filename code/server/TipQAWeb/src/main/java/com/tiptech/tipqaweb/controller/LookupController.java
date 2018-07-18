@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
@@ -68,6 +69,7 @@ import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
+import com.tiptech.tipqaservices.dto.FindManufacturerResponseDTO;
 import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
@@ -762,6 +764,21 @@ public class LookupController {
             response = new FindFormDepartmentListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/manufacturer", method = RequestMethod.PUT)
+    public @ResponseBody FindManufacturerResponseDTO findManufacturers(@RequestBody FindFormManufacturerRequestDTO req) throws Exception{
+        FindManufacturerResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findManufacturer(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindManufacturerResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }

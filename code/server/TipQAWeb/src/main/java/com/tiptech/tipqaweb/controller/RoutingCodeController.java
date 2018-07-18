@@ -6,11 +6,13 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.RoutingCodeService;
@@ -93,6 +95,38 @@ public class RoutingCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getRoutingOpCodes", method = RequestMethod.PUT)
+    public RoutingOpResponseDTO getRoutingOpCodes(@RequestBody BaseRequestDTO req){
+        RoutingOpResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = routingCodeService.getRoutingOpCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RoutingOpResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/reactivateRouting", method = RequestMethod.PUT)
+    public RoutingUpdateResponseDTO reactivateRouting(@RequestBody RoutingUpdateRequestDTO req){
+        RoutingUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = routingCodeService.reactivateRouting(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RoutingUpdateResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

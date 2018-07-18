@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GModelNumber;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -79,6 +81,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormDispositionCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
@@ -137,6 +140,7 @@ import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
+import com.tiptech.tipqaservices.dto.FindManufacturerResponseDTO;
 import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindStandardTextResponseDTO;
@@ -167,6 +171,9 @@ public class LookupService {
 
     @Autowired
     private GVendorDAO gVendorDAO;
+    
+    @Autowired
+    private GManufacturerDAO gManufacturerDAO;
 
     @Autowired
     private ContractDAO contractDAO;
@@ -398,6 +405,16 @@ public class LookupService {
         response.setContractList(contractList);
         return response;
     }
+    
+     public FindManufacturerResponseDTO findManufacturer(FindFormManufacturerRequestDTO request){
+        FindManufacturerResponseDTO response = new FindManufacturerResponseDTO();
+        List<GManufacturer> manufacturerList = new ArrayList<>();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        manufacturerList = gManufacturerDAO.getManufacturerList(businessUnitList, request);
+        response.setgManufacturerList(manufacturerList);
+        return response;
+    }
+
 
     public FindFormCustomerListResponseDTO getCustomerList(FindFormCustomerRequestDTO req){
         FindFormCustomerListResponseDTO response = new FindFormCustomerListResponseDTO();

@@ -1176,7 +1176,7 @@ public class TraceableConfigurationListService {
             List<Long> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
             tempChart.setTiCount(tiList.size());
 
-            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, req.getUlLotCode()));
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode()));
 
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
@@ -1228,16 +1228,16 @@ public class TraceableConfigurationListService {
 
     public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode) {
         String response = "";
-        if (sn != null) {
+        if (!StringHelper.isNullorEmpty(sn)) {
             response += ("S/N: " + sn + "</br>");
         }
-        if (StringHelper.isNullorEmpty(lotCode)) {
+        if (!StringHelper.isNullorEmpty(lotCode)) {
             response += ("L/C: " + lotCode + "</br>");
         }
-        if (pn != null) {
+        if (!StringHelper.isNullorEmpty(pn)) {
             response += ("P/N: " + pn + "</br>");
         }
-        if (partDesc != null) {
+        if (!StringHelper.isNullorEmpty(partDesc)) {
             response += (partDesc + "</br>");
         }
 //        if(op != null){

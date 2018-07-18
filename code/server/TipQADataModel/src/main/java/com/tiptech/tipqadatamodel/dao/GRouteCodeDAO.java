@@ -193,8 +193,24 @@ public class GRouteCodeDAO {
             sql.append(" , G_ROUTE_OPERATION_STEPS op ");
         }
         
-        sql.append(" WHERE rc.R_STATUS = 'A' ");
-        sql.append(" AND rc.BUSINESS_UNIT IN (:businessUnitList) ");
+        if(!StringHelper.isNullorEmpty(req.getrStatus())){
+            if(req.getrStatus().equals("I")){
+                 sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
+                 sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
+            }
+        }
+        
+        sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");
+        
+        if(!StringHelper.isNullorEmpty(req.getrStatus())){
+            if(req.getrStatus().equals("A")){
+                sql.append(" AND rc.R_STATUS = 'A' ");
+            }else{
+                sql.append(" AND rc.R_STATUS = 'I' ");
+            }
+             
+         }
+        
         
         if(!StringHelper.isNullorEmpty(req.getRouteCode())){
             if(req.getRouteCode().contains("%") || req.getRouteCode().contains("_")){
@@ -332,7 +348,7 @@ public class GRouteCodeDAO {
         SQLQuery query = session.createSQLQuery(sql.toString());
         
         query.setParameter("businessUnitList", businessUnitList);
-        
+                
         if(!StringHelper.isNullorEmpty(req.getRouteCode())){
            query.setParameter("routeCode", req.getRouteCode()); 
         }
@@ -424,11 +440,11 @@ public class GRouteCodeDAO {
          return response;
     }
     
-    public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, List<String> businessUnitList){
+    public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, List<String> businessUnitList, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("RStatus", rStatus));
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeRev", routeRev));
         GRouteCode response = (GRouteCode) cr.uniqueResult();   
@@ -439,7 +455,6 @@ public class GRouteCodeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        cr.add(Restrictions.eq("RStatus", "A"));
         if(!StringHelper.isNullorEmpty(routeCode)){
            cr.add(Restrictions.eq("routeCode", routeCode)); 
         }
