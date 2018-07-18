@@ -16,6 +16,7 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private String workOrder;
     private Long stepOrder;
     private Long subStepOrder;
+    private String rStatus;
 
     public SFEInstructionDataRequestDTO() {
         super();
@@ -77,6 +78,14 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
+    }
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getrStatus() {
+        return rStatus;
     }
     
     public boolean validate() throws Exception {

@@ -15,6 +15,9 @@ import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsAndStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
@@ -175,6 +178,20 @@ public class WorkOrderController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(th.getMessage(), th);
             response.setMessage(th.getMessage()); 
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveOrUpdateWorkOrderData", method = RequestMethod.PUT)
+    public SaveWorkOrderResponseDTO saveOrUpdateOperationCodeData(@RequestBody SaveWorkOrderDataRequestDTO request){
+        SaveWorkOrderResponseDTO response = null;
+        try {
+            response = workOrderService.saveOrUpdateWorkOrderData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveWorkOrderResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

@@ -151,6 +151,9 @@ public class InspectionService {
     private DateUtils dateUtils;
     
     @Autowired
+    private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
     
     @Autowired
@@ -3093,18 +3096,16 @@ public class InspectionService {
         valcnt = addCriteria( req.getCompletedBy(), "IP_FIRST_RECEIPT.COMPLETED_BY", valcnt, criteria, values );
         valcnt = addCriteria( req.getDateCompleted(), "IP_FIRST_RECEIPT.DATE_COMPLETED", valcnt, criteria, values );
         
-        if ( "I".equals( req.getrStatus() ) ) {
-            String crit = "IP_RECORD.R_STATUS = 'I'";
-            criteria.add( crit );
-        } else {
-            String crit = "( IP_RECORD.R_STATUS = 'A' OR IP_RECORD.R_STATUS IS NULL OR IP_RECORD.R_STATUS = '' )";
-            criteria.add( crit );
-        }
-            
-        valcnt = addCriteria( req.getrStatus(), "IP_RECORD.R_STATUS", valcnt, criteria, values );
-        
         List<FaiDTO> list = inspectionDAO.queryFai( buList, criteria, values );
-        response.setFaiList( list );
+        // export restricted?
+        List<FaiDTO> res = new ArrayList<>();
+        for ( FaiDTO dto : list ) {
+            if ( !exportLicenseSvc.exportRestricted( dto.getPartNumber(), "", Boolean.TRUE ) ) {
+                res.add( dto );
+            }
+        }
+        
+        response.setFaiList( res );
         
         return response;
     }
@@ -3171,8 +3172,8 @@ public class InspectionService {
         }
         
         // check for duplicate
-        List<IpFirstReceipt> result = inspectionDAO.getFaiIpRecords ( rec.getPartNumber(), rec.getPartRevision(), rec.getOperationCode(), buList );
-        if ( result != null ) {
+        List<IpFirstReceipt> result = inspectionDAO.getFaiIpRecords( rec.getPartNumber(), rec.getPartRevision(), rec.getOperationCode(), buList );
+        if ( result != null && result.size() > 0 ) {
             // check if my record 
             boolean foundMe = false;
             for ( IpFirstReceipt item : result ) {
@@ -3194,6 +3195,13 @@ public class InspectionService {
         }
         
         return tempMessage.trim();
+    }
+    
+    private void updateModified( IpFirstReceipt rec ) throws Exception {
+        String loginId = userInfo.getLoginId();
+        Date now = dateUtils.getCurrentDBDate();
+        rec.setDateModified( now );
+        rec.setWhoModified( loginId );
     }
     
     private FaiDTO createFirstReceipt( FaiDTO req ) throws Exception {
@@ -3262,6 +3270,15 @@ public class InspectionService {
         if ( req.getFaiScopeAttachGrp() == null ) {
             req.setFaiScopeAttachGrp( Long.valueOf( 0 ) );
         }
+        if ( req.getIpFirstReceiptPk() == null ) {
+            req.setIpFirstReceiptPk( Long.valueOf( 0 ) );
+        }
+        if ( req.getIpFirstRecptId() == null ) {
+            req.setIpFirstRecptId( Long.valueOf( 0 ) );
+        }
+        if ( StringUtils.isEmpty( req.getBusinessUnit() ) ) {
+            req.setBusinessUnit( userInfo.getBusinessUnit() );
+        }
         
         IpFirstReceipt rec = new IpFirstReceipt();
         PropertyHelper.copyProperties( req, rec );
@@ -3272,8 +3289,11 @@ public class InspectionService {
             response.setMessage( errors ); 
             return response;
         }
+        
         long mtsn = memoService.saveMemo( "IP", req.getBusinessUnit(), req.getFaiScope(), null );
         rec.setFaiScopeMtsn( mtsn );
+        
+        updateModified( rec );
         
         inspectionDAO.saveIpFirstReceipt ( rec );
         Long id = rec.getIpFirstRecptId();
@@ -3291,7 +3311,7 @@ public class InspectionService {
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
         
-        PropertyHelper.copyProperties( req, rec, PropertyHelper.getNullPropertyNames( req ) );
+        PropertyHelper.copyProperties( req, rec );
         
         // check for duplicate / required
         String errors = validateFirstReceipt( rec, true, warningsAccepted );
@@ -3321,36 +3341,47 @@ public class InspectionService {
         // increment revision
         rec.setRevision( rec.getRevision() + 1 );
         
+        updateModified( rec );
+        
         inspectionDAO.saveIpFirstReceipt ( rec );
         
         PropertyHelper.copyProperties( rec, response );
+        
+        response.setWorkOrder( req.getWorkOrder() );
+        response.setFactoryCode( req.getFactoryCode() );
         
         return response;
     }
     
     public FaiDTO saveFirstReceipt( FaiDTO req ) throws Exception {
-        FaiDTO response = new FaiDTO();
-        // check for required
-        if ( StringUtils.isEmpty( req.getFaiType() ) ) {
-            // FAITYPE_REQUIRED
-        }
-        if ( StringUtils.isEmpty( req.getPartType() ) ) {
-            // PARTTYPE_REQUIRED
-        }
-        if ( StringUtils.isEmpty( req.getOperationCode() ) ) {
-            List<IpType> list = inspectionDAO.getIpTypes( userInfo.getBusinessUnit() );
-            // WARNING_ENTER_VALID_OPERATION_CODE
-        }
-        if ( StringUtils.isEmpty( req.getPartRevision() ) ) {
-            IpSetup ipSetup = inspectionDAO.getIpSetup( req.getBusinessUnit() );
-            // PARTREV_REQUIRED
-        }
+        FaiDTO response = null;
         
-        // continue
         if ( req.getIpFirstReceiptPk() == null || req.getIpFirstReceiptPk() == 0 ) {
             response = createFirstReceipt( req );
         } else {
             response = updateFirstReceipt( req );
+        }
+        
+        return response;
+    }
+    
+    public FaiDTO deleteFirstReceipt( FaiDTO req ) {
+        FaiDTO response = null;
+        
+        Long ipFirstReceiptPk = req.getIpFirstReceiptPk();
+        
+        if ( ipFirstReceiptPk == null || ipFirstReceiptPk == 0 ) {
+            response = new FaiDTO();
+            response.setMessage( "No primary key included. Unable to delete.");
+        } else {
+        
+            boolean success = inspectionDAO.deleteIpFirstReceipt( ipFirstReceiptPk );
+
+            if ( success ) {
+                response = req;
+            } else {
+                response = new FaiDTO();
+            }
         }
         
         return response;

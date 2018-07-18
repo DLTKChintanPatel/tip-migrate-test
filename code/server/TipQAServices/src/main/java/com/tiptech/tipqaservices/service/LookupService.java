@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -671,6 +672,14 @@ public class LookupService {
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<IpCommCrit> commCritList = critieraDAO.getIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getCritDesc(), req.getClassification());
+        response.setCommonCriteriaList(commCritList);
+        return response;
+    }
+    
+    public FindFormIpCommonCriteriaResponseDTO queryIpCommonCriteriaList(QueryIpCommonCriteriaRequestDTO req){
+        FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.isRequireRevision());
         response.setCommonCriteriaList(commCritList);
         return response;
     }
