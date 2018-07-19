@@ -227,7 +227,7 @@ class IpInspectController extends ComponentController {
                 }
             } );
     }
-nc
+
     getIPTypeList () {
         return this.dataService.getIPTypeList().then( result => result.data );
     }
@@ -1310,6 +1310,7 @@ nc
             this.getSerialNums().then( () => {
                 if ( self.unassigned.length == 1 ) {
                     self.assigned.push( self.unassigned.pop() );
+                    self.setTpTrans( "ipCreate" );
                     self.twoPaneDone();
                 }
 
@@ -1393,8 +1394,7 @@ nc
                     "rightTitle":   self.vari[0].ASSIGNED,
                     "rightItems":   self.assigned,
                     "minLeft":      minLeft,
-                    "minRight":     minRight,
-                    "twoPaneCaller": "IPINSPECT" //may not be needed
+                    "minRight":     minRight
                 };
                 openTwoPaneForm( self, lrparams );
                 angular.element( "#twoPaneForm" ).modal( "show" );
@@ -1410,44 +1410,8 @@ nc
         $log.info( this.assigned );
         switch ( this.getTpTrans() ) {
             case "ipCreate":
-                this.selectedSerialNumberListUpdate();
-                break;
             default:
-                this.serialNumberList = this.assigned;
-                this.openNcSnList = [];
-                let params = {
-                    "workOrder":     this.dataObject.gWorkOrders.workOrder,
-                    "businessUnit":  this.dataObject.gWorkOrders.businessUnit,
-                    "serialNumbers": this.serialNumberList,
-                };
-                this.dataService.getOpenNcSnList( params ).then( result =>{
-                    this.openNcSnList = result.data.openNcList;
-                    if ( this.openNcSnList && this.openNcSnList.length == 0 ) {
-                        //if no openSn, just complete
-                        if ( this.serialNumberList ) {
-                            this.checkforNotCompeteSnOperations( this.serialNumberList );
-                        }
-                    } else {
-                        //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
-                        if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
-                            this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.openNcSnList.toString() );
-                            angular.element( "#openNCSNproceedModal" ).modal( "show" );
-                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
-                            //if warn is true allowOpen is false, show "not allowed" modal
-                            this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
-                            angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
-                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
-                            //if allowOpen is still false show "not allowed" modal
-                            this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
-                            angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
-                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
-                            //if warn is false, and allow is true, just do it.
-                            if ( this.serialNumberList ) {
-                                this.checkforNotCompeteSnOperations( this.serialNumberList );
-                            }
-                        }
-                    }
-                } );
+                this.selectedSerialNumberListUpdate();
                 break;
         }
         this.setTpTrans( "" );
