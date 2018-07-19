@@ -119,8 +119,11 @@
                     <div class="col-md-2">
                         <label for="whoModified">{{vm.lang.REVISED_BY}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-2 input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly ng-model="vm.itemMasterHoldData.whoModified">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownRevisedBy()">
+                            <i class="glyphicon glyphicon-info-sign" />
+                        </span>
                     </div>
                     <div class="col-md-2">
                         <label for="dateModified">{{vm.lang.DATE_REVISED}}</label>
@@ -140,8 +143,11 @@
                     <div class="col-sm-2">
                         <label for="whoHeld">{{vm.lang.HELD_BY}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-2 input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly ng-model="vm.itemMasterHoldData.whoHeld">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownHeldBy()">
+                            <i class="glyphicon glyphicon-info-sign" />
+                        </span>
                     </div>
                     <div class="col-sm-2">
                         <label for="dateHeld">{{vm.lang.DATE_HELD}}</label>
@@ -161,8 +167,11 @@
                     <div class="col-sm-2">
                         <label for="whoReleased">{{vm.lang.RELEASED_BY}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-2 input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly ng-model="vm.itemMasterHoldData.whoReleased">
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownReleasedBy()">
+                            <i class="glyphicon glyphicon-info-sign" />
+                        </span>
                     </div>
                     <div class="col-sm-2">
                         <label for="dateReleased">{{vm.lang.DATE_RELEASED}}</label>
@@ -218,7 +227,7 @@
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.lang.ITEM_MASTER_CONTROL}}</h5>
             </div>
-            <div class="modal-body" style="white-space:pre-line;">
+            <div class="modal-body" styl="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
@@ -233,3 +242,5 @@
         </div>
     </div>
 </div>
+
+<infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>

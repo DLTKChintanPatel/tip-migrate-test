@@ -5,36 +5,31 @@
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <div class="pull-right">
-                <!-- ng-disabled="!vm.allowPrev()"  -->
-                <button class="btn" title="Beginning" ng-click="vm.firstRecord()">
+                <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <!-- ng-disabled="!vm.allowPrev()" -->
-                <button class="btn" title="Back" ng-click="vm.prevRecord()">
+                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <!-- ng-disabled="!vm.allowNext()" -->
-                <button class="btn" title="Forward" ng-click="vm.nextRecord()">
+                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <!-- ng-disabled="!vm.allowNext()" -->
-                <button class="btn" title="End"  ng-click="vm.lastRecord()">
+                <button class="btn" title="End" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" title="New" ng-disabled="!vm.canCreateCorrectiveAction()" ng-hide="vm.domain.getQuery().rStatus == 'I'"
-                    ng-click="vm.createCorrectiveAction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createWorkOrder()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCA()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.allowDelete()" ng-click="vm.deleteWorkOrder()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.saveWorkOrder()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.cancelWorkOrder()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn btn-md btn-primary" ng-click="vm.reactiveWorkOrder()">{{vm.vari[0].REACTIVATE}} 
+                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isWOActiveList" ng-click="vm.reactiveWorkOrder()">{{vm.vari[0].REACTIVATE}}
                 </button>
             </div>
         </div>
@@ -67,5 +62,22 @@
             </li>
         </ul>
         <ui-view></ui-view>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal fade" id="workOrderDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
     </div>
 </div>

@@ -42,6 +42,10 @@ class WOQueryController extends MasterDataController {
 
         this.loadPreQueryData();
 
+        // $scope.$on('WORK_ORDER_CREATE', function(event,arg){
+        //     this.$state.go('app.masterdata.mdworkorder.workorder'); 
+        // });
+
     }
 
     initMiscProperties() {

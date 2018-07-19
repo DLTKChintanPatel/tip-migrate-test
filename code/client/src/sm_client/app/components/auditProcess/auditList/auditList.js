@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import PivotGrid from '../../pivotGrid/pivotGrid'
 import auditListComponent from './auditList.component';
 import auditListService from './auditList.svc';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let auditList = angular.module('auditList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','pivotgrid',
+	'ui.router','dx','ngSanitize','app.common', 'grid','pivotgrid', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
