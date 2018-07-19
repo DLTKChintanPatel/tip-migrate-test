@@ -30,55 +30,6 @@ class caApprovalsService {
         return this.dataService.sortCaApprovals(request).then(result => result.data);
     }
 
-    getApprovalsGridColumns(lang){
-        let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'revision',
-               caption: lang.REVISION
-           },
-           {            
-                alignment: 'center',
-                dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO
-            },
-            {            
-                alignment: 'center',
-                dataField: 'datetimeAppr',
-                caption: lang.DATE_TIME_APPRO
-            },
-            {            
-                alignment: 'center',
-                dataField: 'approvedby',
-                caption: lang.APPROVED_BY
-            },
-            {            
-                alignment: 'center',
-                dataField: 'na',
-                caption: lang.N_A,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T')? true: false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F') ;
-                    this.defaultSetCellValue(rowData, newValue);
-                },
-                width: '10%'
-            },
-            {
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc',
-                visible: false
-            },     
-
-       ];
-       return columns;
-   }
-
       static factory(dataService) {
         return new caApprovalsService(dataService);
     }

@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CapabilityCodeController extends CodeMaintenanceController {
-    constructor(capabilityCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(capabilityCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
         super('capabilityCode', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
         super.activate();
         this.gridContainer = 'gridContainer';
@@ -13,6 +13,8 @@ class CapabilityCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         this.insertRowData = null; //saves row data for reactivate.
 
@@ -245,12 +247,12 @@ class CapabilityCodeController extends CodeMaintenanceController {
         getGridInstance(this.gridContainer).refresh();
     }
     
-    drilldownARevisedBy(index) {
+    drilldownRevisedBy(index) {
         let datagrid = getGridInstance(this.gridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -286,8 +288,8 @@ class CapabilityCodeController extends CodeMaintenanceController {
                 dataField: 'revisedBy',
                 caption: lang.REVISED_BY,
                 cellTemplate: (container, options) => {
-                    if(options.data.checkedOutBy) {
-                        container.append(`${options.data.checkedOutBy} `);
+                    if(options.data.revisedBy) {
+                        container.append(`${options.data.revisedBy} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }

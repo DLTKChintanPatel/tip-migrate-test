@@ -6,7 +6,7 @@ import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
-    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, $filter ) {
+    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter ) {
         super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.fromState = $stateParams.fromState;
         this.state = $state;
@@ -23,6 +23,8 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.currentLetter = $stateParams.currentLetter;
         this.isDataValid = false;
         this.isModified = false;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
 
         $scope.$on( 'tip:logout', () => {
@@ -106,7 +108,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     getTaskPlanGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridColumns( this.vari[0], self );
+        gridConfig.columns = this.getTaskPlanGridColumns( this.vari[0], self );
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -786,6 +788,113 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    drilldownAssignedTo(index) {
+        let datagrid = getGridInstance(this.caTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownCompletedBy(index) {
+        let datagrid = getGridInstance(this.caTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.verifiedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    getTaskPlanGridColumns ( lang, self ) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'correctCode',
+                "caption":      lang.CATEGORY_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'correctLongDesc',
+                "caption":      lang.CATEGORY_CODE_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'caLetter',
+                "caption":      lang.CA_LETTER,
+                "cssClass":     ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) ? '' : 'readonly',
+                "allowEditing": ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) ? true : false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'taskSequence',
+                "caption":      lang.TASK_SEQUENCE,
+                "allowEditing": self.caPwadmin.allowTaskPlanSequence === 'T' ? true : false,
+                "sortOrder":    'asc'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'correctOrPrevent',
+                "caption":   lang.CORRECT_OR_PREVENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO,
+                cellTemplate: (container, options) => {
+                    if (options.data.assignTo) {
+                        container.append(`${options.data.assignTo} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)(this.$scope));
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'daysRequired',
+                "caption":      lang.DAYS_REQUIRED,
+                "cssClass":     self.caData.caTypes.calcWflDueWithDefFlwDays === 'F' ? '' : 'readonly',
+                "allowEditing": self.caData.caTypes.calcWflDueWithDefFlwDays === 'F' ? true : false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateActionDue',
+                "caption":   lang.DATE_ACTION_DUE,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   lang.DATE_EXTENDED,
+                "dataType":  "date"
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateVerified',
+                "allowEditing": false,
+                "caption":      lang.DATE_COMPLETED
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'verifiedBy',
+                "allowEditing": false,
+                "caption":      lang.COMPLETED_BY,
+                cellTemplate: (container, options) => {
+                    if (options.data.verifiedBy) {
+                        container.append(`${options.data.verifiedBy} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
+                    }
+                }
+            }
+        ];
+        return columns;
     }
 }
 

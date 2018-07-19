@@ -26,42 +26,7 @@ class CapabilityCodeService
     reactivateCapability(request){
         return this.dataService.reactivateCapability(request).then(result => result.data);
     }
-
-    getCapabilityCodeGridColumns(lang) {
-        let columns = [
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'statusCode',
-                caption: lang.CAPABILITY_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'statusDesc',
-                caption: lang.DESCRIPTION
-            }, 
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
-            },
-        ];
-        return columns;
-    }
-
+    
     static factory (dataService) {
         return new CapabilityCodeService(dataService);
     }

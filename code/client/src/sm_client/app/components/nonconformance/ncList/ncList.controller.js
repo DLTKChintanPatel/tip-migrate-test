@@ -679,7 +679,7 @@ class NcListController extends NonconformanceController {
                 visible: false,
                 cellTemplate: (container, options) => {
                     if(options.data.checkedInBy) {
-                        container.append(`${options.data.checkedOutBy} `);
+                        container.append(`${options.data.checkedInBy} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedInBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
@@ -697,7 +697,7 @@ class NcListController extends NonconformanceController {
                 visible: false,
                 cellTemplate: (container, options) => {
                     if(options.data.releasedBy) {
-                        container.append(`${options.data.checkedOutBy} `);
+                        container.append(`${options.data.releasedBy} `);
                         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReleasedBy(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
