@@ -129,12 +129,12 @@ class ncListService {
                 dataField: 'checkedOutBy',
                 caption: lang.CHECKED_OUT_BY,
                 visible: false,
-                cellTemplate: (container, options) => {
-                    if(options.data.checkedOutBy) {
-                        container.append(`${options.data.checkedOutBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedOutBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.checkedOutBy) {
+                //         container.append(`${options.data.checkedOutBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedOutBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -147,12 +147,12 @@ class ncListService {
                 dataField: 'checkedInBy',
                 caption: lang.CHECKED_IN_BY,
                 visible: false,
-                cellTemplate: (container, options) => {
-                    if(options.data.checkedInBy) {
-                        container.append(`${options.data.checkedInBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedInBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.checkedInBy) {
+                //         container.append(`${options.data.checkedInBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedInBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -165,12 +165,12 @@ class ncListService {
                 dataField: 'releasedBy',
                 caption: lang.RELEASED_BY,
                 visible: false,
-                cellTemplate: (container, options) => {
-                    if(options.data.releasedBy) {
-                        container.append(`${options.data.releasedBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReleasedBy(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.releasedBy) {
+                //         container.append(`${options.data.releasedBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReleasedBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -198,12 +198,12 @@ class ncListService {
                 alignment: 'center',
                 dataField: 'ncWhoResp',
                 caption: lang.ASSIGNED_TO,
-                cellTemplate: (container, options) => {
-                    if(options.data.ncWhoResp) {
-                        container.append(`${options.data.ncWhoResp} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.ncWhoResp) {
+                //         container.append(`${options.data.ncWhoResp} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -214,12 +214,12 @@ class ncListService {
                 alignment: 'center',
                 dataField: 'ncInspector',
                 caption: lang.AUTHOR,
-                cellTemplate: (container, options) => {
-                    if(options.data.ncInspector) {
-                        container.append(`${options.data.ncInspector} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuthor(${options.rowIndex})"></i>`)($scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.ncInspector) {
+                //         container.append(`${options.data.ncInspector} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuthor(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
