@@ -35,6 +35,9 @@ class AuditProcessController extends ComponentController {
         this.setPwadmin(self);
     }
 
+    drilldowAssignedTo() {
+        this.viewInfoDrilldown(this.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
 
     setHeaderInfo(rowData, thisScope) {
         if (rowData) {

@@ -38,7 +38,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.capabilityCodeService.getCapabilityCodeGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getCapabilityCodeGridColumns(this.vari[0]);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -244,6 +244,58 @@ class CapabilityCodeController extends CodeMaintenanceController {
         $log.info('reactivate cancelled');
         getGridInstance(this.gridContainer).refresh();
     }
+    
+    drilldownARevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            });
+        }
+    }
+
+    getCapabilityCodeGridColumns(lang) {
+        let columns = [
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'statusCode',
+                caption: lang.CAPABILITY_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'statusDesc',
+                caption: lang.DESCRIPTION
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.checkedOutBy) {
+                        container.append(`${options.data.checkedOutBy} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                    }
+                }
+            },
+        ];
+        return columns;
+    }
+
 }
 
 export default CapabilityCodeController;

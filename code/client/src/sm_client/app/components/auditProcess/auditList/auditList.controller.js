@@ -341,65 +341,65 @@ class AuditListController extends AuditProcessController {
         dataGrid.selectRows(this.domain.selectedListRow, false);
     }
 
-    drilldownCompletedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.inspBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
-            });
-        }
-    }
+    // drilldownCompletedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.inspBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 
-    drilldownAssignedTo(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
-            });
-        }
-    }
+    // drilldownAssignedTo(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 
-    drilldownToBeAudited(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.toBeAudited, this.vari[0].TO_BE_AUDITED, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
-            });
-        }
-    }
+    // drilldownToBeAudited(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.toBeAudited, this.vari[0].TO_BE_AUDITED, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 
-    drilldownAuditPerformedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.auditPerformedBy, this.vari[0].AUDIT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
-            });
-        }
-    }
+    // drilldownAuditPerformedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.auditPerformedBy, this.vari[0].AUDIT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 
-    drilldownApprovedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoApproved, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
-            });
-        }
-    }
+    // drilldownApprovedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.whoApproved, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 
-    drilldownRevisedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
-            });
-        }
-    }
+    // drilldownRevisedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 
     getAuditListGridColumns(lang) {
         let columns = [
@@ -479,12 +479,12 @@ class AuditListController extends AuditProcessController {
                 alignment: 'center',
                 dataField: 'inspBy',
                 caption: lang.COMPLETED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.inspBy) {
-                        container.append(`${options.data.inspBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.inspBy) {
+                //         container.append(`${options.data.inspBy} `);
+                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -496,12 +496,12 @@ class AuditListController extends AuditProcessController {
                 alignment: 'center',
                 dataField: 'assignedTo',
                 caption: lang.ASSIGNED_TO,
-                cellTemplate: (container, options) => {
-                    if(options.data.assignedTo) {
-                        container.append(`${options.data.assignedTo} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.assignedTo) {
+                //         container.append(`${options.data.assignedTo} `);
+                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)(this.$scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -519,12 +519,12 @@ class AuditListController extends AuditProcessController {
                 alignment: 'center',
                 dataField: 'toBeAudited',
                 caption: lang.TO_BE_AUDITED,
-                cellTemplate: (container, options) => {
-                    if(options.data.toBeAudited) {
-                        container.append(`${options.data.toBeAudited} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownToBeAudited(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.toBeAudited) {
+                //         container.append(`${options.data.toBeAudited} `);
+                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownToBeAudited(${options.rowIndex})"></i>`)(this.$scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -548,12 +548,12 @@ class AuditListController extends AuditProcessController {
                 alignment: 'center',
                 dataField: 'auditPerformedBy',
                 caption: lang.AUDIT_PERFORMED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.auditPerformedBy) {
-                        container.append(`${options.data.auditPerformedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuditPerformedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.auditPerformedBy) {
+                //         container.append(`${options.data.auditPerformedBy} `);
+                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuditPerformedBy(${options.rowIndex})"></i>`)(this.$scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -584,12 +584,12 @@ class AuditListController extends AuditProcessController {
                 alignment: 'center',
                 dataField: 'whoApproved',
                 caption: lang.APPROVED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoApproved) {
-                        container.append(`${options.data.whoApproved} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldowmApprovedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.whoApproved) {
+                //         container.append(`${options.data.whoApproved} `);
+                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldowmApprovedBy(${options.rowIndex})"></i>`)(this.$scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -667,12 +667,12 @@ class AuditListController extends AuditProcessController {
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.whoModified) {
+                //         container.append(`${options.data.whoModified} `);
+                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',

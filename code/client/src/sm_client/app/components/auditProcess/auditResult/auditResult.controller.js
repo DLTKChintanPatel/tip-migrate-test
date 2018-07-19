@@ -192,7 +192,7 @@ class AuditResultController extends AuditProcessController {
     setGridConfigForCriteriaGrid(){
         let self1 = this
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-        this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns(this.vari[0]);
+        this.gridConfig['columns'] = this.getAuditResultGridColumns(this.vari[0]);
         this.gridConfig['editing'] = {
             mode: 'cell'
         }
@@ -442,11 +442,11 @@ class AuditResultController extends AuditProcessController {
     }
 
     drilldownStandaloneRevisedBy() {
-        this.viewInfoDrilldown(data.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+        this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownCompletedBy() {
-        this.viewInfoDrilldown(data.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+        this.viewInfoDrilldown(this.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     saveCriteriaRow(modifiedData, rowData, key) {
@@ -1696,15 +1696,15 @@ class AuditResultController extends AuditProcessController {
         openZoomMemoForm(this);
     }
 
-    drilldownPartNumberRevisedBy(index) {
-        let datagrid = getGridInstance(this.gridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
-            });
-        }
-    }
+    // drilldownRevisedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 
     getAuditResultGridColumns(lang) {
         let columns = [
@@ -1842,12 +1842,12 @@ class AuditResultController extends AuditProcessController {
                 dataField: 'amResult.whoModified',
                 caption: lang.REVISED_BY,
                 visible: false,
-                cellTemplate: (container, options) => {
-                    if(options.data.amResult.whoModified) {
-                        container.append(`${options.data.amResult.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
+                // cellTemplate: (container, options) => {
+                //     if(options.data.amResult.whoModified) {
+                //         container.append(`${options.data.amResult.whoModified} `);
+                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                //     }
+                // }
             },
             {
                 allowEditing: false,

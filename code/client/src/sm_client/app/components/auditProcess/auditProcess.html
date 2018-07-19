@@ -21,7 +21,7 @@
     <div class="blue-text" style="max-width: 1em; display: inline-block;" ng-attr-title="{{vm.vari[0][vm.auditStatus]}}">{{vm.auditStatus}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
     <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.assignedTo}}</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.assignedTo}}">{{vm.assignedTo}} <i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></div>
     <div class="hidden-xs" style="display: inline-block;">
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
     </div>
@@ -44,7 +44,7 @@
         <p>{{vm.vari[0].SEQUENCE}}: <span class="blue-text">{{vm.sequenceNumber}}</span></p>
         <p>{{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span></p>
         <p>{{vm.vari[0].AUDIT_STATUS}}: <span class="blue-text">{{vm.auditStatus}}</span></p>
-        <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.assignedTo}}</span></p>
+        <p>{{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.assignedTo}}</span><i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo()"></i></p>
         <p>{{vm.vari[0].AUDIT_TYPE}}: <span class="blue-text">{{vm.auditType}}</span></p>
         <p>{{vm.vari[0].DATE_AUDIT_DUE}}: <span class="blue-text">{{vm.dateAuditDue}}</span></p>
         <p>{{vm.vari[0].BUSINESS_UNIT}}: <span class="blue-text">{{vm.businessUnit}}</span></p>
@@ -222,3 +222,5 @@
         </div>
     </div>
 </div>
+
+<infodrilldownform lang='vm.vari[0]' pagescope='vm'></infodrilldownform>
