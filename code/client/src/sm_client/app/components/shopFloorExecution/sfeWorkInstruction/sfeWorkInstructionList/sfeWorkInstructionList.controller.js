@@ -1,0 +1,384 @@
+'use strict';
+import sfeWorkInstruction from '../sfeWorkInstruction.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring } from '../../../grid/grid.controller';
+import $log from 'hlog';
+
+class sfeWorkInstructionListController extends sfeWorkInstruction {
+    constructor ( dataService, shopfloorexecutiondomain, sfeWorkInstructionListservice, $state, $stateParams, $q, $scope, $timeout ) {
+        super( dataService, shopfloorexecutiondomain, sfeWorkInstructionListservice, $state,$stateParams, $q, $scope, $timeout );
+        this.domain = shopfloorexecutiondomain;
+        this.Scope = $scope.vm;
+
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
+
+        this.routeListGridData = [];
+        this.routeListGridContainer = 'routeListGridContainer';
+        this.routeListGridConfig = this.routeListGridConfig(this);
+
+        this.woListGridData = [];
+        this.woListGridContainer = 'woListGridContainer';
+        this.woListGridConfig = this.woListGridConfig(this);
+    }
+
+
+    routeListGridConfig (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getRouteListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e ); 
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }else{
+
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );   
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+    woListGridConfig (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getWoListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e ); 
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }else{
+
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );   
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+    getRouteListGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'routeCode',
+               caption: lang.ROUTE_CODE
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'routeDesc',
+               caption: lang.DESCRIPTION
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'routeRev',
+               caption: lang.ROUTING_REVISION
+           },
+           {
+                alignment: 'center',
+                dataField: 'routeReleased',
+                caption: lang.ROUTING_RELEASED
+            },
+            {
+                alignment: 'center',
+                dataField: 'mrpRouteRev',
+                caption: lang.MPR_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'routeType',
+                caption: lang.ROUTING_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'alternate',
+                caption: lang.ALTERNATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'hostOrganization',
+                caption: lang.HOST_ORG
+            },
+            {
+                alignment: 'center',
+                dataField: 'routingSequenceId',
+                caption: lang.ROUTE_SEQ_ID
+            },
+            {
+                alignment: 'center',
+                dataField: 'origRouteCode',
+                caption: lang.ORIGINAL_ROUTE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'supersedePrev',
+                caption: lang.SUPERSEDE_PREVIOUS_REVISIONS
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncnumber',
+                caption: lang.NC_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: lang.NCSN
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: lang.NC_LETTER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineNumber',
+                caption: lang.LINE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+       ];
+       return columns;
+   }
+
+   getWoListGridColumns(lang){
+    let columns = [
+        {
+            alignment: 'center',
+            dataField: 'workOrder',
+            caption: lang.WORK_ORDER
+        },
+        {
+            alignment: 'center',
+            dataField: 'partNumber',
+            caption: lang.PART_NUMBER
+        },
+        {
+            alignment: 'center',
+            dataField: 'partRevision',
+            caption: lang.PART_REVISION
+        },
+        {
+             alignment: 'center',
+             dataField: 'orderQty',
+             caption: lang.ORDER_QTY
+         },
+         {
+             alignment: 'center',
+             dataField: 'workOrderStatus',
+             caption: lang.WO_STATUS
+         },
+         {
+             alignment: 'center',
+             dataField: 'woPriority',
+             caption: lang.PRIORITY
+         },
+         {
+             alignment: 'center',
+             dataField: 'adddate',
+             caption: lang.DATE_ADDED_TO_SYSTEM
+         },
+         {
+             alignment: 'center',
+             dataField: '',// find the date
+             caption: lang.DATE_RELEASED
+         },
+         {
+             alignment: 'center',
+             dataField: '',// find the date
+             caption: lang.DATE_COMPLETE_SCHED
+         },
+         {
+             alignment: 'center',
+             dataField: 'snPattern',
+             caption: lang.SN_PATTERN_FORMAT
+         },
+         {
+             alignment: 'center',
+             dataField: 'project',
+             caption: lang.PROJECT
+         },
+         {
+             alignment: 'center',
+             dataField: 'contract',
+             caption: lang.CONTRACT
+         },
+         {
+             alignment: 'center',
+             dataField: 'planner',
+             caption: lang.PLANNER
+         },
+         {
+             alignment: 'center',
+             dataField: 'subjobNum',
+             caption: lang.SUB_JOB_NUMBER
+         },
+         {
+             alignment: 'center',
+             dataField: 'customerId',
+             caption: lang.CUSTOMER
+         },
+         {
+             alignment: 'center',
+             dataField: 'woOffset',
+             caption: lang.WORKORDER_OFFSET
+         },
+         {
+             alignment: 'center',
+             dataField: 'workOrderType',
+             caption: lang.WORK_ORDER_TYPE
+         },
+         {
+             alignment: 'center',
+             dataField: 'configEffDate',
+             caption: lang.CONF_EFFECTIVE_DATE
+         },
+         {
+             alignment: 'center',
+             dataField: 'bomConfigId',
+             caption: lang.BOM_CONF_ID
+         },
+         {
+             alignment: 'center',
+             dataField: 'productGroup',
+             caption: lang.PRODUCT_GROUP
+         },
+         {
+             alignment: 'center',
+             dataField: 'productSubgroup',
+             caption: lang.PRODUCT_SUB_GROUP
+         },
+         {
+             alignment: 'center',
+             dataField: 'fracasIdentifier',
+             caption: lang.FRACAS_IDENTIFIER
+         },
+         {
+             alignment: 'center',
+             dataField: 'workSupervisor',
+             caption: lang.WORK_SUPERVISOR
+         },
+         {
+             alignment: 'center',
+             dataField: 'woRoutingTemplate',
+             caption: lang.ROUTING_TEMPLATE_USED
+         },
+         {
+             alignment: 'center',
+             dataField: 'woRoutingTemplateRev',
+             caption: lang.ROUTE_TEMPLATE_REV
+         },
+         {
+             alignment: 'center',
+             dataField: 'routeType',
+             caption: lang.ROUTING_TYPE
+         },
+         {
+             alignment: 'center',
+             dataField: 'routeReleased',
+             caption: lang.ROUTING_RELEASED
+         },
+         {
+             alignment: 'center',
+             dataField: 'templateRouteNumberUsed',
+             caption: lang.ROUTE_TEMPLATE_NUM
+         },
+         {
+             alignment: 'center',
+             dataField: 'templateRouteCodeUsed',
+             caption: lang.WORK_ORDER_TEMPLATE_USED
+         },
+         {
+             alignment: 'center',
+             dataField: 'templateRouteRevUsed',
+             caption: lang.WO_TEMPLATE_REV
+         },
+         {
+             alignment: 'center',
+             dataField: '',// FInd value
+             caption: lang.ROUTING_HEADER_REVISED
+         },
+         {
+             alignment: 'center',
+             dataField: '',//Find Value
+             caption: lang.ROUTE_REV_DATE
+         },
+         {
+             alignment: 'center',
+             dataField: '',//Find Value
+             caption: lang.ROUTE_REV_BY
+         },
+         {
+             alignment: 'center',
+             dataField: 'mrpRouteRev',
+             caption: lang.MRP_REVISION
+         },
+         {
+             alignment: 'center',
+             dataField: 'acctClassCode',
+             caption: lang.ACCT_CLASS_CODE
+         },
+         {
+             alignment: 'center',
+             dataField: 'repairNumber',
+             caption: lang.REPAIR_NUMBER
+         },
+         {
+             alignment: 'center',
+             dataField: 'hostOrganization',
+             caption: lang.ORGANIZATION
+         },
+         {
+             alignment: 'center',
+             dataField: 'routingFromHost',
+             caption: lang.FROM_HOST
+         },
+         {
+             alignment: 'center',
+             dataField: 'warehouse',
+             caption: lang.WAREHOUSE
+         },
+         {
+             alignment: 'center',
+             dataField: 'businessUnit',
+             caption: lang.BUSINESS_UNIT
+         },     
+    ];
+        return columns;
+   }
+
+
+}
+
+export default sfeWorkInstructionListController;

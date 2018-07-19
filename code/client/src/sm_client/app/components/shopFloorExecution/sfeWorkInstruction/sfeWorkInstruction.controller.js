@@ -8,13 +8,11 @@ import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeF
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class SfeWorkInstructionController extends ShopFloorExecutionController {
-    constructor ( sfeWorkInstructionService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'sfeWorkInstruction', dataService, shopfloorexecutiondomain, sfeWorkInstructionService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor(dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout) {
+        super('sfeWorkInstruction', dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout) 
 
-        this.sfeWorkInstructionService = sfeWorkInstructionService;
         this.dataService = dataService;
         this.domain = shopfloorexecutiondomain;
-        this.service = sfeWorkInstructionService;
         this.workOrderMRUValues = [];
         this.routeCodeMRUValues = [];
         this.partNumberMRUValues = [];

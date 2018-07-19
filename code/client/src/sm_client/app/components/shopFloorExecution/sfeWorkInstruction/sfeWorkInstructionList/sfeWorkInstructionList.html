@@ -1,0 +1,22 @@
+<div class="white-bk">
+    <div ng-hide="vm.domain.queryType != 'routing'" class="row">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.routeListGridContainer" 
+                gridconfig="vm.routeListGridConfig" 
+                results="vm.routeListGridData"
+                lang= "vm.vari[0]"
+                pagescope= "vm">
+            </tipgrid>     
+        </div>
+    </div>
+    <div ng-hide="vm.domain.queryType != 'workOrder'" class="row">
+        <tipgrid 
+            gridcontainer="vm.woListGridContainer" 
+            gridconfig="vm.woListGridConfig" 
+            results="vm.woListGridData" 
+            lang="vm.vari[0]" 
+            pagescope="vm">
+        </tipgrid>
+    </div>
+</div>
