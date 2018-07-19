@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -31,6 +33,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
@@ -40,7 +44,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -307,30 +310,48 @@ public class WorkOrderService {
         GWorkOrders workOrderNew = request.getWorkOrderRecord();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if (!isNull(request)) {
-            //Update Work Order
-            if (request.isWorkOrderDetailUpdated()) {
-                workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
-                workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
-                workOrderNew.setDateModifiedRouting(dateUtils.getCurrentDBDate());
-                workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
-                response.setWorkOrder(request.getWorkOrderRecord());
-            }else if (request.isIsNew()) {
-                GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
-                //check for duplicate WO
-                if (!isNull(workOrder)) {
-                    response.setMessage("DUPLICATE_WORK_ORDER");
+            GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
+            //check Part number's Route code and  Routing Template Used or Work Order Template
+            if (!isNull(gItemMaster.getRouteCodeSn()) || !request.isSkipSpecificRouting()) {
+                if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
+                    response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
+                    response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
-                    //create New Work Order
-                    workOrderNew.setWorkOrderType("P");
-                    workOrderNew.setWorkOrderStatus("REL");
-                    workOrderNew.setRStatus("A");
-                    workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
-                    response.setWorkOrder(request.getWorkOrderRecord());
-                }
+                    saveUpdateData(workOrderNew, response, request , businessUnits);
+            }
+            }else {
+                saveUpdateData(workOrderNew, response, request , businessUnits);
             }
         }
 
         return response;
+    }
+
+    public void saveUpdateData( GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits ) throws Exception{
+        if(request.isSkipSpecificRouting()){
+            //create Specific Routing
+        }
+        //Update Work Order
+        if (request.isWorkOrderDetailUpdated()) {
+            workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
+            workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrderNew.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+            workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
+            response.setWorkOrder(request.getWorkOrderRecord());
+        } else if (request.isIsNew()) {
+            GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
+            //check for duplicate WO
+            if (!isNull(workOrder)) {
+                response.setMessage("DUPLICATE_WORK_ORDER");
+            } else {
+                //create New Work Order
+                workOrderNew.setWorkOrderType("P");
+                workOrderNew.setWorkOrderStatus("REL");
+                workOrderNew.setRStatus("A");
+                workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
+                response.setWorkOrder(request.getWorkOrderRecord());
+            }
+        }
     }
 
     public BaseDTO deleteWorkOrderData(WorkOrderQueryRequestDTO req) throws Exception {
@@ -341,4 +362,26 @@ public class WorkOrderService {
         workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }
+
+    public validatePartNumAndPopulateResponseDTO validatePartNumAndPopulate(validatePartNumAndPopulateRequestDTO req) throws Exception {
+        validatePartNumAndPopulateResponseDTO response = new validatePartNumAndPopulateResponseDTO();
+
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        GItemMaster gItemMaster = itemDAO.getItemMaster(req.getPartNumber(), businessUnitList);
+        if (gItemMaster == null) {
+            response.setIsValid(false);
+        } else {
+            response.setIsValid(true);
+            response.setPartRevision(gItemMaster.getPartRevision());
+            response.setSnPattern(workOrder.getSnPattern());
+            response.setPartStdCost(gItemMaster.getPartStdCost());
+            response.setPartPlanner(gItemMaster.getPartPlanner());
+            response.setProdGroup(gItemMaster.getProdGroup());
+            response.setProductSubgroup(gItemMaster.getProductSubgroup());
+            response.setFracasIdentifier(workOrder.getFracasIdentifier());
+        }
+        return response;
+    }
+
 }

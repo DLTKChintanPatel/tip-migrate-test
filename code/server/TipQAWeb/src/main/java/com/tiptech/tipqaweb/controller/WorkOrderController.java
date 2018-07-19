@@ -6,6 +6,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -16,6 +17,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
@@ -25,6 +28,8 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
+import com.tiptech.tipqaservices.service.UserInfo;
+import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -37,154 +42,161 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "WorkOrderControllerSN")
 public class WorkOrderController {
-     final static Logger logger = LogManager.getLogger(WorkOrderController.class);
-     
-     @Autowired
-     WorkOrderService workOrderService;
-     
-     @Autowired
-     ItemMasterService itemMasterService;
-             
-     @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
-     public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request){
-         String workOrder = woSerialsReqDTO.getWorkOrder();
-         String businessUnit = woSerialsReqDTO.getBusinessUnit();
-         
-         WorkOrderSerialsResponseDTO workOrderResponseDTO = null;
-         try{
-             workOrderResponseDTO = workOrderService.getWOSerials(workOrder, businessUnit);
-         }catch(Throwable th){
-             workOrderResponseDTO = new WorkOrderSerialsResponseDTO();
-             workOrderResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-             workOrderResponseDTO.setMessage("Exception Occured: " + th.getMessage()); 
-         }
-         
-         return workOrderResponseDTO;
-     }
-     
-     @RequestMapping(value = "/sfs/getWorkOrderSerialsAndStatus", method = RequestMethod.PUT)
-     public WorkOrderSerialsAndStatusResponseDTO getWorkOrderSerials(@RequestBody WorkOrderSerialsAndStatusRequestDTO workOrderSerialsAndStatusRequestDTO, HttpServletRequest request){
-         String workOrder = workOrderSerialsAndStatusRequestDTO.getWorkOrder();
-         String partNum = workOrderSerialsAndStatusRequestDTO.getPartNum();
-         String businessUnit = workOrderSerialsAndStatusRequestDTO.getBusinessUnit();
-         String masterBusinessUnit = workOrderSerialsAndStatusRequestDTO.getMasterBusinessUnit();
-         
-         WorkOrderSerialsResponseDTO workOrderResponseDTO = null;
-         try{
-             workOrderResponseDTO = workOrderService.getWOSerials(workOrder, businessUnit);
-         }catch(Throwable th){
-             workOrderResponseDTO = new WorkOrderSerialsResponseDTO();
-             workOrderResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-             workOrderResponseDTO.setMessage("Exception Occured: " + th.getMessage()); 
-         }
-        logger.info("workOrderResponseDTO: "+workOrderResponseDTO.getSerialnum()); 
 
-         ItemMasterGetItemRequestDTO itemMasterGetItemRequestDTO = new ItemMasterGetItemRequestDTO();
-         itemMasterGetItemRequestDTO.setPartNum(partNum);
-         itemMasterGetItemRequestDTO.setBusinessUnit(businessUnit);
-         itemMasterGetItemRequestDTO.setMasterBusinessUnit(masterBusinessUnit);
-         
-         ItemMasterGetItemResponseDTO itemMasterGetItemResponseDTO = new ItemMasterGetItemResponseDTO();         
-         try{
-             itemMasterGetItemResponseDTO.setTraceBySerialStatus(itemMasterService.getTraceBySerialNumber(itemMasterGetItemRequestDTO));
-         }catch(Throwable th){
-             itemMasterGetItemResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR); 
-             itemMasterGetItemResponseDTO.setMessage("Exception Occured: " + th.getMessage()); 
-         }
-         logger.info("itemMasterGetItemResponseDTO: "+itemMasterGetItemResponseDTO.getTraceBySerialStatus()); 
-         WorkOrderSerialsAndStatusResponseDTO woSerialsAndStatusResponseDTO = new WorkOrderSerialsAndStatusResponseDTO();
-         try{
-             woSerialsAndStatusResponseDTO.setSerialnum(workOrderResponseDTO.getSerialnum());
-             woSerialsAndStatusResponseDTO.setTraceBySerialStatus(itemMasterGetItemResponseDTO.getTraceBySerialStatus()); 
-         }catch(Throwable th){
-             woSerialsAndStatusResponseDTO = new WorkOrderSerialsAndStatusResponseDTO();
-             woSerialsAndStatusResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-             woSerialsAndStatusResponseDTO.setMessage("Exception Occured: " + th.getMessage()); 
-         }
+    final static Logger logger = LogManager.getLogger(WorkOrderController.class);
 
-         return woSerialsAndStatusResponseDTO;
-     }
-     
+    @Autowired
+    WorkOrderService workOrderService;
+
+    @Autowired
+    ItemMasterService itemMasterService;
+
+    @Autowired
+    ValidationService validationService;
+    
+    @Autowired
+    private UserInfo userInfo;
+
+    @RequestMapping(value = "/workorder/getserials", method = RequestMethod.PUT)
+    public WorkOrderSerialsResponseDTO getWorkOrderSerials(@RequestBody WorkOrderRequestDTO woSerialsReqDTO, HttpServletRequest request) {
+        String workOrder = woSerialsReqDTO.getWorkOrder();
+        String businessUnit = woSerialsReqDTO.getBusinessUnit();
+
+        WorkOrderSerialsResponseDTO workOrderResponseDTO = null;
+        try {
+            workOrderResponseDTO = workOrderService.getWOSerials(workOrder, businessUnit);
+        } catch (Throwable th) {
+            workOrderResponseDTO = new WorkOrderSerialsResponseDTO();
+            workOrderResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            workOrderResponseDTO.setMessage("Exception Occured: " + th.getMessage());
+        }
+
+        return workOrderResponseDTO;
+    }
+
+    @RequestMapping(value = "/sfs/getWorkOrderSerialsAndStatus", method = RequestMethod.PUT)
+    public WorkOrderSerialsAndStatusResponseDTO getWorkOrderSerials(@RequestBody WorkOrderSerialsAndStatusRequestDTO workOrderSerialsAndStatusRequestDTO, HttpServletRequest request) {
+        String workOrder = workOrderSerialsAndStatusRequestDTO.getWorkOrder();
+        String partNum = workOrderSerialsAndStatusRequestDTO.getPartNum();
+        String businessUnit = workOrderSerialsAndStatusRequestDTO.getBusinessUnit();
+        String masterBusinessUnit = workOrderSerialsAndStatusRequestDTO.getMasterBusinessUnit();
+
+        WorkOrderSerialsResponseDTO workOrderResponseDTO = null;
+        try {
+            workOrderResponseDTO = workOrderService.getWOSerials(workOrder, businessUnit);
+        } catch (Throwable th) {
+            workOrderResponseDTO = new WorkOrderSerialsResponseDTO();
+            workOrderResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            workOrderResponseDTO.setMessage("Exception Occured: " + th.getMessage());
+        }
+        logger.info("workOrderResponseDTO: " + workOrderResponseDTO.getSerialnum());
+
+        ItemMasterGetItemRequestDTO itemMasterGetItemRequestDTO = new ItemMasterGetItemRequestDTO();
+        itemMasterGetItemRequestDTO.setPartNum(partNum);
+        itemMasterGetItemRequestDTO.setBusinessUnit(businessUnit);
+        itemMasterGetItemRequestDTO.setMasterBusinessUnit(masterBusinessUnit);
+
+        ItemMasterGetItemResponseDTO itemMasterGetItemResponseDTO = new ItemMasterGetItemResponseDTO();
+        try {
+            itemMasterGetItemResponseDTO.setTraceBySerialStatus(itemMasterService.getTraceBySerialNumber(itemMasterGetItemRequestDTO));
+        } catch (Throwable th) {
+            itemMasterGetItemResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            itemMasterGetItemResponseDTO.setMessage("Exception Occured: " + th.getMessage());
+        }
+        logger.info("itemMasterGetItemResponseDTO: " + itemMasterGetItemResponseDTO.getTraceBySerialStatus());
+        WorkOrderSerialsAndStatusResponseDTO woSerialsAndStatusResponseDTO = new WorkOrderSerialsAndStatusResponseDTO();
+        try {
+            woSerialsAndStatusResponseDTO.setSerialnum(workOrderResponseDTO.getSerialnum());
+            woSerialsAndStatusResponseDTO.setTraceBySerialStatus(itemMasterGetItemResponseDTO.getTraceBySerialStatus());
+        } catch (Throwable th) {
+            woSerialsAndStatusResponseDTO = new WorkOrderSerialsAndStatusResponseDTO();
+            woSerialsAndStatusResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            woSerialsAndStatusResponseDTO.setMessage("Exception Occured: " + th.getMessage());
+        }
+
+        return woSerialsAndStatusResponseDTO;
+    }
+
     @RequestMapping(value = "/getWorkOrderOperationsList", method = RequestMethod.PUT)
-     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(@RequestBody WorkOrderOperationRequestDTO request){
-         WorkOrderOperationsListResponseDTO response = null;
-         try{
-             if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
-             response = workOrderService.getWorkOrderOperationsList(request);
-             }
-         }catch(Throwable th){
-             response = new WorkOrderOperationsListResponseDTO();
-             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-             logger.error(th.getMessage(), th);
-             response.setMessage(th.getMessage()); 
-         }
-         return response;
-     }
-     
+    public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(@RequestBody WorkOrderOperationRequestDTO request) {
+        WorkOrderOperationsListResponseDTO response = null;
+        try {
+            if (request.getWorkOrder() != null && request.getRouteRev() != 0 && request.validate()) {
+                response = workOrderService.getWorkOrderOperationsList(request);
+            }
+        } catch (Throwable th) {
+            response = new WorkOrderOperationsListResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage());
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/getGSerialAssignRecords", method = RequestMethod.PUT)
-    public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(@RequestBody GetGSerialAssignRecordsRequestDTO request){
+    public GetGSerialAssignRecordsResponseDTO getGSerialAssignRecords(@RequestBody GetGSerialAssignRecordsRequestDTO request) {
         GetGSerialAssignRecordsResponseDTO response = null;
-        try{
+        try {
             response = workOrderService.getGSerialAssignRecords(request);
-        }catch(Throwable th){
+        } catch (Throwable th) {
             response = new GetGSerialAssignRecordsResponseDTO();
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(th.getMessage(), th);
-            response.setMessage("Exception Occured: " + th.getMessage()); 
+            response.setMessage("Exception Occured: " + th.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/getWorkOrder", method = RequestMethod.PUT)
-     public WorkOrderResponseDTO getWorkOrder(@RequestBody WorkOrderRequestDTO request){
-         WorkOrderResponseDTO response = null;
-         try{
-             if (request.validate()) {
-                response = workOrderService.getWorkOrder(request);
-             }
-         }catch(Throwable th){
-             response = new WorkOrderResponseDTO();
-             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-             logger.error(th.getMessage(), th);
-             response.setMessage(th.getMessage()); 
-         }
-         return response;
-     }
-     
-    @RequestMapping(value = "/getPreWOQueryData", method = RequestMethod.PUT)
-    public WorkOrderPreQueryResponseDTO getFracasIdentifier(@RequestBody WorkOrderQueryRequestDTO request){
-        WorkOrderPreQueryResponseDTO response = null;
-        try{
+    public WorkOrderResponseDTO getWorkOrder(@RequestBody WorkOrderRequestDTO request) {
+        WorkOrderResponseDTO response = null;
+        try {
             if (request.validate()) {
-               response = workOrderService.getPreWOQueryData(request);
+                response = workOrderService.getWorkOrder(request);
             }
-        }catch(Throwable th){
+        } catch (Throwable th) {
+            response = new WorkOrderResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            logger.error(th.getMessage(), th);
+            response.setMessage(th.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/getPreWOQueryData", method = RequestMethod.PUT)
+    public WorkOrderPreQueryResponseDTO getFracasIdentifier(@RequestBody WorkOrderQueryRequestDTO request) {
+        WorkOrderPreQueryResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = workOrderService.getPreWOQueryData(request);
+            }
+        } catch (Throwable th) {
             response = new WorkOrderPreQueryResponseDTO();
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(th.getMessage(), th);
-            response.setMessage(th.getMessage()); 
+            response.setMessage(th.getMessage());
         }
         return response;
     }
-     
+
     @RequestMapping(value = "/getWOQueryResult", method = RequestMethod.PUT)
-    public WorkOrderQueryResponseDTO getWOQueryResult(@RequestBody WorkOrderQueryRequestDTO request){
+    public WorkOrderQueryResponseDTO getWOQueryResult(@RequestBody WorkOrderQueryRequestDTO request) {
         WorkOrderQueryResponseDTO response = null;
-        try{
+        try {
             if (request.validate()) {
-               response = workOrderService.getWOQueryResult(request);
+                response = workOrderService.getWOQueryResult(request);
             }
-        }catch(Throwable th){
+        } catch (Throwable th) {
             response = new WorkOrderQueryResponseDTO();
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             logger.error(th.getMessage(), th);
-            response.setMessage(th.getMessage()); 
+            response.setMessage(th.getMessage());
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/saveOrUpdateWorkOrderData", method = RequestMethod.PUT)
-    public SaveWorkOrderResponseDTO saveOrUpdateOperationCodeData(@RequestBody SaveWorkOrderDataRequestDTO request){
+    public SaveWorkOrderResponseDTO saveOrUpdateOperationCodeData(@RequestBody SaveWorkOrderDataRequestDTO request) {
         SaveWorkOrderResponseDTO response = null;
         try {
             response = workOrderService.saveOrUpdateWorkOrderData(request);
@@ -196,9 +208,9 @@ public class WorkOrderController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/deleteWorkOrderData", method = RequestMethod.PUT)
-    public BaseDTO deleteRoutingData(@RequestBody WorkOrderQueryRequestDTO req){
+    public BaseDTO deleteRoutingData(@RequestBody WorkOrderQueryRequestDTO req) {
         BaseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -209,6 +221,21 @@ public class WorkOrderController {
             response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "wo/validatePartNumAndPopulate", method = RequestMethod.PUT)
+    public validatePartNumAndPopulateResponseDTO validatePartNumber(@RequestBody validatePartNumAndPopulateRequestDTO req) {
+        validatePartNumAndPopulateResponseDTO response = null;
+        try {
+            if (req != null) {
+                response = workOrderService.validatePartNumAndPopulate(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new validatePartNumAndPopulateResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }
