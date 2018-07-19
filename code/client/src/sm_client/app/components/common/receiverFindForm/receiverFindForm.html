@@ -71,8 +71,11 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.INSPECTED_BY}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectedBy" />
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownInspectedByNonGrid()">
+                                <i class="glyphicon glyphicon-info-sign" />
+                            </span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
