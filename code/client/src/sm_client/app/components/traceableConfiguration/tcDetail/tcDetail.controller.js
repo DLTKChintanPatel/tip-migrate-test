@@ -152,7 +152,97 @@ class TcDetailController extends TraceableConfigurationController {
         this.fieldMap.set( "REC_NUM", "receiverNumber" );
         this.fieldMap.set( "WO", "workOrder" );
         this.fieldMap.set( "PN", "llPartNumber" );
+
+        this.upperLevelAuditComments = "";
+        this.lowerLevelAuditComments = "";
+        this.initAuditAttachmentBars();
+      
     }
+
+
+initAuditAttachmentBars () {
+        this.upperLevelAuditTextArea = {
+            "id":            "upperLevelAuditTextArea",
+            "isReadOnly":    false,
+            "dataSource":    this,
+            "bindValue":     "upperLevelAuditComments",
+            "ngChangeEvent": "updateUpperLevelAuditCommentsText"
+        };
+
+        this.lowerLevelAuditTextArea = {
+            "id":            "lowerLevelAuditTextArea",
+            "isReadOnly":    false,
+            "dataSource":    this,
+            "bindValue":     "lowerLevelAuditComments",
+            "ngChangeEvent": "updateLowerLevelAuditCommentsText"
+        };
+
+        this.upperLevelAuditAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.lowerLevelAuditAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars( this.upperLevelAuditAttachSettings );
+        this.setupAttachBars( this.lowerLevelAuditAttachSettings );
+    }
+    
+    loadUpperLevelAuditCommentAttachments ( upperLevelData ) {
+        if ( upperLevelData ) {
+            this.upperLevelAuditAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
+            let upperLevelTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         upperLevelData.ulConfigMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
+                this.tcDetailService.getMemoText( upperLevelTextReqDto )
+                    .then( data => {
+                        this.upperLevelAuditComments = data.text;
+                    } );
+            } else {
+                this.upperLevelAuditComments = '';
+            }
+        }
+    }
+
+    loadLowerLevelAuditCommentAttachments ( lowerLevelData ) {
+        if ( lowerLevelData ) {
+            this.lowerLevelAuditAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
+            let upperLevelTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         lowerLevelData.llCustMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
+                this.tcDetailService.getMemoText( upperLevelTextReqDto )
+                    .then( data => {
+                        this.lowerLevelAuditComments = data.text;
+                    } );
+            } else {
+                this.lowerLevelAuditComments = '';
+            }
+        }
+    }
+    
 
     allowChangeNontraceFields (configurationComplete) {
         
@@ -1150,8 +1240,8 @@ class TcDetailController extends TraceableConfigurationController {
          
         this.tcUpperLevelAuditGridConfig = this.getUpperAuditGridConfig( this.vari[0] );
         let params = {};
-        params.businessUnit =  'ORA';
-        params.ulSerialNumber = 'JDJ101-095';
+        params.businessUnit =  this.userData.businessUnit;
+        params.ulSerialNumber = this.snUpperLevel.ulSerialNumber;
         var self = this;
         this.tcDetailService.getTcUpperLevelAudit( params ).then ( data => {
             $log.info( "getTcUpperLevelAudit: ", data );
@@ -1160,16 +1250,18 @@ class TcDetailController extends TraceableConfigurationController {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                 angular.element( '#warningMessageTcDetail' ).modal( 'show' );
             } else {
-                self.tcUpperLevelAuditList = data.upperLevelHistList;
+                self.tcUpperLevelAuditList = data.tcList;
 
                  angular.element( '#upperLevelAuditModal' ).modal( 'show' );
             }
+             this.tcLowerAuditGridConfig = this.getLowerLevelAuditGridConfig( this.vari[0] );
+             this.onCurrentSelectedUpperLevelAuditRow(self.tcUpperLevelAuditList[0]);  
         } );       
     }
 
     getUpperAuditGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang, false, this.tcdomain );
+        gridConfig.columns = this.tcDetailService.getUpperLevelGridColumns( lang );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -1177,38 +1269,45 @@ class TcDetailController extends TraceableConfigurationController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
             if ( e.selectedRowsData.length > 0 ) {
                 let row = e.selectedRowsData;
-                console.log(row);
-                console.log(this.snUpperLevel);
-                this.tcLowerAuditGridConfig = this.getLowerLevelAuditGridConfig( this.vari[0] );
+                this.onCurrentSelectedUpperLevelAuditRow(row[0]);
+            }
+        };
+        return gridConfig;
+    }
+
+onCurrentSelectedUpperLevelAuditRow(row){               
+    this.loadUpperLevelAuditCommentAttachments( row);
                 // get data from server       
                 let params = {};
                 params.businessUnit = this.snUpperLevel.businessUnit;
                 params.ulsn = this.snUpperLevel.ulsn;
-                params.ulRev = row[0].ulRev;
+                params.ulRev = row.ulRev;               
+                params.partNumber = row.ulPartNumber;
                 var self = this;
-                this.tcDetailService.getTcLowerLevelAudit( params ).then ( data => {
-                    $log.info( "getTcLowerLevelAudit: ", data );
-                    let message = data.message;
-                        if ( message ) {
-                            console.log('message',message);
-                        } else {
-                            self.tcLowerAuditList = data.lowerLevelHistList;               
-                        }
-                } );
+
+            this.tcDetailService.getTcLowerLevelAudit( params ).then ( data => {
+            $log.info( "getTcLowerAudit: ", data );
+            let message = data.message;
+            if ( message ) {
+                console.log('message',message);
+            } else {
+                self.tcLowerAuditList = data.lowerLevelHistList;
+                this.loadLowerLevelAuditCommentAttachments( self.tcLowerAuditList[0] );
             }
-        };
-
-        return gridConfig;
-    }
-
+        } );
+}
     getLowerLevelAuditGridConfig(lang){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.tcDetailService.getLowerLevelAuditGridColumns( lang, false, this.tcdomain );
+        gridConfig.columns = this.tcDetailService.getLowerLevelAuditGridColumns( lang );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -1216,7 +1315,19 @@ class TcDetailController extends TraceableConfigurationController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
         };
+
+        gridConfig.onSelectionChanged = ( e ) => {
+            if ( e.selectedRowsData.length > 0 ) {
+                let row = e.selectedRowsData;
+                this.loadLowerLevelAuditCommentAttachments(row[0]);
+            }
+        };
+
         return gridConfig;    
     }
 
