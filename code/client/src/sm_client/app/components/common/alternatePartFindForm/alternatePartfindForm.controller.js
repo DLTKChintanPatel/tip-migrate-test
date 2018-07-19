@@ -2,19 +2,22 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 var parentScope = {};
 var params = {};
 var ffo;
 
 class AlternatePartFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+	constructor($stateParams, $state, $q, $scope, $compile, dataService){
         this.name = 'alternatePartFindForm';
         this.dataService = dataService
         this.alternatePartListGridContainer = 'alternatePartListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        this.$scope = $scope;
+        this.$compile = $compile;
         ffo = this;
     }
 
@@ -109,6 +112,16 @@ class AlternatePartFindFormController{
         return gridConfig;
     }
 
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.alternatePartListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            });
+        }
+    }
+
     getAlternatePartListGridColumns(lang){
         this.columns = [
             {
@@ -165,6 +178,12 @@ class AlternatePartFindFormController{
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -183,7 +202,7 @@ class AlternatePartFindFormController{
     }
 
     alternatePartGridClickOK(){
-        parentScope.alternatePartFindFormGridClickOK(this.alternatePartRowData);;
+        parentScope.alternatePartGridClickOK(this.alternatePartRowData);;
     }
 
     alternatePartGridClickCancel(){
@@ -194,6 +213,44 @@ class AlternatePartFindFormController{
         this.findForm ={}
         this.findForm.routingReleased = true;
         this.alternatePartRowData = {};
+    }
+
+    queryManufacturer() {
+        this.handleQuery('manufacturerQuery');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        this.findForm.manufacturer = this.singleValueFromArray(rows, 'manufacturer');
+        this.handleOK('manufacturerQuery');
+    }
+
+    manufacturerFindFormClickCancel() {
+        this.handleCancel('manufacturerQuery');
+    }
+
+    handleQuery(id) {
+        angular.element(`#${id}`).modal('show');
+    }
+
+    handleOK(id) {
+        angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#alternatePartQuery').modal('show');
+            angular.element('#findAlternatePartQueryTab').trigger('click');
+        }, 1);
+    }
+
+    handleCancel(id) {
+        angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#alternatePartQuery').modal('show');
+            angular.element('#findAlternatePartQueryTab').trigger('click');
+        }, 1);
+    }
+
+    singleValueFromArray(array, field) {
+        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 }
 

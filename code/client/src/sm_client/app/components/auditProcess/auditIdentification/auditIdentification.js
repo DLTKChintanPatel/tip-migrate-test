@@ -23,11 +23,12 @@ import ProjectFindForm from '../../common/projectFindForm/projectFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let auditIdentification = angular.module('auditIdentification', [
     'ui.router', 'ui.bootstrap','grid','adminuidrawer','tipqauicomponent','commodityfindform',
     'partnumberfindform','processcodefindform','partgroupfindform','memotextfindform','reassigneefindform', 'supplierfindform',
-    'programfindform', 'projectfindform','zoommemoform', 'factoryfindform', 'locationfindform'
+    'programfindform', 'projectfindform','zoommemoform', 'factoryfindform', 'locationfindform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

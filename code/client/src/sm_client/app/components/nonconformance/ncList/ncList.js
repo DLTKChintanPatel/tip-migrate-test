@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ncListService from './ncList.svc';
 import ncListComponent from './ncList.component';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let ncList = angular.module('ncList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -22,6 +23,6 @@ let ncList = angular.module('ncList', [
             });
     })
 .directive('nclist', ncListComponent)
-.factory('ncListService', ncListService.factory);
+.factory('ncListService', ['$compile', ncListService.factory]);
 
 export default ncList;

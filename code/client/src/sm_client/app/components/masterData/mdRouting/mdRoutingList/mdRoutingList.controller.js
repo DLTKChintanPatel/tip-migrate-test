@@ -9,6 +9,7 @@ class mdRoutingListController extends mdRoutingController {
         super( dataService, mdroutingdomain, mdroutingListservice, $state,$stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
+        $scope.name = "mdRoutingList";
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -73,12 +74,11 @@ class mdRoutingListController extends mdRoutingController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
-            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
-            self.getRouteCodeData(e.selectedRowsData[0]);          
+            self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.navigateToRouteTab();
+            self.getRouteCodeData(self.domain.selectedRouting,true);  
         };
         return gridConfig;
     }

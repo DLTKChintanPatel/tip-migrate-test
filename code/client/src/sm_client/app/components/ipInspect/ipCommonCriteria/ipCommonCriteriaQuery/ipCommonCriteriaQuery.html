@@ -9,11 +9,17 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" />
+                        <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" />
+                        <datalist id="skillLevelMRUList">
+                            <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" />
+                        <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" />
+                        <datalist id="defectLocationMRUList">
+                            <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].REFERENCE_LOCATION}}</label>
@@ -39,7 +45,10 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critStatus" />
+                                <input type="text" class="form-control input" list="validCriteriaStatuses" ng-model="vm.ipcommoncriteriadomain.query.critStatus" />
+                                <datalist id="validCriteriaStatuses">
+                                    <option ng-repeat="status in vm.validCriteriaStatuses" value="{{status}}"></option>
+                                </datalist>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DATE_APPROVED}}</label>

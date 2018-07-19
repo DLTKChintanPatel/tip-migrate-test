@@ -8,7 +8,7 @@ class MDWorkOrderController extends MasterDataController {
     constructor(mdWorkOrderService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('mdWorkOrder', dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
-        this.location =  $location;
+        this.location = $location;
         this.fromState = $stateParams.fromState;
         this.domain.clear();
         this.mdWorkOrderService = mdWorkOrderService;
@@ -17,11 +17,11 @@ class MDWorkOrderController extends MasterDataController {
 
         var self = this;
 
-        $scope.$on( 'tip:logout', () => {
+        $scope.$on('tip:logout', () => {
             $log.info("mdWorkOrder tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
             if (doLogout) {
@@ -33,96 +33,207 @@ class MDWorkOrderController extends MasterDataController {
 
     }
 
-    prevRecord () {
-        this.navigateWORecord ( -1 );
+    navigateToListTab(){
+        this.$state.go('app.masterdata.mdworkorder.wolist');
     }
 
-    nextRecord () {
-        this.navigateWORecord ( 1 );
-    }
-
-    firstRecord () {
-        this.navigateWORecord ( 0 );
-    }
-
-    lastRecord () {
-        this.navigateWORecord( this.domain.currentGridResults.length );
+    navigateToWorkOrderTab(){
+        this.$state.go('app.masterdata.mdworkorder.workorder');
     }
 
     //navigation
-    navigateWORecord ( indexMove ) {
-        if ( this.domain.currentGridResults ) {
-            if ( indexMove == 0 ) {
-                this.selectWoGridRow( 0 );
-            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
-                this.selectWoGridRow( this.domain.currentGridResults.length - 1 );
-            } else {
-                this.selectWoGridRow( this.domain.currentWoRecordIndex + indexMove );
+    prevRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentWoRecordIndex > 0) {
+            this.domain.currentWoRecordIndex--;
+            this.selectWoGridRow(this.domain.currentWoRecordIndex)
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentWoRecordIndex < this.domain.currentGridResults.length - 1) {
+            this.domain.currentWoRecordIndex++;
+            this.selectWoGridRow(this.domain.currentWoRecordIndex);
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentWoRecordIndex = 0;
+            this.selectWoGridRow(this.domain.currentWoRecordIndex);
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentWoRecordIndex = this.domain.currentGridResults.length - 1;
+            this.selectWoGridRow(this.domain.currentWoRecordIndex);
+        }
+    }
+
+    allowFirst() {
+        let result = (this.domain.currentWoRecordIndex > 0 ? true : false);
+        if (this.domain.recordEdited == true) {
+            result = false;
+        }
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.currentWoRecordIndex > 0 ? true : false);
+        if (this.domain.recordEdited == true) {
+            result = false;
+        }
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if (this.domain.currentGridResults) {
+            result = (this.domain.currentWoRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            if (this.domain.recordEdited == true) {
+                result = false;
             }
         }
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if (this.domain.currentGridResults) {
+            result = (this.domain.currentWoRecordIndex < (this.domain.currentGridResults.length - 1) ? true : false);
+            if (this.domain.recordEdited == true) {
+                result = false;
+            }
+        }
+        return result;
+    }
+
+    allowCreate() {
+        let result = true;
+        if (this.domain.recordEdited == true) {
+            result = false;
+        }
+        return result;
+    }
+
+    allowDelete() {
+        let result = true;
+        if (this.domain.recordEdited == true) {
+            result = false;
+        }
+        return result;
+    }
+
+    allowCopy() {
+        let result = true;
+        if (this.domain.recordEdited == true) {
+            result = false;
+        }
+        return result;
+    }
+
+    createWorkOrder() {
+        this.domain.selectedListRow = null;
+        this.domain.currentGridResults = [];
+        this.domain.newRecord = true;
+        this.domain.recordEdited = true;
+        this.navigateToWorkOrderTab();
+    }
+
+    deleteWorkOrder() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            workOrder: this.domain.selectedListRow.workOrder
+        }
+        this.dataService.deleteWorkOrderData(params)
+            .then(data => {
+                $log.info('workOrderList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#workOrderDetailsWarningModal').modal('show');
+                }
+                else {
+                    this.domain.currentGridResults.splice(this.domain.currentWoRecordIndex, 1);
+                    this.domain.selectedListRow = null;
+                    this.domain.currentWoRecordIndex = null;
+                    this.domain.currentGridResults = [];
+                    this.navigateToListTab();
+                }
+            });
+    }
+
+    saveWorkOrder(){
+        this.scope.$broadcast('WORK_ORDER_SAVE');
+    }
+
+    cancelWorkOrder(){
+        this.domain.recordEdited = false;
+        this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentWoRecordIndex];
+        this.getWorkOrderData(this.domain.selectedListRow);
     }
 
     
-    selectWoGridRow ( index ) {
-        if ( index > -1 ) {
-            this.domain.currentWoRecordIndex = index;
-            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.Scope, this.domain.currentWoRecordIndex );
+    getWorkOrderData(data){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            workOrder: this.domain.selectedListRow.workOrder
+        }
+         this.dataService.getWorkOrder(params)
+             .then(data => {
+                 $log.info('getWorkOrder: ', data);
+                 if (data.data.message) {
+                     this.warningMessage = data.data.message;
+                     angular.element('#workOrderDetailsWarningModal').modal('show');
+                 }
+                 else{
+                     this.domain.selectedListRow = data.data.workOrder;
+                     this.scope.$broadcast('WORK_ORDER_CHANGED');
+                 }
+             });
+    }
+
+    selectWoGridRow(index) {
+        if (index > -1) {
+            this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentWoRecordIndex], this.Scope, this.domain.currentWoRecordIndex);
         }
     }
-    isEditingRecord () {
-        return ( this.domain.currentGridResults && ( this.domain.getIsWoUpdating() || this.domain.getIsWoCreating() ) );
-    }
 
-    allowPrev () {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentWoRecordIndex > 0 );
-    }
-
-    allowNext () {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentWoRecordIndex < ( this.domain.currentGridResults.length - 1 ) );
-    }
-
-    setCurrentRecord( rowData, thisScope, rowIndex ) {
+    setCurrentRecord(rowData, thisScope, rowIndex) {
         var deferred = this.$q.defer();
-        $log.info( "setSelectedWorkOrderData" );
+        $log.info("setSelectedWorkOrderData");
         let self = thisScope;
         self.domain.currentWoRecordIndex = rowIndex;
-        self.domain.setSelectedListRow = rowData;
+        self.domain.selectedListRow = rowData;
+        this.domain.setSelectedListRow(rowData);
+        this.scope.$broadcast('WO_RECORD_CHANGED');
         //self.setHeaderInfo( rowData, self );
-      
+
     }
 
 
-    reactiveWorkOrder(){
-        this.domain.currentSelectedOperationRecord.rstatus ="A";
-        let params ={
+    reactiveWorkOrder() {
+        this.domain.selectedListRow.rstatus = "A";
+        let params = {
             businessUnit: this.userData.businessUnit,
-            isWorkOrderDetailUpdated : true,
+            workOrderDetailUpdated: true,
             workOrderRecord: this.domain.selectedListRow,
         }
-        this.dataService.saveOrUpdateWorkOrderData(params).then(data =>{
-            if(data.data.message == "DUPLICATE_OPERATION_CODE"){
-                // this.warningMessage = this.vari[0][data.data.message]
-                // angular.element("#operationCodeDetailsWarningModal").modal("show")
+        this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message
+                angular.element("#workOrderDetailsWarningModal").modal("show")
             }
-            else if(data.data.message ){
-                // this.warningMessage = data.data.message
-                // angular.element("#operationCodeDetailsWarningModal").modal("show")
-            }
-            else{
-                // if(this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0){
-                //     let rowIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
-                //     if(rowIndex > -1){
-                //         this.domain.operationCodeGridData.splice(rowIndex, 1)
-                //     }
-                // }
-                // if(this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0){
-                //     let rowIndex = this.domain.currentOperationCodeGridResults.indexOf(this.domain.currentSelectedOperationRecord);
-                //     if(rowIndex > -1){
-                //         this.domain.currentOperationCodeGridResults.splice(rowIndex, 1)
-                //     }
-                // }
-                // this.domain.currentSelectedOperationRecord = {}
-                // this.$state.go("app.operationcode.operationcodelist")
+            else {
+                if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+                    let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+                    if (rowIndex > -1) {
+                        this.domain.currentGridResults.splice(rowIndex, 1)
+                    }
+                }
+                this.domain.selectedListRow = {}
+                this.$state.go("app.masterdata.mdworkorder.wolist")
             }
         })
     }
