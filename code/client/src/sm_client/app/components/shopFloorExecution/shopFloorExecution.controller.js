@@ -278,7 +278,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     self.domain.clockState = data.data.clock;
-                    if ( self.domain.clockState.transactType == 'O' ) {
+                    if ( self.domain.clockState && self.domain.clockState.transactType && self.domain.clockState.transactType == 'O' ) {
                         this.assignedSerialNumbers = [];
                     }
                 }
