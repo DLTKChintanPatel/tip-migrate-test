@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -30,6 +31,9 @@ import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
@@ -69,6 +73,9 @@ public class WorkOrderService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private DateUtils dateUtils;
 
     @Autowired
     private ItemDAO itemDAO;
@@ -297,37 +304,41 @@ public class WorkOrderService {
 
     public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(SaveWorkOrderDataRequestDTO request) throws Exception {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
+        GWorkOrders workOrderNew = request.getWorkOrderRecord();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if (!isNull(request)) {
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            //Update Work Order
             if (request.isWorkOrderDetailUpdated()) {
-//                if (!isNull(request.getOperationRecord().getGOperationPk()) && request.getOperationRecord().getGOperationPk() != 0) {
-//                    OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb = new OperationCodeQueryRequestDTO();
-//                    requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
-//                    GOperation fetchedOperationRecord = operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList().get(0);
-//                    String[] excludedProperties = {"isAttachmentGrpTemplateRevised", "attachmentGrpTemplate", "dateModified"};
-//                    boolean canSave = false;
-//                    canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties));
-////                       || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
-//                    if (canSave) {
-//                        request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-//                        request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
-//                        request.getOperationRecord().setWhoModified(userInfo.getLoginId());
-//                        operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false);
-//                        response.setOperationRecord(request.getOperationRecord());
-//                    } else {
-//                        response.setMessage("NO_DATA_CHANGES");
-//                    }
-//                }
-//                WorkOrderQueryResponseDTO response = new WorkOrderQueryResponseDTO();
-//                String busUnit = req.getBusinessUnit();
-//                List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
-//
-//                List<WorkOrderQueryResult> workOrderQueryResult = workOrderDAO.getWorkOrderQueryList(req, buList);
-//
-//                response.setWorkOrderQueryResult(workOrderQueryResult);
+                workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
+                workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
+                workOrderNew.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+                workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
+                response.setWorkOrder(request.getWorkOrderRecord());
+            }else if (request.isIsNew()) {
+                GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
+                //check for duplicate WO
+                if (!isNull(workOrder)) {
+                    response.setMessage("DUPLICATE_WORK_ORDER");
+                } else {
+                    //create New Work Order
+                    workOrderNew.setWorkOrderType("P");
+                    workOrderNew.setWorkOrderStatus("REL");
+                    workOrderNew.setRStatus("A");
+                    workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
+                    response.setWorkOrder(request.getWorkOrderRecord());
+                }
             }
-
         }
+
+        return response;
+    }
+
+    public BaseDTO deleteWorkOrderData(WorkOrderQueryRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        workOrder.setRStatus("I");
+        workOrderDAO.saveGWorkOrders(workOrder);
         return response;
     }
 }

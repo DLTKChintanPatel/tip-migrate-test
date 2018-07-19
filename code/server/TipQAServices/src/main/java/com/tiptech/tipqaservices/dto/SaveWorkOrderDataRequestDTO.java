@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 public class SaveWorkOrderDataRequestDTO {
     private String businessUnit;
     private boolean workOrderDetailUpdated;
+    private boolean isNew;
     private GWorkOrders workOrderRecord;
 
     public String getBusinessUnit() {
@@ -32,6 +33,14 @@ public class SaveWorkOrderDataRequestDTO {
         this.workOrderDetailUpdated = workOrderDetailUpdated;
     }
 
+    public boolean isIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(boolean isNew) {
+        this.isNew = isNew;
+    }
+    
     public GWorkOrders getWorkOrderRecord() {
         return workOrderRecord;
     }
