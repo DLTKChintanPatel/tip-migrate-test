@@ -26,7 +26,48 @@ class CapabilityCodeService
     reactivateCapability(request){
         return this.dataService.reactivateCapability(request).then(result => result.data);
     }
-    
+
+    getCapabilityCodeGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'statusCode',
+                caption: lang.CAPABILITY_CODE
+            }, 
+            {
+                alignment: 'center',
+                dataField: 'statusDesc',
+                caption: lang.DESCRIPTION
+            }, 
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'dateRevised',
+                caption: lang.DATE_REVISED
+            },
+            {
+                allowEditing: false,
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.revisedBy) {
+                        container.append(`${options.data.revisedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            },
+        ];
+        return columns;
+    }
+
     static factory (dataService) {
         return new CapabilityCodeService(dataService);
     }

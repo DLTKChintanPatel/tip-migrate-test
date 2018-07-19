@@ -8,13 +8,15 @@ import lodash from 'lodash';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 
 class IpInspectResultController extends IpInspectController {
-    constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, restService, tcDetailService ) {
+    constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService ) {
         super( 'ipInspectResult', dataService, ipinspectdomain, ipInspectResultService, $state, $stateParams, $q, $scope, $timeout );
 
         this.domain = ipinspectdomain;
         this.restService = restService;
         this.state = $state;
         this.userData = this.dataService.getUser().getUserData();
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         this.ipInspectResultService = ipInspectResultService;
         this.tcDetailService = tcDetailService;
@@ -189,7 +191,7 @@ class IpInspectResultController extends IpInspectController {
     getIpInspectResultGridConfig ( lang ) {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getDispositionListColumns( lang );
+        gridConfig.columns = this.ipInspectResultService.getDispositionListColumns( lang, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -240,7 +242,7 @@ class IpInspectResultController extends IpInspectController {
 
     getBomPartRevisionGrid ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getBomPartRevListColumns( lang );
+        gridConfig.columns = this.ipInspectResultService.getBomPartRevListColumns( lang, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -382,6 +384,10 @@ class IpInspectResultController extends IpInspectController {
         this.domain.inspectDetails.ipRec.dateCompleted = this.domain.inspectDetails.ipRec.dateCompleted ? this.frmtDateToDate( this.domain.inspectDetails.ipRec.dateCompleted ) : null;
     }
 
+    drilldownInspectedBy() {
+        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
     defaultUiFields () {
         //traceableview, has SN
         if ( this.traceableRecord ) {
@@ -459,7 +465,9 @@ class IpInspectResultController extends IpInspectController {
                         "isVisible":      true,
                         "isReadOnly":     true,
                         "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "inspBy"
+                        "bindValue":      "inspBy",
+                        "isDrilldown":    true,
+                        "drilldownClickEventName": "drilldownInspectedBy"
                     },
                     {
                         "id":             "countryOrigin",
@@ -623,7 +631,9 @@ class IpInspectResultController extends IpInspectController {
                         "isVisible":      true,
                         "isReadOnly":     true,
                         "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "inspBy"
+                        "bindValue":      "inspBy",
+                        "isDrilldown":    true,
+                        "drilldownClickEventName": "drilldownInspectedBy"
                     },
                     {
                         "id":             "countryOrigin",
@@ -1176,7 +1186,7 @@ class IpInspectResultController extends IpInspectController {
 
     getCreateNcPromptGridConfiguration () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getCreateNcPromptGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipInspectResultService.getCreateNcPromptGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -1310,7 +1320,7 @@ class IpInspectResultController extends IpInspectController {
             'editing.allowColumnResizing':   true,
             'editing.allowColumnReordering': true
         };
-        gridConfig.columns = this.ipInspectResultService.getSelectCriteriaGridColumns( this.vari[0], this.traceableRecord );
+        gridConfig.columns = this.ipInspectResultService.getSelectCriteriaGridColumns( this.vari[0], this.traceableRecord, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -1440,7 +1450,7 @@ class IpInspectResultController extends IpInspectController {
 
     getNcTypeListGridConfigs () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getNcTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipInspectResultService.getNcTypeListGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1854,7 +1864,7 @@ class IpInspectResultController extends IpInspectController {
 
     getIpHistoryListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getIpHistoryGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipInspectResultService.getIpHistoryGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -1877,7 +1887,7 @@ class IpInspectResultController extends IpInspectController {
 
     getNcHistoryListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectResultService.getNcHistoryGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipInspectResultService.getNcHistoryGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -2360,7 +2370,16 @@ class IpInspectResultController extends IpInspectController {
             return true;
         }
     }
-    
+
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.ipInspectResultGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoResp, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default IpInspectResultController;

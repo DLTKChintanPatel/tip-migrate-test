@@ -56,85 +56,7 @@ class ipInspectResultService {
         return this.dataService.getNcTypeList( request ).then( result => result.data );
     }
 
-    getNcTypeListGridColumns ( lang ) {
-        let columns = [
-            {
-                "alignment": 'center',
-                "dataField": 'typeCode',
-                "caption":   lang.NC_TYPE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'typeDesc',
-                "caption":   lang.NC_TYPE_DESCRIPTION
-            },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'typeSrClass',
-            //     "caption":   lang.TYPE_CLASSIFICATION
-            // }
-        ];
-        return columns;
-    }
-
-    getCreateNcPromptGridColumns ( lang ) {
-        return [
-            {
-                "alignment":    "center",
-                "allowEditing": false,
-                "caption":      lang.SERIAL_NUMBER,
-                "dataField":    'sn'
-            }, {
-                "alignment":    "center",
-                "allowEditing": false,
-                "caption":      lang.NCNUMBER,
-                "dataField":    'ncnumber'
-            }, {
-                "alignment":    "center",
-                "allowEditing": false,
-                "caption":      lang.NC_SUMMARY,
-                "dataField":    'ncSummary'
-            }, {
-                "alignment":    "center",
-                "allowEditing": false,
-                "caption":      lang.STATUS,
-                "dataField":    'ncStatus'
-            }
-        ];
-    }
-
-    getSelectCriteriaGridColumns ( lang, isTraceble ) {
-        return [
-            {
-                "caption":   lang.SERIAL_NUMBER,
-                "alignment": "center",
-                "dataField": 'serialNumber',
-                "sortIndex": 0,
-                "sortOrder": "asc",
-                "visible":   isTraceble
-            }, {
-                "caption":   lang.CRITERIA_CODE,
-                "alignment": "center",
-                "dataField": 'critCode',
-                "sortIndex": 1,
-                "sortOrder": "asc"
-            }, {
-                "caption":   lang.DESCRIPTION,
-                "alignment": "center",
-                "dataField": 'critDesc'
-            }, {
-                "caption":   lang.QUANTITY,
-                "alignment": "center",
-                "dataField": 'failQty'
-            }, {
-                "caption":   lang.DEFECT_CODE,
-                "alignment": "center",
-                "dataField": 'defectCode'
-            }
-        ];
-    }
-
-    getDispositionListColumns ( lang ) {
+    getDispositionListColumns ( lang, $scope, $compile ) {
         //toad call for this page calls these tables, not sure which are needed:
         //IP_TYPE
         //G_ITEM_MASTER
@@ -192,7 +114,13 @@ class ipInspectResultService {
             {
                 "alignment": "center",
                 "dataField": 'whoResp',
-                "caption":   lang.REVISED_BY
+                "caption":   lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoResp) {
+                        container.append(`${options.data.whoResp} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 "alignment": "center",
@@ -223,7 +151,85 @@ class ipInspectResultService {
         ];
     }
 
-    getIpHistoryGridColumns ( lang ) {
+    getNcTypeListGridColumns ( lang, $scope, $compile ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'typeCode',
+                "caption":   lang.NC_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.NC_TYPE_DESCRIPTION
+            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'typeSrClass',
+            //     "caption":   lang.TYPE_CLASSIFICATION
+            // }
+        ];
+        return columns;
+    }
+
+    getCreateNcPromptGridColumns ( lang, $scope, $compile ) {
+        return [
+            {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.SERIAL_NUMBER,
+                "dataField":    'sn'
+            }, {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.NCNUMBER,
+                "dataField":    'ncnumber'
+            }, {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.NC_SUMMARY,
+                "dataField":    'ncSummary'
+            }, {
+                "alignment":    "center",
+                "allowEditing": false,
+                "caption":      lang.STATUS,
+                "dataField":    'ncStatus'
+            }
+        ];
+    }
+
+    getSelectCriteriaGridColumns ( lang, isTraceble, $scope, $compile ) {
+        return [
+            {
+                "caption":   lang.SERIAL_NUMBER,
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "sortIndex": 0,
+                "sortOrder": "asc",
+                "visible":   isTraceble
+            }, {
+                "caption":   lang.CRITERIA_CODE,
+                "alignment": "center",
+                "dataField": 'critCode',
+                "sortIndex": 1,
+                "sortOrder": "asc"
+            }, {
+                "caption":   lang.DESCRIPTION,
+                "alignment": "center",
+                "dataField": 'critDesc'
+            }, {
+                "caption":   lang.QUANTITY,
+                "alignment": "center",
+                "dataField": 'failQty'
+            }, {
+                "caption":   lang.DEFECT_CODE,
+                "alignment": "center",
+                "dataField": 'defectCode'
+            }
+        ];
+    }
+
+    getIpHistoryGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -279,7 +285,7 @@ class ipInspectResultService {
         return columns;
     }
 
-    getNcHistoryGridColumns ( lang ) {
+    getNcHistoryGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -320,7 +326,7 @@ class ipInspectResultService {
         return columns;
     }
 
-    getBomPartRevListColumns ( lang ) {
+    getBomPartRevListColumns ( lang, $scope, $compile ) {
         return [
             {
                 "alignment": "center",
