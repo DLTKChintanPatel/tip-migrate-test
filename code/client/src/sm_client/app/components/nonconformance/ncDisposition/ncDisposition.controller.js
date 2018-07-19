@@ -256,6 +256,10 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
     defaultUiFields () {
         this.NCDrawerView = [
 

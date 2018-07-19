@@ -8,7 +8,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class NcApprovalsController extends NonconformanceController {
-    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
         super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.location = $location;
@@ -22,6 +22,8 @@ class NcApprovalsController extends NonconformanceController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.ncApprovalsgridCanEdit = false;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.setIsStatusViewOnly( false );
         this.loadData( this );
 
@@ -168,7 +170,7 @@ class NcApprovalsController extends NonconformanceController {
 
     getApprovalsGridConfig ( vari ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ncApprovalsService.getApprovalsGridColumns( vari[0] );
+        gridConfig.columns = this.ncApprovalsService.getApprovalsGridColumns( vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -723,6 +725,16 @@ class NcApprovalsController extends NonconformanceController {
         }
         else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
+        }
+    }
+
+    drilldownApprovedBy(index) {
+        let datagrid = getGridInstance(this.ncActionHistoryGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
         }
     }
 }

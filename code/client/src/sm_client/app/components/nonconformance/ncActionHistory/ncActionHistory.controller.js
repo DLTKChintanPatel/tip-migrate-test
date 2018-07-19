@@ -6,13 +6,15 @@ import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class NcActionHistoryController extends NonconformanceController {
-    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncActionHistoryService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
         super( 'ncActionHistory', dataService, nonconformancedomain, ncActionHistoryService, $state, $stateParams, $q, $scope, $timeout, $location );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = nonconformancedomain;
         this.ncActionHistoryService = ncActionHistoryService;
         this.warningMessage = "";
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         this.ncActionHistoryGridContainer = this.enums.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
@@ -67,7 +69,7 @@ class NcActionHistoryController extends NonconformanceController {
     getActionHistoryGridConfig ( self ) {
         this.screenIsViewOnly = true;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.ncActionHistoryService.getActionHistoryGridColumns( this.vari[0], self );
+        gridConfig.columns = this.ncActionHistoryService.getActionHistoryGridColumns( this.vari[0], self, self.$scope, self.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -106,6 +108,16 @@ class NcActionHistoryController extends NonconformanceController {
                 this.currentActionHistoryComments = data.text;
                 $log.info( 'RESULTS: ', this.currentActionHistoryComments );
             } );
+    }
+
+    drilldownActionBy(index) {
+        let datagrid = getGridInstance(this.ncActionHistoryGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

@@ -24,7 +24,7 @@ class caTaskPlanService {
         return this.dataService.validateAssignToData( request ).then( result => result.data );
     }
 
-    getTaskPlanGridColumns ( lang, self ) {
+    getTaskPlanGridColumns ( lang, self, $scope, $compile ) {
         let columns = [
             {
                 "alignment":    'center',
@@ -62,7 +62,13 @@ class caTaskPlanService {
             {
                 "alignment": 'center',
                 "dataField": 'assignTo',
-                "caption":   lang.ASSIGNED_TO
+                "caption":   lang.ASSIGNED_TO,
+                cellTemplate: (container, options) => {
+                    if (options.data.assignTo) {
+                        container.append(`${options.data.assignTo} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 "alignment":    'center',
@@ -93,13 +99,19 @@ class caTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'verifiedBy',
                 "allowEditing": false,
-                "caption":      lang.COMPLETED_BY
+                "caption":      lang.COMPLETED_BY,
+                cellTemplate: (container, options) => {
+                    if (options.data.verifiedBy) {
+                        container.append(`${options.data.verifiedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }
         ];
         return columns;
     }
 
-    getCaCodesGridColumns ( lang ) {
+    getCaCodesGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -125,7 +137,7 @@ class caTaskPlanService {
         return columns;
     }
 
-    getTaskPlanGridTemplateUpperColumns ( lang ) {
+    getTaskPlanGridTemplateUpperColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -146,7 +158,7 @@ class caTaskPlanService {
         return columns;
     }
 
-    getTaskPlanGridTemplateLowerColumns ( lang ) {
+    getTaskPlanGridTemplateLowerColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',

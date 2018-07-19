@@ -26,99 +26,72 @@ class ncIdentificationService {
         return this.dataService.getPartDetail( params ).then( result => result.data );
     }
 
-    getTraceBySerialGridColumns ( lang ) {
-        let columns = [
-            {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
-                "caption":      lang.SERIAL_NUMBER,
-                "allowEditing": false
-            }
-        ];
-        return columns;
-    }
-
-    getTraceByLotGridColumns ( lang, isTraceBySerial ) {
-        let columns = [
-
-            {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
-                "caption":      lang.SERIAL_NUMBER,
-                "visible":      isTraceBySerial,
-                "allowEditing": false
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'lotCode',
-                "caption":      lang.LOT_CODE,
-                "allowEditing": true
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'heatCode',
-                "caption":      lang.HEAT_CODE,
-                "allowEditing": true
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'dateCode',
-                "caption":      lang.DATE_CODE,
-                "allowEditing": true
-            },
-            {
-                "alignment":       'center',
-                "dataField":       'quantity',
-                "caption":         lang.QUANTITY,
-                "validationRules": [ { "type": "required", "message": 'Quantity can not be empty' } ],
-                "dataType":        'number',
-                "allowEditing":    !isTraceBySerial
-            },
-        ];
-        return columns;
-    }
-
-    getSupplierListGridColumns ( lang ) {
+    getAssociatedReceiversGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'supplierNumber',
-                "caption":   lang.NUMBER,
+                "dataField": 'receiverNum',
+                "caption":   lang.RECEIVER_NUM,
             },
             {
                 "alignment": 'center',
-                "dataField": 'vName',
-                "caption":   lang.NAME,
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER,
             },
             {
                 "alignment": 'center',
-                "dataField": 'subtierType',
-                "caption":   lang.SM_SUPPLIER_TYPE,
+                "dataField": 'releaseNum',
+                "caption":   lang.RELEASE_NUM,
             },
             {
                 "alignment": 'center',
-                "dataField": 'vStatus',
-                "caption":   lang.MRP_STATUS,
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER,
             },
             {
                 "alignment": 'center',
-                "dataField": 'parentVNumber',
-                "caption":   lang.PARENT_SUPPLIER_ID,
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
                 "alignment": 'center',
-                "dataField": 'toolMfgOnly',
-                "caption":   lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
+                "dataField": 'wdsProject',
+                "caption":   lang.PROJECT,
             },
             {
                 "alignment": 'center',
-                "dataField": 'issuingAgencyCode',
-                "caption":   lang.ISSUING_AGENCY_CODE,
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
             },
             {
                 "alignment": 'center',
-                "dataField": 'enterprizeIdentifier',
-                "caption":   lang.ENTERPRISE_IDENTIFIER,
+                "dataField": 'inspBy',
+                "caption":   lang.INSPECTED_BY,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRec',
+                "caption":   lang.DATE_RECEIVED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateInsp',
+                "caption":   lang.DATE_INSPECTED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "caption":   lang.DUE_DATE,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "caption":   lang.DATE_COMPLETED,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption":   lang.LOT_QUANTITY,
             },
             {
                 "alignment": 'center',
@@ -126,11 +99,10 @@ class ncIdentificationService {
                 "caption":   lang.BUSINESS_UNIT,
             },
         ];
-
         return columns;
     }
 
-    getAssociatedWoGridColumns ( lang ) {
+    getAssociatedWoGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment":    'center',
@@ -271,72 +243,100 @@ class ncIdentificationService {
         ];
         return columns;
     }
-    getAssociatedReceiversGridColumns ( lang ) {
+
+    getTraceBySerialGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "caption":      lang.SERIAL_NUMBER,
+                "allowEditing": false
+            }
+        ];
+        return columns;
+    }
+
+    getTraceByLotGridColumns ( lang, isTraceBySerial ) {
+        let columns = [
+
+            {
+                "alignment":    'center',
+                "dataField":    'serialNumber',
+                "caption":      lang.SERIAL_NUMBER,
+                "visible":      isTraceBySerial,
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "caption":      lang.LOT_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "caption":      lang.HEAT_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "caption":      lang.DATE_CODE,
+                "allowEditing": true
+            },
+            {
+                "alignment":       'center',
+                "dataField":       'quantity',
+                "caption":         lang.QUANTITY,
+                "validationRules": [ { "type": "required", "message": 'Quantity can not be empty' } ],
+                "dataType":        'number',
+                "allowEditing":    !isTraceBySerial
+            },
+        ];
+        return columns;
+    }
+
+    getSupplierListGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'receiverNum',
-                "caption":   lang.RECEIVER_NUM,
+                "dataField": 'supplierNumber',
+                "caption":   lang.NUMBER,
             },
             {
                 "alignment": 'center',
-                "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER,
+                "dataField": 'vName',
+                "caption":   lang.NAME,
             },
             {
                 "alignment": 'center',
-                "dataField": 'releaseNum',
-                "caption":   lang.RELEASE_NUM,
+                "dataField": 'subtierType',
+                "caption":   lang.SM_SUPPLIER_TYPE,
             },
             {
                 "alignment": 'center',
-                "dataField": 'lineNumber',
-                "caption":   lang.LINE_NUMBER,
+                "dataField": 'vStatus',
+                "caption":   lang.MRP_STATUS,
             },
             {
                 "alignment": 'center',
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER,
+                "dataField": 'parentVNumber',
+                "caption":   lang.PARENT_SUPPLIER_ID,
             },
             {
                 "alignment": 'center',
-                "dataField": 'wdsProject',
-                "caption":   lang.PROJECT,
+                "dataField": 'toolMfgOnly',
+                "caption":   lang.SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY,
             },
             {
                 "alignment": 'center',
-                "dataField": 'supplier',
-                "caption":   lang.SUPPLIER,
+                "dataField": 'issuingAgencyCode',
+                "caption":   lang.ISSUING_AGENCY_CODE,
             },
             {
                 "alignment": 'center',
-                "dataField": 'inspBy',
-                "caption":   lang.INSPECTED_BY,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateRec',
-                "caption":   lang.DATE_RECEIVED,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateInsp',
-                "caption":   lang.DATE_INSPECTED,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dueDate',
-                "caption":   lang.DUE_DATE,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'dateCompleted',
-                "caption":   lang.DATE_COMPLETED,
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lotQty',
-                "caption":   lang.LOT_QUANTITY,
+                "dataField": 'enterprizeIdentifier',
+                "caption":   lang.ENTERPRISE_IDENTIFIER,
             },
             {
                 "alignment": 'center',
@@ -344,6 +344,7 @@ class ncIdentificationService {
                 "caption":   lang.BUSINESS_UNIT,
             },
         ];
+
         return columns;
     }
 

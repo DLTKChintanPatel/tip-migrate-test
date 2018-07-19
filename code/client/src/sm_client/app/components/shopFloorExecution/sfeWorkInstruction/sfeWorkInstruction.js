@@ -13,9 +13,15 @@ import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm'
 import RouteCodeFindForm from '../../common/routeCodeFindForm/routeCodeFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import sfeWorkInstructionQuery from './sfeWorkInstructionQuery/sfeWorkInstructionQuery';
+import sfeWorkInstructionList from './sfeWorkInstructionList/sfeWorkInstructionList';
+import sfeWorkInstructionStepRelation from './sfeWorkInstructionStepRelation/sfeWorkInstructionStepRelation';
+import sfeWorkInstructionSpecificInstructions from './sfeWorkInstructionSpecificInstructions/sfeWorkInstructionSpecificInstructions';
+import sfeWorkInstructionSpecificCriteria from './sfeWorkInstructionSpecificCriteria/sfeWorkInstructionSpecificCriteria';
 
 let sfeWorkInstruction = angular.module('sfeworkinstruction', [
-	'ui.router','dx','ngSanitize','app.common','workorderfindform','routecodefindform','partnumberfindform', sfeWorkInstructionQuery.name,
+    'ui.router','dx','ngSanitize','app.common','workorderfindform','routecodefindform','partnumberfindform',
+     sfeWorkInstructionQuery.name, sfeWorkInstructionList.name, sfeWorkInstructionStepRelation.name,
+     sfeWorkInstructionSpecificInstructions.name, sfeWorkInstructionSpecificCriteria.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

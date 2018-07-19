@@ -653,7 +653,9 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":     false,
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "startedBy",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "isDrilldown":       true,
+                "drilldownClickEventName": "drilldownStartedBy"
             },
             {
                 "id":                "workSupervisor",
@@ -666,7 +668,9 @@ class IpInspectIdentController extends IpInspectController {
                 "dataSourceName":    "domain.inspectDetails.ipRec",
                 "bindValue":         "workSupervisor",
                 "ngClickEventName":  "findSuper",
-                "ngChangeEventName": "valChanged"
+                "ngChangeEventName": "valChanged",
+                "isDrilldown":       true,
+                "drilldownClickEventName": "drilldownWorkSupervisor"
             },
             {
                 "id":                "mfgProcessRef",
@@ -719,6 +723,14 @@ class IpInspectIdentController extends IpInspectController {
         ];
 
         this.viewlooker = this.criticalView;
+    }
+
+    drilldownStartedBy() {
+        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+    
+    drilldownWorkSupervisor() {
+        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     dataModified () {

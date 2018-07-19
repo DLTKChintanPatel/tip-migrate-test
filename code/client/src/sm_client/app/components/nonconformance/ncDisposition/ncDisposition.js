@@ -8,12 +8,13 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ncDispositionService from './ncDisposition.svc';
 import ncDispositionComponent from './ncDisposition.component';
 
 
 let ncDisposition = angular.module('ncdisposition', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'partnumberfindform', 'zoommemoform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'partnumberfindform', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

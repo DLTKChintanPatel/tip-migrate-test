@@ -9,9 +9,10 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class IpInspectInspectController extends IpInspectController {
-    constructor ( ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ipInspectInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
         super( 'ipInspectInspect', dataService, ipinspectdomain, ipInspectInspectService, $state, $stateParams, $q, $scope, $timeout );
-        this.scope = $scope;
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         this.state = $state;
         this.ipInspectService = ipInspectInspectService;
@@ -185,7 +186,7 @@ class IpInspectInspectController extends IpInspectController {
     getGridConfig ( lang ) {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec );
+        gridConfig.columns = this.ipInspectService.getIpInspectInspectionColumns( lang, this.ipType, this.inspectionData.ipRec, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -619,7 +620,7 @@ class IpInspectInspectController extends IpInspectController {
 
     getFaiGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectService.getIpFaiColumns( lang );
+        gridConfig.columns = this.ipInspectService.getIpFaiColumns( lang, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.paging = {
             "pageSize": 5
@@ -969,7 +970,7 @@ class IpInspectInspectController extends IpInspectController {
 
     getIpToolUsageGridConfig ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ipInspectService.getIpToolUsageColumns( lang );
+        gridConfig.columns = this.ipInspectService.getIpToolUsageColumns( lang, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": 'virtual'
@@ -1402,7 +1403,37 @@ class IpInspectInspectController extends IpInspectController {
             }
         } );
     
+    }
+
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.ipFaiDetailGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
         }
+    }
+    
+    drilldownReviewedBy(index) {
+        let datagrid = getGridInstance(this.ipFaiDetailGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.reviewedBy, this.vari[0].REVIEWED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+    
+    drilldownCompletedBy(index) {
+        let datagrid = getGridInstance(this.ipFaiDetailGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.completedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default IpInspectInspectController;

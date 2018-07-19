@@ -7,11 +7,12 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ncApprovalsService from './ncApprovals.svc';
 import ncApprovalsComponent from './ncApprovals.component';
 
 let ncApprovals = angular.module( 'ncApprovals', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'infodrilldownform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
