@@ -2695,7 +2695,8 @@ WWW_ADDRESS = WWW Address
 DO_DAAC = DoDAAC
 DUNS = DUNS
 CAO_ADP = CAO-ADP
-FIND_MANUFACTURER = Find ManufacturerDUPLICATE_ROUTING = A duplicate Routing exists in the database. Please re-enter
+FIND_MANUFACTURER = Find Manufacturer
+DUPLICATE_ROUTING = A duplicate Routing exists in the database. Please re-enter
 BLANK_ROUTE_CODE = Route Code cannot be blank
 BLANK_ROUTE_NUMBER = Route Number must be greater than zero
 BLANK_STEP_ORDER = The Step Order cannot be blank
