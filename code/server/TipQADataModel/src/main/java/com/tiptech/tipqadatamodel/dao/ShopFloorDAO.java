@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
@@ -493,6 +494,20 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnSpecInstructions> response = cr.list();
 
         return response;
+    }
+
+    public SnSpecInstructions getSpecificInstructionByPk(long snSpecInstructionsPk) {
+        SnSpecInstructions specInstruction = null;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        cr.add(Restrictions.eq("snSpecInstructionsPk", snSpecInstructionsPk));
+        List<SnSpecInstructions> specInstructions = cr.list();
+        if(specInstructions.size() > 0){
+            specInstruction = specInstructions.get(0);
+        }
+        
+        return specInstruction;
     }
     
     public boolean saveOrUpdateSpecificInstruction(SnSpecInstructions specificInstruction, boolean isNew) {
@@ -1071,5 +1086,10 @@ public class ShopFloorDAO extends BaseDAO {
         
     }
     
- 
+    public long getNextSpecificInstructionSn(String businessUnit) {
+        ZNextId zNextId;
+        zNextId= getNext("SN_SPEC_INSTRUCTIONS", businessUnit, "SPEC_INST_SN");
+        long specInstSn = zNextId.getNextId();
+        return specInstSn;
+    }            
 }

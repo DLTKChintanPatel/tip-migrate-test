@@ -299,7 +299,7 @@ public class ShopFloorService {
     
     public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult(SFEInstructionDataRequestDTO request) {
         SpecificInstructionQueryResponseDTO response = null;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
         response = shopFloorDAO.getSpecificInstructionQueryResult(request, businessUnits);
         return response;
     }
@@ -308,26 +308,38 @@ public class ShopFloorService {
         SaveSpecificInstructionResponseDTO response = new SaveSpecificInstructionResponseDTO();        
         if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
             SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
-            if(request.isIsSpecificInstructionCommentUpdated()) {
-                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), specificInstructionToSave.getSpecInstMtsn()));
-            }
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(specificInstructionToSave.getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(specificInstructionToSave.getBusinessUnit());
+            
+            
             if(!isNull(specificInstructionToSave.getSnSpecInstructionsPk()) && specificInstructionToSave.getSnSpecInstructionsPk() != 0) {
-                SFEInstructionDataRequestDTO requestSpecificInstructionExistInDb = new SFEInstructionDataRequestDTO();
-                requestSpecificInstructionExistInDb.setOperationCode(specificInstructionToSave.getOperationCode());
-                SnSpecInstructions fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList().get(0);
-                String[] excludedProperties = {"dateModified"};
-                boolean canSave = PropertyHelper.isModified(fetchedSpecificInstruction, specificInstructionToSave, false, excludedProperties);
-                if(canSave) {
-                    specificInstructionToSave.setSpecInstRev(specificInstructionToSave.getSpecInstRev() + 1);
-                    specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
-                    specificInstructionToSave.setWhoModified(userInfo.getLoginId());
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, false);
-                    response.setSnSpecificInstruction(specificInstructionToSave);
-                } else {
-                    response.setMessage("NO_DATA_CHANGES");
-                }
+                SnSpecInstructions oldSpecInstruction = shopFloorDAO.getSpecificInstructionByPk(specificInstructionToSave.getSnSpecInstructionsPk());
+                oldSpecInstruction.setRStatus("I");
+                shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false);
+                
+
+                // set it to make sure new SnSpecInstructions is saved
+                specificInstructionToSave.setSnSpecInstructionsPk(0);
+
+                specificInstructionToSave.setSpecInstRev(oldSpecInstruction.getSpecInstRev() + 1);
             } else {
+                SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+                if(StringHelper.isNullorEmpty(specificInstructionToSave.getPartRevision())) {
+                    specificInstructionToSave.setPartRevision(snSetup.getSubstPartRev());
+                }
+
+                if(StringHelper.isNullorEmpty(specificInstructionToSave.getPartNumber())) {
+                    specificInstructionToSave.setPartNumber(snSetup.getSubstPartNumber());
+                }
+
+                if(StringHelper.isNullorEmpty(specificInstructionToSave.getWorkOrder())) {
+                    specificInstructionToSave.setWorkOrder(snSetup.getSubstWorkOrder());
+                }
+                
+                specificInstructionToSave.setSpecInstRev(1);
+                
+                long nextSn = shopFloorDAO.getNextSpecificInstructionSn(userInfo.getBusinessUnit());
+                specificInstructionToSave.setSpecInstSn(nextSn);
+
                 SFEInstructionDataRequestDTO requestSpecificInstructionExistInDb = new SFEInstructionDataRequestDTO();
                 requestSpecificInstructionExistInDb.setOperationCode(specificInstructionToSave.getOperationCode());
                 requestSpecificInstructionExistInDb.setPartNumber(specificInstructionToSave.getPartNumber());
@@ -336,16 +348,20 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setPartRevision(specificInstructionToSave.getPartRevision());
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
                 boolean specificInstructionExist = !isNull(fetchedSpecificInstruction) && !fetchedSpecificInstruction.isEmpty();
-                if(!specificInstructionExist) {
-                    specificInstructionToSave.setSpecInstRev(specificInstructionToSave.getSpecInstRev() + 1);
-                    specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
-                    specificInstructionToSave.setWhoModified(userInfo.getLoginId());
-                    shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
-                    response.setSnSpecificInstruction(specificInstructionToSave);
-                } else {
-                    response.setMessage("DUPLICATE");
+                if(specificInstructionExist) {
+                    response.setMessage("DUPLICATE_SPECIFIC_INSTRUCTION");
+                    return response;
                 }
             }
+
+            if(request.isIsSpecificInstructionCommentUpdated()) {
+                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), specificInstructionToSave.getSpecInstMtsn()));
+            }
+            
+            specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
+            specificInstructionToSave.setWhoModified(userInfo.getLoginId());
+            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
+            response.setSnSpecificInstruction(specificInstructionToSave);
         }
         
         return response;
