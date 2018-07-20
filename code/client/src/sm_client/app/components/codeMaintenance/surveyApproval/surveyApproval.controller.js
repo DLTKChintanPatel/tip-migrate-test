@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SurveyApprovalController extends CodeMaintenanceController {
-    constructor(surveyApprovalService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(surveyApprovalService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
         super('surveyApproval', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
 
         super.activate();
@@ -13,6 +13,8 @@ class SurveyApprovalController extends CodeMaintenanceController {
         this.gridContainer = 'gridContainer';
         this.surveyApprovalService = surveyApprovalService;
         this.gridInstance = null;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.gridConfig = this.getGridConfig();     //Load default config from Grid Component
 
         this.insertRowData = null;
@@ -34,7 +36,7 @@ class SurveyApprovalController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.surveyApprovalService.getSurveyApprovalGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.surveyApprovalService.getSurveyApprovalGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -248,6 +250,15 @@ class SurveyApprovalController extends CodeMaintenanceController {
         getGridInstance(this.gridContainer).refresh();
     }
    
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default SurveyApprovalController;

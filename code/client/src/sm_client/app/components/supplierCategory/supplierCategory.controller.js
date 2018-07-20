@@ -6,12 +6,14 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SupplierCategoryController extends ComponentController {
-    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout) {
         super('supplierCategory', dataService, $state, $q, $scope);
 
         $("#list").css("display", "block");
         $("#listTab").addClass(" active").css("height", "40px");
         $log.info('Suppier category Constructor for[', name, ']');
+        this.$scope = $scope;
+        this.$compile = $compile;
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
@@ -264,7 +266,7 @@ class SupplierCategoryController extends ComponentController {
 
     ncGetGridConfig(scope) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], scope.checkForDupInNcScale);
+        gridConfig['columns'] = this.supplierCategoryService.getDispositionScaleFactorsGridColumns(this.vari[0], scope.checkForDupInNcScale, this.$scope, this.$compile);
         gridConfig['editing'] = {
             mode: 'row'
         }
@@ -309,7 +311,7 @@ class SupplierCategoryController extends ComponentController {
 
     listGetGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.supplierCategoryService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.supplierCategoryService.getListGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] = {
             mode: 'row'
         }
@@ -622,7 +624,7 @@ class SupplierCategoryController extends ComponentController {
 
     getReceivingScaleFactorsGridConfig(scope) {
         let receivingGridConfig = new GridController().getGridDefaultConfig();
-        receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0], scope.checkForDupInRecScale);
+        receivingGridConfig['columns'] = this.supplierCategoryService.getReceivingScaleFactorsGridColumns(this.vari[0], scope.checkForDupInRecScale, this.$scope, this.$compile);
         receivingGridConfig['editing'] = {
             mode: 'row'
         }
@@ -657,7 +659,7 @@ class SupplierCategoryController extends ComponentController {
 
     getPoScaleFactorsGridConfig(scope) {
         let poGridConfig = new GridController().getGridDefaultConfig();
-        poGridConfig['columns'] = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0], scope.checkForDupInPoScale);
+        poGridConfig['columns'] = this.supplierCategoryService.getPOScaleFactorsGridColumns(this.vari[0], scope.checkForDupInPoScale, this.$scope, this.$compile);
         poGridConfig['editing'] = {
             mode: 'row'
         }
@@ -695,7 +697,7 @@ class SupplierCategoryController extends ComponentController {
 
     getHistoryGridConfig() {
         let historyGridConfig = new GridController().getGridDefaultConfig();
-        historyGridConfig['columns'] = this.supplierCategoryService.getHistoryGridColumns(this.vari[0]);
+        historyGridConfig['columns'] = this.supplierCategoryService.getHistoryGridColumns(this.vari[0], this.$scope, this.$compile);
         historyGridConfig['editing'] = {
             mode: 'row'
         }
@@ -761,7 +763,7 @@ class SupplierCategoryController extends ComponentController {
     getQualitativeScaleFactorsGridConfig(scope) {
         var self = scope;
         let qualitativeGridConfig = new GridController().getGridDefaultConfig();
-        qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0], scope.checkForDupInQicWeights);
+        qualitativeGridConfig['columns'] = this.supplierCategoryService.getQualitativeScaleFactorsGridColumns(this.vari[0], scope.checkForDupInQicWeights, this.$scope, this.$compile);
         qualitativeGridConfig['editing'] = {
             mode: 'row'
         }
@@ -1416,7 +1418,47 @@ class SupplierCategoryController extends ComponentController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show")
         openZoomMemoForm(this);
-      }
+    }
+
+    drilldownHistoryRevisedBy(index) {
+        let datagrid = getGridInstance(this.historyGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownEmailRecipientLoginId(index) {
+        let datagrid = getGridInstance(this.historyGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.ratingAlertUser, this.vari[0].EMAIL_RECIPIENT_LOGINID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownInternalContact1(index) {
+        let datagrid = getGridInstance(this.historyGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.defaultInternalContact1, this.vari[0].INTERNAL_CONTACT, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+    
+    drilldownInternalContact2(index) {
+        let datagrid = getGridInstance(this.historyGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.defaultInternalContact2, this.vari[0].INTERNAL_CONTACT2, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default SupplierCategoryController;

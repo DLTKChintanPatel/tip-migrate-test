@@ -10,7 +10,7 @@ class SupplierCategoryService {
     }
 
 
-    getDispositionScaleFactorsGridColumns(lang, checkForDups){
+    getDispositionScaleFactorsGridColumns(lang, checkForDups, $scope, $compile){
          let columns = [
             {
                 allowEditing: false,
@@ -45,7 +45,7 @@ class SupplierCategoryService {
         return this.dataService.getSupplierList(params).then(result => result.data);
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang, $scope, $compile){
          let columns = [
             {            
                 alignment: 'center',
@@ -88,7 +88,7 @@ class SupplierCategoryService {
         return this.dataService.deleteSrCategory(params).then(result => result.data);
     }
 
-    getReceivingScaleFactorsGridColumns(lang, checkForDups){
+    getReceivingScaleFactorsGridColumns(lang, checkForDups, $scope, $compile){
          let columns = [
             { 
                 allowEditing: false,
@@ -119,7 +119,7 @@ class SupplierCategoryService {
         return columns;
     }
 
-     getPOScaleFactorsGridColumns(lang, checkForDups){
+     getPOScaleFactorsGridColumns(lang, checkForDups, $scope, $compile){
          let columns = [
             { 
                 allowEditing: false,
@@ -149,7 +149,7 @@ class SupplierCategoryService {
         return columns;
     }
 
-    getHistoryGridColumns(lang){
+    getHistoryGridColumns(lang, $scope, $compile){
          let columns = [
             {
                 alignment: 'center',
@@ -169,8 +169,14 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption: lang.REVISED_BY
-            }, 
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.revisedBy) {
+                        container.append(`${options.data.revisedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownHistoryRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            },
             {
                 alignment: 'center',
                 dataField: 'revisionDate',
@@ -555,7 +561,13 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'ratingAlertUser',
-                caption: lang.EMAIL_RECIPIENT_LOGINID
+                caption: lang.EMAIL_RECIPIENT_LOGINID,
+                cellTemplate: (container, options) => {
+                    if(options.data.ratingAlertUser) {
+                        container.append(`${options.data.ratingAlertUser} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownEmailRecipientLoginId(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -815,12 +827,24 @@ class SupplierCategoryService {
             {
                 alignment: 'center',
                 dataField: 'defaultInternalContact1',
-                caption: lang.INTERNAL_CONTACT
+                caption: lang.INTERNAL_CONTACT,
+                cellTemplate: (container, options) => {
+                    if(options.data.defaultInternalContact1) {
+                        container.append(`${options.data.defaultInternalContact1} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInternalContact1(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
                 dataField: 'defaultInternalContact2',
-                caption: lang.INTERNAL_CONTACT2
+                caption: lang.INTERNAL_CONTACT2,
+                cellTemplate: (container, options) => {
+                    if(options.data.defaultInternalContact2) {
+                        container.append(`${options.data.defaultInternalContact2} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInternalContact2(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }
         ];
         return columns;
@@ -830,7 +854,7 @@ class SupplierCategoryService {
         return this.dataService.getSupplierHistoryComments(params).then(result => result.data);
     }
 
-    getQualitativeScaleFactorsGridColumns(lang, checkForDups){
+    getQualitativeScaleFactorsGridColumns(lang, checkForDups, $scope, $compile){
          let columns = [
             { 
                 allowEditing: false,
