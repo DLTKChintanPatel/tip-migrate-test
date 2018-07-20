@@ -28,6 +28,15 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private List<SerialNumberSaveDTO> serialNumbers;
     private String inspBy;
     private boolean isUpdatingOperation;
+    
+    private String faiComplete;
+    private String faiPartType;
+    private String faiFaiType;
+    private String faiSerialNum;
+    private String faiOrgCode;
+    private String faiPoNumber;
+    private String faiReason;
+    
 
     public boolean isIsUpdatingOperation() {
         return isUpdatingOperation;
@@ -155,8 +164,63 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setInspBy(String inspBy) {
         this.inspBy = inspBy;
     }
-    
-    
+
+    public String getFaiComplete () {
+        return faiComplete;
+    }
+
+    public void setFaiComplete ( String faiComplete ) {
+        this.faiComplete = faiComplete;
+    }
+
+    public String getFaiFaiType () {
+        return faiFaiType;
+    }
+
+    public void setFaiFaiType ( String faiFaiType ) {
+        this.faiFaiType = faiFaiType;
+    }
+
+    public String getFaiOrgCode () {
+        return faiOrgCode;
+    }
+
+    public void setFaiOrgCode ( String faiOrgCode ) {
+        this.faiOrgCode = faiOrgCode;
+    }
+
+    public String getFaiPartType () {
+        return faiPartType;
+    }
+
+    public void setFaiPartType ( String faiPartType ) {
+        this.faiPartType = faiPartType;
+    }
+
+    public String getFaiPoNumber () {
+        return faiPoNumber;
+    }
+
+    public void setFaiPoNumber ( String faiPoNumber ) {
+        this.faiPoNumber = faiPoNumber;
+    }
+
+    public String getFaiReason () {
+        return faiReason;
+    }
+
+    public void setFaiReason ( String faiReason ) {
+        this.faiReason = faiReason;
+    }
+
+    public String getFaiSerialNum () {
+        return faiSerialNum;
+    }
+
+    public void setFaiSerialNum ( String faiSerialNum ) {
+        this.faiSerialNum = faiSerialNum;
+    }
+   
     @Override
     public String toString(){
         StringBuilder strBu = new StringBuilder(100)

@@ -193,11 +193,13 @@ public class InspectionDAO extends BaseDAO {
         return ipFirstReceipt;
     }
     
-    public IpFirstReceipt getIpFirstReceipt( long ipFirstRecptId, long revision, String businessUnit ) {
+    public IpFirstReceipt getIpFirstReceipt( long ipFirstRecptId, Long revision, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpFirstReceipt.class );
         cr.add( Restrictions.eq( "ipFirstRecptId", ipFirstRecptId ) );
-        cr.add( Restrictions.eq( "revision", revision ) );
+        if ( revision != null ) {
+            cr.add( Restrictions.eq( "revision", revision ) );
+        }
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
 
         IpFirstReceipt ipFirstReceipt = (IpFirstReceipt) cr.uniqueResult();
