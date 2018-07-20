@@ -115,6 +115,8 @@ class SourceIdentificationController extends SourceInspectionController {
                 "drawRedBorder":  false,
                 "dataSourceName": "siRecord",
                 "bindValue":      "startedBy",
+                "isDrilldown":    true,
+                "drilldownClickEventName": "drilldownStartedBy"
             },
             {
                 "id":             "dateInsp",
@@ -148,6 +150,8 @@ class SourceIdentificationController extends SourceInspectionController {
                 "drawRedBorder":  false,
                 "dataSourceName": "siRecord",
                 "bindValue":      "whoResp",
+                "isDrilldown":    true,
+                "drilldownClickEventName": "drilldownAssignedTo"
             },
             {
                 "id":             "lotQty",
@@ -181,6 +185,8 @@ class SourceIdentificationController extends SourceInspectionController {
                 "drawRedBorder":  false,
                 "dataSourceName": "siRecord",
                 "bindValue":      "inspBy",
+                "isDrilldown":    true,
+                "drilldownClickEventName": "drilldownInspectedBy"
             },
             {
                 "id":             "dateCompleted",
@@ -546,6 +552,18 @@ class SourceIdentificationController extends SourceInspectionController {
             this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
         }
         angular.element( "#warnMess" ).modal( 'show' );
+    }
+
+    drilldownStartedBy() {
+        this.viewInfoDrilldown(this.siRecord.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.siRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownInspectedBy() {
+        this.viewInfoDrilldown(this.siRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 }
 

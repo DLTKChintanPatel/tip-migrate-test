@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SupplierTypeController extends CodeMaintenanceController {
-    constructor(supplierTypeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(supplierTypeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
         super('supplierType', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
 
 
@@ -14,6 +14,8 @@ class SupplierTypeController extends CodeMaintenanceController {
         this.supplierTypeService = supplierTypeService;
         this.userData = this.dataService.getUser().getUserData();
         this.gridInstance = null;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.gridConfig = this.getGridConfig();     //Load default config from Grid Component
 
         this.insertRowData = null; //saves row data for reactivate.
@@ -35,7 +37,7 @@ class SupplierTypeController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierTypeService.getSupplierTypeGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.supplierTypeService.getSupplierTypeGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -235,6 +237,16 @@ class SupplierTypeController extends CodeMaintenanceController {
 
     refreshPage(){
         getGridInstance(this.gridContainer).refresh();
+    }
+
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

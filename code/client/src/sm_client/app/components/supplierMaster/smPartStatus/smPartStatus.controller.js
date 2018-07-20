@@ -104,7 +104,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     getListGridConfig(vari,srSetup) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0], srSetup);
+        gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0], srSetup, this.$scope, this.$compile);
         gridConfig['selection'] = { mode: 'single' };
         gridConfig['editing'] =  { mode: 'cell'};
         //gridConfig['editing'] = { mode: 'row', editEnabled: true };
@@ -753,6 +753,15 @@ class SmPartStatusController extends SupplierMasterController {
         }
     }
 
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.smPartStatusGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default SmPartStatusController;
