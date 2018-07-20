@@ -22,7 +22,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partNumber">
+                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber">
                 <span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -179,13 +179,13 @@
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
+                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useRoutingTemplate()" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
+                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useWorkOrderRouting()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
+                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
                 </div>
             </div>
             <div class="row">
@@ -198,21 +198,21 @@
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteRevUsed">{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.templateRouteRevUsed">
+                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteRevUsed">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
+                    <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteNumberUsed">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.templateRouteNumberUsed">
+                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteNumberUsed">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.mrpRouteRev">
+                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.mrpRouteRev">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
@@ -220,11 +220,11 @@
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <div dx-check-box="{value: undefined}" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routeReleased"></div>
+                    <div dx-check-box="{value: undefined}" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.routeReleased"></div>
                     <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <div dx-check-box="{value: undefined}" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routingFromHost"></div>
+                    <div dx-check-box="{value: undefined}" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.routingFromHost"></div>
                     <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
@@ -234,14 +234,14 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="woRoutingTemplate">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.woRoutingTemplate">
+                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplate">
                     <span class="form-control-feedback" ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="woRoutingTemplateRev">{{vm.vari[0].WO_TEMPLATE_REV}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.woRoutingTemplateRev">
+                    <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplateRev">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
@@ -287,11 +287,11 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_REVISED}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="">
+                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].REVISED_BY}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="">
+                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
             </div>
@@ -316,6 +316,53 @@
     </div>
 </div>
 
+<!-- PartNUmber Yes No model -->
+<div class="modal fade" id="partNumYesNoModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.partNumValidateYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.partNumValidateNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Specific Routing Yes No model -->
+<div class="modal fade" id="createSpecificRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.createSpecificRoutingYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.createSpecificRoutingNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Routing Already Exists Yes No model -->
+<div class="modal fade" id="createRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.createRoutingYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.createRoutingNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipworkorderfindform lang="vm.lang" pagescope="vm"></tipworkorderfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
@@ -326,3 +373,4 @@
 <tipcustomerfindform lang="vm.lang" pagescope="vm"></tipcustomerfindform>
 <tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
