@@ -253,7 +253,7 @@ public class IPInspectionControllerTest {
     /**
      * Test of ipInspectionSave method, of class IPInspectionController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testIpInspectionSave() {
         try {
@@ -276,7 +276,7 @@ public class IPInspectionControllerTest {
     /**
      * Test of ipInspectionSave method, of class IPInspectionController.
      */
-    //@Ignore
+    @Ignore
     @Test
     public void testIpInspectionSave_EmptyRequest() {
         try {
