@@ -31,7 +31,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.RECEIVER_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber" />
                         </div>
                     </div> 
@@ -39,7 +39,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PART_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-readonly="vm.isPartNumReadOnly" ng-model="vm.findForm.partNumber" />
                         </div>
                     </div> 
@@ -47,7 +47,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PO_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.poNumber" />
                         </div>
                     </div> 
@@ -55,7 +55,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PO_LINE_NUMBER}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.poLineNumber" />
                         </div>
                     </div>
@@ -63,7 +63,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.SUPPLIER}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" ng-model="vm.findForm.supplier" />
                         </div>
                     </div>
@@ -71,7 +71,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.INSPECTED_BY}}</label>
                         </div>
-                        <div class="col-sm-9 input-group add-on" style="width: 100%;">
+                        <div class="col-sm-9 input-group add-on"
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectedBy" />
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownInspectedByNonGrid()">
                                 <i class="glyphicon glyphicon-info-sign" />
@@ -82,7 +82,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PROJECT}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.project" />
                         </div>
                     </div>
@@ -90,7 +90,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.DATE_DUE}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateDue" />
                         </div>
                     </div>
@@ -98,7 +98,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.INSPECTION_REQUIRED}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectionRequired" />
                         </div>
                     </div>
@@ -106,7 +106,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.DATE_COMPLETED}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCompleted" />
                         </div>
                     </div>
@@ -114,7 +114,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.DATE_MODIFIED}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModified" />
                         </div>
                     </div>
@@ -122,7 +122,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PART_GROUP}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partGroup" />
                         </div>
                     </div>
@@ -130,7 +130,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.COMMODITY_CODE}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.commodityCode" />
                         </div>
                     </div>
@@ -138,7 +138,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PROGRAM_CODE}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode" />
                         </div>
                     </div>
@@ -146,7 +146,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.PART_CRITICALITY_CODE}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode" />
                         </div>
                     </div>
@@ -154,7 +154,7 @@
                         <div class="col-sm-3">
                             <label for="Receiver">{{vm.lang.CUSTOMER}}</label>
                         </div>
-                        <div class="col-sm-9">
+                        <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer" />
                         </div>
                     </div>         

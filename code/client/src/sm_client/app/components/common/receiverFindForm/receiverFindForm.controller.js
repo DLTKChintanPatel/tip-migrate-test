@@ -2,6 +2,9 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import Enums from '../../common/enums';
+
 var parentScope = {};
 var modalScope = {}
 
@@ -14,6 +17,7 @@ class ReceiverFindFormController{
         this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
         this.$compile = $compile;
+        this.enums = new Enums();
         this.initialize();
         modalScope = this
     }
@@ -263,6 +267,19 @@ class ReceiverFindFormController{
         this.findForm ={}
         this.findForm.routingReleased = true;
         this.receiverRowData = {}
+    }
+
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        if ( !this.isNullOrEmpty( value ) && type != null ) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown( this, caption, params );
+        }
     }
 }
 
