@@ -2714,3 +2714,4 @@ ENTER_ORDER_QTY = Please enter a  Order Quantity before continuing
 WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE = Do you want to create a Work Order Specific Routing using the Route Code (%1%) associated to the Part Number?
 ROUTING_ALREADY_EXISTS = A Work Order specific Routing already exists for this Work Order. Continuing will delete and overwrite all Operation Steps for this Work Order and create a fresh Work Order Speicif Routing. Do you wish to continue?
  = Routing Template (%1%) has been applied to this Work Order 
+FIND_DM_TEMPLATE = Find DM Template

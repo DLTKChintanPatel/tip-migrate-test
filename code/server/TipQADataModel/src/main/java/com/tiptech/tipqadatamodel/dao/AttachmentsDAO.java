@@ -34,6 +34,8 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMTemplateDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -52,6 +54,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -245,6 +248,131 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setMessage("Failure: Attachment not found");
         }
         return responseDTO;
+    }
+    
+    public List<DMTemplateDTO> listDMTemplates(List<String> businessUnits, ListDMTemplatesRequestDTO req) {
+        StringBuilder sql = new StringBuilder(1000);
+        sql.append("SELECT d.DMSN, ");
+        sql.append("d.DOC_TITLE, ");
+        sql.append("d.DOC_REV, ");
+        sql.append("r.FILENAME, ");
+        sql.append("d.DM_CATEGORY, ");
+        sql.append("d.DM_TYPE_CODE, ");
+        sql.append("r.DM_REFERENCE_DOC, ");
+        sql.append("r.FACTORY_CODE, ");
+        sql.append("r.LOCATION, ");
+        sql.append("d.DMRSN, ");
+        sql.append("d.BUSINESS_UNIT, ");
+        sql.append("d.DM_STATUS ");
+        sql.append("FROM DM_RELEASED r, DM_DOCUMENT_HIST d, DM_TYPE t ");
+        sql.append("WHERE r.DMSN = d.DMSN ");
+        sql.append("  AND r.BUSINESS_UNIT = d.BUSINESS_UNIT ");
+        sql.append("  AND r.DOC_REV = d.DOC_REV ");
+        sql.append("  AND d.REVISION = ");
+        sql.append("      (SELECT MAX (REVISION) ");
+        sql.append("       FROM DM_DOCUMENT_HIST x ");
+        sql.append("       WHERE x.DOC_REV = r.DOC_REV ");
+        sql.append("         AND x.DMSN = d.DMSN ");
+        sql.append("         AND x.BUSINESS_UNIT = d.BUSINESS_UNIT) ");
+        sql.append("  AND r.DOC_REV_INDEX = ");
+        sql.append("      (SELECT MAX (DOC_REV_INDEX) ");
+        sql.append("       FROM DM_RELEASED x ");
+        sql.append("       WHERE x.DMSN = r.DMSN AND x.BUSINESS_UNIT = r.BUSINESS_UNIT) ");
+        sql.append("  AND t.DM_TYPE_CODE = d.DM_TYPE_CODE ");
+        sql.append("  AND t.BUSINESS_UNIT IN :businessUnits ");
+        sql.append("  AND d.DM_TYPE_CODE NOT IN ");
+        sql.append("      (SELECT DM_TYPE_CODE ");
+        sql.append("       FROM G_SEC_TO_DM_TYPE ");
+        sql.append("       WHERE SECURITY_GROUP IN ");
+        sql.append("             (SELECT SECURITY_GROUP ");
+        sql.append("              FROM AC_ID_SECGRP_REL ");
+        sql.append("              WHERE LOGINID = :loginId ");
+        sql.append("                AND BUSINESS_UNIT = d.BUSINESS_UNIT) ");
+        sql.append("         AND BUSINESS_UNIT = d.BUSINESS_UNIT ");
+        sql.append("         AND DENY_VIEW_EDIT = 'T')");
+        sql.append("  AND (d.DM_STATUS <> 'OBS') ");
+        sql.append("  AND (d.DM_STATUS <> 'VD') ");
+        sql.append("  AND (t.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') ");
+        sql.append("       OR (d.DOC_REVIEW_DATE < 20-JUL-18 04.19.28 PM)) ");
+        sql.append("  AND ((t.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (d.DOC_SUPERSEDED = 'F')) ");
+        sql.append("  AND (r.BUSINESS_UNIT IN :businessUnits) ");
+        if(req.getDmsn() != null) {
+            sql.append("  AND (R.DMSN = :dmsn) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getTitle())) {
+            sql.append("  AND (D.DOC_TITLE LIKE :title) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getDmType())) {
+            sql.append("  AND (D.DM_TYPE_CODE LIKE :dmType) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getDmCategoryCode())) {
+            sql.append("  AND (D.DM_CATEGORY LIKE :dmCategoryCode) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getReferenceDocument())) {
+            sql.append("  AND (R.DM_REFERENCE_DOC LIKE :referenceDocument) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            sql.append("  AND (R.FACTORY_CODE LIKE :factoryCode) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+            sql.append("  AND (R.LOCATION LIKE :locationCode) ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getKeyword())) {
+            sql.append("  AND r.DMSN IN ");
+            sql.append("      (SELECT DMSN ");
+            sql.append("       FROM DM_DOCUMENT_TO_KEYWORD ");
+            sql.append("       WHERE (KEYWORD LIKE :keyword) ");
+            sql.append("         AND BUSINESS_UNIT = r.BUSINESS_UNIT) ");
+        }
+        sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("loginId", req.getLoginId());
+        if(req.getDmsn() != null) {
+            query.setParameter("dmsn", req.getDmsn());
+        }
+        if(!StringHelper.isNullorEmpty(req.getTitle())) {
+            query.setParameter("title", req.getTitle());
+        }
+        if(!StringHelper.isNullorEmpty(req.getDmType())) {
+            query.setParameter("dmType", req.getDmType());
+        }
+        if(!StringHelper.isNullorEmpty(req.getDmCategoryCode())) {
+            query.setParameter("dmCategoryCode", req.getDmCategoryCode());
+        }
+        if(!StringHelper.isNullorEmpty(req.getReferenceDocument())) {
+            query.setParameter("referenceDocument", req.getReferenceDocument());
+        }
+        if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
+            query.setParameter("factoryCode", req.getFactoryCode());
+        }
+        if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
+            query.setParameter("locationCode", req.getLocationCode());
+        }
+        if(!StringHelper.isNullorEmpty(req.getKeyword())) {
+            query.setParameter("keyword", req.getKeyword());
+        }
+        
+        List<Object[]> resultList = query.list();
+        List<DMTemplateDTO> response = new ArrayList<DMTemplateDTO>();
+        for(Object[] row : resultList) {
+            DMTemplateDTO entry = new DMTemplateDTO();
+            entry.setDmsn((Long)row[0]);
+            entry.setDocTitle((String)row[1]);
+            entry.setDocRev((String)row[2]);
+            entry.setFilename((String)row[3]);
+            entry.setDmCategory((String)row[4]);
+            entry.setDmTypeCode((String)row[5]);
+            entry.setDmReferenceDoc((String)row[6]);
+            entry.setFactoryCode((String)row[7]);
+            entry.setLocation((String)row[8]);
+            entry.setDmrsn((Long)row[9]);
+            entry.setBusinessUnit((String)row[10]);
+            entry.setDmStatus((String)row[11]);
+            response.add(entry);
+        }
+        return response;
     }
     
     public AttachmentResponseDTO getDMAttachment(

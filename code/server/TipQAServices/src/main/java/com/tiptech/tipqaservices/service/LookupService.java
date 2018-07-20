@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
@@ -64,6 +65,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.dto.DMTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
@@ -106,6 +108,8 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMTemplatesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
@@ -266,6 +270,9 @@ public class LookupService {
     
     @Autowired
     private PartCriticalityDAO partCriticalityDAO;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
 
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
@@ -698,6 +705,14 @@ public class LookupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.isRequireRevision());
         response.setCommonCriteriaList(commCritList);
+        return response;
+    }
+    
+    public ListDMTemplatesResponseDTO findDMTemplates(ListDMTemplatesRequestDTO req) {
+        ListDMTemplatesResponseDTO response = new ListDMTemplatesResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<DMTemplateDTO> dmTemplateList = attachmentsDAO.listDMTemplates(businessUnits, req);
+        response.setDmTemplateList(dmTemplateList);
         return response;
     }
 
