@@ -7,6 +7,10 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -239,4 +243,59 @@ public class WorkOrderController {
         }
         return response;
     }
+    
+    @RequestMapping( value = "wo/getWorkOrderNotes", method = RequestMethod.PUT )
+    public WorkOrderNotesResponseDTO getOperationNotes ( @RequestBody WorkOrderNotesRequestDTO req ) {
+        WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.getWorkOrderNotes( req );
+            }
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WorkOrderNotesResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+
+        return response;
+    }
+    
+    @RequestMapping( value = "wo/updateWorkOrderNotes", method = RequestMethod.PUT )
+    public WorkOrderNotesResponseDTO updateOperationNotes ( @RequestBody WorkOrderNotesRequestDTO req ) {
+        WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = workOrderService.updateWorkOrderNotes( req );
+            }
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WorkOrderNotesResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+
+        return response;
+    }
+    
+    @RequestMapping( value = "wo/getWoSerialNumbers", method = RequestMethod.PUT )
+    public WoSerialNumbersResponseDTO getWoSerialNumbers ( @RequestBody WoSerialNumbersRequestDTO req ) {
+        WoSerialNumbersResponseDTO response = new WoSerialNumbersResponseDTO();
+        try {
+            if (req != null) {
+                response = workOrderService.getWoSerialNumbers( req );
+            }
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WoSerialNumbersResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+
+        return response;
+    }
+    
 }
