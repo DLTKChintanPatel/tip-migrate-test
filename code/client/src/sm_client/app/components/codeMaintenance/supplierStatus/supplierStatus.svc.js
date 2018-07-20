@@ -27,7 +27,7 @@ class SupplierStatusService
       return this.dataService.deleteSupplierStatus(request).then(result => result.data);
   }
 
-  getSupplierStatusGridColumns(lang) {
+  getSupplierStatusGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 allowEditing: false,
@@ -96,7 +96,13 @@ class SupplierStatusService
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.revisedBy) {
+                        container.append(`${options.data.revisedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }, 
             {
                 allowEditing: false,

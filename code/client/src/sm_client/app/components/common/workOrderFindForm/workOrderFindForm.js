@@ -7,9 +7,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import workOrderFindFormComponent from './workOrderFindForm.component';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let workOrderFindFormModule = angular.module('workorderfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
 .directive('tipworkorderfindform', workOrderFindFormComponent);
 

@@ -12,10 +12,11 @@ import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let supplierRecovery = angular.module('supplierrecovery', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent'
+    'ui.sortable','adminuidrawer','tipqauicomponent', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
