@@ -19,8 +19,12 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -36,8 +40,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
@@ -82,6 +85,9 @@ public class WorkOrderService {
 
     @Autowired
     private ItemDAO itemDAO;
+    
+    @Autowired
+    private MemoService memoService;
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -381,6 +387,44 @@ public class WorkOrderService {
             response.setProductSubgroup(gItemMaster.getProductSubgroup());
             response.setFracasIdentifier(workOrder.getFracasIdentifier());
         }
+        return response;
+    }
+    
+    public WorkOrderNotesResponseDTO getWorkOrderNotes ( WorkOrderNotesRequestDTO req ) {
+        WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        MemoRequestDTO memoReq = new MemoRequestDTO();
+        memoReq.setModuleType( "G" );
+        memoReq.setMtsn( workOrder.getWorkOrderNoteMtsn() );
+        memoReq.setrStatus( "A" );
+        memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
+        response.setText( memoService.getMemoText( memoReq, req.getBusinessUnit() ).getText() );
+        response.setAttachmentGrp(workOrder.getAttachmentGrp());
+
+        return response;
+    }
+    
+    public WorkOrderNotesResponseDTO updateWorkOrderNotes ( WorkOrderNotesRequestDTO req ) {
+
+        WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        long workOrderMtsn = memoService.saveMemo( "G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn() );
+        workOrderDAO.updateWorkOrderMtsn( req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit() );
+        WorkOrderNotesRequestDTO ret = new WorkOrderNotesRequestDTO();
+        ret.setWorkOrder(req.getWorkOrder());
+        ret.setBusinessUnit( req.getBusinessUnit() );
+        response = getWorkOrderNotes( ret );
+
+        return response;
+    }
+    
+    public WoSerialNumbersResponseDTO getWoSerialNumbers ( WoSerialNumbersRequestDTO req ) {
+
+        WoSerialNumbersResponseDTO response = new WoSerialNumbersResponseDTO();
+        List<SnTransCurr> snTransCurrList = workOrderDAO.getsnTransCurr(req.getWorkOrder(), req.getBusinessUnit());
+        response.setSnTransCurrList(snTransCurrList);
         return response;
     }
 
