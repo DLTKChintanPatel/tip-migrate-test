@@ -1,0 +1,120 @@
+<!-- Operation Find Form -->
+<div class="modal" id="DmTemplateFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">
+                    <span>{{vm.lang.FIND_DM_TEMPLATE}}</span>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findDmTemplateQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDmTemplateQuery')">
+                        <a id="ffoQueryTab" ng-attr-title="{{vm.lang.QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.lang.QUERY}}</span>
+                        </a>
+                    </li>
+                    <li id="findDmTemplateQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDmTemplateQueryResult')">
+                        <a id="ffoResultTab" ng-attr-title="{{vm.lang.LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.lang.LIST}}</span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="findDmTemplateQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()">Clear</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">Cancel</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findDmTemplate()" ng-attr-title="{{vm.lang.QUERY}}">Query</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DM_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.dmsn" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.TITLE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.title" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DM_TYPE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.dmType" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.DM_CATEGORY_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.dmCategoryCode" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.REFERENCE_DOCUMENT}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.referenceDocument" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.FACTORY_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.LOCATION_CODE}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.lang.KEYWORD}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.keyword" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="findDmTemplateQueryResult" class="tabcontent white-bk">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-offset-8 col-sm-4">
+                        <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.dmTemplateGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}">
+                            <div class="fixed-length" style="width: 60px;">Cancel</div>
+                        </button>
+                        <button type="button" class="btn btn-primary" ng-click="vm.clickDmTemplateOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}">
+                            <div class="fixed-length" style="width: 30px;">OK</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.dmTemplateListGridContainer" gridconfig="vm.dmTemplateListGridConfig" results="vm.dmTemplateListGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

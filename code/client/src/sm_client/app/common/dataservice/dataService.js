@@ -483,6 +483,10 @@ class DataService {
         return this.doPut( 'find/queryIpCommonCriteriaList', params );
     }
 
+    findDmTemplateList ( params ) {
+        return this.doPut( 'find/dmTemplates', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }

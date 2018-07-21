@@ -7,7 +7,7 @@ import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class SmPartStatusController extends SupplierMasterController {
-    constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super('smPartStatus', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.location = $location;
@@ -17,6 +17,8 @@ class SmPartStatusController extends SupplierMasterController {
         this.smPartStatusGridContainer = 'smPartStatusGridContainer';
         this.smPartStatusGenericName = this.enums.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME;
         this.srSetup = {}
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.loadGVendor().then(data =>{
             $log.info("constructor GVendor");
             if (this.vari) {
