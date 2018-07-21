@@ -21,7 +21,7 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.OperationToCommonCritieriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -363,21 +363,25 @@ public class OperationCodeService {
         return null;
     }
     
-    public BaseDTO createOperationCodeToCommonCriteria(OperationToCommonCritieriaRequestDTO request)throws Exception{
+    public BaseDTO createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnits =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        try{
-            //OperationCode //needs to pass in.
-            //CriteriaCode (check if the code exists), if not then can save.
-            //critCodeOrder //can be null
-            //businessUnit //current business unit
-            //warehouse //can be null
-            //loginId //user's login id
-            boolean isSuccess = criteriaDAO.createOperationCodeToCommonCriteria("Assy", "COMMON1",null, "DEM", "1","2");
-        }catch(Exception e){
-            return response;
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.isIsNew()){
+            boolean exists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
+            if(exists == true){
+                response.setMessage("Criteria Relation Exists");
+                return response;
+            }
         }
+        boolean isSuccess = criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
+        
         return response;
+    }
+    
+    public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        criteriaDAO.deleteOperationCodeToCommonCriteria(request);
+        return null;
     }
     
 }

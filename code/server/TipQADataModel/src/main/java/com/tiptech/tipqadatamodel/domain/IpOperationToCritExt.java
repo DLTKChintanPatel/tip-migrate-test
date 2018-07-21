@@ -16,17 +16,18 @@ import java.util.Date;
  * @author aef
  */
 public class IpOperationToCritExt implements java.io.Serializable{
-    private int ipOperationToCritPk;
+    private Long ipOperationToCritPk;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+    private String RStatus;
 
-    public int getIpOperationToCritPk() {
+    public Long getIpOperationToCritPk() {
         return ipOperationToCritPk;
     }
 
-    public void setIpOperationToCritPk(int ipOperationToCritPk) {
+    public void setIpOperationToCritPk(Long ipOperationToCritPk) {
         this.ipOperationToCritPk = ipOperationToCritPk;
     }
 
@@ -44,6 +45,14 @@ public class IpOperationToCritExt implements java.io.Serializable{
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
     
     
