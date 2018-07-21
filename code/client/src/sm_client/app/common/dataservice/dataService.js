@@ -3017,6 +3017,10 @@ class DataService {
         return this.doPut( '/getOperationToCommonCriteria', params );
     }
 
+    getOperationToCommonCriteriaList ( params ) {
+        return this.doPut( '/getOperationToCommonCriteriaList', params );
+    }
+
     saveOrUpdateOperationToCommonCriteria( params ){
         return this.doPut( '/createOrUpdateOperationToCommonCriteria', params );
     }

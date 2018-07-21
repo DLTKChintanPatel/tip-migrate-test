@@ -41,7 +41,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 operation : this.domain.currentSelectedOperationRecord.operationCode,
                 businessUnit : this.userData.businessUnit,
             }
-            this.operationToCommonCriteriaService.getOperationToCommonCriteria(params).then(data =>{
+            this.operationToCommonCriteriaService.getOperationToCommonCriteriaList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message;
                     angular.element("warningModal").modal("show");
@@ -127,19 +127,20 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 return;
             }
             if (e.column.dataField === 'criteriaCode' && !e.row.inserted){
-                // e.element.find('input').prop('readonly', true);
-                e.component.columnOption("statusCode", "cssClass", 'readonly');
+                e.component.columnOption("StatusCode", "cssClass", 'readonly');
             }
         }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             e.data.criteriaCode = e.data.criteriaCode.toUpperCase();
             //put in code to pull information for criteriaCode
-            //set e.data.description.
-            //grab desc for criteria, set description, insert row.
+
             let defer = $.Deferred();
             this.insertRow(e.data, defer, e);
             e.cancel = defer.promise();
+        }
+        gridConfig['onRowInserted'] = (e) => {
+            e.component.columnOption("criteriaCode", "allowEditing", false);
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -180,7 +181,8 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             criteriaCode : row.criteriaCode.toUpperCase(),
             displayOrder : row.displayOrder ? row.displayOrder : null,
             businessUnit : this.userData.businessUnit,
-            loginId : this.userData.loginId
+            loginId : this.userData.loginId,
+            isNew: true
         }
         this.dataService.saveOrUpdateOperationToCommonCriteria(params).then(data =>{
             $log.info('inserting row: ', data);
@@ -188,10 +190,27 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 this.warningMessage = data.message;
                 defer.reject(this.warningMessage);
             }else{
-                this.dataService.getOperationToCommonCriteria(params).then(data =>{
+                let params2 = {
+                    operationCode: this.domain.currentSelectedOperationRecord.operationCode,
+                    criteriaCode: row.criteriaCode.toUpperCase(),
+                    businessUnit: this.userData.businessUnit
+                }
+                defer.resolve();
+                this.dataService.getOperationToCommonCriteria(params2).then(data =>{
                     $log.info('getting full row data');
-                    e = data.data;
-                    defer.resolve();
+                    let element = this.operationToCommonCriteriaGridData.find( function(item){
+                        return item.criteriaCode == data.data.criteriaCode; 
+                    });
+                     
+                    element.criteriaCode = data.data.criteriaCode;
+                    element.description = data.data.description;
+                    element.critCodeOrder = data.data.critCodeOrder;
+                    element.revisedBy = data.data.revisedBy;
+                    element.dateRevised = data.data.dateRevised;
+                    element.originatingBusinessUnit = data.data.originatingBusinessUnit;
+                    element.businessUnit = data.data.businessUnit;
+
+                    getGridInstance(this.operationToCommonCriteriaGridContainer).refresh();
                 });
             }
         });
@@ -215,6 +234,8 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 this.warningMessage = data.message;
                 defer.reject(this.warningMessage);
                 e.cancel();
+            }else{
+                defer.resolve();
             }
         });
     }
