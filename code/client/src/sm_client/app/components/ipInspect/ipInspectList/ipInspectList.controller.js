@@ -2,7 +2,7 @@
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
 
 class IpInspectListController extends IpInspectController {
@@ -163,6 +163,7 @@ class IpInspectListController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady( e );
             var dataGrid = getGridInstance( this.gridContainer );
 
             let filter = dataGrid.getCombinedFilter();
@@ -214,6 +215,9 @@ class IpInspectListController extends IpInspectController {
                 self.navigateToTab();
             }
         };
+        gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.gridContainer, this.ipListGenericName, this.gridConfigList, this.vari[0] );
+
         return gridConfig;
     }
 

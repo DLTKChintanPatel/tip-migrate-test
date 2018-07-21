@@ -14,7 +14,6 @@ class IpInspectResultController extends IpInspectController {
         this.domain = ipinspectdomain;
         this.restService = restService;
         this.state = $state;
-        this.userData = this.dataService.getUser().getUserData();
         this.$scope = $scope;
         this.$compile = $compile;
 
@@ -46,7 +45,7 @@ class IpInspectResultController extends IpInspectController {
         };
         this.attachmentBarSetup();
         this.activate();
-        this.getInspectionData();
+        this.getData();
         //this.bindDataToScreen();
         this.getTotalNcQtyForLinkedNC();
         this.getSnSetup();
@@ -74,6 +73,7 @@ class IpInspectResultController extends IpInspectController {
         this.faiFaiTypes = [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ];
         this.saveFai = false;
 
+        var self = this;
         $scope.$on( 'tip:logout', ( event ) => {
             $log.info( "auditident tip:logout", event );
             this.removeOrAddListeners( false );
@@ -86,6 +86,11 @@ class IpInspectResultController extends IpInspectController {
             } else {
                 this.springlogout();
             }
+        } );
+
+        $scope.$on( 'IP_RECORD_CHANGED', function () {
+            self.unlockIP( false );
+            self.getData();
         } );
 
         $scope.$on( 'IP_RECORD_SAVE', function () {
@@ -103,7 +108,7 @@ class IpInspectResultController extends IpInspectController {
         super.activate();
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -112,6 +117,17 @@ class IpInspectResultController extends IpInspectController {
                 doLogout = false;
                 break;
             case "stateChange":
+                if ( event ) {
+                    //Need to show warning when user wants to navigate to different screen without saving
+                    if ( this.domain.getFlagChange() ) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                        break;
+                    }
+                }
                 super.cleanup();
                 let goingTo = super.getGoingToState();
                 $log.info( "goingtostate=", goingTo );
@@ -139,34 +155,19 @@ class IpInspectResultController extends IpInspectController {
         return doLogout;
     }
 
-    unlockIP ( cleanup ) {
-        if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
-            let params = {
-                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
-                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
-            };
-            $log.info( 'params: ' + params );
-            this.dataService.unlockIP( params, cleanup );
+    changeState () {
+        this.domain.setFlagChange( false );
+        angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
+        if ( this.goingToStateWithoutSaving ) {
+            this.$state.go( this.goingToStateWithoutSaving, {} );
         }
     }
 
-    getInspectionData () {
-        let params = {
-            "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
-            "lockRecord": this.canEditIP()
-        };
-        var self = this; //to prevent issues on mult data call promises, use "self" in call instead of "this"
-        this.ipInspectResultService.getIPInspectDTO( params ).then( data => {
-            $log.info( "getInspectionData: ", data );
-            if ( data.message ) {
-                if ( self.vari[0][data.message] ) {
-                    self.warningMessage = vari[0][data.message];
-                } else {
-                    self.warningMessage = data.message;
-                }
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                self.domain.inspectDetails = data; // TODO
+    getData () {
+        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
+            var self = this;
+            this.getInspectionData().then( data => {
+                $log.info( "getData: ", data );
                 self.traceableRecord = ( self.domain.inspectDetails.serialList && self.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is traceable
                 if ( self.traceableRecord ) {
                     for ( let i = 0; i < self.domain.inspectDetails.serialList.length; i++ ) {
@@ -178,19 +179,14 @@ class IpInspectResultController extends IpInspectController {
                 }
                 this.getIpInspectorMemo();
                 this.calculateOpenQuantity();
-                angular.copy( self.domain.inspectDetails, self.domain.origDetails );
                 self.inspectionData = self.domain.inspectDetails;
                 this.specificCriteriaDTOList = this.inspectionData.specificCriteriaDTOList;
                 this.serialList = this.inspectionData.serialList;
                 this.ipInspectResultGridData = this.serialList;
                 self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
-                self.modified = false;
                 this.bindDataToScreen();
-                // if(this.state.previousState.name == "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy"){
-                //     create
-                // }
-            }
-        } );
+            } );
+        }
     }
 
     getIpInspectResultGridConfig ( lang ) {
@@ -389,8 +385,8 @@ class IpInspectResultController extends IpInspectController {
         this.domain.inspectDetails.ipRec.dateCompleted = this.domain.inspectDetails.ipRec.dateCompleted ? this.frmtDateToDate( this.domain.inspectDetails.ipRec.dateCompleted ) : null;
     }
 
-    drilldownInspectedBy() {
-        this.viewInfoDrilldown(this.domain.inspectDetails.ipRec.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    drilldownInspectedBy () {
+        this.viewInfoDrilldown( this.domain.inspectDetails.ipRec.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     defaultUiFields () {
@@ -464,14 +460,14 @@ class IpInspectResultController extends IpInspectController {
                         "bindValue":      "dateCompleted"
                     },
                     {
-                        "id":             "inspectedBy",
-                        "elementType":    "input",
-                        "displayLabelID": "INSPECTED_BY",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "inspBy",
-                        "isDrilldown":    true,
+                        "id":                      "inspectedBy",
+                        "elementType":             "input",
+                        "displayLabelID":          "INSPECTED_BY",
+                        "isVisible":               true,
+                        "isReadOnly":              true,
+                        "dataSourceName":          "domain.inspectDetails.ipRec",
+                        "bindValue":               "inspBy",
+                        "isDrilldown":             true,
                         "drilldownClickEventName": "drilldownInspectedBy"
                     },
                     {
@@ -630,14 +626,14 @@ class IpInspectResultController extends IpInspectController {
                         "bindValue":      "dateCompleted"
                     },
                     {
-                        "id":             "inspectedBy",
-                        "elementType":    "input",
-                        "displayLabelID": "INSPECTED_BY",
-                        "isVisible":      true,
-                        "isReadOnly":     true,
-                        "dataSourceName": "domain.inspectDetails.ipRec",
-                        "bindValue":      "inspBy",
-                        "isDrilldown":    true,
+                        "id":                      "inspectedBy",
+                        "elementType":             "input",
+                        "displayLabelID":          "INSPECTED_BY",
+                        "isVisible":               true,
+                        "isReadOnly":              true,
+                        "dataSourceName":          "domain.inspectDetails.ipRec",
+                        "bindValue":               "inspBy",
+                        "isDrilldown":             true,
                         "drilldownClickEventName": "drilldownInspectedBy"
                     },
                     {
@@ -998,7 +994,7 @@ class IpInspectResultController extends IpInspectController {
             let str = "";
             let errorMsg = "";
             let ekey = "";
-            
+
             Object.keys( errors ).forEach( key => {
                 ekey = errors[key][1];
                 str = self.vari[0][ekey];
@@ -2105,9 +2101,8 @@ class IpInspectResultController extends IpInspectController {
     }
 
     initCreateConfig ( selectedRows ) {
-
         //check for Part Revision
-        this.createConfigRowsData  = selectedRows;
+        this.createConfigRowsData = selectedRows;
         this.retrivePartRev();
     }
 
@@ -2162,7 +2157,6 @@ class IpInspectResultController extends IpInspectController {
                 self.createConfig();
             }
         } );
-
     }
 
     retrivePartRev () {
@@ -2176,26 +2170,26 @@ class IpInspectResultController extends IpInspectController {
         };
         return this.ipInspectResultService.getConfigurationPartRev( params ).then( data =>{
             this.configurationPartRev = data.partRev;
-            if ( data.message ) { 
-                    if( data.message == "NO_TC_BOM_FOUND" ){
-                        this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                        angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' ); 
-                    }else if( data.message == "SINGLE_TC_BOM_FOUND" ){
-                        this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                        this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev);
-                        angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' ); 
-                    }else if( data.message == "MULTIPLE_TC_BOM_FOUND" ){
-                        this.snBOMUpperList = data.snBOMUpperList;
-                        this.multipleTCBom = true;
-                        angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                    }else{
-                        this.warningMessage = data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
-                    }        
+            if ( data.message ) {
+                if ( data.message == "NO_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
+                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev );
+                    angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
+                } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
+                    this.snBOMUpperList = data.snBOMUpperList;
+                    this.multipleTCBom = true;
+                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                } else{
+                    this.warningMessage = data.message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
             } else {
                 this.startCreateConfig();
             }
-        });
+        } );
     }
 
     noTcBomModalResponseYes () {
@@ -2213,7 +2207,7 @@ class IpInspectResultController extends IpInspectController {
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
     }
 
-    singleTcBomModalResponseYes(){
+    singleTcBomModalResponseYes () {
         this.startCreateConfig();
     }
 
@@ -2360,7 +2354,6 @@ class IpInspectResultController extends IpInspectController {
         } );
     }
 
-    
     cancelPartRevSelect () {
         angular.element( '#bomPartRevisionModal' ).modal( 'hide' );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
@@ -2489,13 +2482,13 @@ class IpInspectResultController extends IpInspectController {
         }
     }
 
-    drilldownRevisedBy(index) {
-        let datagrid = getGridInstance(this.ipInspectResultGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoResp, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
+    drilldownRevisedBy ( index ) {
+        let datagrid = getGridInstance( this.ipInspectResultGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.whoResp, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
         }
     }
 }
