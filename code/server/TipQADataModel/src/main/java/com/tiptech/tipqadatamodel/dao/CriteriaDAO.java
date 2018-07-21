@@ -850,7 +850,7 @@ public class CriteriaDAO extends BaseDAO{
         List<IpCommCrit> response = cr.list();
         return response;
     }
-    
+    //grab list of active opToComCriteria
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(String operationCode, List<String> businessUnits){
         StringBuilder sb = new StringBuilder();    
         sb.append("SELECT IP_OPERATION_TO_CRIT.CRIT_CODE \n");
@@ -870,6 +870,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
         sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits)");
         sb.append("AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM IP_COMM_CRIT CRT WHERE CRT.CRIT_CODE = ICC.CRIT_CODE)");
+        sb.append("AND IP_OPERATION_TO_CRIT_EXT.R_STATUS IS NULL OR IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A'");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sb.toString());
@@ -894,7 +895,7 @@ public class CriteriaDAO extends BaseDAO{
         response.setCriteriaList(criteriaList);
         return response;
     }
-    //#IP_OPERATION_TO_CRIT AND IP_OPERATION_TO_CRIT_EXT
+    //grab singular opToComCriteria
     public IpOperationToCrit getOperationCodeToCommonCriteria(String operationCode, String criteriaCode, List<String> businessUnits){
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
@@ -913,7 +914,7 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("AND IP_OPERATION_TO_CRIT.CRITCODE = :criteriaCode \n");
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
         sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits)");
-        sb.append("AND R_STATUS = 'A'");
+        sb.append("AND IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A'");
         
         NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
@@ -937,7 +938,7 @@ public class CriteriaDAO extends BaseDAO{
         
         return result;
     }
-            
+    //
     public boolean createOperationCodeToCommonCriteria(String operationCode, String critCode, String critCodeOrder, String businessUnit, String warehouse, String loginId) throws Exception{
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
@@ -1010,7 +1011,7 @@ public class CriteriaDAO extends BaseDAO{
     public boolean deleteOperationCodeToCommonCriteria(){
         return true;
     }
-    
+    //insert/update any opCodeToComCriteria. if rStatus is "I", sets to "A" and continues
     public boolean createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request, List<String> businessUnitList) throws Exception{
         IpOperationToCrit opCrit = new IpOperationToCrit();
         IpOperationToCritExt opCritExt = new IpOperationToCritExt();
@@ -1068,7 +1069,8 @@ public class CriteriaDAO extends BaseDAO{
         //save op to common criteria relation, save to op_to_crit_ext in same transaction by grabbing new ip_operation_to_crit_pk        
         return isSuccess;
     }
-    public boolean deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){
+    //sets extension table rStatus to "I"
+    public boolean deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request) throws Throwable{
         IpOperationToCrit opCrit = new IpOperationToCrit();
         IpOperationToCritExt opCritExt = new IpOperationToCritExt();
        
@@ -1092,11 +1094,13 @@ public class CriteriaDAO extends BaseDAO{
             opCritExt = (IpOperationToCritExt) cr2.uniqueResult();
             
             opCritExt.setRStatus("I");
+            opCritExt.setRevisedBy(request.getLoginId());
+            opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
             session.update(opCritExt);
             
             tx.commit();
             session.close();
-            
+
         }catch(Throwable e){
             tx.rollback();
             session.close();
