@@ -378,10 +378,10 @@ public class OperationCodeService {
         return response;
     }
     
-    public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){
+    public BaseDTO deleteOperationCodeToCommonCriteria( OperationToCommonCriteriaRequestDTO request ) throws Exception {
         BaseDTO response = new BaseDTO();
-        criteriaDAO.deleteOperationCodeToCommonCriteria(request);
-        return null;
+        criteriaDAO.deleteOperationCodeToCommonCriteria( request );
+        return response;
     }
     
 }
