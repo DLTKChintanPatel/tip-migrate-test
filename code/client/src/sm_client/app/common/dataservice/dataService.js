@@ -3013,6 +3013,14 @@ class DataService {
         return this.doPut( '/getOperationToCommonCriteria', params );
     }
 
+    saveOrUpdateOperationToCommonCriteria( params ){
+        return this.doPut( '/createOrUpdateOperationToCommonCriteria', params );
+    }
+
+    deleteOperationToCommonCriteria( params ){
+        return this.doPut( 'deleteOperationToCommonCriteria', params );
+    }
+
     // First Article Inspection
     queryFai ( params ) {
         return this.doPut( 'fai/queryFai', params );
