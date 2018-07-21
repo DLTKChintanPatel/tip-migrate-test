@@ -2719,3 +2719,6 @@ ROUTING_ALREADY_EXISTS = A Work Order specific Routing already exists for this W
 FIND_DM_TEMPLATE = Find DM Template
 ROUTING_TEMPLATE_APPLIED_WO = Routing Template (%1%) has been applied to this Work Order
 COMPONENT_DESCRIPTION = component Description 
+DMSN = DMSN
+FILE_NAME = File Name
+LOCATION = Location
