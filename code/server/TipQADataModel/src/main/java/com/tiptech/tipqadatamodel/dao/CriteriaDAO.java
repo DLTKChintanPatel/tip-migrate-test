@@ -868,9 +868,9 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("ON IP_OPERATION_TO_CRIT_EXT.IP_OPERATION_TO_CRIT_PK = IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
         sb.append("WHERE IP_OPERATION_TO_CRIT.OPERATION_CODE = :operationCode \n");
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
-        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits)");
-        sb.append("AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM IP_COMM_CRIT CRT WHERE CRT.CRIT_CODE = ICC.CRIT_CODE)");
-        sb.append("AND IP_OPERATION_TO_CRIT_EXT.R_STATUS IS NULL OR IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A'");
+        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        sb.append("AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM IP_COMM_CRIT CRT WHERE CRT.CRIT_CODE = ICC.CRIT_CODE) \n");
+        sb.append("AND (IP_OPERATION_TO_CRIT_EXT.R_STATUS IS NULL OR IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A')");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createSQLQuery(sb.toString());
@@ -908,13 +908,16 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(",IP_OPERATION_TO_CRIT.WAREHOUSE \n");
         sb.append(",IP_OPERATION_TO_CRIT_EXT.REVISED_BY \n");
         sb.append(",IP_OPERATION_TO_CRIT_EXT.DATE_REVISED \n");
+        sb.append("FROM IP_OPERATION_TO_CRIT \n");
+        sb.append("LEFT JOIN IP_COMM_CRIT ICC \n");
+        sb.append("ON IP_OPERATION_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
         sb.append("LEFT JOIN IP_OPERATION_TO_CRIT_EXT \n");
         sb.append("ON IP_OPERATION_TO_CRIT_EXT.IP_OPERATION_TO_CRIT_PK = IP_OPERATION_TO_CRIT.IP_OPERATION_TO_CRIT_PK \n");
         sb.append("WHERE IP_OPERATION_TO_CRIT.OPERATION_CODE = :operationCode \n");
-        sb.append("AND IP_OPERATION_TO_CRIT.CRITCODE = :criteriaCode \n");
+        sb.append("AND IP_OPERATION_TO_CRIT.CRIT_CODE = :criteriaCode \n");
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
-        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits)");
-        sb.append("AND IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A'");
+        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        sb.append("AND (IP_OPERATION_TO_CRIT_EXT.R_STATUS IS NULL OR IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A')");
         
         NativeQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
