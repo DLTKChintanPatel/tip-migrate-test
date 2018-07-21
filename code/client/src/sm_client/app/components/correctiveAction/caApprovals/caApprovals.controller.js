@@ -130,7 +130,7 @@ class CaApprovalsController extends CorrectiveActionController {
 
     getApprovalsGridConfig ( vari ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getApprovalsGridColumns( vari[0] );
+        gridConfig.columns = this.caApprovalsService.getApprovalsGridColumns( vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -614,61 +614,6 @@ class CaApprovalsController extends CorrectiveActionController {
                 this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
-    }
-
-    getApprovalsGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
-            },
-            {
-                alignment: 'center',
-                dataField: 'presp',
-                caption: lang.RESPONSIBLE_APPRO
-            },
-            {
-                alignment: 'center',
-                dataField: 'datetimeAppr',
-                caption: lang.DATE_TIME_APPRO
-            },
-            {
-                alignment: 'center',
-                dataField: 'approvedby',
-                caption: lang.APPROVED_BY,
-                cellTemplate: (container, options) => {
-                    if (options.data.approvedby) {
-                        container.append(`${options.data.approvedby} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            },
-            {
-                alignment: 'center',
-                dataField: 'na',
-                caption: lang.N_A,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T') ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                },
-                width: '10%'
-            },
-            {
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang.TASK_SEQUENCE,
-                sortOrder: 'asc',
-                visible: false
-            },
-
-        ];
-        return columns;
     }
 }
 

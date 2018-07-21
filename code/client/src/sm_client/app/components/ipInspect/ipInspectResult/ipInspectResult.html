@@ -329,7 +329,7 @@
     </div>
 </div>
 
-<div class="modal" id="ipWarningMessageResult" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="ipWarningMessageResult" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -515,73 +515,156 @@
 
 <!-- Select BOM Part Revision Modal -->
 <div class="modal" id="bomPartRevisionModal" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vm.vari[0].BOM_PART_REV}}</h5>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-sm-4"> 
-                            <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
-                        </div>
-                        <div class="col-sm-3"> 
-                            <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev">
-                        </div>
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].BOM_PART_REV}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4"> 
+                        <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
-                    <br/>
-                    <div class="row">
-                        <div class="col-sm-12"> 
-                            <label>{{vm.vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
-                        </div>
-                    </div>
-                    <br/>
-                    <div class="row">
-                        <div class="col-sm-12"> 
-                            <tipgrid
-                                gridcontainer="vm.selectBOMPartRevContainer"
-                                gridconfig="vm.bomPartRevGridConfig"
-                                results= "vm.snBOMUpperList"
-                                lang="vm.vari[0]"
-                                pagescope="vm">
-                            </tipgrid>
-                        </div>
+                    <div class="col-sm-3"> 
+                        <input type="text" class="form-control" ng-model="vm.BOMPartRevRowSelectedData.ulPartRev">
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.partRevFromModal()">{{vm.vari[0].OK}}</button>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-12"> 
+                        <label>{{vm.vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                    </div>
                 </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-12"> 
+                        <tipgrid
+                            gridcontainer="vm.selectBOMPartRevContainer"
+                            gridconfig="vm.bomPartRevGridConfig"
+                            results= "vm.snBOMUpperList"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.cancelPartRevSelect()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.partRevFromModal()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
+</div>
 
 <!-- noTCBomWarningMessYesNo -->
 <div class="modal" id="noTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.partRevWarningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.noTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.noTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
-                </div>
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.partRevWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.noTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.noTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
             </div>
         </div>
     </div>
-    
-    <!-- singleTCBomWarningMessYesNo -->
-    <div class="modal" id="singleTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-body" style="white-space:pre-line;">
-                    {{vm.partRevWarningMessage}}
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.singleTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
-                    <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.singleTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
-                </div>
+</div>
+
+<!-- singleTCBomWarningMessYesNo -->
+<div class="modal" id="singleTcBomWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.partRevWarningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.singleTcBomModalResponseYes()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.singleTcBomWarningResponse()">{{vm.vari[0].NO}}</button>
             </div>
         </div>
     </div>
+</div>
+
+<!-- FAI Completion Information-->
+<div class="modal" id="faiCompletionModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].FAI_COMPLETE_INFO}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-4" align="right"> 
+                        <label>{{vm.vari[0].FAI_COMPLETE}}</label>
+                    </div>
+                    <div class="col-sm-3"> 
+                        <input type="checkbox" ng-model="vm.faiComplete" />
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-4" align="right"> 
+                        <label>{{vm.vari[0].PART_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-3"> 
+                        <select  ng-model="vm.faiPartType" class="form-control"  ng-options="temp.id as temp.name for temp in vm.faiPartTypes"></select>
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-4" align="right"> 
+                        <label>{{vm.vari[0].FAI_TYPE}}</label>
+                    </div>
+                    <div class="col-sm-3"> 
+                        <select  ng-model="vm.faiFaiType" class="form-control"  ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"></select>
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-4" align="right"> 
+                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-8"> 
+                        <input id="faiSerialNumber" type="text" class="form-control" ng-model="vm.faiSerialNumber" maxlength="40">
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-4" align="right"> 
+                        <label>{{vm.vari[0].FAI_SUPPLIER}}</label>
+                    </div>
+                    <div class="col-sm-8"> 
+                        <input type="text" class="form-control" ng-model="vm.faiSupplierCode" maxlength="30">
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-4" align="right"> 
+                        <label>{{vm.vari[0].PO_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-8"> 
+                        <input type="text" class="form-control" ng-model="vm.faiPONumber" maxlength="20">
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-sm-4" align="right"> 
+                        <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                    </div>
+                    <div class="col-sm-8"> 
+                        <input id="faiPartialReason" type="text" class="form-control" ng-model="vm.faiPartialReason" maxlength="30">
+                    </div>
+                </div>
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" ng-click="vm.faiCompletionOK()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

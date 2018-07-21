@@ -168,7 +168,9 @@ class SmSurveyResultsController extends SupplierMasterController {
                 drawRedBorder: false,
                 maxlength: 80,
                 dataSourceName: "smRecord",
-                bindValue: "surveyBy"
+                bindValue: "surveyBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownSurveyBy"
             },
             {
                 id: "amsn",
@@ -518,6 +520,10 @@ class SmSurveyResultsController extends SupplierMasterController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show")
         openZoomMemoForm(this);
+    }
+
+    drilldownSurveyBy() {
+        this.viewInfoDrilldown(this.smRecord.surveyBy , this.vari[0].SURVEY_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 }
 export default SmSurveyResultsController;

@@ -120,8 +120,8 @@ class WOQueryController extends MasterDataController {
     }
 
     queryWorkOrder() {
-        this.handleQuery('WorkOrderFind');
-        openWorkOrderFindForm(this, null, null);
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this);
     }
 
     insertPartNumber() {
@@ -146,9 +146,9 @@ class WOQueryController extends MasterDataController {
     }
 
     openProjectFindForm() {
-        let findFormParams = {};
-        findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
-        findFormParams.programCode = this.dataObject.programCode;
+        // let findFormParams = {};
+        // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
+        // findFormParams.programCode = this.dataObject.programCode;
 
         angular.element('#projectQuery').modal('show');
         openProjectFindForm(this, findFormParams);
@@ -160,7 +160,7 @@ class WOQueryController extends MasterDataController {
     }
 
     queryProductGroup() {
-        this.handleQuery('productGroupQuery');
+        angular.element('#productGroupQuery').modal('show');
         openProductGroupFindForm(this);
     }
 
@@ -198,22 +198,12 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
     }
 
-    openWorkOrderFindForm() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
-    }
-
     drilldownPlanner() {
         this.viewInfoDrilldown(this.dataObject.mdPlanner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     drilldownSupervisor() {
         this.viewInfoDrilldown(this.dataObject.mdWorkSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
-    }
-
-
-    handleQuery(id) {
-        angular.element(`#${id}`).modal('show');
     }
 
     setBaseParams() {

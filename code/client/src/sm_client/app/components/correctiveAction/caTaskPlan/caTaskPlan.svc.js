@@ -24,7 +24,94 @@ class caTaskPlanService {
         return this.dataService.validateAssignToData( request ).then( result => result.data );
     }
 
-    getCaCodesGridColumns ( lang ) {
+    getTaskPlanGridColumns ( lang, self, $scope, $compile ) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'correctCode',
+                "caption":      lang.CATEGORY_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'correctLongDesc',
+                "caption":      lang.CATEGORY_CODE_DESC,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'caLetter',
+                "caption":      lang.CA_LETTER,
+                "cssClass":     ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) ? '' : 'readonly',
+                "allowEditing": ( self.caData.caTypes.consolidateTaskPlan === 'T' && self.caRecord.caStatus === 'WCA' ) ? true : false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'taskSequence',
+                "caption":      lang.TASK_SEQUENCE,
+                "allowEditing": self.caPwadmin.allowTaskPlanSequence === 'T' ? true : false,
+                "sortOrder":    'asc'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'correctOrPrevent',
+                "caption":   lang.CORRECT_OR_PREVENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO,
+                cellTemplate: (container, options) => {
+                    if (options.data.assignTo) {
+                        container.append(`${options.data.assignTo} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'daysRequired',
+                "caption":      lang.DAYS_REQUIRED,
+                "cssClass":     self.caData.caTypes.calcWflDueWithDefFlwDays === 'F' ? '' : 'readonly',
+                "allowEditing": self.caData.caTypes.calcWflDueWithDefFlwDays === 'F' ? true : false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateActionDue',
+                "caption":   lang.DATE_ACTION_DUE,
+                "dataType":  "date"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "caption":   lang.DATE_EXTENDED,
+                "dataType":  "date"
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateVerified',
+                "allowEditing": false,
+                "caption":      lang.DATE_COMPLETED
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'verifiedBy',
+                "allowEditing": false,
+                "caption":      lang.COMPLETED_BY,
+                cellTemplate: (container, options) => {
+                    if (options.data.verifiedBy) {
+                        container.append(`${options.data.verifiedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            }
+        ];
+        return columns;
+    }
+
+    getCaCodesGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -50,7 +137,7 @@ class caTaskPlanService {
         return columns;
     }
 
-    getTaskPlanGridTemplateUpperColumns ( lang ) {
+    getTaskPlanGridTemplateUpperColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -71,7 +158,7 @@ class caTaskPlanService {
         return columns;
     }
 
-    getTaskPlanGridTemplateLowerColumns ( lang ) {
+    getTaskPlanGridTemplateLowerColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',

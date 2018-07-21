@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class SupplierStatusController extends CodeMaintenanceController {
-    constructor(supplierStatusService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(supplierStatusService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
         super('supplierStatus', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
 
         super.activate();
@@ -13,6 +13,8 @@ class SupplierStatusController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.supplierStatusService = supplierStatusService;
         this.gridInstance = null;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.gridConfig = this.getGridConfig();      //Load default config from Grid Component
 
         this.insertDataRow = null; //saves row for reactivate
@@ -33,7 +35,7 @@ class SupplierStatusController extends CodeMaintenanceController {
 
      getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.supplierStatusService.getSupplierStatusGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.supplierStatusService.getSupplierStatusGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -280,6 +282,16 @@ class SupplierStatusController extends CodeMaintenanceController {
     refreshPage(){
         $log.info('reactivate cancelled');
         getGridInstance(this.gridContainer).refresh();
+    }
+
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

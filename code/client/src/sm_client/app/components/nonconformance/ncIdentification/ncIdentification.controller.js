@@ -24,10 +24,12 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
         super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.$state = $state;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.name = 'ncIdentification';
         $log.info( this.$state.includes.params );
         this.stateParams = $stateParams;
@@ -2424,7 +2426,7 @@ class NcIdentificationController extends NonconformanceController {
     getAssociatedWoGridConfig () {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.ncIdentificationService.getAssociatedWoGridColumns( this.vari[0] );
+        gridConfig.columns = this.ncIdentificationService.getAssociatedWoGridColumns( this.vari[0], this.$scope, this.$compile );
         // gridConfig['selection'] =  {
         //     mode: 'single'
         // }
@@ -2890,7 +2892,7 @@ class NcIdentificationController extends NonconformanceController {
 
     getAssociatedReceiversGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ncIdentificationService.getAssociatedReceiversGridColumns( this.vari[0] );
+        gridConfig.columns = this.ncIdentificationService.getAssociatedReceiversGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };

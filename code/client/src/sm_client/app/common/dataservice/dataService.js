@@ -483,6 +483,10 @@ class DataService {
         return this.doPut( 'find/queryIpCommonCriteriaList', params );
     }
 
+    findDmTemplateList ( params ) {
+        return this.doPut( 'find/dmTemplates', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }
@@ -3065,6 +3069,22 @@ class DataService {
         return this.doPut('deleteWorkOrderData',params);
     }
 
+    validatePartNumAndPopulateData(params){
+        return this.doPut('wo/validatePartNumAndPopulate',params);
+    }
+
+    getWorkOrderNotes ( params ) {
+        return this.doPut( 'wo/getWorkOrderNotes', params );
+    }
+
+    updateWorkOrderNotes ( params ) {
+        return this.doPut( ' wo/updateWorkOrderNotes', params );
+    }
+    
+    getWoSerialNumbers ( params ) {
+        return this.doPut( 'wo/getWoSerialNumbers', params );
+    }
+    
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

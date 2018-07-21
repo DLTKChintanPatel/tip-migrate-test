@@ -7,13 +7,12 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ncCauseCorrectiveActionService from './ncCauseCorrectiveAction.svc';
 import ncCauseCorrectiveActionComponent from './ncCauseCorrectiveAction.component';
 
-
-
 let ncCauseCorrectiveAction = angular.module('ncCauseCorrectiveAction', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

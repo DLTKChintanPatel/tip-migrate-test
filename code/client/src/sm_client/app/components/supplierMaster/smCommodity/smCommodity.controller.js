@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys , getGridInstance, getToolBarConfig, initGridSta
 import ComponentController from '../../components.controller';
 
 class SmCommodityController extends SupplierMasterController {
-    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smCommodityService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super('smCommodity', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.location =  $location;
@@ -20,6 +20,8 @@ class SmCommodityController extends SupplierMasterController {
         this.currentIndex = 0;
         this.smDomainData =  {};
         this.smDomainData.smLine =  {};
+        this.$scope = $scope;
+        this.$compile = $compile;
         if (!this.domain.accessMap.tsCommCodeStatus7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -113,7 +115,7 @@ activate() {
     
   getListGridConfig(vari){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smCommodityService.getListGridColumns(vari[0]);
+        gridConfig['columns'] = this.smCommodityService.getListGridColumns(vari[0], this.$scope, this.$compile);
         gridConfig['selection'] =  { mode: 'multiple'};
         gridConfig['editing'] =  { mode: 'cell'};
         //gridConfig['editing'] =  { mode: 'row', editEnabled: true};
@@ -550,6 +552,15 @@ activate() {
         this.smCommodityGridData = angular.copy(this.originalCommodityGridData)
     }
 
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.smCommodityGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default SmCommodityController;

@@ -9,9 +9,10 @@ import sfeTransactionsComponent from './sfeTransactions.component';
 import sfeTransactionsService from './sfeTransactions.svc';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let sfeTransactions = angular.module('sfetransactions', [
-	'ui.router','dx','ngSanitize','app.common', 
+	'ui.router','dx','ngSanitize','app.common','infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

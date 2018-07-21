@@ -10,7 +10,7 @@ class sfeTransactionsService {
        return this.dataService.getTransactionsHistory(params);
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang, $scope, $compile){
         let columns = [
             {
                 alignment: 'center',
@@ -55,7 +55,13 @@ class sfeTransactionsService {
             {
                 alignment: 'center',
                 dataField: 'operator',
-                caption: lang.OPERATOR
+                caption: lang.OPERATOR,
+                cellTemplate: (container, options) => {
+                    if(options.data.operator) {
+                        container.append(`${options.data.operator} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownOperator(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -75,7 +81,13 @@ class sfeTransactionsService {
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -105,7 +117,13 @@ class sfeTransactionsService {
             {
                 alignment: 'center',
                 dataField: 'operresp',
-                caption: lang.OPERATOR_RESPONSIBLE
+                caption: lang.OPERATOR_RESPONSIBLE,
+                cellTemplate: (container, options) => {
+                    if(options.data.operresp) {
+                        container.append(`${options.data.operresp} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownOperatorResponsible(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',

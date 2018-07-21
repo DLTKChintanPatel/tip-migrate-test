@@ -8,11 +8,12 @@ var parentScope = {};
 var woff;
 
 class WorkOrderFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $compile, dataService ) {
         super( 'WorkOrderFindFormController', dataService, $state, $q, $scope );
         this.name = 'workOrderFindForm';
         this.dataService = dataService;
-        this.scope = $scope;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.workOrderListGridContainer = 'workOrderListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -123,7 +124,7 @@ class WorkOrderFindFormController extends ComponentController {
 
     getWorkOrderListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getWorkOrderListGridColumns( this.lang );
+        gridConfig.columns = this.getWorkOrderListGridColumns( this.lang, this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -150,7 +151,7 @@ class WorkOrderFindFormController extends ComponentController {
         return gridConfig;
     }
 
-    getWorkOrderListGridColumns ( lang ) {
+    getWorkOrderListGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment": 'center',
@@ -240,7 +241,13 @@ class WorkOrderFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'workSupervisor',
-                "caption":   lang.WORK_SUPERVISOR
+                "caption":   lang.WORK_SUPERVISOR,
+                cellTemplate: (container, options) => {
+                    if(options.data.workSupervisor) {
+                        container.append(`${options.data.workSupervisor} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownWorkSupervisor(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -290,6 +297,20 @@ class WorkOrderFindFormController extends ComponentController {
         if ( this.forcedPartNumber != "" ) {
             this.findForm.partNumber = this.forcedPartNumber;
         }
+    }
+
+    drilldownWorkSupervisor(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownFormWorkSupervisor() {
+        this.viewInfoDrilldown(this.findForm.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 }
 

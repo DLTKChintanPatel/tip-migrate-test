@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import smCommodityComponent from './smCommodity.component';
 import smCommodityService from './smCommodity.svc';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let smCommodity = angular.module('smCommodity', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

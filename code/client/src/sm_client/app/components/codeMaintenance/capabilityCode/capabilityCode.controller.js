@@ -40,7 +40,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.getCapabilityCodeGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.capabilityCodeService.getCapabilityCodeGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -256,48 +256,6 @@ class CapabilityCodeController extends CodeMaintenanceController {
             });
         }
     }
-
-    getCapabilityCodeGridColumns(lang) {
-        let columns = [
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'statusCode',
-                caption: lang.CAPABILITY_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'statusDesc',
-                caption: lang.DESCRIPTION
-            }, 
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.revisedBy) {
-                        container.append(`${options.data.revisedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            },
-        ];
-        return columns;
-    }
-
 }
 
 export default CapabilityCodeController;
