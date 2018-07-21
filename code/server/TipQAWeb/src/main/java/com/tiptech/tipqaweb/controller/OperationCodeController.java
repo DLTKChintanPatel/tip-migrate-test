@@ -177,6 +177,7 @@ public class OperationCodeController {
         
         return response;
     }
+    
     @RequestMapping(value = "/deleteOperationToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
         BaseDTO response = null;

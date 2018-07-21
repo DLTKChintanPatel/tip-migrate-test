@@ -383,8 +383,13 @@ public class OperationCodeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         if(request.isIsNew()){
-            boolean exists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
-            if(exists == true){
+            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+            if(!critExists){
+                response.setMessage("No Criteria Exists");
+                return response;
+            }
+            boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
+            if(opToCritExists == true){
                 response.setMessage("Criteria Relation Exists");
                 return response;
             }

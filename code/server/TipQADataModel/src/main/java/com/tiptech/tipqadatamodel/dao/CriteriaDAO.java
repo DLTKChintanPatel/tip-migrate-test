@@ -79,6 +79,28 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
     
+    public boolean commonCriteriaExists(String critCode, List<String> businessUnitList){
+        boolean exists = false;
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT CRIT_CODE \n");
+        sb.append(",CRIT_DESC \n");
+        sb.append("FROM IP_COMM_CRIT \n");
+        sb.append("WHERE IP_COMM_CRIT.CRIT_CODE = :critCode \n");
+        sb.append("AND IP_COMM_CRIT.BUSINESS_UNIT in :businessUnits \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        query.setParameter("critCode", critCode);
+        query.setParameter("businessUnits", businessUnitList);
+        Object[] response = (Object[]) query.getSingleResult();
+        if(response != null){
+            exists = true;
+        }
+        
+        return exists;
+    }
+    
     public SingleCommonCriteriaLookupDTO lookupSingleCommonCriteria(String businessUnit, String critCode, Long critRev) {
         SingleCommonCriteriaLookupDTO response = new SingleCommonCriteriaLookupDTO(null);
         
@@ -869,7 +891,6 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("WHERE IP_OPERATION_TO_CRIT.OPERATION_CODE = :operationCode \n");
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
         sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
-        sb.append("AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM IP_COMM_CRIT CRT WHERE CRT.CRIT_CODE = ICC.CRIT_CODE) \n");
         sb.append("AND (IP_OPERATION_TO_CRIT_EXT.R_STATUS IS NULL OR IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A')");
 
         Session session = sessionFactory.getCurrentSession();
