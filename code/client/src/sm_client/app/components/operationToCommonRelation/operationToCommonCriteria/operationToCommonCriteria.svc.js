@@ -6,9 +6,13 @@ class OperationToCommonCriteriaService
     constructor (dataService) {
         this.dataService = dataService;
     }
-    
+
     getOperationToCommonCriteria(params){
         return this.dataService.getOperationToCommonCriteria( params ).then( result => result.data );
+    }
+    
+    getOperationToCommonCriteriaList(params){
+        return this.dataService.getOperationToCommonCriteriaList( params ).then( result => result.data );
     }
 
     saveOrUpdateOperationToCommonCriteria(params){

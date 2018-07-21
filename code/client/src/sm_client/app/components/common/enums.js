@@ -203,6 +203,8 @@ class Enums {
         //Operation to Common Relation
         this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER= "operationToCommonListGridContainer";
         this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";
+        this.OPERATION_TO_COMMON_CRITERIA_GRID_CONTAINER = "operationToCommonCriteriaGridContainer";
+        this.OPERATION_TO_COMMON_CRITERIA_GENERIC_NAME = "operationToCommonCriteria";
         // nonconformance
         this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
         this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";
@@ -218,6 +220,7 @@ class Enums {
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
+        
     }
 }
 
