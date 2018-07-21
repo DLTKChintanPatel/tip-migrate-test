@@ -93,8 +93,8 @@ public class CriteriaDAO extends BaseDAO{
         
         query.setParameter("critCode", critCode);
         query.setParameter("businessUnits", businessUnitList);
-        Object[] response = (Object[]) query.getSingleResult();
-        if(response != null){
+        List response = query.getResultList();
+        if(!response .isEmpty()){
             exists = true;
         }
         
