@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
@@ -350,6 +351,21 @@ public class OperationCodeService {
      
         return response;
     }
+    public OperationCodeToCommonCriteriaResponseDTO getOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){
+        List<String> businessUnits = new ArrayList<String>();
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        OperationCodeToCommonCriteriaResponseDTO response = new OperationCodeToCommonCriteriaResponseDTO();
+        IpOperationToCrit ipOpToCrit = criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnits);
+        response.setCriteriaCode(ipOpToCrit.getCritCode());
+        response.setDescription(ipOpToCrit.getDescription());
+        response.setCritCodeOrder(ipOpToCrit.getCritCodeOrder());
+        response.setRevisedBy(ipOpToCrit.getRevisedBy());
+        response.setDateRevised(ipOpToCrit.getDateRevised());
+        response.setOriginatingBusinessUnit(ipOpToCrit.getOriginatingBusinessUnit());
+        response.setBusinessUnit(ipOpToCrit.getBusinessUnit());
+                
+        return response;
+    }
     
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(OperationCodeRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
@@ -378,7 +394,7 @@ public class OperationCodeService {
         return response;
     }
     
-    public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){
+    public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         criteriaDAO.deleteOperationCodeToCommonCriteria(request);
         return null;

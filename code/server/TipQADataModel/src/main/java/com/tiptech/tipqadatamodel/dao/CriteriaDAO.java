@@ -908,6 +908,8 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(",IP_OPERATION_TO_CRIT.WAREHOUSE \n");
         sb.append(",IP_OPERATION_TO_CRIT_EXT.REVISED_BY \n");
         sb.append(",IP_OPERATION_TO_CRIT_EXT.DATE_REVISED \n");
+        sb.append(",ICC.CRIT_DESC \n");
+        sb.append(",ICC.BUSINESS_UNIT AS ORIGINATING_BUSINESS_UNIT \n");
         sb.append("FROM IP_OPERATION_TO_CRIT \n");
         sb.append("LEFT JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_OPERATION_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
@@ -932,16 +934,18 @@ public class CriteriaDAO extends BaseDAO{
             result.setOperationCode((String) qItem[0]);
             result.setCritCode((String) qItem[1]);
             result.setCritCodeOrder(qItem[2] != null ? ((BigDecimal) qItem[2]).longValue() : null);
-            result.setBusinessUnit((String) qItem[3]);
-            result.setIpOperationToCritPk(((BigDecimal) qItem[2]).longValue());
+            result.setIpOperationToCritPk(((BigDecimal) qItem[3]).longValue());
+            result.setBusinessUnit((String) qItem[4]);
             result.setWarehouse((String) qItem[5]); 
             result.setRevisedBy((String) qItem[6]);
-            result.setDateRevised((qItem[4] != null) ? (Date)qItem[4] : null);
+            result.setDateRevised((qItem[7] != null) ? (Date)qItem[7] : null);
+            result.setDescription((String) qItem[8]);
+            result.setOriginatingBusinessUnit((String) qItem[9]);
         }
         
         return result;
     }
-    //
+    
     public boolean createOperationCodeToCommonCriteria(String operationCode, String critCode, String critCodeOrder, String businessUnit, String warehouse, String loginId) throws Exception{
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
@@ -1073,7 +1077,7 @@ public class CriteriaDAO extends BaseDAO{
         return isSuccess;
     }
     //sets extension table rStatus to "I"
-    public boolean deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request) throws Throwable{
+    public boolean deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request) throws Exception{
         IpOperationToCrit opCrit = new IpOperationToCrit();
         IpOperationToCritExt opCritExt = new IpOperationToCritExt();
        
@@ -1104,7 +1108,7 @@ public class CriteriaDAO extends BaseDAO{
             tx.commit();
             session.close();
 
-        }catch(Throwable e){
+        }catch(Exception e){
             tx.rollback();
             session.close();
             throw e;

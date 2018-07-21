@@ -22,7 +22,11 @@ public class IpOperationToCrit  implements java.io.Serializable {
     //not included in constructors
     private String revisedBy;
     private Date dateRevised;
-
+    
+    //not included in table mapping
+    private String Description;
+    private String originatingBusinessUnit;
+    
     public IpOperationToCrit() {
     }
 
@@ -105,8 +109,20 @@ public class IpOperationToCrit  implements java.io.Serializable {
     }
 //end extension table
 
+    public String getDescription() {
+        return Description;
+    }
 
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
 
 }
-
-
