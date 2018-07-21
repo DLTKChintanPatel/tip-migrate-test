@@ -9,6 +9,7 @@ class MdWorkOrderDomain {
         this.woData = {};
         this.currentGridResults = [];
         this.selectedListRow = null;
+        this.workOrderNotesData = null;
         this.currentWoRecordIndex = 0;
         this.isWOActiveList = true;
         this.memoMap = new Map();
@@ -47,6 +48,14 @@ class MdWorkOrderDomain {
 
     getIsWoUpdating () {
         return ( this.woData.isWoUpdating ? this.woData.isWoUpdating : false );
+    }
+
+    setWorkOrderNotesData ( data ) {
+        this.workOrderNotesData = data;
+    }
+
+    getWorkOrderNotesData () {
+        return this.workOrderNotesData;
     }
 
     clear () {
