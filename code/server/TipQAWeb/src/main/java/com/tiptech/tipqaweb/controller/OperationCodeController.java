@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
@@ -133,7 +134,7 @@ public class OperationCodeController {
         }
         return response;
     }
-    @RequestMapping(value = "/getOperationToCommonCriteria", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getOperationToCommonCriteriaList", method = RequestMethod.PUT)
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(@RequestBody OperationCodeRequestDTO request){
         OperationCodeToCommonCriteriaResponseListDTO response = null;
         try {
@@ -141,6 +142,20 @@ public class OperationCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeToCommonCriteriaResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    @RequestMapping(value = "/getOperationToCommonCriteria", method = RequestMethod.PUT)
+    public OperationCodeToCommonCriteriaResponseDTO getOperationToCommonCriteria(@RequestBody OperationToCommonCriteriaRequestDTO request){
+        OperationCodeToCommonCriteriaResponseDTO response = null;
+        try {
+            response = operationCodeService.getOperationCodeToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OperationCodeToCommonCriteriaResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -162,6 +177,7 @@ public class OperationCodeController {
         
         return response;
     }
+    
     @RequestMapping(value = "/deleteOperationToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
         BaseDTO response = null;

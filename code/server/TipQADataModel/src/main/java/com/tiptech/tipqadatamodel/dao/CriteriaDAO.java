@@ -79,6 +79,28 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
     
+    public boolean commonCriteriaExists(String critCode, List<String> businessUnitList){
+        boolean exists = false;
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT CRIT_CODE \n");
+        sb.append(",CRIT_DESC \n");
+        sb.append("FROM IP_COMM_CRIT \n");
+        sb.append("WHERE IP_COMM_CRIT.CRIT_CODE = :critCode \n");
+        sb.append("AND IP_COMM_CRIT.BUSINESS_UNIT in :businessUnits \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        query.setParameter("critCode", critCode);
+        query.setParameter("businessUnits", businessUnitList);
+        List response = query.getResultList();
+        if(!response .isEmpty()){
+            exists = true;
+        }
+        
+        return exists;
+    }
+    
     public SingleCommonCriteriaLookupDTO lookupSingleCommonCriteria(String businessUnit, String critCode, Long critRev) {
         SingleCommonCriteriaLookupDTO response = new SingleCommonCriteriaLookupDTO(null);
         
@@ -869,7 +891,6 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("WHERE IP_OPERATION_TO_CRIT.OPERATION_CODE = :operationCode \n");
         sb.append("AND IP_OPERATION_TO_CRIT.BUSINESS_UNIT in (:businessUnits) \n");
         sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
-        sb.append("AND CRIT_REV = (SELECT MAX(CRIT_REV) FROM IP_COMM_CRIT CRT WHERE CRT.CRIT_CODE = ICC.CRIT_CODE) \n");
         sb.append("AND (IP_OPERATION_TO_CRIT_EXT.R_STATUS IS NULL OR IP_OPERATION_TO_CRIT_EXT.R_STATUS = 'A')");
 
         Session session = sessionFactory.getCurrentSession();
@@ -908,6 +929,8 @@ public class CriteriaDAO extends BaseDAO{
         sb.append(",IP_OPERATION_TO_CRIT.WAREHOUSE \n");
         sb.append(",IP_OPERATION_TO_CRIT_EXT.REVISED_BY \n");
         sb.append(",IP_OPERATION_TO_CRIT_EXT.DATE_REVISED \n");
+        sb.append(",ICC.CRIT_DESC \n");
+        sb.append(",ICC.BUSINESS_UNIT AS ORIGINATING_BUSINESS_UNIT \n");
         sb.append("FROM IP_OPERATION_TO_CRIT \n");
         sb.append("LEFT JOIN IP_COMM_CRIT ICC \n");
         sb.append("ON IP_OPERATION_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
@@ -932,16 +955,18 @@ public class CriteriaDAO extends BaseDAO{
             result.setOperationCode((String) qItem[0]);
             result.setCritCode((String) qItem[1]);
             result.setCritCodeOrder(qItem[2] != null ? ((BigDecimal) qItem[2]).longValue() : null);
-            result.setBusinessUnit((String) qItem[3]);
-            result.setIpOperationToCritPk(((BigDecimal) qItem[2]).longValue());
+            result.setIpOperationToCritPk(((BigDecimal) qItem[3]).longValue());
+            result.setBusinessUnit((String) qItem[4]);
             result.setWarehouse((String) qItem[5]); 
             result.setRevisedBy((String) qItem[6]);
-            result.setDateRevised((qItem[4] != null) ? (Date)qItem[4] : null);
+            result.setDateRevised((qItem[7] != null) ? (Date)qItem[7] : null);
+            result.setDescription((String) qItem[8]);
+            result.setOriginatingBusinessUnit((String) qItem[9]);
         }
         
         return result;
     }
-    //
+    
     public boolean createOperationCodeToCommonCriteria(String operationCode, String critCode, String critCodeOrder, String businessUnit, String warehouse, String loginId) throws Exception{
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();

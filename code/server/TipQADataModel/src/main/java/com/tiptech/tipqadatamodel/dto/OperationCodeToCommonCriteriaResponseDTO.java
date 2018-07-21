@@ -15,7 +15,7 @@ import java.util.Date;
  *
  * @author aef
  */
-public class OperationCodeToCommonCriteriaResponseDTO {
+public class OperationCodeToCommonCriteriaResponseDTO extends BaseDTO {
     private String criteriaCode;
     private String description;
     private Long critCodeOrder;
