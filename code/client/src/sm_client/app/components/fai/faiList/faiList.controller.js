@@ -63,8 +63,10 @@ class FaiListController extends FaiController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
+            superOnContentReady( e );
             var dataGrid = getGridInstance( this.gridContainer );
             //  let filter =  dataGrid.getCombinedFilter();
             //   $log.info('filter', filter);

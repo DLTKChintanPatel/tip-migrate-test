@@ -186,8 +186,8 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         }
         this.dataService.saveOrUpdateOperationToCommonCriteria(params).then(data =>{
             $log.info('inserting row: ', data);
-            if(data.message){
-                this.warningMessage = data.message;
+            if(data.data.message){
+                this.warningMessage = data.data.message;
                 defer.reject(this.warningMessage);
             }else{
                 let params2 = {
