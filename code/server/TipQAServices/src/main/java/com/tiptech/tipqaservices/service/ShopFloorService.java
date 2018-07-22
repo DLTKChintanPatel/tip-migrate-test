@@ -1631,7 +1631,7 @@ public class ShopFloorService {
         for(SfeWitnessTrans item : hasWitnessedList){
             witnessQuantity += item.getQuantity().longValue();
         }
-        boolean success = (witnessQuantity.compareTo(fullQuantity) == 0);
+        boolean success = (witnessQuantity.compareTo(fullQuantity) >= 0);
         response.setSuccess(success);
         
         return response;
