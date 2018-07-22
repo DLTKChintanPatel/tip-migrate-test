@@ -2723,5 +2723,6 @@ COMPONENT_DESCRIPTION = component Description
 DMSN = DMSN
 COMPLETE_ALL = Complete All
 COMPLETE_PARTIAL = Complete Partial
+BUSINESS_UNIT_INFO = Business Unit Information
 FILE_NAME = File Name
 LOCATION = Location
