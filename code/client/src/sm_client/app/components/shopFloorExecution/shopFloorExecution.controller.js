@@ -2194,7 +2194,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element( "#dispSerialMessModal" ).modal( "show" );
                 } else {
                     if ( this.domain.currentOperationInfo.operation.launchExternalType == 'N'){
-                        if(this.domain.currentOperationInfo.operation.reqSfeOpWitness =='N'){
+                        if(this.domain.currentOperationInfo.operation.reqSfeWitness =='N'){
                             this.updateCompletionQuantities( assignedSerialNumbers );                            
                         }
                         else{
@@ -2223,23 +2223,26 @@ class ShopFloorExecutionController extends ComponentController {
                 witnessCommentMtsn: this.witnessCommentAttachSettings.attachmentGrp,
                 witnessComments: this.witnessComments
             };
-        this.dataService.getOpNonWitnessedSn(params).then(data =>{
+        this.dataService.getOpNonWitnessedAsssignedSN(params).then(data =>{
             if(data.data.message){
                 this.warningMessage = message;
                 angular.element( "#baseWitnessWarnModal" ).modal("show");
             }else if(data.data.serialList.length > 0){
                 let a = data.data.serialList;
+                let notWitnessWarnList = '';
                 for(var serialNum in data.data.serialList){
-                    this.notWitnessWarnList += serialNum + "\n";
+                    notWitnessWarnList += data.data.serialList[serialNum] + "\n";
                 }
-                if(this.domain.currentOperationInfo.operation.reqSfeOpWitness == 'M'){
+                if(this.domain.currentOperationInfo.operation.reqSfeWitness == 'M'){
                     this.warningMessage = this.vari[0].NOT_WITNESSED_SN_WARN;
                     this.warningMessage = this.warningMessage.replace( "%1%", notWitnessWarnList );
                     angular.element( "#notWitnessedSnWarn" ).modal("show");
-                }if(this.domain.currentOperationInfo.operation.reqSfeOpWitness == 'P'){
+                }else if(this.domain.currentOperationInfo.operation.reqSfeWitness == 'P'){
                     this.warningMessage = this.vari[0].NOT_WITNESSED_SN_PREV;
                     this.warningMessage = this.warningMessage.replace( "%1%", notWitnessWarnList );
                     angular.element( "#notWitnessedSnPrev" ).modal("show");
+                }else {
+                    this.updateCompletionQuantities( assignedSerialNumbers );
                 }
             }else{
                 this.updateCompletionQuantities( assignedSerialNumbers );
@@ -2357,7 +2360,7 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#warningModalParent" ).modal( "show" );
             return false;
         }else if(this.domain.currentOperationInfo.operation.launchExternalType == 'N' &&
-                (this.domain.currentOperationInfo.operation.reqSfeOpWitness =='M' || this.domain.currentOperationInfo.operation.reqSfeOpWitness =='P')){
+                (this.domain.currentOperationInfo.operation.reqSfeWitness =='M' || this.domain.currentOperationInfo.operation.reqSfeWitness =='P')){
             let params = {
                 workOrder: this.domain.selectedWorkOrderData.workOrder,
                 businessUnit: this.userData.businessUnit,
@@ -2369,12 +2372,12 @@ class ShopFloorExecutionController extends ComponentController {
             this.dataService.checkOpWitnessedQuantity(params).then( data =>{
                 if(data.data.isSuccess){
                     return true;
-                }else if(this.domain.currentOperationInfo.operation.reqSfeOpWitness =='M'){
+                }else if(this.domain.currentOperationInfo.operation.reqSfeWitness =='M'){
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
                     this.warningMessage = warningMessage.replace( "%1", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
                     angular.element( "#notWitnessedQuantityWarn" ).modal( "show" );
                     return false;
-                }else if(this.domain.currentOperationInfo.operation.reqSfeOpWitness =='P'){
+                }else if(this.domain.currentOperationInfo.operation.reqSfeWitness =='P'){
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
                     this.warningMessage = warningMessage.replace( "%1", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
                     angular.element( "#notWitnessedQuantityPrev" ).modal( "show" );
