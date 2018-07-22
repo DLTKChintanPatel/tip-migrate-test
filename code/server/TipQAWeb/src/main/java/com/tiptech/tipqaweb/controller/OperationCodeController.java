@@ -177,11 +177,12 @@ public class OperationCodeController {
         
         return response;
     }
+    
     @RequestMapping(value = "/deleteOperationToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO deleteOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
-            response = operationCodeService.deleteOperationCodeToCommonCriteria(request);
+            response = operationCodeService.deleteOperationCodeToCommonCriteria( request );
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
