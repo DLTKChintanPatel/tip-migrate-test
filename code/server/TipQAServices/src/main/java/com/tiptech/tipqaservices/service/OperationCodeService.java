@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -34,6 +35,7 @@ import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import static java.util.Objects.isNull;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
@@ -385,7 +387,7 @@ public class OperationCodeService {
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
-                response.setMessage("No Criteria Exists");
+                response.setMessage("No Active Criteria Exists");
                 return response;
             }
             boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
@@ -399,10 +401,21 @@ public class OperationCodeService {
         return response;
     }
     
-    public BaseDTO deleteOperationCodeToCommonCriteria( OperationToCommonCriteriaRequestDTO request ) throws Exception {
+    public BaseDTO createOrUpdateMultipleCriteria(OperationToCommonCriteriaListRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList;
+        for(OperationToCommonCriteriaRequestDTO opToComCrit : request.getOpToCritList()){
+            businessUnitList = businessUnitService.getBusinessUnitList(opToComCrit.getBusinessUnit());
+            criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(opToComCrit, businessUnitList);
+        }
+
+        return response;
+    }
+
+    public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         criteriaDAO.deleteOperationCodeToCommonCriteria( request );
         return response;
     }
-    
+
 }
