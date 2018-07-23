@@ -57,6 +57,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcLowerLevelList = [];
         this.tcModifiedLowerLevelList = [];
         this.tcOldLowerLevelList = [];
+ 
+        this.isUpperLevelCommentsChange = false;
 
         this.upperLevelComments = "";
         this.lowerLevelComments = "";
@@ -286,11 +288,11 @@ initAuditAttachmentBars () {
        */
 
         let isLockUlConfigCmnt = true;
-        if (this.tcdomain.snSetup.lockUlConfigCmnt == 'T') {
+        if (this.tcdomain.snSetup.lockUlConfgCmnt == 'T') {
             isLockUlConfigCmnt = true;
         }
 
-        if (this.tcdomain.snSetup.lockUlConfigCmnt == 'F') {
+        if (this.tcdomain.snSetup.lockUlConfgCmnt == 'F') {
             isLockUlConfigCmnt = false;
         }
         console.log('lockUlConfigCmnt');
@@ -1178,18 +1180,19 @@ initAuditAttachmentBars () {
     }
         
     clickSave(snUpperLevel, sfeTcDetailFrom){
-        this.dataService.updateTraceableConfigutration(snUpperLevel).then(result =>{
-        let message = result.data.message;
-        console.log(message);
-            if(message == "SUCCESS"){
-                console.log("SUCCESS")
+        snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
+        console.log('clickSave');
+        this.dataService.updateSnUpperLevel(snUpperLevel).then(data =>{
+        let message = data.message;
+            if ( message ) {
+                console.log('message',message);
             } else {
-                console.log(message);
-            }
+                this.isUpperLevelCommentsChange = true;
                 sfeTcDetailFrom.$pristine = true;
-            }).catch(error => {
-                console.log(error)
-            });
+                self.snUpperLevel = data.snUpperLevel;
+                self.upperLevelComments = data.upperLevelComments;
+            }
+        });
     }
 
     clickCancel(sfeTcDetailFrom){
@@ -2688,6 +2691,14 @@ onCurrentSelectedUpperLevelAuditRow(row){
         }
     }
 
+    updateUpperLevelCommentsText () {
+        $log.info( 'updateUpperLevelCommentsText' );
+        let ulcomm =  this.upperLevelComments;
+        this.snUpperLevel.upperLevelComments=this.upperLevelComments;
+        this.isUpperLevelCommentsChange = true;
+        console.log(this.snUpperLevel);
+      
+    }
     saveUpperLevelAttachments ( attachmentGrp ) {
         this.snUpperLevel.attachmentGrp = attachmentGrp;
         //Need to save this.snUpperLevel in order to save attachment

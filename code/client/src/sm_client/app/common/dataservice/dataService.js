@@ -865,6 +865,10 @@ class DataService {
         }
     }
 
+    updateSnUpperLevel( params ) {
+        return this.doPut( 'traceableConfiguration/updateSnUpperLevel', params );
+    }
+    
     updateTcLowerLevel ( params ) {
         return this.doPut( 'traceableConfiguration/updateLowerLevel', params );
     }

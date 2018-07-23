@@ -45,6 +45,10 @@ class tcDetailService {
     getPartData ( params ) {
         return this.dataService.getItemMaster( params ).then ( data => data.data );
     }
+    
+    updateSnUpperLevel( params ) {
+        return this.dataService.updateSnUpperLevel( params ).then( result => result.data );
+    }
 
     updateTcLowerLevel ( params ) {
         return this.dataService.updateTcLowerLevel( params ).then( result => result.data );
