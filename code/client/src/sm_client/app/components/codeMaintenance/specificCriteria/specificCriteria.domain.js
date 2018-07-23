@@ -7,16 +7,32 @@ class SpecificCriteriaDomain {
         SC.set( this, {} );
         this.newQueryExecuted = false;
 
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = false;
+        this.recordCreationInProcess = false;
+
         this.mapSource = [];  
         this.criteriaGridData = []
         this.selectedListRow = null
         this.currentCritRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
+
+        this.modifiedCritRecord = null
+
+        this.ipSetup = null
+
+        this.headerData = {}
     }
 
     clear () {
-        SC.set( this, {} );
+        this.mapSource = [];  
+        this.criteriaGridData = []
+        this.selectedListRow = null
+        this.currentCritRecordIndex = 0
+        this.currentRecordIndex = 0
+        this.currentGridResults = []
     }
 
     getSelectedListRow(){
