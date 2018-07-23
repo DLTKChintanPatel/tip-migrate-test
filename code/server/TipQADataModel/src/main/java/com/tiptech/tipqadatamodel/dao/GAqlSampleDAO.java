@@ -1,0 +1,41 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GAqlSample;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Dhaivat
+ */
+@Repository(value = "GAqlSampleDAO")
+@Transactional
+public class GAqlSampleDAO {
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    public List<GAqlSample> getAQLListByPlanCode(List<String> businessUnitList, String planCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GAqlSample.class);
+        if(!isNullorEmpty(planCode)){
+            ca.add(Restrictions.eq("planCode",planCode));
+        }
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("RStatus","A"));
+        List<GAqlSample> repsonse = ca.list(); 
+        return repsonse;
+     }
+}
