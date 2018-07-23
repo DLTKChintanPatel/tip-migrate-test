@@ -2733,3 +2733,4 @@ COMPLETE_PARTIAL = Complete Partial
 BUSINESS_UNIT_INFO = Business Unit Information
 FILE_NAME = File Name
 LOCATION = Location
+DUPLICATE_CRITERIA_EXISTS: A duplicate Common Criteria Relation already exists in the database. Please re-enter
