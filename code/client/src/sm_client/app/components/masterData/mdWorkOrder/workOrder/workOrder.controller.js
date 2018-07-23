@@ -1,0 +1,333 @@
+'use strict';
+import $log from 'hlog';
+//import MDWorkOrderController from '../mdWorkOrder.controller';
+import MasterDataController from '../../masterData.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+
+class WorkOrderController extends MasterDataController {
+    constructor(workOrderService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('workOrder', dataService, mdworkorderdomain, workOrderService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.scope = $scope;
+        this.location = $location;
+        this.userData = dataService.getUser().getUserData();
+        this.domain = mdworkorderdomain;
+        this.workOrderService = workOrderService;
+        this.parentScope = $scope.$parent.$parent.vm;
+
+        let self = this;
+        $scope.$on('tip:logout', () => {
+            $log.info("workOrder tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        $scope.$on('WO_RECORD_CHANGED', function () {
+            self.activate();
+        });
+
+
+        $scope.$on('WORK_ORDER_SAVE', function (event, arg) {
+            self.saveRecord();
+        });
+
+        $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
+            self.workOrderData = self.domain.selectedListRow;
+        });
+
+        // $scope.$on('WORK_ORDER_CREATE', function(event,arg){
+        //     this.loadDefaultData();
+        // });
+
+        this.activate();
+    }
+
+    activate() {
+        this.workOrderData = this.domain.selectedListRow
+        this.loadDefaultData();
+        this.checkViewOnlyState();
+        this.duplicateWO = false;
+        this.isOrderQtyBlank = false;
+        this.skipSpecificRouting = false;
+
+    }
+
+    loadDefaultData() {
+        this.workOrderStatusList = ["REL Released", "WIP Work In Progress", "CLS Closed"];
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.workOrderService.getPreWOQueryData(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessWorkOrder').modal('show');
+                } else {
+                    let gFracasIdentifierList = [];
+                    let gWarehouseList = [];
+                    if (data.gFracasIdentifierList) {
+                        for (var i = 0; i < data.gFracasIdentifierList.length; i++) {
+                            gFracasIdentifierList.push(data.gFracasIdentifierList[i].fracasIdentifier);
+                        }
+                        this.fracasIdentifierList = gFracasIdentifierList;
+                    }
+                    if (data.gWarehouseList) {
+                        for (var i = 0; i < data.gWarehouseList.length; i++) {
+                            gWarehouseList.push(data.gWarehouseList[i].warehouse);
+                        }
+                        this.gWarehouseList = gWarehouseList;
+                    }
+
+                }
+            });
+
+    }
+
+    saveRecord() {
+        if (this.domain.selectedListRow.orderQty == null) {
+            this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
+            angular.element('#warningMessWorkOrder').modal('show');
+            this.isOrderQtyBlank = true;
+        }else if(!this.skipPartValidation){
+            this.warningMessage = YES_NO_PART_NUMBER;
+            angular.element('#partNumYesNoModel').modal('show');
+        }else {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                isNew: this.domain.newRecord,
+                skipSpecificRouting: this.skipSpecificRouting,
+                workOrderRecord: this.workOrderData,
+            }
+            this.dataService.saveUpdateRouting(params)
+                .then(data => {
+                    $log.info('woList: ', data);
+                    if (data.data.message) {
+                        if (data.data.message == "DUPLICATE_WORK_ORDER") {
+                            this.warningMessage = this.vari[0].DUPLICATE_WORK_ORDER_EXISTS;
+                            angular.element('#warningMessWorkOrder').modal('show');
+                            this.duplicateWO = true;
+                        }else if(data.data.message == "WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE"){
+                            let routeCode = data.data.routeCodeSn;
+                            this.warningMessage = this.vari[0].WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE;
+                            this.warningMessage = this.warningMessage.replace("%1%", routeCode);
+                            angular.element('#createSpecificRoutingYesNo').modal('show');
+                            this.skipSpecificRouting = false;
+                        } else {
+                            this.warningMessage = data.data.message;
+                            angular.element('#warningMessWorkOrder').modal('show');
+                        }
+                    } else {
+                        if (this.domain.newRecord == true) {
+                            this.domain.currentGridResults.push(data.data.workOrderRecord);
+                            this.domain.currentWoRecordIndex = (this.domain.currentGridResults.length - 1);
+                            this.domain.selectedListRow = data.data.workOrderRecord;
+                        } else {
+                            this.domain.currentGridResults[this.domain.currentWoRecordIndex] = data.data.workOrderRecord;
+                            this.domain.selectedListRow = data.data.workOrderRecord;
+                        }
+                        this.domain.newRecord = false;
+                        this.domain.recordEdited = false;
+                    }
+                });
+        }
+
+    }
+
+    checkViewOnlyState() {
+        this.viewOnlyState = false;
+        if (!this.domain.isWOActiveList) {
+            this.viewOnlyState = true;
+        }
+    }
+
+    okClick() {
+        if (this.duplicateWO) {
+            angular.element('#warningMessWorkOrder').on('hidden.bs.modal', (e) => {
+                $('#workOrder').focus();
+            });
+        } else if (this.isOrderQtyBlank) {
+            angular.element('#warningMessWorkOrder').on('hidden.bs.modal', (e) => {
+                $('#orderQty').focus();
+            });
+        }
+    }
+
+    createSpecificRoutingYes(){
+        angular.element('#createSpecificRoutingYesNo').modal('hide');
+    }
+
+    createSpecificRoutingNo(){
+        angular.element('#createSpecificRoutingYesNo').modal('hide');
+        this.skipSpecificRouting = true;
+    }
+
+    validateAndPopulatePartNumData(){
+        if(this.workOrderData.partNumber){
+            this.validatePartNumAndPopulateData();
+        }else {
+            this.clearPartAssociatedData();
+        }
+
+    }
+
+    useRoutingTemplate(){
+        this.useRoutingTemplate = true;
+        this.warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
+        angular.element('#createRoutingYesNo').modal('show');
+    }
+
+    useWorkOrderRouting(){
+        this.useWorkOrderRouting = true;
+        this.warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
+        angular.element('#createRoutingYesNo').modal('show');
+    }
+
+    createRoutingYes(){
+        angular.element('#createRoutingYesNo').modal('hide');
+        if(this.useRoutingTemplate){
+            this.openRouteCode();
+            this.useRoutingTemplate = false;
+        }else if(this.useWorkOrderRouting){
+            this.queryWorkOrder();
+            this.useWorkOrderRouting = false;
+        }
+    }
+
+    createRoutingNo(){
+        angular.element('#createRoutingYesNo').modal('hide');
+    }
+
+    validatePartNumAndPopulateData() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            partNumber: this.workOrderData.partNumber,
+            workOrder: this.workOrderData.workOrder
+        }
+        this.dataService.validatePartNumAndPopulateData(params)
+            .then(data => {
+                $log.info('partValidateAndData: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessWorkOrder').modal('show');
+                } else {
+                    if (data.data.isValid == false) {
+                        this.warningMessage = YES_NO_PART_NUMBER;
+                        angular.element('#partNumYesNoModel').modal('show');
+                    } else {
+                        this.workOrderData.partRevision = data.data.partRevision;
+                        this.workOrderData.snPattern = data.data.snPattern;
+                        this.workOrderData.partStdCost = data.data.partStdCost;
+                        this.workOrderData.planner = data.data.partPlanner;
+                        this.workOrderData.productGroup = data.data.prodGroup;
+                        this.workOrderData.productSubgroup = data.data.productSubgroup;
+                        this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
+                    }
+                }
+            });
+    }
+
+    clearPartAssociatedData(){
+        this.workOrderData.partRevision = "";
+        this.workOrderData.snPattern = "";
+        this.workOrderData.partStdCost = "";
+        this.workOrderData.planner = "";
+        this.workOrderData.productGroup = "";
+        this.workOrderData.productSubgroup = "";
+        this.workOrderData.fracasIdentifier = "";
+    }
+
+    partNumValidateYes(){
+        angular.element('#partNumYesNoModel').modal('hide');
+        this.skipPartValidation = true;
+    }
+
+    partNumValidateNo(){
+        angular.element('#partNumYesNoModel').on('hidden.bs.modal', (e) => {
+            $('#partNumber').focus();
+        });
+        this.skipPartValidation = false;
+    }
+
+    //Find Forms
+    queryWorkOrder() {
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this);
+    }
+
+    insertPartNumber() {
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true);
+    }
+
+    openProjectFindForm() {
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this, findFormParams);
+    }
+
+    openContractFindForm() {
+        angular.element('#contractQuery').modal('show');
+        openContractFindForm(this);
+    }
+
+    queryProductGroup() {
+        angular.element('#productGroupQuery').modal('show');
+        openProductGroupFindForm(this);
+    }
+
+    openProductSubGroupFindForm() {
+        angular.element('#productSubGroupQuery').modal('show');
+        openProductSubGroupFindForm(this);
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    openRouteCode() {
+        angular.element("#routeCodeQuery").modal("show");
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCodeRowData){
+        this.warningMessage = ROUTING_TEMPLATE_APPLIED_WO;
+        this.warningMessage = this.warningMessage.replace("%1%", routeCodeRowData.routeCode);
+        angular.element('#warningMessWorkOrder').modal('show');
+        this.workOrderData.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
+        //this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev; May be it's a counter.
+        this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
+        this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+        this.workOrderData.woRoutingTemplate = "";
+        this.workOrderData.woRoutingTemplateRev = "";
+    }
+
+    selectWorkOrderFind(data){
+        this.warningMessage = OPERATION_STEP_APPLIED_WO;
+        this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
+        angular.element('#warningMessWorkOrder').modal('show');
+        this.workOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
+        this.workOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
+        this.workOrderData.workOrderData.templateRouteCodeUsed = "";
+        this.workOrderData.templateRouteRevUsed = "";
+        this.workOrderData.templateRouteNumberUsed = "";
+        this.workOrderData.mrpRouteRev = "";
+    }
+}
+
+export default WorkOrderController;

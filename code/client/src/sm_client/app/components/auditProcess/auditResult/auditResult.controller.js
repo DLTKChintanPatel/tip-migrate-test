@@ -8,7 +8,7 @@ import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFin
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
@@ -31,6 +31,8 @@ class AuditResultController extends AuditProcessController {
         this.defaultContacts = [];
         this.unsavedDataIsOk = false
         this.dataChanged = false
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.loadDataBasedOnPreviousState()
         if (this.vari) {
             this.activate(self);
@@ -190,7 +192,7 @@ class AuditResultController extends AuditProcessController {
     setGridConfigForCriteriaGrid(){
         let self1 = this
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-        this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns(this.vari[0]);
+        this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile);
         this.gridConfig['editing'] = {
             mode: 'cell'
         }
@@ -327,7 +329,7 @@ class AuditResultController extends AuditProcessController {
         this.auditToCaListGridContainer = this.enums.AUDIT_TO_CA_LIST_GRID_CONTAINER;
         this.auditToCaListGeneraicName = this.enums.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
         this.gridConfigForAuditToCaList = new GridController().getGridDefaultConfig();
-        this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0]);
+        this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0], this.$scope, this.$compile);
         this.gridConfigForAuditToCaList['stateStoring'] = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
         this.gridConfigForAuditToCaList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
         this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList
@@ -422,6 +424,8 @@ class AuditResultController extends AuditProcessController {
                 isReadOnly: true,
                 dataSourceName: "uiDataSource",
                 bindValue: "revisedBy",
+                isDrilldown: true,
+                drilldownClickEventName: 'drilldownStandaloneRevisedBy'
             }, {
                 id: 10,
                 elementType: "input",
@@ -430,9 +434,19 @@ class AuditResultController extends AuditProcessController {
                 isReadOnly: true,
                 dataSourceName: "uiDataSource",
                 bindValue: "completedByName",
+                isDrilldown: true,
+                drilldownClickEventName: 'drilldownCompletedBy'
             }
         ];
 
+    }
+
+    drilldownStandaloneRevisedBy() {
+        this.viewInfoDrilldown(this.uiDataSource.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownCompletedBy() {
+        this.viewInfoDrilldown(this.uiDataSource.completedByName, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     saveCriteriaRow(modifiedData, rowData, key) {
@@ -1322,7 +1336,7 @@ class AuditResultController extends AuditProcessController {
     getGeneratingCaSelectListGrid() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['selection'] = { mode: "multiple" }
-        gridConfig['columns'] = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -1393,7 +1407,7 @@ class AuditResultController extends AuditProcessController {
 
     getCaTypeListGrid() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -1682,6 +1696,15 @@ class AuditResultController extends AuditProcessController {
         openZoomMemoForm(this);
     }
 
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default AuditResultController;

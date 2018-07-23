@@ -43,8 +43,8 @@ class ncListService {
         return this.dataService.getNcRecord(request).then(result => result.data);
     }
 
-    getListGridColumns(lang){
-         let columns = [
+    getListGridColumns(lang, $scope, $compile) {
+        let columns = [
             {
                 alignment: 'center',
                 dataField: 'ncSupplier',
@@ -60,7 +60,7 @@ class ncListService {
                 dataField: 'ncNumber',
                 caption: lang.NC_NUMBER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'supplierName',
                 caption: lang.SUPPLIER_NAME
@@ -85,7 +85,7 @@ class ncListService {
                 dataField: 'partDescription',
                 caption: lang.PART_DESCRIPTION
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncDateCreated',
                 dataType: "date",
@@ -129,6 +129,12 @@ class ncListService {
                 dataField: 'checkedOutBy',
                 caption: lang.CHECKED_OUT_BY,
                 visible: false,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.checkedOutBy) {
+                //         container.append(`${options.data.checkedOutBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedOutBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -141,6 +147,12 @@ class ncListService {
                 dataField: 'checkedInBy',
                 caption: lang.CHECKED_IN_BY,
                 visible: false,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.checkedInBy) {
+                //         container.append(`${options.data.checkedInBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCheckedInBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -153,6 +165,12 @@ class ncListService {
                 dataField: 'releasedBy',
                 caption: lang.RELEASED_BY,
                 visible: false,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.releasedBy) {
+                //         container.append(`${options.data.releasedBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReleasedBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -166,163 +184,175 @@ class ncListService {
                 caption: lang.PHYSICAL_ACCOUNTABILITY,
                 visible: false,
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncLotQty',
                 caption: lang.LOT_QUANTITY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncQtyNc',
                 caption: lang.QUANTITY_NC
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncWhoResp',
-                caption: lang.ASSIGNED_TO
+                caption: lang.ASSIGNED_TO,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.ncWhoResp) {
+                //         container.append(`${options.data.ncWhoResp} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'assignedToName',
                 caption: lang.ASSIGNED_TO_NAME
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncInspector',
-                caption: lang.AUTHOR
+                caption: lang.AUTHOR,
+                // cellTemplate: (container, options) => {
+                //     if(options.data.ncInspector) {
+                //         container.append(`${options.data.ncInspector} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuthor(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'authorName',
                 caption: lang.AUTHOR_NAME
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncPnRev',
                 caption: lang.PART_REVISION
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncBuyer',
                 caption: lang.Buyer
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncRecNum',
                 caption: lang.RECEIVER_NUMBER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'workOrder',
                 caption: lang.WORK_ORDER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncCommodity',
                 caption: lang.COMMODITY_CODE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncFactoryCode',
                 caption: lang.FACTORY_CODE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncLocation',
                 caption: lang.LOCATION_CODE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncContract',
                 caption: lang.CONTRACT
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncProject',
                 caption: lang.PROJECT
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncPriority',
                 caption: lang.PRIORITY_RATING
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncProgramcode',
                 caption: lang.PROGRAM_CODE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncRev',
                 caption: lang.REVISION
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'planner',
                 caption: lang.PLANNER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'manufacturer',
                 caption: lang.MANUFACTURER
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'lastEscLoginid',
                 caption: lang.LAST_ESC_ID
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'nextEscDate',
                 dataType: "date",
                 caption: lang.DATE_NEXT_ESC_DUE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'customerNumber',
                 caption: lang.CUSTOMER_NUM
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'customerName',
                 caption: lang.CUSTOMER_NAME
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncDateCca',
                 dataType: "date",
                 caption: lang.DATE_NC_CCA
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncDatePre',
                 dataType: "date",
                 caption: lang.DATE_NC_PRE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncDateAppr',
                 dataType: "date",
                 caption: lang.DATE_APPROVED
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType: "date",
                 caption: lang.DATE_MODIFIED
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'dueDate',
                 dataType: "date",
                 caption: lang.DUE_DATE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'ncDocumentPriority',
                 caption: lang.NC_DOCUMENT_PRIORITY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'customerNcnumber',
                 caption: lang.CUSTOMER_NC_NUMBER
@@ -331,8 +361,8 @@ class ncListService {
         return columns;
     }
 
-    getNcTypeListGridColumns(lang){
-         let columns = [
+    getNcTypeListGridColumns(lang, $scope, $compile) {
+        let columns = [
             {
                 alignment: 'center',
                 dataField: 'typeCode',
@@ -352,8 +382,8 @@ class ncListService {
         return columns;
     }
 
-    static factory(dataService) {
-        return new ncListService(dataService);
+    static factory(dataService, $compile, $scope) {
+        return new ncListService(dataService, $compile, $scope);
     }
 }
 

@@ -66,30 +66,34 @@ class FaiInspectController extends FaiController {
             this.newRecord( this );
         } else {
             this.initAttachmentBars();
-            if ( this.domain.currentRecord.faiScopeMtsn && this.domain.currentRecord.faiScopeMtsn > 0 && !this.domain.currentRecord.faiScope ) {
-                let params = {};
-                params.moduleType = "IP";
-                params.rStatus = "A";
-                params.mtsn = this.domain.currentRecord.faiScopeMtsn;
-                params.businessUnit = this.domain.currentRecord.businessUnit;
-
-                let self = this;
-                this.service.getMemoText( params ).then( data => {
-                    $log.info( "getMemoText: ", data );
-                    if ( data.message ) {
-                        if ( self.vari[0][data.message] ) {
-                            self.warningMessage = self.vari[0][data.message];
-                        } else {
-                            self.warningMessage = data.message;
-                        }
-                        angular.element( '#warningMess' ).modal( 'show' );
-                    } else {
-                        self.domain.currentRecord.faiScope = data.text;
-                        self.domain.selectedRow.faiScope = data.text;
-                    }
-                } );
-            }
+            this.getFaiScope();
             this.loadUILayout( this );
+        }
+    }
+
+    getFaiScope () {
+        if ( this.domain.currentRecord.faiScopeMtsn && this.domain.currentRecord.faiScopeMtsn > 0 && !this.domain.currentRecord.faiScope ) {
+            let params = {};
+            params.moduleType = "IP";
+            params.rStatus = "A";
+            params.mtsn = this.domain.currentRecord.faiScopeMtsn;
+            params.businessUnit = this.domain.currentRecord.businessUnit;
+
+            let self = this;
+            this.service.getMemoText( params ).then( data => {
+                $log.info( "getMemoText: ", data );
+                if ( data.message ) {
+                    if ( self.vari[0][data.message] ) {
+                        self.warningMessage = self.vari[0][data.message];
+                    } else {
+                        self.warningMessage = data.message;
+                    }
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    self.domain.currentRecord.faiScope = data.text;
+                    self.domain.selectedRow.faiScope = data.text;
+                }
+            } );
         }
     }
 
@@ -128,7 +132,7 @@ class FaiInspectController extends FaiController {
         this.criticalView = [
             {
                 "id":             "dateModified",
-                "elementType":    "date",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVISED",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -225,7 +229,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "firstDate",
-                "elementType":       "date",
+                "elementType":       "datetime",
                 "displayLabelID":    "DATE_FAI",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly,
@@ -250,7 +254,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":             "reviewDate",
-                "elementType":    "date",
+                "elementType":    "datetime",
                 "displayLabelID": "DATE_REVIEW",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -275,7 +279,7 @@ class FaiInspectController extends FaiController {
                 "elementType":      "button",
                 "displayLabelID":   "REVIEW",
                 "isVisible":        this.userCanEdit,
-                "isReadOnly":       this.noReview,
+                "isDisabled":       this.noReview,
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "ngClickEventName": "doReview"
@@ -332,7 +336,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "dateCompleted",
-                "elementType":       "date",
+                "elementType":       "datetime",
                 "displayLabelID":    "DATE_COMPLETED",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly,
@@ -371,7 +375,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "configEffectiveDate",
-                "elementType":       "date",
+                "elementType":       "datetime",
                 "displayLabelID":    "CONF_EFFECTIVE_DATE",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly,
@@ -543,7 +547,7 @@ class FaiInspectController extends FaiController {
                 "elementType":      "button",
                 "displayLabelID":   "STANDARD_REMARKS",
                 "isVisible":        this.userCanEdit,
-                "isReadOnly":       false,
+                "isDisabled":       this.userViewOnly,
                 "isRequired":       false,
                 "drawRedBorder":    false,
                 "ngClickEventName": "openStandardTextFind"
@@ -597,23 +601,70 @@ class FaiInspectController extends FaiController {
         ];
     }
 
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "messageHandler":
+                super.cleanup();
+                doLogout = false;
+                break;
+            case "stateChange":
+                if ( event ) {
+                    //Need to show warning when user wants to navigate to different screen without saving
+                    if ( this.domain.currentModified ) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                        break;
+                    }
+                }
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( !this.domain.isNewRecord ) {
+                    //this.unlockAudit();
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                // if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
+                //     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
+                //     doLogout = false;
+                // }
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                //this.unlockAudit( true );
+                doLogout = true;
+                break;
+        }
+        return doLogout;
+    }
+
     setSelections () {
         this.domain.currentRecord.partTypeChoice = [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ];
         this.domain.currentRecord.faiTypeChoice = [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ];
     }
 
     changeSelectedRow () {
-        this.domain.setCurrentRecordFromSelected();
+        this.setCurrentRecordFromSelected();
         this.setSelections();
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
+        this.getFaiScope();
+        this.domain.currentModified = false;
+        this.domain.isNewRecord = false;
         this.faiScopeAttachSettings.attachmentGrp = this.domain.currentRecord.faiScopeAttachGrp;
         this.loadUILayout( this );
     }
 
     saveFaiScopeAttachments ( attachmentGrp ) {
         $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
-        this.domain.currentRecord.faiScopeAttachmentGrp = attachmentGrp;
+        this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
+        this.valChanged();
     }
 
     assignViewDataSources ( criticalView, eventView, mfgView, customerView, standardView ) {
@@ -630,17 +681,31 @@ class FaiInspectController extends FaiController {
 
     completeChanged () {
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
-        this.lookUpUIElementById.review.isReadOnly = this.noReview;
+        this.lookUpUIElementById.review.isDisabled = this.noReview;
         this.valChanged();
     }
 
     saveRecord ( self ) {
         // validate required fields
-        if ( this.validateRecord( self ) ) {
+        if ( self.validateRecord( self ) ) {
             $log.info( "saveRecord" );
             // save
             if ( self.domain.isNewRecord ) {
                 // new record
+                self.service.saveFirstReceipt( self.domain.currentRecord ).then( data => {
+                    $log.info( "saveRecord: ", data );
+                    if ( data.message ) {
+                        this.handleValidationErrors( data.message );
+                    } else {
+                        self.domain.faiListData.push( data );
+                        self.domain.faiListIdx = -1;
+                        self.domain.selectedRow = data;
+                        self.domain.currentRecord = {};
+                        self.domain.isNewRecord = false;
+                        self.domain.currentModified = false;
+                        self.$state.go( 'app.fai.failist' );
+                    }
+                } );
             } else {
                 // existing record
                 if ( self.domain.currentRecord.faiScope != self.domain.selectedRow.faiScope ) {
@@ -648,7 +713,14 @@ class FaiInspectController extends FaiController {
                 }
                 this.service.saveFirstReceipt( self.domain.currentRecord ).then( data => {
                     $log.info( "saveRecord: ", data );
-                    //
+                    if ( data.message ) {
+                        this.handleValidationErrors( data.message );
+                    } else {
+                        // copy to selectedRow
+                        angular.copy( data, self.domain.selectedRow );
+                        self.domain.currentRecord = data;
+                        self.changeSelectedRow();
+                    }
                 } );
             }
         }
@@ -659,7 +731,7 @@ class FaiInspectController extends FaiController {
         let res = true;
 
         if ( !this.domain.currentRecord.partNumber ) {
-            self.warningMessage = self.vari[0].PARTREV_REQUIRED;
+            self.warningMessage = self.vari[0].PARTNUM_REQUIRED;
             self.focusId = "partNumber";
             res = false;
             angular.element( '#warningMess' ).modal( 'show' );
@@ -713,17 +785,17 @@ class FaiInspectController extends FaiController {
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
             if ( this.vari[0][message] ) {
-                this.warningMessage( this.vari[0][message] );
+                this.warningMessage = this.vari[0][message];
             } else {
-                this.warningMessage( message );
+                this.warningMessage = message;
             }
             angular.element( '#warningMess' ).modal( 'show' );
         } else {
-            this.warningMessage( '' );
+            this.warningMessage = '';
             this.focusId = "";
             this.validData = true;
             this.savedDataWarningMsgs = [];
-            this.domain.ipDto.userAcceptedWarnings = [];
+            this.domain.currentRecord.userAcceptedWarnings = [];
 
             let str = "";
             let errorMsg = "";
@@ -753,7 +825,7 @@ class FaiInspectController extends FaiController {
             if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
-                this.warningMessage( errorMsg );
+                this.warningMessage = errorMsg;
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -785,6 +857,12 @@ class FaiInspectController extends FaiController {
     clickWarningYes () {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
         switch ( this.ynSelect ) {
+            case "clearReview":
+                this.clearReview();
+                break;
+            case "setReview":
+                this.setReview();
+                break;
             default:
                 var self = this;
                 let index = this.savedDataWarningMsgs.findIndex( function ( element ) {
@@ -804,6 +882,12 @@ class FaiInspectController extends FaiController {
     clickWarningNo () {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
         switch ( this.ynSelect ) {
+            case "clearReview":
+                this.clearReview();
+                break;
+            case "setReview":
+                this.setReview();
+                break;
             default:
                 this.doFocus();
                 break;
@@ -818,8 +902,36 @@ class FaiInspectController extends FaiController {
         }
     }
 
+    changeState () {
+        this.domain.currentModified = false;
+        angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
+        if ( this.goingToStateWithoutSaving ) {
+            this.$state.go( this.goingToStateWithoutSaving, {} );
+        }
+    }
+
     doReview () {
         $log.info( "doReview" );
+        if ( this.domain.currentRecord.reviewedBy ) {
+            this.warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
+            this.ynSelect = "clearReview";
+        } else {
+            this.warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
+            this.ynSelect = "setReview";
+        }
+        angular.element( '#warningMessYesNo' ).modal( 'show' );
+    }
+
+    clearReview () {
+        this.domain.currentRecord.reviewedBy = null;
+        this.domain.currentRecord.reviewDate = null;
+    }
+
+    setReview () {
+        this.domain.currentRecord.reviewedBy = this.userData.loginId;
+        this.dataService.getCurrentDBTime().then( result => {
+            this.domain.currentRecord.reviewDate = new Date( result.data.currentDate );
+        } );
     }
 
     openStandardRemarks () {

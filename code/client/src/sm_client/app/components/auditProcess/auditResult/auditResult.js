@@ -13,9 +13,10 @@ import Grid from '../../grid/grid';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let auditResult = angular.module('auditResult', [
-	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent', 'zoommemoform'
+	'ui.router','dx','ngSanitize','app.common','ui.sortable','adminuidrawer','tipqauicomponent', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

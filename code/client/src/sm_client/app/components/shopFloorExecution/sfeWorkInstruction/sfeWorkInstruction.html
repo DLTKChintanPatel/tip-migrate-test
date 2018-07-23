@@ -66,47 +66,48 @@
             </div>
         </div>
     </div>
-    <div class="row">
+</div>
+<div class="Header-drawable-wrapper">
+    <div class="row"> 
         <div class="col-sm-12">
-            <div class="Header-drawable-wrapper">
-                <ul class="nav nav-tabs" role="tablist">
-                    <li id="sfeWorkInstructionQuery" role="presentation" ui-sref-active="active" style="max-width:18em">
-                        <a id="sfe_workinstruction_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.query"
-                            aria-controls="tab_disposition" role="tab">
-                            {{vm.vari[0].QUERY}}
-                        </a>
-                    </li>
-                    <li id="sfeWorkInstructionList" role="presentation" ui-sref-active="active" style="max-width:18em">
-                        <a id="sfe_workinstruction_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.list"
-                            aria-controls="tab_disposition" role="tab">
-                            {{vm.vari[0].LIST}}
-                        </a>
-                    </li>
-                    <li id="sfeWorkInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
-                        <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel"
-                            ui-sref="app.shopfloorexecution.sfeworkinstruction.operationsteprelation" aria-controls="tab_disposition"
-                            role="tab">
-                            {{vm.vari[0].OPERATION_STEP_RELATION}}
-                        </a>
-                    </li>
-                    <li id="sfeWorkInstructionSpecificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
-                        <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
-                            ui-sref="app.shopfloorexecution.sfeworkinstruction.specificinstructions" aria-controls="tab_disposition"
-                            role="tab">
-                            {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
-                        </a>
-                    </li>
-                    <li id="sfeWorkInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
-                        <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel"
-                            ui-sref="app.shopfloorexecution.sfeworkinstruction.ipspecificcriteria" aria-controls="tab_disposition"
-                            role="tab">
-                            {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
-                        </a>
-                    </li>
-                </ul>
-            </div>
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="sfeWorkInstructionQuery" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].QUERY}}
+                    </a>
+                </li>
+                <li id="sfeWorkInstructionList" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionlist"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].LIST}}
+                    </a>
+                </li>
+                <li id="sfeWorkInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionsteprelation"
+                        aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].OPERATION_STEP_RELATION}}
+                    </a>
+                </li>
+                <li id="sfeWorkInstructionSpecificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificinstructions"
+                        aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                    </a>
+                </li>
+                <li id="sfeWorkInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria"
+                        aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
+                    </a>
+                </li>
+            </ul>
         </div>
     </div>
+    <ui-view></ui-view>
 </div>
 
 <!-- General warning model -->

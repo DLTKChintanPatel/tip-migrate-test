@@ -208,33 +208,32 @@
     </ul>
 </div>
 </div>
-    <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC' || !vm.domain.showSfeHeader">
-        <div class="col-md-1 col-sm-1">
+<div class="row margin-btn-rows" style="margin-left: -15px;margin-right: -15px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
+    <!-- <div class="col-md-1 col-sm-1">
+    </div> -->
+    <div class="col-md-12 col-sm-12 col-xs-12">
             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
-        </div>
-        <div class="col-md-8 col-sm-8">
-            <i class="tasks"></i>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions()" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETIONS }}</button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
-            <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
-            <!-- for witness, remove operationStatus== 'S' if not needed-->
-            <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness=='null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus!='S'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
-        </div>
-        <div class="col-sm-3 pull-right">
-            <!-- enable -->
-            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-            <!-- disabled -->
-            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
 
+        <i class="tasks"></i>
+        <button style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
+        <!-- for witness, remove operationStatus== 'S' if not needed-->
+        <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus !='S'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <div class="pull-right" style="display: -webkit-inline-box">
+            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
-        </div>
+        </div>            
     </div>
+</div>
     <ui-view></ui-view>
     <!-- <div class="example-6 white-bk">
         <div id="oprationGridView1" class="split split-vertical">
@@ -820,11 +819,11 @@
                 </div>
                     <div class="row margin-btn-rows">
                       <div class="col-sm-4">
-                        <label class="ng-binding">Witness Quantity</label>
-                        <input type="number" id="witnessQuantity" readonly="vm.domain.selectedWorkOrderData.woSerialCount!=0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
+                        <label class="ng-binding">Witness Quantity {{vm.domain.selectedWorkOrderData.woSerialCount}} {{vm.witnessAuthenticated}}</label>
+                        <input type="number" id="witnessQuantity" ng-readonly="vm.domain.selectedWorkOrderData.woSerialCount != 0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
                       </div>
                       <div class="col-sm-4" style="padding-top:25px">
-                        <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount==0 || !vm.witnessAuthenticated" ng-click="vm.witnessSnAssign()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled = "vm.domain.selectedWorkOrderData.woSerialCount == 0 || !vm.witnessAuthenticated" ng-click="vm.witnessSnAssign()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
                       </div>
                       <div class="col-sm-4" style="padding-top:25px">
                         <button type="button" class="btn btn-sm btn-primary pull-right" ng-disabled="!vm.witnessAuthenticated || vm.witnessQuantity <=0" ng-click="vm.validateAndCompleteAddWitness()">{{vm.vari[0].OK}}</button>
@@ -939,7 +938,7 @@
     </div>
 </div>
 <!-- notWitnessedSN warning modal-->
-<div class="modal3" id="#notWitnessedSnWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="notWitnessedSnWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
@@ -955,7 +954,7 @@
     </div>
 </div>
 <!-- noWitnessedSn prevent modal-->
-<div class="modal3" id="#notWitnessedSnPrev" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="notWitnessedSnPrev" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
@@ -970,7 +969,7 @@
     </div>
 </div>
 <!-- nonSerialized witness Quantity warn modal-->
-<div class="modal3" id="#notWitnessedQuantityWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="notWitnessedQuantityWarn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
@@ -986,7 +985,7 @@
     </div>
 </div>
     <!-- nonSerialized witness Quantity prevent modal-->
-<div class="modal3" id="#notWitnessedQuantityPrev" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="notWitnessedQuantityPrev" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
@@ -1001,7 +1000,7 @@
     </div>
 </div>
 <!-- generic warning modal. call resets warning message-->
-<div class="modal3" id="#genericWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="genericWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">

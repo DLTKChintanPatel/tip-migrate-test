@@ -21,7 +21,7 @@
                             <input type="text" class="form-control" ng-model="vm.queryData.routingNumber">
                         </div>
                         <div class="col-md-6" style="padding-top: 20px">
-                            <div dx-check-box='{value: undefined}' ng-model="vm.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -67,18 +67,18 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
                     <div class="row">
                         <div class="col-md-6">
-                            <div dx-check-box='{value: undefined}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
                         </div>
                         <div class="col-md-6">
-                            <div dx-check-box='{value: undefined}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
-                            <div dx-check-box='{value: undefined}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
                         </div>
                         <div class="col-md-6">
-                            <div dx-check-box='{value: undefined}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
                         </div>
                     </div>
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}">{{vm.vari[0].OPERATION_STEP_RELATION}}</label>
@@ -117,6 +117,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
+                <div dx-check-box='{value: undefined}' ng-model="vm.active" ></div><label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearRouting()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryRouting()">{{vm.vari[0].OK}}</button>
             </div>

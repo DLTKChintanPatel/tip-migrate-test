@@ -8,8 +8,12 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import mdWorkOrderComponent from './mdWorkOrder.component';
 import mdWorkOrderService from './mdWorkOrder.svc';
+import woSerialNumbers from './woSerialNumbers/woSerialNumbers';
+import woNotes from './woNotes/woNotes';
 import woQuery from './woQuery/woQuery';
 import woList from './woList/woList';
+import workOrder from './workOrder/workOrder';
+import mdWorkOrderDomain from './mdWorkOrder.domain';
 
 let mdWorkOrder = angular.module('mdWorkOrder', [
     'ui.router',
@@ -18,7 +22,10 @@ let mdWorkOrder = angular.module('mdWorkOrder', [
     'app.common',
     'grid',
     woQuery.name,
-    woList.name
+    woList.name,
+    workOrder.name,
+    woNotes.name,
+    woSerialNumbers.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
@@ -30,6 +37,7 @@ let mdWorkOrder = angular.module('mdWorkOrder', [
             });
     })
     .directive('mdworkorder', mdWorkOrderComponent)
+    .factory('mdworkorderdomain', mdWorkOrderDomain.factory)
     .factory('mdWorkOrderService', mdWorkOrderService.factory);
 
 export default mdWorkOrder;

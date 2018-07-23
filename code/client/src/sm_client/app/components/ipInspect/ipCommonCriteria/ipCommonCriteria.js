@@ -14,7 +14,7 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import ipCommonCriteriaQuery from './ipCommonCriteriaQuery/ipCommonCriteriaQuery';
 import ipCommonCriteriaList from './ipCommonCriteriaList/ipCommonCriteriaList';
-import ipCommonCriteriaCommonCriteria from './ipCommonCriteriaCommonCriteria/ipCommonCriteriaCommonCriteria';
+import ipCommonCriteriaDetail from './ipCommonCriteriaDetail/ipCommonCriteriaDetail';
 import ipCommonCriteriaReviewApproval from './ipCommonCriteriaReviewApproval/ipCommonCriteriaReviewApproval';
 
 let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
@@ -25,7 +25,7 @@ let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
     'grid',
     ipCommonCriteriaQuery.name,
     ipCommonCriteriaList.name,
-    ipCommonCriteriaCommonCriteria.name,
+    ipCommonCriteriaDetail.name,
     ipCommonCriteriaReviewApproval.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

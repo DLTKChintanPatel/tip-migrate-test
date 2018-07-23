@@ -18,7 +18,7 @@ class smStatusUpdateService {
         return this.dataService.saveSupplierStatus(request, hideLoadPanel).then(result => result.data);
     } 
 
-    getSupplierStatusGridColumns(lang){
+    getSupplierStatusGridColumns(lang, $scope, $compile){
          let columns = [
             {
                 allowEditing: false,
@@ -59,7 +59,13 @@ class smStatusUpdateService {
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'loginid',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.loginid) {
+                        container.append(`${options.data.loginid} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {            
                 allowEditing: false,

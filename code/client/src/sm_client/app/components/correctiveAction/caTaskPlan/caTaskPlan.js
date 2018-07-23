@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import caTaskPlanComponent from './caTaskPlan.component';
 import caTaskPlanService from './caTaskPlan.svc';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let caTaskPlan = angular.module('caTaskPlan', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

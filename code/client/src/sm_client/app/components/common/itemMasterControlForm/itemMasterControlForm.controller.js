@@ -108,6 +108,19 @@ class ItemMasterControlFormController extends ComponentController {
             this.holdComments = '';
         }
     }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.itemMasterHoldData.whoModified, this.lang.REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+    
+    drilldownHeldBy() {
+        this.viewInfoDrilldown(this.itemMasterHoldData.whoHeld, this.lang.HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+    
+    drilldownReleasedBy() {
+        this.viewInfoDrilldown(this.itemMasterHoldData.whoReleased, this.lang.RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
 }
 
 function isHoldCheckError ( holdCheckEnum ) {

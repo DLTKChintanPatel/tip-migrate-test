@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CapabilityCodeController extends CodeMaintenanceController {
-    constructor(capabilityCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(capabilityCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
         super('capabilityCode', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
         super.activate();
         this.gridContainer = 'gridContainer';
@@ -13,6 +13,8 @@ class CapabilityCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         this.insertRowData = null; //saves row data for reactivate.
 
@@ -38,7 +40,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.capabilityCodeService.getCapabilityCodeGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.capabilityCodeService.getCapabilityCodeGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -243,6 +245,16 @@ class CapabilityCodeController extends CodeMaintenanceController {
     refreshPage(){
         $log.info('reactivate cancelled');
         getGridInstance(this.gridContainer).refresh();
+    }
+    
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

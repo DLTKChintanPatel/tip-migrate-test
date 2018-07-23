@@ -479,6 +479,14 @@ class DataService {
         return this.doPut( 'ip/setup', qryParms );
     }
 
+    queryIpCommonCriteria ( params ) {
+        return this.doPut( 'find/queryIpCommonCriteriaList', params );
+    }
+
+    findDmTemplateList ( params ) {
+        return this.doPut( 'find/dmTemplates', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }
@@ -861,6 +869,10 @@ class DataService {
         }
     }
 
+    updateSnUpperLevel( params ) {
+        return this.doPut( 'traceableConfiguration/updateSnUpperLevel', params );
+    }
+    
     updateTcLowerLevel ( params ) {
         return this.doPut( 'traceableConfiguration/updateLowerLevel', params );
     }
@@ -1362,6 +1374,10 @@ class DataService {
 
     getFracasIdentifierList ( params ) {
         return this.doPut( 'find/getActiveorDeactiveFracasIdentifierList', params );
+    }
+
+    findManufacturerList ( params ) {
+        return this.doPut( 'find/manufacturer', params );
     }
 
     // setAmData(result){
@@ -2870,6 +2886,10 @@ class DataService {
         return this.doPut( 'saveOrUpdateOperationCodeData', params );
     }
 
+    saveOrUpdateSpecificInstructionData(params) {
+        return this.doPut('saveorupdatespecificinstructiondata', params);
+    }
+
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting ( params ) {
         return this.doPut( 'sf/getRouteCodeRemplateAndOpenWOWaitingOperationRouting', params );
     }
@@ -3004,9 +3024,25 @@ class DataService {
     getWOQueryResult ( params ) {
         return this.doPut( '/getWOQueryResult', params );
     }
+    
+    saveOrUpdateWorkOrderData ( params ) {
+        return this.doPut( 'saveOrUpdateWorkOrderData', params );
+    }
 
     getOperationToCommonCriteria ( params ) {
         return this.doPut( '/getOperationToCommonCriteria', params );
+    }
+
+    getOperationToCommonCriteriaList ( params ) {
+        return this.doPut( '/getOperationToCommonCriteriaList', params );
+    }
+
+    saveOrUpdateOperationToCommonCriteria( params ){
+        return this.doPut( '/createOrUpdateOperationToCommonCriteria', params );
+    }
+
+    deleteOperationToCommonCriteria( params ){
+        return this.doPut( 'deleteOperationToCommonCriteria', params );
     }
 
     // First Article Inspection
@@ -3022,22 +3058,53 @@ class DataService {
         return this.doPut( 'fai/saveFirstReceipt', params );
     }
 
+    deleteFirstReceipt ( params ) {
+        return this.doPut( 'fai/deleteFirstReceipt', params );
+    }
+
     getRoutingList( params ) {
         return this.doPut('getRoutingList', params );
     }
 
-    getRoutingData(params){
-        return this.doPut('getRoutingData',params);
+    getRoutingData( params ) {
+        return this.doPut('getRoutingData', params );
     }
 
-    saveUpdateRouting(params){
-        return this.doPut('createSaveRoutingData',params);
+    saveUpdateRouting( params ) {
+        return this.doPut('createSaveRoutingData', params );
     }
 
-    deleteRoutingData(params){
-        return this.doPut('deleteRoutingData',params);
+    deleteRoutingData( params ) {
+        return this.doPut('deleteRoutingData', params );
+    }
+    getRoutingOpCodes( params ) {
+        return this.doPut('getRoutingOpCodes', params );
     }
 
+    reactivateRouting( params ) {
+        return this.doPut('reactivateRouting', params );
+    }
+
+    deleteWorkOrderData(params){
+        return this.doPut('deleteWorkOrderData',params);
+    }
+
+    validatePartNumAndPopulateData(params){
+        return this.doPut('wo/validatePartNumAndPopulate',params);
+    }
+
+    getWorkOrderNotes ( params ) {
+        return this.doPut( 'wo/getWorkOrderNotes', params );
+    }
+
+    updateWorkOrderNotes ( params ) {
+        return this.doPut( ' wo/updateWorkOrderNotes', params );
+    }
+    
+    getWoSerialNumbers ( params ) {
+        return this.doPut( 'wo/getWoSerialNumbers', params );
+    }
+    
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

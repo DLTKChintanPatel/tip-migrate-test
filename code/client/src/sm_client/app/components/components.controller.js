@@ -46,40 +46,67 @@ class ComponentController {
         } );
 
         /**
-         * Following function handles the DX-Check-Box events 
+         * Following function handles the DX-Check-Box events
          * and toggles to the appropriate value/state.
-         * 
+         *
          * @param {*} e - value changed event
          */
-        $scope.checkBoxToggled = function (e) {
-            $log.info(e);
-            if(e.value == undefined) {
-                /** 
+        $scope.checkBoxToggled = function ( e ) {
+            $log.info( e );
+            if ( e.value == undefined ) {
+                /**
                  * Return - in this case, else we get into a loop
                  *  and go out of stack.
                  */
                 return;
             }
-            if (e.previousValue) {
+            if ( e.previousValue ) {
                 /** Handles the case when the previous value is true */
-                $("#" + e.element.context.id).dxCheckBox({
-                    value: false
-                });
-
+                $( "#" + e.element.context.id ).dxCheckBox( {
+                    "value": false
+                } );
             } else {
-                if (e.previousValue === false) {
+                if ( e.previousValue === false ) {
                     /** Handles the case when the previous value is defined and is false */
-                   $("#" + e.element.context.id).dxCheckBox({
-                        value: undefined
-                    });
+                    $( "#" + e.element.context.id ).dxCheckBox( {
+                        "value": undefined
+                    } );
                 } else {
                     /** Handles the case when the previous value is undefined */
-                    $("#" + e.element.context.id).dxCheckBox({
-                        value: true
-                    });
+                    $( "#" + e.element.context.id ).dxCheckBox( {
+                        "value": true
+                    } );
                 }
             }
+        };
 
+        $scope.queryCheckBoxToggled = function ( e ) {
+            $log.info( e );
+            if ( e.value == undefined ) {
+                /**
+                 * Return - in this case, else we get into a loop
+                 *  and go out of stack.
+                 */
+                return;
+            }
+            if ( e.previousValue ) {
+                /** Handles the case when the previous value is true */
+                $( "#" + e.element.context.id ).dxCheckBox( {
+                    "value": 'F'
+                } );
+            } else {
+                if ( e.previousValue === 'F' ) {
+                    /** Handles the case when the previous value is defined and is false */
+                    $( "#" + e.element.context.id ).dxCheckBox( {
+                        "value": undefined
+                    } );
+                } else {
+                    /** Handles the case when the previous value is undefined */
+                    $( "#" + e.element.context.id ).dxCheckBox( {
+                        "value": 'T'
+                    } );
+                }
+            }
         };
 
         //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
@@ -957,7 +984,7 @@ class ComponentController {
         }
     }
 
-    showAuditTrail ( moduleName, moduleSn ) {
+    showAuditTrail ( moduleName, moduleSn, businessUnit ) {
         $log.info( 'showAuditTrail clicked' );
         if ( !moduleName || !moduleSn ) {
             $log.error( 'Select record to view audit trail.' );
@@ -965,7 +992,7 @@ class ComponentController {
         }
 
         this.allAuditTrails = [];
-        this.getAllAuditTrails( moduleName, moduleSn ).then( data => {
+        this.getAllAuditTrails( moduleName, moduleSn, businessUnit ).then( data => {
             this.auditTrailModule = moduleName;
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
@@ -975,9 +1002,12 @@ class ComponentController {
         } );
     }
 
-    getAllAuditTrails ( moduleName, moduleSn ) {
+    getAllAuditTrails ( moduleName, moduleSn, businessUnit ) {
+        if ( !businessUnit ) {
+            businessUnit = this.userData.businessUnit;
+        }
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": businessUnit,
             "moduleName":   moduleName,
             "moduleSn":     moduleSn
         };
@@ -1014,14 +1044,14 @@ class ComponentController {
     }
 
     initAuditTrailGridConfigs () {
-        this.auditTrailGridConfigs = {};
+        this.auditTrailGridConfigs = [];
         for ( let i = 0; i < this.allAuditTrails.length; i++ ) {
             this.auditTrailGridConfigs[i] = this.getAuditTrailGridConfig( i );
         }
     }
 
     initAuditTrailGridData () {
-        this.auditTrailGridData = {};
+        this.auditTrailGridData = [];
         for ( let i = 0; i < this.allAuditTrails.length; i++ ) {
             this.auditTrailGridData[i] = this.getAuditTrailGridData( i );
         }
@@ -1029,7 +1059,7 @@ class ComponentController {
 
     initAuditTrailMemoAttach () {
         let self = this;
-        self.auditTrailMemoAttach = {};
+        self.auditTrailMemoAttach = [];
 
         for ( let i = 0; i < self.allAuditTrails.length; i++ ) {
             self.auditTrailMemoAttach[i] = self.allAuditTrails[i].memoAttachments;
@@ -1064,6 +1094,8 @@ class ComponentController {
     getAuditTrailGridConfig ( index ) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getAuditTrailGridColumns( index );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             this.loadAuditGridMemoAttach( e );
@@ -1157,6 +1189,16 @@ class ComponentController {
     regexFromCommaList ( str ) {
         let reg = new RegExp( str.replace( /,/g, '|' ) );
         return reg;
+    }
+
+    getVariMessage ( message ) {
+        let warning;
+        if ( this.vari[0][message] ) {
+            warning = this.vari[0][message];
+        } else {
+            warning = message;
+        }
+        return warning;
     }
 }
 //ComponentController.controller.$inject = [$timeout];
