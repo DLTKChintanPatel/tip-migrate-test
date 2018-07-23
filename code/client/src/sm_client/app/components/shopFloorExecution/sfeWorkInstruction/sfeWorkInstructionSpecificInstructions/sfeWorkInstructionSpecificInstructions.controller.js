@@ -12,8 +12,11 @@ class sfeWorkInstructionSpecificInstructionsController extends sfeWorkInstructio
             this.initLanguage( $timeout );
         }
 
-    }
+        if(!this.domain.workInstructions.specificInstructionsHeader){
+            this.domain.workInstructions.specificInstructionsHeader = [];
+        }
 
+    }
 
 }
 

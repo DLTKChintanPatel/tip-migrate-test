@@ -3057,6 +3057,14 @@ class DataService {
         return this.doPut('deleteWorkOrderData',params);
     }
 
+    getRoutingStepRelation( params ){
+        return this.doPut('getRoutingStepRelation',params);
+    }
+
+    getWorkInstructionList( params ){
+        return this.doPut('getWorkInstructionList', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
