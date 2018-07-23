@@ -640,7 +640,8 @@ class IpInspectInspectController extends IpInspectController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "useDmTemplate":       true
         };
         this.instructionAttachSettings = {
             "isViewOnly":          true,
@@ -651,7 +652,8 @@ class IpInspectInspectController extends IpInspectController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "useDmTemplate":       true
         };
         this.resultRemarksAttachSettings = {
             "isViewOnly":          false,
@@ -662,7 +664,8 @@ class IpInspectInspectController extends IpInspectController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "useDmTemplate":       true
         };
         this.instructionEditAttachSettings = {
             "isViewOnly":          false,
@@ -673,7 +676,8 @@ class IpInspectInspectController extends IpInspectController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
-            "viewingDoc":          false
+            "viewingDoc":          false,
+            "useDmTemplate":       true
         };
 
         this.setupAttachBars( this.faiAttachSettings );

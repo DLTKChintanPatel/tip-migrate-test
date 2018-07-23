@@ -4,7 +4,7 @@
                 ng-disabled="settings.isViewOnly" ng-class="{'disabled': settings.isViewOnly, 'enabled': !settings.isViewOnly}">
       </button>
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
-        <div role="menuitem" class="padLeft" ng-show="!settings.useDmTemplate">
+        <div role="menuitem" class="padLeft">
           <input type="radio" value="insert" ng-model="maintenanceType" id="insert">
           <label class="smallText padLeft" for="insert">Insert File
           </label>
@@ -12,11 +12,6 @@
         <div role="menuitem" class="padLeft">
           <input type="radio" value="remove" ng-model="maintenanceType" id="remove">
           <label class="smallText padLeft" for="remove">Remove Attachment
-          </label>
-        </div>
-        <div role="menuitem" class="padLeft" ng-show="settings.useDmTemplate">
-          <input type="radio" value="linkDmTemplate" ng-model="maintenanceType" id="insert">
-          <label class="smallText padLeft" for="insert">Link DM Template
           </label>
         </div>
         <div class="divider">

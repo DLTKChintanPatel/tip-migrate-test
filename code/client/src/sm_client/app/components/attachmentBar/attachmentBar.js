@@ -10,8 +10,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
+import { openDmTemplateFindForm } from '../common/dmTemplateFindForm/dmTemplateFindForm.controller';
+import dmTemplateFindForm from '../common/dmTemplateFindForm/dmTemplateFindForm';
 
-let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap']);
+let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap', 'dmtemplatefindform']);
     
 attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService, $log, dataService) {
     var API_BASE_URL = restService.getUrl();
@@ -147,12 +149,20 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         };
         inputElem.click();             
     };
+
+    var doLinkDmTemplate = function() {
+        thisScope.canDoUpload = false;
+        thisScope.closeMaintenanceMenu();
+        openDmTemplateFindForm(thisScope);
+    }
     
     thisScope.okMaintenanceMenu = function() {
         if (thisScope.maintenanceType == "remove") {
             thisScope.showDelete = true;        
         } else if (thisScope.maintenanceType == "insert") {
             doInsert();
+        } else if (thisScope.maintenanceType == "linkDmTemplate") {
+            doLinkDmTemplate();
         }
     };
     
@@ -380,6 +390,26 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         }, function(response) {}); 
     };              
 
+    thisScope.selectDmTemplateFind = function(row) {
+        if(row) {
+            let params = {
+                businessUnit: settings.businessUnit,
+                dmsnBusinessUnit: row.businessUnit,
+                loginId: dataService.getUser().getUserData().loginId,
+                moduleType: settings.moduleType,
+                dmsn: row.dmsn,
+                docRev: row.docRev,
+                filename: row.filename,
+                attachmentGrp:  thisScope.settings.attachmentGrp,
+                reuseAttachGrp: thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false
+            };
+            dataService.applyDmTemplate(params).then(data => {
+                if(!data.data.message) {
+                    thisScope.saveParent({attachmentGrp: data.data.attachmentGrp});
+                }
+            });
+        }
+    }
 })
 .directive('attachmentbar', function() {
     

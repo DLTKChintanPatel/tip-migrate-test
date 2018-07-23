@@ -487,6 +487,10 @@ class DataService {
         return this.doPut( 'find/dmTemplates', params );
     }
 
+    applyDmTemplate ( params ) {
+        return this.doPut( 'dm/applyTemplate', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }

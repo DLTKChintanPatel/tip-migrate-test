@@ -5,7 +5,6 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
-var lookupParams = {};
 var ffo;
 
 class DmTemplateFindFormController extends ComponentController {
@@ -162,10 +161,9 @@ class DmTemplateFindFormController extends ComponentController {
     }
 }
 
-export function openDmTemplateFindForm ( pageScope, params ) {
+export function openDmTemplateFindForm ( pageScope ) {
     $log.info( "openDmTemplateFindForm" );
     parentScope = pageScope;
-    lookupParams = params;
     ffo.setup();
 
     // ffo.lang = parentScope.vari[0];
