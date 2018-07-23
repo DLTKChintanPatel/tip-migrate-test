@@ -172,7 +172,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 }
                 defer.resolve();
                 this.dataService.getOperationToCommonCriteria(params2).then(data =>{
-                    $log.info('getting full row data');
+                    $log.info('getting full row data:', data);
                     let element = this.operationToCommonCriteriaGridData.find( function(item){
                         return item.criteriaCode == data.data.criteriaCode; 
                     });
