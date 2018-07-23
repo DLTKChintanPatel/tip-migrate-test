@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -113,6 +114,7 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
@@ -1636,4 +1638,12 @@ public class ShopFloorService {
         
         return response;
     }
+    
+    public WorkInstructionListResponseDTO getWorkInstructionList(WorkInstructionListRequestDTO req){
+       WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList);
+       response.setSpecInstructionList(instructionList);
+       return response;
+   }
 }

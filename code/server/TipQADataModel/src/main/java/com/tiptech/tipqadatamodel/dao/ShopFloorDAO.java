@@ -1071,5 +1071,25 @@ public class ShopFloorDAO extends BaseDAO {
         
     }
     
- 
+    public List<SnSpecInstructions> getWorkinstructionList (String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub,List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnSpecInstructions.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        if(!StringHelper.isNullorEmpty(partNumber)){
+            cr.add(Restrictions.eq("partNumber", partNumber));
+        }
+        if(!StringHelper.isNullorEmpty(partRevision)){
+            cr.add(Restrictions.eq("partRevision", partRevision));
+        }
+        if(!StringHelper.isNullorEmpty(workOrder)){
+            cr.add(Restrictions.eq("workOrder", workOrder));
+        }
+        cr.add(Restrictions.eq("stepOrder", stepOrder));
+        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        List<SnSpecInstructions> RouteCodeList = cr.list();   
+        return RouteCodeList;
+    }
+
 }
