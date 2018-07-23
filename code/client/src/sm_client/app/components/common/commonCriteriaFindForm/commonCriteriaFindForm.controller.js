@@ -4,7 +4,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
-
+var multiSelect = false;
 //Currently supported module types (IP) From web release II
 
 class CommonCriteriaFindFormController{
@@ -15,6 +15,7 @@ class CommonCriteriaFindFormController{
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.addedColumns = false;
+        this.allowMultipleSelect = false;
         this.initialize();
     }
     
@@ -67,11 +68,20 @@ class CommonCriteriaFindFormController{
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
         }
+        gridConfig['selection']= {
+            allowSelectAll: false,
+            showCheckBoxesMode: 'none'
+        }
         gridConfig['height'] = 320
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.commonCriteriaListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else{
+                getGridInstance( this.commonCriteriaListGridContainer ).option( 'selection.mode', 'single' );
+            }
             var dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -125,7 +135,9 @@ class CommonCriteriaFindFormController{
     }
 
     commonCriteriaGridClickOK(){
-        parentScope.commonCriteriaFindFormGridClickOK(this.commonCriteriaRowData);;
+        let dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
+        let selectedCriterias = dataGrid.getSelectedRowsData();
+        parentScope.commonCriteriaFindFormGridClickOK(selectedCriterias);
     }
 
     commonCriteriaGridClickCancel(){
@@ -138,10 +150,20 @@ class CommonCriteriaFindFormController{
     }
 }
 
-export function openCommonCriteriaFindForm(pageScope, type){
+export function openCommonCriteriaFindForm(pageScope, type, selectionModeMultiple){
     angular.element('#commonCriteriaQueryTab').trigger('click');
     if(type == "IP"){
         angular.element('#ipCriteria').show();
+    }
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        }
+        else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
     }
     
     parentScope = pageScope;

@@ -8,12 +8,15 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import sfeWorkInstructionSpecificInstructionsService from './sfeWorkInstructionSpecificInstructions.svc';
+import sfeWorkInstructionSpecificInstructionsList from './sfeWorkInstructionSpecificInstructionsList/sfeWorkInstructionSpecificInstructionsList';
+import sfeWorkInstructionSpecificInstructionsData from './sfeWorkInstructionSpecificInstructionsData/sfeWorkInstructionSpecificInstructionsData';
 
 import 'angular-ui-sortable';
 
 let sfeWorkInstructionSpecificInstructions = angular.module('sfeworkinstructionspecificinstructions', [
     'ui.router',
     'ui.bootstrap',
+    sfeWorkInstructionSpecificInstructionsList.name, sfeWorkInstructionSpecificInstructionsData.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

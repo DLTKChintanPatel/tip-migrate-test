@@ -1,6 +1,6 @@
 'use strict';
-import 'DevExpress/css/dx.common.css!';
-import '../../../styles/devExTheme.css!';
+// import 'DevExpress/css/dx.common.css!';
+// import '../../../styles/devExTheme.css!';
 
 import template from './grid.html!text';
 import controller from './grid.controller';

@@ -3034,15 +3034,19 @@ class DataService {
     }
 
     getOperationToCommonCriteriaList ( params ) {
-        return this.doPut( '/getOperationToCommonCriteriaList', params );
+        return this.doPut( 'getOperationToCommonCriteriaList', params );
     }
 
     saveOrUpdateOperationToCommonCriteria ( params ) {
-        return this.doPut( '/createOrUpdateOperationToCommonCriteria', params );
+        return this.doPut( 'createOrUpdateOperationToCommonCriteria', params );
+    }
+    
+    deleteOperationToCommonCriteria( params ){
+        return this.doPut( 'deleteOperationToCommonCriteria', params );
     }
 
-    deleteOperationToCommonCriteria ( params ) {
-        return this.doPut( 'deleteOperationToCommonCriteria', params );
+    saveMultipleOperationToCommonCriteria( params ){
+        return this.doPut( 'insertMultipleOperationToCommonCriteria', params);
     }
 
     // First Article Inspection
@@ -3103,6 +3107,14 @@ class DataService {
 
     getWoSerialNumbers ( params ) {
         return this.doPut( 'wo/getWoSerialNumbers', params );
+    }
+
+    getRoutingStepRelation( params ){
+        return this.doPut('getRoutingStepRelation',params);
+    }
+
+    getWorkInstructionList( params ){
+        return this.doPut('getWorkInstructionList', params );
     }
 
     static factory ( $q, $http, restService ) {
