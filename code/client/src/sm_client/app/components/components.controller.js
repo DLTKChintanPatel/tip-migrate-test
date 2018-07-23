@@ -46,63 +46,60 @@ class ComponentController {
         } );
 
         /**
-         * Following function handles the DX-Check-Box events 
+         * Following function handles the DX-Check-Box events
          * and toggles to the appropriate value/state.
-         * 
+         *
          * @param {*} e - value changed event
          */
-        $scope.checkBoxToggled = function (e) {
-            $log.info(e);
-            if(e.value == undefined) {
-                /** 
+        $scope.checkBoxToggled = function ( e ) {
+            $log.info( e );
+            if ( e.value == undefined ) {
+                /**
                  * Return - in this case, else we get into a loop
                  *  and go out of stack.
                  */
                 return;
             }
-            if (e.previousValue) {
+            if ( e.previousValue ) {
                 /** Handles the case when the previous value is true */
-                $("#" + e.element.context.id).dxCheckBox({
-                    value: false
-                });
-
+                $( "#" + e.element.context.id ).dxCheckBox( {
+                    "value": false
+                } );
             } else {
-                if (e.previousValue === false) {
+                if ( e.previousValue === false ) {
                     /** Handles the case when the previous value is defined and is false */
-                   $("#" + e.element.context.id).dxCheckBox({
-                        value: undefined
-                    });
+                    $( "#" + e.element.context.id ).dxCheckBox( {
+                        "value": undefined
+                    } );
                 } else {
                     /** Handles the case when the previous value is undefined */
-                    $("#" + e.element.context.id).dxCheckBox({
-                        value: true
-                    });
+                    $( "#" + e.element.context.id ).dxCheckBox( {
+                        "value": true
+                    } );
                 }
             }
-
         };
 
-        $scope.queryCheckBoxToggled = function (e) {
-            $log.info(e);
-            if(e.value == undefined) {
-                /** 
+        $scope.queryCheckBoxToggled = function ( e ) {
+            $log.info( e );
+            if ( e.value == undefined ) {
+                /**
                  * Return - in this case, else we get into a loop
                  *  and go out of stack.
                  */
                 return;
             }
-            if (e.previousValue) {
+            if ( e.previousValue ) {
                 /** Handles the case when the previous value is true */
                 $( "#" + e.element.context.id ).dxCheckBox( {
                     "value": 'F'
-                });
-
+                } );
             } else {
-                if (e.previousValue === 'F') {
+                if ( e.previousValue === 'F' ) {
                     /** Handles the case when the previous value is defined and is false */
-                   $( "#" + e.element.context.id ).dxCheckBox( {
+                    $( "#" + e.element.context.id ).dxCheckBox( {
                         "value": undefined
-                    });
+                    } );
                 } else {
                     /** Handles the case when the previous value is undefined */
                     $( "#" + e.element.context.id ).dxCheckBox( {
@@ -110,7 +107,6 @@ class ComponentController {
                     } );
                 }
             }
-
         };
 
         //Grids doesn't show up properly in audit trail modal. To display it properly, we need to refresh the grid on panel collapse
@@ -1193,6 +1189,16 @@ class ComponentController {
     regexFromCommaList ( str ) {
         let reg = new RegExp( str.replace( /,/g, '|' ) );
         return reg;
+    }
+
+    getVariMessage ( message ) {
+        let warning;
+        if ( this.vari[0][message] ) {
+            warning = this.vari[0][message];
+        } else {
+            warning = message;
+        }
+        return warning;
     }
 }
 //ComponentController.controller.$inject = [$timeout];

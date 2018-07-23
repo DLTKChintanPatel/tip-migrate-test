@@ -6,7 +6,7 @@ import { gridAddRow, gridGetSelectedRowKeys , getGridInstance, gridGetRowIndexBy
 
 
 class SmStatusUpdateController extends SupplierMasterController {
-    constructor(smStatusUpdateService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smStatusUpdateService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super('smStatusUpdate', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         
         this.fromState = $stateParams.fromState;
@@ -16,6 +16,8 @@ class SmStatusUpdateController extends SupplierMasterController {
         this.smSupplierStatusGridGenericName = this.enums.SUPPLIER_STATUS_GRID_GENERIC_NAME;
         this.statusCodes = [];
         this.smSupplierStatusGridData = []
+        this.$scope = $scope;
+        this.$compile = $compile;
         if (this.vari) {
             this.smSupplierStatusGridConfig = this.getListGridConfig(this.vari);
         } else {
@@ -75,7 +77,7 @@ class SmStatusUpdateController extends SupplierMasterController {
     getListGridConfig(){
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
             mode: 'cell'
@@ -286,6 +288,15 @@ class SmStatusUpdateController extends SupplierMasterController {
         // return this.warningMessage? false : true;
     }
 
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.smSupplierStatusGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }      
 }
 
 export default SmStatusUpdateController;

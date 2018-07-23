@@ -34,12 +34,12 @@
                 <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled="sfeTcDetailFrom.$pristine" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
+                <!--<button class="btn btn-default btn-sm" ng-disabled="sfeTcDetailFrom.$pristine" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
                 <button class="btn btn-default btn-sm" ng-disabled="!sfeTcDetailFrom.$pristine"  ng-click="vm.clickCancel(sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-remove"></span>
-                </button>
+                </button> -->
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
@@ -510,9 +510,9 @@
                                         <label class="wrap-lablel ng-binding" style="width:95px">Upper Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
-                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.upperLevelComments" readonly="">
+                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.upperLevelAuditComments" ng-change="vm.updateUpperLevelAuditCommentsText()" readonly="">
                                     </textarea>
-                                    <attachmentbar class="dropdown ng-isolate-scope" settings="" save-parent="">
+                                    <attachmentbar class="dropdown ng-isolate-scope" settings="vm.upperLevelAuditAttachSettings" save-parent="">
                                     </attachmentbar>
                                 </div>
                             </div>
@@ -536,8 +536,8 @@
                                         <label class="wrap-lablel ng-binding" style="width:95px">Lower Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
-                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.lowerLevelComments" readonly=""></textarea>
-                                    <attachmentbar class="dropdown ng-isolate-scope" settings="" save-parent="">
+                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.lowerLevelAuditComments" ng-change="vm.updateLowerLevelAuditCommentsText()"readonly=""></textarea>
+                                    <attachmentbar class="dropdown ng-isolate-scope" settings="vm.lowerLevelAuditAttachSettings" save-parent="">
                                     </attachmentbar>
                                 </div>
                             </div>

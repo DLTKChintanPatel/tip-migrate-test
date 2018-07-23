@@ -27,7 +27,7 @@ class CapabilityCodeService
         return this.dataService.reactivateCapability(request).then(result => result.data);
     }
 
-    getCapabilityCodeGridColumns(lang) {
+    getCapabilityCodeGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 allowEditing: false,
@@ -56,7 +56,13 @@ class CapabilityCodeService
                 allowEditing: false,
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.revisedBy) {
+                        container.append(`${options.data.revisedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
         ];
         return columns;

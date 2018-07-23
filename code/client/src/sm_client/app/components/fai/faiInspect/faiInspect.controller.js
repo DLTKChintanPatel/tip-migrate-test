@@ -662,7 +662,7 @@ class FaiInspectController extends FaiController {
 
     saveFaiScopeAttachments ( attachmentGrp ) {
         $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
-        this.domain.currentRecord.faiScopeAttachmentGrp = attachmentGrp;
+        this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
         this.valChanged();
     }

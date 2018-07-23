@@ -1,0 +1,12 @@
+<div class="form-horizontal white-bk">
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
+            <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="20" ng-model="vm.workOrderNotes.text" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <attachmentbar settings="vm.workOrderAttachSettings"  save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
+        </div>
+    </div>
+</div>

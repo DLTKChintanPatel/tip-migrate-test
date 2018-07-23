@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class CapabilityCodeController extends CodeMaintenanceController {
-    constructor(capabilityCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(capabilityCodeService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
         super('capabilityCode', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
         super.activate();
         this.gridContainer = 'gridContainer';
@@ -13,6 +13,8 @@ class CapabilityCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.gridInstance = null;
         this.gridConfig = this.getGridConfig();
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         this.insertRowData = null; //saves row data for reactivate.
 
@@ -38,7 +40,7 @@ class CapabilityCodeController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.getCapabilityCodeGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.capabilityCodeService.getCapabilityCodeGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -245,57 +247,15 @@ class CapabilityCodeController extends CodeMaintenanceController {
         getGridInstance(this.gridContainer).refresh();
     }
     
-    drilldownARevisedBy(index) {
+    drilldownRevisedBy(index) {
         let datagrid = getGridInstance(this.gridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
-
-    getCapabilityCodeGridColumns(lang) {
-        let columns = [
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'statusCode',
-                caption: lang.CAPABILITY_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'statusDesc',
-                caption: lang.DESCRIPTION
-            }, 
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED
-            },
-            {
-                allowEditing: false,
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.checkedOutBy) {
-                        container.append(`${options.data.checkedOutBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            },
-        ];
-        return columns;
-    }
-
 }
 
 export default CapabilityCodeController;

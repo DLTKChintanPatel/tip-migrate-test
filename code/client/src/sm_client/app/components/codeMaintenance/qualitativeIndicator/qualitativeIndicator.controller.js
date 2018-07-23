@@ -250,6 +250,16 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         $log.info('reactivate cancelled');
         getGridInstance(this.gridContainer).refresh();
     }
+
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default QualitativeIndicatorController;

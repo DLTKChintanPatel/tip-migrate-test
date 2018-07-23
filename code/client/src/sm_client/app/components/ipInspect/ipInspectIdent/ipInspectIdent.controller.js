@@ -45,7 +45,7 @@ class IpInspectIdentController extends IpInspectController {
 
         $scope.$on( 'IP_RECORD_CHANGED', function () {
             self.unlockIP( false );
-            self.getInspectionData();
+            self.getData();
         } );
 
         $scope.$on( 'IP_RECORD_SAVE', function () {
@@ -64,10 +64,10 @@ class IpInspectIdentController extends IpInspectController {
     activate () {
         super.activate();
         this.initUISortingOptions();
-        this.getInspectionData();
+        this.getData();
     }
 
-    cleanup ( eventType ) {
+    cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -76,6 +76,17 @@ class IpInspectIdentController extends IpInspectController {
                 doLogout = false;
                 break;
             case "stateChange":
+                if ( event ) {
+                    //Need to show warning when user wants to navigate to different screen without saving
+                    if ( this.domain.getFlagChange() ) {
+                        this.goingToStateWithoutSaving = super.getGoingToState();
+                        event.preventDefault();
+                        doLogout = false;
+                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        angular.element( '#warnOnUnSavedData' ).modal( 'show' );
+                        break;
+                    }
+                }
                 super.cleanup();
                 let goingTo = super.getGoingToState();
                 $log.info( "goingtostate=", goingTo );
@@ -103,33 +114,24 @@ class IpInspectIdentController extends IpInspectController {
         return doLogout;
     }
 
+    changeState () {
+        this.domain.setFlagChange( false );
+        angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
+        if ( this.goingToStateWithoutSaving ) {
+            this.$state.go( this.goingToStateWithoutSaving, {} );
+        }
+    }
+
     typeCodeShift () {
         this.setConditionalAttributes( 'domain.inspectDetails.ipRec' );
     }
 
-    getInspectionData () {
+    getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
-            let params = {
-                "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
-                "lockRecord": this.canEditIP()
-            };
             var self = this;
-            this.ipIdentService.getIPInspectDTO( params ).then( data => {
-                $log.info( "getInspectionData: ", data );
-                //
-                if ( data.message ) {
-                    if ( self.vari[0][data.message] ) {
-                        self.warningMessage = vari[0][data.message];
-                    } else {
-                        self.warningMessage = data.message;
-                    }
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else {
-                    self.domain.inspectDetails = data; // TODO
-                    self.domain.origDetails = angular.copy( self.domain.inspectDetails );
-                    self.modified = false;
-                    self.loadUILayout( self );
-                }
+            this.getInspectionData().then( data => {
+                $log.info( "getData: ", data );
+                self.loadUILayout( self );
             } );
         } else {
             this.loadUILayout( this );
@@ -644,29 +646,33 @@ class IpInspectIdentController extends IpInspectController {
                 "ngChangeEventName": "valChanged"
             },
             {
-                "id":                "startedBy",
-                "elementType":       "input",
-                "displayLabelID":    "STARTED_BY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
-                "bindValue":         "startedBy",
-                "ngChangeEventName": "valChanged"
+                "id":                      "startedBy",
+                "elementType":             "input",
+                "displayLabelID":          "STARTED_BY",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "startedBy",
+                "ngChangeEventName":       "valChanged",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownStartedBy"
             },
             {
-                "id":                "workSupervisor",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "WORK_SUPERVISOR",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "domain.inspectDetails.ipRec",
-                "bindValue":         "workSupervisor",
-                "ngClickEventName":  "findSuper",
-                "ngChangeEventName": "valChanged"
+                "id":                      "workSupervisor",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "WORK_SUPERVISOR",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "domain.inspectDetails.ipRec",
+                "bindValue":               "workSupervisor",
+                "ngClickEventName":        "findSuper",
+                "ngChangeEventName":       "valChanged",
+                "isDrilldown":             true,
+                "drilldownClickEventName": "drilldownWorkSupervisor"
             },
             {
                 "id":                "mfgProcessRef",
@@ -721,8 +727,12 @@ class IpInspectIdentController extends IpInspectController {
         this.viewlooker = this.criticalView;
     }
 
-    dataModified () {
-        this.modified = true;
+    drilldownStartedBy () {
+        this.viewInfoDrilldown( this.domain.inspectDetails.ipRec.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+    }
+
+    drilldownWorkSupervisor () {
+        this.viewInfoDrilldown( this.domain.inspectDetails.ipRec.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     enableDisableShowHideFields ( self ) {
@@ -1118,17 +1128,6 @@ class IpInspectIdentController extends IpInspectController {
     customerFindFormGridClickOK ( rowData ) {
         angular.element( '#customerQuery' ).modal( 'show' );
         this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
-    }
-
-    unlockIP ( cleanup ) {
-        if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
-            let params = {
-                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
-                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
-            };
-            $log.info( 'params: ' + params );
-            this.dataService.unlockIP( params, cleanup );
-        }
     }
 
     saveIpIdent () {

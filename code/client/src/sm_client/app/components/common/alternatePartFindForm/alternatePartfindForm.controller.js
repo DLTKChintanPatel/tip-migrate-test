@@ -112,15 +112,15 @@ class AlternatePartFindFormController{
         return gridConfig;
     }
 
-    // drilldownRevisedBy(index) {
-    //     let datagrid = getGridInstance(this.alternatePartListGridContainer);
-    //     let key = datagrid.getKeyByRowIndex(index);
-    //     if (key) {
-    //         datagrid.byKey(key).then(data => {
-    //             this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    //         });
-    //     }
-    // }
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.alternatePartListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 
     getAlternatePartListGridColumns(lang){
         this.columns = [
@@ -178,12 +178,12 @@ class AlternatePartFindFormController{
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
-                // cellTemplate: (container, options) => {
-                //     if(options.data.whoModified) {
-                //         container.append(`${options.data.whoModified} `);
-                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                //     }
-                // }
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                    }
+                }
             },
             {
                 alignment: 'center',

@@ -931,7 +931,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
         this.gridConfigForProcessCodeList['selection'] = { mode: "multiple" }
-        this.gridConfigForProcessCodeList['columns'] = this.getProcessCodeListGridColumns(vari[0]);
+        this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns(vari[0], this.$scope, this.$compile);
         this.gridConfigForProcessCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForProcessCodeList, this.processCodeListGenericName);
         this.gridConfigForProcessCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.gridConfigList, this.vari[0]);
     }
@@ -941,7 +941,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.commodityCodeListGenericName = this.enums.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
         this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig();
         this.gridConfigForCommodityCodeList['selection'] = { mode: "multiple" }
-        this.gridConfigForCommodityCodeList['columns'] = this.getCommodityCodeListGridColumns(vari[0]);
+        this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns(vari[0], this.$scope, this.$compile);
         this.gridConfigForCommodityCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName);
         this.gridConfigForCommodityCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.gridConfigList, this.vari[0]);
     }
@@ -951,7 +951,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.partGroupListGenericName = this.enums.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
         this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig();
         this.gridConfigForPartGroupList['selection'] = { mode: "multiple" }
-        this.gridConfigForPartGroupList['columns'] = this.getPartGroupListGridColumns(vari[0]);
+        this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns(vari[0], this.$scope, this.$compile);
         this.gridConfigForPartGroupList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartGroupList, this.partGroupListGenericName);
         this.gridConfigForPartGroupList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.gridConfigList, this.vari[0]);
     }
@@ -961,7 +961,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.partNumberListGenericName = this.enums.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
         this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig();
         this.gridConfigForPartNumberList['selection'] = { mode: "multiple" }
-        this.gridConfigForPartNumberList['columns'] = this.getPartNumberListGridColumns(vari[0]);
+        this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(vari[0], this.$scope, this.$compile);
         this.gridConfigForPartNumberList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartNumberList, this.partNumberListGenericName);
         this.gridConfigForPartNumberList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.gridConfigList, this.vari[0]);
     }
@@ -2088,154 +2088,6 @@ class AuditIdentificationController extends AuditProcessController {
                 this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
-    }
-
-    getProcessCodeListGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'processCode',
-                caption: lang.PROCESS_CODE
-            }, {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.PROCESS_CODE_DESCRIPTION
-            }, {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownProcessCodeRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            }, {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED
-            }, {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }, {                    
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
-            }
-        ];
-        return columns;
-    }
-
-    getCommodityCodeListGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.COMMODITY_CODE 
-            }, {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.COMMODITY_CODE_DESCRIPTION
-            }, {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCommodityCodeRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            }, {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED
-            }, {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }, {                    
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
-            }
-        ];
-        return columns;
-    }
-
-    getPartGroupListGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP 
-            }, {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.PART_GROUP_DESCRIPTION 
-            }, {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartGroupRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            }, {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED
-            }, {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }, {                    
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
-            }
-        ];
-        return columns;
-    }
-
-    getPartNumberListGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER 
-            }, {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.PART_NUMBER_DESCRIPTION 
-            }, {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartNumberRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                    }
-                }
-            }, {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED
-            }, {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            }, {                    
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT
-            }
-        ];
-        return columns;
     }
 }
 

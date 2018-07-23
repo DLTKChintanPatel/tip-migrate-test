@@ -55,6 +55,154 @@ class AuditIdentificationService
         return this.dataService.auditInitiate(request).then(result => result.data);
     }
 
+    getProcessCodeListGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'processCode',
+                caption: lang.PROCESS_CODE
+            }, {
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang.PROCESS_CODE_DESCRIPTION
+            }, {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownProcessCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            }, {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            }, {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, {                    
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    getCommodityCodeListGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'commRefNum',
+                caption: lang.COMMODITY_CODE 
+            }, {
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang.COMMODITY_CODE_DESCRIPTION
+            }, {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCommodityCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            }, {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            }, {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, {                    
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    getPartGroupListGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'partGroup',
+                caption: lang.PART_GROUP 
+            }, {
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang.PART_GROUP_DESCRIPTION 
+            }, {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartGroupRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            }, {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            }, {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, {                    
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
+    getPartNumberListGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER 
+            }, {
+                alignment: 'center',
+                dataField: 'description',
+                caption: lang.PART_NUMBER_DESCRIPTION 
+            }, {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartNumberRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
+            }, {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            }, {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            }, {                    
+                alignment: 'center',
+                dataField: 'origBusinessUnit',
+                caption: lang.ORIGINATING_BUSINESS_UNIT
+            }
+        ];
+        return columns;
+    }
+
     static factory (dataService) {
         return new AuditIdentificationService(dataService);
     }

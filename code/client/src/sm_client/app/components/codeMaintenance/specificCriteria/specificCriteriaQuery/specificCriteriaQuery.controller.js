@@ -108,8 +108,11 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
                 angular.element("#specCriteriaQueryWarningModal").modal("show")
             }
             else{
+                this.specificcriteriadomain.clear();
                 this.specificcriteriadomain.criteriaGridData = data.ipCriteriaList;
                 this.specificcriteriadomain.newQueryExecuted = true
+                this.specificcriteriadomain.modifiedCritRecord = null;
+                // this.specificcriteriadomain.clear();
                 this.$state.go( 'app.specificcriteria.specificcriterialist' );
             }
         })

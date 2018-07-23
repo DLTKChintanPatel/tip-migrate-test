@@ -31,7 +31,7 @@
                             <div class="col-sm-3">
                                 <label >{{vm.lang.LOGIN_ID}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-9 input-group add-on">
                                 <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.loginId" />
                             </div>
                         </div> 
@@ -39,7 +39,7 @@
                             <div class="col-sm-3">
                                 <label >{{vm.lang.FIRST_NAME}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-9 input-group add-on">
                                 <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.firstName" />
                             </div>
                         </div>
@@ -47,7 +47,7 @@
                             <div class="col-sm-3">
                                 <label >{{vm.lang.LAST_NAME}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-9 input-group add-on">
                                 <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.lastName" />
                             </div>
                         </div>
@@ -55,7 +55,7 @@
                             <div class="col-sm-3">
                                 <label >{{vm.lang.INSPECTION_STAMP}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-9 input-group add-on">
                                 <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.inspectionStamp" />
                             </div>
                         </div>
@@ -63,7 +63,7 @@
                             <div class="col-sm-3">
                                 <label >{{vm.lang.COUNTRY_CODE}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-9 input-group add-on">
                                 <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.countryCode" />
                             </div>
                         </div>
@@ -71,15 +71,19 @@
                             <div class="col-sm-3">
                                 <label >{{vm.lang.SUPERVISOR}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-9 input-group add-on">
                                 <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.supervisor" />
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownSupervisor()">
+                                    <i class="glyphicon glyphicon-info-sign" />
+                                </span>
                             </div>
                         </div>
+                    </div>
                         <div class="row">
                             <div class="col-sm-3">
                                 <label >{{vm.lang.SECURITY_GROUP}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-9 input-group add-on">
                                 <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.securityGroup" />
                             </div>
                         </div>                        
@@ -102,4 +106,4 @@
         </div>
     </div>
     
-    
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

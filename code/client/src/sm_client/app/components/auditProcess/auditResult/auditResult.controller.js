@@ -192,7 +192,7 @@ class AuditResultController extends AuditProcessController {
     setGridConfigForCriteriaGrid(){
         let self1 = this
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-        this.gridConfig['columns'] = this.getAuditResultGridColumns(this.vari[0]);
+        this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile);
         this.gridConfig['editing'] = {
             mode: 'cell'
         }
@@ -329,7 +329,7 @@ class AuditResultController extends AuditProcessController {
         this.auditToCaListGridContainer = this.enums.AUDIT_TO_CA_LIST_GRID_CONTAINER;
         this.auditToCaListGeneraicName = this.enums.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
         this.gridConfigForAuditToCaList = new GridController().getGridDefaultConfig();
-        this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0]);
+        this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0], this.$scope, this.$compile);
         this.gridConfigForAuditToCaList['stateStoring'] = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
         this.gridConfigForAuditToCaList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
         this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList
@@ -1336,7 +1336,7 @@ class AuditResultController extends AuditProcessController {
     getGeneratingCaSelectListGrid() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['selection'] = { mode: "multiple" }
-        gridConfig['columns'] = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -1407,7 +1407,7 @@ class AuditResultController extends AuditProcessController {
 
     getCaTypeListGrid() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
@@ -1696,248 +1696,14 @@ class AuditResultController extends AuditProcessController {
         openZoomMemoForm(this);
     }
 
-    // drilldownRevisedBy(index) {
-    //     let datagrid = getGridInstance(this.gridContainer);
-    //     let key = datagrid.getKeyByRowIndex(index);
-    //     if (key) {
-    //         datagrid.byKey(key).then(data => {
-    //             this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    //         });
-    //     }
-    // }
-
-    getAuditResultGridColumns(lang) {
-        let columns = [
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.critCode',
-                caption: lang.CRITERIA_CODE,
-                width: "10%"
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: lang.DESCRIPTION,
-                width: "40%"
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'minScore',
-                caption: lang.MINIMUM,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'maxScore',
-                caption: lang.MAXIMUM,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'weight',
-                caption: lang.WEIGHT,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'Score',
-                caption: lang.SCORE,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'Weighted Score',
-                caption: lang.WEIGHTED_SCORE,
-                visible: false
-            },
-            {
-                alignment: 'center',
-                dataField: 'amResult.pfCode',
-                caption: lang.PASS_OR_FAIL,
-                cellTemplate: function (container, options) {
-                    container.addClass('tip-blue-background');
-                    container[0].innerText = options.data.amResult.pfCode ? options.data.amResult.pfCode : "";
-                },
-                width: '10%'
-            },
-            {
-                alignment: 'center',
-                dataField: 'amResult.caRequired',
-                caption: lang.CA_REQUIRED,
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true) ? true : false;
-                    return cellvalue;
-                },
-                setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F');
-                    this.defaultSetCellValue(rowData, newValue);
-                },
-                width: '10%'
-            },
-            {
-                alignment: 'center',
-                dataField: 'amResult.operationStatus',
-                caption: lang.CRITERIA_STATUS,
-                width: '10%'
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.caNumber',
-                caption: lang.CA_NUMBER,
-                width: '20%'
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.skillLevel',
-                caption: lang.SKILL_LEVEL,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.critRev',
-                caption: lang.CRITERIA_REV,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.critType',
-                caption: lang.CRITERIA_TYPE,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.revision',
-                caption: lang.REVISION,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.whoModified',
-                caption: lang.REVISED_BY,
-                visible: false,
-                // cellTemplate: (container, options) => {
-                //     if(options.data.amResult.whoModified) {
-                //         container.append(`${options.data.amResult.whoModified} `);
-                //         container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
-                //     }
-                // }
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.revisionDate',
-                caption: lang.DATE_REVISED,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'amResult.origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'processCode',
-                caption: lang.PROCESS_CODE,
-                visible: false
-            },
-            {
-                allowEditing: false,
-                cssClass: 'readonly',
-                alignment: 'center',
-                dataField: 'rowOrder',
-                caption: lang.ROW_ORDER,
-                visible: false
-            },
-        ];
-        return columns;
-    }
-
-    getGeneratingCaSelectGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'amResult.critCode',
-                caption: lang.CRITERIA_CODE
-            },
-            {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: lang.DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'amResult.critRev',
-                caption: lang.CRITERIA_REVISION
-            }
-        ];
-        return columns;
-    }
-
-    getCaTypeListGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'type',
-                caption: lang.CA_TYPE
-            },
-            {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.CA_TYPE_DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'typeStyle',
-                caption: lang.TYPE_STYLE
-            },
-            {
-                alignment: 'center',
-                dataField: 'caTypeClass',
-                caption: lang.TYPE_CLASSIFICATION
-            }
-        ];
-        return columns;
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.amResult.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

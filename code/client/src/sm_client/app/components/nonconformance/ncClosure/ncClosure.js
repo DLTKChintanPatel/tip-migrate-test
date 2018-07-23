@@ -7,11 +7,12 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import ncClosureService from './ncClosure.svc';
 import ncClosureComponent from './ncClosure.component';
 
 let ncClosure = angular.module('ncclosure', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'zoommemoform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

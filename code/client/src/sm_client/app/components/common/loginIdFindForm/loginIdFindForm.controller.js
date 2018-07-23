@@ -2,16 +2,22 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import Enums from '../../common/enums';
+
 var parentScope = {};
 
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class LoginIdFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+	constructor($stateParams, $state, $q, $scope, $compile, dataService){
         this.name = 'loginIdFindForm';
         this.dataService = dataService
         this.scope = $scope;
         this.loginIdListGridContainer = 'loginIdListGridContainer'
+        this.enums = new Enums();
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -62,7 +68,7 @@ class LoginIdFindFormController{
 
     getLoginIdListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -87,12 +93,18 @@ class LoginIdFindFormController{
         return gridConfig; 
     }
 
-    getLoginIdListGridColumns(lang){
+    getLoginIdListGridColumns(lang, $scope, $compile){
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'loginId',
-                caption: 'Login Id'
+                caption: 'Login Id',
+                cellTemplate: (container, options) => {
+                    if(options.data.loginId) {
+                        container.append(`${options.data.loginId} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }, 
             {
                 alignment: 'center',
@@ -127,12 +139,24 @@ class LoginIdFindFormController{
             {
                 alignment: 'center',
                 dataField: 'partBuyer',
-                caption: 'Buyer'
+                caption: 'Buyer',
+                cellTemplate: (container, options) => {
+                    if(options.data.partBuyer) {
+                        container.append(`${options.data.partBuyer} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
                 dataField: 'partPlanner',
-                caption: 'Planner'
+                caption: 'Planner',
+                cellTemplate: (container, options) => {
+                    if(options.data.partPlanner) {
+                        container.append(`${options.data.partPlanner} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -160,6 +184,52 @@ class LoginIdFindFormController{
         this.loginIdRowData = {}
     }
 
+    drilldownLoginId(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.loginId, this.vari[0].LOGIN_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownBuyer(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+            });
+        }
+    }
+    
+    drilldownPlanner(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+            });
+        }
+    }
+
+    drilldownSupervisor() {
+        this.viewInfoDrilldown(this.findForm.supervisor, this.vari[0].SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        if ( !this.isNullOrEmpty( value ) && type != null ) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown( this, caption, params );
+        }
+    }
 
 }
 
