@@ -17,6 +17,7 @@ import auditSchedulingQuery from './auditSchedulingQuery/auditSchedulingQuery';
 // // import tcDetailConfiguration from './tcDetailConfiguration/tcDetailConfiguration';
 // import auditResult from './auditResult/auditResult';
 import auditProcessDomain from './auditProcess.domain';
+import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import 'angular-ui-sortable';
 
 let auditProcess = angular.module('app.auditprocess', [
@@ -27,8 +28,8 @@ let auditProcess = angular.module('app.auditprocess', [
     auditIdentification.name,
     auditResult.name,
     offlineAudit.name,
-    'auditSchedulingQuery'
-
+    'auditSchedulingQuery',
+    'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

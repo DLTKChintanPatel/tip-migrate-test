@@ -16,10 +16,11 @@ import gridView from './gridView/gridView';
 import poLine from './poLine/poLine';
 import queryBuild from './queryBuild/queryBuild';
 import receipts from './receipts/receipts';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let purchasingDetail = angular.module('purchasingdetail', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent', 
+    'ui.sortable','adminuidrawer','tipqauicomponent', 'infodrilldownform',
     gridView.name,
     poLine.name,
     receipts.name,

@@ -644,6 +644,14 @@ class CorrectiveActionController extends ComponentController {
         params.businessUnit = this.userData.businessUnit;
         return params;
     }
+
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.caWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+    }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+    }
 }
 
 export default CorrectiveActionController;

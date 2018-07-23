@@ -49,6 +49,12 @@ class SupplierRecoveryService {
                 alignment: 'center',
                 dataField: 'enteredBy',
                 caption: lang.ENTERED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.enteredBy) {
+                        container.append(`${options.data.enteredBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownEnteredBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -98,7 +104,13 @@ class SupplierRecoveryService {
             {
                 alignment: 'center',
                 dataField: 'processedBy',
-                caption: lang.PROCESSED_BY
+                caption: lang.PROCESSED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.processedBy) {
+                        container.append(`${options.data.processedBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownProcessedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',

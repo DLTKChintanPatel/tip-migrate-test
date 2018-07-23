@@ -41,7 +41,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 operation : this.domain.currentSelectedOperationRecord.operationCode,
                 businessUnit : this.userData.businessUnit,
             }
-            this.operationToCommonCriteriaService.getOperationToCommonCriteria(params).then(data =>{
+            this.operationToCommonCriteriaService.getOperationToCommonCriteriaList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message;
                     angular.element("warningModal").modal("show");
@@ -120,46 +120,50 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig['onInitNewRow'] = (e) =>{
             $log.info('onInitNewRow', e);
             e.component.columnOption("criteriaCode", "allowEditing", true);
+            //e.component.columnOption("statusCode", "cssClass", '');
         }
         gridConfig['onCellPrepared'] = (e) =>{
             if (e.rowType != "data" || !e.row.isEditing){
                 return;
             }
             if (e.column.dataField === 'criteriaCode' && !e.row.inserted){
-                e.element.find('input').prop('readonly', true);
+                e.component.columnOption("StatusCode", "cssClass", 'readonly');
             }
-            
         }
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             e.data.criteriaCode = e.data.criteriaCode.toUpperCase();
             //put in code to pull information for criteriaCode
-            if(!e.data.description){
-                e.data.description = "yum";
-            }
+
+            let defer = $.Deferred();
+            this.insertRow(e.data, defer, e);
+            e.cancel = defer.promise();
+        }
+        gridConfig['onRowInserted'] = (e) => {
+            e.component.columnOption("criteriaCode", "allowEditing", false);
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
-            if(e.data.businessUnit == this.userData.businessUnit){
+            if(e.data.businessUnit != this.userData.businessUnit){
                 e.cancel = true;
                 alert('cannot delete');
             }else{
-                this.deleteRow();
+                let defer = $.Deferred();
+                this.deleteRow(e.data, defer);
+                e.cancel = defer.promise();
             }
         }
         return gridConfig;
     }
     saveRow(row){
         let params = {
-            operation : this.domain.currentSelectedOperationRecord.operationCode,
+            operationCode : this.domain.currentSelectedOperationRecord.operationCode,
             criteriaCode : row.criteriaCode,
-            description : row.description,
             displayOrder : row.displayOrder ? row.displayOrder : null,
-            originatingBusinessUnit : row.originalBusinessUnit,
             businessUnit : row.businessUnit,
             RevisedBy : this.userData.businessUnit
         }
-        this.dataService.saveOpToCriteriaRelation(params).then(data =>{
+        this.dataService.saveOrUpdateOperationToCommonCriteria(params).then(data =>{
             $log.info('Received: ', data);
             if(data.message) {
                 this.warningMessage = data.message;
@@ -170,17 +174,70 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         });
         alert('saving row');
     }
-    insertRow(row, defer, e){
 
+    insertRow(row, defer, e){
+        let params = {
+            operationCode : this.domain.currentSelectedOperationRecord.operationCode,
+            criteriaCode : row.criteriaCode.toUpperCase(),
+            displayOrder : row.displayOrder ? row.displayOrder : null,
+            businessUnit : this.userData.businessUnit,
+            loginId : this.userData.loginId,
+            isNew: true
+        }
+        this.dataService.saveOrUpdateOperationToCommonCriteria(params).then(data =>{
+            $log.info('inserting row: ', data);
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                defer.reject(this.warningMessage);
+            }else{
+                let params2 = {
+                    operationCode: this.domain.currentSelectedOperationRecord.operationCode,
+                    criteriaCode: row.criteriaCode.toUpperCase(),
+                    businessUnit: this.userData.businessUnit
+                }
+                defer.resolve();
+                this.dataService.getOperationToCommonCriteria(params2).then(data =>{
+                    $log.info('getting full row data');
+                    let element = this.operationToCommonCriteriaGridData.find( function(item){
+                        return item.criteriaCode == data.data.criteriaCode; 
+                    });
+                     
+                    element.criteriaCode = data.data.criteriaCode;
+                    element.description = data.data.description;
+                    element.critCodeOrder = data.data.critCodeOrder;
+                    element.revisedBy = data.data.revisedBy;
+                    element.dateRevised = data.data.dateRevised;
+                    element.originatingBusinessUnit = data.data.originatingBusinessUnit;
+                    element.businessUnit = data.data.businessUnit;
+
+                    getGridInstance(this.operationToCommonCriteriaGridContainer).refresh();
+                });
+            }
+        });
     }
+    // insertRow(row, defer, e){
+    //     let params = {
+    //         code : row.statusCode,
+    //         description : row.statusDesc,
+    //         businessUnit : this.userData.businessUnit
+    //     }
+    //     this.capabilityCodeService.createCapability(params).then(data => {
     deleteRow(row, defer){
         let params = {
-            operation : this.domain.currentSelectedOperationRecord.operationCode,
-            criteriaCode : row.criteriacode,
-            description : row.description,
-            businessUnit : businessUnit
+            operationCode : this.domain.currentSelectedOperationRecord.operationCode,
+            criteriaCode : row.criteriaCode,
+            businessUnit : row.businessUnit,
+            loginId : this.userData.loginId
         }
-        alert('=)');
+        this.dataService.deleteOperationToCommonCriteria(params).then(data =>{
+            if(data.message){
+                this.warningMessage = data.message;
+                defer.reject(this.warningMessage);
+                e.cancel();
+            }else{
+                defer.resolve();
+            }
+        });
     }
     saveCriteria(){
         this.loadOpCommonCriteriaList();

@@ -227,7 +227,7 @@ class IpInspectController extends ComponentController {
                 }
             } );
     }
-nc
+
     getIPTypeList () {
         return this.dataService.getIPTypeList().then( result => result.data );
     }
@@ -883,17 +883,27 @@ nc
                     angular.element( "#ipCreateModal" ).modal( "hide" );
                     if ( data.ipRec ) {
                         self.domain.ipInspectListGridData.push( data.ipRec );
+                        self.domain.currentIpGridResults.push( data.ipRec );
 
-                        self.domain.currentIpRecordIndex = 0;
-                        for(var i=0;i<self.domain.ipInspectListGridData.length;i++){
-                            if(self.domain.ipInspectListGridData[i].ipsn == data.ipRec.ipsn){
-                                self.domain.currentIpRecordIndex = i;
+                        let idx = -1;
+                        for ( var i = 0;i < self.domain.currentIpGridResults.length;i++ ) {
+                            if ( self.domain.currentIpGridResults[i].ipsn == data.ipRec.ipsn ) {
+                                idx = i;
+                                break;
                             }
                         }
+                        self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
                         self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
                         self.scope.$broadcast( 'IP_RECORD_CHANGED' );
 
-                        this.navigateToInspTab();
+                        if ( idx >= 0 ) {
+                            this.domain.inspectDetails = null;
+                            this.navigateToInspTab();
+                        } else {
+                            // problem with adding data, should never happen
+                            this.ipInspectMessage = "Problem with setting record after create. Please requery.";
+                            angular.element( "#inspectionWarning" ).modal( "show" );
+                        }
 
                         if ( this.domain.externalDomain ) {
                             this.domain.externalDomain.refreshData = true;
@@ -991,6 +1001,22 @@ nc
     clickWarningYes () {
         angular.element( '#warningMessYesNo' ).modal( 'hide' );
         switch ( this.ynSelect ) {
+            case "firstIP":
+                this.domain.setFlagChange( false );
+                this.firstIP();
+                break;
+            case "prevIP":
+                this.domain.setFlagChange( false );
+                this.prevIP();
+                break;
+            case "nextIP":
+                this.domain.setFlagChange( false );
+                this.nextIP();
+                break;
+            case "lastIP":
+                this.domain.setFlagChange( false );
+                this.lastIP();
+                break;
             case "ipTypeWarn":
                 this.newRec.iptype = 'F';
                 this.headerText ();
@@ -1051,6 +1077,33 @@ nc
 
     createIpRecord ( params ) {
         return this.dataService.createIpRecord( params ).then( result => result.data );
+    }
+
+    getIPInspectDTO ( params ) {
+        return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
+    }
+
+    getInspectionData () {
+        let promise = null;
+        if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk ) {
+            let params = {
+                "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
+                "lockRecord": this.canEditIP()
+            };
+            var self = this;
+            promise = this.ipInspectService.getIPInspectDTO( params ).then( data => {
+                $log.info( "getInspectionData: ", data );
+                if ( data.message ) {
+                    self.setIpInspectMessage( this.getVariMessage( data.message ) );
+                    angular.element( '#ipInspectWarn' ).modal( 'show' );
+                } else {
+                    this.domain.inspectDetails = data;
+                    angular.copy( this.domain.inspectDetails, this.domain.origDetails );
+                    this.domain.setFlagChange( false );
+                }
+            } );
+        }
+        return promise;
     }
 
     localCreateValidate () {
@@ -1125,7 +1178,7 @@ nc
     faiCheckAdjust ( self ) {
         $log.info( "faiCheckAdjust" );
         let ipType = self.getIPType( self.newRec.typeCode );
-        if (ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
+        if ( ipType.activateFaiButton == 'T' && self.domain.operation && self.domain.operation.useForFaiProcessing === 'T' ) {
             // get ipType
             //let ipType = self.getIPType( self.newRec.typeCode );
             if ( !ipType ) {
@@ -1251,7 +1304,6 @@ nc
             this.ncGridData = [];
         } );
 
-
         this.banner = "";
 
         this.domain.ipDto = {};
@@ -1281,7 +1333,6 @@ nc
         this.newRec.inspStatus = 'S';
         this.newRec.startedBy = this.userData.loginId;
         this.newRec.inspBy = this.userData.loginId;
-        
 
         this.newRec.ipTypes = [];
         for ( let i = 0 ; i < this.domain.ipTypes.length; i++ ) {
@@ -1291,10 +1342,9 @@ nc
         if ( this.userData.businessUnitObj.ipTypeCodeDefault ) {
             this.newRec.typeCode = this.userData.businessUnitObj.ipTypeCodeDefault;
             let ipType = this.getIPType( this.newRec.typeCode );
-            if(ipType){
+            if ( ipType ) {
                 this.newRec.iptype = ipType.dfltNewInspType;
             }
-            
         }
 
         if ( opProm ) {
@@ -1310,6 +1360,7 @@ nc
             this.getSerialNums().then( () => {
                 if ( self.unassigned.length == 1 ) {
                     self.assigned.push( self.unassigned.pop() );
+                    self.setTpTrans( "ipCreate" );
                     self.twoPaneDone();
                 }
 
@@ -1393,8 +1444,7 @@ nc
                     "rightTitle":   self.vari[0].ASSIGNED,
                     "rightItems":   self.assigned,
                     "minLeft":      minLeft,
-                    "minRight":     minRight,
-                    "twoPaneCaller": "IPINSPECT" //may not be needed
+                    "minRight":     minRight
                 };
                 openTwoPaneForm( self, lrparams );
                 angular.element( "#twoPaneForm" ).modal( "show" );
@@ -1410,44 +1460,8 @@ nc
         $log.info( this.assigned );
         switch ( this.getTpTrans() ) {
             case "ipCreate":
-                this.selectedSerialNumberListUpdate();
-                break;
             default:
-                this.serialNumberList = this.assigned;
-                this.openNcSnList = [];
-                let params = {
-                    "workOrder":     this.dataObject.gWorkOrders.workOrder,
-                    "businessUnit":  this.dataObject.gWorkOrders.businessUnit,
-                    "serialNumbers": this.serialNumberList,
-                };
-                this.dataService.getOpenNcSnList( params ).then( result =>{
-                    this.openNcSnList = result.data.openNcList;
-                    if ( this.openNcSnList && this.openNcSnList.length == 0 ) {
-                        //if no openSn, just complete
-                        if ( this.serialNumberList ) {
-                            this.checkforNotCompeteSnOperations( this.serialNumberList );
-                        }
-                    } else {
-                        //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
-                        if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
-                            this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace( "%1%", this.openNcSnList.toString() );
-                            angular.element( "#openNCSNproceedModal" ).modal( "show" );
-                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
-                            //if warn is true allowOpen is false, show "not allowed" modal
-                            this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
-                            angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
-                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F" ) {
-                            //if allowOpen is still false show "not allowed" modal
-                            this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace( "%1%", this.openNcSnList.toString() );
-                            angular.element( "#openNCSNNotAllowedModal" ).modal( "show" );
-                        } else if ( this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" ) {
-                            //if warn is false, and allow is true, just do it.
-                            if ( this.serialNumberList ) {
-                                this.checkforNotCompeteSnOperations( this.serialNumberList );
-                            }
-                        }
-                    }
-                } );
+                this.selectedSerialNumberListUpdate();
                 break;
         }
         this.setTpTrans( "" );
@@ -2149,25 +2163,48 @@ nc
     }
 
     firstIP () {
-        this.domain.currentIpRecordIndex = 0;
-        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+        if ( this.domain.getFlagChange() ) {
+            this.warnRecordChange( "firstIP" );
+        } else {
+            this.domain.currentIpRecordIndex = 0;
+            this.doRecordChange();
+        }
     }
 
     prevIP () {
-        this.domain.currentIpRecordIndex--;
-        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+        if ( this.domain.getFlagChange() ) {
+            this.warnRecordChange( "prevIP" );
+        } else {
+            this.domain.currentIpRecordIndex--;
+            this.doRecordChange();
+        }
     }
 
     nextIP () {
-        this.domain.currentIpRecordIndex++;
-        this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
-        this.scope.$broadcast( 'IP_RECORD_CHANGED' );
+        if ( this.domain.getFlagChange() ) {
+            this.warnRecordChange( "nextIP" );
+        } else {
+            this.domain.currentIpRecordIndex++;
+            this.doRecordChange();
+        }
     }
 
     lastIP () {
-        this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
+        if ( this.domain.getFlagChange() ) {
+            this.warnRecordChange( "lastIP" );
+        } else {
+            this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.length - 1;
+            this.doRecordChange();
+        }
+    }
+
+    warnRecordChange ( yn ) {
+        this.setIpInspectYesNoMessage( this.vari[0].WARN_ON_NAVIGATION );
+        this.ynSelect = yn;
+        angular.element( '#warningMessYesNo' ).modal( 'show' );
+    }
+
+    doRecordChange () {
         this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
         this.scope.$broadcast( 'IP_RECORD_CHANGED' );
     }
@@ -2484,6 +2521,17 @@ nc
     }
     setTpTrans ( val ) {
         this.tpTrans = val;
+    }
+
+    unlockIP ( cleanup ) {
+        if ( this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
+            let params = {
+                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
+            };
+            $log.info( 'params: ' + params );
+            this.dataService.unlockIP( params, cleanup );
+        }
     }
 }
 

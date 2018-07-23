@@ -6,7 +6,7 @@ import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
-    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, $filter ) {
+    constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter ) {
         super( 'caTaskPlan', dataService, correctiveactiondomain, caTaskPlanService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.fromState = $stateParams.fromState;
         this.state = $state;
@@ -23,6 +23,8 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.currentLetter = $stateParams.currentLetter;
         this.isDataValid = false;
         this.isModified = false;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
 
         $scope.$on( 'tip:logout', () => {
@@ -106,7 +108,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     getTaskPlanGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridColumns( this.vari[0], self );
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridColumns( this.vari[0], self, self.$scope, self.$compile );
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -672,7 +674,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     getCaCodesGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caTaskPlanService.getCaCodesGridColumns( this.vari[0] );
+        gridConfig.columns = this.caTaskPlanService.getCaCodesGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.selection = {
             "mode": "multiple"
         };
@@ -712,7 +714,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     getTaskPlanTemplateUpperGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateUpperColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
@@ -726,7 +728,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     getTaskPlanTemplateLowerGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
+        gridConfig.columns = this.caTaskPlanService.getTaskPlanGridTemplateLowerColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.paging = {
             "pageSize": 5
         };
@@ -786,6 +788,26 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    drilldownAssignedTo(index) {
+        let datagrid = getGridInstance(this.caTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownCompletedBy(index) {
+        let datagrid = getGridInstance(this.caTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.verifiedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

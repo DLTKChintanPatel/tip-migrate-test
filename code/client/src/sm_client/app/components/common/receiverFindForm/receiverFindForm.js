@@ -9,9 +9,10 @@ import Grid from '../../grid/grid';
 import receiverFindFormComponent from './receiverFindForm.component';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let receiverFindFormModule = angular.module('receiverfindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
 .directive('tipreceiverfindform', receiverFindFormComponent);
 

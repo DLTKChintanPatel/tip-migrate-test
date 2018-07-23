@@ -1,13 +1,13 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-2">
-            <input type="radio" ng-model="vm.queryType" value="routing"><label> {{vm.vari[0].MANAGE_BY_ROUTING}}</label>
+            <input type="radio" ng-model="vm.domain.queryType" value="routing"><label> {{vm.vari[0].MANAGE_BY_ROUTING}}</label>
         </div>
         <div class="col-md-2">
-            <input type="radio" ng-model="vm.queryType" value="workOrder"><label> {{vm.vari[0].MANAGE_BY_WORK_ORDER}}</label>
+            <input type="radio" ng-model="vm.domain.queryType" value="workOrder"><label> {{vm.vari[0].MANAGE_BY_WORK_ORDER}}</label>
         </div>
     </div>
-    <div id="routeCodeForm">
+    <div id="routeCodeForm" ng-hide="vm.domain.queryType != 'routing'">
         <div class="row">
             <div class="col-md-8 col-sm-12">
                 <div class="row">
@@ -131,5 +131,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div id="routeCodeForm" ng-hide="vm.domain.queryType != 'workOrder'">
+        WorkOrder
     </div>
 </div>

@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import smStatusUpdateComponent from './smStatusUpdate.component';
 import smStatusUpdateService from './smStatusUpdate.svc';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let smStatusUpdate = angular.module('smStatusUpdate', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -2,16 +2,22 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import Enums from '../../common/enums';
+
 var parentScope = {};
 var fromModuleScreen = "";
 
 class ReassigneeFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+	constructor($stateParams, $state, $q, $scope, $compile, dataService){
         this.name = 'assigneeFindForm';
         this.dataService = dataService
         this.assigneeListGridContainer = 'assigneeListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.enums = new Enums();
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.initialize();
 
     }
@@ -89,7 +95,7 @@ class ReassigneeFindFormController{
     getAssigneeListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = []
-        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -114,12 +120,46 @@ class ReassigneeFindFormController{
         return gridConfig; 
     }
 
-    getAssigneeListGridColumns(lang){
+    drilldownLoginId(index) {
+        let datagrid = getGridInstance(this.assigneeListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.loginId, this.vari[0].LOGIN_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownApprovalGroup(index) {
+        let datagrid = getGridInstance(this.assigneeListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.apprGrp, this.vari[0].APPROVAL_GROUP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownFormLoginId() {
+        this.viewInfoDrilldown(this.assigneeFindForm.loginId, this.vari[0].LOGIN_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownFormApprovalGroup() {
+        this.viewInfoDrilldown(this.assigneeFindForm.apprGrp, this.vari[0].APPROVAL_GROUP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    getAssigneeListGridColumns(lang, $scope, $compile){
         let columns = [
             {
                 alignment: 'center',
                 dataField: 'loginId',
                 caption: lang.LOGIN_ID,
+                cellTemplate: (container, options) => {
+                    if(options.data.loginId) {
+                        container.append(`${options.data.loginId} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -130,6 +170,12 @@ class ReassigneeFindFormController{
                 alignment: 'center',
                 dataField: 'apprGrp',
                 caption: lang.APPR_GRP,
+                cellTemplate: (container, options) => {
+                    if(options.data.apprGrp) {
+                        container.append(`${options.data.apprGrp} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -380,6 +426,18 @@ class ReassigneeFindFormController{
         return false
     }
 
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        if ( !this.isNullOrEmpty( value ) && type != null ) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown( this, caption, params );
+        }
+    }
 }
 
 export function openReassignModal(parentType, pageScope, fromModule) {

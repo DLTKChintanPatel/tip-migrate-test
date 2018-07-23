@@ -30,39 +30,45 @@ class caApprovalsService {
         return this.dataService.sortCaApprovals(request).then(result => result.data);
     }
 
-    getApprovalsGridColumns(lang){
+    getApprovalsGridColumns(lang, $scope, $compile) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'revision',
-               caption: lang.REVISION
-           },
-           {            
+            {
+                alignment: 'center',
+                dataField: 'revision',
+                caption: lang.REVISION
+            },
+            {
                 alignment: 'center',
                 dataField: 'presp',
                 caption: lang.RESPONSIBLE_APPRO
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'datetimeAppr',
                 caption: lang.DATE_TIME_APPRO
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'approvedby',
-                caption: lang.APPROVED_BY
+                caption: lang.APPROVED_BY,
+                cellTemplate: (container, options) => {
+                    if (options.data.approvedby) {
+                        container.append(`${options.data.approvedby} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'na',
                 caption: lang.N_A,
                 dataType: 'boolean',
                 calculateCellValue: function (data) {
-                    let cellvalue = (data.na == 'T')? true: false;
+                    let cellvalue = (data.na == 'T') ? true : false;
                     return cellvalue;
                 },
                 setCellValue: function (rowData, value) {
-                    var newValue = (value == true ? 'T' : 'F') ;
+                    var newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue);
                 },
                 width: '10%'
@@ -73,11 +79,11 @@ class caApprovalsService {
                 caption: lang.TASK_SEQUENCE,
                 sortOrder: 'asc',
                 visible: false
-            },     
+            },
 
-       ];
-       return columns;
-   }
+        ];
+        return columns;
+    }
 
       static factory(dataService) {
         return new caApprovalsService(dataService);

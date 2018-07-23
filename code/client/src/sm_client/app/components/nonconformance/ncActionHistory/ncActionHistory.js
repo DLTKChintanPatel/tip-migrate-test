@@ -9,12 +9,12 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import ncActionHistoryComponent from './ncActionHistory.component';
 import ncActionHistoryService from './ncActionHistory.svc';
-
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let ncActionHistory = angular.module('ncactionhistory', [
-    'ui.router','dx','ngSanitize','app.common','grid'
+    'ui.router','dx','ngSanitize','app.common','grid','infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
