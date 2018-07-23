@@ -125,7 +125,7 @@ public class WorkOrderOperationsResponseDTO {
         this.openNcCount = ( element[44] != null ) ? new BigDecimal( ( (Number) element[44] ).toString() ) : BigDecimal.ZERO;
         this.closedNcCount = ( element[45] != null ) ? new BigDecimal( ( (Number) element[45] ).toString() ) : BigDecimal.ZERO;
         this.openFailchainNcCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
-//        this.reqSfeWitness = ( element[47] == null || (int) element[47] == 0 ) ? "N" : (String) element[47];
+        this.reqSfeWitness = ( element[47] == null ) ? "N" : (String) element[47];
     }
 
     public long getGWorkOrderOperStepsPk () {

@@ -41,6 +41,9 @@ public class DefectLocationDAO {
         if ("NC".equals(moduleType)) {
             cr.add(Restrictions.eq("appliesToNc", "T"));
         }
+        else if("IP".equals(moduleType)){
+            cr.add(Restrictions.eq("appliesToIp", "T"));
+        }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));

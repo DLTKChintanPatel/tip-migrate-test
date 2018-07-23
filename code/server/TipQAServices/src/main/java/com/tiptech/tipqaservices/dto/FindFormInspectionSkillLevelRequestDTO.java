@@ -16,6 +16,7 @@ public class FindFormInspectionSkillLevelRequestDTO {
     private String trainingType;
     private String skillClass;
     private String businessUnit;
+    private String appliseToIp;
 
     public String getSkillLevel() {
         return skillLevel;
@@ -64,6 +65,13 @@ public class FindFormInspectionSkillLevelRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
+
+    public String getAppliseToIp() {
+        return appliseToIp;
+    }
+
+    public void setAppliseToIp(String appliseToIp) {
+        this.appliseToIp = appliseToIp;
+    }
     
 }

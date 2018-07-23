@@ -17,6 +17,7 @@ import java.util.List;
 public class SaveWorkOrderResponseDTO extends BaseDTO{
     private GWorkOrders workOrder;
     private List<WorkOrderQueryResult> workOrderQueryResult;
+    private String routeCodeSn;
 
     public GWorkOrders getWorkOrder() {
         return workOrder;
@@ -33,5 +34,12 @@ public class SaveWorkOrderResponseDTO extends BaseDTO{
     public void setWorkOrderQueryResult(List<WorkOrderQueryResult> workOrderQueryResult) {
         this.workOrderQueryResult = workOrderQueryResult;
     }
-    
+
+    public String getRouteCodeSn() {
+        return routeCodeSn;
+    }
+
+    public void setRouteCodeSn(String routeCodeSn) {
+        this.routeCodeSn = routeCodeSn;
+    }
 }

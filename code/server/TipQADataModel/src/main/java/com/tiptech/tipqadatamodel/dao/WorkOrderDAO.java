@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;
@@ -616,8 +617,6 @@ public class WorkOrderDAO extends BaseDAO {
         StringBuffer sb = new StringBuffer(11000);
         sb.append("  SELECT G_WORK_ORDER_OPERATION_STEPS.*,\n");
         sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n");
-//        sb.append("         G_OPERATION_HIST.OPERATION_DESC AS TEMP,\n" );
-//        sb.append("         G_OPERATION_EXT.REQ_SFE_WITNESS,\n" );
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
@@ -698,15 +697,16 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS')\n");
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
-        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT \n");
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");
+        sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE)\n");
         sb.append("      AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION)\n");
         sb.append("      AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n");
         //operation extension table
-//        sb.append("LEFT JOIN G_OPERATION_EXT ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_EXT.OPERATION_CODE)\n");
-//	sb.append("AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT\n");
-//	sb.append("AND G_WORk_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION\n");
+        sb.append("LEFT JOIN G_OPERATION_EXT ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_EXT.OPERATION_CODE)\n");
+	sb.append("AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT\n");
+	sb.append("AND G_WORk_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION\n");
 
         sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n");
         sb.append("           (SELECT MAX(STEP_SN) \n");
@@ -1085,5 +1085,45 @@ public class WorkOrderDAO extends BaseDAO {
 
         }
         return response;
+    }
+
+    public void updateWorkOrderMtsn(String workOrder, Long workOrderMtsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("UPDATE G_WORK_ORDERS \n"
+                + " SET WORK_ORDER_NOTE_MTSN = :workOrderMtsn \n"
+                + " WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("workOrderMtsn", workOrderMtsn);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.executeUpdate();
+
+    }
+
+    public List<SnTransCurr> getsnTransCurr(String workOrder, String businessUnit) {
+
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append("SELECT * ");
+        sb.append("FROM SN_TRANS_CURR \n ");
+        sb.append(" WHERE WORK_ORDER = :workOrder \n ");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append(" AND EXISTS \n ");
+        sb.append(" (SELECT SERIALNUM \n ");
+        sb.append("  FROM G_SERIAL_ASSIGN \n ");
+        sb.append("  WHERE WORK_ORDER = :workOrder \n ");
+        sb.append("  AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append("  AND SERIALNUM = SN_TRANS_CURR.SERIALNUM) \n ");
+        sb.append("  ORDER BY SERIALNUM \n ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.addEntity(SnTransCurr.class);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        List<SnTransCurr> responseList = query.list();
+        return responseList;
     }
 }
