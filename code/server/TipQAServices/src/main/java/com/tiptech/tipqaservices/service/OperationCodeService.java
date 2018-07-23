@@ -8,17 +8,21 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -347,16 +351,58 @@ public class OperationCodeService {
      
         return response;
     }
+    public OperationCodeToCommonCriteriaResponseDTO getOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){
+        List<String> businessUnits = new ArrayList<String>();
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        OperationCodeToCommonCriteriaResponseDTO response = new OperationCodeToCommonCriteriaResponseDTO();
+        IpOperationToCrit ipOpToCrit = criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnits);
+        response.setCriteriaCode(ipOpToCrit.getCritCode());
+        response.setDescription(ipOpToCrit.getDescription());
+        response.setCritCodeOrder(ipOpToCrit.getCritCodeOrder());
+        response.setRevisedBy(ipOpToCrit.getRevisedBy());
+        response.setDateRevised(ipOpToCrit.getDateRevised());
+        response.setOriginatingBusinessUnit(ipOpToCrit.getOriginatingBusinessUnit());
+        response.setBusinessUnit(ipOpToCrit.getBusinessUnit());
+                
+        return response;
+    }
     
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(OperationCodeRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        if(request.getAllowQueryLbuCodeMaint() != null){
-            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        }else{
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        }
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         OperationCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getOperationToCommonCriteriaList(request.getOperation(), businessUnits);
         
         return response;
     }
+    public IpOperationToCrit getOperationToCommonCriteria(String operationCode, String criteriaCode, List<String> businessUnitList){
+        criteriaDAO.getOperationCodeToCommonCriteria(operationCode, criteriaCode, businessUnitList);
+        return null;
+    }
+    
+    public BaseDTO createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.isIsNew()){
+            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+            if(!critExists){
+                response.setMessage("No Criteria Exists");
+                return response;
+            }
+            boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
+            if(opToCritExists == true){
+                response.setMessage("Criteria Relation Exists");
+                return response;
+            }
+        }
+        boolean isSuccess = criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
+        
+        return response;
+    }
+    
+    public BaseDTO deleteOperationCodeToCommonCriteria( OperationToCommonCriteriaRequestDTO request ) throws Exception {
+        BaseDTO response = new BaseDTO();
+        criteriaDAO.deleteOperationCodeToCommonCriteria( request );
+        return response;
+    }
+    
 }

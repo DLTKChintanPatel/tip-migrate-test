@@ -323,5 +323,9 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSampleLevels.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSamplePlans.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAqlSample.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/IpFirstReceiptAudit.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/IpOperationToCrit.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/IpOperationToCritExt.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/AcMemoText.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

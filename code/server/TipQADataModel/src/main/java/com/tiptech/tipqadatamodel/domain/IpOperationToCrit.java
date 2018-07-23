@@ -1,6 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
+
+
 
 
 /**
@@ -8,38 +11,42 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class IpOperationToCrit  implements java.io.Serializable {
 
-
-     private long ipOperationToCritPk;
-     private String operationCode;
-     private String critCode;
-     private Long critCodeOrder;
-     private String businessUnit;
-
+    //legacy restriction: operationCode and critCode combined
+    private String operationCode;
+    private String critCode;
+    private Long critCodeOrder; //nullable
+    private String businessUnit;
+    private long ipOperationToCritPk;
+    private String warehouse; //nullable
+    //extension table values, not included in hibernate mapping.
+    //not included in constructors
+    private String revisedBy;
+    private Date dateRevised;
+    
+    //not included in table mapping
+    private String Description;
+    private String originatingBusinessUnit;
+    
     public IpOperationToCrit() {
     }
 
-	
-    public IpOperationToCrit(long ipOperationToCritPk, String operationCode, String critCode, String businessUnit) {
-        this.ipOperationToCritPk = ipOperationToCritPk;
+    public IpOperationToCrit(String operationCode, String critCode, String businessUnit, long ipOperationToCritPk, String warehouse) {
         this.operationCode = operationCode;
         this.critCode = critCode;
         this.businessUnit = businessUnit;
+        this.ipOperationToCritPk = ipOperationToCritPk;
+        this.warehouse = warehouse;
     }
-    public IpOperationToCrit(long ipOperationToCritPk, String operationCode, String critCode, Long critCodeOrder, String businessUnit) {
-       this.ipOperationToCritPk = ipOperationToCritPk;
+    
+    public IpOperationToCrit(String operationCode, String critCode, Long critCodeOrder, String businessUnit, long ipOperationToCritPk, String warehouse) {
        this.operationCode = operationCode;
        this.critCode = critCode;
        this.critCodeOrder = critCodeOrder;
        this.businessUnit = businessUnit;
+       this.ipOperationToCritPk = ipOperationToCritPk;
+       this.warehouse = warehouse;
     }
    
-    public long getIpOperationToCritPk() {
-        return this.ipOperationToCritPk;
-    }
-    
-    public void setIpOperationToCritPk(long ipOperationToCritPk) {
-        this.ipOperationToCritPk = ipOperationToCritPk;
-    }
     public String getOperationCode() {
         return this.operationCode;
     }
@@ -68,10 +75,54 @@ public class IpOperationToCrit  implements java.io.Serializable {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+    
+    public long getIpOperationToCritPk() {
+        return this.ipOperationToCritPk;
+    }
+    
+    public void setIpOperationToCritPk(long ipOperationToCritPk) {
+        this.ipOperationToCritPk = ipOperationToCritPk;
+    }
 
+    public String getWarehouse() {
+        return warehouse;
+    }
 
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+//extension table
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+//end extension table
+
+    public String getDescription() {
+        return Description;
+    }
+
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
 
 }
-
-

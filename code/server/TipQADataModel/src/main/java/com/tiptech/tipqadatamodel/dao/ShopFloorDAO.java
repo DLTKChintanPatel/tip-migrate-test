@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
@@ -428,39 +429,99 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
     }
+    
+    public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult(SFEInstructionDataRequestDTO request, List<String> businessUnits) {
+        SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
+        List<SnSpecInstructions> specificInstructions = getSpecificInstructions(request, businessUnits);
+        response.setSpecificInstructionList(specificInstructions);
+        return response;
+    }
 
     public List<SnSpecInstructions> getSpecificInstructions ( SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
-        cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
-        cr.add( Restrictions.disjunction()
-                .add( Restrictions.eq( "partNumber", req.getPartNumber() ) )
-                .add( Restrictions.eq( "partNumber", "N/A" ) )
-        );
-        cr.add( Restrictions.disjunction()
-                .add( Restrictions.eq( "partRevision", req.getPartRevision()) )
-                .add( Restrictions.eq( "partRevision", "N/A" ) )
-        );
-        cr.add( Restrictions.disjunction()
-                .add( Restrictions.eq( "workOrder", req.getWorkOrder() ) )
-                .add( Restrictions.eq( "workOrder", "N/A" ) )
-        );
-        cr.add( Restrictions.eq( "RStatus", "A" ) );
-        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
-        cr.add( Restrictions.disjunction()
-                .add( Restrictions.eq( "stepOrder", req.getStepOrder() ) )
-                .add(Restrictions.isNull("stepOrder"))
-                .add( Restrictions.eq( "stepOrder", 0L ) )
-        );
-        cr.add( Restrictions.disjunction()
-                .add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) )
-                .add(Restrictions.isNull("stepOrderSub"))
-                .add( Restrictions.eq( "stepOrderSub", 0L ) )
-        );
+        if(!StringHelper.isNullorEmpty(req.getOperationCode())) {
+            cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
+        } else {
+            //cr.add(Restrictions.eq("partNumber", "N/A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartRevision())) {
+            cr.add(Restrictions.eq("partRevision", req.getPartRevision()));
+        } else {
+            //cr.add(Restrictions.eq("partRevision", "N/A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
+        } else {
+            //cr.add(Restrictions.eq("workOrder", "N/A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getrStatus())) {
+            cr.add(Restrictions.eq("RStatus", req.getrStatus()));
+
+        } else {
+            //cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        if(req.getStepOrder() != null && req.getStepOrder() != 0L) {
+            cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
+        } else {
+            //cr.add( Restrictions.disjunction()
+                //.add(Restrictions.isNull("stepOrder"))
+                //.add(Restrictions.eq("stepOrder", 0L ))
+            //);
+        }
+        
+        if(req.getSubStepOrder() != null && req.getSubStepOrder() != 0L) {
+            cr.add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()));
+        } else {
+            //cr.add( Restrictions.disjunction()
+                //.add(Restrictions.isNull("stepOrderSub"))
+                //.add(Restrictions.eq("stepOrderSub", 0L))
+            //);
+        }
+        
         List<SnSpecInstructions> response = cr.list();
 
         return response;
+    }
+    
+    public boolean saveOrUpdateSpecificInstruction(SnSpecInstructions specificInstruction, boolean isNew) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if(isNew) {
+                session.save(specificInstruction);
+            } else {
+                session.update(specificInstruction);
+            }
+            
+            transaction.commit();
+            session.close();
+            isSuccess = false;
+        } catch(Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+            }
+            
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        
+        return isSuccess;
     }
     
     public List<SnSpecInstructions> getSpecificInstructionsByWo ( SFEInstructionDataRequestDTO req, List<String> businessUnits ) {

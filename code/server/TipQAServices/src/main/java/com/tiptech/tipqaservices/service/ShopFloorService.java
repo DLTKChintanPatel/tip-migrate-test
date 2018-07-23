@@ -82,8 +82,10 @@ import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
@@ -95,6 +97,8 @@ import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEWitnessTransResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveSpecificInstructionRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveSpecificInstructionResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
@@ -290,6 +294,60 @@ public class ShopFloorService {
         // Done, send the result
         SFETraceableItemListResponseDTO response = new SFETraceableItemListResponseDTO();
         response.setList( pass );
+        return response;
+    }
+    
+    public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult(SFEInstructionDataRequestDTO request) {
+        SpecificInstructionQueryResponseDTO response = null;
+        List<String> businessUnits = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+        response = shopFloorDAO.getSpecificInstructionQueryResult(request, businessUnits);
+        return response;
+    }
+    
+    public SaveSpecificInstructionResponseDTO saveOrUpdateSpecificInstruction(SaveSpecificInstructionRequestDTO request) throws SQLException {
+        SaveSpecificInstructionResponseDTO response = new SaveSpecificInstructionResponseDTO();        
+        if(!isNull(request) && !isNull(request.getSnSpecificInstruction()) && request.isIsSpecificInstructionDetailUpdated()) {
+            SnSpecInstructions specificInstructionToSave = request.getSnSpecificInstruction();
+            if(request.isIsSpecificInstructionCommentUpdated()) {
+                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), specificInstructionToSave.getSpecInstMtsn()));
+            }
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(specificInstructionToSave.getBusinessUnit());
+            if(!isNull(specificInstructionToSave.getSnSpecInstructionsPk()) && specificInstructionToSave.getSnSpecInstructionsPk() != 0) {
+                SFEInstructionDataRequestDTO requestSpecificInstructionExistInDb = new SFEInstructionDataRequestDTO();
+                requestSpecificInstructionExistInDb.setOperationCode(specificInstructionToSave.getOperationCode());
+                SnSpecInstructions fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList().get(0);
+                String[] excludedProperties = {"dateModified"};
+                boolean canSave = PropertyHelper.isModified(fetchedSpecificInstruction, specificInstructionToSave, false, excludedProperties);
+                if(canSave) {
+                    specificInstructionToSave.setSpecInstRev(specificInstructionToSave.getSpecInstRev() + 1);
+                    specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
+                    specificInstructionToSave.setWhoModified(userInfo.getLoginId());
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, false);
+                    response.setSnSpecificInstruction(specificInstructionToSave);
+                } else {
+                    response.setMessage("NO_DATA_CHANGES");
+                }
+            } else {
+                SFEInstructionDataRequestDTO requestSpecificInstructionExistInDb = new SFEInstructionDataRequestDTO();
+                requestSpecificInstructionExistInDb.setOperationCode(specificInstructionToSave.getOperationCode());
+                requestSpecificInstructionExistInDb.setPartNumber(specificInstructionToSave.getPartNumber());
+                requestSpecificInstructionExistInDb.setWorkOrder(specificInstructionToSave.getWorkOrder());
+                requestSpecificInstructionExistInDb.setStepOrder(specificInstructionToSave.getStepOrder());
+                requestSpecificInstructionExistInDb.setPartRevision(specificInstructionToSave.getPartRevision());
+                List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
+                boolean specificInstructionExist = !isNull(fetchedSpecificInstruction) && !fetchedSpecificInstruction.isEmpty();
+                if(!specificInstructionExist) {
+                    specificInstructionToSave.setSpecInstRev(specificInstructionToSave.getSpecInstRev() + 1);
+                    specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
+                    specificInstructionToSave.setWhoModified(userInfo.getLoginId());
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
+                    response.setSnSpecificInstruction(specificInstructionToSave);
+                } else {
+                    response.setMessage("DUPLICATE");
+                }
+            }
+        }
+        
         return response;
     }
 
@@ -1573,7 +1631,7 @@ public class ShopFloorService {
         for(SfeWitnessTrans item : hasWitnessedList){
             witnessQuantity += item.getQuantity().longValue();
         }
-        boolean success = (witnessQuantity.compareTo(fullQuantity) == 0);
+        boolean success = (witnessQuantity.compareTo(fullQuantity) >= 0);
         response.setSuccess(success);
         
         return response;

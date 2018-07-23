@@ -1,15 +1,18 @@
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationCodeAuditTrailResponseDTO;
@@ -131,7 +134,7 @@ public class OperationCodeController {
         }
         return response;
     }
-    @RequestMapping(value = "/getOperationToCommonCriteria", method = RequestMethod.PUT)
+    @RequestMapping(value = "/getOperationToCommonCriteriaList", method = RequestMethod.PUT)
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(@RequestBody OperationCodeRequestDTO request){
         OperationCodeToCommonCriteriaResponseListDTO response = null;
         try {
@@ -139,6 +142,50 @@ public class OperationCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new OperationCodeToCommonCriteriaResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    @RequestMapping(value = "/getOperationToCommonCriteria", method = RequestMethod.PUT)
+    public OperationCodeToCommonCriteriaResponseDTO getOperationToCommonCriteria(@RequestBody OperationToCommonCriteriaRequestDTO request){
+        OperationCodeToCommonCriteriaResponseDTO response = null;
+        try {
+            response = operationCodeService.getOperationCodeToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new OperationCodeToCommonCriteriaResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    //saveOperationToCommonCriteria
+    @RequestMapping(value = "/createOrUpdateOperationToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO getOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = operationCodeService.createOrUpdateOperationCodeToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/deleteOperationToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deleteOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = operationCodeService.deleteOperationCodeToCommonCriteria( request );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

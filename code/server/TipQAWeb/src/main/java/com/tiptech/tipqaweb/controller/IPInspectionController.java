@@ -273,17 +273,21 @@ public class IPInspectionController {
 
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {
+        SaveInspectionRowRequestDTO response;
         try {
             if (req != null && req.validate()) {
-                    inspectionService.saveInspectionRow(req);
+                response = inspectionService.saveInspectionRow(req);
+            } else {
+                throw new Exception( "ipInspectionSave has no request parameters." );
             }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             th.printStackTrace();
-            req.setMessage(th.getMessage());
-            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response = new SaveInspectionRowRequestDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return req;
+        return response;
     }
 
     @RequestMapping(value = "/IPInspection/cleanup", method = RequestMethod.PUT)
@@ -534,6 +538,22 @@ public class IPInspectionController {
         try {
             if ( req != null && req.validate() ) {
                 response = inspectionService.saveFirstReceipt(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FaiDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "fai/deleteFirstReceipt", method = RequestMethod.PUT)
+    public FaiDTO deleteFirstReceipt( @RequestBody FaiDTO req ) {
+        FaiDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = inspectionService.deleteFirstReceipt(req);
             }
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);

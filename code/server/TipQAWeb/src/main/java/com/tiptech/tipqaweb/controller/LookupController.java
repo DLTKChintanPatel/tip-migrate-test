@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormModelNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPartCriticalityListResponseDTO;
@@ -46,7 +47,10 @@ import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMTemplatesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ListDMTemplatesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.FactoryCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
@@ -67,6 +71,7 @@ import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
+import com.tiptech.tipqaservices.dto.FindManufacturerResponseDTO;
 import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
 import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
@@ -686,6 +691,38 @@ public class LookupController {
         return response;
     }
     
+    @RequestMapping(value = "/find/queryIpCommonCriteriaList", method = RequestMethod.PUT)
+    public FindFormIpCommonCriteriaResponseDTO getIpCommonCriteriaList(@RequestBody QueryIpCommonCriteriaRequestDTO req) {
+        FindFormIpCommonCriteriaResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.queryIpCommonCriteriaList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormIpCommonCriteriaResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/dmTemplates", method = RequestMethod.PUT)
+    public ListDMTemplatesResponseDTO findDMTemplates(@RequestBody ListDMTemplatesRequestDTO req) {
+        ListDMTemplatesResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findDMTemplates(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ListDMTemplatesResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping( value = "/find/findOperationList", method = RequestMethod.PUT )
     public FindOperationResponseDTO findOperationList( @RequestBody FindOperationRequestDTO req ) {
         FindOperationResponseDTO response;
@@ -745,6 +782,21 @@ public class LookupController {
             response = new FindFormDepartmentListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/manufacturer", method = RequestMethod.PUT)
+    public @ResponseBody FindManufacturerResponseDTO findManufacturers(@RequestBody FindFormManufacturerRequestDTO req) throws Exception{
+        FindManufacturerResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.findManufacturer(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindManufacturerResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }
