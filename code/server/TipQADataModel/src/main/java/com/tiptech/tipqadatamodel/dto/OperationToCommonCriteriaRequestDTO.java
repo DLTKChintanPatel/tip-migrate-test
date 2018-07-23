@@ -12,12 +12,12 @@ package com.tiptech.tipqadatamodel.dto;
 public class OperationToCommonCriteriaRequestDTO {
     private String operationCode;
     private String criteriaCode;
-    private Long critCodeOrder;
+    private Long critCodeOrder; //nullable
     private String businessUnit;
-    private String warehouse;
+    private String warehouse; //nullable
     private String loginId;
-    private boolean rStatus;
-    private boolean isNew;
+    private boolean rStatus; //nullable
+    private boolean isNew; //nullable
 
     public String getOperationCode() {
         return operationCode;

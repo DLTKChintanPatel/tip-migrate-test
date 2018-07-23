@@ -31,7 +31,7 @@ public class GInspSkillLevelDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, List<String> businessUnits){
+    public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String appliesToIp,List<String> businessUnits){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GInspSkillLevel.class);
         if(!StringHelper.isNullorEmpty(skillLevel)){
@@ -69,6 +69,9 @@ public class GInspSkillLevelDAO {
             }else{
                 cr.add(Restrictions.eq("skillClass", skillClass));
             }
+        }
+        if(!StringHelper.isNullorEmpty(appliesToIp)){
+            cr.add(Restrictions.eq("appliesToIp", appliesToIp));
         }
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.in("businessUnit", businessUnits));
