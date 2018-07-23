@@ -170,7 +170,6 @@ class IpInspectInspectController extends IpInspectController {
 
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
-            var self = this;
             this.getInspectionData().then( data => {
                 $log.info( "getData: ", data );
                 this.inspectionData = this.domain.inspectDetails;

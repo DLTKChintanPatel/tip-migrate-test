@@ -865,10 +865,10 @@ class DataService {
         }
     }
 
-    updateSnUpperLevel( params ) {
+    updateSnUpperLevel ( params ) {
         return this.doPut( 'traceableConfiguration/updateSnUpperLevel', params );
     }
-    
+
     updateTcLowerLevel ( params ) {
         return this.doPut( 'traceableConfiguration/updateLowerLevel', params );
     }
@@ -2874,8 +2874,8 @@ class DataService {
         return this.doPut( 'saveOrUpdateOperationCodeData', params );
     }
 
-    saveOrUpdateSpecificInstructionData(params) {
-        return this.doPut('saveorupdatespecificinstructiondata', params);
+    saveOrUpdateSpecificInstructionData ( params ) {
+        return this.doPut( 'saveorupdatespecificinstructiondata', params );
     }
 
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting ( params ) {
@@ -3012,7 +3012,7 @@ class DataService {
     getWOQueryResult ( params ) {
         return this.doPut( '/getWOQueryResult', params );
     }
-    
+
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
@@ -3025,11 +3025,11 @@ class DataService {
         return this.doPut( '/getOperationToCommonCriteriaList', params );
     }
 
-    saveOrUpdateOperationToCommonCriteria( params ){
+    saveOrUpdateOperationToCommonCriteria ( params ) {
         return this.doPut( '/createOrUpdateOperationToCommonCriteria', params );
     }
 
-    deleteOperationToCommonCriteria( params ){
+    deleteOperationToCommonCriteria ( params ) {
         return this.doPut( 'deleteOperationToCommonCriteria', params );
     }
 
@@ -3050,35 +3050,35 @@ class DataService {
         return this.doPut( 'fai/deleteFirstReceipt', params );
     }
 
-    getRoutingList( params ) {
-        return this.doPut('getRoutingList', params );
+    getRoutingList ( params ) {
+        return this.doPut( 'getRoutingList', params );
     }
 
-    getRoutingData( params ) {
-        return this.doPut('getRoutingData', params );
+    getRoutingData ( params ) {
+        return this.doPut( 'getRoutingData', params );
     }
 
-    saveUpdateRouting( params ) {
-        return this.doPut('createSaveRoutingData', params );
+    saveUpdateRouting ( params ) {
+        return this.doPut( 'createSaveRoutingData', params );
     }
 
-    deleteRoutingData( params ) {
-        return this.doPut('deleteRoutingData', params );
+    deleteRoutingData ( params ) {
+        return this.doPut( 'deleteRoutingData', params );
     }
-    getRoutingOpCodes( params ) {
-        return this.doPut('getRoutingOpCodes', params );
-    }
-
-    reactivateRouting( params ) {
-        return this.doPut('reactivateRouting', params );
+    getRoutingOpCodes ( params ) {
+        return this.doPut( 'getRoutingOpCodes', params );
     }
 
-    deleteWorkOrderData(params){
-        return this.doPut('deleteWorkOrderData',params);
+    reactivateRouting ( params ) {
+        return this.doPut( 'reactivateRouting', params );
     }
 
-    validatePartNumAndPopulateData(params){
-        return this.doPut('wo/validatePartNumAndPopulate',params);
+    deleteWorkOrderData ( params ) {
+        return this.doPut( 'deleteWorkOrderData', params );
+    }
+
+    validatePartNumAndPopulateData ( params ) {
+        return this.doPut( 'wo/validatePartNumAndPopulate', params );
     }
 
     getWorkOrderNotes ( params ) {
@@ -3088,11 +3088,11 @@ class DataService {
     updateWorkOrderNotes ( params ) {
         return this.doPut( ' wo/updateWorkOrderNotes', params );
     }
-    
+
     getWoSerialNumbers ( params ) {
         return this.doPut( 'wo/getWoSerialNumbers', params );
     }
-    
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
