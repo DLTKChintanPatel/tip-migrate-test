@@ -1,8 +1,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-    <div class="row pull-right">
+    <div class="row ">
         <div class="col-xs-12">
-            <button class="btn" title="Save" ng-disabled="vm.gridClean" ng-click="vm.saveCriteria()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-disabled="vm.gridClean" ng-click="vm.cancelCriteria()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-click="vm.openCommonCriteriaForm()">Insert Multiple</button>
         </div>
     </div>
     <div class="row">        
@@ -18,3 +17,4 @@
         </div>
     </div>
 </div>
+<tipcommoncriteriafindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipcommoncriteriafindform>

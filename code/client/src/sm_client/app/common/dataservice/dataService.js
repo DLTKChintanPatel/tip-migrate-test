@@ -3018,13 +3018,17 @@ class DataService {
     }
 
     getOperationToCommonCriteriaList ( params ) {
-        return this.doPut( '/getOperationToCommonCriteriaList', params );
+        return this.doPut( 'getOperationToCommonCriteriaList', params );
     }
 
     saveOrUpdateOperationToCommonCriteria( params ){
-        return this.doPut( '/createOrUpdateOperationToCommonCriteria', params );
+        return this.doPut( 'createOrUpdateOperationToCommonCriteria', params );
     }
 
+    saveMultipleOperationToCommonCriteria( params ){
+        return this.doPut( 'insertMultipleOperationToCommonCriteria', params);
+    }
+    
     deleteOperationToCommonCriteria( params ){
         return this.doPut( 'deleteOperationToCommonCriteria', params );
     }

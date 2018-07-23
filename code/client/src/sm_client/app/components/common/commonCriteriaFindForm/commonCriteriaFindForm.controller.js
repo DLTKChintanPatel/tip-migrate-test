@@ -15,6 +15,7 @@ class CommonCriteriaFindFormController{
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.addedColumns = false;
+        this.allowMultipleSelect = false;
         this.initialize();
     }
     
@@ -66,6 +67,11 @@ class CommonCriteriaFindFormController{
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
             dataSource: 'vm.results'
+        }
+        gridConfig['selection']= {
+            mode: "multiple",
+            allowSelectAll: false,
+            showCheckBoxesMode: 'none'
         }
         gridConfig['height'] = 320
         let superOnContentReady = gridConfig['onContentReady'];
@@ -125,7 +131,10 @@ class CommonCriteriaFindFormController{
     }
 
     commonCriteriaGridClickOK(){
-        parentScope.commonCriteriaFindFormGridClickOK(this.commonCriteriaRowData);;
+        let dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
+        let selectedCriterias = dataGrid.getSelectedRowsData();
+        parentScope.commonCriteriaFindFormGridClickOK(selectedCriterias);
+        //parentScope.commonCriteriaFindFormGridClickOK(this.commonCriteriaRowData);        
     }
 
     commonCriteriaGridClickCancel(){
@@ -138,7 +147,7 @@ class CommonCriteriaFindFormController{
     }
 }
 
-export function openCommonCriteriaFindForm(pageScope, type){
+export function openCommonCriteriaFindForm(pageScope, type, allowMultiple){
     angular.element('#commonCriteriaQueryTab').trigger('click');
     if(type == "IP"){
         angular.element('#ipCriteria').show();
