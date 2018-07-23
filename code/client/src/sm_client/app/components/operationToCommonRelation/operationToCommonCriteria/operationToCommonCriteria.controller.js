@@ -264,12 +264,11 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
     cancelCriteria(){
         this.operationToCommonCriteriaGridData = angular.copy(this.originalOperationToCommonCriteriaGridData);
         this.gridClean = true;
-       // this.loadOpCommonCriteriaList();
     }
 
     openCommonCriteriaForm(){
         angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        openCommonCriteriaFindForm( this, "IP" );
+        openCommonCriteriaFindForm( this, "IP" , true);
     }
 
     commonCriteriaFindFormGridClickOK(data){

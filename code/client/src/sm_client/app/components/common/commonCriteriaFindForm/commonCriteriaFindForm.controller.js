@@ -4,7 +4,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
-
+var multiSelect = false;
 //Currently supported module types (IP) From web release II
 
 class CommonCriteriaFindFormController{
@@ -69,7 +69,6 @@ class CommonCriteriaFindFormController{
             dataSource: 'vm.results'
         }
         gridConfig['selection']= {
-            mode: "multiple",
             allowSelectAll: false,
             showCheckBoxesMode: 'none'
         }
@@ -77,7 +76,12 @@ class CommonCriteriaFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.commonCriteriaListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else{
+                getGridInstance( this.commonCriteriaListGridContainer ).option( 'selection.mode', 'single' );
+            }
             var dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -134,7 +138,6 @@ class CommonCriteriaFindFormController{
         let dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
         let selectedCriterias = dataGrid.getSelectedRowsData();
         parentScope.commonCriteriaFindFormGridClickOK(selectedCriterias);
-        //parentScope.commonCriteriaFindFormGridClickOK(this.commonCriteriaRowData);        
     }
 
     commonCriteriaGridClickCancel(){
@@ -147,10 +150,20 @@ class CommonCriteriaFindFormController{
     }
 }
 
-export function openCommonCriteriaFindForm(pageScope, type, allowMultiple){
+export function openCommonCriteriaFindForm(pageScope, type, selectionModeMultiple){
     angular.element('#commonCriteriaQueryTab').trigger('click');
     if(type == "IP"){
         angular.element('#ipCriteria').show();
+    }
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        }
+        else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
     }
     
     parentScope = pageScope;
