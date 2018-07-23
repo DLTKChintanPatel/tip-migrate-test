@@ -19,6 +19,8 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.operationToCommonCriteriaGridData =[];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
+        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'E';
+
         this.loadData();
         this.gridClean = true;
         let self1 = this;
@@ -62,9 +64,9 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
     operationCodeToCommonCriteriaSetGridConfig(self){
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.operationToCommonCriteriaService.getCriteriaGridColumns(this.vari[0]);
-        // gridConfig['selection'] = { mode: "multiple" };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
+        gridConfig['editable'] = false;
         gridConfig['export'] = {
             enabled: true
         }
@@ -98,7 +100,11 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         }
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart',e);
-            e.component.columnOption("statusCode", "allowEditing", false);
+            if(e.data.businessUnit != this.userData.businessUnit){
+                e.cancel = true;
+            }else{
+                e.component.columnOption("statusCode", "allowEditing", false);
+            }
         }
         gridConfig['onRowInserted'] = (e) => {
             this.gridClean = false;
@@ -115,9 +121,17 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig['onInitNewRow'] = (e) =>{
             $log.info('onInitNewRow', e);
             e.component.columnOption("criteriaCode", "allowEditing", true);
-            //e.component.columnOption("statusCode", "cssClass", '');
         }
         gridConfig['onCellPrepared'] = (e) =>{
+            if(e.rowType == "data" && e.column.command == "edit")
+            {
+                var $links = e.cellElement.find(".dx-link");
+                if(e.row.data.businessUnit != this.userData.businessUnit){
+                    $links.filter(".dx-link-edit").remove();
+                    $links.filter(".dx-link-delete").remove();
+                }
+            }
+
             if (e.rowType != "data" || !e.row.isEditing){
                 return;
             }
@@ -128,7 +142,6 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
             e.data.criteriaCode = e.data.criteriaCode.toUpperCase();
-            //put in code to pull information for criteriaCode
 
             let defer = $.Deferred();
             this.insertRow(e.data, defer, e);
@@ -141,7 +154,6 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             $log.info('onRowRemoving', e);
             if(e.data.businessUnit != this.userData.businessUnit){
                 e.cancel = true;
-                alert('cannot delete');
             }else{
                 let defer = $.Deferred();
                 this.deleteRow(e.data, defer);
@@ -204,6 +216,11 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             $log.info('inserting row: ', data);
             if(data.data.message){
                 this.warningMessage = data.data.message;
+                if(data.data.messsage = "Criteria Relation Exists"){
+                    this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                }else if(data.data.message ="No Active Criteria Exists"){
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                }
                 defer.reject(this.warningMessage);
             }else{
                 let params2 = {
