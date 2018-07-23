@@ -11,17 +11,24 @@ import specificCriteriaService from './specificCriteria.svc';
 import specificCriteriaQuery from './specificCriteriaQuery/specificCriteriaQuery';
 import specificCriteriaDetail from './specificCriteriaDetail/specificCriteriaDetail';
 import specificCriteriaList from './specificCriteriaList/specificCriteriaList';
-/// import auditResult from './auditResult/auditResult';
+import specificCriteriaReview from './specificCriteriaReview/specificCriteriaReview';
 import specificCriteriaDomain from './specificCriteria.domain';
+import operationFindForm from '../../common/operationFindForm/operationFindForm';
+import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
+import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
+import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
 
 import 'angular-ui-sortable';
 
 let specificCriteria = angular.module('app.specificcriteria', [
     'ui.router',
     'ui.bootstrap',
+    'operationfindform','processcodefindform',
+    'partnumberfindform','customerfindform',
     specificCriteriaQuery.name,
     specificCriteriaDetail.name,
-    specificCriteriaList.name
+    specificCriteriaList.name,
+    specificCriteriaReview.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

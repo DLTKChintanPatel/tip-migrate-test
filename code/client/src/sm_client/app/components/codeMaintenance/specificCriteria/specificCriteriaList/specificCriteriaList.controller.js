@@ -49,7 +49,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED', function(event,arg){
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.changeSelectedRow();
          });
 
@@ -82,10 +82,14 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         gridConfig.export = {
             "enabled": true
         };
+        gridConfig.paging = {
+            "enabled": false
+        };
         gridConfig.scrolling = {
             "mode": "virtual"
         };
         gridConfig.height = 500;
+        gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
             'dataSource':            'vm.results',
             'editing.allowUpdating': false,
@@ -110,6 +114,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     self.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.specificcriteriadomain.setSelectedListRow( self.critRowData );
+                    self.updateHeaderInfo(self.critRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -175,8 +180,10 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             //     this.listGridSelect(e, false);
             // }
             this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( e.data );
-            this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[this.domain.currentCritRecordIndex];
+            this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[this.specificcriteriadomain.currentCritRecordIndex];
             this.changeSelectedRow()
+            this.$state.go( 'app.specificcriteria.specificcriteriadetail' );
+
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -197,6 +204,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         let dataGrid = getGridInstance( this.specificCriteriaListGridContainer );
         dataGrid.selectRows( this.specificcriteriadomain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.specificcriteriadomain.currentCritRecordIndex );
+        this.updateHeaderInfo(this.specificcriteriadomain.selectedListRow);
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

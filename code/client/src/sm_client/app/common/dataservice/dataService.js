@@ -495,6 +495,10 @@ class DataService {
         return this.doPut( 'ip/findFaiRecord', params );
     }
 
+    getAqlSampleList(params){
+        return this.doPut('/getAqlSampleList', params);
+    }
+
     getTcSetup ( qryParms ) {
         return this.doPut( 'traceableConfiguration/setup', qryParms );
     }
@@ -1134,6 +1138,14 @@ class DataService {
 
     getSpecificCriteriaList ( params ) {
         return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
+    }
+
+    saveIpCriteriaRecord(params){
+        return this.doPut( 'ipMaintenance/saveIpCriteria', params );
+    }
+
+    getDescriptionListsData(){
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
     }
 
     getNCListForPartNumber ( partNumber ) {
