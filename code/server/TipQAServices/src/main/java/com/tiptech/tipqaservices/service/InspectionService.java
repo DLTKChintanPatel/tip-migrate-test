@@ -3501,7 +3501,41 @@ public class InspectionService {
         return response;
     }
     
-    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception{
+    private String validateIpCriteria( IpCriteria rec, IpSetup ipSetup, boolean isCreate, List<String> warningsAccepted ) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        String businessUnit = rec.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
+        if ( warningsAccepted == null ) {
+            warningsAccepted = new ArrayList<>();
+        }
+        
+        if ( isCreate ) {
+        
+            ValidationType validationType = ValidationType.fromString( ipSetup.getPnValidate() );
+            resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
+            addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+
+            validationType = ValidationType.fromString( ipSetup.getOperationValidate() );
+            resultPair = validationService.validateOperation( rec.getOperationCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.IP, "F", null );
+            addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
+
+            validationType = ValidationType.fromString( ipSetup.getPcValidate() );
+            resultPair = validationService.validateProcessCode( rec.getProcessCode(), buList, validationType, EnumTypes.MODULE_NAME.IP, false );
+            addThisFailure( fails, resultPair, validationType, "processCode", warningsAccepted );
+        
+        }
+
+        String tempMessage = "";
+        if ( fails.size() > 0 ) {
+            tempMessage = new ObjectMapper().writeValueAsString( fails );
+        }
+
+        return tempMessage.trim();
+        
+    }
+    
+    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();
@@ -3536,6 +3570,15 @@ public class InspectionService {
         if(ipCriteria != null && isNullorEmpty(request.getMessage())){
             // TODO: Validate the data based on requirements
             org.springframework.beans.BeanUtils.copyProperties(requestData, ipCriteria, PropertyHelper.getNullPropertyNames(request));
+            
+            if ( request.isIsCreating() ) {
+                // perform validations
+                String message = validateIpCriteria( ipCriteria, ipSetup, true, request.getUserAcceptedWarnings() );
+                if ( StringUtils.isNotEmpty( message ) ) {
+                    request.setMessage( message );
+                    return request;
+                }
+            }
             this.initializeOrUpdateIpCrit(request, ipCriteria, ipSetup);
             if(ipCriteriaPk != 0){
                 ipCriteria.setIpCriteriaPk(ipCriteriaPk);
