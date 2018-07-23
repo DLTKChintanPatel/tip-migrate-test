@@ -290,6 +290,7 @@ public class InspectionDAO extends BaseDAO {
         return ipResultAuditList;
     }
 
+    // This method saves the Ip Criteria when using criteria in the inspection
     public void saveIpCriteria ( IpCriteria ipCriteria ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -326,6 +327,7 @@ public class InspectionDAO extends BaseDAO {
         }
     }
 
+    // This method saves the history when using criteria in the inspection
     public void saveIpCriteriaHist ( IpCriteriaHist ipCriteriaHist ) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1934,7 +1936,7 @@ public class InspectionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( IpTransact.class );
+        query.addEntity( IpCriteria.class );
 
         query.setParameterList( "buList", buList );
         if ( !isNullorEmpty( request.getOperationCode() ) ) {
@@ -2166,5 +2168,34 @@ public class InspectionDAO extends BaseDAO {
         }
         return list;
     }
+    
+    // This method saves the Ip Criteria and it's history record for maintenance screen
+    public void saveIpCriteriaAndHist ( IpCriteria ipCriteria , boolean isNewRecord) throws Exception {
+        ZNextId zNextIdIpCrit = null;
+
+        if (isNewRecord) {
+            zNextIdIpCrit = getNext("IP_CRITERIA", ipCriteria.getBusinessUnit(), "CRIT_SN");
+            ipCriteria.setCritSn(zNextIdIpCrit.getNextId());
+        }
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            IpCriteriaHist ipResultHist = new IpCriteriaHist();
+            PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
+            session.saveOrUpdate( ipCriteria );
+            session.save( ipResultHist );
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
 
 }

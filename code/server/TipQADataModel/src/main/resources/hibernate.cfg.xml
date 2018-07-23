@@ -319,5 +319,9 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GOperationCustomPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransSpecInstRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GClassCode.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GSampleLevels.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GSamplePlans.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAqlSample.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
