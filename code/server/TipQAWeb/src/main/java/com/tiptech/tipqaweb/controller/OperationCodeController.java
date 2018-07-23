@@ -197,7 +197,7 @@ public class OperationCodeController {
     public BaseDTO deleteOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
-            response = operationCodeService.deleteOperationCodeToCommonCriteria(request);
+            response = operationCodeService.deleteOperationCodeToCommonCriteria( request );
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

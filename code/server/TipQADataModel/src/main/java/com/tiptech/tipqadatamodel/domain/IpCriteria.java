@@ -2,7 +2,11 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -21,6 +25,8 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
@@ -48,12 +54,18 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private Long frequency;
      private String quantityType;
      private BigDecimal quantity;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateExpires;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateNextLoad;
      private BigDecimal quantityCount;
      private String referenceLocation;
      private String accountability;
      private String approvedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private long attachmentGrpTemplate;
@@ -75,9 +87,13 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private Long reviewCommentsMtsn;
      private String isReviewTextRevised;
      private String completedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private Long forceCompReplacementCount;
      private String hostMrpType;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private Long stepOrder;
      private String prvntIfPriorCritIncmp;
@@ -85,6 +101,11 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private String hostOrganization;
      private Long stepOrderSub;
      private Long minimumDecimalPrecision;
+     private String isInstTextRevised;
+     private String isDmTempAttachmentRevised;
+     private String isVisibleAttachmentRevised;
+     private String instAttachmentRevised;
+     private String instText;
      
     public IpCriteria() {
         super();
@@ -193,6 +214,93 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
        this.hostOrganization = hostOrganization;
        this.stepOrderSub = stepOrderSub;
     }
+
+    public IpCriteria(long ipCriteriaPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String rework, Long displayOrder, Long percentQty, String skillLevel, Long instMtsn, String engineering, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String processCode, String periodType, String frequencyType, Long frequency, String quantityType, BigDecimal quantity, Date dateExpires, Date dateNextLoad, BigDecimal quantityCount, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, Long forceCompReplacementCount, String hostMrpType, Date hostLastImportDate, Long stepOrder, String prvntIfPriorCritIncmp, String customerNumber, String hostOrganization, Long stepOrderSub, Long minimumDecimalPrecision, String isInstTextRevised, String isDmTempAttachmentRevised, String isVisibleAttachmentRevised, String instAttachmentRevised, String instText) {
+        this.ipCriteriaPk = ipCriteriaPk;
+        this.critSn = critSn;
+        this.operationCode = operationCode;
+        this.partNumber = partNumber;
+        this.partRevision = partRevision;
+        this.critCode = critCode;
+        this.critRev = critRev;
+        this.critDesc = critDesc;
+        this.aql = aql;
+        this.measurementReq = measurementReq;
+        this.critDate = critDate;
+        this.whoModified = whoModified;
+        this.specMin = specMin;
+        this.specMax = specMax;
+        this.target = target;
+        this.planCode = planCode;
+        this.units2 = units2;
+        this.firstarticle = firstarticle;
+        this.lotByLot = lotByLot;
+        this.classification = classification;
+        this.inspectionLevel = inspectionLevel;
+        this.rework = rework;
+        this.displayOrder = displayOrder;
+        this.percentQty = percentQty;
+        this.skillLevel = skillLevel;
+        this.instMtsn = instMtsn;
+        this.engineering = engineering;
+        this.spcCritSn = spcCritSn;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+        this.defectLocation = defectLocation;
+        this.processCode = processCode;
+        this.periodType = periodType;
+        this.frequencyType = frequencyType;
+        this.frequency = frequency;
+        this.quantityType = quantityType;
+        this.quantity = quantity;
+        this.dateExpires = dateExpires;
+        this.dateNextLoad = dateNextLoad;
+        this.quantityCount = quantityCount;
+        this.referenceLocation = referenceLocation;
+        this.accountability = accountability;
+        this.approvedBy = approvedBy;
+        this.dateApproved = dateApproved;
+        this.critStatus = critStatus;
+        this.attachmentGrpTemplate = attachmentGrpTemplate;
+        this.negativeTolerance = negativeTolerance;
+        this.bilateralTolerance = bilateralTolerance;
+        this.positiveTolerance = positiveTolerance;
+        this.measurementType = measurementType;
+        this.toleranceType = toleranceType;
+        this.preloadQtyType = preloadQtyType;
+        this.numberRowsPerPiece = numberRowsPerPiece;
+        this.attachmentGrpViewable = attachmentGrpViewable;
+        this.gdtPrimary = gdtPrimary;
+        this.gdtDescription = gdtDescription;
+        this.toolNumbersRequired = toolNumbersRequired;
+        this.minimumNumberToolsRequired = minimumNumberToolsRequired;
+        this.componentPartNumber = componentPartNumber;
+        this.allowAttributeSpecs = allowAttributeSpecs;
+        this.requireRevision = requireRevision;
+        this.reviewCommentsMtsn = reviewCommentsMtsn;
+        this.isReviewTextRevised = isReviewTextRevised;
+        this.completedBy = completedBy;
+        this.dateCompleted = dateCompleted;
+        this.forceCompReplacementCount = forceCompReplacementCount;
+        this.hostMrpType = hostMrpType;
+        this.hostLastImportDate = hostLastImportDate;
+        this.stepOrder = stepOrder;
+        this.prvntIfPriorCritIncmp = prvntIfPriorCritIncmp;
+        this.customerNumber = customerNumber;
+        this.hostOrganization = hostOrganization;
+        this.stepOrderSub = stepOrderSub;
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+        this.isInstTextRevised = isInstTextRevised;
+        this.isDmTempAttachmentRevised = isDmTempAttachmentRevised;
+        this.isVisibleAttachmentRevised = isVisibleAttachmentRevised;
+        this.instAttachmentRevised = instAttachmentRevised;
+        this.instText = instText;
+    }
+
+
+
+    
+    
    
     public long getIpCriteriaPk() {
         return this.ipCriteriaPk;
@@ -719,6 +827,50 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     public void setPk(long pk) {
         ipCriteriaPk = pk;
     }
+
+    public String getIsInstTextRevised() {
+        return isInstTextRevised;
+    }
+
+    public void setIsInstTextRevised(String isInstTextRevised) {
+        this.isInstTextRevised = isInstTextRevised;
+    }
+
+    public String getIsDmTempAttachmentRevised() {
+        return isDmTempAttachmentRevised;
+    }
+
+    public void setIsDmTempAttachmentRevised(String isDmTempAttachmentRevised) {
+        this.isDmTempAttachmentRevised = isDmTempAttachmentRevised;
+    }
+
+    public String getIsVisibleAttachmentRevised() {
+        return isVisibleAttachmentRevised;
+    }
+
+    public void setIsVisibleAttachmentRevised(String isVisibleAttachmentRevised) {
+        this.isVisibleAttachmentRevised = isVisibleAttachmentRevised;
+    }
+
+    public String getInstAttachmentRevised() {
+        return instAttachmentRevised;
+    }
+
+    public void setInstAttachmentRevised(String instAttachmentRevised) {
+        this.instAttachmentRevised = instAttachmentRevised;
+    }
+
+    public String getInstText() {
+        return instText;
+    }
+
+    public void setInstText(String instText) {
+        this.instText = instText;
+    }
+    
+    
+    
+    
 
     @Override
     public Long getMinimumDecimalPrecision() {

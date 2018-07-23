@@ -408,14 +408,14 @@ public class OperationCodeService {
             businessUnitList = businessUnitService.getBusinessUnitList(opToComCrit.getBusinessUnit());
             criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(opToComCrit, businessUnitList);
         }
-        
+
         return response;
     }
-    
+
     public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        criteriaDAO.deleteOperationCodeToCommonCriteria(request);
-        return null;
+        criteriaDAO.deleteOperationCodeToCommonCriteria( request );
+        return response;
     }
-    
+
 }

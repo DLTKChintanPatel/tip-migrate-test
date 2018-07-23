@@ -1098,7 +1098,7 @@ public class CriteriaDAO extends BaseDAO{
         return isSuccess;
     }
     //sets extension table rStatus to "I"
-    public boolean deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request) throws Exception{
+    public boolean deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request) throws Exception {
         IpOperationToCrit opCrit = new IpOperationToCrit();
         IpOperationToCritExt opCritExt = new IpOperationToCritExt();
        
@@ -1127,12 +1127,11 @@ public class CriteriaDAO extends BaseDAO{
             session.update(opCritExt);
             
             tx.commit();
-            session.close();
-
-        }catch(Exception e){
+        } catch( Exception e ){
             tx.rollback();
-            session.close();
             throw e;
+        } finally {
+            session.close();
         }
             return isSuccess;
     }

@@ -617,8 +617,6 @@ public class WorkOrderDAO extends BaseDAO {
         StringBuffer sb = new StringBuffer(11000);
         sb.append("  SELECT G_WORK_ORDER_OPERATION_STEPS.*,\n");
         sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n");
-//        sb.append("         G_OPERATION_HIST.OPERATION_DESC AS TEMP,\n" );
-//        sb.append("         G_OPERATION_EXT.REQ_SFE_WITNESS,\n" );
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
@@ -699,15 +697,16 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS')\n");
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
-        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT \n");
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");
+        sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE)\n");
         sb.append("      AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION)\n");
         sb.append("      AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n");
         //operation extension table
-//        sb.append("LEFT JOIN G_OPERATION_EXT ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_EXT.OPERATION_CODE)\n");
-//	sb.append("AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT\n");
-//	sb.append("AND G_WORk_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION\n");
+        sb.append("LEFT JOIN G_OPERATION_EXT ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_EXT.OPERATION_CODE)\n");
+	sb.append("AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT\n");
+	sb.append("AND G_WORk_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION\n");
 
         sb.append("WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n");
         sb.append("           (SELECT MAX(STEP_SN) \n");
