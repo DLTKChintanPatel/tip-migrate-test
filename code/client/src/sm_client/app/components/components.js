@@ -1,4 +1,4 @@
-import '../../styles/devExTheme.css!';
+// import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './transfer/transfer';

@@ -1,5 +1,5 @@
-import 'DevExpress/css/dx.common.css!';
-import '../../styles/devExTheme.css!';
+// import 'DevExpress/css/dx.common.css!';
+// import '../../styles/devExTheme.css!';
 
 import angular from 'angular';
 import assetmanagement from './assetmanagement/assetmanagement';
