@@ -967,7 +967,7 @@ class ShopFloorExecutionController extends ComponentController {
                             //process
                             self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                             self.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I");
-                            self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus != "I" );
+                            self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" );
                       
                     } else {
                         self.domain.currentOperationInfo.hasBeenOverridden = false;
@@ -2373,13 +2373,13 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#nonSerializedCompletionModal" ).modal( "hide" );
             this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
             angular.element( "#warningModalParent" ).modal( "show" );
-            return deferred.reject();
+            deferred.reject();
         } else if ( completionQty > ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ) ) {
             angular.element( "#nonSerializedCompletionModal" ).modal( "hide" );
             let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace( "%completionQty%", completionQty );
             this.warningMessage = warningMessage.replace( "%highestQtyAllowed%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
             angular.element( "#warningModalParent" ).modal( "show" );
-            return deferred.reject();
+            deferred.reject();
         }else if(this.domain.currentOperationInfo.operation.launchExternalType == 'N' &&
                 (this.domain.currentOperationInfo.operation.reqSfeWitness =='M' || this.domain.currentOperationInfo.operation.reqSfeWitness =='P')){
             let params = {
@@ -2392,20 +2392,22 @@ class ShopFloorExecutionController extends ComponentController {
             }
             this.dataService.getOpWitnessedComplete(params).then( data =>{
                 if(data.data.success){
-                    return deferred.resolve();
+                    deferred.resolve();
                 }else if(this.domain.currentOperationInfo.operation.reqSfeWitness =='M'){
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
                     this.warningMessage = warningMessage.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
                     angular.element( "#notWitnessedQuantityWarn" ).modal( "show" );
-                    return deferred.reject();
+                    deferred.reject();
                 }else if(this.domain.currentOperationInfo.operation.reqSfeWitness =='P'){
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
                     this.warningMessage = warningMessage.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
                     angular.element( "#notWitnessedQuantityPrev" ).modal( "show" );
-                    return deferred.reject();
+                    deferred.reject();
                 }
             });
-        }        
+        } else {
+            deferred.resolve();
+        }   
         return deferred.promise;
     }
 
