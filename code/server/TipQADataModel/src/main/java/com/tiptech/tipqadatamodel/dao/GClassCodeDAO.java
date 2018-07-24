@@ -32,7 +32,7 @@ public class GClassCodeDAO {
         Criteria ca = session.createCriteria(GClassCode.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
 //        ca.add(Restrictions.eq("RStatus","A"));
-        List<GClassCode> repsonse = ca.list(); 
-        return repsonse;
+        List<GClassCode> response = ca.list(); 
+        return response;
      }
 }

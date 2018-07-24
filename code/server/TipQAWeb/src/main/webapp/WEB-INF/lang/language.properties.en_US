@@ -2735,3 +2735,4 @@ DUPLICATE_CRITERIA_EXISTS: A duplicate Common Criteria Relation already exists i
 DUPLICATE_SPECIFIC_INSTRUCTION = A duplicate active or inactive Specific Instruction record with a matching header already exists in the database.
 SPECIFIC_INSTRUCTIONS_HISTORY = Specific Instructions History
 NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS = You are not authorized to access Specific Instructions Code maintenance.
+CLASSCODE_REQUIRED_1916 = Please enter a Classification Code, required for Sample Method 1916
