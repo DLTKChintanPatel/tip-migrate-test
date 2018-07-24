@@ -14,6 +14,10 @@ class SpecificInstructionController extends ComponentController{
         this.specificInstructionService = specificInstructionService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        if(!this.userData.menuAccessMap.SNfrmSnSpecInstruct218){
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
+            this.$state.go('error', {data: this.warningMessage });
+        }
     }
 
     setRecord(record){
