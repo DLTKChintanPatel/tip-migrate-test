@@ -1005,6 +1005,7 @@ public class ShopFloorService {
         memoReq.setrStatus( "A" );
         memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
         response.setText( memoService.getMemoText( memoReq, req.getBusinessUnit() ).getText() );
+        response.setAttachmentGrp(operationSteps.getStepOrderAttachmentGrp());
 
         return response;
     }

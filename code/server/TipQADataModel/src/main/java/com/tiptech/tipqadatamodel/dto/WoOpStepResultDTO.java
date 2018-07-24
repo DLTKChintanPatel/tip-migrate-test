@@ -1,0 +1,448 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.math.BigDecimal;
+import java.util.Date;
+
+/**
+ *
+ * @author Anand
+ */
+public class WoOpStepResultDTO {
+
+    //GWorkOrderOperationSteps
+    private String workOrder;
+    private long stepSn;
+    private long groupId;
+    private long routeRev;
+    private String operationCode;
+    private long stepOrder;
+    private String altOperation;
+    private BigDecimal operationHours;
+    private String businessUnit;
+    private String workCenter;
+    private String operationStatus;
+    private String deptCode;
+    private String reworkType;
+    private String processCode;
+    private String toolNum;
+    private String priorityOverrideType;
+    private String skillLevel;
+    private String launchExternalType;
+    private String stepOrderDesc;
+    private String RStatus;
+    private String whoModifiedStep;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModifiedStep;
+    private String hostMrpType;
+    private String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date hostLastImportDate;
+    private long hostItemid;
+    private long stepOrderSub;
+    private String fromHost;
+    private String reworkStep;
+    private long stepOrderMtsn;
+    private long stepOrderAttachmentGrp;
+    private String opControlInspection;
+    private String opControlManufacturing;
+    private String opControlOsp;
+    private BigDecimal qtyAccepted;
+    private BigDecimal qtyScrap;
+    private BigDecimal qtyNcr;
+    private BigDecimal qtyMfg;
+    private long GWorkOrderOperStepsPk;
+    private long opcodeRevision;
+
+    //GOperationHist
+    private String operationDesc;
+    
+    public WoOpStepResultDTO () {
+    
+    }
+    
+    public WoOpStepResultDTO ( Object[] element ) {
+        
+        this.workOrder = (String) element[0];
+        this.stepSn = ( element[1] != null ) ? ( (BigDecimal) element[1] ).longValue() : 0;
+        this.groupId = ( element[2] != null ) ? ( (BigDecimal) element[2] ).longValue() : 0;
+        this.routeRev = ( element[3] != null ) ? ( (BigDecimal) element[3] ).longValue() : 0;
+        this.operationCode = (String) element[4];
+        this.stepOrder = ( element[5] != null ) ? ( (BigDecimal) element[5] ).longValue() : 0;
+        this.altOperation = (String) element[6];
+        this.operationHours = ( element[7] != null ) ? (BigDecimal) element[7] : BigDecimal.ZERO;
+        this.businessUnit = (String) element[8];
+        this.workCenter = (String) element[9];
+        this.operationStatus = (String) element[10];
+        this.deptCode = (String) element[11];
+        this.reworkType = (String) element[12];
+        this.processCode = (String) element[13];
+        this.toolNum = (String) element[14];
+        this.priorityOverrideType = (String) element[15];
+        this.skillLevel = (String) element[16];
+        this.launchExternalType = (String) element[17];
+        this.stepOrderDesc = (String) element[18];
+        this.RStatus = (String) element[19];
+        this.whoModifiedStep = (String) element[20];
+        this.dateModifiedStep = ( element[21] != null ) ? (Date) element[21] : null;
+        this.hostMrpType = (String) element[22];
+        this.hostOrganization = (String) element[23];
+        this.hostLastImportDate = ( element[24] != null ) ? (Date) element[24] : null;
+        this.hostItemid = ( element[25] != null ) ? ( (BigDecimal) element[25] ).longValue() : 0;
+        this.stepOrderSub = ( element[26] != null ) ? ( (BigDecimal) element[26] ).longValue() : 0;
+        this.fromHost = (String) element[27];
+        this.reworkStep = (String) element[28];
+        this.stepOrderMtsn = ( element[29] != null ) ? ( (BigDecimal) element[29] ).longValue() : 0;
+        this.stepOrderAttachmentGrp = ( element[30] != null ) ? ( (BigDecimal) element[30] ).longValue() : 0;
+        this.opControlInspection = (String) element[31];
+        this.opControlManufacturing = (String) element[32];
+        this.opControlOsp = (String) element[33];
+        this.qtyAccepted = ( element[34] != null ) ? (BigDecimal) element[34] : BigDecimal.ZERO;
+        this.qtyScrap = ( element[35] != null ) ? (BigDecimal) element[35] : BigDecimal.ZERO;
+        this.qtyNcr = ( element[36] != null ) ? (BigDecimal) element[36] : BigDecimal.ZERO;
+        this.qtyMfg = ( element[37] != null ) ? (BigDecimal) element[37] : BigDecimal.ZERO;
+        this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
+        this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
+        this.operationDesc = (String) element[40];
+    }
+
+    public long getGWorkOrderOperStepsPk() {
+        return GWorkOrderOperStepsPk;
+    }
+
+    public void setGWorkOrderOperStepsPk(long GWorkOrderOperStepsPk) {
+        this.GWorkOrderOperStepsPk = GWorkOrderOperStepsPk;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public long getStepSn() {
+        return stepSn;
+    }
+
+    public void setStepSn(long stepSn) {
+        this.stepSn = stepSn;
+    }
+
+    public long getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(long groupId) {
+        this.groupId = groupId;
+    }
+
+    public long getRouteRev() {
+        return routeRev;
+    }
+
+    public void setRouteRev(long routeRev) {
+        this.routeRev = routeRev;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public long getStepOrder() {
+        return stepOrder;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getAltOperation() {
+        return altOperation;
+    }
+
+    public void setAltOperation(String altOperation) {
+        this.altOperation = altOperation;
+    }
+
+    public BigDecimal getOperationHours() {
+        return operationHours;
+    }
+
+    public void setOperationHours(BigDecimal operationHours) {
+        this.operationHours = operationHours;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getDeptCode() {
+        return deptCode;
+    }
+
+    public void setDeptCode(String deptCode) {
+        this.deptCode = deptCode;
+    }
+
+    public String getReworkType() {
+        return reworkType;
+    }
+
+    public void setReworkType(String reworkType) {
+        this.reworkType = reworkType;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getToolNum() {
+        return toolNum;
+    }
+
+    public void setToolNum(String toolNum) {
+        this.toolNum = toolNum;
+    }
+
+    public String getPriorityOverrideType() {
+        return priorityOverrideType;
+    }
+
+    public void setPriorityOverrideType(String priorityOverrideType) {
+        this.priorityOverrideType = priorityOverrideType;
+    }
+
+    public String getSkillLevel() {
+        return skillLevel;
+    }
+
+    public void setSkillLevel(String skillLevel) {
+        this.skillLevel = skillLevel;
+    }
+
+    public String getLaunchExternalType() {
+        return launchExternalType;
+    }
+
+    public void setLaunchExternalType(String launchExternalType) {
+        this.launchExternalType = launchExternalType;
+    }
+
+    public String getStepOrderDesc() {
+        return stepOrderDesc;
+    }
+
+    public void setStepOrderDesc(String stepOrderDesc) {
+        this.stepOrderDesc = stepOrderDesc;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
+    }
+
+    public String getWhoModifiedStep() {
+        return whoModifiedStep;
+    }
+
+    public void setWhoModifiedStep(String whoModifiedStep) {
+        this.whoModifiedStep = whoModifiedStep;
+    }
+
+    public Date getDateModifiedStep() {
+        return dateModifiedStep;
+    }
+
+    public void setDateModifiedStep(Date dateModifiedStep) {
+        this.dateModifiedStep = dateModifiedStep;
+    }
+
+    public String getHostMrpType() {
+        return hostMrpType;
+    }
+
+    public void setHostMrpType(String hostMrpType) {
+        this.hostMrpType = hostMrpType;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public long getHostItemid() {
+        return hostItemid;
+    }
+
+    public void setHostItemid(long hostItemid) {
+        this.hostItemid = hostItemid;
+    }
+
+    public long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getFromHost() {
+        return fromHost;
+    }
+
+    public void setFromHost(String fromHost) {
+        this.fromHost = fromHost;
+    }
+
+    public String getReworkStep() {
+        return reworkStep;
+    }
+
+    public void setReworkStep(String reworkStep) {
+        this.reworkStep = reworkStep;
+    }
+
+    public long getStepOrderMtsn() {
+        return stepOrderMtsn;
+    }
+
+    public void setStepOrderMtsn(long stepOrderMtsn) {
+        this.stepOrderMtsn = stepOrderMtsn;
+    }
+
+    public long getStepOrderAttachmentGrp() {
+        return stepOrderAttachmentGrp;
+    }
+
+    public void setStepOrderAttachmentGrp(long stepOrderAttachmentGrp) {
+        this.stepOrderAttachmentGrp = stepOrderAttachmentGrp;
+    }
+
+    public String getOpControlInspection() {
+        return opControlInspection;
+    }
+
+    public void setOpControlInspection(String opControlInspection) {
+        this.opControlInspection = opControlInspection;
+    }
+
+    public String getOpControlManufacturing() {
+        return opControlManufacturing;
+    }
+
+    public void setOpControlManufacturing(String opControlManufacturing) {
+        this.opControlManufacturing = opControlManufacturing;
+    }
+
+    public String getOpControlOsp() {
+        return opControlOsp;
+    }
+
+    public void setOpControlOsp(String opControlOsp) {
+        this.opControlOsp = opControlOsp;
+    }
+
+    public BigDecimal getQtyAccepted() {
+        return qtyAccepted;
+    }
+
+    public void setQtyAccepted(BigDecimal qtyAccepted) {
+        this.qtyAccepted = qtyAccepted;
+    }
+
+    public BigDecimal getQtyScrap() {
+        return qtyScrap;
+    }
+
+    public void setQtyScrap(BigDecimal qtyScrap) {
+        this.qtyScrap = qtyScrap;
+    }
+
+    public BigDecimal getQtyNcr() {
+        return qtyNcr;
+    }
+
+    public void setQtyNcr(BigDecimal qtyNcr) {
+        this.qtyNcr = qtyNcr;
+    }
+
+    public BigDecimal getQtyMfg() {
+        return qtyMfg;
+    }
+
+    public void setQtyMfg(BigDecimal qtyMfg) {
+        this.qtyMfg = qtyMfg;
+    }
+
+    public long getOpcodeRevision() {
+        return opcodeRevision;
+    }
+
+    public void setOpcodeRevision(long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
+    }
+
+    public String getOperationDesc() {
+        return operationDesc;
+    }
+
+    public void setOperationDesc(String operationDesc) {
+        this.operationDesc = operationDesc;
+    }
+    
+    
+}

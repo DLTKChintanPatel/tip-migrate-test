@@ -7,6 +7,12 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidatePNReqestDTO;
+import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
@@ -295,6 +301,57 @@ public class WorkOrderController {
         }
 
 
+        return response;
+    }
+    
+    @RequestMapping( value = "wo/getWoPickList", method = RequestMethod.PUT )
+    public WoPickListResponseDTO getWoPickList ( @RequestBody WoPickListRequestDTO req ) {
+        WoPickListResponseDTO response = new WoPickListResponseDTO();
+        try {
+            if (req != null) {
+                response = workOrderService.getWoPickList( req );
+            }
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WoPickListResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+
+        return response;
+    }
+        
+    @RequestMapping( value = "wo/getWoBOM", method = RequestMethod.PUT )
+    public WoBOMResponseDTO getWoBOM ( @RequestBody WoBOMRequestDTO req ) {
+        WoBOMResponseDTO response = new WoBOMResponseDTO();
+        try {
+            if (req != null) {
+                response = workOrderService.getWoBOM( req );
+            }
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WoBOMResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
+
+        return response;
+    }
+    
+    @RequestMapping( value = "wo/getWoOpStepRel", method = RequestMethod.PUT )
+    public WoOpStepRelResponseDTO getWoOpStepRel ( @RequestBody WoOpStepRelRequestDTO req ) {
+        WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
+        try {
+            if (req != null) {
+                response = workOrderService.getWoOpStepRel( req );
+            }
+        } catch ( Exception e ) {
+            System.out.println( req.toString() );
+            logger.error( e.getMessage(), e );
+            response = new WoOpStepRelResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
     
