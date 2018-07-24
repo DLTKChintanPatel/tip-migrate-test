@@ -1,3 +1,4 @@
+// LINT_TAG C1DD115B9A446144181E427B2219636A83E50FAC6C613629245391294EF696A7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -292,8 +293,8 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("         AND DENY_VIEW_EDIT = 'T')");
         sql.append("  AND (d.DM_STATUS <> 'OBS') ");
         sql.append("  AND (d.DM_STATUS <> 'VD') ");
-        sql.append("  AND (t.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') ");
-        sql.append("       OR (d.DOC_REVIEW_DATE < 20-JUL-18 04.19.28 PM)) ");
+        sql.append("  AND ((t.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') ");
+        sql.append("        OR (d.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) ");
         sql.append("  AND ((t.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (d.DOC_SUPERSEDED = 'F')) ");
         sql.append("  AND (r.BUSINESS_UNIT IN :businessUnits) ");
         if(req.getDmsn() != null) {
@@ -355,10 +356,10 @@ public class AttachmentsDAO extends BaseDAO {
         }
         
         List<Object[]> resultList = query.list();
-        List<DMTemplateDTO> response = new ArrayList<DMTemplateDTO>();
+        List<DMTemplateDTO> response = new ArrayList<>();
         for(Object[] row : resultList) {
             DMTemplateDTO entry = new DMTemplateDTO();
-            entry.setDmsn((Long)row[0]);
+            entry.setDmsn((BigDecimal)row[0]);
             entry.setDocTitle((String)row[1]);
             entry.setDocRev((String)row[2]);
             entry.setFilename((String)row[3]);
@@ -367,7 +368,7 @@ public class AttachmentsDAO extends BaseDAO {
             entry.setDmReferenceDoc((String)row[6]);
             entry.setFactoryCode((String)row[7]);
             entry.setLocation((String)row[8]);
-            entry.setDmrsn((Long)row[9]);
+            entry.setDmrsn((BigDecimal)row[9]);
             entry.setBusinessUnit((String)row[10]);
             entry.setDmStatus((String)row[11]);
             response.add(entry);
@@ -699,10 +700,6 @@ public class AttachmentsDAO extends BaseDAO {
         }
 
         return responseDTO;
-    }
-    
-    private long getNextAttachId(String tableName, String businessUnit) {
-        return getNextId(tableName, businessUnit, "ATTACHMENT");
     }
     
     public boolean insertEmailAttachment(long messageId, byte[] attachment, String fileName, String businessUnit){

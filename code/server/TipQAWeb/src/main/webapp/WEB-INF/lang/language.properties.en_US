@@ -2731,3 +2731,6 @@ COMPLETE_PARTIAL = Complete Partial
 BUSINESS_UNIT_INFO = Business Unit Information
 FILE_NAME = File Name
 LOCATION = Location
+WARNING = Warning
+IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED = Is this attachment considered "Proprietary" or "Export Restricted"?
+ERROR = Error
