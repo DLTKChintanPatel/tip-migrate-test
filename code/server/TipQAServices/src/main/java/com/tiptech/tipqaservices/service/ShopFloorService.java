@@ -1,4 +1,4 @@
-// LINT_TAG C9D89E726F8024947D10B991592890430351C1C6E878A5123E26E7D7352147F8
+// LINT_TAG 351E72C34E49801CEDAF45AC4F809D00D304286EEEF27E3DD2D9DDD6279CE25F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -753,10 +753,6 @@ public class ShopFloorService {
 
             if (!isNull(gOperation)) {
                 opCode = gOperation.getOperationCode();
-                opRev = gOperation.getRevision();
-                opCtrlIns = gOperation.getOpControlInspection();
-                opCtrlMfg = gOperation.getOpControlManufacturing();
-                opCtrlOsp = gOperation.getOpControlOsp();
             }
             
             List<GSerialAssign> gsaList = new ArrayList<>();
