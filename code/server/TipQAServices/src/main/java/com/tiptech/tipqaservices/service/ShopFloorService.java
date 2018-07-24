@@ -314,15 +314,24 @@ public class ShopFloorService {
             
             
             if(!isNull(specificInstructionToSave.getSnSpecInstructionsPk()) && specificInstructionToSave.getSnSpecInstructionsPk() != 0) {
-                SnSpecInstructions oldSpecInstruction = shopFloorDAO.getSpecificInstructionByPk(specificInstructionToSave.getSnSpecInstructionsPk());
-                oldSpecInstruction.setRStatus("I");
-                shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false);
+                SFEInstructionDataRequestDTO sfeInstDataRequestDto = new SFEInstructionDataRequestDTO(specificInstructionToSave.getBusinessUnit(), 
+                                                                                                      specificInstructionToSave.getSpecInstSn(), 
+                                                                                                      specificInstructionToSave.getSpecInstRev());
                 
+                List<SnSpecInstructions> existingInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto, businessUnits);
+                if(existingInstructions.size() > 0) {
+                    SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
+                    oldSpecInstruction.setRStatus("I");
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(oldSpecInstruction, false);
 
-                // set it to make sure new SnSpecInstructions is saved
-                specificInstructionToSave.setSnSpecInstructionsPk(0);
+                    // set it to make sure new SnSpecInstructions is saved
+                    specificInstructionToSave.setSnSpecInstructionsPk(0);
 
-                specificInstructionToSave.setSpecInstRev(oldSpecInstruction.getSpecInstRev() + 1);
+                    specificInstructionToSave.setSpecInstRev(oldSpecInstruction.getSpecInstRev() + 1);
+                } else {
+                    response.setMessage("No SnSpecInstructions found to update");
+                    return response;
+                }
             } else {
                 SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
                 if(StringHelper.isNullorEmpty(specificInstructionToSave.getPartRevision())) {
