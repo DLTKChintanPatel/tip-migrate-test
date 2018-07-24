@@ -76,11 +76,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     cancelChanges() {
-        this.specificInstructionRecord = angular.copy(this.originalSpecificInstruction);
-        this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
-        this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDate( this.specificInstructionRecord.dateModified ) : null;
-        this.domain.saveDataDisable = true;
+        this.domain.currentSelectedSpecificInstructionRecord = angular.copy(this.originalSpecificInstruction);
+        this.initializeVariables();
         this.domain.isDataModified = false;
+        this.domain.isCreatingNewSpecificInstruction = false;
+    }
+
     deleteSpecificInstruction() {
         this.specificInstructionRecord = angular.copy(this.specificInstructionRecord);
         this.specificInstructionRecord.rstatus = "I";
