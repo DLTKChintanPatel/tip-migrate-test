@@ -467,14 +467,20 @@ public class ShopFloorService {
             if ( !isSuccessClock && !isSuccessWoSteps ) {
                 response.setMessage( "SAVE_FAILED" );
             } else {
-                GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord( request.getgWorkOrderStep().getWorkOrder(), request.getgWorkOrderStep().getBusinessUnit() );
-                if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
-                    record.setWorkOrderStatus( "WIP" );
-                    woStatusDAO.updateWorkOrderStatusRecord( record );
-                }
+                startWorkOrderOperation(request.getgWorkOrderStep().getWorkOrder(), request.getgWorkOrderStep().getBusinessUnit() );
             }
         }
         return response;
+    }
+    
+    private boolean startWorkOrderOperation(String workOrder, String businessUnit) {
+        boolean success = false;
+        GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(workOrder, businessUnit);
+        if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
+            record.setWorkOrderStatus( "WIP" );
+            success = woStatusDAO.updateWorkOrderStatusRecord( record );
+        }
+        return success;
     }
 
     public SFEClockDTO getClockState ( SFEClockRequestDTO req ) {
@@ -1007,7 +1013,7 @@ public class ShopFloorService {
         memoReq.setrStatus( "A" );
         memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
         response.setText( memoService.getMemoText( memoReq, req.getBusinessUnit() ).getText() );
-
+        response.setAttachmentGrp(operationSteps.getStepOrderAttachmentGrp());
         return response;
     }
 
@@ -1016,7 +1022,7 @@ public class ShopFloorService {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();
         GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps( req.getStepSn(), req.getBusinessUnit() );
         long stepOrderSn = memoService.saveMemo( "G", userInfo.getBusinessUnit(), req.getText(), operationSteps.getStepOrderMtsn() );
-        shopFloorDAO.updateOperationStepsStepSN( req.getStepSn(), stepOrderSn, req.getBusinessUnit() );
+        shopFloorDAO.updateOperationStepsStepSN( req.getStepSn(), stepOrderSn, req.getStepOrderAttachmentGrp(), req.getBusinessUnit() );
         SFEOperationNotesRequestDTO ret = new SFEOperationNotesRequestDTO();
         ret.setStepSn( req.getStepSn() );
         ret.setBusinessUnit( req.getBusinessUnit() );

@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class SFEUpdateOperationNotesRequestDTO  extends BaseRequestDTO{
     public Long stepSn;
     public String text;
+    public long stepOrderAttachmentGrp;
 
     public Long getStepSn() {
         return stepSn;
@@ -27,6 +28,14 @@ public class SFEUpdateOperationNotesRequestDTO  extends BaseRequestDTO{
 
     public void setText(String text) {
         this.text = text;
+    }
+
+    public long getStepOrderAttachmentGrp() {
+        return stepOrderAttachmentGrp;
+    }
+
+    public void setStepOrderAttachmentGrp(long stepOrderAttachmentGrp) {
+        this.stepOrderAttachmentGrp = stepOrderAttachmentGrp;
     }
     
     public boolean validate() throws Exception {

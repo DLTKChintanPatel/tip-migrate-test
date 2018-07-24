@@ -747,25 +747,27 @@ public class ShopFloorDAO extends BaseDAO {
         return response;
     }
 
-    public GWorkOrderOperationSteps getOperationSteps ( long mtsn, String businessUnit ) {
+    public GWorkOrderOperationSteps getOperationSteps ( long stepSn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GWorkOrderOperationSteps.class );
-        cr.add( Restrictions.eq( "stepSn", mtsn ) );
+        cr.add( Restrictions.eq( "stepSn", stepSn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         Object temp = cr.uniqueResult();
         GWorkOrderOperationSteps sfeOperationSteps = (GWorkOrderOperationSteps) temp;
         return sfeOperationSteps;
     }
 
-    public void updateOperationStepsStepSN ( Long stepSn, Long stepOrderSn, String businessUnit ) {
+    public void updateOperationStepsStepSN ( Long stepSn, long stepOrderSn, long attachmenetGrp, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
                 + " SET STEP_ORDER_MTSN = :orderSn \n"
+                + " ,STEP_ORDER_ATTACHMENT_GRP = :attachmentGrp \n"
                 + " WHERE STEP_SN = :stepSn AND BUSINESS_UNIT = :businessUnit" );
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "orderSn", stepOrderSn );
+        query.setParameter( "attachmentGrp", attachmenetGrp );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "stepSn", stepSn );
         query.executeUpdate();
