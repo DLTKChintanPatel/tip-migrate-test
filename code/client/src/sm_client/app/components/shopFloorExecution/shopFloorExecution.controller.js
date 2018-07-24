@@ -157,6 +157,21 @@ class ShopFloorExecutionController extends ComponentController {
         } );
         //Auto focus input field when page opens
         angular.element( '#qeInput' ).focus();
+
+        this.operationNotes = null;
+        this.operationAttachSettings = {
+            isViewOnly: false,
+            moduleType: "G",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
+        };
+        this.setupAttachBars(this.operationAttachSettings);
+
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
         // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
@@ -1628,6 +1643,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.getClockState(alternateId);
                 }
                 this.getClockState();
+                this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
             }
         } );
     }
@@ -1685,6 +1701,7 @@ class ShopFloorExecutionController extends ComponentController {
                             $log.info( "witness clocked off" );
                         }
                         this.getClockState(witnessUserId);
+                        this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
                     }
                 });
             }else{
@@ -1706,6 +1723,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.clockOnActive = false;
                         }
                         this.getClockState();
+                        this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
                         // this.scope.$broadcast('LOAD_OPERATIONS');
                     }
                 });
@@ -1730,6 +1748,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData () {
+        //Load Tool Usage Entry Data
         if ( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder ) {
             let params = {
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
@@ -1761,9 +1780,12 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridData = [];
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
+        //Load custom data capture elements
         this.loadCustomElements();
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
         
+        //Load operation notes data
+        this.getOperationNotesData();
     }
 
     fullScreenModal () {
@@ -2938,6 +2960,52 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#zoomMemo" ).modal( "show" );
             openZoomMemoForm( this );
         }
+    }
+
+    saveOperationNotesAttachments ( attachmentGrp ) {
+        this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp = attachmentGrp;
+    }
+
+    getOperationNotesData(){
+        if(this.domain.currentOperationInfo.woOperationStepRecord) {
+            this.operationAttachSettings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
+            let request = {
+                "stepSn": this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+                "businessUnit": this.userData.businessUnit
+            }
+
+            this.shopFloorExecutionService.getOperationNotes(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        self.$state.go('error', { data: data.message });
+                    } 
+                    else{
+                        this.operationNotes = data;
+                        this.domain.setSfeOperationNotesData(data);
+                    }
+            });
+        }
+    } 
+
+    saveOperationData(){
+        let request = {
+            stepSn: this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+            text: this.operationNotes.text,
+            stepOrderAttachmentGrp: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp,
+            businessUnit: this.userData.businessUnit
+        }
+        this.shopFloorExecutionService.updateOperationNotes(request)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message && data.messageType == 'ERROR') {
+                    self.$state.go('error', { data: data.message });
+                } 
+                else{
+                    this.operationNotes = data;
+                    this.domain.setSfeOperationNotesData(data);
+                }
+            });
     }
 }
 

@@ -34,6 +34,14 @@ class ShopFloorExecutionService {
         return this.dataService.getOpWitnessTransList(params).then(result).then(result=> result.data);
     }
 
+    getOperationNotes(request){
+        return this.dataService.getOperationNotes(request).then(result => result.data);
+    }
+
+    updateOperationNotes(request){
+        return this.dataService.updateOperationNotes(request).then(result => result.data);
+    }
+
     getOpListGridColumns ( lang ) {
         let columns = [
             {
