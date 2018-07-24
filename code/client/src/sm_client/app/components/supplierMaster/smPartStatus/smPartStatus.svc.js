@@ -41,7 +41,7 @@ class smPartStatusService {
         return this.dataService.getSmRecord(request).then(result => result.data);
     }
 
-    getListGridColumns(lang, srSetup){
+    getListGridColumns(lang, srSetup, $scope, $compile){
          let columns = [
            {
                 allowEditing: false,
@@ -97,7 +97,13 @@ class smPartStatusService {
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
                 allowEditing: false,
-                cssClass: 'readonly'
+                cssClass: 'readonly',
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {            
                 alignment: 'center',
@@ -126,7 +132,7 @@ class smPartStatusService {
         return columns;
     }
 
-    getSmTypeListGridColumns(lang){
+    getSmTypeListGridColumns(lang, $scope, $compilel){
          let columns = [
             {            
                 alignment: 'center',

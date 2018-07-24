@@ -37,7 +37,7 @@ class smCommodityService {
         return this.dataService.getSmRecord(request).then(result => result.data);
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang, $scope, $compile){
          let columns = [
             // {
             //     allowEditing: false,
@@ -71,7 +71,13 @@ class smCommodityService {
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
-                allowEditing: false
+                allowEditing: false,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {            
                 alignment: 'center',

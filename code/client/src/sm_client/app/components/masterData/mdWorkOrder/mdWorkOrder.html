@@ -60,6 +60,18 @@
                     {{vm.vari[0].WORK_ORDER}}
                 </a>
             </li>
+            <li id="woNotes" role="presentation" ui-sref-active="active" style="max-width:13em">
+                <a id="tab_3" ng-attr-title="{{vm.vari[0].WO_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.wonotes"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].WO_NOTES}}
+                </a>
+            </li>
+            <li id="woSerialNumbers" role="presentation" ui-sref-active="active" style="max-width:10em">
+                    <a id="tab_4" ng-attr-title="{{vm.vari[0].SERIAL_NUMBERS}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.woserialnumbers"
+                        aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].SERIAL_NUMBERS}}
+                    </a>
+                </li>
         </ul>
         <ui-view></ui-view>
     </div>

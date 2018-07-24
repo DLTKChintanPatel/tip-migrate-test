@@ -300,13 +300,29 @@ class mdRoutingOpStepController extends mdRoutingController {
             e.data.opControlOsp = 'F';
             e.data.fromHost = 'F';
         }
+
+        gridConfig.onCellClick = ( e ) => {
+            if(self.opRecordedEdited == false){
+                self.newRec = self.opStepListGridData.indexOf( e.data );
+                e.component.selectRowsByIndexes( self.newRec );
+            }else{
+                e.cancel = true;
+            }
+            
+        }
+
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
 
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length != 0 ) {
-                self.newRec = self.opStepListGridData.indexOf( e.data );
-                e.component.selectRowsByIndexes( self.newRec );
+            //var keys = e.component.getSelectedRowKeys();
+            
+            // if ( keys.length != 0 ) {
+            //     self.newRec = self.opStepListGridData.indexOf( e.data );
+            //     e.component.selectRowsByIndexes( self.newRec );
+            // }
+            var index = self.opStepListGridData.indexOf( e.data );
+            if(self.opRecordedEdited == true && index != self.selectedStepIndex){
+               e.cancel = true;
             }
             
         };
@@ -411,22 +427,22 @@ class mdRoutingOpStepController extends mdRoutingController {
     getListGridColumns(lang){
         let columns = [
            {            
-               alignment: 'center', //can edit
+               alignment: 'center', 
                dataField: 'stepOrder',
                caption: lang.STEP_ORDER
            }, 
            {            
-                alignment: 'center', //can edit
+                alignment: 'center', 
                 dataField: 'stepOrderDesc',
                 caption: lang.STEP_ORDER_DESCRIPTION
             },
             {            
-                alignment: 'center', //can edit
+                alignment: 'center', 
                 dataField: 'stepOrderSub',
                 caption: lang.SUB_STEP_ORDER
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'operationCode',
                 caption: lang.OPERATION_CODE
             },
@@ -438,61 +454,77 @@ class mdRoutingOpStepController extends mdRoutingController {
             //     cssClass:     'readonly',
             //  },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'launchExternalType',
                 caption: lang.OPERATION_METHOD
             },
             {            
-                alignment: 'center',   //can edit
+                alignment: 'center',   
                 dataField: 'opControlInspection',
                 caption: lang.INSPECTION, 
-                //dataType: 'boolean',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
-                alignment: 'center',   //can edit
+                alignment: 'center',   
                 dataField: 'opControlManufacturing',
                 caption: lang.MANUFACTURING,
-                //dataType: 'boolean',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
-                alignment: 'center',   //can edit
+                alignment: 'center',  
                 dataField: 'opControlOsp',
                 caption: lang.OSP,
-               // dataType: 'boolean',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'deptCode',
                 caption: lang.DEPARTMENT_CODE
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'workCenter',
                 caption: lang.WORK_CENTER
             },
             {            
                 alignment: 'center',
-                dataField: 'reworkStep', //can edit
+                dataField: 'reworkStep', 
                 caption: lang.REWORK_STEP,
-                //dataType: 'boolean',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'reworkType',
                 caption: lang.REWORK_TYPE
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'operationHours',
                 caption: lang.OPERATION_HOURS
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'altOperation',
                 caption: lang.ALTERNATE_OPERATION
             },
             {            
-                alignment: 'center',  //can edit
+                alignment: 'center',  
                 dataField: 'priorityOverrideType',
                 caption: lang.PRIORITY_OVERRIDE_TYPE
             },
@@ -507,7 +539,11 @@ class mdRoutingOpStepController extends mdRoutingController {
                 alignment: 'center',
                 dataField: 'fromHost',
                 caption: lang.FROM_HOST,
-                //dataType: 'boolean',
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.fromHost == 'T' || data.fromHost == true)? true: false;
+                    return cellvalue;
+                },
                 allowEditing: false,
                 cssClass:     'readonly'
             },
@@ -540,7 +576,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 cssClass:     'readonly'
             },
             {            
-                alignment: 'center',   //can edit
+                alignment: 'center',  
                 dataField: 'routingSequenceId',
                 caption: lang.ROUTE_SEQ_ID
             },                      

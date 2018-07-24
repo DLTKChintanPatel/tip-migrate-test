@@ -7,9 +7,10 @@ import * as Globalize from 'jquery/globalize';
 // import * as dx from 'DevExpress';
 // import Grid from '../../grid/grid';
 import itemMasterControlFormComponent from './itemMasterControlForm.component';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let itemMasterControlFormModule = angular.module('itemmastercontrolform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'infodrilldownform'
 ])
 .directive('tipitemmastercontrolform', itemMasterControlFormComponent);
 

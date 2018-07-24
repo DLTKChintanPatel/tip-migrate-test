@@ -14,6 +14,7 @@ import ManufacturerFindForm from '../../common/manufacturerFindForm/manufacturer
 
 let alternatePartFindFormModule = angular.module('alternatepartfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar', 'manufacturerfindform', 'infodrilldownform'
+])
 .directive('tipalternatepartfindform', alternatePartFindFormComponent);
 
 export default alternatePartFindFormModule;

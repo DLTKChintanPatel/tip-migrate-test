@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import sourceIdentificationComponent from './sourceIdentification.component';
 import sourceIdentificationService from './sourceIdentification.svc';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let sourceIdentification = angular.module('sourceIdentification', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -12,7 +12,7 @@ import * as dx from 'DevExpress';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
 import RestServiceProvider from '../../common/dataservice/restServiceProvider';
 
-let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap']);
+let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap', 'dmtemplatefindform']);
     
 attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $filter, $uibModal, $timeout, restService, $log) {
     var API_BASE_URL = restService.getUrl();

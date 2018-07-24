@@ -5,7 +5,7 @@ import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SupplierRecoveryController extends SupplierManagementController{
-    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
         this.domain = suppliermanagementdomain;        
         this.supplierMasterDomain = suppliermasterdomain;     
@@ -23,6 +23,8 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.availableDocTypes = [];
         this.gridContainer = this.enums.SUPPLIER_RECOVERY_GRID_CONTAINER;
         this.supplierRecoveryListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
+        this.$scope = $scope;
+        this.$compile = $compile;
         
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
@@ -108,7 +110,7 @@ class SupplierRecoveryController extends SupplierManagementController{
 
     listGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];
@@ -269,6 +271,25 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.gridInstance.selectRowsByIndexes(this.sqmData.length-1);     
     }
     
+    drilldownEnteredBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.enteredBy, this.vari[0].ENTERED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownProcessedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.processedBy, this.vari[0].PROCESSED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }    
 }
 
 export default SupplierRecoveryController;

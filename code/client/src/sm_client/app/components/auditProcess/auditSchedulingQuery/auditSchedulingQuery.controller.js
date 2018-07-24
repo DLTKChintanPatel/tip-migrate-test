@@ -212,6 +212,8 @@ class AuditSchedulingQueryController extends AuditProcessController {
                 dataSourceName: "amSchedulingQueryObj",
                 bindValue: "assignedTo",
                 ngClickEventName: "openFindFormForAssignedTo",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownAssignedTo"
             },
             {
                 id: "approvedBy",
@@ -223,6 +225,8 @@ class AuditSchedulingQueryController extends AuditProcessController {
                 dataSourceName: "amSchedulingQueryObj",
                 bindValue: "approvedBy",
                 ngClickEventName: "openFindFormForApprovedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownApprovedBy"
             },
             {
                 id: "factoryCode",
@@ -244,6 +248,8 @@ class AuditSchedulingQueryController extends AuditProcessController {
                 dataSourceName: "amSchedulingQueryObj",
                 bindValue: "toBeAudited",
                 ngClickEventName: "openFindFormForToBeAudited",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownToBeAudited"
             },
             {
                 id: "dateApprovedFrom",
@@ -316,6 +322,8 @@ class AuditSchedulingQueryController extends AuditProcessController {
                 width: 'col-sm-4 col-md-4 col-xs-6',
                 dataSourceName: "amSchedulingQueryObj",
                 bindValue: "auditedBy",
+                isDrilldown: true,
+                drilldownClickEventName: "drilldownAuditedBy"
             },
             {
                 id: "fracasIdentification",
@@ -389,6 +397,22 @@ class AuditSchedulingQueryController extends AuditProcessController {
             },
         ];
 
+    }
+
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.amSchedulingQueryObj.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownApprovedBy() {
+        this.viewInfoDrilldown(this.amSchedulingQueryObj.approvedBy, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownToBeAudited() {
+        this.viewInfoDrilldown(this.amSchedulingQueryObj.toBeAudited, this.vari[0].TO_BE_AUDITED, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownAuditedBy() {
+        this.viewInfoDrilldown(this.amSchedulingQueryObj.auditedBy, this.vari[0].AUDITED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     assingViewDataSources(generalView, adminDrawerView ) {

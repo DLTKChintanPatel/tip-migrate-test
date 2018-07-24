@@ -9,7 +9,7 @@ class NcActionHistoryService {
         return this.dataService.getNcActionHistoryList(request).then(result => result.data);
     }
 
-    getActionHistoryGridColumns(lang, vm){
+    getActionHistoryGridColumns(lang, vm, $scope, $compile){
         let columns = [
             {
                 alignment:'center',
@@ -57,7 +57,13 @@ class NcActionHistoryService {
             {
                 alignment:'center',
                 dataField:'actionBy',
-                caption: lang.ACTION_BY
+                caption: lang.ACTION_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.actionBy) {
+                        container.append(`${options.data.actionBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownActionBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment:'center',
@@ -76,6 +82,7 @@ class NcActionHistoryService {
         ];
         return columns;
     }
+
     getComments(params){
         //Needs 
         //businessUnit

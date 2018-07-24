@@ -78,27 +78,27 @@
                     </a>
                 </li>
                 <li id="sfeWorkInstructionList" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" 
+                    <a id="sfe_workinstruction_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionlist"
                         aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].LIST}}
                     </a>
                 </li>
                 <li id="sfeWorkInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel"
+                    <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionsteprelation"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vm.vari[0].OPERATION_STEP_RELATION}}
                     </a>
                 </li>
                 <li id="sfeWorkInstructionSpecificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
+                    <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificinstructions.sfeworkinstructionspecificinstructionslist"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
                     </a>
                 </li>
                 <li id="sfeWorkInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel"
+                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
@@ -111,7 +111,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="generalWorkInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="white-bk" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

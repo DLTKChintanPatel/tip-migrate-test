@@ -251,6 +251,10 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.ncLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
     defaultUiFields () {
         this.NCDrawerView = [
 
@@ -425,6 +429,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":     true,
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "loginid",
+                "isDrilldown":    true,
+                "drilldownClickEventName": "drilldownRevisedBy"
             },
             {
                 "id":             "ndate",

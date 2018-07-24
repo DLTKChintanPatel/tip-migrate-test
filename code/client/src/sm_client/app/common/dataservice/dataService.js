@@ -483,6 +483,14 @@ class DataService {
         return this.doPut( 'find/queryIpCommonCriteriaList', params );
     }
 
+    findDmTemplateList ( params ) {
+        return this.doPut( 'find/dmTemplates', params );
+    }
+
+    applyDmTemplate ( params ) {
+        return this.doPut( 'dm/applyTemplate', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }
@@ -497,6 +505,10 @@ class DataService {
 
     findFaiIpRecords ( params ) {
         return this.doPut( 'ip/findFaiRecord', params );
+    }
+
+    getAqlSampleList ( params ) {
+        return this.doPut( '/getAqlSampleList', params );
     }
 
     getTcSetup ( qryParms ) {
@@ -861,6 +873,10 @@ class DataService {
         }
     }
 
+    updateSnUpperLevel ( params ) {
+        return this.doPut( 'traceableConfiguration/updateSnUpperLevel', params );
+    }
+
     updateTcLowerLevel ( params ) {
         return this.doPut( 'traceableConfiguration/updateLowerLevel', params );
     }
@@ -1138,6 +1154,14 @@ class DataService {
 
     getSpecificCriteriaList ( params ) {
         return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
+    }
+
+    saveIpCriteriaRecord ( params ) {
+        return this.doPut( 'ipMaintenance/saveIpCriteria', params );
+    }
+
+    getDescriptionListsData () {
+        return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -2866,8 +2890,8 @@ class DataService {
         return this.doPut( 'saveOrUpdateOperationCodeData', params );
     }
 
-    saveOrUpdateSpecificInstructionData(params) {
-        return this.doPut('saveorupdatespecificinstructiondata', params);
+    saveOrUpdateSpecificInstructionData ( params ) {
+        return this.doPut( 'saveorupdatespecificinstructiondata', params );
     }
 
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting ( params ) {
@@ -3004,13 +3028,29 @@ class DataService {
     getWOQueryResult ( params ) {
         return this.doPut( '/getWOQueryResult', params );
     }
-    
+
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
 
     getOperationToCommonCriteria ( params ) {
         return this.doPut( '/getOperationToCommonCriteria', params );
+    }
+
+    getOperationToCommonCriteriaList ( params ) {
+        return this.doPut( 'getOperationToCommonCriteriaList', params );
+    }
+
+    saveOrUpdateOperationToCommonCriteria ( params ) {
+        return this.doPut( 'createOrUpdateOperationToCommonCriteria', params );
+    }
+    
+    deleteOperationToCommonCriteria( params ){
+        return this.doPut( 'deleteOperationToCommonCriteria', params );
+    }
+
+    saveMultipleOperationToCommonCriteria( params ){
+        return this.doPut( 'insertMultipleOperationToCommonCriteria', params);
     }
 
     // First Article Inspection
@@ -3030,31 +3070,55 @@ class DataService {
         return this.doPut( 'fai/deleteFirstReceipt', params );
     }
 
-    getRoutingList( params ) {
-        return this.doPut('getRoutingList', params );
+    getRoutingList ( params ) {
+        return this.doPut( 'getRoutingList', params );
     }
 
-    getRoutingData( params ) {
-        return this.doPut('getRoutingData', params );
+    getRoutingData ( params ) {
+        return this.doPut( 'getRoutingData', params );
     }
 
-    saveUpdateRouting( params ) {
-        return this.doPut('createSaveRoutingData', params );
+    saveUpdateRouting ( params ) {
+        return this.doPut( 'createSaveRoutingData', params );
     }
 
-    deleteRoutingData( params ) {
-        return this.doPut('deleteRoutingData', params );
+    deleteRoutingData ( params ) {
+        return this.doPut( 'deleteRoutingData', params );
     }
-    getRoutingOpCodes( params ) {
-        return this.doPut('getRoutingOpCodes', params );
-    }
-
-    reactivateRouting( params ) {
-        return this.doPut('reactivateRouting', params );
+    getRoutingOpCodes ( params ) {
+        return this.doPut( 'getRoutingOpCodes', params );
     }
 
-    deleteWorkOrderData(params){
-        return this.doPut('deleteWorkOrderData',params);
+    reactivateRouting ( params ) {
+        return this.doPut( 'reactivateRouting', params );
+    }
+
+    deleteWorkOrderData ( params ) {
+        return this.doPut( 'deleteWorkOrderData', params );
+    }
+
+    validatePartNumAndPopulateData ( params ) {
+        return this.doPut( 'wo/validatePartNumAndPopulate', params );
+    }
+
+    getWorkOrderNotes ( params ) {
+        return this.doPut( 'wo/getWorkOrderNotes', params );
+    }
+
+    updateWorkOrderNotes ( params ) {
+        return this.doPut( ' wo/updateWorkOrderNotes', params );
+    }
+
+    getWoSerialNumbers ( params ) {
+        return this.doPut( 'wo/getWoSerialNumbers', params );
+    }
+
+    getRoutingStepRelation( params ){
+        return this.doPut('getRoutingStepRelation',params);
+    }
+
+    getWorkInstructionList( params ){
+        return this.doPut('getWorkInstructionList', params );
     }
 
     static factory ( $q, $http, restService ) {

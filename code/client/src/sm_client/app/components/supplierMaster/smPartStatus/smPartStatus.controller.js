@@ -7,7 +7,7 @@ import ComponentController from '../../components.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class SmPartStatusController extends SupplierMasterController {
-    constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(smPartStatusService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super('smPartStatus', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.location = $location;
@@ -17,6 +17,8 @@ class SmPartStatusController extends SupplierMasterController {
         this.smPartStatusGridContainer = 'smPartStatusGridContainer';
         this.smPartStatusGenericName = this.enums.SUPPLIER_MASTER_PARTS_STATUS_GENERIC_NAME;
         this.srSetup = {}
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.loadGVendor().then(data =>{
             $log.info("constructor GVendor");
             if (this.vari) {
@@ -104,7 +106,7 @@ class SmPartStatusController extends SupplierMasterController {
 
     getListGridConfig(vari,srSetup) {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0], srSetup);
+        gridConfig['columns'] = this.smPartStatusService.getListGridColumns(this.vari[0], srSetup, this.$scope, this.$compile);
         gridConfig['selection'] = { mode: 'single' };
         gridConfig['editing'] =  { mode: 'cell'};
         //gridConfig['editing'] = { mode: 'row', editEnabled: true };
@@ -753,6 +755,15 @@ class SmPartStatusController extends SupplierMasterController {
         }
     }
 
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.smPartStatusGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
 }
 
 export default SmPartStatusController;

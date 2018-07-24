@@ -48,11 +48,13 @@
         <div class="page-header-inner ng-scope">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
+                <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
+                    <span class="glyphicon glyphicon-info-sign" style="color: white;"/>
+                </a>
                 <a ui-sref="dashboard">
-                <img src="images/logo_mine.png" alt="logo" class="logo-default" />
-                <span class="logo-title"><b>TIP</b><i>WEB</i><sup>TM</sup> | {{vm.companyName}}</span>
-
-            </a>
+                    <img src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title"><b>TIP</b><i>WEB</i><sup>TM</sup> | {{vm.companyName}}</span>
+                </a>
             </div>
             <!-- END LOGO -->
             <!-- BEGIN HEADER SEARCH BOX -->
@@ -350,7 +352,7 @@
                                 </a>
                             </li>
                             <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeWorkInstructions822')}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
-                                <a ui-sref="app.shopfloorexecution.sfeworkinstruction">
+                                <a ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery">
                                     <i class="glyphicon glyphicon-check"></i>
                                     <span class="title">{{vm.vari[0].WORK_INSTRUCTION}}</span>
                                 </a>
@@ -384,7 +386,7 @@
                         </a>
                     </li> -->
                     <!--IPfrmIpOperationToCrit121 operation common to relation-->
-                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && !(IPfrmIpOperationToCrit121 == 'N')"> 
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && !(this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType == 'N')"> 
                         <a ui-sref="app.operationtocommonrelation.operationtocommonquery">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].OPERATION_COMMON_RELATION}}</span>
@@ -420,6 +422,28 @@
 
 
 <!--Modals-->
+<!-- Business Unit Info Modal-->
+<!-- Zoom Memo modal : from tipqaUI.html -->
+<div class="modal" id="businessUnitInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12">
+                        <span>
+                            <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_INFO}}">{{vm.vari[0].BUSINESS_UNIT_INFO}}</label>
+                        </span>
+                        <textarea class="form-control form-control-static" rows="8" ng-model="vm.buHomeScreenComment" ng-disabled="true"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
 <!--Change language Modal-->
 <div ng-include src="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
 <!--Enable language Modal-->

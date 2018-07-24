@@ -19,10 +19,6 @@ class ipInspectInspectService {
         return this.dataService.getAttachment( request ).then( result => result.data );
     }
 
-    getIPInspectDTO ( params ) {
-        return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
-    }
-
     getMemoHistText ( params ) {
         return this.dataService.getMemoHistText( params ).then( data => data.data );
     }
@@ -115,7 +111,220 @@ class ipInspectInspectService {
         }
     }
 
-    getIpToolUsageColumns ( lang ) {
+    getIpFaiColumns ( lang, $scope, $compile ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'supersededPartNumber',
+                "caption":   lang.SUPERSEDED_BY_PART_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'supersededPartRevision',
+                "caption":   lang.SUPERSEDED_BY_PART_REVISION
+            },
+            // {
+            //     alignment: "center", //workOrder
+            //     dataField: '',
+            //     caption: lang.
+            // },
+            {
+                "alignment": "center", //Reactivate first article
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
+            },
+            // {
+            //     alignment: "center",//FactoryCode
+            //     dataField: '',
+            //     caption: lang.
+            // },
+            {
+                "alignment": "center",
+                "dataField": 'firstDate',
+                "caption":   lang.DATE_OF_FIRST_ARTICLE_INSPECTION
+            },
+            // {
+            //     alignment: "center",//REACTIVATE FIRST ARTICLE INSPECTION CHECK
+            //     dataField: '',
+            //     caption: lang.
+            // },
+            {
+                "alignment": "center",
+                "dataField": 'reasonForReactivation',
+                "caption":   lang.REASON_FOR_REACTIVATE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'revision',
+                "caption":   lang.REVISION
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.whoModified ) {
+                        container.append( `${options.data.whoModified} ` );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                    }
+                }
+            },
+            {
+                "alignment": "center",
+                "dataField": 'partType',
+                "caption":   lang.PART_TYPE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'faiType',
+                "caption":   lang.FAI_TYPE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'reason',
+                "caption":   lang.REASON_FOR_PARTIAL
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialNum',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'reviewedBy',
+                "caption":      lang.REVIEWED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.reviewedBy ) {
+                        container.append( `${options.data.reviewedBy} ` );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                    }
+                }
+            },
+            {
+                "alignment": "center",
+                "dataField": 'reviewDate',
+                "caption":   lang.REVIEWED_DATE
+            },
+            // {
+            //     alignment: "center", //FAI_SUPPLIER_CODE
+            //     dataField: '',
+            //     caption: lang.
+            // },
+            {
+                "alignment": "center",
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'ipsn',
+                "caption":   lang.SEQUENCE_NUMBER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'faiComplete',
+                "caption":   lang.FIRST_ARTICLE_INSPECTION_COMPLETE
+            },
+            {
+                "alignment":    "center",
+                "dataField":    'completedBy',
+                "caption":      lang.COMPLETED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.completedBy ) {
+                        container.append( `${options.data.completedBy} ` );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>` )( this.$scope ) );
+                    }
+                }
+            },
+            {
+                "alignment": "center",
+                "dataField": 'dateCompleted',
+                "caption":   lang.DATE_COMPLETED
+            },
+            {
+                "alignment": "center",
+                "dataField": 'hardCopy',
+                "caption":   lang.HARD_COPY_PRINTOUT_ON_FILE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'designChange',
+                "caption":   lang.DESIGN_CHANGE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'configEffectiveDate',
+                "caption":   lang.CONFIGURATION_EFFECTIVE_DATE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'mfgSources',
+                "caption":   lang.MANUFACTURING_SOURCES
+            },
+            {
+                "alignment": "center",
+                "dataField": 'mfgProcesses',
+                "caption":   lang.MANUFACTURING_PROCESSES
+            },
+            {
+                "alignment": "center",
+                "dataField": 'mfgInspMethods',
+                "caption":   lang.MANUFACTURING_INSPECTION_METHODS
+            },
+            {
+                "alignment": "center",
+                "dataField": 'mfgLocation',
+                "caption":   lang.MANUFACTURING_LOCATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'toolingMaterials',
+                "caption":   lang.TOOLING_MATERIALS
+            },
+            {
+                "alignment": "center",
+                "dataField": 'naturalManMadeEvent',
+                "caption":   lang.NATURAL_MAN_MADE_EVENT
+            },
+            {
+                "alignment": "center",
+                "dataField": 'productionLapse',
+                "caption":   lang.PRODUCTION_LAPSE
+            },
+            {
+                "alignment": "center",
+                "dataField": 'faiOther',
+                "caption":   lang.OTHER
+            },
+            {
+                "alignment": "center",
+                "dataField": 'customerApprovalReq',
+                "caption":   lang.CUSTOMER_APPROVAL_REQUIRED
+            },
+            {
+                "alignment": "center",
+                "dataField": 'customerEngEval',
+                "caption":   lang.CUSTOMER_ENGINEERING_EVALUATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'customerOversightReq',
+                "caption":   lang.CUSTOMER_OVERSIGHT_REQUIRED
+            },
+        ];
+    }
+
+    getIpToolUsageColumns ( lang, $scope, $compile ) {
         return [
             {
                 "alignment":    "center",
@@ -131,7 +340,7 @@ class ipInspectInspectService {
         ];
     }
 
-    getIpInspectInspectionColumns ( lang, ipType, ipRec ) {
+    getIpInspectInspectionColumns ( lang, ipType, ipRec, $scope, $compile ) {
         return [
             {
                 "alignment":    "center",
@@ -302,201 +511,6 @@ class ipInspectInspectService {
         ];
     }
 
-    getIpFaiColumns ( lang ) {
-        return [
-            {
-                "alignment": "center",
-                "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'supersededPartNumber',
-                "caption":   lang.SUPERSEDED_BY_PART_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'supersededPartRevision',
-                "caption":   lang.SUPERSEDED_BY_PART_REVISION
-            },
-            // {
-            //     alignment: "center", //workOrder
-            //     dataField: '',
-            //     caption: lang.
-            // },
-            {
-                "alignment": "center", //Reactivate first article
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
-            },
-            // {
-            //     alignment: "center",//FactoryCode
-            //     dataField: '',
-            //     caption: lang.
-            // },
-            {
-                "alignment": "center",
-                "dataField": 'firstDate',
-                "caption":   lang.DATE_OF_FIRST_ARTICLE_INSPECTION
-            },
-            // {
-            //     alignment: "center",//REACTIVATE FIRST ARTICLE INSPECTION CHECK
-            //     dataField: '',
-            //     caption: lang.
-            // },
-            {
-                "alignment": "center",
-                "dataField": 'reasonForReactivation',
-                "caption":   lang.REASON_FOR_REACTIVATE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'revision',
-                "caption":   lang.REVISION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
-            },
-            {
-                "alignment": "center",
-                "dataField": 'partType',
-                "caption":   lang.PART_TYPE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'faiType',
-                "caption":   lang.FAI_TYPE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'reason',
-                "caption":   lang.REASON_FOR_PARTIAL
-            },
-            {
-                "alignment": "center",
-                "dataField": 'serialNum',
-                "caption":   lang.SERIAL_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'reviewedBy',
-                "caption":   lang.REVIEWED_BY
-            },
-            {
-                "alignment": "center",
-                "dataField": 'reviewDate',
-                "caption":   lang.REVIEWED_DATE
-            },
-            // {
-            //     alignment: "center", //FAI_SUPPLIER_CODE
-            //     dataField: '',
-            //     caption: lang.
-            // },
-            {
-                "alignment": "center",
-                "dataField": 'poNumber',
-                "caption":   lang.PO_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'ipsn',
-                "caption":   lang.SEQUENCE_NUMBER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'faiComplete',
-                "caption":   lang.FIRST_ARTICLE_INSPECTION_COMPLETE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'completedBy',
-                "caption":   lang.COMPLETED_BY
-            },
-            {
-                "alignment": "center",
-                "dataField": 'dateCompleted',
-                "caption":   lang.DATE_COMPLETED
-            },
-            {
-                "alignment": "center",
-                "dataField": 'hardCopy',
-                "caption":   lang.HARD_COPY_PRINTOUT_ON_FILE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'designChange',
-                "caption":   lang.DESIGN_CHANGE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'configEffectiveDate',
-                "caption":   lang.CONFIGURATION_EFFECTIVE_DATE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgSources',
-                "caption":   lang.MANUFACTURING_SOURCES
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgProcesses',
-                "caption":   lang.MANUFACTURING_PROCESSES
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgInspMethods',
-                "caption":   lang.MANUFACTURING_INSPECTION_METHODS
-            },
-            {
-                "alignment": "center",
-                "dataField": 'mfgLocation',
-                "caption":   lang.MANUFACTURING_LOCATION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'toolingMaterials',
-                "caption":   lang.TOOLING_MATERIALS
-            },
-            {
-                "alignment": "center",
-                "dataField": 'naturalManMadeEvent',
-                "caption":   lang.NATURAL_MAN_MADE_EVENT
-            },
-            {
-                "alignment": "center",
-                "dataField": 'productionLapse',
-                "caption":   lang.PRODUCTION_LAPSE
-            },
-            {
-                "alignment": "center",
-                "dataField": 'faiOther',
-                "caption":   lang.OTHER
-            },
-            {
-                "alignment": "center",
-                "dataField": 'customerApprovalReq',
-                "caption":   lang.CUSTOMER_APPROVAL_REQUIRED
-            },
-            {
-                "alignment": "center",
-                "dataField": 'customerEngEval',
-                "caption":   lang.CUSTOMER_ENGINEERING_EVALUATION
-            },
-            {
-                "alignment": "center",
-                "dataField": 'customerOversightReq',
-                "caption":   lang.CUSTOMER_OVERSIGHT_REQUIRED
-            },
-        ];
-    }
-
     ipInspectionSave ( request ) {
         return this.dataService.ipInspectionSave( request ).then( result => result.data );
     }
@@ -509,8 +523,8 @@ class ipInspectInspectService {
         return this.dataService.setInsertCommonCriteria( params ).then( result => result.data );
     }
 
-    findCommonCriteriaIpList(params){
-        return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
+    findCommonCriteriaIpList ( params ) {
+        return this.dataService.findCommonCriteriaIpList( params ).then( result => result.data );
     }
 
     static factory ( dataService, $q ) {
