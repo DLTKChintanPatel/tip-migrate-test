@@ -448,47 +448,33 @@ public class ShopFloorDAO extends BaseDAO {
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
             cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
-        } else {
-            //cr.add(Restrictions.eq("partNumber", "N/A"));
         }
         
         if(!StringHelper.isNullorEmpty(req.getPartRevision())) {
             cr.add(Restrictions.eq("partRevision", req.getPartRevision()));
-        } else {
-            //cr.add(Restrictions.eq("partRevision", "N/A"));
         }
         
         if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
             cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
-        } else {
-            //cr.add(Restrictions.eq("workOrder", "N/A"));
         }
         
         if(!StringHelper.isNullorEmpty(req.getrStatus())) {
             cr.add(Restrictions.eq("RStatus", req.getrStatus()));
 
-        } else {
-            //cr.add(Restrictions.eq("RStatus", "A"));
         }
         
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
         if(req.getStepOrder() != null && req.getStepOrder() != 0L) {
             cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
-        } else {
-            //cr.add( Restrictions.disjunction()
-                //.add(Restrictions.isNull("stepOrder"))
-                //.add(Restrictions.eq("stepOrder", 0L ))
-            //);
         }
         
         if(req.getSubStepOrder() != null && req.getSubStepOrder() != 0L) {
             cr.add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()));
-        } else {
-            //cr.add( Restrictions.disjunction()
-                //.add(Restrictions.isNull("stepOrderSub"))
-                //.add(Restrictions.eq("stepOrderSub", 0L))
-            //);
+        }
+        
+        if(req.getSpecInstSn() != null && req.getSpecInstSn() != 0L) {
+            cr.add(Restrictions.eq("specInstSn", req.getSpecInstSn()));
         }
         
         List<SnSpecInstructions> response = cr.list();
@@ -1107,7 +1093,7 @@ public class ShopFloorDAO extends BaseDAO {
         return RouteCodeList;
     }
 
-public long getNextSpecificInstructionSn(String businessUnit) {
+    public long getNextSpecificInstructionSn(String businessUnit) {
         ZNextId zNextId;
         zNextId= getNext("SN_SPEC_INSTRUCTIONS", businessUnit, "SPEC_INST_SN");
         long specInstSn = zNextId.getNextId();

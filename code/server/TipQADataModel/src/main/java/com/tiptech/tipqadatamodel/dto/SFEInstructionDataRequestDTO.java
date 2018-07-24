@@ -17,6 +17,7 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long stepOrder;
     private Long subStepOrder;
     private String rStatus;
+    private Long specInstSn;
 
     public SFEInstructionDataRequestDTO() {
         super();
@@ -88,6 +89,14 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         return rStatus;
     }
     
+    public void setSpecInstSn(long specInstSn) {
+        this.specInstSn = specInstSn;
+    }
+
+    public Long getSpecInstSn() {
+        return this.specInstSn;
+    }
+
     public boolean validate() throws Exception {
         boolean result;
         if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getPartRevision() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {
