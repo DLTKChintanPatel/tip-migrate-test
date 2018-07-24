@@ -32,6 +32,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on('COPY_HEADER', function(event, args) {
             self.createNewSpecificInstruction(true);
         })
+        $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event,arg){
+            self.initializeVariables();
+         });
         $scope.$on('AUDIT_TRAIL', function(event, args) {
             self.openAuditTrailModal();
         })

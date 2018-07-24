@@ -26,20 +26,35 @@ class SpecificInstructionController extends ComponentController{
         this.specificInstructionScope.$broadcast('COPY_HEADER');
     }
 
-    firstRecord() {
-
-    }
-
+    // Navigation
     prevRecord() {
-
+        if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
     }
 
     nextRecord() {
+        if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentSpecificInstructionGridResults.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
+        }
 
     }
 
     lastRecord() {
-
+        if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.length - 1;
+            this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
+        };
     }
 
     createNewSpecificInstruction() {
