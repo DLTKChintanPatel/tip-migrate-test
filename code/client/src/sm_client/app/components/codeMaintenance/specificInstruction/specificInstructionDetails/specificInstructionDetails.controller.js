@@ -23,28 +23,43 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on('CANCEL_CHANGES', function(event, args) {
             self.cancelChanges();
         })
+        $scope.$on('COPY_HEADER', function(event, args) {
+            self.createNewSpecificInstruction(true);
+        })
         $scope.$on('AUDIT_TRAIL', function(event, args) {
             self.openAuditTrailModal();
         })
     }
 
-    createNewSpecificInstruction() {
+    createNewSpecificInstruction(isForCopyHeader) {
         this.originalSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
         this.domain.currentSelectedSpecificInstructionRecord = {};
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
-        this.specificInstructionRecord.partNumber = "";
-        this.specificInstructionRecord.operationCode = "";
+        this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : "";
+        this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : "";
         this.specificInstructionRecord.rstatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = "";
-        this.specificInstructionRecord.partRevision = "";
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : "";
+        this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : "";
+        this.specificInstructionRecord.specInstRev = 1;
+        this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.dateModified = "";
+        if(isForCopyHeader) {
+            this.specificInstructionRecord.stepOrder = this.originalSpecificInstruction.stepOrder;
+            this.specificInstructionRecord.stepOrderSub = this.originalSpecificInstruction.stepOrderSub;
+        }
+        this.initAttachmentBars();
 
         this.domain.isDataModified = false;
         this.domain.saveDataDisable = false;
-        this.domain.deleteDisable = false;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
+        this.isSpecificInstructionCommentUpdated = false;
+        this.domain.isCreatingNewSpecificInstruction = true;
+        this.screenIsViewOnly = false;
+        this.domain.isCopyHeaderDisable = true;
     }
 
     cancelChanges() {

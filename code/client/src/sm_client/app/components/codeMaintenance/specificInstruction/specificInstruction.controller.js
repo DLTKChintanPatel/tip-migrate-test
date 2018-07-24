@@ -23,7 +23,7 @@ class SpecificInstructionController extends ComponentController{
     }
 
     copyHeader() {
-
+        this.specificInstructionScope.$broadcast('COPY_HEADER');
     }
 
     firstRecord() {
