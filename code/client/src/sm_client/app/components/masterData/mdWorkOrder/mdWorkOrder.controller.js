@@ -217,7 +217,7 @@ class MDWorkOrderController extends MasterDataController {
         this.domain.selectedListRow.rstatus = "A";
         let params = {
             businessUnit: this.userData.businessUnit,
-            workOrderDetailUpdated: true,
+            isNew: false,
             workOrderRecord: this.domain.selectedListRow,
         }
         this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
@@ -237,6 +237,7 @@ class MDWorkOrderController extends MasterDataController {
             }
         })
     }
+    
 }
 
 export default MDWorkOrderController;

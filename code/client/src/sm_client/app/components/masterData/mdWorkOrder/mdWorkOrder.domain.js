@@ -11,7 +11,7 @@ class MdWorkOrderDomain {
         this.selectedListRow = null;
         this.workOrderNotesData = null;
         this.currentWoRecordIndex = 0;
-        this.isWOActiveList = true;
+        this.active = true;
         this.memoMap = new Map();
        
     }

@@ -3092,6 +3092,18 @@ class DataService {
     getWoSerialNumbers ( params ) {
         return this.doPut( 'wo/getWoSerialNumbers', params );
     }
+
+    getWoPickList ( params ) {
+        return this.doPut( 'wo/getWoPickList', params );
+    }
+
+    getWoBOM ( params ) {
+        return this.doPut( 'wo/getWoBOM', params );
+    }
+
+    getWoOpStepRel ( params ) {
+        return this.doPut( 'wo/getWoOpStepRel', params );
+    }
     
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
