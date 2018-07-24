@@ -2733,3 +2733,5 @@ FILE_NAME = File Name
 LOCATION = Location
 DUPLICATE_CRITERIA_EXISTS: A duplicate Common Criteria Relation already exists in the database. Please re-enter
 DUPLICATE_SPECIFIC_INSTRUCTION = A duplicate active or inactive Specific Instruction record with a matching header already exists in the database.
+SPECIFIC_INSTRUCTIONS_HISTORY = Specific Instructions History
+NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS = You are not authorized to access Specific Instructions Code maintenance.
