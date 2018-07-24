@@ -1,6 +1,9 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class SpecificInstructionController extends ComponentController{
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope) {
@@ -76,6 +79,42 @@ class SpecificInstructionController extends ComponentController{
     reactivateSpecificInstruction() {
         this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
     }
+
+    openPartNumber() {
+        angular.element("#partNumberQuery").modal("show");
+        openPartNumberFindForm(this);
+    }
+
+    partNumberFindFormGridClickOK(partNumberSelectedRows) {
+        angular.element("#partNumberQuery").modal("hide");
+        if(partNumberSelectedRows.length > 0) {
+            this.domain.currentSelectedSpecificInstructionRecord.partNumber = partNumberSelectedRows[0].partNumber;
+        }
+    }
+
+    openOperationFindForm() {
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
+        angular.element("#OperationFind").modal("show");
+        openOperationFindForm( this, findFormParams );
+    }
+
+    selectOperationFind(selectRow) {
+        angular.element("#OperationFind").modal("hide");
+        this.domain.currentSelectedSpecificInstructionRecord.operationCode = selectRow.operationCode;
+    }
+    
+    openWorkOrderFindForm () {
+        angular.element("#WorkOrderFind").modal("show");
+        openWorkOrderFindForm(this);
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        angular.element("#WorkOrderFind").modal("hide");
+        this.domain.currentSelectedSpecificInstructionRecord.workOrder = selectedRow.workOrder;
+    }
+
     dateToFrmtDate(dateObj) {
         let date = new Date(dateObj);
         var str = "" + (date.getMonth() + 1);

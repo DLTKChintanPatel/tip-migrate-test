@@ -3,6 +3,10 @@ import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+
 
 class SpecificInstructionQueryController extends SpecificInstructionController {
     constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -66,6 +70,41 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 }
             }
         })
+    }
+    
+    openPartNumber() {
+        angular.element("#partNumberQuery").modal("show");
+        openPartNumberFindForm(this);
+    }
+
+    partNumberFindFormGridClickOK(partNumberSelectedRows) {
+        angular.element("#partNumberQuery").modal("hide");
+        if(partNumberSelectedRows.length > 0) {
+            this.specificInstructionQuery.partNumber = partNumberSelectedRows[0].partNumber;
+        }
+    }
+
+    openOperationFindForm() {
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
+        angular.element("#OperationFind").modal("show");
+        openOperationFindForm( this, findFormParams );
+    }
+
+    selectOperationFind(selectRow) {
+        angular.element("#OperationFind").modal("hide");
+        this.specificInstructionQuery.operationCode = selectRow.operationCode;
+    }
+    
+    openWorkOrderFindForm () {
+        angular.element("#WorkOrderFind").modal("show");
+        openWorkOrderFindForm(this);
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        angular.element("#WorkOrderFind").modal("hide");
+        this.specificInstructionQuery.workOrder = selectedRow.workOrder;
     }
 }
 
