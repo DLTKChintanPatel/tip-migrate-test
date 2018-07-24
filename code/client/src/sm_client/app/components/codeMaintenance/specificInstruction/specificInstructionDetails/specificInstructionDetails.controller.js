@@ -20,6 +20,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on('CREATE_SPECIFIC_INSTRUCTION', function(event, args) {
             self.createNewSpecificInstruction();
         })
+        $scope.$on('DELETE_SPECIFIC_INSTRUCTION', function(event, args) {
+            self.deleteSpecificInstruction();
+        })
+        $scope.$on('REACTIVATE_SPECIFIC_INSTRUCTION', function(event, args) {
+            self.reactivateSpecificInstruction();
+        })
         $scope.$on('CANCEL_CHANGES', function(event, args) {
             self.cancelChanges();
         })
@@ -29,6 +35,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on('AUDIT_TRAIL', function(event, args) {
             self.openAuditTrailModal();
         })
+    }
+
+    reactivateSpecificInstruction() {
+        this.specificInstructionRecord = angular.copy(this.specificInstructionRecord);
+        this.specificInstructionRecord.rstatus = "A";
+        this.domain.isDataModified = true;
+        this.saveData();
     }
 
     createNewSpecificInstruction(isForCopyHeader) {
@@ -68,6 +81,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDate( this.specificInstructionRecord.dateModified ) : null;
         this.domain.saveDataDisable = true;
         this.domain.isDataModified = false;
+    deleteSpecificInstruction() {
+        this.specificInstructionRecord = angular.copy(this.specificInstructionRecord);
+        this.specificInstructionRecord.rstatus = "I";
+        this.domain.isDataModified = true;
+        this.saveData();
     }
 
     initializeVariables() {

@@ -47,7 +47,7 @@ class SpecificInstructionController extends ComponentController{
     }
 
     deleteSpecificInstruction() {
-
+        this.specificInstructionScope.$broadcast('DELETE_SPECIFIC_INSTRUCTION');
     }
 
     saveData() {
@@ -58,6 +58,9 @@ class SpecificInstructionController extends ComponentController{
         this.specificInstructionScope.$broadcast('CANCEL_CHANGES');
     }
 
+    reactivateSpecificInstruction() {
+        this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
+    }
     dateToFrmtDate(dateObj) {
         let date = new Date(dateObj);
         var str = "" + (date.getMonth() + 1);
