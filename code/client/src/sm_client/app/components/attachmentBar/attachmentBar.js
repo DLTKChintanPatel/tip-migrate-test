@@ -1,4 +1,4 @@
-// LINT_TAG 41FB3505107D24299620DFE81129980C37353C4DBAEBC5172B4DE2D300638A4F
+// LINT_TAG 361171A5E25C4F50B8AF106A05FFE48898B46A86C26D8E8A9502BA4E3C0F3D5B
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -142,7 +142,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
 
                     attachmentUploadDTO.atSn = response.data.atSn;
                     attachmentUploadDTO.atRev = response.data.atRev;
-                    thisScope.attachments.push( attachmentUploadDTO );
+                    thisScope.attachments.push( Object.assign({}, attachmentUploadDTO) );
                     thisScope.settings.attachmentGrp = response.data.attachmentGrp;
                     thisScope.attachments.forEach( function ( element, index, array ) {
                         element.attachmentGrp = response.data.attachmentGrp;
@@ -158,7 +158,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 }
             }, function ( response ) { } );
     };
-    
+
     var convertToBase64 = function () {
         var reader = new FileReader();
 
@@ -395,10 +395,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
     thisScope.selectDmTemplateFind = function ( row ) {
         if ( row ) {
             let params = {
-                "businessUnit":     settings.businessUnit,
+                "businessUnit":     thisScope.settings.businessUnit,
                 "dmsnBusinessUnit": row.businessUnit,
                 "loginId":          dataService.getUser().getUserData().loginId,
-                "moduleType":       settings.moduleType,
+                "moduleType":       thisScope.settings.moduleType,
                 "dmsn":             row.dmsn,
                 "docRev":           row.docRev,
                 "filename":         row.filename,
@@ -406,39 +406,69 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
                 "reuseAttachGrp":   thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false
             };
             if ( thisScope.settings.allowProprietary && thisScope.settings.canShowProprietary ) {
-                modalSettings = getDefaultModalSettings();
-                modalSettings.modalHeader = `${vari[0].WARNING}:`;
-                modalSettings.modalMessage = vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED;
+                let modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = `${thisScope.vari[0].WARNING}:`;
+                modalSettings.modalMessage = thisScope.vari[0].IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED;
                 modalSettings.canShowCancel = true;
-                modalSettings.modalOkText = vari[0].YES;
-                modalSettings.modalCancelText = vari[0].NO;
+                modalSettings.modalOkText = thisScope.vari[0].YES;
+                modalSettings.modalCancelText = thisScope.vari[0].NO;
 
-                modalInstance = showModal( modalSettings );
+                let modalInstance = showModal( modalSettings );
 
                 modalInstance.result.then( function () {
                     params.proprietary = "T";
-                    dataService.applyDmTemplate( params ).then( data => {
-                        if ( !data.data.message ) {
-                            thisScope.saveParent( { "attachmentGrp": data.data.attachmentGrp } );
-                        }
-                    } );
+                    thisScope.applyDmTemplate(params);
                 }, function () {
                     params.proprietary = "F";
-                    dataService.applyDmTemplate( params ).then( data => {
-                        if ( !data.data.message ) {
-                            thisScope.saveParent( { "attachmentGrp": data.data.attachmentGrp } );
-                        }
-                    } );
+                    thisScope.applyDmTemplate(params);
                 } );
             } else {
                 params.proprietary = "F";
-                dataService.applyDmTemplate( params ).then( data => {
-                    if ( !data.data.message ) {
-                        thisScope.saveParent( { "attachmentGrp": data.data.attachmentGrp } );
-                    }
-                } );
+                thisScope.applyDmTemplate(params);
             }
         }
+    };
+
+    thisScope.applyDmTemplate = function( params ) {
+        dataService.applyDmTemplate( params ).then( response => {
+            if ( !response.data.message ) {
+                attachmentUploadDTO.moduleType = params.moduleType;
+                attachmentUploadDTO.filename = params.filename;
+                attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
+                attachmentUploadDTO.storeFile = "T";
+                attachmentUploadDTO.storeDoc = "T";
+                attachmentUploadDTO.businessUnit = params.businessUnit;
+                attachmentUploadDTO.dmsnBusinessUnit = params.dmsnBusinessUnit;
+                attachmentUploadDTO.docViewed = "F";
+                attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
+                if ( response.data.attachmentGrp != null && response.data.attachmentGrp > 0 ) {
+                    thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
+                        { "filename": '!' + attachmentUploadDTO.filename } );
+
+                    attachmentUploadDTO.atSn = response.data.atSn;
+                    attachmentUploadDTO.atRev = response.data.atRev;
+                    thisScope.attachments.push( Object.assign( {}, attachmentUploadDTO ) );
+                    thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+                    thisScope.attachments.forEach( ( element, index, array ) => {
+                        element.attachmentGrp = response.data.attachmentGrp;
+                    }, this );
+                    // $scope.response = response.data;
+                    thisScope.saveParent( { "attachmentGrp": response.data.attachmentGrp } );
+                } else {
+                    var modalSettings = getDefaultModalSettings();
+                    modalSettings.modalHeader = `${thisScope.vari[0].ERROR}:`;
+                    modalSettings.modalMessage = thisScope.vari[0][response.data.message] || response.data.message;
+
+                    showModal( modalSettings );
+                }
+            } else {
+                var modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = `${thisScope.vari[0].ERROR}:`;
+                modalSettings.modalMessage = thisScope.vari[0][response.data.message] || response.data.message;
+
+                showModal(modalSettings);
+            }
+        } );
     };
 } )
     .directive( 'attachmentbar', function () {
