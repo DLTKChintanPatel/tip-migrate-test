@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
 import GridController from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class SpecificInstructionDetailsController extends SpecificInstructionController {
     constructor(specificInstructionDetailsService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout) {
