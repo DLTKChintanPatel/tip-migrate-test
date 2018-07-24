@@ -98,6 +98,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.isCopyHeaderDisable = false;
+        this.domain.isCreatingNewSpecificInstruction = false;
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
         this.originalSpecificInstruction = angular.copy(this.specificInstructionRecord);
         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDate( this.specificInstructionRecord.dateModified ) : null;
