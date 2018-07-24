@@ -23,6 +23,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on('CANCEL_CHANGES', function(event, args) {
             self.cancelChanges();
         })
+        $scope.$on('AUDIT_TRAIL', function(event, args) {
+            self.openAuditTrailModal();
+        })
     }
 
     createNewSpecificInstruction() {
@@ -61,6 +64,143 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.loadSpecificInstrucion();
     }
 
+    openAuditTrailModal () {
+        if(this.domain.currentSelectedSpecificInstructionRecord.specInstSn && this.domain.currentSelectedSpecificInstructionRecord.specInstSn > 0 ) {
+            let self = this;
+            this.specificInstructionAuditTrailListGridContainer = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
+            this.specificInstructionAuditTrailListGenericName = this.enums.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
+            this.specificInstructionAuditTrailListGridData = [];
+            this.specificInstructionAuditTrailListGridCanEdit = false;
+            this.specificInstructionAuditTrailSelectedRecord = {};
+            this.currentSpecificInstructionAuditTrailGridResults = [];
+            this.qyeryButton = false;
+            this.auditTrailFirstLoad = true;
+            this.mapSource = new DevExpress.data.DataSource({
+                store: this.specificInstructionAuditTrailListGridData,
+                paginate: false
+            })
+
+            angular.element( "#specificInstructionAuditTrailWarningModal" ).modal( "show" );
+            let params = {
+                "businessUnit":  this.domain.currentSelectedSpecificInstructionRecord.businessUnit,
+                "specInstSn": this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+            };
+            this.specificInstructionDetailsService.getSpecificInstructionAuditTrail( params ).then( data =>{
+                if ( data.message ) {
+                    self.warningMessage = data.message;
+                    angular.element( "#specificInstructionAuditTrailWarningModal" ).modal( "show" );
+                } else {
+                    self.specificInstructionAuditTrailListGridConfig = self.listAuditTrailGetGridConfig( self );
+                    if ( data.specificInstructionList ) {
+                        self.specificInstructionAuditTrailListGridData = data.specificInstructionList;
+                    } else {
+                        self.specificInstructionAuditTrailListGridData = [];
+                    }
+                }
+            } );
+        }
+    }
+
+    listAuditTrailGetGridConfig ( self ) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.specificInstructionDetailsService.getAuditTrailListGridColumns( self.vari[0] );
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.stateStoring = initGridStateStoring( self, self.specificInstructionAuditTrailListGridContainer, self.specificInstructionAuditTrailListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.specificInstructionAuditTrailListGridContainer, self.specificInstructionAuditTrailListGenericName, self.specificInstructionAuditTrailListGridConfig, self.vari[0], self.qyeryButton );
+        };
+
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e); 
+            let dataGrid = getGridInstance(self.specificInstructionAuditTrailListGridContainer);
+
+            if(self.specificInstructionAuditTrailListGridData.length > 0){
+                let filter =  dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions =  dataGrid.getDataSource().sort();
+
+                let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow,{})) ) {
+                    e.component.selectRowsByIndexes(0);
+                    self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData(0)[0];
+                    if(self.specificInstructionAuditTrailRowData){
+                        this.specificInstructionAuditTrailSelectedRecord = self.specificInstructionAuditTrailRowData
+                    }
+                } else if ( lastSelectedRow ){
+                    this.changeAuditTrailSelectedRow();
+                }
+
+                self.mapSource.filter(filter ? filter: null);
+                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.currentSpecificInstructionAuditTrailGridResults = self.mapSource.store()._array;
+                if (filter || sortOptions){
+                    self.mapSource.load()
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self.currentSpecificInstructionAuditTrailGridResults = items;
+                        if(!self.auditTrailFirstLoad){
+                            self.currentRecordIndex = 0;
+                            self.specificInstructionAuditTrailSelectedRecord = self.currentSpecificInstructionAuditTrailGridResults[self.currentRecordIndex];
+                            self.changeAuditTrailSelectedRow();
+                        }
+                        else{
+                            self.auditTrailFirstLoad = false;
+                        }
+                    });
+                }
+            }
+        }
+
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            this.specificInstructionAuditTrailSelectedRecord = e.data
+            this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf(e.data);
+            this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
+            this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+            this.loadSpecificInstrucionForAuditTrail();
+        }
+
+        return gridConfig;
+    }
+
+    loadSpecificInstrucionForAuditTrail () {
+        if (this.specificInstructionAuditTrailSelectedRecord) {
+            let self = this;
+            let specificInstrucionRequestDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
+                this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
+                    .then( data => {
+                        self.specificInstructionAuditTrailSelectedRecord.specificInstruction = data.text;
+                    } );
+            } else {
+                self.specificInstructionAuditTrailSelectedRecord.specificInstruction = '';
+            }
+        }
+    }
+
+    changeAuditTrailSelectedRow(){
+        let dataGrid = getGridInstance(this.specificInstructionAuditTrailListGridContainer);
+        dataGrid.selectRows(this.specificInstructionAuditTrailSelectedRecord, false);
+    }
     initAttachmentBars () {
         this.visibleAttachmentSettings = {
             "isViewOnly":          false,
@@ -84,8 +224,32 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.auditTrailVisibleAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.specificInstructionAuditTrailAttachmentSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        }
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.setupAttachBars( this.specificInstructionAttachmentSettings );
+        this.setupAttachBars( this.auditTrailVisibleAttachmentSettings );
+        this.setupAttachBars( this.specificInstructionAuditTrailAttachmentSettings );
     }
 
     saveVisibleAttachment(attachmentGrp) {

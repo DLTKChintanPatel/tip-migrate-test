@@ -18,6 +18,10 @@ class SpecificInstructionController extends ComponentController{
         this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_CHANGED');
     }
 
+    auditTrail() {
+        this.specificInstructionScope.$broadcast('AUDIT_TRAIL');
+    }
+
     copyHeader() {
 
     }
