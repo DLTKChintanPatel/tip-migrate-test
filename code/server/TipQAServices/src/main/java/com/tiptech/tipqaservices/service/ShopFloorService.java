@@ -348,6 +348,7 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setWorkOrder(specificInstructionToSave.getWorkOrder());
                 requestSpecificInstructionExistInDb.setStepOrder(specificInstructionToSave.getStepOrder());
                 requestSpecificInstructionExistInDb.setPartRevision(specificInstructionToSave.getPartRevision());
+                requestSpecificInstructionExistInDb.setSubStepOrder(specificInstructionToSave.getStepOrderSub());
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
                 boolean specificInstructionExist = !isNull(fetchedSpecificInstruction) && !fetchedSpecificInstruction.isEmpty();
                 if(specificInstructionExist) {
@@ -357,7 +358,7 @@ public class ShopFloorService {
             }
 
             if(request.isIsSpecificInstructionCommentUpdated()) {
-                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), specificInstructionToSave.getSpecInstMtsn()));
+                specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L));
             }
             
             specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
