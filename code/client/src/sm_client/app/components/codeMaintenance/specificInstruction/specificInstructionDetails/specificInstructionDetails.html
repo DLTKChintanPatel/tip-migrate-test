@@ -31,7 +31,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                <textarea id="" class="form-control" rows="15" ng-model="vm.specificInstructionRecord.specificInstruction" ng-change="vm.updateSpecificInstructionText()"></textarea>
+                <textarea id="" class="form-control" rows="15" ng-model="vm.specificInstructionRecord.specificInstruction" ng-change="vm.updateSpecificInstructionText()" ng-readonly="vm.screenIsViewOnly"></textarea>
                 <attachmentbar class="dropup" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)"></attachmentbar>
             </div>
         </div>
@@ -47,6 +47,56 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Audit Trail Modal -->
+<div class="modal fade" id="specificInstructionAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_INSTRUCTIONS_HISTORY}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.specificInstructionAuditTrailListGridContainer" 
+                            gridconfig="vm.specificInstructionAuditTrailListGridConfig" 
+                            results="vm.specificInstructionAuditTrailListGridData" 
+                            gridcanedit="vm.specificInstructionAuditTrailListGridCanEdit"
+                            stategenericname="vm.specificInstructionAuditTrailListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.specificInstructionAuditTrailListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid> 
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}">{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
+                            <attachmentbar class="dropdown" settings="vm.auditTrailVisibleAttachmentSettings"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="equal-margin">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
+                            <textarea id="" class="form-control" rows="10" ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" ng-readonly="true"></textarea>
+                            <attachmentbar class="dropdown" settings="vm.specificInstructionAuditTrailAttachmentSettings"></attachmentbar>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
