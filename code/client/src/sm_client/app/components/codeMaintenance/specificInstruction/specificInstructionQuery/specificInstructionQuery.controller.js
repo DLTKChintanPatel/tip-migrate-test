@@ -21,6 +21,9 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.domain.isCopyHeaderDisable = true;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.vari = this.dataService.returnLanguage();
+        if(!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")){
+            this.domain.clearDomain();
+        }
         this.initializeVariables();
     }
 
