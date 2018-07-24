@@ -9,12 +9,15 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author aef
  */
-public class OperationToCommonCritieriaRequestDTO {
+public class OperationToCommonCriteriaRequestDTO {
     private String operationCode;
     private String criteriaCode;
+    private Long critCodeOrder; //nullable
     private String businessUnit;
-    private String warehouse;
-    private String loginId;    
+    private String warehouse; //nullable
+    private String loginId;
+    private boolean rStatus; //nullable
+    private boolean isNew; //nullable
 
     public String getOperationCode() {
         return operationCode;
@@ -30,6 +33,14 @@ public class OperationToCommonCritieriaRequestDTO {
 
     public void setCriteriaCode(String criteriaCode) {
         this.criteriaCode = criteriaCode;
+    }
+
+    public Long getCritCodeOrder() {
+        return critCodeOrder;
+    }
+
+    public void setCritCodeOrder(Long critCodeOrder) {
+        this.critCodeOrder = critCodeOrder;
     }
 
     public String getBusinessUnit() {
@@ -55,4 +66,21 @@ public class OperationToCommonCritieriaRequestDTO {
     public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
+
+    public boolean isrStatus() {
+        return rStatus;
+    }
+
+    public void setrStatus(boolean rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public boolean isIsNew() {
+        return isNew;
+    }
+
+    public void setIsNew(boolean isNew) {
+        this.isNew = isNew;
+    }       
+    
 }

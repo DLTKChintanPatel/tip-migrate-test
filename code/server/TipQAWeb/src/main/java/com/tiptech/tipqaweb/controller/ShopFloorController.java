@@ -30,6 +30,7 @@ import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationR
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
 //import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
@@ -51,11 +52,13 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
 import com.tiptech.tipqaservices.service.UserInfo;
+import static com.tiptech.tipqaweb.controller.RoutingCodeController.logger;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -334,6 +337,7 @@ public class ShopFloorController {
 
         return response;
     }
+    
     @RequestMapping( value = "sf/getNoncompleteSnOperations")
     public WorkOrderSnOperationsListResponseDTO getNoncompleteSnOperations( @RequestBody WorkOrderSnOperationsListRequestDTO req){
         WorkOrderSnOperationsListResponseDTO response = new WorkOrderSnOperationsListResponseDTO();
@@ -580,6 +584,22 @@ public class ShopFloorController {
             logger.error(th.getMessage(), th);
             response = new SuccessDTO();            
             response.setMessage("Service failed due to unexpected exception." + th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getWorkInstructionList", method = RequestMethod.PUT)
+    public WorkInstructionListResponseDTO getWorkInstructionList(@RequestBody WorkInstructionListRequestDTO req){
+        WorkInstructionListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getWorkInstructionList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkInstructionListResponseDTO();
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

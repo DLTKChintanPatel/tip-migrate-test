@@ -33,6 +33,7 @@ public class SfeWitnessTrans implements java.io.Serializable{
     private Long attachmentGrp;
 
     public SfeWitnessTrans() {
+        super();
     }
 
     public SfeWitnessTrans(String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, String serialNum, BigDecimal quantity, String whoWitnessed, Date dateWitnessed, Long witnessCommentMtsn, String rStatus, Long attachmentGrp) {

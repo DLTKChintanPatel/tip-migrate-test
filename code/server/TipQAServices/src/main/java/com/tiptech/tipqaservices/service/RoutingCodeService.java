@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
 import java.sql.SQLException;
@@ -189,6 +191,13 @@ public class RoutingCodeService {
         response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), businessUnitList, "A"));
         response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), businessUnitList));
  
+       return response;
+   }
+   
+   public RoutingStepRelationResponseDTO getRoutingStepRelation(RoutingDataRequestDTO req){
+       RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+       response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), businessUnitList));
        return response;
    }
     

@@ -15,6 +15,7 @@ public class SaveWorkOrderDataRequestDTO {
     private String businessUnit;
     private boolean workOrderDetailUpdated;
     private boolean isNew;
+    private boolean skipSpecificRouting;
     private GWorkOrders workOrderRecord;
 
     public String getBusinessUnit() {
@@ -39,6 +40,14 @@ public class SaveWorkOrderDataRequestDTO {
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public boolean isSkipSpecificRouting() {
+        return skipSpecificRouting;
+    }
+
+    public void setSkipSpecificRouting(boolean skipSpecificRouting) {
+        this.skipSpecificRouting = skipSpecificRouting;
     }
     
     public GWorkOrders getWorkOrderRecord() {

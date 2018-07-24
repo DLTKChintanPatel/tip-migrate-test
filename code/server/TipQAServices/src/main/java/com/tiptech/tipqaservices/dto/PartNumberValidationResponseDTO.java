@@ -1,18 +1,21 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import java.math.BigDecimal;
 
 public class PartNumberValidationResponseDTO extends BaseDTO {
 
-    boolean isValid;
-    String partNumber;
-    String businesUnit;
-    String traceBySerialNumber;
-    String traceByLotCode;
-    String traceByHeatCode;
-    String traceByDateCode;
-    String partDesc;
-
+    private boolean isValid;
+    private String partNumber;
+    private String businesUnit;
+    private String traceBySerialNumber;
+    private String traceByLotCode;
+    private String traceByHeatCode;
+    private String traceByDateCode;
+    private String partDesc;
+    
+    
+    
     public boolean isIsValid() {
         return isValid;
     }

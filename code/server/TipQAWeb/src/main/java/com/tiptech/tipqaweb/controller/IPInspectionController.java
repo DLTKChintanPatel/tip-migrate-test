@@ -11,6 +11,8 @@ import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
+import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
@@ -31,6 +33,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveInspectionRowRequestDTO;
@@ -44,6 +47,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.UserInfo;
@@ -269,17 +273,21 @@ public class IPInspectionController {
 
     @RequestMapping(value = "/IPInspection/save", method = RequestMethod.PUT)
     public SaveInspectionRowRequestDTO ipInspectionSave(@RequestBody SaveInspectionRowRequestDTO req) {
+        SaveInspectionRowRequestDTO response;
         try {
             if (req != null && req.validate()) {
-                    inspectionService.saveInspectionRow(req);
+                response = inspectionService.saveInspectionRow(req);
+            } else {
+                throw new Exception( "ipInspectionSave has no request parameters." );
             }
         } catch (Throwable th) {
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             th.printStackTrace();
-            req.setMessage(th.getMessage());
-            req.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response = new SaveInspectionRowRequestDTO();
+            response.setMessage(th.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        return req;
+        return response;
     }
 
     @RequestMapping(value = "/IPInspection/cleanup", method = RequestMethod.PUT)
@@ -493,6 +501,20 @@ public class IPInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ipMaintenance/getSpecCritDetailDropDownInfo", method = RequestMethod.PUT)
+    public IpCriteriaDetailDropDownInfoResponseDTO getSpecCritDetailDropDownInfo(){
+        IpCriteriaDetailDropDownInfoResponseDTO response = null;
+        try {
+            response = inspectionService.getSpecCritDetailDropDownInfo();
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new IpCriteriaDetailDropDownInfoResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "fai/queryFai", method = RequestMethod.PUT)
     public FaiListDTO queryFai ( @RequestBody FaiDTO req ) {
@@ -541,4 +563,38 @@ public class IPInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/getAqlSampleList", method = RequestMethod.PUT)
+    public GetAQLListResponseDTO saveFirstReceipt( @RequestBody GetAQLListRequestDTO req ) {
+        GetAQLListResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = inspectionService.getAqlSampleList(req);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GetAQLListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ipMaintenance/saveIpCriteria", method = RequestMethod.PUT)
+    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(@RequestBody SaveIpCriteriaRequestDTO request){
+        SaveIpCriteriaRequestDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = inspectionService.saveIpCriteriaForMaintenanceScreen(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveIpCriteriaRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
 }
