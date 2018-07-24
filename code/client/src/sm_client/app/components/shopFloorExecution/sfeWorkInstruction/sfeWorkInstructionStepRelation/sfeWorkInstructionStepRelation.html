@@ -1,1 +1,31 @@
-Step Relation 
+<div class="white-bk">
+    <div style="padding-bottom: 10px" class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.opListGridContainer" 
+                gridconfig="vm.opListGridConfig" 
+                results="vm.opListGridData"
+                lang= "vm.vari[0]"
+                pagescope= "vm">
+            </tipgrid>     
+        </div>
+    </div>
+</div>

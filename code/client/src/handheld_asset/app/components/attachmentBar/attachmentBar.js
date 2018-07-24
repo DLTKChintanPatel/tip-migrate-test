@@ -141,19 +141,12 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         };
         inputElem.click();             
     };
-
-    var doLinkDmTemplate = function() {
-        thisScope.canDoUpload = false;
-        thisScope.closeMaintenanceMenu(); 
-    }
     
     thisScope.okMaintenanceMenu = function() {
         if (thisScope.maintenanceType == "remove") {
             thisScope.showDelete = true;        
         } else if (thisScope.maintenanceType == "insert") {
             doInsert();
-        } else if (thisScope.maintenanceType == "linkDmTemplate") {
-            doLinkDmTemplate();
         }
     };
     

@@ -23,6 +23,11 @@ class OperationToCommonCriteriaService
         return this.dataService.deleteOperationToCommonCriteria( params ).then(result => result.data);
     }
 
+    saveMultipleOperationToCommonCriteria(params){
+        return this.dataService.saveMultipleOperationToCommonCriteria( params ).then(result => result.data);
+    }
+
+
     getCriteriaGridColumns(lang){
         let columns = [
             {

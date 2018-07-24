@@ -6,10 +6,6 @@ class ipInspectResultService {
         this.$q = $q;
     }
 
-    getIPInspectDTO ( params ) {
-        return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
-    }
-
     getIpMemoText ( request ) {
         return this.dataService.getMemoText( request ).then( result => result.data );
     }
@@ -112,13 +108,13 @@ class ipInspectResultService {
                 "caption":   lang.DISPOSITION_CODE
             },
             {
-                "alignment": "center",
-                "dataField": 'whoResp',
-                "caption":   lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoResp) {
-                        container.append(`${options.data.whoResp} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                "alignment":    "center",
+                "dataField":    'whoResp',
+                "caption":      lang.REVISED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.whoResp ) {
+                        container.append( `${options.data.whoResp} ` );
+                        container.append( $compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( $scope ) );
                     }
                 }
             },

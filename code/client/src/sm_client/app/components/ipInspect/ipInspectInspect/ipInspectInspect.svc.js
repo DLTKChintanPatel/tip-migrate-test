@@ -19,10 +19,6 @@ class ipInspectInspectService {
         return this.dataService.getAttachment( request ).then( result => result.data );
     }
 
-    getIPInspectDTO ( params ) {
-        return this.dataService.getIpInspectionDetails( params ).then( data => data.data );
-    }
-
     getMemoHistText ( params ) {
         return this.dataService.getMemoHistText( params ).then( data => data.data );
     }
@@ -173,13 +169,13 @@ class ipInspectInspectService {
                 "caption":   lang.REVISION
             },
             {
-                "alignment": "center",
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.whoModified) {
-                        container.append(`${options.data.whoModified} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)(this.$scope));
+                "alignment":    "center",
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.whoModified ) {
+                        container.append( `${options.data.whoModified} ` );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },
@@ -204,13 +200,13 @@ class ipInspectInspectService {
                 "caption":   lang.SERIAL_NUMBER
             },
             {
-                "alignment": "center",
-                "dataField": 'reviewedBy',
-                "caption":   lang.REVIEWED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.reviewedBy) {
-                        container.append(`${options.data.reviewedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>`)(this.$scope));
+                "alignment":    "center",
+                "dataField":    'reviewedBy',
+                "caption":      lang.REVIEWED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.reviewedBy ) {
+                        container.append( `${options.data.reviewedBy} ` );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownReviewedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },
@@ -240,13 +236,13 @@ class ipInspectInspectService {
                 "caption":   lang.FIRST_ARTICLE_INSPECTION_COMPLETE
             },
             {
-                "alignment": "center",
-                "dataField": 'completedBy',
-                "caption":   lang.COMPLETED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.completedBy) {
-                        container.append(`${options.data.completedBy} `);
-                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)(this.$scope));
+                "alignment":    "center",
+                "dataField":    'completedBy',
+                "caption":      lang.COMPLETED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.completedBy ) {
+                        container.append( `${options.data.completedBy} ` );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },
@@ -527,8 +523,8 @@ class ipInspectInspectService {
         return this.dataService.setInsertCommonCriteria( params ).then( result => result.data );
     }
 
-    findCommonCriteriaIpList(params){
-        return this.dataService.findCommonCriteriaIpList(params).then(result => result.data);
+    findCommonCriteriaIpList ( params ) {
+        return this.dataService.findCommonCriteriaIpList( params ).then( result => result.data );
     }
 
     static factory ( dataService, $q ) {
