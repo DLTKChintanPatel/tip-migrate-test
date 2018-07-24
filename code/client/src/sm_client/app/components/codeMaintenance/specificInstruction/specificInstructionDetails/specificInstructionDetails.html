@@ -31,7 +31,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                <textarea id="" class="form-control" rows="15" ng-model="vm.specificInstructionRecord.specificInstruction" ng-change="vm.updateSpecificInstructionText()"></textarea>
+                <textarea id="" class="form-control" rows="15" ng-model="vm.specificInstructionRecord.specificInstruction" ng-change="vm.updateSpecificInstructionText()" ng-readonly="vm.screenIsViewOnly"></textarea>
                 <attachmentbar class="dropup" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)"></attachmentbar>
             </div>
         </div>

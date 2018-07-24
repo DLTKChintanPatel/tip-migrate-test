@@ -12,11 +12,11 @@
             <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-click="vm.deleteSpecificInstruction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="fa fa-history noMargin"></i></button>                      
+            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable" ng-click="vm.deleteSpecificInstruction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Audit Trail" ng-click="vm.auditTrail()"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -72,4 +72,18 @@
         </li>
     </ul>
     <ui-view></ui-view>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="specificInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
 </div>

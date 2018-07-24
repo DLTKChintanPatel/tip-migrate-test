@@ -11,6 +11,11 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.specificInstructionQueryService = specificInstructionQueryService;
         this.dataService = dataService;
         this.domain = specificInstructionDomain;
+        this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.isCopyHeaderDisable = true;
+        this.domain.isCreatingNewSpecificInstruction = false;
         this.vari = this.dataService.returnLanguage();
         this.initializeVariables();
     }
