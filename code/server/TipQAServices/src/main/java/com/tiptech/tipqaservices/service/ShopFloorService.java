@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
@@ -1644,6 +1645,14 @@ public class ShopFloorService {
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList);
        response.setSpecInstructionList(instructionList);
+       return response;
+   }
+    
+   public SuccessDTO deletespecificinstructiondata(DeleteSpecificInstructionRequestDTO req){
+       SuccessDTO response = new SuccessDTO();
+       SnSpecInstructions instructions = req.getSpecInstructions();
+       instructions.setRStatus("I");
+       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false);
        return response;
    }
 }
