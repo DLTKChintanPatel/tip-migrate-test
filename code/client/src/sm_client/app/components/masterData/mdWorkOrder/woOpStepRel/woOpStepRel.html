@@ -1,0 +1,84 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
+            <input class="form-control  text-uppercase input-sm">
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
+            <input class="form-control  text-uppercase input-sm">
+        </div>
+        <div class="col-sm-12 col-md-4 col-lg-4">
+            <div style="padding-bottom: 10px" class="pull-right">
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false"
+                    ng-click="vm.addStepRelation()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false"
+                    ng-click="vm.deleteStepRelation()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false"
+                    ng-click="vm.saveStepRelation()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false"
+                    ng-click="vm.rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <tipgrid gridcontainer="vm.gridListContainer" gridconfig="vm.gridListConfig" results="vm.opStepListGridData" lang="vm.vari[0]"
+                pagescope="vm"></tipgrid>
+        </div>
+    </div>
+    <div class="row">
+            <div class="col-xs-12">
+                <label>{{vm.vari[0].STEP_ORDER_NOTES}}</label>
+            </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
+            <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes.text" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
+        </div>
+    </div>
+</div>
+
+<!-- General routing Warning -->
+<div class="modal" id="generalRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- General routing yes model -->
+<div class="modal" id="yesRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.modelClickYes()" data-dismiss="modal">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>

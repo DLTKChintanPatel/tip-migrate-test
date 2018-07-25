@@ -9,7 +9,7 @@ import Grid from '../../grid/grid';
 import dmTemplateFindFormComponent from './dmTemplateFindForm.component';
 
 let dmTemplateFindFormModule = angular.module('dmtemplatefindform', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
+    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable'
 ])
 .directive('tipdmtemplatefindform', dmTemplateFindFormComponent);
 

@@ -802,7 +802,7 @@ class IpInspectResultController extends IpInspectController {
         //Check for missing criteria status
         if ( this.inspectionData.ipTypeObj.statusRequired == "T" ) {
             let criteriaCodes = [];
-            for ( var i = 0;i < this.inspectionData.specificCriteriaDTOList.length;i++ ) {
+            for ( let i = 0;i < this.inspectionData.specificCriteriaDTOList.length;i++ ) {
                 if ( this.inspectionData.specificCriteriaDTOList[i].operationStatus == null ) {
                     criteriaCodes.push( this.inspectionData.specificCriteriaDTOList[i].critCode );
                 }
@@ -816,7 +816,7 @@ class IpInspectResultController extends IpInspectController {
         //check for failed criteria without open nc's
         if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" ) {
             let criteriaCodes = [];
-            for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
+            for ( let i = 0;i < this.ipInspectResultGridData.length;i++ ) {
                 for ( var a = 0;a < this.inspectionData.specificCriteriaDTOList.length;a++ ) {
                     if ( this.ipInspectResultGridData[i].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0 ) {
                         criteriaCodes.push( this.inspectionData.specificCriteriaDTOList[a].critCode );
@@ -2182,7 +2182,7 @@ class IpInspectResultController extends IpInspectController {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
-                } else{
+                } else {
                     this.warningMessage = data.message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 }

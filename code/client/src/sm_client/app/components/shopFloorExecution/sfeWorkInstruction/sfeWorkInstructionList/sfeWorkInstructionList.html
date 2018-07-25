@@ -1,5 +1,5 @@
 <div class="white-bk">
-    <div ng-hide="vm.domain.queryType != 'routing'" class="row">
+    <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row">
         <div class='col-xs-12'>
             <tipgrid 
                 gridcontainer="vm.routeListGridContainer" 
@@ -10,7 +10,7 @@
             </tipgrid>     
         </div>
     </div>
-    <div ng-hide="vm.domain.queryType != 'workOrder'" class="row">
+    <div ng-hide="vm.domain.workInstructions.queryType != 'workOrder'" class="row">
         <tipgrid 
             gridcontainer="vm.woListGridContainer" 
             gridconfig="vm.woListGridConfig" 

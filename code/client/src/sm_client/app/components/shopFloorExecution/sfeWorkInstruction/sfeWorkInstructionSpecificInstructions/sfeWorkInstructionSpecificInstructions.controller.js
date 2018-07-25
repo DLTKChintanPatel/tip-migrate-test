@@ -6,14 +6,268 @@ class sfeWorkInstructionSpecificInstructionsController extends sfeWorkInstructio
     constructor ( dataService, shopfloorexecutiondomain, sfeWorkInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( dataService, shopfloorexecutiondomain, sfeWorkInstructionSpecificInstructionsservice, $state,$stateParams, $q, $scope, $timeout );
         this.domain = shopfloorexecutiondomain;
-        this.Scope = $scope.vm;
+        this.scope = $scope;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
+        if(!this.domain.workInstructions.specificInstructionsHeader){
+            this.domain.workInstructions.specificInstructionsHeader = [];
+        }
+
+        // var self = this;
+        // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+        //     if(self.recordEdited){
+        //         event.preventDefault();
+        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+        //         angular.element('#generalWorkSpecInstructionWarningModal').modal('show');   
+        //     }
+        //     // transitionTo() promise will be rejected with 
+        //     // a 'transition prevented' error
+        //  })
+
     }
 
+    navToSpecificInstructions(){
+        this.$state.go('app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificinstructions.sfeworkinstructionspecificinstructionsdata'); 
+    }
+
+
+    //navigation
+    prevRecord() {
+        if (this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 1 && this.domain.workInstructions.specificInstructionsIndex > 0) {
+            this.domain.workInstructions.specificInstructionsIndex--;
+            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]) 
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 1 && this.domain.workInstructions.specificInstructionsIndex < this.domain.workInstructions.specificInstructionList.length - 1) {
+            this.domain.workInstructions.specificInstructionsIndex++;
+            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
+        }
+
+    }
+
+    firstRecord() {
+        if (this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 1) {
+            this.domain.workInstructions.specificInstructionsIndex = 0;
+            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
+        }
+
+    }
+
+    lastRecord() {
+        if (this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 1) {
+            this.domain.workInstructions.specificInstructionsIndex = this.domain.workInstructions.specificInstructionList.length - 1;
+            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
+        }
+    }
+
+    allowFirst() {
+        let result = (this.domain.workInstructions.specificInstructionsIndex > 0 ? true : false);
+        if(this.domain.workInstructions.recordEdited == true){
+            result = false;
+        }
+        return result;
+    }
+
+    allowPrev() {
+        let result = (this.domain.workInstructions.specificInstructionsIndex > 0 ? true : false);
+        if(this.domain.workInstructions.recordEdited == true){
+            result = false;
+        }
+        return result;
+    }
+
+    allowNext() {
+        let result = false;
+        if ( this.domain.workInstructions.specificInstructionList ) {
+            result =  (this.domain.workInstructions.specificInstructionsIndex < (this.domain.workInstructions.specificInstructionList.length - 1) ? true : false);
+        } 
+        if(this.domain.workInstructions.recordEdited == true){
+            result = false;
+        }
+        return result;
+    }
+
+    allowLast() {
+        let result = false;
+        if ( this.domain.workInstructions.specificInstructionList ) {
+            result =  (this.domain.workInstructions.specificInstructionsIndex < (this.domain.workInstructions.specificInstructionList.length - 1) ? true : false);
+        } 
+        if(this.domain.workInstructions.recordEdited == true){
+            result = false;
+        }
+        return result;
+    }
+
+    setSpecificInstruction(data){
+        this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]; 
+        this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+        this.getInstructionText();
+        this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED'); 
+    }
+
+
+    cancelChanges(){
+        this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+        this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
+        this.domain.workInstructions.recordEdited = false;
+        this.domain.workInstructions.textEdited = false;
+        this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+    }
+
+    getInstructionText(){
+        
+        if(this.domain.workInstructions.specificInstructions.specInstMtsn){
+            let memoTextReqDto = {
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.domain.workInstructions.specificInstructions.specInstMtsn,
+                "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit
+            };
+        
+            if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.dataService.getMemo(memoTextReqDto)
+                    .then(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.domain.workInstructions.specificInstructionsText = data.data.text;
+                            this.domain.workInstructions.specificInstructionsHeaderText = angular.copy(this.domain.workInstructions.specificInstructionsText);
+                        }
+                    });
+            }
+            else{
+                this.domain.workInstructions.specificInstructionsText = "";
+                this.domain.workInstructions.specificInstructionsHeaderText = "";
+            }
+        }
+    }
+
+    createSpecificInstruction(){
+        let params = {
+            operationCode: this.domain.workInstructions.selectedOperationStep.operationCode,
+            stepOrder: this.domain.workInstructions.selectedOperationStep.stepOrder,
+            stepOrderSub: this.domain.workInstructions.selectedOperationStep.stepOrderSub,
+            partNumber: this.domain.workInstructions.selectedOperationStep.partNumber,
+            workOrder: this.domain.workInstructions.selectedOperationStep.workOrder,
+            partRevision: this.domain.workInstructions.selectedOperationStep.partRevision,
+            attachmentGrp: 0,
+            attachmentGrpViewable: 0,
+            businessUnit: this.userData.businessUnit,
+            snSpecInstructionsPk: 0,
+            RStatus: "A"
+        }
+        this.domain.workInstructions.specificInstructionsHeader = params;
+        this.domain.workInstructions.specificInstructionsHeaderText = "";
+        this.domain.workInstructions.recordEdited = true;
+
+        this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+    }
+
+    copyHeaderSpecificInstruction(){
+        let params = {
+            operationCode: this.domain.workInstructions.specificInstructions.operationCode,
+            stepOrder: this.domain.workInstructions.specificInstructions.stepOrder,
+            stepOrderSub: this.domain.workInstructions.specificInstructions.stepOrderSub,
+            partNumber: this.domain.workInstructions.specificInstructions.partNumber,
+            workOrder: this.domain.workInstructions.specificInstructions.workOrder,
+            partRevision: this.domain.workInstructions.specificInstructions.partRevision,
+            attachmentGrp: 0,
+            attachmentGrpViewable: 0,
+            businessUnit: this.userData.businessUnit,
+            snSpecInstructionsPk: 0,
+            RStatus: "A"
+        }
+        this.domain.workInstructions.specificInstructionsHeader = params;
+        this.domain.workInstructions.specificInstructionsHeaderText = "";
+        this.domain.workInstructions.recordEdited = true;
+
+        this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+    }
+
+    saveSpecificInstruction(){
+        if(!this.domain.workInstructions.specificInstructionsHeader.partNumber){
+            this.domain.workInstructions.specificInstructionsHeader.partNumber = "N/A";
+        }
+        if(!this.domain.workInstructions.specificInstructionsHeader.partRevision){
+            this.domain.workInstructions.specificInstructionsHeader.partRevision = "N/A";
+        }
+        if(!this.domain.workInstructions.specificInstructionsHeader.workOrder){
+            this.domain.workInstructions.specificInstructionsHeader.workOrder = "N/A";
+        }
+        if(!this.domain.workInstructions.specificInstructionsHeader.routeCode){
+            this.domain.workInstructions.specificInstructionsHeader.routeCode = "N/A";
+        }
+    
+        this.domain.workInstructions.specificInstructionsHeader.whoModified = this.userData.loginId;
+
+        let params = {
+            isSpecificInstructionDetailUpdated: true,
+            isSpecificInstructionCommentUpdated: this.domain.workInstructions.textEdited == true? true:false,
+            specificInstructionCommentText: this.domain.workInstructions.specificInstructionsHeaderText,
+            snSpecificInstruction: this.domain.workInstructions.specificInstructionsHeader,
+        }
+
+        this.dataService.saveOrUpdateSpecificInstructionData(params)
+             .then(data => {
+                 $log.info('workInstructionSave: ', data);
+                 if (data.data.message) {
+                     this.warningMessage = data.data.message;
+                     angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
+                 }
+                 else{
+                    if(this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
+                        this.domain.workInstructions.specificInstructionList.push(data.data.snSpecificInstruction);
+                        this.domain.workInstructions.specificInstructionsIndex = this.domain.workInstructions.specificInstructionList.length - 1;
+                        this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
+                        this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                    }else{
+                        this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.data.snSpecificInstruction;
+                        this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
+                        this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+                    }
+                    this.domain.workInstructions.recordEdited = false;
+                    this.domain.workInstructions.textEdited = false;
+                 }
+             });
+    }
+
+    deleteSpecificInstruction(){
+        let params = {
+            specInstructions: this.domain.workInstructions.specificInstructions,
+        }
+        this.dataService.deletespecificinstructiondata(params)
+             .then(data => {
+                 $log.info('workInstructiondelete: ', data);
+                 if (data.data.message) {
+                     this.warningMessage = data.data.message;
+                     angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
+                 }
+                 else{
+                    this.domain.workInstructions.specificInstructionList.splice(this.domain.workInstructions.specificInstructionsIndex,1);
+                    if(this.domain.workInstructions.specificInstructionList.length > 0){
+                        if(this.domain.workInstructions.specificInstructionsIndex > this.domain.workInstructions.specificInstructionList.length - 1){
+                            this.domain.workInstructions.specificInstructionsIndex--;
+                            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
+                        }else{
+                            this.setSpecificInstruction(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]);
+                        }
+                    }else{
+                        //clear out specific instructions domain
+                        this.domain.workInstructions.specificInstructionsIndex = [];
+                        this.domain.workInstructions.specificInstructions = [];
+                        this.domain.workInstructions.specificInstructionsHeader = [];
+                        this.domain.workInstructions.specificInstructionsText = [];
+                        this.domain.workInstructions.specificInstructionsHeaderText = [];
+                    }
+                 }
+                });
+
+                this.domain.workInstructions.recordEdited = false;
+                this.domain.workInstructions.textEdited = false;
+    }
 
 }
 

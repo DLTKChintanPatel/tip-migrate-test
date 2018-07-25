@@ -10,9 +10,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
+import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 let operationToCommonCriteria = angular.module('operationtocommoncriteria', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'commoncriteriafindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
