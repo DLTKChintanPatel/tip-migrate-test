@@ -3537,7 +3537,7 @@ public class InspectionService {
     }
     
     public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception {
-        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();
         IpCriteria ipCriteria = null;
