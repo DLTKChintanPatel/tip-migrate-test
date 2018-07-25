@@ -16,6 +16,10 @@ import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
+import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import java.util.ArrayList;
@@ -107,6 +111,36 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new CustomElementDeleteResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedData(@RequestBody CustomElementGetSaveDataRequestDTO request) {
+        CustomElementGetSaveDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getSavedData(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementGetSaveDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveElementData(@RequestBody CustomElementSaveRequestDto request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveElementData(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementSaveResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -38,6 +38,43 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
+    public GUiElementsData getAlreadySavedData(long moduleFk, long moduleSn) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElementsData.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("GUiElementsFk", moduleFk));
+        maxRevisionQuery.add(Restrictions.le("moduleSn", moduleSn));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(GUiElementsData.class);
+        cr.add(Restrictions.eq("GUiElementsFk", moduleFk));
+        cr.add(Restrictions.eq("moduleSn", moduleSn));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GUiElementsData result = (GUiElementsData) cr.uniqueResult();
+        return result;
+    }
+    
+    public List<GUiElementsData> getSavedDataBySn(long moduleSn, List<Long> gUiElementsFkList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                        "FROM G_UI_ELEMENTS_DATA A\n" +
+                        "LEFT JOIN G_UI_ELEMENTS_DATA B\n" +
+                        "ON A.G_UI_ELEMENTS_FK   = B.G_UI_ELEMENTS_FK\n" +
+                        "AND A.MODULE_SN         = B.MODULE_SN\n" +
+                        "AND A.REVISION          < B.REVISION\n" +
+                        "WHERE B.REVISION       IS NULL\n" +
+                        "AND A.G_UI_ELEMENTS_FK IN (:gUiElementsFkList)\n" +
+                        "AND A.MODULE_SN = :moduleSn");
+            
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiElementsData.class);
+        query.setParameter("moduleSn", moduleSn);
+        query.setParameterList("gUiElementsFkList", gUiElementsFkList);
+        List<GUiElementsData> result = query.list();
+        return result;
+    }
+    
     public GUiCustomRecords getMaxVersionedCustomRecord(long moduleFk, long moduleRev) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
