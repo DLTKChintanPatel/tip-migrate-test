@@ -49,6 +49,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 let dataGrid = getGridInstance( self.gridListContainer );
                 dataGrid.selectRows(self.selectedStep, false );
             }
+            self.domain.recordEdited = false;
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
