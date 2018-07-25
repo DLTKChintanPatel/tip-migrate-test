@@ -24,6 +24,9 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
         this.woListGridData = [];
         this.woListGridContainer = 'woListGridContainer';
         this.woListGridConfig = this.woListGridConfig(this);
+        if( this.domain.workInstructions.workOrderList){
+            this.woListGridData = this.domain.workInstructions.workOrderList
+        }
     }
 
 
