@@ -1160,6 +1160,14 @@ class DataService {
         return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
     }
 
+    getIpCriteriaHistory(params){
+        return this.doPut('ipMaintenance/getIpCriteriaHistory', params);
+    }
+
+    deleteIpCriteria(params){
+        return this.doPut('ipMaintenance/deleteIpCriteria', params);
+    }
+
     getNCListForPartNumber ( partNumber ) {
         const params = {
             "partNum":            partNumber,

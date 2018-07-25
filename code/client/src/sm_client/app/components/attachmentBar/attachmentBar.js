@@ -155,6 +155,17 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
             doInsert();
         }
     };
+
+    var enableDisableInsertTab = function(){
+        if(thisScope.settings.maxNumberOfAttachments && thisScope.settings.maxNumberOfAttachments > 0){
+            if(thisScope.attachments && thisScope.attachments.length >= thisScope.settings.maxNumberOfAttachments){
+                thisScope.insertDisable = true;
+            }
+            else{
+                thisScope.insertDisable = false;
+            }
+        }
+    }
     
     thisScope.selectFile = function(aFile) {
         attachmentUploadDTO = aFile;    
@@ -167,6 +178,23 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         if (!fileRef) {
             return;
         }
+
+        if(fileRef && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0){
+            let filenameSplit = fileRef.name.split(".");
+            let fileExtention = filenameSplit[filenameSplit.length -1];
+            if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
+                modalSettings = getDefaultModalSettings();
+            
+                modalSettings.modalHeader = "Error:";
+                modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
+                
+                showModal(modalSettings);
+                
+                fileRef = null;                       
+                return;   
+            }
+        }
+
         
         if (fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {           
             
@@ -285,6 +313,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
                 }, this);
                 // $scope.response = response.data;
                 thisScope.saveParent({attachmentGrp: response.data.attachmentGrp});
+                enableDisableInsertTab();
             } else {  
                 var modalSettings = getDefaultModalSettings();
                 modalSettings.modalHeader = "Error:";
@@ -319,8 +348,11 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
             }
             
             thisScope.saveParent({attachmentGrp: thisScope.settings.attachmentGrp});
+            enableDisableInsertTab();
         }, function(response) {});
     };
+
+
     
     thisScope.downloadFile = function(aFile) {
         var url = API_BASE_URL + "downloadAttachment"; 
@@ -376,6 +408,7 @@ attachmentBarModule.controller('AttachmentBarCtrl', function($scope, $http, $fil
         $http.put(url, jsonData)
         .then(function(response) {                   
             thisScope.attachments = response.data;  
+            enableDisableInsertTab();
             // $scope.response = response.data;
         }, function(response) {}); 
     };              

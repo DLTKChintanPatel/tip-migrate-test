@@ -151,6 +151,7 @@ class SpecificCriteriaController extends ComponentController {
         this.critCodeScope.$broadcast('UPDATE_DOMAIN_OBJ');
         if(this.domain.modifiedCritRecord){
             this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML(this.domain.modifiedCritRecord.instText)
+            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML(this.domain.modifiedCritRecord.reviewText)
             if(this.domain.recordCreationInProcess){
                 this.mergeHeaderInfoToDataToBeSaved(this.domain.headerData, this.domain.modifiedCritRecord);
                 if(!this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == ''){
@@ -174,6 +175,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.modifiedCritRecord = null;
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
         this.critCodeScope.$broadcast('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
@@ -209,6 +211,39 @@ class SpecificCriteriaController extends ComponentController {
         return objToBeMergedWith;
     }
 
+    deleteRecord(){
+        if(this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0){
+            let params = {
+                critSn : this.domain.selectedListRow.critSn,
+                businessUnit: this.domain.selectedListRow.businessUnit
+            }
+            this.dataService.deleteIpCriteria(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message
+                    angular.element("#specCriteriaParentWarningModal").modal("show")
+                }
+                else{
+                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                        }
+                    }
+                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                    this.domain.selectedListRow  = null
+                    this.domain.modifiedCritRecord = null
+                    this.updateHeaderInfo();
+                    this.$state.go("app.specificcriteria.specificcriterialist");
+                }
+            })
+        }
+    }
+
     saveDataToDb(){
         let params ={
             critRecord: this.domain.modifiedCritRecord,
@@ -218,8 +253,18 @@ class SpecificCriteriaController extends ComponentController {
         }
         this.dataService.saveIpCriteriaRecord(params).then(data =>{
             if(data.data.message){
-                this.warningMessage = data.data.message
-                angular.element("#specCriteriaParentWarningModal").modal("show")
+                if(data.data.message == "IP_CRIT_EXIST"){
+                    this.warningMessage = this.vari[0][data.data.message];
+                    angular.element("#specCriteriaParentWarningModal").modal("show")
+                }
+                else if(data.data.message == "IP_CRIT_NOT_FOUND"){
+                    this.warningMessage = this.vari[0][data.data.message];
+                    angular.element("#specCriteriaParentWarningModal").modal("show")
+                }
+                else{
+                    this.warningMessage = data.data.message
+                    angular.element("#specCriteriaParentWarningModal").modal("show")
+                }
             }
             else{
                 // this.domain.modifiedCritRecord = null;
@@ -240,6 +285,8 @@ class SpecificCriteriaController extends ComponentController {
             case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
                 setTimeout( "$( '#critCode' ).focus()", 10 );
                 break;
+            case this.vari[0].IP_CRIT_EXIST:
+                setTimeout( "$( '#operationCode' ).focus()", 10 );
             default:
                 break;
         }
@@ -265,10 +312,10 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     checkIfHeaderValuesEmpty(){
-        if(!this.domain.headerData || this.isEmptyOrNull(this.domain.headerData.partNumber) || this.isEmptyOrNull(this.domain.headerData.operationCode)
-            || this.isEmptyOrNull(this.domain.headerData.customerNumber) || this.isEmptyOrNull(this.domain.headerData.partRevision) ||
-            this.isEmptyOrNull(this.domain.headerData.processCode) || this.isEmptyOrNull(this.domain.headerData.stepOrder) ||
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub)){
+        if(!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
+            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
+            this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
+            this.isEmptyOrNull(this.domain.headerData.stepOrderSub))){
             return true
         }
         return false
