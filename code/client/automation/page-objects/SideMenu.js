@@ -1,22 +1,28 @@
 var SideMenu = function() {
     var self = this;
     self.name = 'SideMenu';
-    //All Side Menu items should be:
-    //var menuItem = $('#sideBarMenu').$$('li.nav-item').$$('a[href="ITEM URL HERE"]');
     self.scope = $('ul#sideBarMenu');
-    self.navStr = 'li.nav-item';
     //Obviously still need to add the URLs for anything other than PMR
     self.sideBarTogglerButton = self.scope.$('.sidebar-toggler');
-    self.dashboardLink = self.scope.$(self.navStr).$('a[href=""]');
-    self.nonconformanceLink = self.scope.$(self.navStr).$('a[href=""]');
-    self.sourceInspectionLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.dashboardLink = self.scope.$('a[ui-sref="app.wolist"]');
+        //Dashboard Sub-Menu:
+        self.expandDashboardLink = self.scope.$('span[ng-if="vm.allowDashboardConfig"]');
+        self.dataManagerLink = self.scope.$('a[ui-sref="app.wolistdataManager"]');
+        self.chartWizardLink = self.scope.$('a[ui-sref="app.wolistchartWizard"]');
+    self.auditManagementLink = self.scope.$('a[ui-sref="app.auditprocess.auditlist"]');
+    self.correctiveActionLink = self.scope.$('a[ui-sref="app.correctiveaction.calist"]');
+    self.nonconformanceLink = self.scope.$('a[ui-sref="app.nonconformance.nclist"]');
+    self.sourceInspectionLink = self.scope.$('a[ui-sref="app.sourceinspection.sourcelist"]');
     self.supplierMasterLink = self.scope.$('a[ui-sref="app.suppliermaster.supplierquery"]');
-    self.letterDistributionLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.letterDistributionLink = self.scope.$('a[ui-sref="app.suppliermanagement.letterdistribution"]');
     self.processMonthlyResultsLink = self.scope.$('a[ui-sref="app.processmonthlyresults.receivingdelivery"]');
-    self.purchasingDetailLink = self.scope.$(self.navStr).$('a[href=""]');
-    self.supplierRecoveryLink = self.scope.$(self.navStr).$('a[href=""]');
-    self.viewMonthlyResultsLink = self.scope.$(self.navStr).$('a[href=""]');
-    self.shopFloorLink = self.scope.$(self.navStr).$('a[href=""]');
+    self.purchasingDetailLink = self.scope.$('a[ui-sref="app.suppliermanagement.purchasingdetail.gridview"]');
+    self.supplierRecoveryLink = self.scope.$('a[ui-sref="app.suppliermanagement.supplierrecovery"]');
+    self.viewMonthlyResultsLink = self.scope.$('a[ui-sref="app.suppliermanagement.viewmonthlyresults.suppliergridview"]');
+    self.documentViewerLink = self.scope.$('a[ui-sref="app.documentviewer.documentviewerquery"]');
+    self.deviceApprovalLink = self.scope.$('a[ui-sref="app.deviceapproval"]');
+    //Below link has since been removed?
+    // self.shopFloorLink = self.scope.$('a[ui-sref=""]');
 
     //Expand/Collapse functions aren't properly checking; need to rework/fix
     //Reworked - need to check the fix

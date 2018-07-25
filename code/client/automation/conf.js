@@ -21,11 +21,12 @@ exports.config = {
 				//host: 'http://webimpl:8080/',
 				//baseUrl: 'http://webimpl:8080/TipQAWeb/sqm/',
 		appUrl: 'index.spa.html#!/app/',
-		appTitle: 'TIPSQM',
+		appTitle: 'TIPWEB',
 		login: {
 			user: 'admin',
 			password: 'admin'
 		},
+		businessUnit: 'ORA',
 		database: {
 			type: 'oracle',
 			user: 'test_710',

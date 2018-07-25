@@ -1,9 +1,12 @@
 'use strict';
 var testId = 'AUTO-PMR-163';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var poDelivery = require('../../../../page-objects/ProcessMonthlyResults/PODelivery.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var since = require('jasmine2-custom-message');
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var poDelivery = require(path.pos + 'ProcessMonthlyResults/PODelivery.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -17,9 +20,20 @@ try {
             this.testFunction();
         },
         testFunction: function() {
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
 			processMonthlyResults.poDeliveryTab.click();
-            expect(poDelivery.poLineRatingField.isPresent()).toBe(true);
-            expect(poDelivery.poLineRatingField.getAttribute('value')).toBeTruthy();
+            var fieldStr = 'poDelivery.poLineRatingField';
+            since(fieldStr + ' does not exist.').expect(poDelivery.poLineRatingField.isPresent()).toBe(true);
+            poDelivery.poLineRatingField.getAttribute('value').then(function(value) {
+                since('typeof parseFloat('+fieldStr + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
+                // console.log(fieldStr + ' parseFloat(value): ', parseFloat(value));
+                since('isNaN(parseFloat('+ fieldStr +')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
+                since(fieldStr + ' was an empty string.').expect(value).not.toBe('');
+                since(fieldStr + ' was an empty string.').expect(value).not.toBe(' ');
+                since(fieldStr + '\'s value was falsy.').expect(value).toBeTruthy();
+            });
         }
     }
 } catch(e) {

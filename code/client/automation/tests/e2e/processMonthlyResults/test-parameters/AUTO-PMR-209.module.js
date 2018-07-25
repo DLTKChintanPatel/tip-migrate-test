@@ -1,9 +1,12 @@
 'use strict';
 var testId = 'AUTO-PMR-209';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var qualitative = require('../../../../page-objects/ProcessMonthlyResults/Qualitative.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var since = require('jasmine2-custom-message');
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var qualitative = require(path.pos + 'ProcessMonthlyResults/Qualitative.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -17,6 +20,9 @@ try {
             this.testFunction();
         },
         testFunction: function() {
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
             processMonthlyResults.qualitativeTab.click();
             var testStrA = '8392130';
             var testStrB = '7165';
@@ -30,12 +36,12 @@ try {
                 elem.getAttribute('value').then(function(originalValue) {
                     if(originalValue == testStrA) {
                         elem.sendKeys(testStrB);
-                        expect(elem.getAttribute('value')).not.toBe(testStrB);
-                        expect(elem.getAttribute('value')).toBe(originalValue);
+                        since(fieldStr + ': #{message}').expect(elem.getAttribute('value')).not.toBe(testStrB);
+                        since(fieldStr + ': #{message}').expect(elem.getAttribute('value')).toBe(originalValue);
                     } else {
                         elem.sendKeys(testStrA);
-                        expect(elem.getAttribute('value')).not.toBe(testStrA);
-                        expect(elem.getAttribute('value')).toBe(originalValue);
+                        since(fieldStr + ': #{message}').expect(elem.getAttribute('value')).not.toBe(testStrA);
+                        since(fieldStr + ': #{message}').expect(elem.getAttribute('value')).toBe(originalValue);
                     }
                 });
             });

@@ -31,10 +31,10 @@ describe('Login Page', function() {
 		loginPage.login();
 		browser.ignoreSynchronization = false;
 		browser.waitForAngularEnabled(true);
-		//TODO Replace the hardcoded values below with mainPage objects
-		expect(sideMenu.scope.isPresent()).toBeTruthy();
-		expect(topMenu.scope.isPresent()).toBeTruthy();
+		expect(sideMenu.scope.isPresent()).toBe(true);
+		expect(topMenu.scope.isPresent()).toBe(true);
 		expect(browser.getCurrentUrl()).not.toEqual(loginPage.url);
-		expect(browser.getTitle()).toEqual(browser.params.appTitle);
+		//Removing below since it the app title could change and it doesn't tell us that we're logged in or not, whereas checking for the top and side menus to be present does.
+		// expect(browser.getTitle()).toEqual(browser.params.appTitle);
 	});
 });

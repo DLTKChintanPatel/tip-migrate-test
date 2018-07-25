@@ -7,8 +7,8 @@ var Receiving = function () {
     self.scope = supplierCategory.scope.$('div#receiving');
 
     //Scale Factor
-    self.rateMethodDropDown = self.scope.$('select[ng-model="vm.winOrScaleDel"]');
-        self.rateMethodOptions = self.rateMethodDropDown.$$('option');
+    self.rateMethodDropdown = self.scope.$('select[ng-model="vm.winOrScaleDel"]');
+        self.rateMethodOptions = self.rateMethodDropdown.$$('option');
     self.excludeReceiversField = self.scope.$('input[ng-model="vm.recPurchaseTypes"]');
     //Delivery Window
     self.allowableDaysEarlyField = self.scope.$('input[ng-model="vm.earlyShipDays"]');
@@ -32,8 +32,45 @@ var Receiving = function () {
     self.previousTabLink = self.scope.$('a[onclick="openTab(event, \'correctiveAction\')"]');
     self.nextTabLink = self.scope.$('a[onclick="openTab(event, \'nonconformance\')"]');
 
+    self.invalidDeliveryTotalMessage = 'Receiving Delivery weights total should be 100';
+    self.invalidQualityTotalMessage = 'Receiving Quality weights total should be 100';
+
     self.changeRateMethod = function(rateMethod) {
-        self.rateMethodDropDown.element(by.xpath('option[contains(text(),"' + rateMethod + '")]')).click();
+        self.rateMethodDropdown.element(by.xpath('option[contains(text(),"' + rateMethod + '")]')).click();
+    };
+
+    self.sumSection = function (section) {
+        var deliveryFieldsToSum = ['piecesDeliveryWeightField', 'lotsDeliveryWeightField'];
+        var qualityFieldsToSum = ['piecesQualityWeightField', 'lotsQualityWeightField'];
+
+        var tabStr = 'self.'
+        var continueAdding = true;
+        var sectionSum = 0;
+        var sectionStr = section + 'FieldsToSum';
+        var fieldsToSum = eval(sectionStr);
+
+        function addFields(fieldsToSum, index) {
+            fieldsToSum = fieldsToSum;
+            index = (index + 1) || 0;
+            return new Promise(function (resolve) {
+                var fieldStr = tabStr + fieldsToSum[index];
+                var elem = eval(fieldStr);
+                elem.getAttribute('value').then(function (value) {
+                    sectionSum += parseInt(value);
+                    if (index == (fieldsToSum.length - 1)) {
+                        continueAdding = false;
+                    }
+                }).then(function () {
+                    resolve(continueAdding);
+                });
+            }).then(function (continueAdding) {
+                return continueAdding ?
+                    addFields(fieldsToSum, index) :
+                    sectionSum;
+            });
+        }
+
+        return addFields(fieldsToSum);
     };
 };
 module.exports = new Receiving();

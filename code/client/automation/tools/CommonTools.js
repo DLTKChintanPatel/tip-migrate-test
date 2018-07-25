@@ -17,14 +17,29 @@ var CommonTools = function() {
 
     //Waits for the modal "Loading..." window to appear and disappear first, given time in seconds.
     //Can't seem to get it to work quite right because of Protractor's asynchronous nature.
-    //Need to make it a PROMISE called "isDoneLoading" so I can use this in my tests: browser.wait(expect(c.isDoneLoading()).toBeTruthy(), 30000).then(function(){...});
+    //Need to make it a PROMISE called "isDoneLoading" so I can use this in my tests: browser.wait(expect(c.isDoneLoading()).toBe(true), 30000).then(function(){...});
     self.waitToLoad = function(t) {
-        browser.wait(expect(self.loadingModal.isPresent()).toBeTruthy(), t*1000).then(function() {
+        browser.wait(expect(self.loadingModal.isPresent()).toBe(true), t*1000).then(function() {
             browser.wait(expect(self.loadingModal.isPresent()).toBe(false), t*1000).then(function() {
                 return;
             });
         });
     };
+
+    // self.containsNumber = function(field) {
+    //     var field = {
+    //         name: 'Receiving Delivery Rating Field',
+    //         elem: receivingDelivery.riDeliveryRatingField
+    //     };
+    //     field.elem.getAttribute('value').then(function (value) {
+    //         // console.log('Value of ' + field.name + ': ' + value);
+    //         since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
+    //         since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
+    //         since(field.name + ' was an empty string.').expect(value).not.toBe('');
+    //         since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
+    //         since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
+    //     });
+    // }
 
     self.validateFields = function(page,fields) {
         for(x in fields) {
@@ -86,6 +101,10 @@ var CommonTools = function() {
         });
 
         return str;
+    };
+
+    self.selectFromDropdown = function(elem, item) {
+        elem.element(by.xpath('option[contains(text(),"' + item + '")]')).click();
     };
 }
 module.exports = new CommonTools();

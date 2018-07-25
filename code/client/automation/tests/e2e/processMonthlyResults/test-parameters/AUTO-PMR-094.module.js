@@ -1,8 +1,19 @@
 'use strict';
 var testId = 'AUTO-PMR-094';
 var dataSet = 'PMR006';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var receivingDelivery = require('../../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var since = require('jasmine2-custom-message');
+var TipGrid = require(path.pos + 'TipGrid.js');
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
+var topMenu = require(path.pos + 'TopMenu.js')
+var supplierCategory = require(path.pos + 'SupplierCategory.js');
+var list = require(path.pos + 'SupplierCategory/List.js');
+var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
+var comments = require(path.pos + 'SupplierCategory/Comments.js');
+
 try {
     var data = require(datapath + dataSet + '.module.js');
     module.exports = {
@@ -11,78 +22,88 @@ try {
         dataSet: dataSet,
         input: data.input,
         requirements: ['SM-REQ-308'],
-        expected: {
-            processMonthlyResults: {
-                tabs: {
-                    receivingDelivery: {
-                        radios: {
-                            dateRangeScaleRadio: 'true'
-                        }
-                    }
-                }
-            }
-        },
-        runTest: function() {
+        // expected: {
+        //     processMonthlyResults: {
+        //         tabs: {
+        //             receivingDelivery: {
+        //                 radios: {
+        //                     dateRangeScaleRadio: 'true'
+        //                 }
+        //             }
+        //         }
+        //     }
+        // },
+        runTest: function () {
+            this.setup();
             this.testFunction();
+            this.reset();
         },
-        testFunction: function() {
-            var tg = receivingDelivery.receivingDeliveryGrid;
-            var headers = tg.$('tr.dx-header-row').$$('td');
-            var rows = tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
-            var actualHeaders = [];
+        setup: function() {
+            topMenu.select('supplierCategoryLink');
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            supplierCategory.receivingTab.click();
+            receiving.changeRateMethod('Scale');
+            supplierCategory.commentsTab.click();
+            comments.saveButton.click();
+        },
+        testFunction: function () {
             var calculatedEarlyPieces = 0;
             var calculatedEarlyLots = 0;
-            var allowableDaysEarly = 0;
-            var lotQuantityIndex = 0;
-            var lotsEarlyIndex = 0;
-            var daysEarlyIndex = 0;
-            //TODO Technically I shouldn't read this value from this screen, I should read it from the Supplier Category
-            receivingDelivery.allowableDaysEarlyField.getAttribute('value').then(function(text) {
-                allowableDaysEarly = parseInt(text);
-                console.log('allowableDaysEarly: ', allowableDaysEarly);
-            });
-    
-            headers.each(function(header) {
-                header.getAttribute('innerText').then(function(text) {
-                    actualHeaders.push(text);
-                    // console.log('Added header: "'+ text + '"');
-                });
-            })
-            .then(function() {
-                daysEarlyIndex = actualHeaders.indexOf("Days Early");
-                console.log('daysEarlyIndex: ', daysEarlyIndex);
-                lotQuantityIndex = actualHeaders.indexOf("Lot Quantity");
-                console.log('lotQuantityIndex: ', lotQuantityIndex);
-                lotsEarlyIndex = actualHeaders.indexOf("Lots Early");
-                console.log('lotsEarlyIndex: ', lotsEarlyIndex);
-            })
-            .then(function(){
-                rows.each(function(row) {
-                    var daysEarlyCell = 0;
-                    row.element(by.xpath('td[' + (daysEarlyIndex+1) + ']')).getAttribute('innerText').then(function(text) {
-                        daysEarlyCell = parseInt(text);
-                        // console.log('daysEarlyCell: ', daysEarlyCell);
-                    }).then(function() {
-                        if(daysEarlyCell > allowableDaysEarly) {
-                            row.element(by.xpath('td[' + (lotsEarlyIndex+1) + ']')).getAttribute('innerText').then(function(text) {
-                                calculatedEarlyLots += parseInt(text);
-                                // console.log('Expected early lots now equals: ',calculatedEarlyLots);
+
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+
+            since('The Date Range calculation is showing as Window on the Receiving Delivery tab when it should be set to Scale.').expect(receivingDelivery.dateRangeScaleRadio.getAttribute('checked')).toBe('true');
+
+            var scaleGrid = new TipGrid(receivingDelivery.daysEarlyLateGrid);
+            scaleGrid.mapGrid().then(function (scaleRows) {
+                since('The Scale Factor grid is empty.').expect(scaleRows.length>0).toBe(true);
+                var tipGrid = new TipGrid(receivingDelivery.receivingDeliveryGrid);
+                tipGrid.mapColumns(["Lots Early", "Days Early", "Lot Quantity"]).then(function (rows) {
+                    rows.forEach(function (row) {
+                        var daysEarly = parseInt(row["Days Early"]);
+                        if(daysEarly > 0) {
+                            var lowestIndex = 0;
+                            scaleRows.forEach(function (scaleRow, scaleIndex) {
+                                var scaleDays = parseInt(scaleRow["Days (Early/Late)"]);
+                                if(scaleDays < 1 && (0-daysEarly) <= scaleDays) {
+                                    // lowestDay = scaleDays;
+                                    lowestIndex = scaleIndex;
+                                }
+
+                                // if (((scaleIndex + 1) < scaleRows.length) && (parseInt(row["Days Early"]) >= scaleDays) && (parseInt(row["Days Early"]) < parseInt(scaleRows[scaleIndex + 1]["Days (Early/Late)"]))) {
+                                //     calculatedEarlyLots += (parseFloat(row["Lots Early"]) * parseFloat(scaleRow["Scale Factor"]));
+                                //     calculatedEarlyPieces += (parseFloat(row["Quantity Early"]) * parseFloat(scaleRow["Scale Factor"]));
+                                // } else if ((scaleIndex + 1) >= scaleRows.length) {
+                                //     calculatedEarlyLots += (parseFloat(row["Lots Early"]) * parseFloat(scaleRows[scaleRows.length-1]["Scale Factor"]));
+                                //     calculatedEarlyPieces += (parseFloat(row["Quantity Early"]) * parseFloat(scaleRows[scaleRows.length-1]["Scale Factor"]));
+                                // }
                             });
-                            row.element(by.xpath('td[' + (lotQuantityIndex+1) + ']')).getAttribute('innerText').then(function(text) {
-                                calculatedEarlyPieces += parseInt(text);
-                                // console.log('Expected early pieces now equals: ',calculatedEarlyPieces);
-                            });
+
+                            calculatedEarlyLots += ((parseFloat(row["Lots Early"])*100) * (parseFloat(scaleRows[lowestIndex]["Scale Factor"])*100))/100;
+                            calculatedEarlyPieces += ((parseFloat(row["Quantity Early"])*100) * (parseFloat(scaleRows[lowestIndex]["Scale Factor"])*100))/100;
                         }
                     });
+                }).then(function () {
+                    // console.log("AUTO-PMR-093 - Expecting earlyPiecesField to equal: " + calculatedEarlyPieces);
+                    // console.log("AUTO-PMR-093 - Expecting earlyLotsField to equal: " + calculatedEarlyLots);
+                    since('Calculated Early Pieces as #{expected}, but the Early Pieces field shows #{actual}.').expect(receivingDelivery.earlyPiecesField.getAttribute('value')).toEqual(calculatedEarlyPieces.toString());
+                    since('Calculated Early Lots as #{expected}, but the Early Lots field shows #{actual}.').expect(receivingDelivery.earlyLotsField.getAttribute('value')).toEqual(calculatedEarlyLots.toString());
                 });
-            }).then(function() {
-                console.log("AUTO-PMR-094 - Expecting earlyPiecesField to equal: " + calculatedEarlyPieces);
-                console.log("AUTO-PMR-094 - Expecting earlyLotsField to equal: " + calculatedEarlyLots);
-                expect(receivingDelivery.earlyPiecesField.getAttribute('value')).toEqual(calculatedEarlyPieces.toString());
-                expect(receivingDelivery.earlyLotsField.getAttribute('value')).toEqual(calculatedEarlyLots.toString());
             });
+        },
+        reset: function() {
+            topMenu.select('supplierCategoryLink');
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            supplierCategory.receivingTab.click();
+            receiving.changeRateMethod(data.expected.supplierCategory.tabs.receiving.dropdowns.rateMethodDropdown);
+            supplierCategory.commentsTab.click();
+            comments.saveButton.click();
         }
     }
-} catch(e) {
+} catch (e) {
     console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
 }

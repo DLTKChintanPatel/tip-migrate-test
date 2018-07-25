@@ -25,6 +25,29 @@ module.exports = {
         },
         supplierCategory: {
             tabs: {
+                general: {
+                    dropdowns: {
+                        monthsDropdown: 'Active'
+                    }
+                },
+                receiving: {
+                    fields: {
+                        allowableDaysEarlyField: '3',
+                        allowableDaysLateField: '3',
+                        piecesQualityWeightField: '100',
+                        lotsQualityWeightField: '0',
+                        piecesDeliveryWeightField: '100',
+                        lotsDeliveryWeightField: '0'
+                    },
+                    dropdowns: {
+                        rateMethodDropdown: 'Window'
+                    },
+                    checkboxes: {
+                        dateScheduledCheckbox: 'true',
+                        datePromisedCheckbox: 'false',
+                        dateMrpNeededCheckbox: 'false'
+                    }
+                },
                 po: {
                     fields: {
                         allowableDaysEarlyField: '3',
@@ -34,6 +57,15 @@ module.exports = {
                         dateScheduledCheckbox: 'false',
                         datePromisedCheckbox: 'true',
                         dateMrpNeededCheckbox: 'false'
+                    }
+                },
+                nonconformance: {
+                    checkboxes: {
+                        useNcDispositionScaleFactorsCheckbox: 'false'
+                    },
+                    fields: {
+                        piecesWeightField: '100',
+                        lotsWeightField: '0'
                     }
                 }
             }
@@ -81,7 +113,8 @@ module.exports = {
                         dateRangeScaleRadio: null
                     },
                     grids: {
-                        receivingDeliveryGrid: [{
+                        receivingDeliveryGrid: [
+                            {
                                 "Receiver Number": "M1-24816-1",
                                 "Supplier": "1013",
                                 "PO Number": "6996",
@@ -327,7 +360,8 @@ module.exports = {
                         dateRangeScaleRadio: null
                     },
                     grids: {
-                        poDeliveryGrid: [{
+                        poDeliveryGrid: [
+                            {
                                 "Supplier": "1013",
                                 "Site Code": "SANTA CLARA",
                                 "PO Number": "17897",

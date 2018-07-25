@@ -1,9 +1,12 @@
 'use strict';
 var testId = 'AUTO-PMR-091';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var receivingDelivery = require('../../../../page-objects/ProcessMonthlyResults/ReceivingDelivery.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var since = require('jasmine2-custom-message');
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -17,8 +20,9 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            processMonthlyResults.receivingDeliveryTab.click();
-
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
             receivingDelivery.receivedPiecesField.getAttribute('value').then(function(text) {
                 var piecesTotal = parseFloat(text);
                 // console.log('piecesTotal: ', piecesTotal);
@@ -28,12 +32,12 @@ try {
                     receivingDelivery.latePiecesField.getAttribute('value').then(function(text) {
                         var piecesLate = parseFloat(text);
                         // console.log('piecesLate: ', piecesLate);
-                        //Multiplying by 10 individually then dividing result by 10 to avoid issues with Floating Point math:
-                        var result = ((((piecesTotal*10) - ((piecesEarly*10) + (piecesLate*10))) / (piecesTotal*10)) * 100)/10;
+                        //Multiplying by 100 individually then dividing result by 100 to avoid issues with Floating Point math:
+                        var result = ((((piecesTotal*100) - ((piecesEarly*100) + (piecesLate*100))) / (piecesTotal*100)) * 100)/100;
                         // console.log('result: ', result);
                         var expectedResult = (+result.toFixed(2)).toString();
                         // console.log('AUTO-PMR-091 expected result: ', expectedResult);
-                        expect(receivingDelivery.percentOnTimePiecesField.getAttribute('value')).toEqual(expectedResult);
+                        since('Expected percent on time pieces to be #{expected} but it shows as #{actual}').expect(receivingDelivery.percentOnTimePiecesField.getAttribute('value')).toEqual(expectedResult);
                     });
                 });
             });

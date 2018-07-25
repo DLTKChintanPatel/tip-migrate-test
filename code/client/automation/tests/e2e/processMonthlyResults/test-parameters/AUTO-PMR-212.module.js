@@ -2,13 +2,15 @@
 var testId = 'AUTO-PMR-212';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require('../../../../page-objects/TopMenu.js')
-var sideMenu = require('../../../../page-objects/SideMenu.js')
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var supplierCategory = require('../../../../page-objects/SupplierCategory.js');
-var list = require('../../../../page-objects/SupplierCategory/List.js');
-var blendedRating = require('../../../../page-objects/SupplierCategory/BlendedRating.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var since = require('jasmine2-custom-message');
+var topMenu = require(path.pos + 'TopMenu.js')
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var supplierCategory = require(path.pos + 'SupplierCategory.js');
+var list = require(path.pos + 'SupplierCategory/List.js');
+var blendedRating = require(path.pos + 'SupplierCategory/BlendedRating.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');

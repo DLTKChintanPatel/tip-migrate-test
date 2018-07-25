@@ -6,7 +6,7 @@ var sideMenu = require('../../page-objects/SideMenu.js');
 var supplierCategory = require('../../page-objects/SupplierCategory.js');
 var processMonthlyResults = require('../../page-objects/ProcessMonthlyResults.js');
 var qualitative = require('../../page-objects/ProcessMonthlyResults/Qualitative.js');
-var tipGrid = require('../../page-objects/TipGrid.js');
+var TipGrid = require('../../page-objects/TipGrid.js');
 var using = require('jasmine-data-provider');
 var since = require('jasmine2-custom-message');
 
@@ -18,7 +18,7 @@ describe('Process Monthly Results Page Mappings', function() {
 		browser.waitForAngularEnabled(false);
 		loginPage.fullLogin();
 		browser.wait(expect(topMenu.scope.isPresent()).toBe(true), 10000).then(function() {
-			processMonthlyResults.goTo();
+			sideMenu.processMonthlyResultsLink.click();
 		});
 	});
 

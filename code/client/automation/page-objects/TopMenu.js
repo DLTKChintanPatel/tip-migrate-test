@@ -3,6 +3,7 @@ var TopMenu = function() {
     self.scope = $('div.top-menu');
         self.userInfo = self.scope.$('#header_notification_bar');
         self.settingsCog = self.scope.$('a#dropdownAnchor');
+        self.settingsCogParent = self.scope.$('li.dropdown-user.dropdown');
             self.enableLanguageLink = self.scope.$('a[ng-click="vm.enableLanguage()"]');
             self.changeLanguageLink = self.scope.$('a[ng-click="vm.changeLANG()"]');
             
@@ -32,8 +33,10 @@ var TopMenu = function() {
             self.logOutLink = self.scope.$('a[ng-click="vm.logout()"]');
 
     self.logOut = function() {
-        self.logOutLink.isDisplayed().then(function (isVisible) {
-            if (isVisible) {
+        self.settingsCogParent.getAttribute('class').then(function(classes) {
+        // self.settingsCog.getAttribute('aria-expanded').then(function(expanded) {
+        // self.logOutLink.isDisplayed().then(function (isVisible) {
+            if (classes.includes('open')) {
                 self.logOutLink.click();
             } else {
                 self.settingsCog.click();

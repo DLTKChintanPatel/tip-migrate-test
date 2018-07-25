@@ -1,7 +1,22 @@
 'use strict';
 var testId = 'AUTO-PMR-030';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var path = require('./path.js');
+var since = require('jasmine2-custom-message');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
+var receivingQuality = require(path.pos + 'ProcessMonthlyResults/ReceivingQuality.js');
+var poDelivery = require(path.pos + 'ProcessMonthlyResults/PODelivery.js');
+var correctiveAction = require(path.pos + 'ProcessMonthlyResults/CorrectiveAction.js');
+var nonconformance = require(path.pos + 'ProcessMonthlyResults/Nonconformance.js');
+var qualitative = require(path.pos + 'ProcessMonthlyResults/Qualitative.js');
+var oneMonth = require(path.pos + 'ProcessMonthlyResults/OneMonth.js');
+var threeMonth = require(path.pos + 'ProcessMonthlyResults/ThreeMonth.js');
+var sixMonth = require(path.pos + 'ProcessMonthlyResults/SixMonth.js');
+var twelveMonth = require(path.pos + 'ProcessMonthlyResults/TwelveMonth.js');
+
 try {
     var data = require(datapath + dataSet + '.module.js');
     module.exports = { 
@@ -10,55 +25,73 @@ try {
         dataSet: dataSet,
         input: data.input,
         requirements: ['SM-REQ-272'],
-        expected: {
-            processMonthlyResults: {
-                tabs: {
-                    receivingDelivery: {
-                        fields: {
-                            riDeliveryRatingField: data.expected.processMonthlyResults.tabs.receivingDelivery.fields.riDeliveryRatingField
-                        }
-                    },
-                    receivingQuality: {
-                        fields: {
-                            riQualityRatingField: data.expected.processMonthlyResults.tabs.receivingQuality.fields.riQualityRatingField
-                        }
-                    },
-                    poDelivery: {
-                        fields: {
-                            poLineRatingField: data.expected.processMonthlyResults.tabs.poDelivery.fields.poLineRatingField
-                        }
-                    },
-                    correctiveAction: {
-                        fields: {
-                            trueCaRatingField: data.expected.processMonthlyResults.tabs.correctiveAction.fields.trueCaRatingField,
-                            finalCaRatingField: data.expected.processMonthlyResults.tabs.correctiveAction.fields.finalCaRatingField
-                        }
-                    },
-                    nonconformance: {
-                        fields: {
-                            trueNcRatingField: data.expected.processMonthlyResults.tabs.nonconformance.fields.trueNcRatingField,
-                            finalNcRatingField: data.expected.processMonthlyResults.tabs.nonconformance.fields.finalNcRatingField
-                        }
-                    },
-                    qualitative: {
-                        fields: {
-                            qualitativeRatingField: data.expected.processMonthlyResults.tabs.qualitative.fields.qualitativeRatingField
-                        }
-                    },
-                    oneMonth: {
-                        fields: data.expected.processMonthlyResults.tabs.oneMonth.fields
-                    },
-                    threeMonth: {
-                        fields: data.expected.processMonthlyResults.tabs.threeMonth.fields
-                    },
-                    sixMonth: {
-                        fields: data.expected.processMonthlyResults.tabs.sixMonth.fields
-                    },
-                    twelveMonth: {
-                        fields: data.expected.processMonthlyResults.tabs.twelveMonth.fields
-                    }
-                }
-            }
+        runTest: function() {
+            this.testFunction();
+        },
+        testFunction: function() {
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+            
+            var tabNames = ['receivingDelivery','receivingQuality','poDelivery','correctiveAction','nonconformance','qualitative','oneMonth','threeMonth','sixMonth','twelveMonth'];
+            var receivingDeliveryFields = ['riDeliveryRatingField'];
+            var receivingQualityFields = ['riQualityRatingField'];
+            var poDeliveryFields = ['poLineRatingField'];
+            var correctiveActionFields = ['trueCaRatingField','finalCaRatingField'];
+            var nonconformanceFields = ['trueNcRatingField','finalNcRatingField'];
+            var qualitativeFields = ['qualitativeRatingField'];
+            var oneMonthFields = [
+                'riQualityRatingResultField','riQualityRatingQualityRatingField','riQualityRatingOverallRatingField',
+                'riDeliveryRatingResultField','riDeliveryRatingDeliveryRatingField','riDeliveryRatingOverallRatingField',
+                'poDeliveryResultField','poDeliveryDeliveryRatingField','poDeliveryOverallRatingField',
+                'finalNcRatingResultField','finalNcRatingQualityRatingField','finalNcRatingOverallRatingField',
+                'finalCaRatingResultField','finalCaRatingQualityRatingField','finalCaRatingOverallRatingField',
+                'qualitativeAnalysisRatingResultField','qualitativeAnalysisRatingQualityRatingField','qualitativeAnalysisRatingOverallRatingField',
+                'qualityOneMonthField','deliveryOneMonthField','overallOneMonthField'
+            ];
+            var threeMonthFields = [
+                'riQualityRatingResultField','riQualityRatingQualityRatingField','riQualityRatingOverallRatingField',
+                'riDeliveryRatingResultField','riDeliveryRatingDeliveryRatingField','riDeliveryRatingOverallRatingField',
+                'poDeliveryResultField','poDeliveryDeliveryRatingField','poDeliveryOverallRatingField',
+                'finalNcRatingResultField','finalNcRatingQualityRatingField','finalNcRatingOverallRatingField',
+                'finalCaRatingResultField','finalCaRatingQualityRatingField','finalCaRatingOverallRatingField',
+                'qualitativeAnalysisRatingResultField','qualitativeAnalysisRatingQualityRatingField','qualitativeAnalysisRatingOverallRatingField',
+                'qualityThreeMonthField','deliveryThreeMonthField','overallThreeMonthField'
+            ];
+            var sixMonthFields = [
+                'riQualityRatingResultField','riQualityRatingQualityRatingField','riQualityRatingOverallRatingField',
+                'riDeliveryRatingResultField','riDeliveryRatingDeliveryRatingField','riDeliveryRatingOverallRatingField',
+                'poDeliveryResultField','poDeliveryDeliveryRatingField','poDeliveryOverallRatingField',
+                'finalNcRatingResultField','finalNcRatingQualityRatingField','finalNcRatingOverallRatingField',
+                'finalCaRatingResultField','finalCaRatingQualityRatingField','finalCaRatingOverallRatingField',
+                'qualitativeAnalysisRatingResultField','qualitativeAnalysisRatingQualityRatingField','qualitativeAnalysisRatingOverallRatingField',
+                'qualitySixMonthField','deliverySixMonthField','overallSixMonthField'
+            ];
+            var twelveMonthFields = [
+                'riQualityRatingResultField','riQualityRatingQualityRatingField','riQualityRatingOverallRatingField',
+                'riDeliveryRatingResultField','riDeliveryRatingDeliveryRatingField','riDeliveryRatingOverallRatingField',
+                'poDeliveryResultField','poDeliveryDeliveryRatingField','poDeliveryOverallRatingField',
+                'finalNcRatingResultField','finalNcRatingQualityRatingField','finalNcRatingOverallRatingField',
+                'finalCaRatingResultField','finalCaRatingQualityRatingField','finalCaRatingOverallRatingField',
+                'qualitativeAnalysisRatingResultField','qualitativeAnalysisRatingQualityRatingField','qualitativeAnalysisRatingOverallRatingField',
+                'qualityTwelveMonthField','deliveryTwelveMonthField','overallTwelveMonthField'
+            ];
+            tabNames.forEach(function(tabName) {
+                eval(processMonthlyResults[(tabName+'Tab')]).click();
+                var fieldsToCheck = eval(tabName + 'Fields');
+                fieldsToCheck.forEach(function(field) {
+                    var fieldStr = tabName + '.' + field;
+                    var elem = eval(fieldStr);
+                    elem.getAttribute('value').then(function(value) { 
+                        since('typeof parseFloat('+fieldStr + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
+                        // console.log(fieldStr + ' parseFloat(value): ', parseFloat(value));
+                        since('isNaN(parseFloat('+ fieldStr +')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
+                        since(fieldStr + ' was an empty string.').expect(value).not.toBe('');
+                        since(fieldStr + ' was an empty string.').expect(value).not.toBe(' ');
+                        since(fieldStr + '\'s value was falsy.').expect(value).toBeTruthy();
+                    });
+                });
+            });
         }
     }
 } catch(e) {

@@ -1,15 +1,18 @@
 'use strict';
-var testId = 'AUTO-PMR-163';
+var testId = 'AUTO-PMR-208';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var poDelivery = require('../../../../page-objects/ProcessMonthlyResults/PODelivery.js');
+var since = require('jasmine2-custom-message');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var qualitative = require(path.pos + 'ProcessMonthlyResults/Qualitative.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
     module.exports = {
         id: testId,
-        title: 'The Application shall display final purchase order rating.',
+        title: 'The application shall populate the process monthly results qualitative analysis tab with all the Supplier Master user defined QMI data for each supplier being rated for the period.',
         dataSet: dataSet,
         input: data.input,
         requirements: ['SM-REQ-1158'],
@@ -17,9 +20,10 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-			processMonthlyResults.poDeliveryTab.click();
-            expect(poDelivery.poLineRatingField.isPresent()).toBe(true);
-            expect(poDelivery.poLineRatingField.getAttribute('value')).toBeTruthy();
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+			processMonthlyResults.qualitativeTab.click();
         }
     }
 } catch(e) {

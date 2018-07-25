@@ -1,9 +1,12 @@
 'use strict';
 var testId = 'AUTO-PMR-162';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var poDelivery = require('../../../../page-objects/ProcessMonthlyResults/PODelivery.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var since = require('jasmine2-custom-message');
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var poDelivery = require(path.pos + 'ProcessMonthlyResults/PODelivery.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -17,9 +20,12 @@ try {
             this.testFunction();
         },
         testFunction: function() {
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
 			processMonthlyResults.poDeliveryTab.click();
-            expect(poDelivery.latePiecesField.isPresent()).toBe(true);
-            expect(poDelivery.latePiecesField.getAttribute('value')).toBeTruthy();
+            since('The poDelivery.latePiecesField is not present.').expect(poDelivery.latePiecesField.isPresent()).toBe(true);
+            since('The value of the poDelivery.latePiecesField field is falsy.').expect(poDelivery.latePiecesField.getAttribute('value')).toBeTruthy();
         }
     }
 } catch(e) {

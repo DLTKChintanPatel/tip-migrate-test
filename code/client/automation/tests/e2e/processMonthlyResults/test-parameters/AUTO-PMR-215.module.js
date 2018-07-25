@@ -2,16 +2,18 @@
 var testId = 'AUTO-PMR-215';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require('../../../../page-objects/TopMenu.js');
-var supplierCategory = require('../../../../page-objects/SupplierCategory.js');
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var oneMonth = require('../../../../page-objects/ProcessMonthlyResults/OneMonth.js');
-var threeMonth = require('../../../../page-objects/ProcessMonthlyResults/ThreeMonth.js');
-var sixMonth = require('../../../../page-objects/ProcessMonthlyResults/SixMonth.js');
-var twelveMonth = require('../../../../page-objects/ProcessMonthlyResults/TwelveMonth.js');
-var list = require('../../../../page-objects/SupplierCategory/List.js');
-var blendedRating = require('../../../../page-objects/SupplierCategory/BlendedRating.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var topMenu = require(path.pos + 'TopMenu.js');
+var sideMenu = require(path.pos + 'SideMenu.js')
+var supplierCategory = require(path.pos + 'SupplierCategory.js');
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var oneMonth = require(path.pos + 'ProcessMonthlyResults/OneMonth.js');
+var threeMonth = require(path.pos + 'ProcessMonthlyResults/ThreeMonth.js');
+var sixMonth = require(path.pos + 'ProcessMonthlyResults/SixMonth.js');
+var twelveMonth = require(path.pos + 'ProcessMonthlyResults/TwelveMonth.js');
+var list = require(path.pos + 'SupplierCategory/List.js');
+var blendedRating = require(path.pos + 'SupplierCategory/BlendedRating.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -50,7 +52,7 @@ try {
                 });
             });
 
-            processMonthlyResults.goTo();
+            sideMenu.processMonthlyResultsLink.click();
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click().then(function() {
                 tabStrs.forEach(function(tabStr) {

@@ -25,6 +25,8 @@ console.log(result.parsed);
 console.log("NLS_LANG: " + process.env.NLS_LANG);
 console.log("NLS_DATE_FORMAT: " + process.env.NLS_DATE_FORMAT);
 
+sql.executeFile('./test.sql');
+// sql.executeQuery('select * from ri_record where supplier = \'1013\'');
 
 //var filePath = '../data/expected/SupplierRatingData/'
 /* Gets current data from all tables and saves them in JSON files
@@ -65,7 +67,6 @@ sql.executeQuery('SELECT * FROM AUTOTESTING.SR_VENDOR_RATE_QM;', filePath + 'sr_
 //...\TipGit\server\TipQABase\TipQAWeb\src\test\java\com\tiptech\tipqaweb\sql\SupplierRatingData\INSERT\
 //...\TipGit\server\TipQABase\TipQAWeb\src\test\java\com\tiptech\tipqaweb\sql\SupplierRatingData\DELETE\
 
-sql.executeFile('../temp/test.sql');
 //sql.executeFile('../data/sql/SupplierRatingData/DELETE/ca_type.sql');
 //sql.executeFile('../data/sql/SupplierRatingData/INSERT/INSERT ca_type.sql');
 

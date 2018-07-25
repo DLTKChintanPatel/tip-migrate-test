@@ -1,5 +1,6 @@
 //require('dotenv').config();
 //require('dotenv').load();
+var dotenv = require('dotenv').config({path: './process.env'});
 var oracledb = require('oracledb');
 const fs = require('fs');
 //I'm leaving the below line, but it doesn't seem to work. I had to manually add a commit() statement into my connection.execute() functions
@@ -9,6 +10,7 @@ oracledb.poolTimeout = 30;
 
 
 var SQLTools = function() {
+    var self = this;
     //console.log("AutoCommit set to: " + oracledb.autoCommit);
     var oracleConfig = {
         user: "test_710",
@@ -25,9 +27,15 @@ var SQLTools = function() {
     //     _enableStats: true
     // };
     var poolConfig = {
+        // user: "autotesting",
+        // password: "autotesting",
         user: "test_710",
         password: "test_710",
-        connectString: "ora12cR2-dt.TIPTECH.COM",
+        //ora12cR2-dt:
+        // connectString: "(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=ora12cr2-dt)(PORT=1521))(CONNECT_DATA=(SERVER=DEDICATED)(SID=ORA12CR2)))",
+        connectString: "ora12cR2.TIPTECH.COM",
+        //Local:
+        // connectString: "ORCL.TIPTECH.COM",
         poolMin: 0,
         poolMax: 5,
         poolIncrement: 1,
@@ -44,7 +52,7 @@ var SQLTools = function() {
     }
 
     function executeQuery(query, path) {
-        //console.log("Executing: " + query);
+        console.log("Executing: " + query);
 
         oracledb.getConnection(
         /*browser.params.*/poolConfig,
@@ -82,7 +90,7 @@ var SQLTools = function() {
                         fs.writeFileSync(path + '.json', JSON.stringify(result), 'utf-8');
                         console.log("Saved result as: " + path + ".json");
                     }
-                    console.log('Result: ', result);
+                    // console.log('Result: ', result);
                     //doRelease(connection);
                     return result;
                 }
@@ -90,6 +98,66 @@ var SQLTools = function() {
             //doRelease(connection);
         });
     }
+
+    self.query = function(query) {
+        //Got solution to change callback to promise here:
+        //https://stackoverflow.com/questions/22519784/how-do-i-convert-an-existing-callback-api-to-promises
+        return new Promise(function(resolve,reject){
+            self.oracleQuery(query,function(err,result) {
+                if(err !== null) { return reject(err); }
+                resolve(result);
+            });
+        });
+    };
+
+    self.oracleQuery = function(query,callback) {
+        //Got solution to return result in callback here:
+        //https://stackoverflow.com/questions/40041481/return-the-result-obtained-when-using-oracledb-npm-package
+        console.log("Executing: " + query);
+
+        oracledb.getConnection(
+            /*browser.params.*/poolConfig,
+            function(err, connection) {
+                if (err) {
+                    console.error(err.message);
+                    return callback(err);
+                }
+                connection.execute(
+                    query.replace(';',''),
+                    {},
+                    {outFormat: oracledb.OBJECT},
+                    function(err, result) {
+                        if (err) {
+                            console.error("Error when executing: " + query);
+                            console.error("Error: " + err.message);
+                            //doRelease(connection);
+                            return callback(err);
+                        }
+                        //console.log("Made it to the execute statement.");
+                        // connection.commit(function(commit_err) {
+                        //     if(commit_err) {
+                        //         console.log('commit_err: ', commit_err);
+                        //         //doRelease(connection);
+                        //     } else {
+                        //         //console.log('No commit error');
+                        //     }
+                        // });
+                        return callback(null,result.rows);
+                        // if(result.rows != null) {
+                        //     //console.log("Metadata: " + JSON.stringify(result.metaData));
+                        //     //console.log("Rows: " + JSON.stringify(result.rows));
+                        //     // console.log('Result sample: ', result.rows[0]);
+                        //     //doRelease(connection);
+                        //     return result;
+                        // } else {
+                        //     return null;
+                        // }
+                });
+                //doRelease(connection);
+        });
+    };
+
+
 
     this.executeFile = function(file) {
         //current location of test file: './data/test.sql'
@@ -111,7 +179,7 @@ var SQLTools = function() {
                     pool.getConnection(
                     function(err,connection) {
                             console.log('Executing query #' + (index+1) + ' from ' + file);
-                            executeQuery(query);
+                            executeQuery(query,'./results');
                             //console.log("Successfully ran query #" + (index+1));
                         });
                 });
@@ -119,7 +187,7 @@ var SQLTools = function() {
         });
 
 
-
+        
             /*oracledb.getConnection(oracleConfig,function(err, connection) {
                 if (err) {
                     console.error(err.message);

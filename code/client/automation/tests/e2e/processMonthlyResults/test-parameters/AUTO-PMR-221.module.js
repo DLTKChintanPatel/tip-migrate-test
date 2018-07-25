@@ -1,79 +1,92 @@
 'use strict';
-var testId = 'AUTO-PMR-212';
+var testId = 'AUTO-PMR-221';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require('../../../../page-objects/TopMenu.js')
-var sideMenu = require('../../../../page-objects/SideMenu.js')
-var processMonthlyResults = require('../../../../page-objects/ProcessMonthlyResults.js');
-var supplierCategory = require('../../../../page-objects/SupplierCategory.js');
-var list = require('../../../../page-objects/SupplierCategory/List.js');
-var blendedRating = require('../../../../page-objects/SupplierCategory/BlendedRating.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var topMenu = require(path.pos + 'TopMenu.js')
+var supplierCategory = require(path.pos + 'SupplierCategory.js');
+var list = require(path.pos + 'SupplierCategory/List.js');
+var comments = require(path.pos + 'SupplierCategory/Comments.js');
+var general = require(path.pos + 'SupplierCategory/General.js');
+var blendedRating = require(path.pos + 'SupplierCategory/BlendedRating.js');
+var em = require(path.pos + 'Modals/ErrorModal.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
 module.exports = {
     id: testId,
-    title: 'The Application shall allow the internal user to indicate the measures that go in blended ratings.',
+    title: 'The Application shall provide the ability to manage a Quality blend.',
     dataSet: dataSet,
     input: data.input,
-    requirements: ['SM-REQ-126'],
+    requirements: ['SM-REQ-134'],
     runTest: function() {
         this.testFunction();
-        this.reset();
     },
     testFunction: function() {
-		topMenu.select('supplierCategoryLink');
-		browser.wait(supplierCategory.scope.isPresent(), 5000);
+        //Read in original values; tried to put this in a setup() function, but ran into scope issues with the this.originalValues...
+        topMenu.select('supplierCategoryLink');
+        browser.wait(supplierCategory.scope.isPresent(), 5000);
 		list.selectSupplierCategory(data.expected.supplier.category);
-		supplierCategory.blendedRatingTab.click();
+        supplierCategory.blendedRatingTab.click();
+        
+        var originalValues = {
+            'qualityQualitativeWeightField': '',
+            'qualityRiQualityRatingWeightField': '',
+            'qualityFinalNcRatingWeightField': '',
+            'qualityFinalCaRatingWeightField': '',
+            'qualityDpmoRatingWeightField': ''
+        };
 
-		var originalValues = {
-			'deliveryReceivingWeightField': '',
-			'deliveryPoLineWeightField': '',
-			'qualityQualitativeWeightField': '',
-			'qualityRiQualityRatingWeightField': '',
-			'qualityFinalNcRatingWeightField': '',
-			'qualityFinalCaRatingWeightField': '',
-			'qualityDpmoRatingWeightField': '',
-			'overallReceivingWeightField': '',
-			'overallPoLineWeightField': '',
-			'overallQualitativeWeightField': '',
-			'overallRiQualityRatingWeightField': '',
-			'overallFinalNcRatingWeightField': '',
-			'overallFinalCaRatingWeightField': '',
-			'overallDpmoRatingWeightField': ''
-		};
+        var fieldsToCheck = Object.keys(originalValues);
 
-		var fieldsToCheck = Object.keys(originalValues);
-		var testStrA = '15';
-		var testStrB = '5';
+        fieldsToCheck.forEach(function(field) {
+            var fieldStr = 'blendedRating.' + field;
+            var elem = eval(fieldStr);
+            elem.getAttribute('value').then(function(originalValue) {  
+                originalValues[field] = originalValue;
+            });
+        });
 
-		fieldsToCheck.forEach(function(field) {
-			var fieldStr = 'blendedRating.' + field;
-			var elem = eval(fieldStr);
-			elem.getAttribute('value').then(function(originalValue) {  
-				originalValues[field] = originalValue;
-				if(originalValue == testStrB) {
-					elem.click().clear().sendKeys(testStrA).then(function() {
-						since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(elem.getAttribute('value')).toBe(testStrA);
-						since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(elem.getAttribute('value')).not.toBe(originalValue);
-					});
-				} else {
-					elem.click().clear().sendKeys(testStrB).then(function() {
-						since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(elem.getAttribute('value')).toBe(testStrB);
-						since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(elem.getAttribute('value')).not.toBe(originalValue);
-					});
-				}
+        //Start of actual test:
+		expect(blendedRating.scope.isPresent()).toBe(true);
+		expect(blendedRating.sumSection('quality')).toBe(100);
+		var qualitativeWeight = 17;
+		var riQualityRatingWeight = 13;
+		var finalNcRatingWeight = 31;
+		var finalCaRatingWeight = 22;
+		var dpmoRatingWeight = 17;
+		var expectedSum = qualitativeWeight + riQualityRatingWeight + finalNcRatingWeight + finalCaRatingWeight + dpmoRatingWeight;
+
+		blendedRating.qualityQualitativeWeightField.click().clear().sendKeys(qualitativeWeight);
+		blendedRating.qualityRiQualityRatingWeightField.click().clear().sendKeys(riQualityRatingWeight);
+		blendedRating.qualityFinalNcRatingWeightField.click().clear().sendKeys(finalNcRatingWeight);
+		blendedRating.qualityFinalCaRatingWeightField.click().clear().sendKeys(finalCaRatingWeight);
+		blendedRating.qualityDpmoRatingWeightField.click().clear().sendKeys(dpmoRatingWeight);
+
+		expect(blendedRating.sumSection('quality')).toBe(expectedSum);
+		supplierCategory.commentsTab.click();
+		comments.saveButton.click().then(function() {
+			browser.wait(list.scope.isPresent(), 10000);
+			list.selectSupplierCategory(data.expected.supplier.category);
+			browser.wait(general.scope.isPresent(), 10000).then(function() {
+				supplierCategory.blendedRatingTab.click();
+				expect(blendedRating.sumSection('quality')).toBe(100);
+				expect(blendedRating.qualityQualitativeWeightField.getAttribute('value')).toBe(qualitativeWeight.toString());
+				expect(blendedRating.qualityRiQualityRatingWeightField.getAttribute('value')).toBe(riQualityRatingWeight.toString());
+				expect(blendedRating.qualityFinalNcRatingWeightField.getAttribute('value')).toBe(finalNcRatingWeight.toString());
+				expect(blendedRating.qualityFinalCaRatingWeightField.getAttribute('value')).toBe(finalCaRatingWeight.toString());
+				expect(blendedRating.qualityDpmoRatingWeightField.getAttribute('value')).toBe(dpmoRatingWeight.toString());
 			});
-		});
-    },
-    reset: function() {
-        sideMenu.supplierMasterLink.click();
-        browser.wait(supplierCategory.unsavedChangesModal.isPresent(), 5000).then(function() {
-            supplierCategory.unsavedChangesModalNoButton.click();
-        }).then(function() {
-            browser.wait(supplierMaster.scope.isPresent(), 5000);
+		}).then(function() {
+            fieldsToCheck.forEach(function(field) {
+                var fieldStr = 'blendedRating.' + field;
+                var elem = eval(fieldStr);
+                elem.click().clear().sendKeys(originalValues[field]);
+            });
+    
+            supplierCategory.commentsTab.click();
+            comments.saveButton.click();
         });
     }
 }

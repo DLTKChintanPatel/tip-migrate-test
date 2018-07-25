@@ -1,7 +1,19 @@
 'use strict';
 var testId = 'AUTO-PMR-051';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var since = require('jasmine2-custom-message');
+var c = require(path.tools + 'CommonTools.js');
+var sideMenu = require(path.pos + 'SideMenu.js')
+var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
+var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
+var topMenu = require(path.pos + 'TopMenu.js');
+var supplierCategory = require(path.pos + 'SupplierCategory.js');
+var list = require(path.pos + 'SupplierCategory/List.js');
+var general = require(path.pos + 'SupplierCategory/General.js');
+var comments = require(path.pos + 'SupplierCategory/Comments.js');
+
 try {
     var data = require(datapath + dataSet + '.module.js');
     module.exports = { 
@@ -10,43 +22,59 @@ try {
         dataSet: dataSet,
         input: data.input,
         requirements: ['SM-REQ-1126'],
-        expected: {
-            processMonthlyResults: {
-                tabs: {
-                    receivingDelivery: {
-                        fields: {
-                            riDeliveryRatingField: data.expected.processMonthlyResults.tabs.receivingDelivery.fields.riDeliveryRatingField
-                        }
-                    },
-                    receivingQuality: {
-                        fields: {
-                            riQualityRatingField: data.expected.processMonthlyResults.tabs.receivingQuality.fields.riQualityRatingField
-                        }
-                    },
-                    poDelivery: {
-                        fields: {
-                            poLineRatingField: data.expected.processMonthlyResults.tabs.poDelivery.fields.poLineRatingField
-                        }
-                    },
-                    correctiveAction: {
-                        fields: {
-                            trueCaRatingField: data.expected.processMonthlyResults.tabs.correctiveAction.fields.trueCaRatingField,
-                            finalCaRatingField: data.expected.processMonthlyResults.tabs.correctiveAction.fields.finalCaRatingField
-                        }
-                    },
-                    nonconformance: {
-                        fields: {
-                            trueNcRatingField: data.expected.processMonthlyResults.tabs.nonconformance.fields.trueNcRatingField,
-                            finalNcRatingField: data.expected.processMonthlyResults.tabs.nonconformance.fields.finalNcRatingField
-                        }
-                    },
-                    qualitative: {
-                        fields: {
-                            qualitativeRatingField: data.expected.processMonthlyResults.tabs.qualitative.fields.qualitativeRatingField
-                        }
-                    }
+        runTest: function() {
+            this.setup();
+            this.testFunction();
+            this.reset();
+        },
+        setup: function() {
+            //Go to Supplier Category and change months dropdown to "Active"
+            topMenu.select('supplierCategoryLink');
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            supplierCategory.generalTab.click();
+
+            general.monthsDropdown.$('option:checked').getText().then(function(value) {
+                if(value.trim() != 'Active') {
+                    general.monthsDropdown.click();
+                    c.selectFromDropdown(general.monthsDropdown,'Active');
+                    supplierCategory.commentsTab.click();
+                    comments.saveButton.click();
                 }
-            }
+            });
+        },
+        testFunction: function() {
+            //Ensure that entering the data and clicking calculate will work
+            sideMenu.processMonthlyResultsLink.click();
+            processMonthlyResults.enterData(data.input);
+            processMonthlyResults.calculateButton.click();
+            processMonthlyResults.receivingDeliveryTab.click();
+            
+            receivingDelivery.riDeliveryRatingField.getAttribute('value').then(function(value) {
+                var fieldStr = 'receivingDelivery.riDeliveryRatingField';
+                since('typeof parseFloat('+fieldStr + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
+                // console.log(fieldStr + ' parseFloat(value): ', parseFloat(value));
+                since('isNaN(parseFloat('+ fieldStr +')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
+                since(fieldStr + ' was an empty string.').expect(value).not.toBe('');
+                since(fieldStr + ' was an empty string.').expect(value).not.toBe(' ');
+                since(fieldStr + '\'s value was falsy.').expect(value).toBeTruthy();
+            });
+        },
+        reset: function() {
+            //Reset the months dropdown for the Supplier Category, if necessary
+            topMenu.select('supplierCategoryLink');
+            browser.wait(supplierCategory.scope.isPresent(), 5000);
+            list.selectSupplierCategory(data.expected.supplier.category);
+            supplierCategory.generalTab.click();
+
+            general.monthsDropdown.$('option:checked').getText().then(function(value) {
+                if(value.trim() != data.expected.supplierCategory.tabs.general.dropdowns.monthsDropdown) {
+                    general.monthsDropdown.click();
+                    c.selectFromDropdown(general.monthsDropdown,data.expected.supplierCategory.tabs.general.dropdowns.monthsDropdown);
+                    supplierCategory.commentsTab.click();
+                    comments.saveButton.click();
+                }
+            });
         }
     }
 } catch(e) {

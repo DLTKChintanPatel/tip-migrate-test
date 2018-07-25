@@ -1,10 +1,11 @@
 'use strict';
 var testId = 'AUTO-PMR-022';
 var dataSet = 'PMR001';
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 try {
     var data = require(datapath + dataSet + '.module.js');
-    module.exports = { 
+    module.exports = {
         id: testId,
         title: 'The Application shall allow internal user to calculate ratings by Supplier.',
         dataSet: dataSet,
@@ -49,6 +50,6 @@ try {
             }
         }
     }
-} catch(e) {
+} catch (e) {
     console.log('Unable to run ' + testId + '. Data set ' + dataSet + ' does not exist for database: ' + browser.params.database.user + '@' + browser.params.database.server);
 }

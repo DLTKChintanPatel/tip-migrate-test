@@ -2,14 +2,15 @@
 var testId = 'AUTO-PMR-225';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var datapath = '../../../../data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require('../../../../page-objects/TopMenu.js')
-var supplierCategory = require('../../../../page-objects/SupplierCategory.js');
-var list = require('../../../../page-objects/SupplierCategory/List.js');
-var comments = require('../../../../page-objects/SupplierCategory/Comments.js');
-var general = require('../../../../page-objects/SupplierCategory/General.js');
-var blendedRating = require('../../../../page-objects/SupplierCategory/BlendedRating.js');
-var em = require('../../../../page-objects/Modals/ErrorModal.js');
+var path = require('./path.js');
+var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
+var topMenu = require(path.pos + 'TopMenu.js')
+var supplierCategory = require(path.pos + 'SupplierCategory.js');
+var list = require(path.pos + 'SupplierCategory/List.js');
+var comments = require(path.pos + 'SupplierCategory/Comments.js');
+var general = require(path.pos + 'SupplierCategory/General.js');
+var blendedRating = require(path.pos + 'SupplierCategory/BlendedRating.js');
+var em = require(path.pos + 'Modals/ErrorModal.js');
 
 try {
     var data = require(datapath + dataSet + '.module.js');
@@ -55,11 +56,11 @@ module.exports = {
 
 		supplierCategory.commentsTab.click();
 		comments.saveButton.click().then(function() {
-			since('Error message did not display when total was not 100.').expect(em.scope.isPresent()).toBeTruthy();
+			since('Error message did not display when total was not 100.').expect(em.scope.isPresent()).toBe(true);
 			expect(em.getError()).toBe(blendedRating.invalidDeliveryTotalMessage);
 			em.okButton.click();
 		}).then(function() {
-			expect(blendedRating.scope.isPresent()).toBeTruthy();
+			expect(blendedRating.scope.isPresent()).toBe(true);
 			receivingWeight = 84;
 			poWeight = 16;
 	

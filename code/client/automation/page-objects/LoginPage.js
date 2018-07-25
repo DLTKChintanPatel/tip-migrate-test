@@ -4,6 +4,7 @@ var LoginPage = function () {
     var self = this;
     self.name = 'LoginPage';
     self.url = browser.params.baseUrl + 'login.html';
+    self.homeUrl = browser.params.baseUrl + browser.params.appUrl + 'wolist';
     self.usernameField = $('#loginid');
     self.passwordField = $('#pwd');
     self.loginButton = $('#login');
@@ -29,10 +30,12 @@ var LoginPage = function () {
     };
 
     self.fullLogin = function(user,password) {
+        // browser.waitForAngularEnabled(false);
+
         if(browser.getCurrentUrl() != (self.url)) {
             self.goTo();
         }
-
+        
         if(user==null) {
             self.enterUsername(browser.params.login.user);
         } else {
@@ -99,6 +102,9 @@ var LoginPage = function () {
         
         //Must have below line after checking for Angular for any further tests once you're logged in to work!
         browser.waitForAngularEnabled(true);
+        //You must use a browser.get() statement to truly enable waiting for angular after logging in.
+        //I built it in to the login function so that it will never be missed in any test.
+        // browser.get(self.homeUrl);
     };
 };
 module.exports = new LoginPage();
