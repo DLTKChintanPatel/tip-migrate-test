@@ -87,6 +87,7 @@ import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
@@ -369,11 +370,11 @@ public class ShopFloorService {
                 specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L));
             }
             
-            specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
-            specificInstructionToSave.setWhoModified(userInfo.getLoginId());
-            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
-            response.setSnSpecificInstruction(specificInstructionToSave);
-        }
+                    specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
+                    specificInstructionToSave.setWhoModified(userInfo.getLoginId());
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
+                    response.setSnSpecificInstruction(specificInstructionToSave);
+                }
         
         return response;
     }
@@ -764,16 +765,16 @@ public class ShopFloorService {
                 if (!isNull(gSerialAssign)) {
                     if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
                             && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
-                        UidDTO uDto = new UidDTO();
-                        uDto.setStoredUid(gSerialAssign.getStoredUid());
-                        uDto.setRawUid(gSerialAssign.getRawUid());
-                        uDto.setConcatenatedUid(gSerialAssign.getConcatenatedUid());
-                        Map<String, String> uidParts = serialService.deconstructUid(uDto);
-                        UidDTO resDto = serialService.buildUid(uidParts.get("agencyCode"), uidParts.get("enterpriseId"), partNumber, uidParts.get("serialNumber"));;
-                        gSerialAssign.setStoredUid(resDto.getStoredUid());
-                        gSerialAssign.setRawUid(resDto.getRawUid());
-                        gSerialAssign.setConcatenatedUid(resDto.getConcatenatedUid());
-                    }
+                                UidDTO uDto = new UidDTO();
+                                uDto.setStoredUid( gSerialAssign.getStoredUid() );
+                                uDto.setRawUid( gSerialAssign.getRawUid() );
+                                uDto.setConcatenatedUid( gSerialAssign.getConcatenatedUid() );
+                                Map<String,String> uidParts = serialService.deconstructUid( uDto );
+                                UidDTO resDto = serialService.buildUid( uidParts.get( "agencyCode" ), uidParts.get( "enterpriseId" ), partNumber, uidParts.get( "serialNumber" ) ); ;
+                                gSerialAssign.setStoredUid( resDto.getStoredUid() );
+                                gSerialAssign.setRawUid( resDto.getRawUid() );
+                                gSerialAssign.setConcatenatedUid( resDto.getConcatenatedUid() );
+                            }
                     gSerialAssign.setPartNumber(partNumber);
                     gSerialAssign.setWorkOrder(request.getWorkOrder());
                     gSerialAssign.setLastOperation(opCode);
@@ -1659,6 +1660,14 @@ public class ShopFloorService {
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList);
        response.setSpecInstructionList(instructionList);
+       return response;
+   }
+    
+   public SuccessDTO deletespecificinstructiondata(DeleteSpecificInstructionRequestDTO req){
+       SuccessDTO response = new SuccessDTO();
+       SnSpecInstructions instructions = req.getSpecInstructions();
+       instructions.setRStatus("I");
+       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false);
        return response;
    }
 }

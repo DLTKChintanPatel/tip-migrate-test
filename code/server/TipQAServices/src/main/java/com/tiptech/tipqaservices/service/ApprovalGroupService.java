@@ -275,5 +275,6 @@ public class ApprovalGroupService {
         approvalGrpByModule.put(EnumTypes.MODULE_NAME.NC.toString(), new HashSet<>());
         approvalGrpByModule.put(EnumTypes.MODULE_NAME.SPR.toString(), new HashSet<>());
         approvalGrpByModule.put(EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>()); 
+        approvalGrpByModule.put(EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>()); 
     }
 }
