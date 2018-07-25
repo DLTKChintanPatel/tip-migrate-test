@@ -2733,3 +2733,11 @@ COMPLETE_PARTIAL = Complete Partial
 BUSINESS_UNIT_INFO = Business Unit Information
 FILE_NAME = File Name
 LOCATION = Location
+REVIEW_APPROVAL_COMMENTS = Review Approval Comments
+CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON = Criteria cannot be revised and approved by the same person.
+YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS = You do not belong to the Approval Group (%1%) as required in the Setup Parameters.
+IP_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching header already exists in the database.
+IP_CRIT_NOT_FOUND = Ip Criteria does not exist in the Database.
+SPECIFIC_CRITERIA_HISTORY = Specific Criteria History
+
+
