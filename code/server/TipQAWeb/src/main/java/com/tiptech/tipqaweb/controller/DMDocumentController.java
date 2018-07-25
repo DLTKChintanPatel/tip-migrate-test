@@ -77,7 +77,7 @@ public class DMDocumentController {
     
     @RequestMapping(value = "/dm/dmType", method = RequestMethod.PUT)
     public @ResponseBody
-    DMTypeResponseDTO getDmadmin(@RequestBody DmTypeRequestDTO request) {
+    DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
         DMTypeResponseDTO response = null;
         try {
             if (request.validate()) {
