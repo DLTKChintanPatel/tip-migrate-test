@@ -1,0 +1,597 @@
+'use strict';
+import $log from 'hlog';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+
+import FaiController from '../fai.controller';
+
+class FaiQueryController extends FaiController {
+    constructor ( faiQueryService, dataService, $state, faidomain, $stateParams, $q, $scope, $timeout ) {
+        super( 'faiQuery', dataService, faidomain, faiQueryService, $state, $stateParams, $q, $scope, $timeout );
+        this.$stateParams = $stateParams;
+        $log.info( "FaiQuery Constructor" );
+
+        if ( this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType == 'E' ||
+             this.userData.menuAccessMap.IPfrmIpFirstReceipt121.accessType == 'E' ) {
+            this.domain.userCanEdit = true;
+        } else {
+            this.domain.userCanEdit = false;
+        }
+        this.domain.userViewOnly = !this.userCanEdit;
+        this.domain.recAreActive = false;
+
+        this.loginField = "";
+
+        if ( !this.domain.queryData ) {
+            this.initQueryData();
+        }
+
+        this.activate();
+
+        var self = this;
+        this.service.getIpSetup().then( data => {
+            $log.info( "getIpSetup: ", data );
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.ipSetup = data.ipSetup;
+            }
+        } );
+
+        this.service.getIpPwAdmin().then( data => {
+            $log.info( "getIpPwAdmin: ", data );
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.ipPwadmin = data.ipPwadmin;
+            }
+        } );
+
+        this.service.getIpTypeList().then( data => {
+            $log.info( "getIpTypeList: ", data );
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.ipTypes = data.types;
+                self.domain.processTypesForFAI();
+            }
+        } );
+
+        $scope.$on( 'tip:logout', ( event ) => {
+            $log.info( "faiQuery tip:logout", event );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+    }
+
+    activate () {
+        this.loadUILayout( this );
+    }
+
+    loadUILayout ( self ) {
+        self.defaultUiFields();
+        let combinedArrayOfAllSection = [ self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView ];
+        self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+        self.assignViewDataSources( self.criticalView, self.eventView, self.mfgView, self.customerView, self.standardView );
+    }
+
+    defaultUiFields () {
+        this.criticalView = [
+            {
+                "id":               "partNumber",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PART_NUMBER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "domain.queryData",
+                "bindValue":        "partNumber",
+                "ngClickEventName": "openPartFind"
+            },
+            {
+                "id":             "partRevision",
+                "elementType":    "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "partRevision"
+            },
+            {
+                "id":               "workOrder",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WORK_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "domain.queryData",
+                "bindValue":        "workOrder",
+                "ngClickEventName": "openWorkOrderFind"
+            },
+            {
+                "id":               "operationCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "OPERATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "domain.queryData",
+                "bindValue":        "operationCode",
+                "ngClickEventName": "openOperationFind"
+            },
+            {
+                "id":               "factoryCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "FACTORY_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "domain.queryData",
+                "bindValue":        "factoryCode",
+                "ngClickEventName": "openFactoryFind"
+            },
+            {
+                "id":             "firstDate",
+                "elementType":    "date",
+                "displayLabelID": "DATE_FAI",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "firstDate"
+            },
+            {
+                "id":                "partType",
+                "elementType":       "dropdownOper",
+                "displayLabelID":    "PART_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "partType",
+                "dropdownselection": "partTypeChoice"
+            },
+            {
+                "id":             "reviewDate",
+                "elementType":    "date",
+                "displayLabelID": "DATE_REVIEW",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "reviewDate"
+            },
+            {
+                "id":               "reviewedBy",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "REVIEWED_BY",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "domain.queryData",
+                "bindValue":        "reviewedBy",
+                "ngClickEventName": "openLoginFind"
+            },
+            {
+                "id":                "faiType",
+                "elementType":       "dropdownOper",
+                "displayLabelID":    "FAI_TYPE",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "domain.queryData",
+                "bindValue":         "faiType",
+                "dropdownselection": "faiTypeChoice"
+            },
+            {
+                "id":             "faiComplete",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "FIRST_ARTICLE_INSPECTION_COMPLETE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "faiComplete"
+            },
+            {
+                "id":             "hardCopy",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "HARD_COPY_PRINTOUT_ON_FILE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "hardCopy"
+            }
+        ];
+
+        this.eventView = [
+            {
+                "id":             "designChange",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "DESIGN_CHANGE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "designChange"
+            },
+            {
+                "id":             "configEffectiveDate",
+                "elementType":    "date",
+                "displayLabelID": "CONF_EFFECTIVE_DATE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "configEffectiveDate"
+            },
+            {
+                "id":             "productionLapse",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "PRODUCTION_LAPSE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "productionLapse"
+            },
+            {
+                "id":             "naturalManMadeEvent",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "NATURAL_MAN_MADE_EVENT",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "naturalManMadeEvent"
+            },
+            {
+                "id":             "toolingMaterials",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "TOOLING_MATERIALS",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "toolingMaterials"
+            },
+            {
+                "id":             "faiOther",
+                "elementType":    "input",
+                "displayLabelID": "OTHER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "faiOther",
+                "maxlength":      "255"
+            }
+        ];
+
+        this.mfgView = [
+            {
+                "id":             "mfgSources",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_SOURCES",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "mfgSources"
+            },
+            {
+                "id":             "mfgProcesses",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_PROCESSES",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "mfgProcesses"
+            },
+            {
+                "id":             "mfgInspMethods",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_INSPECTION_METHODS",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "mfgInspMethods"
+            },
+            {
+                "id":             "mfgLocation",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "MANUFACTURING_LOCATION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "mfgLocation"
+            }
+        ];
+
+        this.customerView = [
+            {
+                "id":             "customerApprovalReq",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "CUSTOMER_APPROVAL_REQUIRED",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "customerApprovalReq",
+                "ngChangeEvent":  "toggleQueryCheck"
+            },
+            {
+                "id":             "customerEngEval",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "CUSTOMER_ENGINEERING_EVALUATION",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "customerEngEval",
+                "ngChangeEvent":  "toggleQueryCheck"
+            },
+            {
+                "id":             "customerOversightReq",
+                "elementType":    "uiquerycheckbox",
+                "displayLabelID": "CUSTOMER_OVERSIGHT_REQUIRED",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "customerOversightReq",
+                "ngChangeEvent":  "toggleQueryCheck"
+            }
+        ];
+
+        this.standardView = [
+            {
+                "id":             "faiOrgCode",
+                "elementType":    "input",
+                "displayLabelID": "FAI_SUPPLIER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "faiOrgCode"
+            },
+            {
+                "id":             "poNumber",
+                "elementType":    "input",
+                "displayLabelID": "PO_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "poNumber"
+            },
+            {
+                "id":             "ipsn",
+                "elementType":    "input",
+                "displayLabelID": "SEQUENCE_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "ipsn"
+            },
+            {
+                "id":               "completedBy",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "COMPLETED_BY",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "domain.queryData",
+                "bindValue":        "completedBy",
+                "ngClickEventName": "openLoginFind2"
+            },
+            {
+                "id":             "dateCompleted",
+                "elementType":    "date",
+                "displayLabelID": "DATE_COMPLETED",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "domain.queryData",
+                "bindValue":      "dateCompleted"
+            }
+        ];
+    }
+
+    runFaiQuery () {
+        // build params
+        let params = {};
+        params.partNumber = this.domain.queryData.partNumber;
+        params.partRevision = this.domain.queryData.partRevision;
+        params.workOrder = this.domain.queryData.workOrder;
+        params.operationCode = this.domain.queryData.operationCode;
+        params.factoryCode = this.domain.queryData.factoryCode;
+        params.firstDate = this.domain.queryData.firstDate;
+        params.reviewDate = this.domain.queryData.reviewDate;
+        params.reviewedBy = this.domain.queryData.reviewedBy;
+        params.faiType = this.domain.queryData.faiType;
+        params.faiComplete = this.domain.queryData.faiComplete;
+        params.hardCopy = this.domain.queryData.hardCopy;
+        params.designChange = this.domain.queryData.designChange;
+        params.configEffectiveDate = this.dateToFrmtDate( this.domain.queryData.configEffectiveDate );
+        params.productionLapse = this.domain.queryData.productionLapse;
+        params.naturalManMadeEvent = this.domain.queryData.naturalManMadeEvent;
+        params.toolingMaterials = this.domain.queryData.toolingMaterials;
+        params.mfgSources = this.domain.queryData.mfgSources;
+        params.mfgInspMethods = this.domain.queryData.mfgInspMethods;
+        params.mfgProcesses = this.domain.queryData.mfgProcesses;
+        params.mfgLocation = this.domain.queryData.mfgLocation;
+        params.customerApprovalReq = this.domain.queryData.customerApprovalReq;
+        params.customerEngEval = this.domain.queryData.customerEngEval;
+        params.customerOversightReq = this.domain.queryData.customerOversightReq;
+        params.faiOrgCode = this.domain.queryData.faiOrgCode;
+        params.poNumber = this.domain.queryData.poNumber;
+        params.ipsn = this.domain.queryData.ipsn;
+        params.completedBy = this.domain.queryData.completedBy;
+        params.dateCompleted = this.dateToFrmtDate( this.domain.queryData.dateCompleted );
+
+        // execute/store/goto list
+        var self = this;
+        this.service.queryFai( params ).then( data => {
+            $log.info( "queryFai: ", data );
+            if ( data.message ) {
+                if ( self.vari[0][data.message] ) {
+                    self.warningMessage = self.vari[0][data.message];
+                } else {
+                    self.warningMessage = data.message;
+                }
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                self.domain.faiListData = data.faiList;
+                self.$state.go( 'app.fai.failist' );
+            }
+        } );
+    }
+
+    assignViewDataSources ( criticalView, eventView, mfgView, customerView, standardView ) {
+        this.assignUILayoutDataSources( criticalView );
+        this.assignUILayoutDataSources( standardView );
+        this.assignUILayoutDataSources( eventView );
+        this.assignUILayoutDataSources( mfgView );
+        this.assignUILayoutDataSources( customerView );
+    }
+
+    initQueryData () {
+        this.domain.queryData = {
+            "partTypeChoice": [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ],
+            "faiTypeChoice":  [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
+        };
+    }
+
+    clearFaiQuery () {
+        $log.info( "clearFaiQuery" );
+        this.initQueryData();
+        this.loadUILayout( this );
+    }
+
+    openPartFind () {
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+        openPartNumberFindForm ( this, true );
+    }
+    partNumberFindFormGridClickOK ( selectedRows ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        this.domain.queryData.partNumber = selectedRows[0].partNumber;
+    }
+    partNumberFindFormClickCancel () {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openWorkOrderFind () {
+        angular.element( '#WorkOrderFind' ).modal( 'show' );
+        openWorkOrderFindForm( this, traceMethod, forcedPartNumber );
+    }
+    selectWorkOrderFind ( selectRow ) {
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+        this.domain.queryData.workOrder = selectRow.workOrder;
+    }
+    workOrderFindFormClickCancel () {
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+    }
+
+    openOperationFind () {
+        let findFormParams = {};
+        findFormParams.appliesTo = [ "APPLIES_TO_IP" ];
+        angular.element( '#OperationFind' ).modal( 'show' );
+        openOperationFindForm( this, findFormParams );
+    }
+    selectOperationFind ( selectRow ) {
+        angular.element( '#OperationFind' ).modal( 'hide' );
+        this.domain.queryData.operationCode = selectRow.operationCode;
+    }
+
+    openFactoryFind () {
+        angular.element( '#factoryQuery' ).modal( 'show' );
+        openFactoryFindForm( this, "IP" );
+    }
+    factoryFindFormGridClickOK ( selectedRows ) {
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+        this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
+    }
+    factoryFindFormClickCancel () {
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+    }
+
+    openLoginFind () {
+        this.loginField = "reviewedBy";
+        angular.element( '#loginIdQuery' ).modal( 'show' );
+        openLoginIdFindForm( this );
+    }
+    openLoginFind2 () {
+        this.loginField = "completedBy";
+        angular.element( '#loginIdQuery' ).modal( 'show' );
+        openLoginIdFindForm( this );
+    }
+    loginIdFindFormGridClickOK ( selectedRows ) {
+        angular.element( '#loginIdQuery' ).modal( 'hide' );
+        this.domain.queryData[this.loginField] = selectedRows[0].loginId;
+    }
+}
+
+export default FaiQueryController;

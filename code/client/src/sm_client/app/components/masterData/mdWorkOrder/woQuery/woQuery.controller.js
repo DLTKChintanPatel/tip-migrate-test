@@ -1,0 +1,302 @@
+'use strict';
+import $log from 'hlog';
+//import MDWorkOrderController from '../mdWorkOrder.controller';
+import MasterDataController from '../../masterData.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+class WOQueryController extends MasterDataController {
+    constructor(woQueryService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('woQuery', dataService, mdworkorderdomain, woQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.scope = $scope;
+        this.location = $location;
+        this.fromState = $stateParams.fromState;
+        this.domain = mdworkorderdomain;
+        this.woQueryService = woQueryService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.initMiscProperties();
+
+        var self = this;
+        this.userData = this.dataService.getUser().getUserData();
+
+        $scope.$on('tip:logout', () => {
+            $log.info("woQuery tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        this.loadPreQueryData();
+
+        // $scope.$on('WORK_ORDER_CREATE', function(event,arg){
+        //     this.$state.go('app.masterdata.mdworkorder.workorder'); 
+        // });
+
+    }
+
+    initMiscProperties() {
+        this.dataObject = {};
+        this.userData = {};
+    }
+
+    loadPreQueryData() {
+        this.workOrderStatusList = [
+            {
+                "name": "REL Released",
+                "code": "REL"
+            },
+            {
+                "name": "WIP Work In Progress",
+                "code": "WIP"
+            },
+            {
+                "name": "CLS Closed",
+                "code": "CLS"
+            }
+        ];
+        this.dataObject.mdWOStatus = this.workOrderStatusList[0].code;
+        this.dataObject.mdActive = true;
+        this.dataObject.mdCurrentSNAssignment = true;
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.woQueryService.getPreWOQueryData(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessWOQuery').modal('show');
+                } else {
+                    let gFracasIdentifierList = [];
+                    let gWarehouseList = [];
+                    if (data.gFracasIdentifierList) {
+                        for (var i = 0; i < data.gFracasIdentifierList.length; i++) {
+                            gFracasIdentifierList.push(data.gFracasIdentifierList[i].fracasIdentifier);
+                        }
+                        this.fracasIdentifierList = gFracasIdentifierList;
+                    }
+                    if (data.gWarehouseList) {
+                        for (var i = 0; i < data.gWarehouseList.length; i++) {
+                            gWarehouseList.push(data.gWarehouseList[i].warehouse);
+                        }
+                        this.gWarehouseList = gWarehouseList;
+                    }
+
+                }
+            });
+
+    }
+
+    queryApply() {
+        this.domain.active = this.dataObject.mdActive;
+        let params = this.setBaseParams();
+        this.woQueryService.getWOQueryResult(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessWOQuery').modal('show');
+                } else {
+                    this.workOrderQueryResult = data.workOrderQueryResult;
+                    this.domain.setCurrentGridResults(this.workOrderQueryResult);
+                    this.domain.setIsWoUpdating(false);
+                    this.domain.setIsWoCreating(false);
+                    this.domain.active = this.dataObject.mdActive;
+                    this.$state.go("app.masterdata.mdworkorder.wolist");
+
+                }
+            });
+    }
+
+    queryWorkOrder() {
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this);
+    }
+
+    insertPartNumber() {
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.dataObject.mdPartNumber = selectedRow[0].partNumber;
+        this.dataObject.mdPartRevision = selectedRow[0].partRevision;
+    }
+
+    openContractFindForm() {
+        angular.element('#contractQuery').modal('show');
+        openContractFindForm(this);
+    }
+
+    contractFindFormGridClickOK(selectedRow) {
+        angular.element('#contractQuery').modal('hide');
+        this.dataObject.mdContract = selectedRow[0].contract;
+    }
+
+    openProjectFindForm() {
+        // let findFormParams = {};
+        // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
+        // findFormParams.programCode = this.dataObject.programCode;
+
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this, findFormParams);
+    }
+
+    projectFindFormGridClickOK(rowData) {
+        angular.element('#projectQuery').modal('hide');
+        this.dataObject.mdProject = rowData[0].project;
+    }
+
+    queryProductGroup() {
+        angular.element('#productGroupQuery').modal('show');
+        openProductGroupFindForm(this);
+    }
+
+    openProductSubGroupFindForm() {
+        angular.element('#productSubGroupQuery').modal('show');
+        openProductSubGroupFindForm(this);
+    }
+
+    productSubGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productSubGroupQuery').modal('hide');
+        this.dataObject.mdProdSubGroup = selectedRow[0].productSubgroup;
+    }
+
+    productGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productGroupQuery').modal('hide');
+        dataObject.mdProductGroup = selectedRow[0].productGroup;
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        this.dataObject.mdCustomerNumber = selectedRow[0].customer;
+    }
+
+    openRouteCode() {
+        angular.element("#routeCodeQuery").modal("show");
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
+        this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
+    }
+
+    drilldownPlanner() {
+        this.viewInfoDrilldown(this.dataObject.mdPlanner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    }
+
+    drilldownSupervisor() {
+        this.viewInfoDrilldown(this.dataObject.mdWorkSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+    }
+
+    setBaseParams() {
+        return {
+            "loginId": this.userData.loginId ? this.userData.loginId : null,
+            "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
+            "rStatus": this.dataObject.mdActive ? "A" : "I",
+            "workOrder": this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
+            "workOrderStatus": this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : null,
+            "workOrderType": this.dataObject.mdWOType ? this.dataObject.mdWOType : null,
+            "partNumber": this.dataObject.mdPartNumber ? this.dataObject.mdPartNumber : null,
+            "partRevision": this.dataObject.mdPartRevision ? this.dataObject.mdPartRevision : null,
+            "snPattern": this.dataObject.mdSNPatternFormat ? this.dataObject.mdSNPatternFormat : null,
+            "adddate": this.dataObject.mdDateAddedToSystem ? this.dataObject.mdDateAddedToSystem : null,
+            "subjobNum": this.dataObject.mdSubJobNumber ? this.dataObject.mdSubJobNumber : null,
+            "customerId": this.dataObject.mdCustomerNumber ? this.dataObject.mdCustomerNumber : null,
+            "orderQty": this.dataObject.mdOrderQty ? this.dataObject.mdOrderQty : null,
+            // date released
+            "schCompleteDate": this.dataObject.mdDateCompletionScheduled ? this.dataObject.mdDateCompletionScheduled : null,
+            "contract": this.dataObject.mdContract ? this.dataObject.mdContract : null,
+            "woPriority": this.dataObject.mdWOPriority ? this.dataObject.mdWOPriority : null,
+            "woOffset": this.dataObject.mdWOOffset ? this.dataObject.mdWOOffset : null,
+            "planner": this.dataObject.mdPlanner ? this.dataObject.mdPlanner : null,
+            "project": this.dataObject.mdProject ? this.dataObject.mdProject : null,
+            "bomConfigId": this.dataObject.mdBOMConfigID ? this.dataObject.mdBOMConfigID : null,
+            "productGroup": this.dataObject.mdProductGroup ? this.dataObject.mdProductGroup : null,
+            "productSubgroup": this.dataObject.mdProdSubGroup ? this.dataObject.mdProdSubGroup : null,
+            "acctClassCode": this.dataObject.mdAcctClassCode ? this.dataObject.mdAcctClassCode : null,
+            "repairNumber": this.dataObject.mdRepairNum ? this.dataObject.mdRepairNum : null,
+            "workSupervisor": this.dataObject.mdWorkSupervisor ? this.dataObject.mdWorkSupervisor : null,
+            "fracasIdentifier": this.dataObject.mdFracasIdentifier ? this.dataObject.mdFracasIdentifier : null,
+            "warehouse": this.dataObject.mdWareHouse ? this.dataObject.mdWareHouse : null,
+            //Serial Number
+            //Current SN Assigment only
+            "partStdCost": this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
+            "actualCost": this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
+            "totalIncurredCost": this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
+            "templateRouteCodeUsed": this.dataObject.mdRoutingTemplateUsed ? this.dataObject.mdRoutingTemplateUsed : null,
+            "templateRouteRevUsed": this.dataObject.mdRoutingTemplateRev ? this.dataObject.mdRoutingTemplateRev : null,
+            "templateRouteNumberUsed": this.dataObject.mdRoutingNum ? this.dataObject.mdRoutingNum : null,
+            "mrpRouteRev": this.dataObject.mdMRPRev ? this.dataObject.mdMRPRev : null,
+            "routeReleased": this.dataObject.routingReleased ? this.dataObject.routingReleased : null,
+            "routingFromHost": this.dataObject.fromHost ? this.dataObject.fromHost : null,
+            "woRoutingTemplate": this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
+            "woRoutingTemplateRev": this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
+            "routeType": this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
+        }
+    }
+
+    clearAllFields() {
+        this.dataObject.mdWorkOrder = "";
+        this.dataObject.mdWOStatus = "";
+        this.dataObject.mdWOType = "";
+        this.dataObject.mdPartNumber = "";
+        this.dataObject.mdPartRevision = "";
+        this.dataObject.mdSNPatternFormat = "";
+        this.dataObject.mdDateAddedToSystem = "";
+        this.dataObject.mdSubJobNumber = "";
+        this.dataObject.mdCustomerNumber = "";
+        this.dataObject.mdOrderQty = "";
+        // date released
+        this.dataObject.mdDateCompletionScheduled = "";
+        this.dataObject.mdContract = "";
+        this.dataObject.mdWOPriority = "";
+        this.dataObject.mdWOOffset = "";
+        this.dataObject.mdPlanner = "";
+        this.dataObject.mdProject = "";
+        this.dataObject.mdBOMConfigID = "";
+        this.dataObject.mdProductGroup = "";
+        this.dataObject.mdProdSubGroup = "";
+        this.dataObject.mdAcctClassCode = "";
+        this.dataObject.mdRepairNum = "";
+        this.dataObject.mdWorkSupervisor = "";
+        this.dataObject.mdFracasIdentifier = "";
+        this.dataObject.mdWareHouse = "";
+        //Serial Number
+        //Current SN Assigment only
+        this.dataObject.mdPartStandardCost = "";
+        this.dataObject.mdActualCost = "";
+        this.dataObject.mdTotalIncurCost = "";
+        this.dataObject.mdRoutingTemplateUsed = "";
+        this.dataObject.mdRoutingTemplateRev = "";
+        this.dataObject.mdRoutingNum = "";
+        this.dataObject.mdMRPRev = "";
+        this.dataObject.routingReleased = "";
+        this.dataObject.fromHost = "";
+        this.dataObject.mdWOTemplateUsed = "";
+        this.dataObject.mdWOTemplateRev = "";
+        this.dataObject.mdRoutingType = "";
+    }
+
+
+}
+
+export default WOQueryController;

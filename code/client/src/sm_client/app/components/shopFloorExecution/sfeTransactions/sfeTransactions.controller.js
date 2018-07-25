@@ -5,10 +5,12 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
 
 class SfeTransactionsController extends ShopFloorExecutionController {
-    constructor ( sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $compile$location, $timeout ) {
         super( 'sfeTransactions', dataService, shopfloorexecutiondomain, sfeTransactionsService, $state, $stateParams, $q, $scope, $timeout, $location );
 
         this.sfeTransactionsService = sfeTransactionsService;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.transGridContainer = 'transGridContainer';
         this.transGenericName = this.enums.TRANS_GENERIC_NAME;
         this.transDataGridResults = [];
@@ -68,7 +70,7 @@ class SfeTransactionsController extends ShopFloorExecutionController {
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.sfeTransactionsService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.sfeTransactionsService.getListGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -224,6 +226,36 @@ class SfeTransactionsController extends ShopFloorExecutionController {
         var dataGrid = getGridInstance( this.transGridContainer );
         dataGrid.selectRows( this.selectedGridRow, false );
         this.updateViews();
+    }
+
+    drilldownOperator(index) {
+        let datagrid = getGridInstance(this.transGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.operator, this.vari[0].OPERATOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownRevisedBy(index) {
+        let datagrid = getGridInstance(this.transGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownOperatorResponsible(index) {
+        let datagrid = getGridInstance(this.transGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.operresp, this.vari[0].OPERATOR_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

@@ -2,16 +2,22 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import Enums from '../../common/enums';
+
 var parentScope = {};
 var modalScope = {}
 
 class ReceiverFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+	constructor($stateParams, $state, $q, $scope, $compile, dataService){
         this.name = 'receiverFindForm';
         this.dataService = dataService
         this.receiverListGridContainer = 'receiverListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.$scope = $scope;
+        this.$compile = $compile;
+        this.enums = new Enums();
         this.initialize();
         modalScope = this
     }
@@ -96,7 +102,7 @@ class ReceiverFindFormController{
 
     getReceiverListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getReceiverListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getReceiverListGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -121,7 +127,21 @@ class ReceiverFindFormController{
         return gridConfig; 
     }
 
-    getReceiverListGridColumns(lang){
+    drilldownInspectedBy(index) {
+        let datagrid = getGridInstance(this.receiverListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
+    }
+
+    drilldownInspectedByNonGrid() {
+        this.viewInfoDrilldown(this.findForm.inspectedBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    getReceiverListGridColumns(lang, $scope, $compile){
         this.columns = [
             {
                 alignment: 'center',
@@ -162,6 +182,12 @@ class ReceiverFindFormController{
                 alignment: 'center',
                 dataField: 'inspBy',
                 caption: lang.INSPECTED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.inspBy) {
+                        container.append(`${options.data.inspBy} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 alignment: 'center',
@@ -241,6 +267,19 @@ class ReceiverFindFormController{
         this.findForm ={}
         this.findForm.routingReleased = true;
         this.receiverRowData = {}
+    }
+
+    viewInfoDrilldown ( value, caption, type ) {
+        //caption is the title for said drilldown
+        if ( !this.isNullOrEmpty( value ) && type != null ) {
+            let userData = this.dataService.getUser().getUserData();
+            let params = {
+                "drilldownValue": value,
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown( this, caption, params );
+        }
     }
 }
 

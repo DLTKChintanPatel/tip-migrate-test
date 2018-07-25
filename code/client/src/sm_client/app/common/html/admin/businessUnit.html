@@ -1,0 +1,76 @@
+<!--Change BU Modal-->
+
+<div class="modal fade" id="selectBU" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
+        <div class="modal-content" style="height:475px">
+            <div class="modal-header text-center">
+                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
+                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}</div>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <!--Injecting Grid Directive-->
+                                <div style="text-align:left;display:inline-block;margin-left:2%">
+                                    <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT}}">
+                                        <div class="fixed-length" style="width: 80px;">{{vm.vari[0].SET_DEFAULT}}</div>
+                                    </button>
+                                </div>
+                                <div style="display:inline-block;margin-left:65%;">
+                                    <button class="btn btn-md btn-default" type="button" data-dismiss="modal" ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                                        <div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL}}</div>
+                                    </button>
+                                    <button id="submitBU" class="btn btn-md btn-default" type="button" disabled ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT}}">
+                                        <div class="fixed-length" style="width: 50px;">{{vm.vari[0].SUBMIT}}</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-inline" id="staticDataHeader">
+                    <div class="row" style="margin: 20px auto 10px;">
+                        <div class='col-sm-12'>
+                            <div id="gridContainerBU" style="height:220px">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- New default BU Success Modal  -->
+<div class="modal fade" id="successDefaultBU" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="margin-top: 165px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;">
+                {{vm.vari[0].DEFAULT_BU_CHANGED}} {{ vm.dataService.getUser().getUserData().defaultBU }}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--BU change failed modal -->
+<div class="modal" id="buChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].CHANGING_BU_FAILED}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

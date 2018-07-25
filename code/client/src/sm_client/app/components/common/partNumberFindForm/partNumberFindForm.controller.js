@@ -5,12 +5,12 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var singleSelect = false;
 
-class PartNumberFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class PartNumberFindFormController {
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
         this.name = 'partNumberFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.partNumberListGridContainer = 'partNumberListGridContainer'
+        this.partNumberListGridContainer = 'partNumberListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberListGridConfig = [];
@@ -25,237 +25,233 @@ class PartNumberFindFormController{
             } );
         }
     }
-    
-    initialize(){
+
+    initialize () {
         this.partNumberQueryListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null || field == 0 ) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findPartNumbers(){
-        angular.element('#fpnumResult').trigger('click');
+    findPartNumbers () {
+        angular.element( '#fpnumResult' ).trigger( 'click' );
         this.partNumberQueryListGridData = [];
-        let params ={
-            partNumber: this.findForm.partNumber ? (this.findForm.partNumber).toUpperCase() : this.findForm.partNumber,
-            partGroup: this.findForm.partGroup ? (this.findForm.partGroup).toUpperCase() : this.findForm.partGroup,
-            partDesc: this.findForm.partDesc,
-            commodityCode: this.findForm.commodityCode ? (this.findForm.commodityCode).toUpperCase() : this.findForm.commodityCode,
-            routeCode: this.findForm.routeCode ? (this.findForm.routeCode).toUpperCase() : this.findForm.routeCode,
-            altMfgPart: null,
-            isTypeAhead: false,
-            itemMake: this.findForm.itemMake == true ? 'T' : (this.findForm.itemMake == false ? 'F' : this.findForm.itemMake),
-            inspRequired: this.findForm.inspRequired == true ? 'T' : (this.findForm.inspRequired == false ? 'F' : this.findForm.inspRequired),
-            itemBuy: this.findForm.itemBuy == true ? 'T' : (this.findForm.itemBuy == false ? 'F' : this.findForm.itemBuy),
-            riPlanningRequired: this.findForm.riPlanningRequired == true ? 'T' : (this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired),
-            itemType: this.findForm.itemType,
-            businessUnit: this.userData.businessUnit
-        }
-        this.dataService.getPartNumberList(params).then(data =>{
-            if(data.data.message){
+        let params = {
+            "partNumber":         this.findForm.partNumber ? ( this.findForm.partNumber ).toUpperCase() : this.findForm.partNumber,
+            "partGroup":          this.findForm.partGroup ? ( this.findForm.partGroup ).toUpperCase() : this.findForm.partGroup,
+            "partDesc":           this.findForm.partDesc,
+            "commodityCode":      this.findForm.commodityCode ? ( this.findForm.commodityCode ).toUpperCase() : this.findForm.commodityCode,
+            "routeCode":          this.findForm.routeCode ? ( this.findForm.routeCode ).toUpperCase() : this.findForm.routeCode,
+            "altMfgPart":         null,
+            "isTypeAhead":        false,
+            "itemMake":           this.findForm.itemMake == true ? 'T' : ( this.findForm.itemMake == false ? 'F' : this.findForm.itemMake ),
+            "inspRequired":       this.findForm.inspRequired == true ? 'T' : ( this.findForm.inspRequired == false ? 'F' : this.findForm.inspRequired ),
+            "itemBuy":            this.findForm.itemBuy == true ? 'T' : ( this.findForm.itemBuy == false ? 'F' : this.findForm.itemBuy ),
+            "riPlanningRequired": this.findForm.riPlanningRequired == true ? 'T' : ( this.findForm.riPlanningRequired == false ? 'F' : this.findForm.riPlanningRequired ),
+            "itemType":           this.findForm.itemType,
+            "businessUnit":       this.userData.businessUnit
+        };
+        this.dataService.getPartNumberList( params ).then( data =>{
+            if ( data.data.message ) {
                 this.warningMessage = data.data.message;
-                angular.element('#partNumberQuery').modal('hide');
-                angular.element('#warningMess').modal('show');
-            }
-            else{
-                
+                angular.element( '#partNumberQuery' ).modal( 'hide' );
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
                 this.partNumberQueryListGridData = data.data.gItemMasterList;
             }
-        });
-    }
- 
-    getPartNumberListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getPartNumberListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['selection'] = {
-            mode: "multiple"
-        } 
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            if(singleSelect){
-                getGridInstance(this.partNumberListGridContainer).option('selection.mode', 'single');
-            }else{
-                getGridInstance(this.partNumberListGridContainer).option('selection.mode', 'multiple');  
-            } 
-            
-            var dataGrid = getGridInstance(this.partNumberListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-            }     
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+        } );
     }
 
-    getPartNumberListGridColumns(lang){
+    getPartNumberListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getPartNumberListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            if ( singleSelect ) {
+                getGridInstance( this.partNumberListGridContainer ).option( 'selection.mode', 'single' );
+            } else{
+                getGridInstance( this.partNumberListGridContainer ).option( 'selection.mode', 'multiple' );
+            }
+
+            var dataGrid = getGridInstance( this.partNumberListGridContainer );
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+    getPartNumberListGridColumns ( lang ) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'partDesc',
-                caption: lang.PART_DESC
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.COMMODITY_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'classCode',
-                caption: lang.ITEM_CLASS_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'invCode',
-                caption: lang.INVENTORY_CODE
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'partBuyer',
-                caption: lang.PART_BUYER
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'partPlanner',
-                caption: lang.PART_PLANNER
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'rStatus',
-                caption: lang.RECORD_STATUS
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption":   lang.PART_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'prodGroup',
-                caption: lang.PRODUCT_GROUP
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'routCodeSn',
-                caption: lang.SN_ROUTE_CODE
+                "alignment": 'center',
+                "dataField": 'classCode',
+                "caption":   lang.ITEM_CLASS_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'shelfLife',
-                caption: lang.SHELF_LIFE_DAYS
+                "alignment": 'center',
+                "dataField": 'invCode',
+                "caption":   lang.INVENTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'snPatternNumber',
-                caption: lang.PATTERN_NUMBER
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "caption":   lang.PART_BUYER
             },
             {
-                alignment: 'center',
-                dataField: 'tarrifCode',
-                caption: lang.TARRIF_CODE
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "caption":   lang.PART_PLANNER
             },
             {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP
+                "alignment": 'center',
+                "dataField": 'rStatus',
+                "caption":   lang.RECORD_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+                "alignment": 'center',
+                "dataField": 'prodGroup',
+                "caption":   lang.PRODUCT_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'itemMake',
-                caption: lang.ITEM_MAKE,
-                dataType: 'boolean'
+                "alignment": 'center',
+                "dataField": 'routCodeSn',
+                "caption":   lang.SN_ROUTE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'itemBuy',
-                caption: lang.ITEM_BUY,
-                dataType: 'boolean'
+                "alignment": 'center',
+                "dataField": 'shelfLife',
+                "caption":   lang.SHELF_LIFE_DAYS
             },
             {
-                alignment: 'center',
-                dataField: 'inspRequired',
-                caption: lang.INSP_REQUIRED,
-                dataType: 'boolean'
+                "alignment": 'center',
+                "dataField": 'snPatternNumber',
+                "caption":   lang.PATTERN_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'riPlanningRequired',
-                caption: lang.RI_PLANNING_REQUIRED,
-                dataType: 'boolean'
+                "alignment": 'center',
+                "dataField": 'tarrifCode',
+                "caption":   lang.TARRIF_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'itemType',
-                caption: lang.ITEM_TYPE
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'customerReportable',
-                caption: lang.CUSTOMER_REPORTABLE,
-                dataType: 'boolean'
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'itemMake',
+                "caption":   lang.ITEM_MAKE,
+                "dataType":  'boolean'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemBuy',
+                "caption":   lang.ITEM_BUY,
+                "dataType":  'boolean'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'inspRequired',
+                "caption":   lang.INSP_REQUIRED,
+                "dataType":  'boolean'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'riPlanningRequired',
+                "caption":   lang.RI_PLANNING_REQUIRED,
+                "dataType":  'boolean'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'itemType',
+                "caption":   lang.ITEM_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerReportable',
+                "caption":   lang.CUSTOMER_REPORTABLE,
+                "dataType":  'boolean'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
     }
 
-    clickPartNumberOkFunction(){
-        let dataGrid = getGridInstance(this.partNumberListGridContainer);
+    clickPartNumberOkFunction () {
+        let dataGrid = getGridInstance( this.partNumberListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.partNumberFindFormGridClickOK(selectedRows)
+        parentScope.partNumberFindFormGridClickOK( selectedRows );
     }
 
-    partNumberGridClickCancel(){
+    partNumberGridClickCancel () {
         this.clearFields();
-        if(parentScope.partNumberFindFormClickCancel) {
+        if ( parentScope.partNumberFindFormClickCancel ) {
             parentScope.partNumberFindFormClickCancel();
         }
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields () {
+        this.findForm = {};
     }
-    
 }
 
-export function openPartNumberFindForm(pageScope, selectionModeSingle){
-    angular.element('#fpnumQuery').trigger('click');
+export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
+    angular.element( '#fpnumQuery' ).trigger( 'click' );
     parentScope = pageScope;
-    if(selectionModeSingle){
-        if(selectionModeSingle == true){
+    if ( selectionModeSingle ) {
+        if ( selectionModeSingle == true ) {
             singleSelect = true;
-        } 
-        else{
+        }
+        else {
             singleSelect = false;
         }
-    }
-    else{
+    } else {
         singleSelect = false;
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));

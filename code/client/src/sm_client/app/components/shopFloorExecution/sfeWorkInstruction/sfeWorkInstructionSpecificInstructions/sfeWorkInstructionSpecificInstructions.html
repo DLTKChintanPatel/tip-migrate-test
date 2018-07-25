@@ -1,0 +1,85 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-6">
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
+        </div>
+        <div class="col-md-6">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary"  ng-click="" >{{vm.vari[0].COPY_HEADER}}</button> 
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-click="">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-click="">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-click="">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control">
+        </div>
+        <div class="col-md-4">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control">
+        </div>
+    </div>
+</div>
+<div class="Header-drawable-wrapper">
+    <div class="row"> 
+        <div class="col-md-12">  
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="tab_0" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificinstructions.sfeworkinstructionspecificinstructionslist"
+                        aria-controls="" role="tab">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                </li>
+                <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="tab_1" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificinstructions.sfeworkinstructionspecificinstructionsdata"
+                        aria-controls="" role="tab">
+                            {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                        </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <ui-view></ui-view>
+</div>

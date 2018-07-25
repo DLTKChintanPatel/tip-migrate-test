@@ -9,13 +9,14 @@ import Grid from '../../grid/grid';
 import ipInspectResultComponent from './ipInspectResult.component';
 import ipInspectResultService from './ipInspectResult.svc';
 import tcDetailService from './../../traceableConfiguration/tcDetail/tcDetail.svc';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 // import SFEQueryPopup from '../../../common/sfeQueryPopup/sfeQueryPopup';  , 'sfequerypopup'
 // import WorkOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let ipInspectResult = angular.module('ipinspectresult', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

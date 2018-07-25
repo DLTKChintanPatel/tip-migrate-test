@@ -23,7 +23,7 @@
                             <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
-                            <input type="text" class="form-control" ng-model="vm.newWhoResp" id="newAssigneeId" ng-change="vm.validateAssignee()"><span ng-click="vm.findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                            <input type="text" class="form-control" ng-model="vm.newWhoResp" id="newAssigneeId" ng-change="vm.validateAssignee()"><span ng-click="vm.findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             <span ng-if="vm.errorShow" style="color:red">{{ vm.lang.INVALID_ASSIGNEE }}</span>
                         </div>
                     </div>
@@ -106,23 +106,29 @@
                                 <div class="col-sm-4">
                                     <label ng-attr-title="{{vm.lang.LOGIN_ID }}" class="fixed-length">{{vm.lang.LOGIN_ID }}</label>
                                 </div>
-                                <div class="col-sm-8">
-                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.loginId" >                                    
+                                <div class="col-sm-8 input-group add-on">
+                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.loginId" />       
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownFormLoginId()">
+                                        <i class="glyphicon glyphicon-info-sign" />
+                                    </span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows ">
                                 <div class="col-sm-4">
                                     <label ng-attr-title="{{vm.lang.APPROVAL_GROUP }}" class="fixed-length">{{vm.lang.APPROVAL_GROUP }}</label>
                                 </div>
-                                <div class="col-sm-8">
-                                    <input type="text" class="form-control uppercase" ng-model="vm.assigneeFindForm.apprGrp" >                                    
+                                <div class="col-sm-8 input-group add-on">
+                                    <input type="text" class="form-control uppercase" ng-model="vm.assigneeFindForm.apprGrp" />       
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownFormApprovalGroup()">
+                                        <i class="glyphicon glyphicon-info-sign" />
+                                    </span>                                    
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
                                     <label ng-attr-title="{{vm.lang.DESCRIPTION }}" class="fixed-length">{{vm.lang.DESCRIPTION }}</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.description" >                                    
                                 </div>
                             </div>
@@ -130,7 +136,7 @@
                                 <div class="col-sm-4">
                                     <label ng-attr-title="{{vm.lang.DEPARTMENT_NUMBER }}" class="fixed-length">{{vm.lang.DEPARTMENT_NUMBER }}</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.departmentNumber" >                                    
                                 </div>
                             </div>
@@ -138,7 +144,7 @@
                                 <div class="col-sm-4">
                                     <label ng-attr-title="{{vm.lang.FIRST_NAME }}" class="fixed-length">{{vm.lang.FIRST_NAME }}</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.firstName">                                    
                                 </div>
                             </div>
@@ -146,7 +152,7 @@
                                 <div class="col-sm-4">
                                     <label ng-attr-title="{{vm.lang.LAST_NAME }}" class="fixed-length">{{vm.lang.LAST_NAME }}</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.lastName">                                    
                                 </div>
                             </div>
@@ -154,7 +160,7 @@
                                 <div class="col-sm-4">
                                     <label ng-attr-title="{{vm.lang.EMAIL }}" class="fixed-length">{{vm.lang.EMAIL }}</label>
                                 </div>
-                                <div class="col-sm-8">
+                                <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.email">                                    
                                 </div>
                             </div>
@@ -220,3 +226,4 @@
     </div>
 </div>
 
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

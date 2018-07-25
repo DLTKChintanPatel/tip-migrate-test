@@ -1,0 +1,317 @@
+<div class="form-horizontal white-bk">
+    <div ng-class="form-group">
+        <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-6">
+            </div>
+            <div class="col-sm-12 col-md-2 col-lg-2">
+                <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.mdActive"></div>
+                <label style="margin-left:5px;">{{vm.vari[0].ACTIVE}}</label>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clearAllFields()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.queryApply()">{{vm.vari[0].APPLY}}</button>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdWorkOrder">
+                <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdWOStatus">{{vm.vari[0].WO_STATUS}}</label>
+                <select ng-model="vm.dataObject.mdWOStatus" class="form-control input-sm" ng-options="woStatus.code as woStatus.name for woStatus in vm.workOrderStatusList"></select>
+                
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdWOType">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdWOType">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdPartNumber">
+                <span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdPartRevision">{{vm.vari[0].PART_REVISION}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdPartRevision">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdSNPatternFormat">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdSNPatternFormat">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdDateAddedToSystem">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                <input type="date" class="form-control input-sm" ng-model="vm.dataObject.mdDateAddedToSystem">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdSubJobNumber">{{vm.vari[0].SUB_JOB_NUMBER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdSubJobNumber">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdCustomerNumber">{{vm.vari[0].CUSTOMER_NUM}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdCustomerNumber">
+                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span> -->
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdOrderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdOrderQty">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdDateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
+                <input type="date" class="form-control input-sm" ng-model="vm.dataObject.mdDateReleased">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdDateCompletionScheduled">{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}</label>
+                <input type="date" class="form-control input-sm" ng-model="vm.dataObject.mdDateCompletionScheduled">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdContract">{{vm.vari[0].CONTRACT}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdContract">
+                <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdWOPriority">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdWOPriority">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdWOOffset">{{vm.vari[0].WORKORDER_OFFSET}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdWOOffset">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdPlanner">{{vm.vari[0].PLANNER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdPlanner">
+                <span ng-click="vm.drilldownPlanner()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdProject">{{vm.vari[0].PROJECT}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdProject">
+                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdBOMConfigID">{{vm.vari[0].BOM_CONF_ID}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdBOMConfigID">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdProductGroup">{{vm.vari[0].PRODUCT_GROUP}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdProductGroup">
+                <span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdProdSubGroup">{{vm.vari[0].PROD_SUB_GROUP}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdProdSubGroup">
+                <span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <i class="fa fa-ellipsis-v"></i>
+                </span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdAcctClassCode">{{vm.vari[0].ACCT_CLASS_CODE}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdAcctClassCode">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdRepairNum">{{vm.vari[0].REPAIR_NUMBER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdRepairNum">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                <label for="mdWorkSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdWorkSupervisor">
+                <span ng-click="vm.drilldownSupervisor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdFracasIdentifier">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
+                <select ng-model="vm.dataObject.mdFracasIdentifier" class="form-control input-sm" ng-options="fracasId for fracasId in vm.fracasIdentifierList"></select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdWareHouse">{{vm.vari[0].WAREHOUSE}}</label>
+                <select ng-model="vm.dataObject.mdWareHouse" class="form-control input-sm" ng-options="warehouseList for warehouseList in vm.gWarehouseList"></select>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdSerialNumber">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdSerialNumber">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.mdCurrentSNAssignment"></div>
+                <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdPartStandardCost">{{vm.vari[0].PART_STANDARD_COST}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdPartStandardCost">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdActualCost">{{vm.vari[0].ACTUAL_COST}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdActualCost">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="mdTotalIncurCost">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
+                <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdTotalIncurCost">
+            </div>
+        </div>
+        <div class="grooveBorder row" style="margin-top: 10px;">
+            <div class="row">
+                <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                    <label for="mdRoutingTemplateUsed">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdRoutingTemplateUsed">
+                    <span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="mdRoutingTemplateRev">{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdRoutingTemplateRev">
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="mdRoutingNum">{{vm.vari[0].ROUTING_NUMBER}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdRoutingNum">
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="mdMRPRev">{{vm.vari[0].MRP_REVISION}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdMRPRev">
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.routingReleased"></div>
+                    <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <div dx-check-box="{value: undefined}" ng-model="vm.dataObject.fromHost"></div>
+                    <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                    <label for="mdWOTemplateUsed">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdWOTemplateUsed">
+                    <span class="form-control-feedback" ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label for="mdWOTemplateRev">{{vm.vari[0].WO_TEMPLATE_REV}}</label>
+                    <input class="form-control  text-uppercase input-sm" ng-model="vm.dataObject.mdWOTemplateRev">
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <label>{{vm.vari[0].ROUTING_TYPE}}</label>
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                </div>
+            </div>
+            <form name="myForm" class="grooveBorder">
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <input type="radio" value="P" ng-model="vm.dataObject.mdRoutingType" id="P">
+                        <label class="smallText padLeft" for="P">{{vm.vari[0].PRIMARY}}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <input type="radio" value="S" ng-model="vm.dataObject.mdRoutingType" id="S">
+                        <label class="smallText padLeft" for="S">{{vm.vari[0].STANDARD}}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <input type="radio" value="R" ng-model="vm.dataObject.mdRoutingType" id="R">
+                        <label class="smallText padLeft" for="R">{{vm.vari[0].REWORK}}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <input type="radio" value="O" ng-model="vm.dataObject.mdRoutingType" id="O">
+                        <label class="smallText padLeft" for="O">{{vm.vari[0].OTHER}}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal fade" id="warningMessWOQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<tipworkorderfindform lang="vm.lang" pagescope="vm"></tipworkorderfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipproductgroupfindform lang="vm.lang" pagescope="vm"></tipproductgroupfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
+<tipcustomerfindform lang="vm.lang" pagescope="vm"></tipcustomerfindform>
+<tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>

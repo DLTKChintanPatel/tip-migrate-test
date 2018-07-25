@@ -475,6 +475,22 @@ class DataService {
         return this.doPut( 'ip/inspectDetail', qryParms );
     }
 
+    getIpSetup ( qryParms ) {
+        return this.doPut( 'ip/setup', qryParms );
+    }
+
+    queryIpCommonCriteria ( params ) {
+        return this.doPut( 'find/queryIpCommonCriteriaList', params );
+    }
+
+    findDmTemplateList ( params ) {
+        return this.doPut( 'find/dmTemplates', params );
+    }
+
+    applyDmTemplate ( params ) {
+        return this.doPut( 'dm/applyTemplate', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }
@@ -489,6 +505,10 @@ class DataService {
 
     findFaiIpRecords ( params ) {
         return this.doPut( 'ip/findFaiRecord', params );
+    }
+
+    getAqlSampleList ( params ) {
+        return this.doPut( '/getAqlSampleList', params );
     }
 
     getTcSetup ( qryParms ) {
@@ -542,6 +562,9 @@ class DataService {
             "masterBusinessUnit": this.getUser().getUserData().masterBusinessUnit,
             "module":             moduleType
         };
+        return this.doPut( 'getStandardRemarks', params );
+    }
+    getGStandardText ( params ) {
         return this.doPut( 'getStandardRemarks', params );
     }
     getStandardRemarkMemo ( qryParms ) {
@@ -850,6 +873,10 @@ class DataService {
         }
     }
 
+    updateSnUpperLevel ( params ) {
+        return this.doPut( 'traceableConfiguration/updateSnUpperLevel', params );
+    }
+
     updateTcLowerLevel ( params ) {
         return this.doPut( 'traceableConfiguration/updateLowerLevel', params );
     }
@@ -1124,6 +1151,19 @@ class DataService {
         };
         return this.doPut( 'ip/getIPInspectListForPartNumber', params, true );
     }
+
+    getSpecificCriteriaList ( params ) {
+        return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
+    }
+
+    saveIpCriteriaRecord ( params ) {
+        return this.doPut( 'ipMaintenance/saveIpCriteria', params );
+    }
+
+    getDescriptionListsData () {
+        return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
+    }
+
     getNCListForPartNumber ( partNumber ) {
         const params = {
             "partNum":            partNumber,
@@ -1338,6 +1378,10 @@ class DataService {
 
     getFracasIdentifierList ( params ) {
         return this.doPut( 'find/getActiveorDeactiveFracasIdentifierList', params );
+    }
+
+    findManufacturerList ( params ) {
+        return this.doPut( 'find/manufacturer', params );
     }
 
     // setAmData(result){
@@ -2572,6 +2616,10 @@ class DataService {
         return this.doPut( 'deviceApproval/saveSnsetup', params );
     }
 
+    getSnUpperLevelHistory ( params ) {
+        return this.doPut( 'deviceApproval/snUpperLevelHistory', params );
+    }
+
     // SFE services
     getSFEWorkOrderList ( params ) {
         return this.doPut( 'sf/getWorkOrderList', params );
@@ -2673,9 +2721,9 @@ class DataService {
     }
 
     getSfeClockState ( params ) {//can grab other loginId clock states, ex: witnesses.
-        if(params){
+        if ( params ) {
             return this.doPut( 'sf/getClockState', params );
-        }else{
+        } else {
             return this.doPut( 'sf/getClockState', {} );
         }
     }
@@ -2793,7 +2841,13 @@ class DataService {
     getTcLowerAudit ( params ) {
         return this.doPut( 'tc/getLowerAudit', params );
     }
+    getTcLowerLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snLowerLevelAuditTrail', params );
+    }
 
+    getTcUpperLevelAudit ( params ) {
+        return this.doPut( 'traceableConfiguration/snUpperLevelAuditTrail', params );
+    }
     getConfigurationPartRev ( params ) {
         return this.doPut( 'tc/getConfigurationPartRev', params );
     }
@@ -2802,12 +2856,22 @@ class DataService {
         return this.doPut( 'tc/getTraceableBOMLower', params );
     }
 
+    checkLowerLevelRowInputs ( qryParms ) {
+        return this.doPut( 'traceableConfiguration/validateLowerLevelRowInputs ', qryParms );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
     }
+
     getOperationCodeQueryResult ( params ) {
         return this.doPut( '/getOperationCodeQueryResult', params );
+    }
+
+    // Specific Instruction
+    getSpecificInstructionQueryResult ( params ) {
+        return this.doPut( '/getspecificinstructionqueryresult', params );
     }
 
     getOperationCodeAuditTrail ( params ) {
@@ -2824,6 +2888,10 @@ class DataService {
 
     saveOrUpdateOperationCodeData ( params ) {
         return this.doPut( 'saveOrUpdateOperationCodeData', params );
+    }
+
+    saveOrUpdateSpecificInstructionData ( params ) {
+        return this.doPut( 'saveorupdatespecificinstructiondata', params );
     }
 
     getRouteCodeRemplateAndOpenWOWaitingOperationRouting ( params ) {
@@ -2953,7 +3021,117 @@ class DataService {
         return this.doPut( '/tc/complete', params );
     }
 
-    static factory ( $q, $http, restService ) {
+    getPreWOQueryData ( params ) {
+        return this.doPut( '/getPreWOQueryData', params );
+    }
+
+    getWOQueryResult ( params ) {
+        return this.doPut( '/getWOQueryResult', params );
+    }
+
+    saveOrUpdateWorkOrderData ( params ) {
+        return this.doPut( 'saveOrUpdateWorkOrderData', params );
+    }
+
+    getOperationToCommonCriteria ( params ) {
+        return this.doPut( '/getOperationToCommonCriteria', params );
+    }
+
+    getOperationToCommonCriteriaList ( params ) {
+        return this.doPut( 'getOperationToCommonCriteriaList', params );
+    }
+
+    saveOrUpdateOperationToCommonCriteria ( params ) {
+        return this.doPut( 'createOrUpdateOperationToCommonCriteria', params );
+    }
+
+    deleteOperationToCommonCriteria ( params ) {
+        return this.doPut( 'deleteOperationToCommonCriteria', params );
+    }
+
+    saveMultipleOperationToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
+    }
+
+    // First Article Inspection
+    queryFai ( params ) {
+        return this.doPut( 'fai/queryFai', params );
+    }
+
+    getIpSetup () {
+        return this.doPut( 'ip/ipSetup' );
+    }
+
+    saveFirstReceipt ( params ) {
+        return this.doPut( 'fai/saveFirstReceipt', params );
+    }
+
+    deleteFirstReceipt ( params ) {
+        return this.doPut( 'fai/deleteFirstReceipt', params );
+    }
+
+    getRoutingList ( params ) {
+        return this.doPut( 'getRoutingList', params );
+    }
+
+    getRoutingData ( params ) {
+        return this.doPut( 'getRoutingData', params );
+    }
+
+    saveUpdateRouting ( params ) {
+        return this.doPut( 'createSaveRoutingData', params );
+    }
+
+    deleteRoutingData ( params ) {
+        return this.doPut( 'deleteRoutingData', params );
+    }
+    getRoutingOpCodes ( params ) {
+        return this.doPut( 'getRoutingOpCodes', params );
+    }
+
+    reactivateRouting ( params ) {
+        return this.doPut( 'reactivateRouting', params );
+    }
+
+    deleteWorkOrderData ( params ) {
+        return this.doPut( 'deleteWorkOrderData', params );
+    }
+
+    validatePartNumAndPopulateData ( params ) {
+        return this.doPut( 'wo/validatePartNumAndPopulate', params );
+    }
+
+    getWorkOrderNotes ( params ) {
+        return this.doPut( 'wo/getWorkOrderNotes', params );
+    }
+
+    updateWorkOrderNotes ( params ) {
+        return this.doPut( ' wo/updateWorkOrderNotes', params );
+    }
+
+    getWoSerialNumbers ( params ) {
+        return this.doPut( 'wo/getWoSerialNumbers', params );
+    }
+
+    getWoPickList ( params ) {
+        return this.doPut( 'wo/getWoPickList', params );
+    }
+
+    getWoBOM ( params ) {
+        return this.doPut( 'wo/getWoBOM', params );
+    }
+
+    getWoOpStepRel ( params ) {
+        return this.doPut( 'wo/getWoOpStepRel', params );
+    }
+	
+	getRoutingStepRelation ( params ) {
+        return this.doPut( 'getRoutingStepRelation', params );
+    }
+
+    getWorkInstructionList ( params ) {
+        return this.doPut( 'getWorkInstructionList', params );
+    }    static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
     }

@@ -50,6 +50,9 @@ class DeviceApprovalMaintenanceController extends SnTestInspTcMaintenanceControl
         if(this.snSetupObj.pvtDvaprSerialNoAcptRidis == "F"){
             this.snSetupObj.alwDvaprSerialAccept = "F"
         }
+        if(this.snSetupObj.prvntDevApprIncompWoRoute == "F"){
+            this.snSetupObj.useAltOpDeviceApproval = "F"
+        }
     }
 
     cancelChange(){

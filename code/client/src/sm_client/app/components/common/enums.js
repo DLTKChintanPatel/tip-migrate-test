@@ -73,6 +73,8 @@ class Enums {
         this.IP_TRACEABLE_GRID_GENERIC_NAME = 'ipTraceList';
         this.IP_RESULT_TRACEABLE_CONTAINER = 'ipResultTraceGridContainer';
         this.IP_RESULT_TRACEABLE_GENERIC_NAME = 'ipResultTraceList';
+        this.FAI_LIST_GRID_CONTAINER = 'faiGridContainer';
+        this.FAI_LIST_GRID_GENERIC_NAME = 'failist';
 
         //TC grids
         this.TC_LIST_GRID_CONTAINER = 'tcGridContainer';
@@ -81,7 +83,9 @@ class Enums {
         this.TC_LOWER_LEVEL_GRID_GENERIC_NAME = 'tclowerlevel';
         this.TC_LOWER_AUDIT_GRID_CONTAINER = 'tcLowerAuditGridContainer';
         this.TC_LOWER_AUDIT_GRID_GENERIC_NAME = 'tcloweraudit';
-
+        this.TC_UPPER_LEVEL_GRID_CONTAINER = 'tcUpperLevelGridContainer';
+        this.TC_UPPER_LEVEL_GRID_GENERIC_NAME = 'tcUpperLevel';
+        
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
@@ -196,9 +200,29 @@ class Enums {
             "PLANNER":    3
         };
 
+        //Operation to Common Relation
+        this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER= "operationToCommonListGridContainer";
+        this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";
+        this.OPERATION_TO_COMMON_CRITERIA_GRID_CONTAINER = "operationToCommonCriteriaGridContainer";
+        this.OPERATION_TO_COMMON_CRITERIA_GENERIC_NAME = "operationToCommonCriteria";
         // nonconformance
         this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
         this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";
+
+        // specificCriteria
+        this.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer";
+        this.SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaList"
+
+        //Specific Instruction
+        this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
+        this.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME = "specificInstructionList";
+        this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
+        this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
+
+        // IP Common Criteria
+        this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
+        this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
+        
     }
 }
 

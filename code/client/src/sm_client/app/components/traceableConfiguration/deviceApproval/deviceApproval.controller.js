@@ -1,0 +1,354 @@
+'use strict';
+import $log from 'hlog';
+import TraceableConfigurationController from '../traceableConfiguration.controller';
+import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+
+class DeviceApprovalController extends TraceableConfigurationController {
+        constructor ( deviceapprovalservice, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+        super( 'deviceApproval', dataService, traceableconfigurationdomain, deviceapprovalservice, $state, $stateParams, $q, $scope, $timeout, $location );
+        this.deviceapprovalservice = deviceapprovalservice;
+        this.traceableconfigurationdomain = traceableconfigurationdomain;
+        this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
+        this.$scope = $scope;
+
+        this.deviceApproved = false;
+        this.isSerialized = this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber ? true: false;
+        this.isCheckOpenNC = true;
+        this.isCheckClosedNonAcceptedDispoNC = true;
+        this.preventMessageDeviceAppr = ""
+        this.snSetupObj = null
+        this.deviceApprHistGridContainer = "deviceApprHistGridContainer"
+        this.deviceApprHistGridData = []
+    
+        this.setWarningVisitedFlags();
+
+        if ( !this.vari ) {
+            let self = this;
+            $scope.$on( 'LANGUAGE_READY', function () {
+                self.vari = self.dataService.returnLanguage();
+                self.setApproveDeviceHistoryButtonLabel(self.deviceApproved);
+            } );
+        }
+        else{
+            this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
+        }
+        
+        super.activate();  
+        this.getSnSetUp();
+        this.setBraodcasts()
+    }
+
+    setBraodcasts(){
+        this.$scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+    }
+
+    setWarningVisitedFlags(){
+        this.hasItemMasterWarningVisited = false
+        this.hasOpenNcWarningVisited = false
+        this.hasUnacceptedNcDispWarningVisited = false
+        this.hasUnacceptedRecDispWarningVisited = false
+        this.hasUnacceptedIpDispWarningVisited = false
+    }
+
+    getSnSetUp(){
+        this.deviceapprovalservice.getSnSetup().then(data =>{
+            if(data.message){
+                this.warningMessageDeviceAppr = data.message
+                angular.element("#warningModalDeviceAppr").modal('show')
+            }
+            else{
+                this.snSetupObj = data.snSetup
+            }
+        })
+    }
+
+    setApproveDeviceHistoryButtonLabel(deviceApproved) {
+        if (deviceApproved) {
+            this.approveDeviceHistoryButtonLabel = this.vari[0].DISAPPROVE_DEVICE_HISTORY;                        
+        } else {
+            this.approveDeviceHistoryButtonLabel = this.vari[0].APPROVE_DEVICE_HISTORY;           
+        }        
+    }
+
+    onclickExceptions(){
+        $log.info('onclickExceptions Onclick');
+        let param = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit, 
+            orderNum: this.traceableconfigurationdomain.snUpperLevel.workOrder,
+            partNumber: this.traceableconfigurationdomain.snUpperLevel.ulPartNumber,     
+            serialNumber: this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber,
+            dateCode: this.traceableconfigurationdomain.snUpperLevel.ulDateCode,
+            heatCode: this.traceableconfigurationdomain.snUpperLevel.ulHeatCode,
+            lotCode: this.traceableconfigurationdomain.snUpperLevel.ulLotCode,
+            // lotCode: this.tcdata.isSerialized? null : this.tcdata.ulLotCode, 
+            traceCode: this.traceableconfigurationdomain.snUpperLevel.ulTraceCode,
+            checkException: true,
+            useDeviceHistoryRecordsOnly: this.useDeviceHistoryRecordsOnly,
+            // isSerialised : this.tcdata.isSerialized          
+            isSerialised : this.isSerialized,
+            // isCheckOpenNC: this.isCheckOpenNC,
+            // isCheckClosedNonAcceptedDispoNC: this.isCheckClosedNonAcceptedDispoNC
+        };
+        this.deviceapprovalservice.getCheckDeviceApproval(param).then(response =>{
+            // private Boolean deviceHistoryExists;
+            // private Boolean deviceApproved;
+            // private Boolean isConfigComplete;
+            this.exceptionResponse = response.results
+            this.exceptionTxt = response.results.join("\n");
+            this.setWarningVisitedFlags();
+            // $log.info('Exception Text:', this.exceptionTxt);
+            this.approveDeviceHistoryButtonDisabled = !response.canApprove;
+            this.displayWarning();
+            
+        });
+        //this.exceptionTxt = '*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***';
+    }
+
+    onclickApproval(){
+        $log.info('onclickApproval Onclick');
+        let param = {
+            loginId: this.userData.loginId,
+            businessUnit: this.userData.businessUnit,
+            masterBusinessUnit: this.userData.masterBusinessUnit, 
+            orderNum: this.orderNum,
+            partNumber: this.ulPartNumber,     
+            serialNumber: this.ulSerialNumber,
+            dateCode: this.ulDateCode,
+            heatCode: this.ulHeatCode, 
+            lotCode: this.ullotCode,
+            // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode, 
+            traceCode: this.ulTraceCode,
+            approved: !this.deviceApproved            
+        };       
+        this.deviceapprovalservice.getapproveDeviceApproval(param).then(response => {
+            this.deviceApproved = !this.deviceApproved;
+            this.exceptionTxt = response.results.join("\n");
+            // this.deviceApproved = this.deviceApproved === true ? "T" : "F";
+            this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
+            if (!this.deviceApproved) {
+                this.approveDeviceHistoryButtonDisabled = true;     
+            }
+        });
+    }
+
+    onclickDone(){
+        this.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+    }
+
+    onclickClear(){
+        $log.info('onclickClear Onclick');
+        this.exceptionTxt = '';
+    }
+
+    displayWarning(){
+        this.warningMessageYesNo ="";
+        this.preventMessageDeviceAppr = "";
+        this.manageWarningOrExceptions();
+        if(this.warningMessageYesNo){
+            angular.element("#warningYesNoModalDeviceAppr").modal("show")
+        }
+        else if(this.preventMessageDeviceAppr){
+            angular.element("#preventModalDeviceAppr").modal('show')
+        }
+
+    }
+
+    manageWarningOrExceptions(){
+        if(this.exceptionTxt.includes("Cannot perform Device Approval on a Configuration where the Part Number is on Hold") && !this.hasItemMasterWarningVisited){
+            this.warningMessageYesNo = this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING
+            return;
+        }
+        else if(this.exceptionTxt.includes("OPEN NONCONFORMANCE") && !this.hasOpenNcWarningVisited){
+            if(this.snSetupObj.allowDevApprOpenNc == "M"){
+                this.warningMessageYesNo = this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_WARNING
+                return;
+            }
+            else if(this.snSetupObj.allowDevApprOpenNc == "P"){
+                this.preventMessageDeviceAppr = this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_EXCEPTION
+                return;
+            }
+        }
+        else if(this.exceptionTxt.includes("UNACCEPTABLE NC DISPOSITION") && !this.hasUnacceptedNcDispWarningVisited){
+            if(this.snSetupObj.allowDevApprOpenNc == "M"){
+                this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_NC_DISPOSITION_WARNING
+                return;
+            }
+            else if(this.snSetupObj.allowDevApprOpenNc == "P"){
+                this.preventMessageDeviceAppr = this.vari[0].UNACCEPTABLE_NC_DISPOSITION_EXCEPTION
+                return;
+            }
+        }
+        else if(this.exceptionTxt.includes("POTENTIAL EXCEPTION [UNACCEPTABLE RECEIVER DISPOSITION]") && !this.hasUnacceptedRecDispWarningVisited){
+            this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING
+            return;
+        }
+        else if(this.exceptionTxt.includes("POTENTIAL EXCEPTION [UNACCEPTABLE IN-PROCESS DISPOSITION]") && !this.hasUnacceptedIpDispWarningVisited){
+            this.warningMessageYesNo = this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING
+            return;
+        }
+    }
+
+    warningClickYes(){
+        if(this.warningMessageYesNo == this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING){
+            checkItemMasterControl(this, this.ulPartNumber, null, false);
+            this.hasItemMasterWarningVisited = true;
+        }
+        else if(this.warningMessageYesNo == this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_WARNING){
+            this.removeMessageFromException("OPEN NONCONFORMANCE");
+            this.removeMessageFromException("Resp");
+            // this.removeMessageFromException("EMPTY")
+            this.exceptionTxt = this.exceptionResponse.join("\n");
+            this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
+            this.hasOpenNcWarningVisited = true;
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_WARNING){
+            this.removeMessageFromException("UNACCEPTABLE NC DISPOSITION");
+            this.removeMessageFromException("Disposition");
+            // this.removeMessageFromException("EMPTY")
+            this.exceptionTxt = this.exceptionResponse.join("\n");
+            this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
+            this.hasUnacceptedNcDispWarningVisited = true;
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING){
+            this.removeMessageFromException("POTENTIAL EXCEPTION [UNACCEPTABLE RECEIVER DISPOSITION]");
+            this.removeMessageFromException("RI");
+            // this.removeMessageFromException("EMPTY")
+            this.exceptionTxt = this.exceptionResponse.join("\n");
+            this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
+            this.hasUnacceptedNcDispWarningVisited = true;
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING){
+            this.removeMessageFromException("POTENTIAL EXCEPTION [UNACCEPTABLE IN-PROCESS DISPOSITION]");
+            this.removeMessageFromException("IP");
+            // this.removeMessageFromException("EMPTY")
+            this.exceptionTxt = this.exceptionResponse.join("\n");
+            this.approveDeviceHistoryButtonDisabled = !this.checkIfNoExceptionsInTextArea();
+            this.hasUnacceptedIpDispWarningVisited = true;
+        }
+        angular.element("#warningYesNoModalDeviceAppr").modal("hide")
+        if(this.warningMessageYesNo != this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING){
+            this.displayWarning();
+        }
+        
+    }
+
+    warningClickNo(){
+        if(this.warningMessageYesNo == this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING){
+            this.hasItemMasterWarningVisited = true;
+        }
+        else if(this.warningMessageYesNo == this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_WARNING){
+            this.hasOpenNcWarningVisited = true;
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_WARNING){
+            this.hasUnacceptedNcDispWarningVisited = true
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_RECEIVER_DISPOSITION_WARNING){
+            this.hasUnacceptedRecDispWarningVisited = true
+        }
+        else if(this.warningMessageYesNo == this.vari[0].UNACCEPTABLE_IP_INSPECTION_DISPOSITION_WARNING){
+            this.hasUnacceptedIpDispWarningVisited = true
+        }
+        angular.element("#warningYesNoModalDeviceAppr").modal("hide")
+        this.displayWarning();
+    }
+
+    preventMessageClickOk(){
+        if(this.preventMessageDeviceAppr == this.vari[0].DEVICE_APPROVAL_ITEM_MASTER_HOLD_WARNING){
+            this.hasItemMasterWarningVisited = true;
+        }
+        else if(this.preventMessageDeviceAppr == this.vari[0].OPEN_NONCONFORMACE_DEVICE_APPR_EXCEPTION){
+            this.hasOpenNcWarningVisited = true;
+        }
+        else if(this.preventMessageDeviceAppr == this.vari[0].UNACCEPTABLE_NC_DISPOSITION_EXCEPTION){
+            this.hasUnacceptedNcDispWarningVisited = true
+        }
+        angular.element("#preventModalDeviceAppr").modal("hide")
+        this.displayWarning();
+    }
+
+    removeMessageFromException(message){
+        if(this.exceptionResponse){
+            for(let i=0;i<this.exceptionResponse.length; i++){
+                if(this.exceptionResponse[i].includes(message)){
+                    this.exceptionResponse[i] = ""
+                }
+            }
+        }
+    }
+
+    checkIfNoExceptionsInTextArea(){
+        if(this.exceptionResponse.length > 0){
+            for(let i=0;i<this.exceptionResponse.length; i++){
+                if(this.exceptionResponse[i] != "" && this.exceptionResponse[i].includes("**** EXCEPTION") ){ //!= "*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***" && this.exceptionResponse[i] != "*** DEVICE HISTORY FOUND ***"
+                    return false
+                }
+            }
+            return true
+        }
+    }
+
+    itemMasterClickOk(){
+        this.warningClickNo();
+    }
+
+    getDeviceApprHistGridConfig () {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.deviceapprovalservice.getDeviceApprHistGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        // gridConfig['editing'] = {
+        //     mode: 'row'
+        // }
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.height = 400;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        // gridConfig.stateStoring = initGridStateStoring( self.Scope, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName );
+        // gridConfig['onToolbarPreparing'] = (e) => {
+        //     getToolBarConfig(e, self, self.sfeOperationQuickGridContainer, self.sfeOperationQuickListGenericName, self.gridConfigList, self.vari[0]);
+        // }
+        return gridConfig;
+    }
+
+    openDeviceApprHistoryModal(){
+        let params ={
+            ulsn: 1071,
+            businessUnit: this.userData.businessUnit
+        }
+        this.deviceapprovalservice.getSnUpperLevelHistory(params).then(data =>{
+            if(data.message){
+                this.warningMessageDeviceAppr = data.message;
+                angular.element("#warningModalDeviceAppr").modal('show');
+            }
+            else{
+                angular.element("#upperLevelHistoryModal").modal('show')
+                this.deviceApprHistGridConfig = this.getDeviceApprHistGridConfig();
+                this.deviceApprHistGridData = data.snUpperLevelHistList;
+            }
+        })
+    }
+
+
+}
+
+export default DeviceApprovalController;

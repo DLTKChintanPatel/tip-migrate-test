@@ -25,6 +25,7 @@ import sfeOrderStatus from './sfeOrderStatus/sfeOrderStatus';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import sfeSerialAssign from './sfeSerialAssign/sfeSerialAssign';
 import sfeTraceableConfiguration from './sfeTraceableConfiguration/sfeTraceableConfiguration';
+import sfeWorkInstruction from './sfeWorkInstruction/sfeWorkInstruction';
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
 import zoommemoform from '../common/zoomMemoForm/zoomMemoForm';
 import 'angular-ui-sortable';
@@ -47,6 +48,7 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     sfeIpInspect.name,
     sfeOrderStatus.name,
     sfeTraceableConfiguration.name,
+    sfeWorkInstruction.name,
     'infodrilldownform',
     'twopaneform',
     'zoommemoform'

@@ -7,7 +7,7 @@ import PivotGridController from '../../pivotGrid/pivotGrid.controller';
 import { bindChart } from '../../pivotGrid/pivotGrid.controller';
 
 class AuditListController extends AuditProcessController {
-    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(auditListService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('auditList', dataService, auditprocessdomain,auditListService, $state, $stateParams, $q, $scope, $timeout);
 
         this.gridContainer = this.enums.AUDIT_LIST_GRID_CONTAINER;
@@ -24,6 +24,8 @@ class AuditListController extends AuditProcessController {
         this.parent = AuditProcessController;
         this.auditListGridData = [];
         this.firstLoad = true;
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         if (this.vari) {
             this.activate(self);
@@ -178,7 +180,7 @@ class AuditListController extends AuditProcessController {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
 
-        this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(self.vari[0]);
+        this.gridConfig['columns'] = this.auditListService.getAuditListGridColumns(self.vari[0], this.$scope, this.$compile);
         // this.gridConfig['columnResizingMode'] = 'widget';
         this.gridConfig['columnAutoWidth'] = true;
         this.gridConfig['wordWrapEnabled'] = true;
@@ -338,6 +340,66 @@ class AuditListController extends AuditProcessController {
         let dataGrid = getGridInstance(this.gridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
     }
+
+    // drilldownCompletedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.inspBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
+
+    // drilldownAssignedTo(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
+
+    // drilldownToBeAudited(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.toBeAudited, this.vari[0].TO_BE_AUDITED, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
+
+    // drilldownAuditPerformedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.auditPerformedBy, this.vari[0].AUDIT_PERFORMED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
+
+    // drilldownApprovedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.whoApproved, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
+
+    // drilldownRevisedBy(index) {
+    //     let datagrid = getGridInstance(this.gridContainer);
+    //     let key = datagrid.getKeyByRowIndex(index);
+    //     if (key) {
+    //         datagrid.byKey(key).then(data => {
+    //             this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    //         });
+    //     }
+    // }
 }
 
 export default AuditListController;

@@ -1805,7 +1805,7 @@ class SfeSerialAssignController extends ShopFloorExecutionController {
             if ( data.message ) {
                 if ( data.message == "INVALID_OPERATION_CODE" ) {
                     if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
-                        self.validationWarningMessage = self.vari[0].WARRING_ENTER_VALID_OPERATION_CODE;
+                        self.validationWarningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
                         self.tccData.operationCode = "";
                         self.operationCodeField = true;
                         angular.element( '#validationWarningMess' ).modal( 'show' );

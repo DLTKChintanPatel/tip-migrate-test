@@ -15,7 +15,7 @@
                 <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
                 <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.ncWhoResp}}">{{vm.ncWhoResp}}</div>
 		        <div class="hidden-xs" style="display: inline-block;">
-		            <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.ncWhoResp, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-question-sign"></i></a>
+		            <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
 		        </div>
 		        <div class="hidden-xs" style="display: inline-block;">
 		            <a class="open-detail" data-toggle="modal" data-target="#NcHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
@@ -128,7 +128,7 @@
                         {{vm.vari[0].REVISION}}: <span class="blue-text">{{vm.revision}}</span>
                     </div>
                     <div class="col-sm-6">
-                        {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span>
+                        {{vm.vari[0].ASSIGNED_TO}}: <span class="blue-text">{{vm.ncWhoResp}}</span><a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
                     </div>
                 </div>
                 <div class="row">
@@ -144,7 +144,7 @@
                         {{vm.vari[0].TYPE_REV}}: <span class="blue-text">{{vm.ncTypeRev}}</span>
                     </div>
                     <div class="col-sm-6">
-                        {{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span>
+                        {{vm.vari[0].REVISED_BY}}: <span class="blue-text">{{vm.whoModified}}</span><a class="open-assignTo" ng-click="vm.drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a>
                     </div>
                 </div>
                 <div class="row">
@@ -328,7 +328,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{vm.vari[0].NC_NUMBER}}</label>
-                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                     </div>
                 </div>
             </div>

@@ -13,9 +13,10 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import SupplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 
 let auditSchedulingQuery = angular.module('auditSchedulingQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform'
+	'ui.router','dx','ngSanitize','app.common', 'grid','reassigneefindform','supplierfindform', 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

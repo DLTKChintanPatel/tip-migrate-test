@@ -1,0 +1,49 @@
+'use strict';
+import angular from 'angular';
+import 'angular-ui-router';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
+import mdWorkOrderComponent from './mdWorkOrder.component';
+import mdWorkOrderService from './mdWorkOrder.svc';
+import woOpStepRel from './woOpStepRel/woOpStepRel';
+import woBOM from './woBOM/woBOM';
+import woPickList from './woPickList/woPickList';
+import woSerialNumbers from './woSerialNumbers/woSerialNumbers';
+import woNotes from './woNotes/woNotes';
+import woQuery from './woQuery/woQuery';
+import woList from './woList/woList';
+import workOrder from './workOrder/workOrder';
+import mdWorkOrderDomain from './mdWorkOrder.domain';
+
+let mdWorkOrder = angular.module('mdWorkOrder', [
+    'ui.router',
+    'dx',
+    'ngSanitize',
+    'app.common',
+    'grid',
+    woQuery.name,
+    woList.name,
+    workOrder.name,
+    woNotes.name,
+    woSerialNumbers.name,
+    woPickList.name,
+    woBOM.name,
+    woOpStepRel.name
+])
+    .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.masterdata.mdworkorder', {
+                url: '/mdworkorder',
+                template: '<mdworkorder></mdworkorder>'
+            });
+    })
+    .directive('mdworkorder', mdWorkOrderComponent)
+    .factory('mdworkorderdomain', mdWorkOrderDomain.factory)
+    .factory('mdWorkOrderService', mdWorkOrderService.factory);
+
+export default mdWorkOrder;

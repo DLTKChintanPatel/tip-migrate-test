@@ -16,7 +16,7 @@ class AuditListService {
         return this.dataService.getAuditList(request).then(result => result.data);
     }
 
-    getAuditListGridColumns(lang) {
+    getAuditListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 alignment: 'center',
@@ -94,7 +94,12 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'inspBy',
                 caption: lang.COMPLETED_BY,
-
+                // cellTemplate: (container, options) => {
+                //     if(options.data.inspBy) {
+                //         container.append(`${options.data.inspBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCompletedBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -106,7 +111,12 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'assignedTo',
                 caption: lang.ASSIGNED_TO,
-
+                // cellTemplate: (container, options) => {
+                //     if(options.data.assignedTo) {
+                //         container.append(`${options.data.assignedTo} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -124,7 +134,12 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'toBeAudited',
                 caption: lang.TO_BE_AUDITED,
-
+                // cellTemplate: (container, options) => {
+                //     if(options.data.toBeAudited) {
+                //         container.append(`${options.data.toBeAudited} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownToBeAudited(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -148,7 +163,12 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'auditPerformedBy',
                 caption: lang.AUDIT_PERFORMED_BY,
-
+                // cellTemplate: (container, options) => {
+                //     if(options.data.auditPerformedBy) {
+                //         container.append(`${options.data.auditPerformedBy} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownAuditPerformedBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -179,7 +199,12 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'whoApproved',
                 caption: lang.APPROVED_BY,
-
+                // cellTemplate: (container, options) => {
+                //     if(options.data.whoApproved) {
+                //         container.append(`${options.data.whoApproved} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldowmApprovedBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
@@ -257,7 +282,12 @@ class AuditListService {
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang.REVISED_BY,
-
+                // cellTemplate: (container, options) => {
+                //     if(options.data.whoModified) {
+                //         container.append(`${options.data.whoModified} `);
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownRevisedBy(${options.rowIndex})"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',

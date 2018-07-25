@@ -142,7 +142,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                 </div>
@@ -282,6 +282,22 @@
     </div>
 </div>
 
+<!--Warn on leaving screen-->
+<div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].WARN_ON_NAVIGATION }}">
+                {{vm.warningMessage}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.changeState()" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Manage Row Modal -->
 <div class="modal" style="margin-top: 160px" id="ipInspectManageRows" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-sm" role="document">
@@ -324,3 +340,5 @@
 
 <!-- MemoText Find Form -->
 <tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>

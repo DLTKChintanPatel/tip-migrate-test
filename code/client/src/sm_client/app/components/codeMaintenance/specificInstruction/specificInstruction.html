@@ -1,0 +1,105 @@
+<!-- Header -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <h4>{{ vm.vari[0].SPECIFIC_INSTRUCTIONS}}</h4>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.rstatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable" ng-click="vm.deleteSpecificInstruction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="Audit Trail" ng-click="vm.auditTrail()"><i class="fa fa-history noMargin"></i></button>                      
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback">
+                <label>{{ vm.vari[0].OPERATION_CODE}}</label><span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
+                <input id="operationCodeField" type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].STEP_ORDER}}</label>
+            <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+            <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback" >
+                <label>{{ vm.vari[0].PART_NUMBER}}</label>
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].PART_REVISION}}</label>
+            <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T'">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback">
+                <label>{{ vm.vari[0].WORK_ORDER}}</label>
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="query" role="presentation" ui-sref-active="active" style="max-width:6em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.specificinstruction.specificinstructionquery"
+                aria-controls="" role="tab">
+                    {{vm.vari[0].QUERY}}
+                </a>
+        </li>
+        <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.specificinstruction.specificinstructionlist"
+                aria-controls="" role="tab">
+                    {{vm.vari[0].LIST}}
+                </a>
+        </li>
+        <li id="specificinstruction" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.codemaintenance.specificinstruction.specificinstructiondetails"
+                aria-controls="" role="tab">
+                    {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
+
+<!-- Part Number -->
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
+
+<!-- Operation Code -->
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+
+<!-- Work Order -->
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="specificInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

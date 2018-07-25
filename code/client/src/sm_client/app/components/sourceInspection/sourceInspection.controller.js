@@ -3,6 +3,7 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openSupplierFindForm } from '../common/supplierFindForm/supplierFindForm.controller';
 import { openPoNumberFindForm } from '../common/poNumberFindForm/poNumberFindForm.controller';
+import { openManufacturerFindForm } from '../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class SourceInspectionController extends ComponentController{
     constructor(name, dataService, sourceinspectiondomain, sourceinspectionservice, $state, $stateParams, $q, $scope, $timeout){
@@ -27,7 +28,6 @@ class SourceInspectionController extends ComponentController{
         if (this.domain.getSIAuth()) {
             this.siUserAuth = this.domain.getSIAuth();
         }
-        this.Gmanufacturer = [];
         this.defaultContacts = [];
         this.poNumber = null;
         this.poLineNumber = null;
@@ -141,16 +141,10 @@ class SourceInspectionController extends ComponentController{
                     } else {
                         this.editPartRev = false;
                     }
-                    if (data.gManufacturer.length > 0) {
-                        if (this.supplier && this.siConfigData.autofillManWSup == "T") {
-                            this.Gmanufacturer.push(this.supplier);
-                        } else {
-                            this.Gmanufacturer.push("");
-                        }
-                        for (var i = 0; i < data.gManufacturer.length; i++) {
-                            this.Gmanufacturer.push(data.gManufacturer[i].manufacturer);
-                        }
-                        this.siPomfgPartNumber = this.Gmanufacturer[0];
+                    if (this.supplier && this.siConfigData.autofillManWSup == "T") {
+                        this.siPomfgPartNumber = this.supplier;
+                    } else {
+                        this.siPomfgPartNumber = "";
                     }
                     if (this.siConfigData.appliesToSiMan == "F") {
                         this.disManDropDown = true;
@@ -166,6 +160,20 @@ class SourceInspectionController extends ComponentController{
     openNcSupplierFindForm() {
         angular.element('#supplierQuery').modal('show');
         openSupplierFindForm(this, this.supplier);
+    }
+
+    queryManufacturer() {
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        this.siPomfgPartNumber = this.singleValueFromArray(rows, 'manufacturer');
+        angular.element('#manufacturerQuery').modal('hide');
+    }
+
+    singleValueFromArray(array, field) {
+        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 
     getDefaultContacts() {
@@ -426,7 +434,6 @@ class SourceInspectionController extends ComponentController{
         this.InspQtyError = false;
         this.minusQty = false;
         this.zeroQty = false;
-        this.Gmanufacturer = [];
         this.invalidPO = false;
         this.invalidInput = false;
         this.manufactureReq = false;
@@ -552,6 +559,8 @@ class SourceInspectionController extends ComponentController{
     poNumberFindFormGridClickOK(selectedRow) {
         angular.element('#poNumberQuery').modal('hide');
         this.poNumber = selectedRow[0].poNumber;
+        this.poLineNumber = selectedRow[0].poLine;
+        this.releaseNum = selectedRow[0].releaseNum;
     }
 
     
@@ -760,6 +769,13 @@ class SourceInspectionController extends ComponentController{
         return params;
     }
 
+    drilldownAssignedTo() {
+        this.viewInfoDrilldown(this.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownRevisedBy() {
+        this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
 }
 
 export default SourceInspectionController;

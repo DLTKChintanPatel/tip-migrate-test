@@ -55,7 +55,7 @@ class AuditIdentificationService
         return this.dataService.auditInitiate(request).then(result => result.data);
     }
 
-    getProcessCodeListGridColumns(lang) {
+    getProcessCodeListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 alignment: 'center',
@@ -68,7 +68,13 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownProcessCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
@@ -86,7 +92,7 @@ class AuditIdentificationService
         return columns;
     }
 
-    getCommodityCodeListGridColumns(lang) {
+    getCommodityCodeListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 alignment: 'center',
@@ -99,7 +105,13 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownCommodityCodeRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
@@ -117,7 +129,7 @@ class AuditIdentificationService
         return columns;
     }
 
-    getPartGroupListGridColumns(lang) {
+    getPartGroupListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 alignment: 'center',
@@ -130,7 +142,13 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartGroupRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
@@ -148,7 +166,7 @@ class AuditIdentificationService
         return columns;
     }
 
-    getPartNumberListGridColumns(lang) {
+    getPartNumberListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 alignment: 'center',
@@ -161,7 +179,13 @@ class AuditIdentificationService
             }, {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                caption: lang.REVISED_BY,
+                cellTemplate: (container, options) => {
+                    if(options.data.whoModified) {
+                        container.append(`${options.data.whoModified} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPartNumberRevisedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             }, {
                 alignment: 'center',
                 dataField: 'dateModified',
@@ -178,6 +202,7 @@ class AuditIdentificationService
         ];
         return columns;
     }
+
     static factory (dataService) {
         return new AuditIdentificationService(dataService);
     }

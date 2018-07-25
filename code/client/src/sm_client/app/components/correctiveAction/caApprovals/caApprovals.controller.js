@@ -7,13 +7,15 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaApprovalsController extends CorrectiveActionController {
-    constructor ( caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
         super( 'caApprovals', dataService, correctiveactiondomain, caApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.caApprovalsService = caApprovalsService;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.caApprovalsGridContainer = 'caApprovalsGridContainer';
         this.domain.setProcessEnabled( false );
         this.setIsStatusViewOnly( true );
@@ -128,7 +130,7 @@ class CaApprovalsController extends CorrectiveActionController {
 
     getApprovalsGridConfig ( vari ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.caApprovalsService.getApprovalsGridColumns( vari[0] );
+        gridConfig.columns = this.caApprovalsService.getApprovalsGridColumns( vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -602,6 +604,16 @@ class CaApprovalsController extends CorrectiveActionController {
                 break;
         }
         return doLogout;
+    }
+
+    drilldownApprovedBy(index) {
+        let datagrid = getGridInstance(this.gridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            });
+        }
     }
 }
 

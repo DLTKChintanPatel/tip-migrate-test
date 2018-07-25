@@ -6,7 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class NcListController extends NonconformanceController {
-    constructor ( ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+    constructor ( ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain ) {
         super( 'ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $timeout, $location );
 
         this.location = $location;
@@ -23,6 +23,8 @@ class NcListController extends NonconformanceController {
         this.repaintGrid = false;
         this.clickTimer = null;
         this.lastRowCLickedId = null;
+        this.$scope = $scope;
+        this.$compile = $compile;
 
         // Need to handle loading of grid differently when we're in sfeNonconformance vs nonconformance.
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
@@ -130,6 +132,56 @@ class NcListController extends NonconformanceController {
         } );
     }
 
+    drilldownAssignedTo(index) {
+        let datagrid = getGridInstance(this.ncListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.ncWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            });
+        }
+    }
+
+    drilldownAuthor(index) {
+        let datagrid = getGridInstance(this.ncListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.ncInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            });
+        }
+    }
+
+    drilldownCheckedOutBy(index) {
+        let datagrid = getGridInstance(this.ncListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            });
+        }
+    }
+
+    drilldownCheckedInBy(index) {
+        let datagrid = getGridInstance(this.ncListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            });
+        }
+    }
+
+    drilldownReleasedBy(index) {
+        let datagrid = getGridInstance(this.ncListGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            });
+        }
+    }
+
     getCurrentModule ( current ) {
         // looking for root routing (nonconformance vs shopfloorexecution )
         //  ie. app.nonconformance.nclist to app.shopfloorexecution.sfenonconformance.sfenclist
@@ -139,7 +191,7 @@ class NcListController extends NonconformanceController {
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.ncListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ncListService.getListGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

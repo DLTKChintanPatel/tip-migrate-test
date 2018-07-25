@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row" ng-hide="!vm.domain.showIpInspectHeader">
     <h4 class="header-contents" style="margin: 0px;">
         <div class="hidden-xs" style="display: inline-block;">
             <span><i class="glyphicon glyphicon-remove-circle"></i></span>
@@ -32,7 +32,7 @@
 </div>
 
 <div>
-    <div class="Header-drawable-wrapper">
+    <div class="Header-drawable-wrapper" ng-hide="!vm.domain.showIpInspectHeader">
         <ul class="nav nav-tabs" role="tablist">
             <li id="ipTypes" role="presentation" ng-if="vm.userData.isWebAdmin" ui-sref-active="active">
                 <a id="iptype" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" ui-sref="app.ipinspect.iptypelist"

@@ -29,7 +29,6 @@
         evt.currentTarget.className += " active";
         // }
     }
-
 </script>
 
 <div>
@@ -49,11 +48,13 @@
         <div class="page-header-inner ng-scope">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
+                <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
+                    <span class="glyphicon glyphicon-info-sign" style="color: white;"/>
+                </a>
                 <a ui-sref="dashboard">
-                <img src="images/logo_mine.png" alt="logo" class="logo-default" />
-                <span class="logo-title"><b>TIP</b><i>WEB</i><sup>TM</sup> | {{vm.companyName}}</span>
-
-            </a>
+                    <img src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title"><b>TIP</b><i>WEB</i><sup>TM</sup> | {{vm.companyName}}</span>
+                </a>
             </div>
             <!-- END LOGO -->
             <!-- BEGIN HEADER SEARCH BOX -->
@@ -94,56 +95,56 @@
                             <i class="fa fa-angle-down"></i-->
                         </a>
                         <ul class="dropdown-menu dropdown-menu-default multi-level">
-                            <li>
-                                <a href="#" ng-click="vm.enableLanguage()"> Enable Language </a>
-                            </li>
-                            <li>
-                                <a href="#" ng-click="vm.changeLANG()"> Change Language </a>
-                            </li>
                             <!-- If none of the child menu is visible then there is no need to display list item-->
                             <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467 && !vm.userData.menuAccessMap.SRfrmSrSetup468 && !vm.userData.menuAccessMap.SFEfrmGOperation828}">
-                                <a tabindex="-1" href="#">Administration</a>
+                                <a tabindex="-1" href="#">{{vm.vari[0].ADMINISTRATION}}</a>
                                 <ul class="dropdown-menu">
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
-                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467  && !vm.userData.menuAccessMap.SFEfrmGOperation828}">
-                                        <a>Code Maintenance</a>
+                                    <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467  && !vm.userData.menuAccessMap.SFEfrmGOperation828 && !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
+                                        <a>{{vm.vari[0].CODE_MAINTENANCE}}</a>
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467}">
-                                                <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">Capability Code</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.capabilitycode')" href="#">{{vm.vari[0].CAPABILITY_CODE}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGOperation828}">
-                                                    <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">Operation Code</a>
+                                                <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">{{vm.vari[0].OPERATION_CODE}}</a>
+                                            </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SNfrmSnSpecInstruct218}" ng-disabled="!vm.userData.menuAccessMap.SNfrmSnSpecInstruct218 || vm.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N'">
+                                                <a ng-click="vm.setURL('app.codemaintenance.specificinstruction.specificinstructionquery')" href="#">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</a>
+                                            </li>
+                                            <li ng-class="{ 'ng-hide': !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
+                                                <a ng-click="vm.setURL('app.specificcriteria.specificcriteriaquery')" href="#">{{vm.vari[0].SPECIFIC_CRITERIA}}</a>
                                             </li>
                                             <li>
-                                                <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">Qualitative Indicator</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.qualitativeindicator')" href="#">{{vm.vari[0].QUALITATIVE_INDICATOR}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrStatus467}">
-                                                <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">Supplier Status</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.supplierstatus')" href="#">{{vm.vari[0].SM_SUPPLIER_STATUS}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrVendorType467}">
-                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">Supplier Type</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.suppliertype')" href="#">{{vm.vari[0].SM_SUPPLIER_TYPE}}</a>
                                             </li>
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmGApprClass467 }">
-                                                <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Survey Approval Class</a>
+                                                <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</a>
                                             </li>
                                         </ul>
                                     </li>
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
-                                        <a href="#">Set Up</a>
+                                        <a href="#">{{vm.vari[0].SET_UP}}</a>
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
-                                                <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup468 || vm.setURL('app.suppliercategory')">Supplier Category</a>
+                                                <a ng-click="!vm.userData.menuAccessMap.SRfrmSrSetup468 || vm.setURL('app.suppliercategory')">{{vm.vari[0].SUPPLIER_CATEGORY}}</a>
                                             </li>
                                             <li class="nav-item">
                                                 <a ui-sref="app.suppliermanagement.suppliercommadmin.letterlist">
-                                                <span class="title">Supplier Letter Type</span>
+                                                <span class="title">{{vm.vari[0].SUPPLIER_LETTER_TYPE}}</span>
                                             </a>
                                             </li>
                                         </ul>
                                     </li>
                                     <li class="pull-left">
-                                        <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">SN Paramters</a>
+                                        <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">{{vm.vari[0].SN_PARAMETERS}}</a>
                                     </li>
                                     <!-- If none of the child menu is visible then there is no need to display list item-->
                                     <!-- <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': vm.userData.restrictSupplier}">
@@ -165,24 +166,24 @@
                                                 <a ng-click="vm.setURL('app.codemaintenance.surveyapproval')" href="#">Supplier Approval Class</a>
                                             </li>
                                         </ul>
-                                    </li> -->
+                                    </li> 
                                     <!-- User Preference -->
                                     <li>
-                                        <a href="#" data-toggle="modal" ng-click="vm.userPreference()">Preference</a>
+                                        <a href="#" data-toggle="modal" ng-click="vm.userPreference()">{{vm.vari[0].USER_PREFERENCE}}</a>
                                     </li>
                                 </ul>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">Change Business Unit</a>
+                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
                             </li>
                             <li>
-                                <a href="#" data-toggle="modal" ng-click="vm.cleanData()">Change Password</a>
+                                <a href="#" data-toggle="modal" ng-click="vm.cleanData()">{{vm.vari[0].CHANGE_PASSWORD}}</a>
                             </li>
                             <li>
-                                <a href="#"  ng-click="vm.openAboutModal()">About</a>
+                                <a href="#"  ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
                             </li>
                             <li>
-                                <a href="#" ng-click="vm.logout()"> Log Out </a>
+                                <a href="#" ng-click="vm.logout()">{{vm.vari[0].LOGOUT}}</a>
                             </li>
                         </ul>
                     </li>
@@ -260,6 +261,13 @@
                             </li>
                         </ul> -->
                     </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ui-sref="app.masterdata">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
+                        </a>
+                    </li>
+					
                     <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.auditprocess.auditlist">
                             <i class="glyphicon glyphicon-edit"></i>
@@ -291,13 +299,13 @@
                             <span class="title">{{vm.vari[0].SM}}</span>
                         </a>
                     </li>
-                    <!-- <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.IPfrmIpInspect4}">
-                        <a ui-sref="app.ipinspect.ipinspectlist">
-                            <i class="fa fa-truck"></i>
-                            <span class="title">{{vm.vari[0].IP}}</span>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.IPfrmIpFirstReceipt121}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ui-sref="app.fai.faiquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].FAI_INSPECT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
+                    <!-- <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
                         <a ui-sref="app.suppliermanagement.bidcalculator">
                             <i class="glyphicon glyphicon-th"></i>
                             <span class="title">{{vm.vari[0].BID_CALCULATOR}}</span>
@@ -339,15 +347,38 @@
                             <span class="title">{{vm.vari[0].SHOP_FLOOR }}</span>
                             <span ng-if="vm.userCanViewPage('SFEfrmGSerialAssignments822')" class="arrow "></span>
                         </a>
-                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
-                            <li class="nav-item" >
+                        <ul class="sub-menu" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822') && !vm.userCanViewPage('SFEfrmSfeWorkInstructions822')}" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmGSerialAssignments822')}">
                                 <a ui-sref="app.shopfloorexecution.sfeserialassign">
                                         <i class="glyphicon glyphicon-check"></i>
                                     <span class="title">{{vm.vari[0].SERIALNUM_ASSIGNMENT}}</span>
                                 </a>
                             </li>
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmSfeWorkInstructions822')}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                                <a ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery">
+                                    <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].WORK_INSTRUCTION}}</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" ng-class="{'ng-hide': !vm.userCanViewPage('IPfrmIpCommCrit121') || vm.vari[0].ENVIRONMENT === 'PROD'}">
+                                <a ui-sref="app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriteriaquery">
+                                    <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].COMMON_CRITERIA}}</span>
+                                </a>
+                            </li>
+                            <li class="nav-item"  ng-class="{'ng-hide': !vm.userCanViewPage('SFEfrmIpFirstReceipt827')}" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                                <a ui-sref="app.fai.faiquery">
+                                    <i class="glyphicon glyphicon-check"></i>
+                                    <span class="title">{{vm.vari[0].FAI_INSPECT}}</span>
+                                </a>
+                            </li>
                         </ul>
-
+                    </li>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SNfrmSnSpecInstruct218}" ng-disabled="!vm.userData.menuAccessMap.SNfrmSnSpecInstruct218 || vm.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N'">
+                        <a ui-sref="app.codemaintenance.specificinstruction.specificinstructionquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</span>
+                        </a>
                     </li>
                     <li class="nav-item">
                         <a ui-sref="app.documentviewer.documentviewerquery">
@@ -355,11 +386,19 @@
                             <span class="title">{{vm.vari[0].DOCUMENT_VIEWER}}</span>
                         </a>
                     </li>
-					
-					<li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
-                        <a ui-sref="app.deviceapproval">
+
+                    <!-- <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ui-sref="app.deviceapprovals">
+                        <a ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DEVICE_APPROVAL}}</span>
+                        </a>
+                    </li> -->
+                    <!--IPfrmIpOperationToCrit121 operation common to relation-->
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && !(this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType == 'N')"> 
+                        <a ui-sref="app.operationtocommonrelation.operationtocommonquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].OPERATION_COMMON_RELATION}}</span>
                         </a>
                     </li>
 
@@ -392,345 +431,48 @@
 
 
 <!--Modals-->
-<!--Change Language Modal-->
-<div class="modal fade" id="selectLang" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;width:325px;">
-        <div class="modal-content ">
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <h2>
-                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px">{{vm.vari[0].CHANGE_LANGUAGE}}</div>
-                                </h2>
-                                <div class="changePWDModal" style="height:100px; overflow:hidden">
-                                    <select ng-model="vm.selectedLang" class="form-control" ng-options="lang for lang in vm.languages" style="width:290px; margin-top:20px;"></select>
-                                </div>
-                                <div style="margin-top:10px">
-                                    <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.submitLANG()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
-                                    <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelLANG()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-<!--Enable global language Modal-->
-<div class="modal fade" id="enableLanguage" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;width:600px;">
-        <div class="modal-content ">
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <h2>
-                                    <div ng-attr-title="{{vm.vari[0].CHANGE_LANGUAGE}}" class="fixed-length" style="width:500px; font-size:20px;">{{vm.vari[0].CHANGE_LANGUAGE}}</div>
-                                </h2>
-                                <div ng-dropdown-multiselect="" selected-model="vm.selectedLanguages" options="vm.allLanguages" checkboxes="true" extra-settings="vm.dropdownSettings"
-                                    style="width:300px; margin-top:20px"></div>
-                                <!--<pre>Selected Model: {{vm.selectedLanguages}} | json</pre>-->
-
-                                <div style="margin-top:20px">
-                                    <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.saveEnabledLanguages()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
-                                    <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelEnabledLanguages()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-<!--Change BU Modal-->
-
-<div class="modal fade" id="selectBU" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
-        <div class="modal-content" style="height:475px">
-            <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}</div>
-                </h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <!-- <div id="standardRemarkGridContainer" dx-data-grid="vm.standardRemarkGridConfiguration"></div> -->
-                                <!--Injecting Grid Directive-->
-                                <div style="text-align:left;display:inline-block;margin-left:2%">
-                                    <button id="defaultBUBtn" class="btn btn-md btn-default" type="button" disabled ng-click="vm.setDefaultBU()" ng-attr-title="{{vm.vari[0].SET_DEFAULT}}"><div class="fixed-length" style="width: 80px;">{{vm.vari[0].SET_DEFAULT}}</div></button>
-                                </div>
-                                <div style="display:inline-block;margin-left:65%;">
-                                    <button class="btn btn-md btn-default" type="button" data-dismiss="modal" ng-click="vm.cancelBUModal()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].CANCEL}}</div></button>
-                                    <button id="submitBU" class="btn btn-md btn-default" type="button" disabled ng-click="vm.newBUSubmit()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 50px;">{{vm.vari[0].SUBMIT}}</div></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-inline" id="staticDataHeader">
-                    <div class="row" style="margin: 20px auto 10px;">
-                        <div class='col-sm-12'>
-                            <div id="gridContainerBU" style="height:220px">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Change password Modal -->
-<div class="modal fade" id="changePassword" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 165px;">
-        <div class="modal-content" style="height:300px;width:400px;">
-            <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].CHANGE_PASSWORD}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].CHANGE_PASSWORD}}</div>
-                </h5>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div class="col-sm-5" align="right"><label for="loginId">{{vm.vari[0].USERNAME}}</label></div>
-                        <div class="col-sm-7"><input type="text" id="loginId" ng-model="vm.loginId" readonly /></div>
-                        <div class="col-sm-5" align="right"><label for="passWord">{{vm.vari[0].OLD_PASSWORD}}</label></div>
-                        <div class="col-sm-7"><input type="password" id="passWord" ng-model="vm.password" /></div>
-                        <div class="col-sm-5" align="right"><label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label></div>
-                        <div class="col-sm-7"><input type="password" id="newPassword" ng-model="vm.newpassword" /></div>
-                        <div class="col-sm-5" align="right"><label for="confirmPassword">{{vm.vari[0].CONFIRM_PASSWORD}}</label></div>
-                        <div class="col-sm-7"><input type="password" id="confirmPassword" ng-model="vm.confirmpassword" /></div>
-
-                    </div>
-                    <div style="margin-top:10px" align="center">
-                        <button class="btn btn-primary changePWDModal" type="button" ng-click="vm.changePSW()" ng-attr-title="{{vm.vari[0].SUBMIT}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].SUBMIT}} </div></button>
-                        <button class="btn btn-default changePWDModal" type="button" ng-click="vm.cancelPSW()" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}} </div></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Session timeout / logout message and redirect to home.html -->
-<div class="modal fade" id="loggedoutMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}">
-                {{vm.vari[0].LOGIN_EXPIRED_RELOGIN}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="Ok" ng-click="vm.goHome()">
-                <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
-            </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!--About Modal-->
-<div class="modal fade" id="aboutTipQA" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document" style="margin-top: 80px !important;">
-        <div class="modal-content ">
-            <div class="modal-header">
-                <span> About TIPQA&trade;</span>
-                <div class="pull-right">
-                    <button type="button" class="btn btn-default" ng-click="vm.getUserGuide()">User Guide</button>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <img src="images/default.png" alt="" style="width:100%">
-                    </div>
-                </div>
-                <div class="row"  style="margin-top: 20px">
-                    <div class="text-center">
-                        <span> <b>Software</b></span>
-                        <span><b>Version {{ vm.tipQaVersion }}</b></span>
-                    </div>
-                    <div class="col-sm-12 "  style="margin-top: 20px">
-                        <p>Copyright&copy; 2018 TIP Technologies, Inc. All rights reserved.
-                            Unpublished -- rights reserved under the copyrights laws of the United States.
-                            TIPQA, a trademark of TIP Technologies, Inc.
-                        </p>
-                        <p>
-                            <b>Notice to Government Users:</b> This is a restricted computer software as defined in 48 C.F.R. 52.227-19.
-                                As provided in 48 C.F.R. 227.7202-3, the rights of the Department of Defence regarding its use, reproduction
-                                and disclosure are as set forth in the Software License agreement between its contractor and TIP.
-
-                                This software is subjected to the terms and conditions of the Software License agreement between TIP Technologies, Inc.,
-                                or its agents, and the License to which this Software is Licensed. It is Confidential and proprietary information of TIP Technologies, Inc.
-                                which is legally privileged. This information is not to be distributed, in any manner, to any other party without the prior express
-                                written consent of TIP technologies, Inc.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- New default BU Success Modal  -->
-<div class="modal fade" id="successDefaultBU" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="margin-top: 165px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;">
-                {{vm.vari[0].DEFAULT_BU_CHANGED}}  {{ vm.dataService.getUser().getUserData().defaultBU }}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" >
-                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Password Change Success -->
-<div class="modal fade" id="successUpdate" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="margin-top: 165px;" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;">
-                {{vm.vari[0].PW_CHANGE_SUCCESS}}
-                <br/>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" >
-                    <div class="fixed-length" style="width:30px;">{{vm.vari[0].OK}}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!--User Preference Modal-->
-<div class="modal" id="userPref" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top:165px;">
-        <div class="modal-content" style="width:350px;">
-            <div class="modal-header text-center">
-                <h5 class="modal-title " ng-attr-title="{{vm.vari[0].USER_PREFERENCE}}">
-                    <div class="fixed-length" style="width: 270px;">{{vm.vari[0].USER_PREFERENCE}}</div>
-                </h5>
-            </div>
-            <div class="modal-body" style="white-space:pre-line;">
-                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ShowDashboard" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].SHOW_DASHBOARD}}</span></div></div>
-                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.ClockOffCompletingSFEOP" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].CLOCK_OFF_SFE_COMPLETE}}</span></div></div>
-                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].ENABLE_DEFAULT_OPERATION_CODE_FOR_NEW_TC}}</span></div></div>
-                <div class="row"><div class="col-sm-12"><input type="checkbox" ng-model="vm.promptWhenSNAssignTCCreateIsInited" ng-disabled="!vm.enableDefaultOperationCodeForNewTC" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.vari[0].PROMPT_WHEN_SN_ASSIGN_TC_CREATE_IS_INITED}}</span></div></div>
-                <div class="row"><div class="col-sm-12"><label>{{vm.vari[0].OPERATION_CODE}}</label></div></div>
-                <div class="row" style="margin-top: -65px;">
-                    <div class="col-sm-6" style="height: 30px;">
-                        <input type="text" id="defaultOperationCode" style="width: 100%;" ng-model="vm.defaultOperationCode"/>
-                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 15px" ng-click="vm.openOperationFind()"></span>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.saveUserPreference()">{{vm.vari[0].SAVE}}</button>
-                <button type="button" class="btn" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!--warning model -->
-<div class="modal" id="buChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].CHANGING_BU_FAILED}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- pw fail -->
-<div class="modal" id="pwChangeFailed" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].PW_CHANGE_FAILED}}<br/>
-                {{vm.error}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General warning modal -->
-<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- General warning model -->
-<div class="modal" id="appWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- Clock warning model -->
-<div class="modal" id="warnClock" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.warnClock}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" ng-click="vm.clockOffYes()" ng-attr-title="{{vm.vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES }}</div></button>
-                <button type="button" class="btn btn-primary" ng-click="vm.clockOffNo()" ng-attr-title="{{vm.vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!--License verification message-->
-<div class="modal fade" id="licenseVerificationMessage" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- Business Unit Info Modal-->
+<!-- Zoom Memo modal : from tipqaUI.html -->
+<div class="modal" id="businessUnitInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-body" id="body" ng-attr-title="{{vm.vari[0].THIS_IS_A_VERIFICATION_MESSAGE}}">
-                This is a verification message
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="slimAttachmentBar col-md-12 col-sm-12">
+                        <span>
+                            <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_INFO}}">{{vm.vari[0].BUSINESS_UNIT_INFO}}</label>
+                        </span>
+                        <textarea class="form-control form-control-static" rows="8" ng-model="vm.buHomeScreenComment" ng-disabled="true"></textarea>
+                        <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
+<!--Change language Modal-->
+<div ng-include src="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
+<!--Enable language Modal-->
+<div ng-include src="'./app/common/html/admin/userpref/enableLanguage.html'"></div>
+<!--Change BU, New default BU Success, BU change faile Modal -->
+<div ng-include src="'./app/common/html/admin/businessUnit.html'"></div>
+<!-- Change password, Password Change Success, pw change failed Modal -->
+<div ng-include src="'./app/common/html/admin/passwordMgmt.html'"></div>
+<!-- Session timeout / logout message and redirect to home.html -->
+<div ng-include src="'./app/common/html/admin/sessionTimeoutAndLogout.html'"></div>
+<!--About Modal-->
+<div ng-include src="'./app/common/html/admin/about.html'"></div>
+<!--User Preference Modal-->
+<div ng-include src="'./app/common/html/admin/userpref/userPreference.html'"></div>
+<!-- General warning modal -->
+<div ng-include src="'./app/common/html/global/warningMessage.html'"></div>
+<!-- License verification message modal -->
+<div ng-include src="'./app/common/html/global/licenseVerification.html'"></div>
+<!-- Clock warning modal -->
+<div ng-include src="'./app/common/html/sfe/clockONOFFhandler.html'"></div>
 
 <!--Operation find form-->
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>

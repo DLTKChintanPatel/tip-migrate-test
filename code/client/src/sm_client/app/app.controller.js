@@ -72,7 +72,17 @@ class AppController extends ComponentController {
         this.headerBusinessUnitImage;
         this.userObj={};
         this.allowDashboardConfig = false;
-
+        this.buHomeScreenAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "AC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         this.waitForUserData = () =>{
             if(typeof(this.dataService.getUser()) == 'object'){
                 //variable exists, do what you want
@@ -83,9 +93,13 @@ class AppController extends ComponentController {
                 if (!this.vari) {
                     this.initLanguage($timeout);
                 }
-
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
                 this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
+                this.buHomeScreenAttachSettings.canInsertAttachment = ( this.userData.businessUnitObj.attachmentInsert == "T" );
+                this.buHomeScreenAttachSettings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
+                this.buHomeScreenAttachSettings.allowProprietary = ( this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T" );
+                this.buHomeScreenAttachSettings.canShowProprietary = ( this.userData.businessUnitObj.proprietaryAttachments == "T" );
+                this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
                 $scope.$apply();
             } else {
                 //If userData does not returned from the server try again
@@ -112,7 +126,7 @@ class AppController extends ComponentController {
             "displayProp":      'language',
             "idProp":           'langLocale'
         };
-
+        
         this.normalizeSQMDashboardQueries = (sqmdashboardQueries) => {
             var dashboardQueries = [];
             try {
@@ -445,7 +459,7 @@ class AppController extends ComponentController {
             this.dataService.getUserPref(params).then(result =>{
                 if(result.data.message){
                     this.warningMessage = result.data.message;
-                    angular.element('#appWarningMess').modal('show');
+                    angular.element('#warningMess').modal('show');
                 }else if(result.data.ldata){
                     let userPrefdata = JSON.parse(result.data.ldata);
                     this.ShowDashboard = userPrefdata.ShowDashboard;
@@ -483,7 +497,7 @@ class AppController extends ComponentController {
             this.dataService.saveUserPref(params).then(result =>{
                 if(result.message){
                     this.warningMessage = result.message;
-                    angular.element('#appWarningMess').modal('show');
+                    angular.element('#warningMess').modal('show');
                 }
             });
         };
@@ -743,7 +757,7 @@ class AppController extends ComponentController {
                     $log.info('getClockState: ', data);
                     if(data.data.message){
                         self.warningMessage = data.data.message;
-                        angular.element('#appWarningMess').modal('show');
+                        angular.element('#warningMess').modal('show');
                     } else {
                         self.clock = data.data.clock;
                         if ( self.clock ) {
@@ -876,7 +890,7 @@ class AppController extends ComponentController {
         this.dataService.saveClockOnClockOffData(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element( "#appWarningMess" ).modal( "show" );
+                angular.element( "#warningMess" ).modal( "show" );
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
                 console.log("app.controller logout invoked");
@@ -899,6 +913,27 @@ class AppController extends ComponentController {
     userCanViewPage ( menuItem ) {
         // $log.info( "userCanViewPage: ", menuItem );
         return ( !this.objectIsEmpty( this.userData.menuAccessMap[menuItem] ) && this.userData.menuAccessMap[menuItem].menuItem != 'N' );
+    }
+
+    showBusinessUnitInfo() {
+        
+        this.buHomeScreenComment = "";
+        this.buHomeScreenAttachSettings.attachmentGrp = this.userData.businessUnitObj.attachGrpComments;
+        let memoTextReqDto = {
+            "moduleType": "AC",
+            "rStatus": "A",
+            "mtsn": this.userData.businessUnitObj.homescreenCommentsMtsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            this.dataService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data.data && data.data.text !== null && data.data.text !== "") {
+                        this.buHomeScreenComment = data.data.text;
+                    }
+                });
+        }
+        angular.element( '#businessUnitInfo' ).modal( 'show' );
     }
 }
 

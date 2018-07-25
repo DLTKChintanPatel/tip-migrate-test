@@ -1,0 +1,126 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.routeCode">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.description">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.routingNumber">
+                        </div>
+                        <div class="col-md-6" style="padding-top: 20px">
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}">{{vm.vari[0].ROUTE_REVISION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.routeRev">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.mrpRevision">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.alternate">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ORGANIZATION}}">{{vm.vari[0].HOST_ORGANIZATION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.hostOrganization">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ORIGINAL_ROUTE_CODE}}">{{vm.vari[0].ORIGINAL_ROUTE_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.orgRouteCode">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.ncNumber">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.dateRevised">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.revisedBy">
+                        </div>
+                    </div>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('primary')" ng-model="vm.queryRouteType.primary" ></div><label> {{vm.vari[0].PRIMARY}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('standard')" ng-model="vm.queryRouteType.standard" ></div><label> {{vm.vari[0].STANDARD}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('rework')" ng-model="vm.queryRouteType.rework" ></div><label> {{vm.vari[0].REWORK}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-change="vm.queryRouteTypeChange('other')" ng-model="vm.queryRouteType.other" ></div><label> {{vm.vari[0].OTHER}}</label>
+                        </div>
+                    </div>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}">{{vm.vari[0].OPERATION_STEP_RELATION}}</label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.operationCode">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.workCenter">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_CODE}}">{{vm.vari[0].DEPARTMENT_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.departmentCode">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.processCode">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.toolNumber">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.skillLevel">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <div dx-check-box='{value: undefined}' ng-model="vm.active" ></div><label> {{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearRouting()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryRouting()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

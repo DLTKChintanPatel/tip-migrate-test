@@ -23,7 +23,7 @@
     <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}} : &nbsp;</div>
     <div class="blue-text" style="max-width: 8em; display: inline-block;" ng-attr-title="{{vm.whoResp}}">{{vm.whoResp}}</div>
     <div class="hidden-xs" style="display: inline-block;">
-        <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.whoResp, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-question-sign"></i></a>
+        <a class="open-assignTo" ng-click="vm.drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
     </div>
     <div class="hidden-xs" style="display: inline-block;">
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
@@ -45,7 +45,7 @@
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
         <p>{{vm.vari[0].SEQENCE}} <span class="blue-text">{{vm.receiverNum}}</span></p>
         <p>{{vm.vari[0].STATUS}} <span class="blue-text">{{vm.inspStatus}}</span></p>
-        <p>{{vm.vari[0].REVISED_BY}} <span class="blue-text">{{vm.whoModified}}</span></p>
+        <p>{{vm.vari[0].REVISED_BY}} <span class="blue-text">{{vm.whoModified}}</span><a class="open-assignTo" ng-click="vm.drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a></p>
         <p>{{vm.vari[0].INSPECTION_QTY}} <span class="blue-text">{{vm.lotQty}}</span></p>
     </div>
 </div>
@@ -96,7 +96,7 @@
                                     <!-- <input type="text"  ng-value="vm.userData.restrictSupplier" class="form-control" disabled> -->
                                     <div class="col-sm-8 has-feedback" ng-if="vm.internalUser">
                                         <input type="text" ng-model="vm.supplier" class="form-control" ng-disabled="vm.disableSupplierField" ng-change="vm.updateSiteCode()" />
-                                        <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                                        <span ng-click="vm.openNcSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                                         <br/>
                                     </div>
                                     <div ng-show="vm.invalidSupplier" class="alert alert-danger">
@@ -129,7 +129,7 @@
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" ng-model="vm.poNumber" ng-blur="vm.populateFields()" class="form-control uppercase">
-                                        <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-search"></span>
+                                        <span ng-click="vm.insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
                                         <br/>
                                     </div>
                                 </div>
@@ -207,7 +207,7 @@
                                         <label>{{vm.vari[0].MANUFACTURER}}</label>
                                     </div>
                                     <div class="col-sm-8">
-                                        <select type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-options="temp for temp in vm.Gmanufacturer" ng-disabled="vm.disManDropDown"></select>
+                                        <input type="text" class="form-control" ng-model="vm.siPomfgPartNumber" ng-disabled="vm.disManDropDown"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
                                         <div ng-show="vm.manufactureReq" class="alert alert-danger">
                                             <strong>{{vm.vari[0].MANUFACTURER_REQ}}.</strong>
                                         </div>
@@ -230,7 +230,7 @@
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" ng-model="vm.internalContact" class="form-control" maxlength="8">
-                                        <span class="form-control-feedback glyphicon glyphicon-search" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.internalContact, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                        <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.internalContact, vm.vari[0].ASSIGNED_TO, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                                     </div>
                                 </div>
                                 <div class="col-sm-12" ng-if="vm.invalidContacts">
@@ -268,7 +268,7 @@
                         <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
                     </div>
                     <div class="hidden-xs" style="display: inline-block;">
-                        <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.newWhoResp, vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-question-sign"></i></a>
+                        <a class="open-assignTo" ng-click="vm.viewInfoDrilldown(vm.newWhoResp, vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></a>
                     </div>
                 </div>
                 <div>
@@ -317,6 +317,9 @@
     
     <!-- PO Number Find Form -->
     <tipponumberfindform lang='vm.vari[0]' pagescope='vm'></tipponumberfindform>
+
+    <!-- Manufacturer find form -->
+    <tipmanufacturerfindform lang='vm.vari[0]' pagescope='vm'></tipmanufacturerfindform>
 
 <!-- Audit trail grid model -->
 <div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
