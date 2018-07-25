@@ -2608,6 +2608,11 @@ class DataService {
         return this.doPut( 'dm/dmType', params );
     }
 
+    
+    getDmTypeList ( params ) {
+        return this.doPut( 'dm/dmTypeList', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
