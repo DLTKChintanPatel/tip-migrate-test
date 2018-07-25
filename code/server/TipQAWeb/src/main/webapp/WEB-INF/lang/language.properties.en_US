@@ -2731,8 +2731,16 @@ COMPLETE_PARTIAL = Complete Partial
 BUSINESS_UNIT_INFO = Business Unit Information
 FILE_NAME = File Name
 LOCATION = Location
+WARNING = Warning
+IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED = Is this attachment considered "Proprietary" or "Export Restricted"?
+ERROR = Error
 DUPLICATE_CRITERIA_EXISTS: A duplicate Common Criteria Relation already exists in the database. Please re-enter
 DUPLICATE_SPECIFIC_INSTRUCTION = A duplicate active or inactive Specific Instruction record with a matching header already exists in the database.
 SPECIFIC_INSTRUCTIONS_HISTORY = Specific Instructions History
 NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS = You are not authorized to access Specific Instructions Code maintenance.
 CLASSCODE_REQUIRED_1916 = Please enter a Classification Code, required for Sample Method 1916
+PICK_LIST = Pick List
+WO_BOM = Work Order BOM
+CURR_ROUTING_HEADER_REV = Current Routing Header Revision
+AUDIT_TRAIL_ROUTING_HEADER_REV = Audit Trail Routing Header Revision
+STEP_ORDER_NOTES = Step Order Notes

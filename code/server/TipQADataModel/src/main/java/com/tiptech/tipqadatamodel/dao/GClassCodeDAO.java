@@ -1,3 +1,4 @@
+// LINT_TAG F683B77C0E3427991ABBF9A9B9D9A5E070C86F8EFE5489E4094DCDB58C52B511
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClassCode;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;

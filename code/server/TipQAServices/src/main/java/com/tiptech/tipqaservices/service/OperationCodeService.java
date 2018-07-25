@@ -1,9 +1,9 @@
+// LINT_TAG A113514466D21D8DE94604010FAE362E024F9A653D7912F17CB98412FC5DC116
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -35,7 +35,6 @@ import com.tiptech.tipqaservices.dto.SaveOperationCodeResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Date;
 import static java.util.Objects.isNull;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
@@ -396,7 +395,7 @@ public class OperationCodeService {
                 return response;
             }
         }
-        boolean isSuccess = criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
+        criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
         
         return response;
     }

@@ -1,3 +1,4 @@
+// LINT_TAG 351E72C34E49801CEDAF45AC4F809D00D304286EEEF27E3DD2D9DDD6279CE25F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +87,7 @@ import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
@@ -120,7 +121,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
-import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -370,11 +370,11 @@ public class ShopFloorService {
                 specificInstructionToSave.setSpecInstMtsn(memoService.saveMemo("SN", specificInstructionToSave.getBusinessUnit(), request.getSpecificInstructionCommentText(), 0L));
             }
             
-            specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
-            specificInstructionToSave.setWhoModified(userInfo.getLoginId());
-            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
-            response.setSnSpecificInstruction(specificInstructionToSave);
-        }
+                    specificInstructionToSave.setDateModified(dateUtils.getCurrentDBDate());
+                    specificInstructionToSave.setWhoModified(userInfo.getLoginId());
+                    shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true);
+                    response.setSnSpecificInstruction(specificInstructionToSave);
+                }
         
         return response;
     }
@@ -751,17 +751,9 @@ public class ShopFloorService {
             SnSetup snSetup = snProcDAO.getSnSetup( request.getBusinessUnit() );
             GOperation gOperation = operationDAO.getOperation(snSetup.getDfltReAsgnOpcde(), buList);
             String opCode = "NOOP FOUND";
-            long opRev = 1L;
-            String opCtrlIns = "F";
-            String opCtrlMfg = "F";
-            String opCtrlOsp = "F";
 
             if (!isNull(gOperation)) {
                 opCode = gOperation.getOperationCode();
-                opRev = gOperation.getRevision();
-                opCtrlIns = gOperation.getOpControlInspection();
-                opCtrlMfg = gOperation.getOpControlManufacturing();
-                opCtrlOsp = gOperation.getOpControlOsp();
             }
             
             List<GSerialAssign> gsaList = new ArrayList<>();
@@ -771,9 +763,8 @@ public class ShopFloorService {
                 partRevision = serialAssignment.getPartRevision();
                 GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit() );
                 if (!isNull(gSerialAssign)) {
-                    if ( "T".equals( updateUid ) ) {
-                        if ( !partNumber.equals( gSerialAssign.getPartNumber() ) ) {
-                            if ( org.apache.commons.lang.StringUtils.isNotEmpty( gSerialAssign.getRawUid() ) ) {
+                    if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
+                            && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
                                 UidDTO uDto = new UidDTO();
                                 uDto.setStoredUid( gSerialAssign.getStoredUid() );
                                 uDto.setRawUid( gSerialAssign.getRawUid() );
@@ -784,8 +775,6 @@ public class ShopFloorService {
                                 gSerialAssign.setRawUid( resDto.getRawUid() );
                                 gSerialAssign.setConcatenatedUid( resDto.getConcatenatedUid() );
                             }
-                        }
-                    }
                     gSerialAssign.setPartNumber(partNumber);
                     gSerialAssign.setWorkOrder(request.getWorkOrder());
                     gSerialAssign.setLastOperation(opCode);
@@ -1033,6 +1022,7 @@ public class ShopFloorService {
         memoReq.setrStatus( "A" );
         memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
         response.setText( memoService.getMemoText( memoReq, req.getBusinessUnit() ).getText() );
+        response.setAttachmentGrp(operationSteps.getStepOrderAttachmentGrp());
 
         return response;
     }
@@ -1065,7 +1055,7 @@ public class ShopFloorService {
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
         for(String serialNumber: request.getSerialNumbers()){
-            SnTransHist  snTransHistRecord = new SnTransHist();
+//            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
 //            saveSnTransHistRecordForWo(snTransHistRecord, request, serialNumber);
             SnTransCurr snTransCurrRecord = null;
@@ -1273,7 +1263,7 @@ public class ShopFloorService {
 
     public SFEToolUsageResponseDTO getSFEToolUsage(SFEToolUsageRequestDTO request) throws Exception{
         if (isNull(request)){
-            throw new IllegalArgumentException(DebugUtility.objToString(request, SFEToolUsageRequestDTO.class));
+            throw new IllegalArgumentException(objToString(request, SFEToolUsageRequestDTO.class));
         }
         SFEToolUsageResponseDTO response = new SFEToolUsageResponseDTO();
         response.setSfeToolUsage(sfeToolUsageDAO.getSFEToolUsage(request));
@@ -1670,6 +1660,14 @@ public class ShopFloorService {
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList);
        response.setSpecInstructionList(instructionList);
+       return response;
+   }
+    
+   public SuccessDTO deletespecificinstructiondata(DeleteSpecificInstructionRequestDTO req){
+       SuccessDTO response = new SuccessDTO();
+       SnSpecInstructions instructions = req.getSpecInstructions();
+       instructions.setRStatus("I");
+       shopFloorDAO.saveOrUpdateSpecificInstruction(instructions, false);
        return response;
    }
 }
