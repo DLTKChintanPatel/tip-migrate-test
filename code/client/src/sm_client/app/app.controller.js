@@ -21,7 +21,9 @@ class AppController extends ComponentController {
             console.log("set_url=",path);
             this.$state.go(path);  //'app.woList'
         };
-
+        
+        this.megaMenuItem = {};
+        
         this.tipQaVersion = "";
         this.$scope = $scope;
         this.userService = userService;
@@ -935,6 +937,397 @@ class AppController extends ComponentController {
         }
         angular.element( '#businessUnitInfo' ).modal( 'show' );
     }
+
+    megaMenu(menuName) {
+
+            switch (menuName) {
+                    case 'MASTER_DATA':{
+                       this.megaMenuItem = this.getMasterDataManagement(this.vari[0]);
+                       $log.info( "getMasterDataManagement: ",  this.megaMenuItem);
+                        break;
+                    }
+                    case 'AM':{
+                       this.megaMenuItem = this.getAuditManagement(this.vari[0],this.userData,this.enums);
+                       $log.info( "getAuditManagement: ", this.megaMenuItem);
+                        break;
+                    }
+                    case 'CA':{
+                       this.megaMenuItem = this.getCorrectiveAction(this.vari[0],this.userData,this.enums);
+                       $log.info( "getCorrectiveAction: ", this.megaMenuItem);
+                        break;
+                    }
+                    case 'NC':{
+                       this.megaMenuItem = this.getNonconformance(this.vari[0],this.userData,this.enums);
+                       $log.info( "getNonconformance: ", this.megaMenuItem);
+                        break;
+                    }
+                    case 'SM':{
+                       this.megaMenuItem = this.getSupplierManagement(this.vari[0],this.userData,this.enums);
+                       $log.info( "getSupplierManagement: ", this.megaMenuItem);
+                        break;
+                    }
+                    case 'AC':{
+                       this.megaMenuItem = this.getAccessControl(this.vari[0]);
+                        break;
+                    }
+                    default:
+                       this.megaMenuName = {};
+        }
+            angular.element( '#megaMenu' ).modal( 'show' );
+}
+
+
+
+ getSupplierManagement( lang,userData, enums  ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Supplier Management",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = (!userData.menuAccessMap.SRfrmSRBidCalc3);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.BID_CALCULATOR,
+              "url": "app.suppliermanagement.bidcalculator"
+              },
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = (!userData.menuAccessMap.SRfrmSRMonthlyLetter35);
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": lang.LETTER_DISTRIBUTION,
+              "url": "app.suppliermanagement.letterdistribution"
+              },
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = ((!userData.menuAccessMap.PSfrmCalcRating3 && userData.restrictSupplier) || (!userData.menuAccessMap.SRfrmCalcRating3));
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": lang.PROCESS_MONTHLY_RESULTS,
+              "url": "app.processmonthlyresults.receivingdelivery"
+              },
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = (!userData.menuAccessMap.SRfrmSupplier3);
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": lang.SM,
+              "url": "app.suppliermaster.supplierquery"
+              },
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = (!userData.menuAccessMap.SRfrmSrSupplierRecovery3);
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": lang.SM_SUPPLIER_RECOVERY,
+              "url": "app.suppliermanagement.supplierrecovery"
+              },
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = (!userData.menuAccessMap.SRfrmViewMonthly3);
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": lang.VIEW_MONTHLY_RESULTS,
+              "url": "app.suppliermanagement.viewmonthlyresults.suppliergridview"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration",
+      "ul": [
+          {
+          "name": "Code Maintenance",
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Capability Code",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Qualitative Indicator",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Supplier Type",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Supplier Status",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Survey Approval Class",
+              "url": "#"
+              }
+              
+            ]
+          },
+          {
+          "name": "General"
+          }
+        ]
+      },      
+      { 
+      "menuName": "Setup","ul": [
+          {
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Supplier Category",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Supplier Letter Type",
+              "url": "#"
+              }
+              
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+
+ getNonconformance( lang,userData, enums  ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Nonconformance",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = ((!userData.menuAccessMap.PSfrmCaProcess1 && userData.restrictSupplier) || (!userData.menuAccessMap.CAfrmCaProcess1 && (userData.isWebAdmin ||  !userData.restrictSupplier)));
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": "Nonconformance",
+              "url": "app.nonconformance.nclist"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+ getCorrectiveAction( lang,userData, enums  ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Corrective Action",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = ((!userData.menuAccessMap.PSfrmCaProcess1 && userData.restrictSupplier) || (!userData.menuAccessMap.CAfrmCaProcess1 && (userData.isWebAdmin ||  !userData.restrictSupplier)));
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": "Corrective Action",
+              "url": "app.correctiveaction.calist"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+ getAccessControl( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Access Control",
+    "menuItem": [
+      {
+      "menuName": "Process"
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+ getAuditManagement( lang,userData, enums  ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Audit Management",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": function ( userData ) {
+                let ngHideValue = ((!userData.menuAccessMap.PSfrmAMAudit384 && userData.restrictSupplier) || (!userData.menuAccessMap.AMfrmAMAudit384 && (userData.isWebAdmin ||  !userData.restrictSupplier)));
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (userData.moduleId != enums.MODULE_NAME.SFE);
+            },
+              "name": "Audit Management",
+              "url": "app.auditprocess.auditlist"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+ getMasterDataManagement( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Master Data Management",
+    "menuItem": [
+      {
+        "menuName": lang.CODE_MAINTENANCE,
+        "ul": [
+          {
+            "li": [
+              {
+            "isHide": false,
+            "ifCondation": true,
+            "name": lang.OPERATION_CODE,
+            "url": "app.shopfloorexecution"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": lang.CODE_MAINTENANCE
+      },
+      { 
+        "menuName": "Master Data",
+        "ul": [
+          {
+            "li": [
+              {
+          "isHide": false,
+          "ifCondation": true,
+          "name": "Routing",
+          "url": "app.shopfloorexecution"
+              },
+              
+              {
+          "isHide": false,
+          "ifCondation": true,
+          "name": "Work Order",
+          "url": "app.shopfloorexecution"
+              }
+            ]
+          }
+        ]
+      },      
+      { 
+      "menuName": "TBD" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
 }
 
 export default AppController;
