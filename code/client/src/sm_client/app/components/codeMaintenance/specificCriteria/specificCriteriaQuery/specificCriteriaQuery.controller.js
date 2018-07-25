@@ -75,6 +75,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
 
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
+        this.domain.saveDataDisable = true;
     }
 
     performQuery(){
