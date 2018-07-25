@@ -6,7 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.LowerLevelAuditTrailDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import java.util.List;
 
 /**
@@ -15,13 +15,13 @@ import java.util.List;
  */
 public class TraceableConfigurationLowerLevelAuditTrailRepsonseDTO extends BaseDTO {
 
-    List<LowerLevelAuditTrailDTO> lowerLevelHistList;
+    List<LowerLevelResponseDTO> lowerLevelHistList;
 
-    public List<LowerLevelAuditTrailDTO> getLowerLevelHistList() {
+    public List<LowerLevelResponseDTO> getLowerLevelHistList() {
         return lowerLevelHistList;
     }
 
-    public void setLowerLevelHistList(List<LowerLevelAuditTrailDTO> lowerLevelHistList) {
+    public void setLowerLevelHistList(List<LowerLevelResponseDTO> lowerLevelHistList) {
         this.lowerLevelHistList = lowerLevelHistList;
     }
 
