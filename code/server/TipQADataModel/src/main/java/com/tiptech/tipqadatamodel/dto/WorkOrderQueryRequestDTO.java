@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -16,6 +17,7 @@ import java.util.Date;
 public class WorkOrderQueryRequestDTO extends BaseDTO{
     
     private String businessUnit;
+    @JsonProperty("RStatus") 
     private String RStatus;
     private String workOrder;
     private String workOrderStatus;

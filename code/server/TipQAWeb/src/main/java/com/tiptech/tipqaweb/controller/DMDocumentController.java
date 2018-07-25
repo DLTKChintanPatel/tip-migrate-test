@@ -9,9 +9,11 @@ package com.tiptech.tipqaweb.controller;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
@@ -78,7 +80,7 @@ public class DMDocumentController {
     
     @RequestMapping(value = "/dm/dmType", method = RequestMethod.PUT)
     public @ResponseBody
-    DMTypeResponseDTO getDmadmin(@RequestBody DmTypeRequestDTO request) {
+    DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
         DMTypeResponseDTO response = null;
         try {
             if (request.validate()) {
@@ -86,6 +88,22 @@ public class DMDocumentController {
             }
         } catch (Exception e) {
             response = new DMTypeResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/dmTypeList", method = RequestMethod.PUT)
+    public @ResponseBody
+    DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {
+        DMTypeListResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = dmDocumentService.getDmTypeList(request);
+            }
+        } catch (Exception e) {
+            response = new DMTypeListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
