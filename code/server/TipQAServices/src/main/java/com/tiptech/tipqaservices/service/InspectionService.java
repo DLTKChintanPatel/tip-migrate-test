@@ -1,4 +1,4 @@
-// LINT_TAG 9AE7FBE79C7C701514DB5BAD68E26790A53DE3EB71F37160DCDE79F82301E1A3
+// LINT_TAG 55927A7F0CDB9026CD77EF1A2146409F7707C9AC68339967E7850B39D2EB5BD6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -45,7 +45,6 @@ import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
@@ -420,7 +419,7 @@ public class InspectionService {
         List<String> serialList = new ArrayList<>();
         if ( "T".equals( req.getReinspect() ) ) {
             serialList.addAll( sset );
-            java.util.Collections.sort( serialList );
+            Collections.sort( serialList );
         } else {
             AssignedSerialNumberForWorkOrderResponseDTO dto = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, busUnit, req.getWorkOrder() );
             if ( dto != null && dto.getAssignedSerialNumberList() != null ) {
@@ -440,8 +439,6 @@ public class InspectionService {
     public IPSetupResponseDTO getIPSetup(IPSetupRequestDTO req) throws Exception {
         
         IPSetupResponseDTO response = new IPSetupResponseDTO();
-        
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
         IpPwadmin ipPwadmin = securityDAO.getIpPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit());
         if (ipPwadmin == null) {
@@ -3134,7 +3131,7 @@ public class InspectionService {
             criteria.add( crit );
             values.put( key, obj );
         }
-        if ( obj instanceof java.util.Date ) {
+        if ( obj instanceof Date ) {
             valcnt++;
             String key = prefix + valcnt;
             valcnt++;
@@ -3209,7 +3206,7 @@ public class InspectionService {
         return response;
     }
     
-    private String validateFirstReceipt ( IpFirstReceipt rec, boolean isCreate, List<String> warningsAccepted ) throws Exception {
+    private String validateFirstReceipt ( IpFirstReceipt rec, List<String> warningsAccepted ) throws Exception {
         ResultAndMessage resultPair;
         Map<String, String[]> fails = new HashMap();
         String businessUnit = rec.getBusinessUnit();
@@ -3383,7 +3380,7 @@ public class InspectionService {
         PropertyHelper.copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, true, warningsAccepted );
+        String errors = validateFirstReceipt( rec, warningsAccepted );
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -3413,7 +3410,7 @@ public class InspectionService {
         PropertyHelper.copyProperties( req, rec );
         
         // check for duplicate / required
-        String errors = validateFirstReceipt( rec, true, warningsAccepted );
+        String errors = validateFirstReceipt( rec, warningsAccepted );
         if ( StringUtils.isNotEmpty( errors ) ) {
             response.setMessage( errors ); 
             return response;
@@ -3505,7 +3502,41 @@ public class InspectionService {
         return response;
     }
     
-    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception{
+    private String validateIpCriteria( IpCriteria rec, IpSetup ipSetup, boolean isCreate, List<String> warningsAccepted ) throws Exception {
+        ResultAndMessage resultPair;
+        Map<String, String[]> fails = new HashMap();
+        String businessUnit = rec.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList( businessUnit );
+        if ( warningsAccepted == null ) {
+            warningsAccepted = new ArrayList<>();
+        }
+        
+        if ( isCreate ) {
+        
+            ValidationType validationType = ValidationType.fromString( ipSetup.getPnValidate() );
+            resultPair = validationService.validatePart( rec.getPartNumber(), businessUnit, validationType );
+            addThisFailure( fails, resultPair, validationType, "partNumber", warningsAccepted );
+
+            validationType = ValidationType.fromString( ipSetup.getOperationValidate() );
+            resultPair = validationService.validateOperation( rec.getOperationCode(), businessUnit, validationType, EnumTypes.MODULE_NAME.IP, "F", null );
+            addThisFailure( fails, resultPair, validationType, "operationCode", warningsAccepted );
+
+            validationType = ValidationType.fromString( ipSetup.getPcValidate() );
+            resultPair = validationService.validateProcessCode( rec.getProcessCode(), buList, validationType, EnumTypes.MODULE_NAME.IP, false );
+            addThisFailure( fails, resultPair, validationType, "processCode", warningsAccepted );
+        
+        }
+
+        String tempMessage = "";
+        if ( fails.size() > 0 ) {
+            tempMessage = new ObjectMapper().writeValueAsString( fails );
+        }
+
+        return tempMessage.trim();
+        
+    }
+    
+    public SaveIpCriteriaRequestDTO saveIpCriteriaForMaintenanceScreen(SaveIpCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpSetup ipSetup = inspectionDAO.getIpSetup( request.getBusinessUnit() );
         IpCriteria requestData = request.getCritRecord();
@@ -3562,6 +3593,15 @@ public class InspectionService {
         if(ipCriteria != null && isNullorEmpty(request.getMessage())){
             // TODO: Validate the data based on requirements
             org.springframework.beans.BeanUtils.copyProperties(requestData, ipCriteria, PropertyHelper.getNullPropertyNames(request));
+            
+            if ( request.isIsCreating() ) {
+                // perform validations
+                String message = validateIpCriteria( ipCriteria, ipSetup, true, request.getUserAcceptedWarnings() );
+                if ( StringUtils.isNotEmpty( message ) ) {
+                    request.setMessage( message );
+                    return request;
+                }
+            }
             this.initializeOrUpdateIpCrit(request, ipCriteria, ipSetup);
             if(ipCriteriaPk != 0){
                 ipCriteria.setIpCriteriaPk(ipCriteriaPk);
@@ -3613,28 +3653,26 @@ public class InspectionService {
         return request;   
     }
     
-    private void initializeOrUpdateIpCrit(SaveIpCriteriaRequestDTO request, IpCriteria ipCriteria, IpSetup ipSetup){
-        if(request.isIsCreating()){
-            if(!isNullorEmpty(ipSetup.getDfltKeyValue())){
-                String dfltKeyValue = ipSetup.getDfltKeyValue();
-                if(isNullorEmpty(ipCriteria.getPartNumber())){
-                    ipCriteria.setPartNumber(dfltKeyValue);
-                }
-                if(isNullorEmpty(ipCriteria.getOperationCode())){
-                    ipCriteria.setOperationCode(dfltKeyValue);
-                }
-                if(isNullorEmpty(ipCriteria.getProcessCode())){
-                    ipCriteria.setProcessCode(dfltKeyValue);
-                }
-                if(isNullorEmpty(ipCriteria.getCustomerNumber())){
-                    ipCriteria.setCustomerNumber(dfltKeyValue);
-                }
+    private void initializeOrUpdateIpCrit(SaveIpCriteriaRequestDTO request, IpCriteria ipCriteria, IpSetup ipSetup) {
+        if (request.isIsCreating() && !isNullorEmpty(ipSetup.getDfltKeyValue())) {
+            String dfltKeyValue = ipSetup.getDfltKeyValue();
+            if (isNullorEmpty(ipCriteria.getPartNumber())) {
+                ipCriteria.setPartNumber(dfltKeyValue);
+            }
+            if (isNullorEmpty(ipCriteria.getOperationCode())) {
+                ipCriteria.setOperationCode(dfltKeyValue);
+            }
+            if (isNullorEmpty(ipCriteria.getProcessCode())) {
+                ipCriteria.setProcessCode(dfltKeyValue);
+            }
+            if (isNullorEmpty(ipCriteria.getCustomerNumber())) {
+                ipCriteria.setCustomerNumber(dfltKeyValue);
             }
         }
     }
     
     private long saveMemoText(String htmlStringMemo, String businessUnit, Long instMtsn) throws InvalidParameterException, IOException{
-        String instTextInRtf = StringHelper.isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
         long tempMtsn;
 
         if (instMtsn == null) {

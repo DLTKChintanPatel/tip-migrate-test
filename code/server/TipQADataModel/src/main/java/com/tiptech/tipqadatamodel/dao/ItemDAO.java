@@ -277,6 +277,31 @@ public class ItemDAO extends BaseDAO {
         return lowerLevelResponseDTO;
     }
 
+         public List<LowerLevelResponseDTO> getTraceableConfigurationLowerLevelAuditTrail(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
+        StringBuilder sb = getLowerLevelResponseSelect();
+        
+        sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
+        sb.append("   AND SN_LOWER_LEVEL.UL_REV = :UL_REV ");
+        sb.append("   AND SN_LOWER_LEVEL.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sb.append(" ORDER BY SN_LOWER_LEVEL.LL_ORDER ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
+        query.setParameter("LL_ULSN", ulsn);
+        query.setParameter("UL_REV", ulRev);
+
+        //Execute query and get lowerLevelResponseDTO:
+        List<Object[]> queryResponseList = query.list();
+        List<LowerLevelResponseDTO> lowerLevelResponseDTO = new ArrayList();
+        //Convert query lowerLevelResponseDTO to return type:
+        for (Object[] queryResponse : queryResponseList) {
+            lowerLevelResponseDTO.add(new LowerLevelResponseDTO(queryResponse));
+        }
+        return lowerLevelResponseDTO;
+    }
+         
     public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
         StringBuilder sb = getLowerLevelResponseSelect();
         

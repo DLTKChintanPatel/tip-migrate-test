@@ -48,6 +48,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailR
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
@@ -103,6 +105,22 @@ public class TraceableConfigurationController {
     @Autowired
     private UserInfo userInfo;
 
+
+    @RequestMapping(value = "/traceableConfiguration/updateSnUpperLevel", method = RequestMethod.PUT)
+    public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(@RequestBody UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
+        UpdateSnUpperLevelResponseDTO responseDTO = null;
+        try {
+            if (requestDTO != null) {
+                responseDTO = traceableConfigurationListService.updateSnUpperLevel(requestDTO);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            responseDTO = new UpdateSnUpperLevelResponseDTO();
+            responseDTO.setMessage(e.getMessage());
+        }
+        return responseDTO;
+    }
+
     @RequestMapping(value = "/traceableConfiguration/snLowerLevelAuditTrail", method = RequestMethod.PUT)
     public TraceableConfigurationLowerLevelAuditTrailRepsonseDTO getTraceableConfigurationLowerLevelAuditTrail(@RequestBody TraceableConfigurationLowerLevelAuditTrailRequestDTO request) throws Exception {
         TraceableConfigurationLowerLevelAuditTrailRepsonseDTO response = null;
@@ -120,16 +138,16 @@ public class TraceableConfigurationController {
     }
 
     @RequestMapping(value = "/traceableConfiguration/snUpperLevelAuditTrail", method = RequestMethod.PUT)
-    public TraceableConfigurationUpperLevelAuditTrailRepsonseDTO getTraceableConfigurationUpperLevelAuditTrail(@RequestBody TraceableConfigurationUpperLevelAuditTrailRequestDTO request) throws Exception {
-        TraceableConfigurationUpperLevelAuditTrailRepsonseDTO response = null;
-
+    public TcConfigListResponseDTO getTraceableConfigurationUpperLevelAuditTrail(@RequestBody TraceableConfigurationUpperLevelAuditTrailRequestDTO request) throws Exception {
+        TcConfigListResponseDTO response = null;
+        System.out.println("req"+request.toString());
         try {
             if (request != null && request.validate()) {
                 response = traceableConfigurationListService.getTraceableConfigurationUpperLevelAuditTrail(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new TraceableConfigurationUpperLevelAuditTrailRepsonseDTO();
+            response = new TcConfigListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

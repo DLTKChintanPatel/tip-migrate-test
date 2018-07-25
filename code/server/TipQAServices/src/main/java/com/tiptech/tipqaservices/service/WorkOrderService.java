@@ -15,12 +15,22 @@ import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoSerialNumbersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderNotesRequestDTO;
@@ -54,6 +64,7 @@ import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -337,14 +348,7 @@ public class WorkOrderService {
         if(request.isSkipSpecificRouting()){
             //create Specific Routing
         }
-        //Update Work Order
-        if (request.isWorkOrderDetailUpdated()) {
-            workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
-            workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
-            workOrderNew.setDateModifiedRouting(dateUtils.getCurrentDBDate());
-            workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
-            response.setWorkOrder(request.getWorkOrderRecord());
-        } else if (request.isIsNew()) {
+        if (request.isIsNew()) {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
             //check for duplicate WO
             if (!isNull(workOrder)) {
@@ -357,7 +361,25 @@ public class WorkOrderService {
                 workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
                 response.setWorkOrder(request.getWorkOrderRecord());
             }
-        }
+        } else{
+            //Update Work Order
+            workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
+            workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
+            workOrderNew.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+            workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
+            response.setWorkOrder(request.getWorkOrderRecord());
+            
+            //Update Work Order Operation Steps
+            List<WoOpStepResultDTO> opSteps = request.getWoOperationStepsList();
+            for(WoOpStepResultDTO op : opSteps){
+                op.setRouteRev(workOrderNew.getRouteRev());
+                GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+                BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
+                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+           }
+            List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+            response.setWoOperationStepsList(WoOpStepRelList);
+        } 
     }
 
     public BaseDTO deleteWorkOrderData(WorkOrderQueryRequestDTO req) throws Exception {
@@ -427,5 +449,33 @@ public class WorkOrderService {
         response.setSnTransCurrList(snTransCurrList);
         return response;
     }
+    
+    public WoPickListResponseDTO getWoPickList ( WoPickListRequestDTO req ) {
 
+        WoPickListResponseDTO response = new WoPickListResponseDTO();
+        List<GWorkOrdersPickList> gWoPickList = workOrderDAO.getWoPickList(req.getWorkOrder(), req.getBusinessUnit());
+        response.setgWoPickList(gWoPickList);
+        return response;
+    }
+    
+    public WoBOMResponseDTO getWoBOM ( WoBOMRequestDTO req ) {
+
+        WoBOMResponseDTO response = new WoBOMResponseDTO();
+        List<SnBomLower> snBomLowerList = workOrderDAO.getWoBOM(req.getWorkOrder(), req.getPartNumber(), req.getBusinessUnit());
+        response.setSnBomLower(snBomLowerList);
+        return response;
+    }
+    
+    public WoOpStepRelResponseDTO getWoOpStepRel ( WoOpStepRelRequestDTO req ) {
+
+        WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
+        
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrder.getRouteRev());
+        
+        response.setWoOpStepList(WoOpStepRelList);
+        return response;
+    }
+    
 }

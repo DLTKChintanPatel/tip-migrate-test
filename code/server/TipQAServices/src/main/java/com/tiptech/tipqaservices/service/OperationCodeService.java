@@ -1,9 +1,9 @@
+// LINT_TAG A113514466D21D8DE94604010FAE362E024F9A653D7912F17CB98412FC5DC116
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
-import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillAndDefectRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -385,7 +386,7 @@ public class OperationCodeService {
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
-                response.setMessage("No Criteria Exists");
+                response.setMessage("No Active Criteria Exists");
                 return response;
             }
             boolean opToCritExists = (criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnitList) != null);
@@ -394,15 +395,26 @@ public class OperationCodeService {
                 return response;
             }
         }
-        boolean isSuccess = criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
+        criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(request, businessUnitList);
         
         return response;
     }
     
-    public BaseDTO deleteOperationCodeToCommonCriteria( OperationToCommonCriteriaRequestDTO request ) throws Exception {
+    public BaseDTO createOrUpdateMultipleCriteria(OperationToCommonCriteriaListRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList;
+        for(OperationToCommonCriteriaRequestDTO opToComCrit : request.getOpToCritList()){
+            businessUnitList = businessUnitService.getBusinessUnitList(opToComCrit.getBusinessUnit());
+            criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(opToComCrit, businessUnitList);
+        }
+
+        return response;
+    }
+
+    public BaseDTO deleteOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         criteriaDAO.deleteOperationCodeToCommonCriteria( request );
         return response;
     }
-    
+
 }

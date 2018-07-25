@@ -894,6 +894,16 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     public void setIsCompletedByModified(String isCompletedByModified) {
         this.isCompletedByModified = isCompletedByModified;
     }
+
+    public Long getMinDecimalPrecision() {
+        return minDecimalPrecision;
+    }
+
+    public void setMinDecimalPrecision(Long minDecimalPrecision) {
+        this.minDecimalPrecision = minDecimalPrecision;
+    }
+    
+    
     
     
     

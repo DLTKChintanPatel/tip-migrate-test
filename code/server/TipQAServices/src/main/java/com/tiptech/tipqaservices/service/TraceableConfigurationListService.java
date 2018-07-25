@@ -79,6 +79,8 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailR
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
@@ -183,33 +185,67 @@ public class TraceableConfigurationListService {
     @Autowired
     private SnSetupDAO snSetUpDAO;
 
+   
+       public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
+
+        requestDTO.getIsConfigComplete();
+        if (!requestDTO.getIsUpperLevelCommentsChange()) {
+            long mtsn = memoService.saveMemo("SN", requestDTO.getUpperLevelComments(), requestDTO.getBusinessUnit(), requestDTO.getUlConfigMtsn());
+            requestDTO.setUlConfigMtsn(mtsn);
+        }
+        Date now = dateUtils.getCurrentDBDate();
+        SnUpperLevel upperLevel = new SnUpperLevel();
+        BeanUtils.copyProperties(upperLevel, requestDTO);
+        upperLevel.setDateModified(now);
+        upperLevel.setUlRev((upperLevel.getUlRev().add(new BigDecimal(1))));
+        itemDAO.insertSnUpperLevel(upperLevel);
+
+        // get snupperlevel
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(requestDTO.getBusinessUnit(), requestDTO.getUlsn(), requestDTO.getUlRev());
+        // response  
+        UpdateSnUpperLevelResponseDTO response = new UpdateSnUpperLevelResponseDTO();
+        response.setSnUpperLevel(snUpperLevel);
+        response.setUpperLevelComments(requestDTO.getUpperLevelComments());
+
+        return response;
+    }
+       
     public TraceableConfigurationLowerLevelAuditTrailRepsonseDTO getTraceableConfigurationLowerLevelAuditTrail(TraceableConfigurationLowerLevelAuditTrailRequestDTO request) throws Exception {
 
         String businessUnit = request.getBusinessUnit();
         long ulsn = request.getUlsn();
         BigDecimal ulRev = request.getUlRev();
+        List<String> businessUnitList = null;
+        if (!StringHelper.isNullorEmpty(businessUnit)) {
+            businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
 
-        List<LowerLevelAuditTrailDTO> lowerLevelAuditTrail = snUpperLevelDAO.getLowerLevelAuditTrail(businessUnit, ulsn, ulRev);
+        List<LowerLevelResponseDTO> lowerLevelResponseDTOList = itemDAO.getTraceableConfigurationLowerLevelAuditTrail(businessUnit, ulsn, ulRev, businessUnitList);
+
         TraceableConfigurationLowerLevelAuditTrailRepsonseDTO response = new TraceableConfigurationLowerLevelAuditTrailRepsonseDTO();
-        if (lowerLevelAuditTrail != null) {
-            response.setLowerLevelHistList(lowerLevelAuditTrail);
+        if (lowerLevelResponseDTOList != null) {
+            response.setLowerLevelHistList(lowerLevelResponseDTOList);
         }
         return response;
     }
 
-    public TraceableConfigurationUpperLevelAuditTrailRepsonseDTO getTraceableConfigurationUpperLevelAuditTrail(TraceableConfigurationUpperLevelAuditTrailRequestDTO request) throws Exception {
+    public TcConfigListResponseDTO getTraceableConfigurationUpperLevelAuditTrail(TraceableConfigurationUpperLevelAuditTrailRequestDTO request) throws Exception {
 
+        if (isNull(request)) {
+            throw new IllegalArgumentException(objToString(request, TraceableConfigurationListRequestDTO.class));
+        }
         String businessUnit = request.getBusinessUnit();
         String ulSerialNumber = request.getUlSerialNumber();
-
-        List<SnUpperLevelAuditTrailDTO> snUpperLevelAuditTrail = snUpperLevelDAO.getUpperLevelAuditTrail(businessUnit, ulSerialNumber);
-        TraceableConfigurationUpperLevelAuditTrailRepsonseDTO response = new TraceableConfigurationUpperLevelAuditTrailRepsonseDTO();
-        if (snUpperLevelAuditTrail != null) {
-            response.setUpperLevelHistList(snUpperLevelAuditTrail);
+        List<String> businessUnits = null;
+        if (!StringHelper.isNullorEmpty(businessUnit)) {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
+        TcConfigListResponseDTO response = new TcConfigListResponseDTO();
+        List<SnUpperLevelDTO> tcTempList = traceableConfigurationListDAO.getTraceableConfigurationUpperLevelAuditTrail(businessUnit, businessUnits, ulSerialNumber);
+        response.setTcList(tcTempList);
         return response;
     }
-
+    
     public TraceableConfigurationListResponseDTO getTraceableConfigurationList(TraceableConfigurationListRequestDTO request) throws Exception {
         if (isNull(request)) {
             throw new IllegalArgumentException(objToString(request, TraceableConfigurationListRequestDTO.class));
