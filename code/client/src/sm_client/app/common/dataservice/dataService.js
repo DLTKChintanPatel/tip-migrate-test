@@ -2969,6 +2969,16 @@ class DataService {
     updateCustomDataCaptureActivationStatus ( params ) {
         return this.doPut( 'dataCapture/activate', params );
     }
+
+    getCustomElementsSavedData ( params ) {
+        return this.doPut( 'dataCapture/getSavedData', params );
+    }
+
+    saveCustomElemenetsData ( params ) {
+        return this.doPut( 'dataCapture/saveData', params );
+    }
+
+
     retriveDMDocuments ( params ) {
         return this.doPut( '/dv/dmDocumentList', params );
     }

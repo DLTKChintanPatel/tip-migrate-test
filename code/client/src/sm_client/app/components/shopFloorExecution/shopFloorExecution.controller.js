@@ -2904,6 +2904,7 @@ class ShopFloorExecutionController extends ComponentController {
                                 //this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                             }
                         }
+                        this.getSavedElementsData();
                         this.loadUILayout();
                     }
                 }
@@ -2911,6 +2912,81 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
+    getSavedElementsData () {
+        let gUiElementsFkList = [];
+        if ( this.customDataCaptureView ) {
+            for ( var key in this.customDataCaptureView ) {
+                if ( this.customDataCaptureView[key] && this.customDataCaptureView[key].bindValue ) {
+                    gUiElementsFkList.push( this.customDataCaptureView[key].bindValue );
+                }
+            }
+        }
+
+        let params = {
+            "gUiElementsFk": gUiElementsFkList,
+            "moduleSn":      this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+        };
+
+        this.shopFloorExecutionService.getCustomElementsSavedData( params ).then( data => {
+            let message = data.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                if ( data.customElementsData ) {
+                    this.updateView( data.customElementsData );
+                }
+            }
+        } );
+    }
+
+    updateView ( dataFromDb ) {
+        if ( dataFromDb && dataFromDb.length > 0 ) {
+            for ( let i = 0; i < dataFromDb.length; i++ ) {
+                for ( let j = 0; j < this.customDataCaptureView.length; j++ ) {
+                    if ( dataFromDb[i].guiElementsFk == this.customDataCaptureView[j].guiElementsPk ) {
+                        if ( this.customDataCaptureView[j].elementType === 'number' ) {
+                            this.customElementData[ dataFromDb[i].guiElementsFk ] = Number( dataFromDb[i].elementValue );
+                        } else if ( this.customDataCaptureView[j].elementType === 'date' ) {
+                            this.customElementData[ dataFromDb[i].guiElementsFk ] = this.frmtDateToDate( dataFromDb[i].elementValue );
+                        } else {
+                            this.customElementData[ dataFromDb[i].guiElementsFk ] = dataFromDb[i].elementValue;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    saveCustomElementsData () {
+        let dataToSave = this.createCustomElemenetDataDto();
+        let params = {
+            "customElementsData": dataToSave,
+            "moduleSn":           this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
+            "loginId":            this.userData.loginId
+        };
+
+        this.shopFloorExecutionService.saveCustomElemenetsData( params ).then( data => {
+            let message = data.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            }
+        } );
+    }
+
+    createCustomElemenetDataDto () {
+        let customElementDataDTO = [];
+        if ( this.customElementData ) {
+            for ( var key in this.customElementData ) {
+                let data = {};
+                data.guiElementsFk = key;
+                data.elementValue = this.customElementData[key];
+                customElementDataDTO.push( data );
+            }
+        }
+        return customElementDataDTO;
+    }    
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let operationCode = this.domain.currentOperationInfo.operation.operationCode;
@@ -2966,7 +3042,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp = attachmentGrp;
     }
 
-    getOperationNotesData(){
+    getOperationNotesData (){
         if(this.domain.currentOperationInfo.woOperationStepRecord) {
             this.operationAttachSettings.attachmentGrp = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp;
             let request = {

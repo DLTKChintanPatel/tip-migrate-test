@@ -534,9 +534,10 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="customElementsTab" role="presentation" class="tablinks" onclick="openTab(event, 'customElements')">
+                    <li id="customElementsTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType != 'S' && vm.enableCustomDataCapture"  role="presentation" class="tablinks" 
+                            onclick="openTab(event, 'customElements')">
                         <a id="mtffresult" ng-attr-title="{{vm.vari[0].SHOP_DATA}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.vari[0].SHOP_DATA}}
+                            {{vm.vari[0].DATA_COLLECTION}}
                         </a>
                     </li>
                     <li id="operationNotesTab" role="presentation" class="tablinks active" onclick="openTab(event, 'operationNotes')">
@@ -575,6 +576,12 @@
                         {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="pull-right" style='display:inline-block; margin-left:10px'>
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveCustomElementsData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.loadCustomElements()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
                             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
@@ -592,7 +599,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style='display:inline-block; margin-left:10px'>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.activate()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getOperationNotesData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                     </div>
                     <br/>

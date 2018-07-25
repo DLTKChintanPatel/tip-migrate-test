@@ -42,6 +42,14 @@ class ShopFloorExecutionService {
         return this.dataService.updateOperationNotes(request).then(result => result.data);
     }
 
+    getCustomElementsSavedData ( request ) {
+        return this.dataService.getCustomElementsSavedData( request ).then( result => result.data );
+    }
+
+    saveCustomElemenetsData ( request ) {
+        return this.dataService.saveCustomElemenetsData( request ).then( result => result.data );
+    }
+
     getOpListGridColumns ( lang ) {
         let columns = [
             {
