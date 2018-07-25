@@ -1,3 +1,4 @@
+// LINT_TAG 9BB9441961A1F5E890EDEDB22241FE516E5ECC1C9AE9FF0BF4B41AFF0ACBA9D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,15 +6,20 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
-import com.tiptech.tipqadatamodel.domain.DmChildDocsHist;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
-import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
@@ -25,9 +31,10 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -64,6 +71,12 @@ public class DMDocumentService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     public List<DmDocumentResultDTO> getDmDocumentList(DMDocumentQueryRequestDTO req) throws Exception {
         
@@ -174,6 +187,52 @@ public class DMDocumentService {
       
         response.setDocumentFamilyNodeView(responseChart);
         
+        return response;
+    }
+    
+    public ApplyDMTemplateResponseDTO applyDMTemplate(ApplyDMTemplateRequestDTO req) {
+        ApplyDMTemplateResponseDTO response = new ApplyDMTemplateResponseDTO();
+        DMAttachmentRequestDTO dmAttachReq = new DMAttachmentRequestDTO();
+        dmAttachReq.setBusinessUnit(req.getDmsnBusinessUnit());
+        dmAttachReq.setMasterBusinessUnit(businessUnitDAO.getGBusinessUnit(req.getDmsnBusinessUnit()).getParentBu());
+        dmAttachReq.setLoginId(req.getLoginId());
+        dmAttachReq.setDmsn(req.getDmsn());
+        dmAttachReq.setFilename(req.getFilename());
+        dmAttachReq.setAtRev(0);
+        AttachmentResponseDTO dmAttachResponse;
+        try {
+            dmAttachResponse = attachmentsDAO.getDMAttachment(dmAttachReq);
+        } catch(SQLException e) {
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        AttachmentUpdateRequestDTO attachUpdateReq = new AttachmentUpdateRequestDTO();
+        attachUpdateReq.setUpdateKind(UpdateKind.Insert);
+        attachUpdateReq.setAttachmentGrp(req.getAttachmentGrp());
+        attachUpdateReq.setReuseAttachGrp(req.isReuseAttachGrp());
+        attachUpdateReq.setFilename(req.getFilename());
+        attachUpdateReq.setDmsn(req.getDmsn());
+        attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
+        attachUpdateReq.setBusinessUnit(req.getBusinessUnit());
+        attachUpdateReq.setDocRev(req.getDocRev());
+        attachUpdateReq.setDocViewed("F");
+        attachUpdateReq.setProprietary(req.getProprietary().equals("T") ? "T" : "F");
+        attachUpdateReq.setAtSn(0);
+        attachUpdateReq.setAtRev(0);
+        attachUpdateReq.setStoreFile("T");
+        attachUpdateReq.setStoreDoc("T");
+        attachUpdateReq.setModuleType(req.getModuleType());
+        attachUpdateReq.setAttachment(dmAttachResponse.getAttachment());
+        AttachmentResponseDTO attachUpdateResponse;
+        try {
+            attachUpdateResponse = attachmentsDAO.updateAttachment(attachUpdateReq);
+        } catch(SQLException e) {
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        response.setAttachmentGrp(attachUpdateResponse.getAttachmentGrp());
+        response.setAtSn(attachUpdateResponse.getAtSn());
+        response.setAtRev(attachUpdateResponse.getAtRev());
         return response;
     }
     

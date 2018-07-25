@@ -1,4 +1,4 @@
-// LINT_TAG DA0612146C70663ECA4C7285AFC7D3CAA5F0D1E7045703B10AA04196C625DB80
+// LINT_TAG 26C7ABC4236BDCEFEAD95F4D072593C787D4DBC0A2E025792EB828B47A6C34B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
@@ -23,9 +24,12 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -447,52 +451,85 @@ public class ShopFloorDAO extends BaseDAO {
         
         if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
             cr.add(Restrictions.eq("partNumber", req.getPartNumber()));
-        } else {
-            //cr.add(Restrictions.eq("partNumber", "N/A"));
         }
         
         if(!StringHelper.isNullorEmpty(req.getPartRevision())) {
             cr.add(Restrictions.eq("partRevision", req.getPartRevision()));
-        } else {
-            //cr.add(Restrictions.eq("partRevision", "N/A"));
         }
         
         if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
             cr.add(Restrictions.eq("workOrder", req.getWorkOrder()));
-        } else {
-            //cr.add(Restrictions.eq("workOrder", "N/A"));
         }
-        
-        if(!StringHelper.isNullorEmpty(req.getrStatus())) {
-            cr.add(Restrictions.eq("RStatus", req.getrStatus()));
-
-        } else {
-            //cr.add(Restrictions.eq("RStatus", "A"));
-        }
-        
-        cr.add(Restrictions.in("businessUnit", businessUnits));
         
         if(req.getStepOrder() != null && req.getStepOrder() != 0L) {
             cr.add(Restrictions.eq("stepOrder", req.getStepOrder()));
-        } else {
-            //cr.add( Restrictions.disjunction()
-                //.add(Restrictions.isNull("stepOrder"))
-                //.add(Restrictions.eq("stepOrder", 0L ))
-            //);
         }
         
         if(req.getSubStepOrder() != null && req.getSubStepOrder() != 0L) {
             cr.add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()));
-        } else {
-            //cr.add( Restrictions.disjunction()
-                //.add(Restrictions.isNull("stepOrderSub"))
-                //.add(Restrictions.eq("stepOrderSub", 0L))
-            //);
         }
         
-        List<SnSpecInstructions> response = cr.list();
+        if(!StringHelper.isNullorEmpty(req.getBusinessUnit())) {
+            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+        } else {
+            cr.add(Restrictions.in("businessUnit", businessUnits));
+        }
 
+        if(req.getSpecInstSn() != null && req.getSpecInstSn() != 0L) {
+            cr.add(Restrictions.eq("specInstSn", req.getSpecInstSn()));
+        }
+        
+        if(req.getSpecInstRev()!= null && req.getSpecInstRev() != 0L) {
+            cr.add(Restrictions.eq("specInstRev", req.getSpecInstRev()));
+        }
+        
+        List<SnSpecInstructions> response = null;
+        List<SnSpecInstructions> snSpecInstructionsList = cr.list();
+
+        if(req.getIncludeAllRevision() == false) {
+            response = new ArrayList<SnSpecInstructions>();
+            Map<String, List<SnSpecInstructions>> specInstsByBusinessUnit = snSpecInstructionsList.stream().collect(Collectors.groupingBy(SnSpecInstructions::getBusinessUnit));
+
+            for (Map.Entry snSpec : specInstsByBusinessUnit.entrySet()) {
+                List<SnSpecInstructions> snSpecList = (List<SnSpecInstructions>) snSpec.getValue();
+                Map<Long, List<SnSpecInstructions>> specInstsBySn = snSpecList.stream().collect(Collectors.groupingBy(SnSpecInstructions::getSpecInstSn));
+                for (Map.Entry sn : specInstsBySn.entrySet()) {
+                    List<SnSpecInstructions> snSpecBySnList = (List<SnSpecInstructions>) sn.getValue();
+                    Optional<SnSpecInstructions> snSpecInst = snSpecBySnList.stream().collect(Collectors.maxBy(Comparator.comparing(SnSpecInstructions::getSpecInstRev)));
+                    
+                    if(snSpecInst.isPresent()) {
+                        response.add(snSpecInst.get());
+                    }
+                }
+            }
+        } else {
+            response = snSpecInstructionsList;
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getrStatus())) {
+            List<SnSpecInstructions> tempResponse = response;
+            response = new ArrayList<SnSpecInstructions>();
+            for(SnSpecInstructions item : tempResponse) {
+                if(item.getRStatus().equals(req.getrStatus()))
+                    response.add(item);
+            }
+        }
+        
         return response;
+    }
+
+    public SnSpecInstructions getSpecificInstructionByPk(long snSpecInstructionsPk) {
+        SnSpecInstructions specInstruction = null;
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        cr.add(Restrictions.eq("snSpecInstructionsPk", snSpecInstructionsPk));
+        List<SnSpecInstructions> specInstructions = cr.list();
+        if(specInstructions.size() > 0){
+            specInstruction = specInstructions.get(0);
+        }
+        
+        return specInstruction;
     }
     
     public boolean saveOrUpdateSpecificInstruction(SnSpecInstructions specificInstruction, boolean isNew) {
@@ -1046,7 +1083,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             else{
                 List<String> snList = req.getSerialNums();
-                saveTrans.setQuantity(new BigDecimal(1.0));
+                saveTrans.setQuantity(new BigDecimal("1.0"));
                 for(String serialNum : snList){
                     saveTrans.setSerialNum(serialNum);
                     SfeWitnessTrans tempSaveTrans = new SfeWitnessTrans();
@@ -1090,6 +1127,13 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
         List<SnSpecInstructions> RouteCodeList = cr.list();   
         return RouteCodeList;
+    }
+
+    public long getNextSpecificInstructionSn(String businessUnit) {
+        ZNextId zNextId;
+        zNextId= getNext("SN_SPEC_INSTRUCTIONS", businessUnit, "SPEC_INST_SN");
+        long specInstSn = zNextId.getNextId();
+        return specInstSn;
     }
 
 }

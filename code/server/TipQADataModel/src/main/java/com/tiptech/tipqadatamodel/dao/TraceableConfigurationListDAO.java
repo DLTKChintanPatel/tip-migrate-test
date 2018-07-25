@@ -213,6 +213,26 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
+            public List<SnUpperLevelDTO> getTraceableConfigurationUpperLevelAuditTrail(String businessUnit, List<String> businessUnitList,  String ulSerialNumber) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");         
+        sql.append(" ORDER BY SN_UPPER_LEVEL.UL_REV DESC ");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("ulSerialNumber", ulSerialNumber);
+      
+        List<Object[]> queryResponse = query.list();
+        List<SnUpperLevelDTO> response = new ArrayList();
+        for (Object[] record : queryResponse){
+            response.add(new SnUpperLevelDTO(record));
+        }
+        return response;
+    }
+            
     public SnUpperLevelDTO getTraceableConfigurationByUlsn(long ulsn, String businessUnit, List<String> businessUnitList) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
