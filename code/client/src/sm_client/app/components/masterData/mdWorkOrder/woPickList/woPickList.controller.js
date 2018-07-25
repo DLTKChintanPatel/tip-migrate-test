@@ -49,11 +49,32 @@ class WOPickListController extends MasterDataController {
     
     activate(){
         super.activate();
+        this.getWoPickList();
+    }
+
+    getWoPickList(){
+        if(this.domain.selectedListRow) {
+            let request = {
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "businessUnit": this.userData.businessUnit
+            }
+
+            this.woPickListService.getWoPickList(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        self.$state.go('error', { data: data.message });
+                    } 
+                    else{
+                        this.woPickListGridData = data.gWoPickList;
+                    }
+            });
+        }
     }
     
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.woSerialNumbersService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.woPickListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -98,4 +119,4 @@ class WOPickListController extends MasterDataController {
   
 }
 
-export default WOListController;
+export default WOPickListController;

@@ -1,0 +1,495 @@
+'use strict';
+import $log from 'hlog';
+//import MDWorkOrderController from '../mdWorkOrder.controller';
+import MasterDataController from '../../masterData.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+
+class WOOpStepRelController extends MasterDataController {
+    constructor(woOpStepRelService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
+        super('woOpStepRel', dataService, mdworkorderdomain, woOpStepRelService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.scope = $scope;
+        this.location = $location;
+        this.fromState = $stateParams.fromState;
+        this.userData = dataService.getUser().getUserData();
+        this.domain = mdworkorderdomain;
+        this.woOpStepRelService = woOpStepRelService;
+        this.vari = this.dataService.returnLanguage();
+        this.parentScope = $scope.$parent.$parent.vm;
+
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+        var self = this;
+        $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
+            self.activate();
+        });
+
+        // $scope.$on('ROUTING_CHANGED', function(event,arg){
+        //     self.opStepListGridData = self.domain.routingData.operationSteps;
+        //     if(self.opStepListGridData.length > 0){
+        //         self.selectedStepIndex = 0;
+        //         self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+        //         let dataGrid = getGridInstance( self.gridListContainer );
+        //         dataGrid.selectRows(self.selectedStep, false );
+        //     }
+        // });
+
+        // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+        //     if(self.domain.recordEdited){
+        //         event.preventDefault();
+        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+        //         angular.element('#generalRoutingOpWarningModal').modal('show');   
+        //     }
+        //  })
+
+
+        // var self = this;
+        // if (this.vari) {
+        //     this.gridListConfig = this.getListGridConfigs(this);
+        // } else {
+        //     $scope.$on('LANGUAGE_READY', function () {
+        //         self.vari = self.dataService.returnLanguage();
+        //         self.gridListConfig = self.getListGridConfigs(self);
+        //     });
+        // }
+
+        this.stepOrderAttachSettings = {
+            "isViewOnly": true,
+            "moduleType": "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
+        };
+
+        $scope.$on('tip:logout', () => {
+            $log.info("woOpStepRel tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
+        this.activate();
+    }
+
+    activate() {
+        
+        this.woOpStepRelGridCanEdit = this.gridCanEdit;
+        this.gridListContainer = 'gridListContainer';
+        this.operationCodes = [];
+        this.getOperationCodes();
+
+        this.opStepListGridData = [];
+        this.getRouteCodeData();
+
+        this.opRecordedEdited = false;
+        this.opNewRecord = false;
+        this.newRec = 0;
+        this.continueModel = [];
+
+    }
+
+    addStepRelation() {
+        var self = this;
+        this.domain.recordEdited = true;
+        this.opRecordedEdited = true;
+        this.opNewRecord = true;
+        //gridAddRow(this.gridListContainer);
+        let params = {
+            stepOrderSub: 1,
+            //routeNumber: self.domain.routingData.routeCode.routeNumber,
+            altOperation: "N",
+            launchExternalType: "N",
+            //routingSequenceId: self.domain.routingData.routeCode.routingSequenceId,
+            opControlInspection: 'F',
+            opControlManufacturing: 'F',
+            opControlOsp: 'F',
+            fromHost: 'F',
+        }
+        this.opStepListGridData.push(params);
+        this.selectedStepIndex = this.opStepListGridData.length - 1;
+        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        this.newRec = this.selectedStepIndex;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRowsByIndexes(this.selectedStepIndex);
+
+
+    }
+
+    RowValidation(data) {
+        let response = true;
+        if (data.stepOrder) {
+            if (data.operationCode) {
+                var duplicate = 0;
+                for (var i = 0; i < this.opStepListGridData.length; i++) {
+                    if (this.opStepListGridData[i].stepOrder == data.stepOrder) {
+                        duplicate++;
+                    }
+                }
+                if (duplicate > 1) {
+                    response = false;
+                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
+                    angular.element('#generalRoutingOpWarningModal').modal('show');
+                }
+            } else {
+                response = false;
+                this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            }
+        } else {
+            response = false;
+            this.warningMessage = this.vari[0].BLANK_STEP_ORDER;
+            angular.element('#generalRoutingOpWarningModal').modal('show');
+        }
+
+        if (data.opControlInspection == "T" && data.launchExternalType != "I") {
+            if (data.opControlInspection == "T" && data.launchExternalType != "S") {
+                response = false;
+                this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            }
+        }
+
+        if (data.opControlInspection != "T" && data.launchExternalType != "N") {
+            response = false;
+            this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
+            angular.element('#generalRoutingOpWarningModal').modal('show');
+        }
+
+        return response;
+    }
+
+    saveStepRelation() {
+        if (this.RowValidation(this.selectedStep) == true) {
+            this.opRecordedEdited = false;
+            this.opNewRecord = false;
+            this.newRec = this.selectedStepIndex;
+        }
+
+    }
+
+    rowCancelChanges() {
+        if (this.opNewRecord == true) {
+            this.opStepListGridData.splice(this.selectedStepIndex, 1);
+            if (this.opStepListGridData.length > 0) {
+                if (this.selectedStepIndex == 0) {
+                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                } else {
+                    this.selectedStepIndex--;
+                    this.newRec = this.selectedStepIndex;
+                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                }
+                let dataGrid = getGridInstance(this.gridListContainer);
+                dataGrid.selectRows(this.selectedStep, false);
+            }
+        } else {
+            this.selectedStep = this.selectedStepCopy;
+            this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+        }
+
+        this.opRecordedEdited = false;
+        this.opNewRecord = false;
+    }
+
+
+    deleteStepRelation() {
+        this.domain.recordEdited = true;
+        this.opStepListGridData.splice(this.selectedStepIndex, 1);
+        if (this.opStepListGridData.length > 0) {
+            if (this.selectedStepIndex == 0) {
+                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+            } else {
+                this.selectedStepIndex--;
+                this.newRec = this.selectedStepIndex;
+                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+            }
+            let dataGrid = getGridInstance(this.gridListContainer);
+            dataGrid.selectRows(this.selectedStep, false);
+        }
+    }
+
+
+    applyRequest() {
+        this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+        this.continueModel = this.applyStepRelation;
+        angular.element('#yesRoutingOpWarningModal').modal('show');
+    }
+
+    applyStepRelation() {
+        var allowSave = true;
+        for (var i = 0; i < this.opStepListGridData.length; i++) {
+            if (this.RowValidation(this.opStepListGridData[i]) == false) {
+                allowSave = false;
+            }
+        }
+
+        if (allowSave == true) {
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                isNew: false,
+                workOrderRecord: this.domain.selectedListRow,
+                woOperationStepsList: this.opStepListGridData,
+            }
+            this.dataService.saveOrUpdateWorkOrderData(params)
+                .then(data => {
+                    $log.info('operationList: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#generalRoutingOpWarningModal').modal('show');
+                    }
+                    else {
+                        if (this.domain.newRecord == true) {
+                            this.domain.currentGridResults.push(data.data.workOrder);
+                            this.domain.selectedListRow = data.data.workOrder;
+                            this.domain.currentWORecordIndex = (this.domain.currentGridResults.length - 1);
+                        } else {
+                            this.domain.currentGridResults[this.domain.currentWORecordIndex] = data.data.workOrder;
+                            this.domain.selectedListRow = data.data.workOrder;
+                        }
+
+                        this.opStepListGridData = data.data.woOperationStepsList;
+                        this.domain.newRecord = false;
+                        this.domain.recordEdited = false;
+
+                        for (var i = 0; i < this.opStepListGridData.length; i++) {
+                            if (this.selectedStep.stepOrder == this.opStepListGridData[i].stepOrder) {
+                                this.selectedStepIndex = i;
+                            }
+                        }
+
+                        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        this.newRec = this.selectedStepIndex;
+                    }
+                });
+        }
+
+    }
+
+    modelClickYes() {
+        this.continueModel();
+    }
+
+    cancelRequest() {
+        this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
+        this.continueModel = this.cancelStepRelation;
+        angular.element('#yesRoutingOpWarningModal').modal('show');
+    }
+
+
+    cancelStepRelation() {
+        this.opRecordedEdited = false;
+        this.cancelWorkOrder();
+    }
+
+    getListGridConfigs() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": self.domain.active,
+        };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !self.newRec) {
+                e.component.selectRowsByIndexes(0);
+                self.selectedStepIndex = 0;
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.newRec);
+            }
+        };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (self.opRecordedEdited == false) {
+                self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedStepIndex);
+            }
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+
+        gridConfig.onInitNewRow = (e) => {
+            e.data.stepOrderSub = 1;
+            //e.data.routingNumber = this.domain.routingData.routeCode.routingNumber;
+            e.data.altOperation = "N";
+            e.data.launchExternalType = "N";
+            //e.data.routingSequenceId = this.domain.routingData.routeCode.routingSequenceId;
+            e.data.opControlInspection = 'F';
+            e.data.opControlManufacturing = 'F';
+            e.data.opControlOsp = 'F';
+            e.data.fromHost = 'F';
+        }
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length != 0) {
+                self.newRec = self.opStepListGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRec);
+            }
+
+        };
+
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'launchExternalType') {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'N', "value": 'N' },
+                            { "key": 'I', "value": 'I' },
+                            { "key": 'S', "value": 'S' },
+                        ],
+                        "valueExpr": 'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if (col.dataField === 'altOperation') {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'Y', "value": 'Y' },
+                            { "key": 'N', "value": 'N' },
+                        ],
+                        "valueExpr": 'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if (col.dataField === 'operationCode') {
+                    col.lookup = {
+                        "dataSource": self.operationCodes,
+                        "valueExpr": 'operationCode',
+                        "displayExpr": 'operationCode'
+                    };
+                }
+            });
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField == "operationCode") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.operationCode = args.value;
+                    for (var i = 0; i < self.operationCodes.length; i++) {
+                        if (self.operationCodes[i].operationCode == args.value) {
+                            e.row.data.opcodeRevision = self.operationCodes[i].revision;
+                            e.row.data.fromHost = self.operationCodes[i].opControlFromHost;
+                            e.row.data.opControlInspection = self.operationCodes[i].opControlInspection;
+                            e.row.data.opControlManufacturing = self.operationCodes[i].opControlManufacturing;
+                            e.row.data.opControlOsp = self.operationCodes[i].opControlOsp;
+                            e.row.data.reworkStep = self.operationCodes[i].reworkStep;
+                            e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
+                            e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
+                            e.row.data.businessUnit = self.operationCodes[i].businessUnit;
+                        }
+                    }
+
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            }
+
+            if (e.dataField != "operationCode") {
+                e.editorOptions.onValueChanged = function (args) {
+                    if (self.opRecordedEdited == false) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    $log.info('onValueChanged', args);
+                    e.setValue(args.value);
+                    self.opRecordedEdited = true;
+                    self.domain.recordEdited = true;
+                }
+            }
+
+        };
+
+
+        return gridConfig;
+    }
+
+
+
+    getRouteCodeData() {
+        if (this.domain.selectedListRow) {
+            let params = {
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "businessUnit": this.userData.businessUnit
+            }
+
+            this.dataService.getWoOpStepRel(params)
+                .then(data => {
+                    $log.info('operationList: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#generalRoutingOpWarningModal').modal('show');
+                    }
+                    else {
+                        this.opStepListGridData = data.data.woOpStepList;
+                    }
+                });
+        }
+    }
+
+    getOperationCodes() {
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+        }
+
+        this.dataService.getRoutingOpCodes(params)
+            .then(data => {
+                $log.info('routingList: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#generalRoutingOpWarningModal').modal('show');
+                }
+                else {
+                    this.operationCodes = data.data.operationList;
+                    this.gridListConfig = this.getListGridConfigs();
+                }
+            });
+    }
+
+
+    getOperationNotesData(data) {
+        if (this.opStepListGridData) {
+            let request = {
+                "stepSn": data.stepSn,
+                "businessUnit": this.userData.businessUnit
+            }
+
+            this.woOpStepRelService.getOperationNotes(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        self.$state.go('error', { data: data.message });
+                    }
+                    else {
+                        this.operationNotes = data;
+                        this.stepOrderAttachSettings.attachmentGrp = data.attachmentGrp;
+                    }
+                });
+        }
+    }
+}
+
+export default WOOpStepRelController;

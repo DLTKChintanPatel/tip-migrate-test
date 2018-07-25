@@ -101,14 +101,14 @@ class WOSerialNumbersController extends MasterDataController {
                 "businessUnit": this.userData.businessUnit
             }
 
-            this.woNotesService.getWoSerialNumbers(request)
+            this.woSerialNumbersService.getWoSerialNumbers(request)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         self.$state.go('error', { data: data.message });
                     } 
                     else{
-                        this.woSerialNumbersGridData = data.text;
+                        this.woSerialNumbersGridData = data.snTransCurrList;
                     }
             });
         }

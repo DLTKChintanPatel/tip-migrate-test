@@ -17,6 +17,8 @@ class SpecificInstructionDomain {
         this.saveDataDisable = true;
         this.isDataModified = false;
         this.deleteDisable = true;
+        this.createNewDisable = false;
+        this.isCopyHeaderDisable = true;
         this.isCreatingNewSpecificInstruction = false;
         this.snSetupObj = {};
     }
@@ -27,6 +29,11 @@ class SpecificInstructionDomain {
 
     dumpToLog() {
         $log.info('specificInstruction', OC.get(this));
+    }
+
+    dataModified() {
+        this.isDataModified = true;
+        this.saveDataDisable = false;
     }
 
     static factory () {

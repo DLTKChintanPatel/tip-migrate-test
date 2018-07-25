@@ -487,6 +487,10 @@ class DataService {
         return this.doPut( 'find/dmTemplates', params );
     }
 
+    applyDmTemplate ( params ) {
+        return this.doPut( 'dm/applyTemplate', params );
+    }
+
     createIpRecord ( params ) {
         return this.doPut( 'ip/create', params );
     }
@@ -3109,19 +3113,28 @@ class DataService {
         return this.doPut( 'wo/getWoSerialNumbers', params );
     }
 
+    getWoPickList ( params ) {
+        return this.doPut( 'wo/getWoPickList', params );
+    }
+
+    getWoBOM ( params ) {
+        return this.doPut( 'wo/getWoBOM', params );
+    }
+
+    getWoOpStepRel ( params ) {
+        return this.doPut( 'wo/getWoOpStepRel', params );
+    }
+	
     getRoutingStepRelation( params ){
         return this.doPut('getRoutingStepRelation',params);
     }
 
     getWorkInstructionList( params ){
         return this.doPut('getWorkInstructionList', params );
-    }
 
     deletespecificinstructiondata( params ){
         return this.doPut('deletespecificinstructiondata', params );
     }
-
-    static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
     }
