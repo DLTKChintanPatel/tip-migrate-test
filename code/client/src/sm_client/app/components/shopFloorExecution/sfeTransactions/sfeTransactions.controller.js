@@ -1,3 +1,4 @@
+// LINT_TAG 15FEAF33D3915B75E44323E7F3DFE55B21CF0C7351C03D0758B4948D02C980DA
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -5,7 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
 
 class SfeTransactionsController extends ShopFloorExecutionController {
-    constructor ( sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $compile$location, $timeout ) {
+    constructor ( sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
         super( 'sfeTransactions', dataService, shopfloorexecutiondomain, sfeTransactionsService, $state, $stateParams, $q, $scope, $timeout, $location );
 
         this.sfeTransactionsService = sfeTransactionsService;
@@ -89,7 +90,7 @@ class SfeTransactionsController extends ShopFloorExecutionController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
             var dataGrid = getGridInstance( this.transGridContainer );
 
             e.component.selectRowsByIndexes( 0 );
@@ -228,33 +229,33 @@ class SfeTransactionsController extends ShopFloorExecutionController {
         this.updateViews();
     }
 
-    drilldownOperator(index) {
-        let datagrid = getGridInstance(this.transGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.operator, this.vari[0].OPERATOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
+    drilldownOperator ( index ) {
+        let datagrid = getGridInstance( this.transGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.operator, this.vari[0].OPERATOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
         }
     }
 
-    drilldownRevisedBy(index) {
-        let datagrid = getGridInstance(this.transGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
+    drilldownRevisedBy ( index ) {
+        let datagrid = getGridInstance( this.transGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
         }
     }
 
-    drilldownOperatorResponsible(index) {
-        let datagrid = getGridInstance(this.transGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.operresp, this.vari[0].OPERATOR_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
+    drilldownOperatorResponsible ( index ) {
+        let datagrid = getGridInstance( this.transGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.operresp, this.vari[0].OPERATOR_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
         }
     }
 }

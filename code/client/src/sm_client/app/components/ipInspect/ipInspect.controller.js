@@ -1,3 +1,4 @@
+// LINT_TAG 5182E3EA202D248340D5D55634C57C3C1F1366E107D0C965CB5AF60A6FD1A151
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1091,7 +1092,7 @@ class IpInspectController extends ComponentController {
                 "lockRecord": this.canEditIP()
             };
             var self = this;
-            promise = this.ipInspectService.getIPInspectDTO( params ).then( data => {
+            promise = this.getIPInspectDTO( params ).then( data => {
                 $log.info( "getInspectionData: ", data );
                 if ( data.message ) {
                     self.setIpInspectMessage( this.getVariMessage( data.message ) );

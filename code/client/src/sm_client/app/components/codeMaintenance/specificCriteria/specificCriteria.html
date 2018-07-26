@@ -5,8 +5,8 @@
             <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
-            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
+            <!-- <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button> -->
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -15,8 +15,8 @@
             <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="vm.domain.deleteDisable" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.domain.saveDataDisable" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-click="vm.cencelEdit()" ng-disabled="vm.domain.saveDataDisable" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-click="vm.cencelEdit()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -30,7 +30,7 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
-            <input type="number" ng-model="vm.domain.headerData.subStepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess">
+            <input type="number" ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
