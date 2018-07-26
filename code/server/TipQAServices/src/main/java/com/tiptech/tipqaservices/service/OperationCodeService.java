@@ -1,4 +1,4 @@
-// LINT_TAG A113514466D21D8DE94604010FAE362E024F9A653D7912F17CB98412FC5DC116
+// LINT_TAG F826C439964FC737EB311E9FBBDD211D937C3D484ACEA4C231D13F660051951A
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -132,10 +132,8 @@ public class OperationCodeService {
                     }
                 }
                 else{
-                    OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
-                    requestForOpeartionCodeExistInDb.setOperationCode(request.getOperationRecord().getOperationCode());
-                    boolean operationCodeExist = false;
-                    operationCodeExist = (!isNull(operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList()) && !operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList().isEmpty());
+                    //refactored check for existing operation code to doesOperationCodeExist
+                    boolean operationCodeExist = doesOperationCodeExist(request.getOperationRecord().getOperationCode(), businessUnits);
                     if(!operationCodeExist){
                         request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
                         request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
@@ -164,6 +162,16 @@ public class OperationCodeService {
             }
         }   
         return response;
+    }
+    
+    //checks if operation code exists.
+    //be sure the businessUnitList is grabbed using getAllowQueryLbuCodeMaint where needed before using
+    public boolean doesOperationCodeExist(String operationCode, List<String> businessUnitList){
+        OperationCodeQueryRequestDTO requestForOpeartionCodeExistInDb =  new OperationCodeQueryRequestDTO();
+        requestForOpeartionCodeExistInDb.setOperationCode(operationCode);
+        boolean operationCodeExist = false;
+        operationCodeExist = (!isNull(operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList()) && !operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnitList).getOperationCodeList().isEmpty());
+        return operationCodeExist;
     }
     
     private void saveOpCodeToSkillLevelRel(SaveOperationCodeDataRequestDTO request, List<String> businessUnits){
@@ -400,7 +408,7 @@ public class OperationCodeService {
         return response;
     }
     
-    public BaseDTO createOrUpdateMultipleCriteria(OperationToCommonCriteriaListRequestDTO request)throws Exception{
+    public BaseDTO createOrUpdateMultipleOpToCommonCriteria(OperationToCommonCriteriaListRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
         for(OperationToCommonCriteriaRequestDTO opToComCrit : request.getOpToCritList()){

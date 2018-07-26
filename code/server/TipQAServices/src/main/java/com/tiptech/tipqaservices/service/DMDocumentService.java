@@ -22,10 +22,12 @@ import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
@@ -107,6 +109,18 @@ public class DMDocumentService {
         response.setDmType(dmType);
         return response;
     }
+    
+    public DMTypeListResponseDTO getDmTypeList(DmTypeListRequestDTO request) throws Exception{
+        
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        List<String> dmTypes = allowDenyMap.get("DMTypesCreate");
+        
+        List<DmType> dmTypeList= dmTypeDAO.getDmTypeList(request.getBusinessUnit() , dmTypes);
+        DMTypeListResponseDTO response = new DMTypeListResponseDTO();
+        response.setDmTypeList(dmTypeList);
+        return response;
+    }
+    
     
     public DocumentFamilyViewResponseDTO getDocumentFamilyView(DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException{
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();

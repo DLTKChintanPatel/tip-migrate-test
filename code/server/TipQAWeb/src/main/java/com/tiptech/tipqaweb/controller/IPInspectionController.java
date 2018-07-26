@@ -10,9 +10,11 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
+import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
@@ -596,5 +598,37 @@ public class IPInspectionController {
         return response;
     }
     
+    
+    @RequestMapping(value = "ipMaintenance/getIpCriteriaHistory", method = RequestMethod.PUT)
+    public GetIpCriteriaHistAuditTrailResponseDTO getIpCriteriaHistory(@RequestBody IpCriteriaBaseRequestDTO request){
+        GetIpCriteriaHistAuditTrailResponseDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = inspectionService.getIpCriteriaHistory(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GetIpCriteriaHistAuditTrailResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ipMaintenance/deleteIpCriteria", method = RequestMethod.PUT)
+    public BaseDTO deleteIpCriteria(@RequestBody IpCriteriaBaseRequestDTO request){
+        BaseDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                inspectionService.deleteIpCriteria(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
 }
