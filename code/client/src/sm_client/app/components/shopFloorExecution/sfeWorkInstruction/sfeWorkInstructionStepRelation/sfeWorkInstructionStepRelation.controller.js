@@ -48,7 +48,14 @@ class sfeWorkInstructionStepRelationController extends sfeWorkInstruction {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e ); 
             self.domain.workInstructions.selectedOperationStepIndex = self.domain.workInstructions.opListGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];  
+            self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];
+            
+            //clear out specific instructions domain
+            self.domain.workInstructions.specificInstructionsIndex = [];
+            self.domain.workInstructions.specificInstructions = [];
+            self.domain.workInstructions.specificInstructionsHeader = [];
+            self.domain.workInstructions.specificInstructionsText = [];
+            self.domain.workInstructions.specificInstructionsHeaderText = [];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

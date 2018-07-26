@@ -6,10 +6,10 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
-import woListComponent from './woList.component';
-import woListService from './woList.svc';
+import woOpStepRelComponent from './woOpStepRel.component';
+import woOpStepRelService from './woOpStepRel.svc';
 
-let woList = angular.module('woList', [
+let woOpStepRel = angular.module('woOpStepRel', [
     'ui.router',
     'dx',
     'ngSanitize',
@@ -20,12 +20,12 @@ let woList = angular.module('woList', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.masterdata.mdworkorder.wolist', {
-                url: '/wolist',
-                template: '<wolist></wolist>'
+            .state('app.masterdata.mdworkorder.woopsteprel', {
+                url: '/woopsteprel',
+                template: '<woopsteprel></woopsteprel>'
             });
     })
-.directive('wolist', woListComponent)
-.factory('woListService', woListService.factory);
+.directive('woopsteprel', woOpStepRelComponent)
+.factory('woOpStepRelService', woOpStepRelService.factory);
 
-export default woList;
+export default woOpStepRel;

@@ -109,6 +109,9 @@
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SFEfrmGOperation828}">
                                                 <a ng-click="vm.setURL('app.operationcode.operationcodequery')" href="#">{{vm.vari[0].OPERATION_CODE}}</a>
                                             </li>
+                                            <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.SNfrmSnSpecInstruct218}" ng-disabled="!vm.userData.menuAccessMap.SNfrmSnSpecInstruct218 || vm.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N'">
+                                                <a ng-click="vm.setURL('app.codemaintenance.specificinstruction.specificinstructionquery')" href="#">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</a>
+                                            </li>
                                             <li ng-class="{ 'ng-hide': !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
                                                 <a ng-click="vm.setURL('app.specificcriteria.specificcriteriaquery')" href="#">{{vm.vari[0].SPECIFIC_CRITERIA}}</a>
                                             </li>
@@ -370,6 +373,12 @@
                                 </a>
                             </li>
                         </ul>
+                    </li>
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SNfrmSnSpecInstruct218}" ng-disabled="!vm.userData.menuAccessMap.SNfrmSnSpecInstruct218 || vm.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N'">
+                        <a ui-sref="app.codemaintenance.specificinstruction.specificinstructionquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</span>
+                        </a>
                     </li>
                     <li class="nav-item">
                         <a ui-sref="app.documentviewer.documentviewerquery">

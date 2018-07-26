@@ -73,8 +73,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         // this.dateApproved = undefined;
         // this.dateCompleted = undefined;
 
-        // this.domain.deleteDisable = true;
-        // this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
+        this.domain.saveDataDisable = true;
     }
 
     performQuery(){

@@ -151,7 +151,7 @@ class WorkOrderController extends MasterDataController {
 
     checkViewOnlyState() {
         this.viewOnlyState = false;
-        if (!this.domain.isWOActiveList) {
+        if (!this.domain.active) {
             this.viewOnlyState = true;
         }
     }

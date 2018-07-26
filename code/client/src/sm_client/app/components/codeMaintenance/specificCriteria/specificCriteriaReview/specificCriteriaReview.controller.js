@@ -13,6 +13,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         // this.domain.clear();
         this.specificCriteriaReviewService = specificCriteriaReviewService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.specificcriteriadomain = specificcriteriadomain;
 
         var self = this;
 
@@ -30,6 +31,194 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             }
         });
 
+        $scope.$on('UPDATE_DOMAIN_OBJ', function(event,arg){
+            self.updateDomainCritObjectOnTabChange();
+        });
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+        } );
+        
+
+        $('#reviewApprovalComments').on("DOMSubtreeModified",function(){
+            console.log("DOMSubtreeModified: reviewApprovalComments")
+            if(!self.dataLoading){
+                self.critRecord.isReviewTextRevised = 'T';
+                self.critRecord.reviewText = $("#reviewApprovalComments").html();
+                self.dataChanged();
+            }
+        });
+
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+            self.isDataModified = false
+            self.clear
+            self.loadDataOnScreen();
+        });
+
+        this.isDataModified = false
+        // this.readyForApprDisable = false;
+        // this.markAsApprDisable = false;
+        this.loadDataOnScreen();
+    }
+
+    loadDataOnScreen(){
+        let self = this;
+        this.dataLoading = true;
+        this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy(this.specificcriteriadomain.modifiedCritRecord) : angular.copy(this.specificcriteriadomain.selectedListRow);
+        if(this.critRecord){
+            // this.dateApproved = this.frmtDateToDate(this.critRecord.dateApproved);
+            // this.dateCompleted = this.frmtDateToDate(this.critRecord.dateCompleted);
+            if(this.critRecord.isReviewTextRevised == 'F'){
+                this.loadReviewCommentMemoText();
+            }
+            else{
+                $("#reviewApprovalComments").html(this.critRecord.reviewText);
+            }
+
+        }
+        this.manageScreenAccess();
+        setTimeout( function () {
+            self.dataLoading = false;
+        }, 300 );
+    }
+
+    manageScreenAccess(){
+        this.isScreenReadOnly = false;
+        this.specificcriteriadomain.createNewDisable = true
+        this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord? false: true;
+        if(this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)){
+            this.isScreenReadOnly = true;
+            $('#reviewApprovalComments').attr('contenteditable',!this.isScreenReadOnly);
+            this.specificcriteriadomain.deleteDisable = true
+            if(this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V"){
+                this.specificcriteriadomain.createNewDisable = true
+            }
+        }
+    }
+
+    dataChanged(){
+        if(!this.dataLoading && !this.isScreenReadOnly){
+            this.isDataModified = true;
+            this.specificcriteriadomain.saveDataDisable = false
+            this.specificcriteriadomain.createNewDisable = true
+            this.specificcriteriadomain.deleteDisable = true
+        }
+    }
+
+
+
+    loadReviewCommentMemoText(){
+        var deferred = this.$q.defer();
+            let memoTextReqDto = {
+                "moduleType": "IP",
+                "rStatus": "A",
+                "mtsn": this.critRecord.reviewCommentsMtsn,
+                "businessUnit": this.critRecord.businessUnit
+            };
+
+            if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.specificCriteriaReviewService.getMemoText(memoTextReqDto)
+                    .then(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.reviewComment = data.memoHtml;
+                            this.dataLoading = true;
+                            $("#reviewApprovalComments").html(this.reviewComment);
+                            this.critRecord.reviewText = this.reviewComment
+                        }
+                        else{
+                            $("#reviewApprovalComments").html("");
+                        }
+                        this.dataLoading = false;
+                        deferred.resolve();
+                    });
+            }
+            else{
+                $("#reviewApprovalComments").html("");
+                deferred.resolve();
+            }
+
+        return deferred.promise;
+
+    }
+
+    updateDomainCritObjectOnTabChange(){
+        if(this.critRecord){
+            if(this.isDataModified && !this.isScreenReadOnly){
+                // this.assignBooleanFieldToStringProperty();
+                this.specificcriteriadomain.modifiedCritRecord = this.critRecord;
+            }
+            else{
+                this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord? this.specificcriteriadomain.modifiedCritRecord: null
+            }
+        }
+    }
+
+    readyForApproval(){
+        if(!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp()){
+            this.critRecord.completedBy = this.userData.loginId
+            this.critRecord.isCompletedByModified = "T"
+            this.isDataModified = true;
+            this.saveRecord();
+        }
+    }
+
+    markAsApproved(){
+        if(!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp()){
+            this.critRecord.approvedBy = this.userData.loginId
+            this.critRecord.isApprovedByModified = "T"
+            this.isDataModified = true;
+            this.saveRecord();
+        }
+    }
+
+    isLoginIdSameAsRevisedBy(){
+        if(this.specificcriteriadomain.ipSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId){
+            this.warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
+            angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
+            return true;
+        }
+        return false;
+    }
+
+    isLoginIdApprGrpInIPSetupApprGrp(){
+        if(this.specificcriteriadomain.ipSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.specificcriteriadomain.ipSetup.approvalGroup) == -1)){
+            this.warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
+            this.warningMessage = this.warningMessage.replace( "%1%", this.specificcriteriadomain.ipSetup.approvalGroup );
+            angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
+            return true
+        }
+        return false;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( (super.getGoingToState().includes("app.specificcriteria.specificcriterialist") || super.getGoingToState().includes("app.specificcriteria.specificcriteriaquery") ) 
+                        && this.isDataModified ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
+                }
+                else{
+                    this.updateDomainCritObjectOnTabChange();
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
     
   
