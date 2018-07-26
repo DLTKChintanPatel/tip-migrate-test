@@ -3,14 +3,14 @@ import $log from 'hlog';
 import 'angular-ui';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring, gridRefresh } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, restService) {
+    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope,  $filter, $location, restService) {
         super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
 
         this.location = $location;
@@ -32,7 +32,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smDomainData = {};
         this.smRecord = {};
         this.smDocumentsSubmittal = {};
-        var thisScope = $scope;
+        this.Scope = $scope;
+        this.inputElem = null;
+        this.fileRef = [];
+        this.disableSubmitBtn = true;
+        this.attachedDocuments = [];
         if (!this.domain.accessMap.tsAssocDox7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -103,6 +107,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.loadSMAssociatedDocumentsGrid();
         this.gridCanEdit = this.userData.allowDenyMap['DMTypesCreate'].includes('DM'); //.contains('DM')?true:false;  
         this.applyMenuItemAccess();
+
     }
 
     getListGridConfig() {
@@ -631,16 +636,18 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0]);
         gridConfig['selection'] = { mode: 'single' };
-        gridConfig['editing'] = { mode: 'row', editEnabled: false };
-        gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
-            'editing.allowAdding': 'vm.gridcanedit'
+        gridConfig['editing'] =  {
+            mode: 'row'
         }
-        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['bindingOptions'] =  {
+            dataSource: 'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        }
+        gridConfig['paging'] = {
+            "pageSize": 10
+        };
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
-            superOnContentReady(e);
-            var dataGrid = getGridInstance(this.smDocumentsSubmittalGridContainer);
             this.gridInstance = e.component;
             e.component.selectRowsByIndexes(0);
             var keys = this.gridInstance.getSelectedRowKeys();
@@ -657,8 +664,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
         }
 
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.gridConfigList, this.vari[0]);
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName);
+        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;
     }
 
@@ -673,7 +680,85 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smDocumentsSubmittal.poLineNum = "";
         this.smDocumentsSubmittal.poReleaseNum = "";
         this.smDocumentsSubmittal.dmTypeDesc = "";
+        this.attachedDocuments = [];
+        this.smDocumentsSubmittalGridData = [];
+        this.disableSubmitBtn = true;
     }
+
+    selectFiles() {
+        let self = this;
+        if ( this.inputElem == null ) {
+            this.inputElem = document.createElement( "INPUT" );
+            this.inputElem.setAttribute( "type", "file" );
+            this.inputElem.setAttribute( "ng-model", "file" );
+            this.inputElem.setAttribute( "ng-change", "uploadFileChecks()" );
+            this.inputElem.setAttribute("multiple", "true");
+            this.inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                self.fileRef = selectedFiles;
+                self.uploadFileChecks();
+                evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
+            }, false );
+        }
+        this.inputElem.click();
+    }
+
+    uploadFileChecks () {
+        let self = this;
+        //User presses cancel on the file dialog the fileRef can be null.
+        if ( !this.fileRef ) {
+            return;
+        }
+
+        if ( this.fileRef.length > 0 ) {
+            this.disableSubmitBtn = false;
+            Array.prototype.forEach.call(this.fileRef, fileObj => {
+                self.preparedFile(fileObj);
+            }); 
+            this.smDocumentsSubmittalGridData = this.attachedDocuments;
+            gridRefresh( this.smDocumentsSubmittalGridContainer ); 
+        }
+    }
+    
+    preparedFile (fileInfo) {            
+        let attachmentUploadDTO ={};
+
+        attachmentUploadDTO.filename = fileInfo.name;
+        attachmentUploadDTO.businessUnit = "";
+        attachmentUploadDTO.supplier = "";
+        attachmentUploadDTO.siteCode = "";
+        attachmentUploadDTO.dmTypeCode = "";
+        attachmentUploadDTO.poNumber = "";
+        attachmentUploadDTO.poLine = "";
+        attachmentUploadDTO.releaseNum = "";
+        attachmentUploadDTO.receiverNum = "";
+        attachmentUploadDTO.docTitle = "";
+        attachmentUploadDTO.documentIdentifier = "";
+        attachmentUploadDTO.documentRevision = "";
+        attachmentUploadDTO.dmReferenceDoc = "";
+
+        //converting Base64
+        var reader = new FileReader();
+        let self_ = this;
+        reader.onload = (function(evt) {
+           var binary = '';
+           var bytes = new Uint8Array(evt.target.result);
+           var len = bytes.byteLength;     
+           for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode( bytes[ i ] );
+            }
+                
+            attachmentUploadDTO.document = window.btoa( binary );//base64js.fromByteArray(bytes);
+        });
+        
+        reader.readAsArrayBuffer(fileInfo);
+        this.attachedDocuments.push(attachmentUploadDTO);     
+    }
+
+    submitAttachedDocs(){
+        //Submit the attachedDocuments
+    }
+
 }
 
 export default SmAssociatedDocumentsController;
