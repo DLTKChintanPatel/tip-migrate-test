@@ -1,6 +1,8 @@
+// LINT_TAG 672412C8AD152807DF6EC4FB44814114DF8745239CF911EB33E38A26A72E3F8E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -8,24 +10,32 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class IpPgrpToCrit  implements java.io.Serializable {
 
-
-     private long ipPgrpToCritPk;
      private String partGroup;
      private String critCode;
-     private Long critCodeOrder;
+     private Long critCodeOrder; //nullable
      private String operationCode;
      private String businessUnit;
+     private long ipPgrpToCritPk;
+     private String warehouse; //nullable
+    //extension table values, not included in hibernate mapping.
+    //not included in constructors
+    private String revisedBy;
+    private Date dateRevised;
+    
+    //not included in table mapping, part of ip_comm_crit
+    private String description; //crit code description
+    private String originatingBusinessUnit; //businessUnit of ip_comm_crit
 
     public IpPgrpToCrit() {
     }
 
-	
     public IpPgrpToCrit(long ipPgrpToCritPk, String partGroup, String critCode, String businessUnit) {
         this.ipPgrpToCritPk = ipPgrpToCritPk;
         this.partGroup = partGroup;
         this.critCode = critCode;
         this.businessUnit = businessUnit;
     }
+    
     public IpPgrpToCrit(long ipPgrpToCritPk, String partGroup, String critCode, Long critCodeOrder, String operationCode, String businessUnit) {
        this.ipPgrpToCritPk = ipPgrpToCritPk;
        this.partGroup = partGroup;
@@ -34,53 +44,97 @@ public class IpPgrpToCrit  implements java.io.Serializable {
        this.operationCode = operationCode;
        this.businessUnit = businessUnit;
     }
-   
-    public long getIpPgrpToCritPk() {
-        return this.ipPgrpToCritPk;
-    }
-    
-    public void setIpPgrpToCritPk(long ipPgrpToCritPk) {
-        this.ipPgrpToCritPk = ipPgrpToCritPk;
-    }
+
     public String getPartGroup() {
-        return this.partGroup;
+        return partGroup;
     }
-    
+
     public void setPartGroup(String partGroup) {
         this.partGroup = partGroup;
     }
+
     public String getCritCode() {
-        return this.critCode;
+        return critCode;
     }
-    
+
     public void setCritCode(String critCode) {
         this.critCode = critCode;
     }
+
     public Long getCritCodeOrder() {
-        return this.critCodeOrder;
+        return critCodeOrder;
     }
-    
+
     public void setCritCodeOrder(Long critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
     }
+
     public String getOperationCode() {
-        return this.operationCode;
+        return operationCode;
     }
-    
+
     public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
     }
-    public String getBusinessUnit() {
-        return this.businessUnit;
-    }
     
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
 
+    public long getIpPgrpToCritPk() {
+        return ipPgrpToCritPk;
+    }
 
+    public void setIpPgrpToCritPk(long ipPgrpToCritPk) {
+        this.ipPgrpToCritPk = ipPgrpToCritPk;
+    }
 
+    public String getWarehouse() {
+        return warehouse;
+    }
 
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+
+//extension table
+    public String getRevisedBy() {    
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+//end extension table
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
+    
+    
 }
-
-

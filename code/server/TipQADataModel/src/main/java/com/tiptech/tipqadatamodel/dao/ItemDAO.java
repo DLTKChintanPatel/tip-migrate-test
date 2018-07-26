@@ -1,3 +1,4 @@
+// LINT_TAG F54F7B0EF010424A20AFA3F1E80429B8294CDD8251E9120E6462ACC89623EB06
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -67,7 +68,7 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulPartNumber", partNumber));
         cr.add(Restrictions.eq("RStatus", "A"));
-        boolean isSerialized = isNull(aIsSerialized) ? false : aIsSerialized;
+        boolean isSerialized = aIsSerialized != null && aIsSerialized;// linter forced a change. used to be: isNull(aIsSerialized) ? false : aIsSerialized;
         if (isSerialized) {
             if (!StringUtils.isEmpty(serialNumber)) {
                 cr.add(Restrictions.eq("ulSerialNumber", serialNumber));

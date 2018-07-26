@@ -2738,7 +2738,6 @@ IP_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching h
 IP_CRIT_NOT_FOUND = Ip Criteria does not exist in the Database.
 SPECIFIC_CRITERIA_HISTORY = Specific Criteria History
 
-
 WARNING = Warning
 IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED = Is this attachment considered "Proprietary" or "Export Restricted"?
 ERROR = Error
@@ -2752,3 +2751,17 @@ WO_BOM = Work Order BOM
 CURR_ROUTING_HEADER_REV = Current Routing Header Revision
 AUDIT_TRAIL_ROUTING_HEADER_REV = Audit Trail Routing Header Revision
 STEP_ORDER_NOTES = Step Order Notes
+SUBMIT_DOC = Submit Document(s)
+DOC_SUBMITTAL = Document Submittal
+SELECT_FILES = Select Files
+PO_REL_NUM = PO Released Number
+WORK_ORDER_OPERATION_STEPS_NOT_FOUND = Work order operation steps not found.
+CUSTOM_FIELDS_ARE_EMPTY = One or more required Custom Data Capture fields (Data) have not been populated.
+PO_REL_NUM = PO Released NumberPLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
+DUPLICATE_CRITERIA_EXISTS = A duplicate Common Criteria Relation already exists in the database. Please re-enter
+OPERATION_CODE_COMMON_RELATION = Operation Code Common Relation
+OPERATION_CODE_LIST = Operation Code List
+PART_GROUP_LIST = Part Group List
+COMMON_CRITERIA_RELATION = Common Criteria Relation
+PART_GROUP_TO_COMMON_RELATION = Part Group to Common Relation
+NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST = No Part Numbers were found that are associated to the selected Routing Record. If you wish to use a Part Number to manage your Work Instructions, please enter a Part Number in the header and refresh

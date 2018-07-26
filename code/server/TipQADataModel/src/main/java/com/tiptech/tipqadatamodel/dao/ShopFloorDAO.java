@@ -1,4 +1,4 @@
-// LINT_TAG 26C7ABC4236BDCEFEAD95F4D072593C787D4DBC0A2E025792EB828B47A6C34B4
+// LINT_TAG E810BDFD2F5E1495CCAD0A0E384CA3D8A69607F89D4553CB58F8C23DD0575B08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -783,26 +784,49 @@ public class ShopFloorDAO extends BaseDAO {
 
         return response;
     }
+    
+    public long getMinStepSn(String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder( 512 );
+        sql.append( "SELECT MIN(STEP_SN)\n" +
+                    "FROM G_WORK_ORDER_OPERATION_STEPS\n" +
+                    "WHERE WORK_ORDER       = :workOrder\n" +
+                    "AND OPERATION_CODE = :operationCode\n" +
+                    "AND STEP_ORDER       = :stepOrder\n" +
+                    "AND STEP_ORDER_SUB   = :subStepOrder\n" +
+                    "AND BUSINESS_UNIT    = :businessUnit" );
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter( "workOrder", workOrder );
+        query.setParameter( "operationCode", operationCode );
+        query.setParameter( "stepOrder", stepOrder );
+        query.setParameter( "subStepOrder", subStepOrder );
+        query.setParameter( "businessUnit", businessUnit );
 
-    public GWorkOrderOperationSteps getOperationSteps ( long mtsn, String businessUnit ) {
+        long value = ((Number)query.uniqueResult()).longValue();
+        return value;
+    }
+
+    public GWorkOrderOperationSteps getOperationSteps ( long stepSn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GWorkOrderOperationSteps.class );
-        cr.add( Restrictions.eq( "stepSn", mtsn ) );
+        cr.add( Restrictions.eq( "stepSn", stepSn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         Object temp = cr.uniqueResult();
         GWorkOrderOperationSteps sfeOperationSteps = (GWorkOrderOperationSteps) temp;
         return sfeOperationSteps;
     }
 
-    public void updateOperationStepsStepSN ( Long stepSn, Long stepOrderSn, String businessUnit ) {
+    public void updateOperationStepsStepSN ( Long stepSn, long stepOrderSn, long attachmenetGrp, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
                 + " SET STEP_ORDER_MTSN = :orderSn \n"
+                + " ,STEP_ORDER_ATTACHMENT_GRP = :attachmentGrp \n"
                 + " WHERE STEP_SN = :stepSn AND BUSINESS_UNIT = :businessUnit" );
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "orderSn", stepOrderSn );
+        query.setParameter( "attachmentGrp", attachmenetGrp );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "stepSn", stepSn );
         query.executeUpdate();
