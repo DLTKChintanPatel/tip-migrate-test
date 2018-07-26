@@ -2744,3 +2744,4 @@ WO_BOM = Work Order BOM
 CURR_ROUTING_HEADER_REV = Current Routing Header Revision
 AUDIT_TRAIL_ROUTING_HEADER_REV = Audit Trail Routing Header Revision
 STEP_ORDER_NOTES = Step Order Notes
+NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST = No Part Numbers were found that are associated to the selected Routing Record. If you wish to use a Part Number to manage your Work Instructions, please enter a Part Number in the header and refresh
