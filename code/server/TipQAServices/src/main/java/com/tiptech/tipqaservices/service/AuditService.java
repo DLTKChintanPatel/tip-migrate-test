@@ -1,3 +1,4 @@
+// LINT_TAG 9E0BE81025D05A882D371B3778ED9FF4994E6372C82A984CF7B8485136EC4D02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,12 +78,10 @@ import com.tiptech.tipqadatamodel.dto.PassFailCodesDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
@@ -119,8 +118,6 @@ import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -149,7 +146,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
@@ -253,9 +249,6 @@ public class AuditService {
     
     @Autowired
     private AttachmentsDAO attachmentsDAO;
-    
-    @Autowired
-    private AttachmentsService attachmentsService;
     
     @Autowired
     private ContractDAO contractDAO;
@@ -369,7 +362,7 @@ public class AuditService {
     
     public CreateOrUpdateAuditRequestDTO createOrUpdateAudit(CreateOrUpdateAuditRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
         CreateOrUpdateAuditRequestDTO request = req;
-        if(!StringHelper.isNullorEmpty(request.getAmRecord().getAuditType())){
+        if(!isNullorEmpty(request.getAmRecord().getAuditType())){
             AmRecord amRecord = null;
             long amRecordPk = 0;
             if(request.isIsAuditUpdating()){
@@ -385,7 +378,7 @@ public class AuditService {
             }else if(request.isIsAuditCreating()){
                 amRecord = new AmRecord(); 
             }
-            if(StringHelper.isNullorEmpty(request.getMessage())){
+            if(isNullorEmpty(request.getMessage())){
                 BeanUtils.copyProperties(request.getAmRecord(), amRecord, PropertyHelper.getNullPropertyNames(request.getAmRecord()));
                 List<String> businessUnits = businessUnitService.getBusinessUnitList(amRecord.getBusinessUnit());
                 AmType amType = auditDAO.getAmType(amRecord.getAuditType(), amRecord.getAuditTypeRev(), businessUnits);
@@ -505,9 +498,9 @@ public class AuditService {
         memoRequestDTO.setrStatus("A");
         memoRequestDTO.setModuleType("AM");
         MemoResponseDTO memoResponse = new MemoResponseDTO();
-        if (!Objects.isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
+        if (!isNull(memoRequestDTO.getMtsn()) && memoRequestDTO.getMtsn() != 0) {
             memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), false); 
-            if(memoResponse.getMtsn() == 0 || StringHelper.isNullorEmpty(memoResponse.getText().trim()) || StringHelper.isNullorEmpty(memoResponse.getText().trim())){
+            if(memoResponse.getMtsn() == 0 || isNullorEmpty(memoResponse.getText().trim()) || isNullorEmpty(memoResponse.getText().trim())){
                 memoResponse = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit(), true); 
             }
             memoResponse.setText(memoResponse.getText());
@@ -557,10 +550,8 @@ public class AuditService {
         
         //rStatus of inactive
         boolean isQueryForInactive = false;
-        if(!StringHelper.isNullorEmpty(req.getrStatus())){
-            if(req.getrStatus().equals("I")){
-                isQueryForInactive = true;
-            }
+        if(!isNullorEmpty(req.getrStatus()) && req.getrStatus().equals("I")){
+            isQueryForInactive = true;
         }
         
         for(AuditListResultDTO audit : resultList){
@@ -899,7 +890,7 @@ public class AuditService {
             if(isSuccess){
                 response.setAmResult(amResult);
                 transactionManagementService = transactionManagementService.getInstance();
-                Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
+                transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditCriteriaSave.toString(), remoteHost, 1);
             }
         }
 
@@ -989,7 +980,7 @@ public class AuditService {
         //Todo : Check for update in memotext? and other fields. 
         long inspMtsn = 0;
         boolean isSuccess = false;
-        if(!StringHelper.isNullorEmpty(request.getAuditRemarksText())){
+        if(!isNullorEmpty(request.getAuditRemarksText())){
             inspMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getAuditRemarksText(), request.getInspMtsn());
             amRecord.setInspMtsn(inspMtsn);
         };
@@ -1007,7 +998,7 @@ public class AuditService {
         
         if(isSuccess){
             transactionManagementService = transactionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
+            transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
         }
         response.setIsSuccess(isSuccess);
         return response;
@@ -1085,7 +1076,7 @@ public class AuditService {
                                   false,"", "", "");
             
             transactionManagementService = transactionManagementService.getInstance();
-            Boolean isInsertedInGTransactionAudit = transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
+            transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditReassign.toString(), remoteHost, 1);
         
             // escalation
             
@@ -1376,7 +1367,7 @@ public class AuditService {
     public GetPartGroupResponseDTO getPartGroupForPartGroupToCommonInAudit(GetPartGroupForAMRequestDTO request){
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupToCommonInAudit(businessUnitList, request.getPartGroup(), request.getDescription());
+        List<GPartGroup> partGroupList = gPartGroupDAO.getPartGroupForPartGroupQuery(businessUnitList, request.getPartGroup(), request.getDescription());
         response.setPartGroupList(partGroupList);
         return response;
     }

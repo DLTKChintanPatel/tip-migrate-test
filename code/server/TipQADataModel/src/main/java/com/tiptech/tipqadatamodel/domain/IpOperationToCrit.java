@@ -1,3 +1,4 @@
+// LINT_TAG 396744785E268C3F3887368621EDC422535954E5FCFA895E16038FD45D38FEDF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,9 +24,9 @@ public class IpOperationToCrit  implements java.io.Serializable {
     private String revisedBy;
     private Date dateRevised;
     
-    //not included in table mapping
-    private String Description;
-    private String originatingBusinessUnit;
+    //not included in table mapping, part of ip_comm_crit
+    private String Description; //crit code description
+    private String originatingBusinessUnit; //businessUnit of ip_comm_crit
     
     public IpOperationToCrit() {
     }
@@ -54,6 +55,7 @@ public class IpOperationToCrit  implements java.io.Serializable {
     public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
     }
+    
     public String getCritCode() {
         return this.critCode;
     }
@@ -61,6 +63,7 @@ public class IpOperationToCrit  implements java.io.Serializable {
     public void setCritCode(String critCode) {
         this.critCode = critCode;
     }
+    
     public Long getCritCodeOrder() {
         return this.critCodeOrder;
     }
@@ -68,6 +71,7 @@ public class IpOperationToCrit  implements java.io.Serializable {
     public void setCritCodeOrder(Long critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
     }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }

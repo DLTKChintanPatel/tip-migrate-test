@@ -1,3 +1,4 @@
+// LINT_TAG E3B0191B89393C96DAD559DC3E0BE16E16BC644DC3078FDE9BB3BF73FE91169B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -13,6 +14,8 @@ import com.tiptech.tipqadatamodel.domain.AmProcessToCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCritExt;
+import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
+import com.tiptech.tipqadatamodel.domain.IpPgrpToCritExt;
 import com.tiptech.tipqadatamodel.domain.RiClauseToCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCommToCrit;
@@ -23,8 +26,10 @@ import com.tiptech.tipqadatamodel.dto.CommonCriteriaLookupDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeToCommonCriteriaResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -796,21 +801,21 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if(!StringHelper.isNullorEmpty(critCode)){
+        if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
                cr.add(Restrictions.like("critCode", critCode));
            }else{
                cr.add(Restrictions.eq("critCode", critCode));
            }
         }
-        if(!StringHelper.isNullorEmpty(critDesc)){
+        if(!isNullorEmpty(critDesc)){
            if(critDesc.contains("%") || critDesc.contains("_")){
                cr.add(Restrictions.like("critDesc", critDesc));
            }else{
                cr.add(Restrictions.eq("critDesc", critDesc));
            }
         }
-        if(!StringHelper.isNullorEmpty(classification)){
+        if(!isNullorEmpty(classification)){
            if(classification.contains("%") || classification.contains("_")){
                cr.add(Restrictions.like("classification", classification));
            }else{
@@ -825,28 +830,28 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if(!StringHelper.isNullorEmpty(critCode)){
+        if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
                cr.add(Restrictions.like("critCode", critCode));
            }else{
                cr.add(Restrictions.eq("critCode", critCode));
            }
         }
-        if(!StringHelper.isNullorEmpty(skillLevel)){
+        if(!isNullorEmpty(skillLevel)){
            if(skillLevel.contains("%") || skillLevel.contains("_")){
                cr.add(Restrictions.like("skillLevel", skillLevel));
            }else{
                cr.add(Restrictions.eq("skillLevel", skillLevel));
            }
         }
-        if(!StringHelper.isNullorEmpty(defectLocation)){
+        if(!isNullorEmpty(defectLocation)){
            if(defectLocation.contains("%") || defectLocation.contains("_")){
                cr.add(Restrictions.like("defectLocation", defectLocation));
            }else{
                cr.add(Restrictions.eq("defectLocation", defectLocation));
            }
         }
-        if(!StringHelper.isNullorEmpty(referenceLocation)){
+        if(!isNullorEmpty(referenceLocation)){
            if(referenceLocation.contains("%") || referenceLocation.contains("_")){
                cr.add(Restrictions.like("referenceLocation", referenceLocation));
            }else{
@@ -856,14 +861,14 @@ public class CriteriaDAO extends BaseDAO{
         if(critDate != null){
            cr.add(Restrictions.like("critDate", critDate));
         }
-        if(!StringHelper.isNullorEmpty(whoModified)){
+        if(!isNullorEmpty(whoModified)){
            if(whoModified.contains("%") || whoModified.contains("_")){
                cr.add(Restrictions.like("whoModified", whoModified));
            }else{
                cr.add(Restrictions.eq("whoModified", whoModified));
            }
         }
-        if(!StringHelper.isNullorEmpty(critStatus)) {
+        if(!isNullorEmpty(critStatus)) {
             cr.add(Restrictions.eq("critStatus", critStatus));
         }
         if(requireRevision) {
@@ -967,79 +972,8 @@ public class CriteriaDAO extends BaseDAO{
         return result;
     }
     
-    public boolean createOperationCodeToCommonCriteria(String operationCode, String critCode, String critCodeOrder, String businessUnit, String warehouse, String loginId) throws Exception{
-        StringBuilder sb = new StringBuilder();
-        Session session = sessionFactory.getCurrentSession();
-        Transaction tx = null;
-        boolean isSuccess = false;
-        try{
-            
-            Date dateNow = dateUtils.getCurrentDBDate();
-            
-            tx = session.beginTransaction();
-            tx.setTimeout(10000);            
-            
-            sb.append("INSERT INTO IP_OPERATION_TO_CRIT \n");
-            sb.append("(OPERATION_CODE \n");
-            sb.append(",CRIT_CODE \n");
-            sb.append(",CRIT_CODE_ORDER \n");
-            sb.append(",BUSINESS_UNIT \n");
-            sb.append(",WAREHOUSE) \n");
-            sb.append("VALUES \n");
-            sb.append("(:operationCode \n");
-            sb.append(",:critCode \n");
-            sb.append(",:critCodeOrder \n");
-            sb.append(",:businessUnit \n");
-            sb.append(",:warehouse) \n");
-
-            
-            sb.append("INSERT INTO IP_OPERATION_TO_CRIT_EXT \n");
-            sb.append("(IP_OPERATION_TO_CRIT_PK \n");
-            sb.append(",REVISED_BY \n");
-            sb.append(",DATE_REVISED \n");
-            sb.append("VALUES \n");
-            sb.append("((SELECT IP_OPERATION_TO_CRIT_EXT \n");
-            sb.append("FROM IP_OPERATION_TO_CRIT \n");
-            sb.append("WHERE OPERATION_CODE = :operationCode AND CRIT_CODE = :critCode AND BUSINESS_UNIT = businessUnit  \n");
-            if(warehouse == null){ 
-                sb.append("AND warehouse IS NULL");
-            }else{
-                sb.append("AND warehouse = :warehouse");
-            }
-            sb.append(")\n");
-            sb.append(",loginId \n");
-            sb.append(",:datetime \n");
-            sb.append(")");
-            
-            NativeQuery query = session.createSQLQuery(sb.toString());
-            query.setParameter(":operationCode", operationCode);
-            query.setParameter(":critCode", critCode);
-            query.setParameter(":businessUnit", businessUnit);
-            query.setParameter(":warehouse", warehouse);
-            query.setParameter(":loginId", loginId);
-            query.setParameter(":dateTime", dateNow);
-            query.executeUpdate();
-            
-            tx.commit();
-            session.close();
-            isSuccess = true;
-        }catch (Exception e){ 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            tx.rollback();
-            session.close();
-            isSuccess = false;
-            throw e;
-        }
-        return isSuccess;
-        
-        
-    }
-    public boolean deleteOperationCodeToCommonCriteria(){
-        return true;
-    }
     //insert/update any opCodeToComCriteria. if rStatus is "I", sets to "A" and continues
+    //save op to common criteria relation, save to op_to_crit_ext in same transaction by grabbing new ip_operation_to_crit_pk        
     public boolean createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request, List<String> businessUnitList) throws Exception{
         IpOperationToCrit opCrit = new IpOperationToCrit();
         IpOperationToCritExt opCritExt = new IpOperationToCritExt();
@@ -1094,7 +1028,6 @@ public class CriteriaDAO extends BaseDAO{
             isSuccess = false;
             throw e; 
         } 
-        //save op to common criteria relation, save to op_to_crit_ext in same transaction by grabbing new ip_operation_to_crit_pk        
         return isSuccess;
     }
     //sets extension table rStatus to "I"
@@ -1121,10 +1054,228 @@ public class CriteriaDAO extends BaseDAO{
             cr2.add(Restrictions.eq("ipOperationToCritPk", newOpCrit.getIpOperationToCritPk()));
             opCritExt = (IpOperationToCritExt) cr2.uniqueResult();
             
-            opCritExt.setRStatus("I");
-            opCritExt.setRevisedBy(request.getLoginId());
-            opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
-            session.update(opCritExt);
+            if(opCritExt != null){
+                opCritExt.setRStatus("I");
+                opCritExt.setRevisedBy(request.getLoginId());
+                opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                session.update(opCritExt);
+            }else{
+                opCritExt = new IpOperationToCritExt();
+                opCritExt.setIpOperationToCritPk(newOpCrit.getIpOperationToCritPk());
+                opCritExt.setRStatus("I");
+                opCritExt.setRevisedBy(request.getLoginId());
+                opCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                session.saveOrUpdate(opCritExt);
+            }
+            
+            tx.commit();
+        } catch( Exception e ){
+            tx.rollback();
+            throw e;
+        } finally {
+            session.close();
+        }
+            return isSuccess;
+    }
+    
+    public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(String partGroup, List<String> businessUnitList){
+        StringBuilder sb = new StringBuilder();    
+        
+        sb.append("select IP_PGRP_TO_CRIT.CRIT_CODE \n");
+        sb.append(",ICC.CRIT_DESC \n");
+        sb.append(",IP_PGRP_TO_CRIT.CRIT_CODE_ORDER \n");
+        sb.append(",IP_PGRP_TO_CRIT.OPERATION_CODE \n");
+        sb.append(",IP_PGRP_TO_CRIT_EXT.REVISED_BY \n");
+        sb.append(",IP_PGRP_TO_CRIT_EXT.DATE_REVISED \n");
+        sb.append(",ICC.BUSINESS_UNIT AS ORIGINATED_BUSINESS_UNIT \n");
+        sb.append(",IP_PGRP_TO_CRIT.BUSINESS_UNIT \n");
+        sb.append(",IP_PGRP_TO_CRIT.WAREHOUSE \n");
+        sb.append("FROM IP_PGRP_TO_CRIT \n");
+        sb.append("LEFT JOIN IP_COMM_CRIT ICC \n");
+        sb.append("ON IP_PGRP_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
+        sb.append("LEFT JOIN IP_PGRP_TO_CRIT_EXT \n");
+        sb.append("ON IP_PGRP_TO_CRIT_EXT.IP_PGRP_TO_CRIT_PK = IP_PGRP_TO_CRIT.IP_PGRP_TO_CRIT_PK \n");
+        sb.append("WHERE IP_PGRP_TO_CRIT.PART_GROUP = :partGroup \n");
+        sb.append("AND IP_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnits) \n");
+        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnits) \n");
+        sb.append("AND (IP_PGRP_TO_CRIT_EXT.R_STATUS IS NULL OR IP_PGRP_TO_CRIT_EXT.R_STATUS = 'A') \n");
+        
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("partGroup", partGroup);
+        query.setParameter("businessUnits", businessUnitList);
+        
+        List<Object[]> qlist = query.list();
+        PartGroupToCommonCriteriaListResponseDTO response = new PartGroupToCommonCriteriaListResponseDTO();
+        List<PartGroupToCommonCriteriaResponseDTO> criteriaList = new ArrayList<PartGroupToCommonCriteriaResponseDTO>();
+        for ( Object item[] : qlist ){
+            PartGroupToCommonCriteriaResponseDTO partGrpComCrit = new PartGroupToCommonCriteriaResponseDTO();
+            partGrpComCrit.setCriteriaCode( (String) item[0] );
+            partGrpComCrit.setDescription( (String) item[1] );
+            partGrpComCrit.setCritCodeOrder( item[2] != null ? ((BigDecimal) item[2]).longValue() : null);
+            partGrpComCrit.setOperationCode( (String) item[3]);
+            partGrpComCrit.setRevisedBy((String) item[4]);
+            partGrpComCrit.setDateRevised( (item[5] != null) ? (Date)item[5] : null);
+            partGrpComCrit.setOriginatingBusinessUnit( (String) item[6] );
+            partGrpComCrit.setBusinessUnit( (String) item[7] );
+                        
+            criteriaList.add(partGrpComCrit);
+        }
+        response.setCriteriaList(criteriaList);
+        
+        return response;
+    }
+    //grab singular part group to common criteria record.
+    //includes criteria description and extension values.
+    public IpPgrpToCrit getPartGroupToCommonCriteria(String partGroup, String criteriaCode, List<String> businessUnitList){
+        StringBuilder sb = new StringBuilder();
+        Session session = sessionFactory.getCurrentSession();
+        
+        sb.append("SELECT DISTINCT IP_PGRP_TO_CRIT.PART_GROUP \n");
+        sb.append(",IP_PGRP_TO_CRIT.CRIT_CODE \n");
+        sb.append(",IP_PGRP_TO_CRIT.CRIT_CODE_ORDER \n");
+        sb.append(",IP_PGRP_TO_CRIT.IP_PGRP_TO_CRIT_PK \n");
+        sb.append(",IP_PGRP_TO_CRIT.OPERATION_CODE \n");
+        sb.append(",IP_PGRP_TO_CRIT.BUSINESS_UNIT \n");
+        sb.append(",IP_PGRP_TO_CRIT.WAREHOUSE \n");
+        sb.append(",IP_PGRP_TO_CRIT_EXT.REVISED_BY \n");
+        sb.append(",IP_PGRP_TO_CRIT_EXT.DATE_REVISED \n");
+        sb.append(",ICC.CRIT_DESC \n");
+        sb.append(",ICC.BUSINESS_UNIT AS ORIGINATING_BUSINESS_UNIT \n");
+        sb.append("FROM IP_PGRP_TO_CRIT \n");
+        sb.append("LEFT JOIN IP_COMM_CRIT ICC \n");
+        sb.append("ON IP_PGRP_TO_CRIT.CRIT_CODE = ICC.CRIT_CODE \n");
+        sb.append("LEFT JOIN IP_PGRP_TO_CRIT_EXT \n");
+        sb.append("ON IP_PGRP_TO_CRIT_EXT.IP_PGRP_TO_CRIT_PK = IP_PGRP_TO_CRIT.IP_PGRP_TO_CRIT_PK \n");
+        sb.append("WHERE IP_PGRP_TO_CRIT.PART_GROUP = :partGroup \n");
+        sb.append("AND IP_PGRP_TO_CRIT.CRIT_CODE = :criteriaCode \n");
+        sb.append("AND IP_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append("AND ICC.BUSINESS_UNIT IN (:businessUnitList) \n");
+        sb.append("AND (IP_PGRP_TO_CRIT_EXT.R_STATUS IS NULL OR IP_PGRP_TO_CRIT_EXT.R_STATUS = 'A') \n");
+        
+        NativeQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("partGroup", partGroup);
+        query.setParameter("criteriaCode", criteriaCode);
+        query.setParameter("businessUnitList", businessUnitList);
+        
+        IpPgrpToCrit result = null;
+        
+        Object[] qItem = (Object[]) query.uniqueResult();
+        if(qItem != null){
+            result = new IpPgrpToCrit();
+            result.setPartGroup((String) qItem[0]);
+            result.setCritCode((String) qItem[1]);
+            result.setCritCodeOrder(qItem[2] != null ? ((BigDecimal) qItem[2]).longValue() : null);
+            result.setIpPgrpToCritPk(((BigDecimal) qItem[3]).longValue());
+            result.setOperationCode( (String) qItem[4]);
+            result.setBusinessUnit((String) qItem[5]);
+            result.setWarehouse((String) qItem[6]); 
+            result.setRevisedBy((String) qItem[7]);
+            result.setDateRevised((qItem[8] != null) ? (Date)qItem[8] : null);
+            result.setDescription((String) qItem[9]);
+            result.setOriginatingBusinessUnit((String) qItem[10]);
+        }
+        
+        return result;
+    }
+    
+    public boolean createOrUpdatePartGroupToCommonCriteria(PartGroupToCommonCriteriaRequestDTO request, List<String> businessUnitList) throws Exception{
+        IpPgrpToCrit pGroupCrit = new IpPgrpToCrit();
+        IpPgrpToCritExt pGroupCritExt = new IpPgrpToCritExt();
+       
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();//change to getCurrentSession
+        Boolean isSuccess = false;
+        
+        pGroupCrit.setPartGroup(request.getPartGroup());
+        pGroupCrit.setCritCode(request.getCriteriaCode());
+        pGroupCrit.setCritCodeOrder(request.getCritCodeOrder());
+        pGroupCrit.setOperationCode(request.getOperationCode());
+        pGroupCrit.setBusinessUnit(request.getBusinessUnit());
+        pGroupCrit.setWarehouse(request.getWarehouse());
+        
+        try { 
+            tx = session.beginTransaction(); 
+            tx.setTimeout(10000);
+            Criteria pGroupExistsCrit = session.createCriteria(IpPgrpToCrit.class);
+            pGroupExistsCrit.add(Restrictions.eq("partGroup", request.getPartGroup()));
+            pGroupExistsCrit.add(Restrictions.eq("critCode", request.getCriteriaCode()));
+            pGroupExistsCrit.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            
+            IpPgrpToCrit pgCritExists = (IpPgrpToCrit) pGroupExistsCrit.uniqueResult();
+            if(pgCritExists != null){
+                pgCritExists.setCritCodeOrder(request.getCritCodeOrder());
+                pgCritExists.setOperationCode(request.getOperationCode());
+                pgCritExists.setWarehouse(request.getWarehouse());
+                session.update(pgCritExists);
+            }else{
+                session.save(pGroupCrit);
+            }
+            
+            Criteria cr = session.createCriteria(IpPgrpToCrit.class);
+            cr.add(Restrictions.eq("partGroup", request.getPartGroup()));
+            cr.add(Restrictions.eq("critCode", request.getCriteriaCode()));
+            cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            IpPgrpToCrit newPGroupCrit = (IpPgrpToCrit) cr.uniqueResult();
+            
+            pGroupCritExt.setIpPgrpToCritPk(newPGroupCrit.getIpPgrpToCritPk());
+            pGroupCritExt.setRevisedBy(request.getLoginId());
+            pGroupCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+            pGroupCritExt.setRStatus("A");
+            session.saveOrUpdate(pGroupCritExt);
+            
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+            session.close(); 
+            isSuccess = false;
+            throw e; 
+        } 
+        return isSuccess;
+    }
+    
+    //sets extension table rStatus to "I"
+    public boolean deletePartGroupToCommonCriteria(PartGroupToCommonCriteriaRequestDTO request) throws Exception {
+        IpPgrpToCrit pGroupCrit = new IpPgrpToCrit();
+        IpPgrpToCritExt pGroupCritExt = new IpPgrpToCritExt();
+       
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        pGroupCrit.setPartGroup(request.getPartGroup());
+        pGroupCrit.setCritCode(request.getCriteriaCode());
+        pGroupCrit.setBusinessUnit(request.getBusinessUnit());
+        try{
+            tx = session.beginTransaction(); 
+            tx.setTimeout(10000);
+            Criteria cr = session.createCriteria(IpPgrpToCrit.class);
+            cr.add(Restrictions.eq("partGroup", request.getPartGroup()));
+            cr.add(Restrictions.eq("critCode", request.getCriteriaCode()));
+            cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+            IpPgrpToCrit newOpCrit = (IpPgrpToCrit) cr.uniqueResult();
+            
+            Criteria cr2 = session.createCriteria(IpPgrpToCritExt.class);
+            cr2.add(Restrictions.eq("ipPgrpToCritPk", newOpCrit.getIpPgrpToCritPk()));
+            pGroupCritExt = (IpPgrpToCritExt) cr2.uniqueResult();
+            
+            if(pGroupCritExt != null){
+                pGroupCritExt.setRStatus("I");
+                pGroupCritExt.setRevisedBy(request.getLoginId());
+                pGroupCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                session.update(pGroupCritExt);
+            }else{
+                pGroupCritExt = new IpPgrpToCritExt();
+                pGroupCritExt.setIpPgrpToCritPk(newOpCrit.getIpPgrpToCritPk());
+                pGroupCritExt.setRStatus("I");
+                pGroupCritExt.setRevisedBy(request.getLoginId());
+                pGroupCritExt.setDateRevised(dateUtils.getCurrentDBDate());
+                session.saveOrUpdate(pGroupCritExt);
+            }
             
             tx.commit();
         } catch( Exception e ){
