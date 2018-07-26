@@ -1,0 +1,21 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-6">
+            <div class="equal-margin ">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
+                <input type="text" style="max-width:500px; text-transform:uppercase" class="form-control" ng-model="vm.partGroup" maxlength="15">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" style="max-width:500px" class="form-control" ng-model="vm.partGroupDesc" ng-change="vm.updateField()">
+            </div>
+        </div>
+        <div class="pull-right col-md-6">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.clear()">Clear</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.performQuery()">Ok</button>
+            </div>
+        </div>
+        
+    </div>
+</div>

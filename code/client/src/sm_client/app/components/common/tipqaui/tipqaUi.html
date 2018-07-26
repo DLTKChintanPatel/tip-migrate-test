@@ -20,7 +20,7 @@
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
-			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-info-sign"></span>
+			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
 		</div>
 	</div>
@@ -54,7 +54,7 @@
 		<div class="col-sm-12">
 				<label>Device</label><span ng-show="vm.element.isRequired" class="required">*</span>
 				<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
-				<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-info-sign"></span>
+				<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 				<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
 			</div>
 	</div>
@@ -231,7 +231,7 @@
 	<div class="row">
 		<div class="col-sm-12 has-feedback">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" style="text-transform:uppercase" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/><span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback glyphicon glyphicon-info-sign"></span><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" style="text-transform:uppercase" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/><span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span><span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 		</div>
 	</div>
 </div>

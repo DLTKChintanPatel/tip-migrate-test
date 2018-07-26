@@ -1,89 +1,87 @@
 'use strict';
 import $log from 'hlog';
 
-class OperationToCommonCriteriaService
-{
-    constructor (dataService) {
+class OperationToCommonCriteriaService {
+    constructor ( dataService ) {
         this.dataService = dataService;
     }
 
-    getOperationToCommonCriteria(params){
+    getOperationToCommonCriteria ( params ) {
         return this.dataService.getOperationToCommonCriteria( params ).then( result => result.data );
     }
-    
-    getOperationToCommonCriteriaList(params){
+
+    getOperationToCommonCriteriaList ( params ) {
         return this.dataService.getOperationToCommonCriteriaList( params ).then( result => result.data );
     }
 
-    saveOrUpdateOperationToCommonCriteria(params){
-        return this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then(result => result.data);
+    saveOrUpdateOperationToCommonCriteria ( params ) {
+        return this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then( result => result.data );
     }
 
-    deleteOperationToCommonCriteria(params){
-        return this.dataService.deleteOperationToCommonCriteria( params ).then(result => result.data);
+    saveMultipleOperationToCommonCriteria ( params ) {
+        return this.dataService.saveMultipleOperationToCommonCriteria( params ).then( result => result.data );
     }
 
-    saveMultipleOperationToCommonCriteria(params){
-        return this.dataService.saveMultipleOperationToCommonCriteria( params ).then(result => result.data);
+    deleteOperationToCommonCriteria ( params ) {
+        return this.dataService.deleteOperationToCommonCriteria( params ).then( result => result.data );
     }
 
-
-    getCriteriaGridColumns(lang){
+    getCriteriaGridColumns ( lang ) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'criteriaCode',
-                allowEditing: false,
-                caption: lang.SPECIFIC_CRIT_CODE,
+                "alignment":    'center',
+                "dataField":    'criteriaCode',
+                "allowEditing": false,
+                "caption":      lang.SPECIFIC_CRIT_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
-                allowEditing: false,
-                cssClass: 'readonly' 
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'critCodeOrder',
-                caption: lang.DISPLAY_ORDER
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption":   lang.DISPLAY_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY,
-                allowEditing: false,
-                cssClass: 'readonly' 
+                "alignment":    'center',
+                "dataField":    'revisedBy',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'dateRevised',
-                caption: lang.DATE_REVISED,
-                allowEditing: false,
-                cssClass: 'readonly' 
+                "alignment":    'center',
+                "dataField":    'dateRevised',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'originatingBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass: 'readonly' 
+                "alignment":    'center',
+                "dataField":    'originatingBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-                allowEditing: false,
-                cssClass: 'readonly' 
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
         ];
         return columns;
     }
-    
-    static factory (dataService) {
-        return new OperationToCommonCriteriaService(dataService);
+
+    static factory ( dataService ) {
+        return new OperationToCommonCriteriaService( dataService );
     }
 }
 
-OperationToCommonCriteriaService.factory.$inject = ['dataService'];
+OperationToCommonCriteriaService.factory.$inject = [ 'dataService' ];
 export default OperationToCommonCriteriaService;
