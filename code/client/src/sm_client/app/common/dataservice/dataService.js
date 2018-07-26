@@ -507,8 +507,8 @@ class DataService {
         return this.doPut( 'ip/findFaiRecord', params );
     }
 
-    getAqlSampleList ( params ) {
-        return this.doPut( '/getAqlSampleList', params );
+    getAqlSampleList(params){
+        return this.doPut('/getAqlSampleList', params);
     }
 
     getTcSetup ( qryParms ) {
@@ -1156,12 +1156,20 @@ class DataService {
         return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
     }
 
-    saveIpCriteriaRecord ( params ) {
+    saveIpCriteriaRecord(params){
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
-    getDescriptionListsData () {
-        return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
+    getDescriptionListsData(){
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    }
+
+    getIpCriteriaHistory(params){
+        return this.doPut('ipMaintenance/getIpCriteriaHistory', params);
+    }
+
+    deleteIpCriteria(params){
+        return this.doPut('ipMaintenance/deleteIpCriteria', params);
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -2608,6 +2616,11 @@ class DataService {
         return this.doPut( 'dm/dmType', params );
     }
 
+    
+    getDmTypeList ( params ) {
+        return this.doPut( 'dm/dmTypeList', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -3026,7 +3039,7 @@ class DataService {
     }
 
     getWOQueryResult ( params ) {
-        return this.doPut( '/getWOQueryResult', params );
+        return this.doPut( 'getWOQueryResult', params );
     }
 
     saveOrUpdateWorkOrderData ( params ) {
@@ -3044,13 +3057,13 @@ class DataService {
     saveOrUpdateOperationToCommonCriteria ( params ) {
         return this.doPut( 'createOrUpdateOperationToCommonCriteria', params );
     }
-
-    deleteOperationToCommonCriteria ( params ) {
+    
+    deleteOperationToCommonCriteria( params ){
         return this.doPut( 'deleteOperationToCommonCriteria', params );
     }
 
-    saveMultipleOperationToCommonCriteria ( params ) {
-        return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
+    saveMultipleOperationToCommonCriteria( params ){
+        return this.doPut( 'insertMultipleOperationToCommonCriteria', params);
     }
 
     // First Article Inspection
@@ -3125,13 +3138,19 @@ class DataService {
         return this.doPut( 'wo/getWoOpStepRel', params );
     }
 	
-	getRoutingStepRelation ( params ) {
-        return this.doPut( 'getRoutingStepRelation', params );
+    getRoutingStepRelation( params ){
+        return this.doPut('getRoutingStepRelation',params);
     }
 
-    getWorkInstructionList ( params ) {
-        return this.doPut( 'getWorkInstructionList', params );
-    }    static factory ( $q, $http, restService ) {
+    getWorkInstructionList( params ){
+        return this.doPut('getWorkInstructionList', params );
+    }
+
+    deletespecificinstructiondata( params ){
+        return this.doPut('deletespecificinstructiondata', params );
+    }
+
+    static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
     }

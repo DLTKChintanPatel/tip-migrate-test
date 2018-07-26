@@ -142,7 +142,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             angular.element( "#specificInstructionAuditTrailWarningModal" ).modal( "show" );
             let params = {
                 "businessUnit":  this.domain.currentSelectedSpecificInstructionRecord.businessUnit,
-                "specInstSn": this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+                "specInstSn": this.domain.currentSelectedSpecificInstructionRecord.specInstSn,
+                "includeAllRevision": true
             };
             this.specificInstructionDetailsService.getSpecificInstructionAuditTrail( params ).then( data =>{
                 if ( data.message ) {
