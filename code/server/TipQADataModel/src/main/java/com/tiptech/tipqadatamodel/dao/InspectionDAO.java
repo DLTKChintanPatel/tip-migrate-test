@@ -1,3 +1,4 @@
+// LINT_TAG F621F548FD3F1A933026E4A6DACD17D31E13ADBFC9EBAD4F87119A32217ADEF8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -32,7 +33,6 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -51,7 +51,6 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Property;
 import org.hibernate.criterion.Restrictions;
-import static org.hibernate.criterion.Restrictions.isNull;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -572,14 +571,12 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " AND R_STATUS = 'A'  " );
 
         //mob 10/4/2016 #33271: Fixed the processCodeList error by passing as an argument from the caller
-        if ( "T".equals( useProcessToDefect ) ) {
-            if ( processCodeList != null && !processCodeList.isEmpty() ) {
+        if ( "T".equals( useProcessToDefect ) && processCodeList != null && !processCodeList.isEmpty()) {
                 sb.append( " AND DEFECT_CODE IN (  " );
                 sb.append( "     SELECT DEFECT_CODE   " );
                 sb.append( "     FROM G_PROCESS_TO_DEFECT_REL   " );
                 sb.append( "     WHERE (PROCESS_CODE IN (:PROCESS_CODE_LIST)" );
                 sb.append( "       AND (BUSINESS_UNIT = :BUSINESS_UNIT)))  " );
-            }
         }
 //            else if ("T".equals(useDefectLocRel)) {
 //            sb.append(" AND DEFECT_CODE in ( ");
@@ -597,11 +594,9 @@ public class InspectionDAO extends BaseDAO {
 
         query.setParameterList( "BUSINESS_UNITS", businessUnits );
 
-        if ( "T".equals( useProcessToDefect ) ) {
-            if ( processCodeList != null && !processCodeList.isEmpty() ) {
+        if ( "T".equals( useProcessToDefect ) && processCodeList != null && !processCodeList.isEmpty()) {
                 query.setParameterList( "PROCESS_CODE_LIST", processCodeList );   //mob 10/4/2016 #33271
                 query.setParameter( "BUSINESS_UNIT", businessUnits.get( 0 ) );
-            }
         }
 
         List<GDefectCodes> defectCodeList = query.list();
@@ -1735,7 +1730,7 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria( IpTransact.class );
         cr.add( Restrictions.eq( "ipsn", ipsn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        if ( !StringHelper.isNullorEmpty( mrpStatus ) ) {
+        if ( !isNullorEmpty( mrpStatus ) ) {
             cr.add( Restrictions.eq( "mrpStatus", mrpStatus ) );
         }
         List<IpTransact> ipTransacts = cr.list();

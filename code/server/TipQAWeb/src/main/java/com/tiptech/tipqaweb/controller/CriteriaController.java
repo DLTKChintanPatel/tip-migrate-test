@@ -1,11 +1,19 @@
+// LINT_TAG 7A4F6307B54F909C24D0AFF1DE0F8466A71408189CE4C2D3B30E12C2AF48948
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.service.CriteriaService;
+import com.tiptech.tipqaservices.service.PartGroupService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +29,9 @@ public class CriteriaController {
 
     @Autowired
     private CriteriaService criteriaService;
+    
+    @Autowired
+    private PartGroupService partGroupService;
 
     @RequestMapping(value = "/commonCriteriaLookup", method = RequestMethod.PUT)
     public CommonCriteriaLookupResponseDTO commonCriteriaLookup(@RequestBody CommonCriteriaLookupRequestDTO request) {
@@ -60,4 +71,77 @@ public class CriteriaController {
         return response;
     }
     
+    @RequestMapping(value = "/getPartGroupToCommonCriteriaList", method = RequestMethod.PUT)
+    public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+        PartGroupToCommonCriteriaListResponseDTO response = null;
+        try {
+            response = partGroupService.getPartGroupToCommonCriteriaList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PartGroupToCommonCriteriaListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/getPartGroupToCommonCriteria", method = RequestMethod.PUT)
+    public PartGroupToCommonCriteriaResponseDTO getPartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+        PartGroupToCommonCriteriaResponseDTO response = null;
+        try {
+            response = partGroupService.getPartGroupToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new PartGroupToCommonCriteriaResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    //savePartGroupToCommonCriteria
+    @RequestMapping(value = "/createOrUpdatePartGroupToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO getPartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = partGroupService.createOrUpdatePartGroupToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/insertMultiplePartGroupToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deletePartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaListRequestDTO request){
+        BaseDTO response = null;
+        try{
+            response = partGroupService.createOrUpdateMultiplePgToCommonCriteria(request);            
+        }catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/deletePartGroupToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deletePartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = partGroupService.deletePartGroupToCommonCriteria( request );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
 }
