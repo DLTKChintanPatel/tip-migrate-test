@@ -24,6 +24,10 @@ class AppController extends ComponentController {
         
         this.megaMenuItem = {};
         
+        this.isManageFavorites = false;
+        this.iFavorites = true;        
+        this.isMegaMenu = true;
+
         this.tipQaVersion = "";
         this.$scope = $scope;
         this.userService = userService;
@@ -938,6 +942,24 @@ class AppController extends ComponentController {
         angular.element( '#businessUnitInfo' ).modal( 'show' );
     }
 
+    manageFavorites(){ 
+        
+        this.isMegaMenu = false;      
+        this.isManageFavorites = true;
+        this.iFavorites = false;
+        this.isMegaMenu = true;
+    }
+
+    getModuleFilter() {
+        let module =[
+                {value : "MASTER_DATA", name : "MD"},
+                {value : "AM", name : "AM"},
+                {value : "CA", name : "CA"},
+                {value : "NC", name : "NC"},
+            ];
+        return module;
+    }
+
     megaMenu(menuName) {
 
             switch (menuName) {
@@ -970,18 +992,56 @@ class AppController extends ComponentController {
                        this.megaMenuItem = this.getAccessControl(this.vari[0]);
                         break;
                     }
+                    case 'CH':{
+                       this.megaMenuItem = this.getComplaintHandling(this.vari[0]);
+                        break;
+                    }
+                    case 'GTM':{
+                       this.megaMenuItem = this.getGageTool(this.vari[0]);
+                        break;
+                    }
+                    case 'TM':{
+                       this.megaMenuItem = this.getTrainingManagement(this.vari[0]);
+                        break;
+                    }
+                    case 'SPC':{
+                       this.megaMenuItem = this.getStatisticalProcessControl(this.vari[0]);
+                        break;
+                    }
+                    case 'DM':{
+                       this.megaMenuItem = this.getDocumentManagement(this.vari[0]);
+                        break;
+                    }
+                    case 'IPI':{
+                       this.megaMenuItem = this.getIn_ProcessInspection(this.vari[0]);
+                        break;
+                    }
+                    case 'RI':{
+                       this.megaMenuItem = this.getReceivingInspection(this.vari[0],this.userData,this.enums);
+                        break;
+                    }
+                    case 'CM':{
+                       this.megaMenuItem = this.getConfigurationManagement(this.vari[0]);
+                        break;
+                    }
+                    case 'SFE':{
+                       this.megaMenuItem = this.getShopFloorExecution(this.vari[0],this.userData,this.enums);
+                        break;
+                    }
                     default:
                        this.megaMenuName = {};
         }
+        if(menuName == "Favorites"){            
+            angular.element( '#favoritesMenu' ).modal( 'show' );
+        }else if(this.isMegaMenu == true){
             angular.element( '#megaMenu' ).modal( 'show' );
+        }
 }
 
-
-
- getSupplierManagement( lang,userData, enums  ) {
+getShopFloorExecution( lang,userData, enums  ) {
 let megaMenu = {
   "megaMenu": {
-    "heading": "Supplier Management",
+    "heading": "Shop Floor Execution",
     "menuItem": [
       {
         "menuName": "Process",
@@ -989,68 +1049,22 @@ let megaMenu = {
           {
             "li": [
               {
-              "isHide": function ( userData ) {
-                let ngHideValue = (!userData.menuAccessMap.SRfrmSRBidCalc3);
-                return ngHideValue;
-            },
+              "isHide": false,
               "ifCondation": true,
-              "name": lang.BID_CALCULATOR,
-              "url": "app.suppliermanagement.bidcalculator"
+              "name": "Serial Number Assignment",
+              "url": "#"
               },
               {
-              "isHide": function ( userData ) {
-                let ngHideValue = (!userData.menuAccessMap.SRfrmSRMonthlyLetter35);
-                return ngHideValue;
-            },
-              "ifCondation":  function ( userData, enums ) {
-                return (userData.moduleId != enums.MODULE_NAME.SFE);
-            },
-              "name": lang.LETTER_DISTRIBUTION,
-              "url": "app.suppliermanagement.letterdistribution"
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Shop Floor",
+              "url": "#"
               },
               {
-              "isHide": function ( userData ) {
-                let ngHideValue = ((!userData.menuAccessMap.PSfrmCalcRating3 && userData.restrictSupplier) || (!userData.menuAccessMap.SRfrmCalcRating3));
-                return ngHideValue;
-            },
-              "ifCondation":  function ( userData, enums ) {
-                return (userData.moduleId != enums.MODULE_NAME.SFE);
-            },
-              "name": lang.PROCESS_MONTHLY_RESULTS,
-              "url": "app.processmonthlyresults.receivingdelivery"
-              },
-              {
-              "isHide": function ( userData ) {
-                let ngHideValue = (!userData.menuAccessMap.SRfrmSupplier3);
-                return ngHideValue;
-            },
-              "ifCondation":  function ( userData, enums ) {
-                return (userData.moduleId != enums.MODULE_NAME.SFE);
-            },
-              "name": lang.SM,
-              "url": "app.suppliermaster.supplierquery"
-              },
-              {
-              "isHide": function ( userData ) {
-                let ngHideValue = (!userData.menuAccessMap.SRfrmSrSupplierRecovery3);
-                return ngHideValue;
-            },
-              "ifCondation":  function ( userData, enums ) {
-                return (userData.moduleId != enums.MODULE_NAME.SFE);
-            },
-              "name": lang.SM_SUPPLIER_RECOVERY,
-              "url": "app.suppliermanagement.supplierrecovery"
-              },
-              {
-              "isHide": function ( userData ) {
-                let ngHideValue = (!userData.menuAccessMap.SRfrmViewMonthly3);
-                return ngHideValue;
-            },
-              "ifCondation":  function ( userData, enums ) {
-                return (userData.moduleId != enums.MODULE_NAME.SFE);
-            },
-              "name": lang.VIEW_MONTHLY_RESULTS,
-              "url": "app.suppliermanagement.viewmonthlyresults.suppliergridview"
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Work Instructions",
+              "url": "#"
               }
             ]
           }
@@ -1068,32 +1082,494 @@ let megaMenu = {
               {
               "isHide": false,
               "ifCondation": true,
-              "name": "Capability Code",
+              "name": "Specific Instructions",
+              "url": "#"
+              }              
+            ]
+          },
+          {
+          "name": "General",
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Commodity to Common Relation",
               "url": "#"
               },
               {
               "isHide": false,
               "ifCondation": true,
-              "name": "Qualitative Indicator",
+              "name": "Common Criteria",
               "url": "#"
               },
               {
               "isHide": false,
               "ifCondation": true,
-              "name": "Supplier Type",
+              "name": "First Article Inspection",
               "url": "#"
               },
               {
               "isHide": false,
               "ifCondation": true,
-              "name": "Supplier Status",
+              "name": "Operation to Common Relation",
               "url": "#"
               },
               {
               "isHide": false,
               "ifCondation": true,
-              "name": "Survey Approval Class",
+              "name": "Part Group to Common Relation",
               "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Process to Common Relation",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Specific Criteria",
+              "url": "#"
+              }              
+            ]
+          }
+        ]
+      },      
+      { 
+      "menuName": "Setup","ul": [
+          {
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Operation Code",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Routing",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Work Order",
+              "url": "#"
+              }
+              
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+
+
+getConfigurationManagement( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Configuration Management",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Serial Number Assignment",
+              "url": "#"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration",
+      "ul": [
+          {
+          "name": "Code Maintenance",
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Specific Instructions",
+              "url": "#"
+              }              
+            ]
+          },
+          {
+          "name": "General"
+          }
+        ]
+      },      
+      { 
+      "menuName": "Setup"
+      }
+    ]
+  }
+};
+        return megaMenu;
+}
+ getReceivingInspection( lang,userData, enums  ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Receiving Inspection",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation":  true,
+              "name": "Receiving / Source Inspection",
+              "url": "app.sourceinspection.sourcelist"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+getIn_ProcessInspection( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "In-Process Inspection",
+    "menuItem": [
+      {
+        "menuName": "Process"
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration",
+      "ul": [
+          {
+          "name": "Code Maintenance"
+          },
+          {
+          "name": "General",
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Commodity to Common Relation",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Common Criteria",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "First Article Inspection",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Operation to Common Relation",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Part Group to Common Relation",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Process to Common Relation",
+              "url": "#"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Specific Criteria",
+              "url": "#"
+              }             
+            ]
+          }
+        ]
+      },      
+      { 
+      "menuName": "Setup"
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+
+getDocumentManagement( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Document Management",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Document Management",
+              "url": "#"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration",
+      "ul": [
+          {
+          "name": "Code Maintenance",
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Task Code",
+              "url": "#"
+              }              
+            ]
+          },
+          {
+          "name": "General",
+            "li": [
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": "Task Plan Template",
+              "url": "#"
+              }              
+            ]
+          }
+        ]
+      },      
+      { 
+      "menuName": "Setup"
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
+
+
+ getStatisticalProcessControl( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Statistical Process Control",
+    "menuItem": [
+      {
+      "menuName": "Process"
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+}
+
+ getTrainingManagement( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Training Management",
+    "menuItem": [
+      {
+      "menuName": "Process"
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+}
+
+ getSupplierManagement( lang,userData, enums  ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Supplier Management",
+    "menuItem": [
+      {
+        "menuName": "Process",
+        "ul": [
+          {
+            "li": [
+              {
+              "isHide": function () {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSRBidCalc3);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.BID_CALCULATOR,
+              "url": "app.suppliermanagement.bidcalculator"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSRMonthlyLetter35);
+                return ngHideValue;
+            },
+              "ifCondation":  function () {
+                return (this.userData.moduleId != this.enums.MODULE_NAME.SFE);
+            },
+              "name": lang.LETTER_DISTRIBUTION,
+              "url": "app.suppliermanagement.letterdistribution"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = ((!this.userData.menuAccessMap.PSfrmCalcRating3 && this.userData.restrictSupplier) || (!this.userData.menuAccessMap.SRfrmCalcRating3));
+                return ngHideValue;
+            },
+              "ifCondation":  function ( userData, enums ) {
+                return (this.userData.moduleId != this.enums.MODULE_NAME.SFE);
+            },
+              "name": lang.PROCESS_MONTHLY_RESULTS,
+              "url": "app.processmonthlyresults.receivingdelivery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSupplier3);
+                return ngHideValue;
+            },
+              "ifCondation":  function ( ) {
+                return (this.userData.moduleId != this.enums.MODULE_NAME.SFE);
+            },
+              "name": lang.SM,
+              "url": "app.suppliermaster.supplierquery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSrSupplierRecovery3);
+                return ngHideValue;
+            },
+              "ifCondation":  function ( ) {
+                return (this.userData.moduleId != this.enums.MODULE_NAME.SFE);
+            },
+              "name": lang.SM_SUPPLIER_RECOVERY,
+              "url": "app.suppliermanagement.supplierrecovery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmViewMonthly3);
+                 $log.info( "ngHideValue: ", ngHideValue);
+                return ngHideValue;
+            },
+              "ifCondation":  function ( ) {
+                return (this.userData.moduleId != this.enums.MODULE_NAME.SFE);
+            },
+              "name": lang.VIEW_MONTHLY_RESULTS,
+              "url": "app.suppliermanagement.viewmonthlyresults.suppliergridview"
+              }
+            ]
+          }
+        ]
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": lang.ADMINISTRATION,
+      "ul": [
+          {
+          "name": lang.CODE_MAINTENANCE,
+            "li": [
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSrPCodeStatus467);
+                 $log.info( "ngHideValue: ", ngHideValue);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.CAPABILITY_CODE,
+              "url": "app.codemaintenance.capabilitycode"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": lang.QUALITATIVE_INDICATOR,
+              "url": "app.codemaintenance.qualitativeindicator"
+              },
+              {
+              "isHide":  function ( ) {
+                
+                return true;
+            },
+              "ifCondation": true,
+              "name": lang.SM_SUPPLIER_TYPE,
+              "url": "app.codemaintenance.suppliertype"
+              },
+              {
+              "isHide":  function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSrStatus467);
+                 $log.info( "ngHideValue: ", ngHideValue);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.SM_SUPPLIER_STATUS,
+              "url": "app.codemaintenance.supplierstatus"
+              },
+              {
+              "isHide":  function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmGApprClass467);
+                 $log.info( "ngHideValue: ", ngHideValue);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.SURVEY_APPROVAL_CLASS,
+              "url": "app.codemaintenance.surveyapproval"
               }
               
             ]
@@ -1108,16 +1584,20 @@ let megaMenu = {
           {
             "li": [
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSrSetup468);
+                 $log.info( "ngHideValue: ", ngHideValue);
+                return ngHideValue;
+            },
               "ifCondation": true,
-              "name": "Supplier Category",
-              "url": "#"
+              "name": lang.SUPPLIER_CATEGORY,
+              "url": "app.suppliercategory"
               },
               {
               "isHide": false,
               "ifCondation": true,
-              "name": "Supplier Letter Type",
-              "url": "#"
+              "name": lang.SUPPLIER_LETTER_TYPE,
+              "url": "app.suppliermanagement.suppliercommadmin.letterlist"
               }
               
             ]
@@ -1127,6 +1607,8 @@ let megaMenu = {
     ]
   }
 };
+
+  $log.info( "megaMenu: ", megaMenu);
         return megaMenu;
         }
 
@@ -1211,6 +1693,29 @@ let megaMenu = {
         return megaMenu;
         }
 
+         getGageTool( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Gage & Tool",
+    "menuItem": [
+      {
+      "menuName": "Process"
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+}
+
  getAccessControl( lang ) {
 let megaMenu = {
   "megaMenu": {
@@ -1234,6 +1739,28 @@ let megaMenu = {
         return megaMenu;
         }
 
+ getComplaintHandling( lang ) {
+let megaMenu = {
+  "megaMenu": {
+    "heading": "Complaint Handling",
+    "menuItem": [
+      {
+      "menuName": "Process"
+      },
+      { 
+      "menuName": "Reports"
+      },
+      { 
+      "menuName": "Administration"
+      },      
+      { 
+      "menuName": "Setup" 
+      }
+    ]
+  }
+};
+        return megaMenu;
+        }
  getAuditManagement( lang,userData, enums  ) {
 let megaMenu = {
   "megaMenu": {

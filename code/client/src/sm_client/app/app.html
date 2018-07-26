@@ -262,9 +262,21 @@
                         </ul> -->
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('Favorites')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Favorites</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
                         <a ng-click="vm.megaMenu('MASTER_DATA')">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
+                        </a>
+                    </li>
+                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('AC')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Access Control</span>
                         </a>
                     </li>
 					
@@ -280,11 +292,52 @@
                             <span class="title">{{vm.vari[0].CA}}</span>
                         </a>
                     </li>
-
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('CH')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Complaint Handling</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('DM')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Document Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('GTM')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Gage/Tool Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('IPI')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">In-Process Inspection</span>
+                        </a>
+                    </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ng-click="vm.megaMenu('NC')">
                             <i class="glyphicon glyphicon-remove-circle"></i>
                             <span class="title">{{vm.vari[0].NC}}</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('IPI')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Receiving Inspection</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('CM')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Serialized Test & Inspection</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('SPC')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Statistical Process Control</span>
                         </a>
                     </li>
 
@@ -294,6 +347,21 @@
                             <span class="title">Supplier Management</span>
                         </a>
                     </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('TM')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Training Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="(vm.userData.moduleId == vm.enums.MODULE_NAME.SFE)&&vm.vari[0].ENVIRONMENT != 'PROD'" >
+                        <a ng-click="vm.megaMenu('SFE')">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">Shop Floor Execution</span>
+                        </a>
+                    </li>
+
+
+
                     <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.sourceinspection.sourcelist">
                             <i class="glyphicon glyphicon-check"></i>
@@ -437,8 +505,41 @@
 </div>
 
 
-
 <!-- General warning model -->
+
+<div class="modal" id="favoritesMenu" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
+        <div class="modal-content">
+            <div class="modal-body">
+                 <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12"> <h2> Favorites </h2> </div>
+                    </div>
+                    <div class="row" ng-if="vm.iFavorites">
+                        <div class="col-md-12" style="min-height: 400px;">
+                                    <a  ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> Manage Favorites </a>
+                                
+                        </div>                        
+                    </div>
+                    <div class="row" ng-if="vm.isManageFavorites">
+                        <div class="col-md-12" style="min-height: 400px;">
+                             <label> Module Filter   </label>  
+<select ng-model="selectedMenu">
+<option ng-repeat="module in vm.getModuleFilter()" value="{{module.value}}">{{module.name}}</option>
+</select>
+                          <h1>Selected: {{selectedMenu}}</h1>   
+                        </div>                        
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mega Menu -->
 
 <div class="modal" id="megaMenu" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
