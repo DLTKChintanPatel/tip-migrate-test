@@ -386,10 +386,17 @@
                         </a>
                     </li> -->
                     <!--IPfrmIpOperationToCrit121 operation common to relation-->
-                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && !(this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType == 'N')"> 
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && vm.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N')"> 
                         <a ui-sref="app.operationtocommonrelation.operationtocommonquery">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].OPERATION_COMMON_RELATION}}</span>
+                        </a>
+                    </li>
+                    <!-- part group to common relation-->
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && vm.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N')">
+                        <a ui-sref="app.partgrouptocommonrelation.partgrouptocommonquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].PART_GROUP_TO_COMMON_RELATION}}</span>
                         </a>
                     </li>
 

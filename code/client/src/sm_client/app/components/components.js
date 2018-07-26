@@ -3,21 +3,21 @@ import angular from 'angular';
 import './nonconformance/nonconformance';
 import './transfer/transfer';
 import './woList/woList';
-import './auditprocess/auditprocess'
-import './auditscheduling/auditscheduling'
-import './supplierCategory/supplierCategory'
-import './codeMaintenance/codeMaintenance'
-import './codeMaintenance/operationCode/operationCode'
-import './codeMaintenance/specificInstruction/specificInstruction' 
-import './codeMaintenance/specificCriteria/specificCriteria'
-import './auditAdministration/auditAdministration'
-import './correctiveAction/correctiveAction'
-import './nonconformance/nonconformance'
-import './sourceInspection/sourceInspection'
-import './processMonthlyResults/processMonthlyResults'
-import './supplierMaster/supplierMaster'
-import './shopFloorExecution/shopFloorExecution'
-import './supplierManagement/supplierManagement'
+import './auditprocess/auditprocess';
+import './auditscheduling/auditscheduling';
+import './supplierCategory/supplierCategory';
+import './codeMaintenance/codeMaintenance';
+import './codeMaintenance/operationCode/operationCode';
+import './codeMaintenance/specificInstruction/specificInstruction';
+import './codeMaintenance/specificCriteria/specificCriteria';
+import './auditAdministration/auditAdministration';
+import './correctiveAction/correctiveAction';
+import './nonconformance/nonconformance';
+import './sourceInspection/sourceInspection';
+import './processMonthlyResults/processMonthlyResults';
+import './supplierMaster/supplierMaster';
+import './shopFloorExecution/shopFloorExecution';
+import './supplierManagement/supplierManagement';
 // import './deviceApproval/deviceApproval'
 import './woList/dataManager/dataManager';
 import './woList/chartWizard/chartWizard';
@@ -27,7 +27,8 @@ import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
 import './documentViewer/documentViewer';
 import './traceableConfiguration/traceableConfiguration';
 import './masterData/masterData';
-import './operationToCommonRelation/operationToCommonRelation'
+import './operationToCommonRelation/operationToCommonRelation';
+import './partGroupToCommonRelation/partGroupToCommonRelation';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -62,7 +63,8 @@ export default angular.module( 'app.components', [
     // 'app.deviceapproval',
     'app.sntestinsptcmaintenance',
     'app.operationtocommonrelation',
-     error.name,
-     'angularjs-dropdown-multiselect'
-    ])
-    .controller('ComponentController',ComponentController);
+    'app.partgrouptocommonrelation',
+    error.name,
+    'angularjs-dropdown-multiselect'
+] )
+    .controller( 'ComponentController', ComponentController );
