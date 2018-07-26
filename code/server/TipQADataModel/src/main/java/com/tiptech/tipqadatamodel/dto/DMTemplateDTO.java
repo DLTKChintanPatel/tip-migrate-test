@@ -1,4 +1,7 @@
+// LINT_TAG 8EA60BA11B66610088544D1D1E20C8270459CE663182B54AF62B3E345799ECD2
 package com.tiptech.tipqadatamodel.dto;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -6,7 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class DMTemplateDTO {
     
-    private long dmsn;
+    private BigDecimal dmsn;
     private String docTitle;
     private String docRev;
     private String filename;
@@ -15,15 +18,15 @@ public class DMTemplateDTO {
     private String dmReferenceDoc;
     private String factoryCode;
     private String location;
-    private long dmrsn;
+    private BigDecimal dmrsn;
     private String businessUnit;
     private String dmStatus;
 
-    public long getDmsn() {
+    public BigDecimal getDmsn() {
         return dmsn;
     }
 
-    public void setDmsn(long dmsn) {
+    public void setDmsn(BigDecimal dmsn) {
         this.dmsn = dmsn;
     }
 
@@ -91,11 +94,11 @@ public class DMTemplateDTO {
         this.location = location;
     }
 
-    public long getDmrsn() {
+    public BigDecimal getDmrsn() {
         return dmrsn;
     }
 
-    public void setDmrsn(long dmrsn) {
+    public void setDmrsn(BigDecimal dmrsn) {
         this.dmrsn = dmrsn;
     }
 
