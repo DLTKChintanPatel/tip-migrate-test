@@ -2756,3 +2756,5 @@ SUBMIT_DOC = Submit Document(s)
 DOC_SUBMITTAL = Document Submittal
 SELECT_FILES = Select Files
 PO_REL_NUM = PO Released Number
+WORK_ORDER_OPERATION_STEPS_NOT_FOUND = Work order operation steps not found.
+CUSTOM_FIELDS_ARE_EMPTY = One or more required Custom Data Capture fields (Data) have not been populated.

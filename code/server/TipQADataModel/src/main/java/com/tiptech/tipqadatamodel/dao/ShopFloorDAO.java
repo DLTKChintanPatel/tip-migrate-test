@@ -1,4 +1,4 @@
-// LINT_TAG 7BCD877CD67BD15CD528B750045E6EB114C389F9FEFE4648FEB257812D0B3A3D
+// LINT_TAG E810BDFD2F5E1495CCAD0A0E384CA3D8A69607F89D4553CB58F8C23DD0575B08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -782,6 +783,27 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return response;
+    }
+    
+    public long getMinStepSn(String workOrder, String operationCode, long stepOrder, long subStepOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder( 512 );
+        sql.append( "SELECT MIN(STEP_SN)\n" +
+                    "FROM G_WORK_ORDER_OPERATION_STEPS\n" +
+                    "WHERE WORK_ORDER       = :workOrder\n" +
+                    "AND OPERATION_CODE = :operationCode\n" +
+                    "AND STEP_ORDER       = :stepOrder\n" +
+                    "AND STEP_ORDER_SUB   = :subStepOrder\n" +
+                    "AND BUSINESS_UNIT    = :businessUnit" );
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter( "workOrder", workOrder );
+        query.setParameter( "operationCode", operationCode );
+        query.setParameter( "stepOrder", stepOrder );
+        query.setParameter( "subStepOrder", subStepOrder );
+        query.setParameter( "businessUnit", businessUnit );
+
+        long value = ((Number)query.uniqueResult()).longValue();
+        return value;
     }
 
     public GWorkOrderOperationSteps getOperationSteps ( long stepSn, String businessUnit ) {

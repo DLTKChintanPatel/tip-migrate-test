@@ -1,4 +1,4 @@
-// LINT_TAG 71047DC7622989FA7DE3CA34B527EA7388D41F22B6BB86953E37057A18AB69F2
+// LINT_TAG CA0DBD5B27B1308ECEB67149AEAE41EAD918C35EC141325A339CD6E0AF1E0DD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,7 @@ public class CustomElementDAO extends BaseDAO {
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElementsData.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("GUiElementsFk", moduleFk));
-        maxRevisionQuery.add(Restrictions.le("moduleSn", moduleSn));
+        maxRevisionQuery.add(Restrictions.eq("moduleSn", moduleSn));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(GUiElementsData.class);

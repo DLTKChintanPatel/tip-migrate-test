@@ -1,4 +1,4 @@
-// LINT_TAG 35887D6DDBCB7670992B214451AB5C575C8F0CEB5EA85D24AA2630C08F268C48
+// LINT_TAG B083D75E5A8A0ABBE07B77F6365C05249E8200BEEB3B8261C917EB9C2940C3A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -278,7 +278,7 @@ public class CustomDataCaptureService {
             GUiElementsData gUiElementsDataOld = customElementDao.getAlreadySavedData(elementData.getGUiElementsFk(), moduleSn);
             GUiElementsData gUiElementsData = new GUiElementsData();
             if(gUiElementsDataOld != null) {
-                if(gUiElementsDataOld.getElementValue().equals(elementData.getElementValue())){
+                if(gUiElementsDataOld.getElementValue() == null? elementData.getElementValue() == null : gUiElementsDataOld.getElementValue().equals(elementData.getElementValue())){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
