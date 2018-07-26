@@ -1,4 +1,4 @@
-// LINT_TAG 53B53ABDA607F03BDB8B51D412D2B843A5997D9E2B58026EEBFDC09BF858FCCC
+// LINT_TAG 13A8414BEE8EF72024E7A593B51EAD0E603DD3FD511B3DE0BEC48ACC19E3630F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1781,9 +1781,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
         }
         //Load custom data capture elements
-        this.loadCustomElements();
+        let promise1 = this.loadCustomElements();
+        Promise.all( [ promise1 ] ).then( data => {
+            this.getSavedElementsData();
+            this.loadUILayout();
+        } );
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
-
+        this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         //Load operation notes data
         this.getOperationNotesData();
     }
@@ -2129,36 +2133,43 @@ class ShopFloorExecutionController extends ComponentController {
             "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
             "controlMfg":   currentOp.operation.opControlManufacturing
         };
-
-        this.dataService.getGSerialAssignRecords( params ).then( data =>{
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element( "#warningModalParent" ).modal( "show" );
-            } else {
-                if ( data.data.serializedWorkOrder == true ) {
-                    // Serializes WO
-                    this.serialNumbers = [];
-                    this.assignedSerialNumbers = [];
-                    this.serialNumbers = data.data.gSerialUnassigned;
-                    this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
-                    if ( completeAll ) {
-                        if ( this.serialNumbers.length > 0 ) {
-                            this.completionQty = this.serialNumbers.length;
-                            this.checkForDispositions( this.serialNumbers );
+        let promise1 = this.loadCustomElements();
+        Promise.all( [ promise1 ] ).then( () => {
+            let promise2 = this.getSavedElementsData();
+            Promise.all( [ promise2 ] ).then( () => {
+                if ( this.validateCustomElementData() ) {
+                    this.dataService.getGSerialAssignRecords( params ).then( data =>{
+                        if ( data.data.message ) {
+                            this.warningMessage = data.data.message;
+                            angular.element( "#warningModalParent" ).modal( "show" );
+                        } else {
+                            if ( data.data.serializedWorkOrder == true ) {
+                                // Serializes WO
+                                this.serialNumbers = [];
+                                this.assignedSerialNumbers = [];
+                                this.serialNumbers = data.data.gSerialUnassigned;
+                                this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
+                                if ( completeAll ) {
+                                    if ( this.serialNumbers.length > 0 ) {
+                                        this.completionQty = this.serialNumbers.length;
+                                        this.checkForDispositions( this.serialNumbers );
+                                    }
+                                } else {
+                                    angular.element( "#serialCompletionModal" ).modal( "show" );
+                                }
+                            } else {
+                                // Nonserializes WO
+                                if ( completeAll ) {
+                                    this.completionQty = this.getCompletionQty();
+                                    this.nonSerializedCompleteClickOk();
+                                } else {
+                                    this.nonSerializedCompletionModalOpen();
+                                }
+                            }
                         }
-                    } else {
-                        angular.element( "#serialCompletionModal" ).modal( "show" );
-                    }
-                } else {
-                    // Nonserializes WO
-                    if ( completeAll ) {
-                        this.completionQty = this.getCompletionQty();
-                        this.nonSerializedCompleteClickOk();
-                    } else {
-                        this.nonSerializedCompletionModalOpen();
-                    }
+                    } );
                 }
-            }
+            } );
         } );
     }
 
@@ -2854,7 +2865,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.customElementData = {};
         this.enableCustomDataCapture = false;
         if ( params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0 ) {
-            this.shopFloorExecutionService.getAllCustomElements( params ).then( data => {
+            return this.shopFloorExecutionService.getAllCustomElements( params ).then( data => {
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -2894,8 +2905,8 @@ class ShopFloorExecutionController extends ComponentController {
                                 //this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                             }
                         }
-                        this.getSavedElementsData();
-                        this.loadUILayout();
+                        // this.getSavedElementsData();
+                        // this.loadUILayout();
                     }
                 }
             } );
@@ -2912,22 +2923,41 @@ class ShopFloorExecutionController extends ComponentController {
             }
         }
 
-        let params = {
-            "gUiElementsFk": gUiElementsFkList,
-            "moduleSn":      this.domain.currentOperationInfo.woOperationStepRecord.stepSn
-        };
-
-        this.shopFloorExecutionService.getCustomElementsSavedData( params ).then( data => {
-            let message = data.message;
-            if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                if ( data.customElementsData ) {
-                    this.updateView( data.customElementsData );
+        if ( this.domain.currentOperationInfo.woOperationStepRecord.stepSn ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.shopFloorExecutionService.getMinStepSn( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    return this.getSavedElementsDataByMinStepSn ( data.stepSn, gUiElementsFkList );
                 }
-            }
-        } );
+            } );
+        }
+    }
+
+    getSavedElementsDataByMinStepSn ( minStepSn, gUiElementsFkList ) {
+        if ( minStepSn ) {
+            let params = {
+                "gUiElementsFk": gUiElementsFkList,
+                "moduleSn":      minStepSn
+            };
+            return this.shopFloorExecutionService.getCustomElementsSavedData( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    if ( data.customElementsData ) {
+                        this.updateView( data.customElementsData );
+                    }
+                }
+            } );
+        }
     }
 
     updateView ( dataFromDb ) {
@@ -2946,6 +2976,23 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
+    }
+
+    validateCustomElementData () {
+        let isValid = true;
+        if ( this.enableCustomDataCapture ) {
+            this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
+            for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                if ( this.customDataCaptureView[i].isRequired && this.isNullOrEmpty( this.customElementData[this.customDataCaptureView[i].bindValue] ) ) {
+                    this.warningMessage = this.warningMessage.concat( "\n" + this.customDataCaptureView[i].label );
+                    isValid = false;
+                }
+            }
+            if ( !isValid ) {
+                angular.element( '#warningMess' ).modal( 'show' );
+            }
+        }
+        return isValid;
     }
 
     saveCustomElementsData () {

@@ -1,5 +1,5 @@
-// LINT_TAG 1A72A4A8540A6E7392EFC25B47DE94EE1F54431CF46C3AAF671B29A628BEC4FC
-﻿// LINT_TAG 5E83190DA7CE6BF7AD7916134ADAEF8A6427C1D7EFCCD48D512C8D5F74E2204B
+// LINT_TAG 88E747ED1D64D2654F59638556C4BE1F755B7531913FEEAF50F890CE356DA6E3
+// LINT_TAG C72A9FE71210085FD422D3CDE02BE624705E3AF0B064CD11E2A1774EF66620E5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2989,6 +2989,10 @@ class DataService {
 
     saveCustomElemenetsData ( params ) {
         return this.doPut( 'dataCapture/saveData', params );
+    }
+
+    getMinStepSn ( params ) {
+        return this.doPut( 'sf/getMinStepSn', params );
     }
 
     retriveDMDocuments ( params ) {

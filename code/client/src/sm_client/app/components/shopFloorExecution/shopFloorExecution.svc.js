@@ -1,4 +1,4 @@
-// LINT_TAG DD3E2F2ED656833D4F7C21FD6941C7D69C7A04F53E1ACDA2CDDBC478B5721436
+// LINT_TAG 92C4BD97C44D8F51DA604D5A54559740714FF4889EB34BC29571892E47EDA4C7
 'use strict';
 import $log from 'hlog';
 
@@ -49,6 +49,10 @@ class ShopFloorExecutionService {
 
     saveCustomElemenetsData ( request ) {
         return this.dataService.saveCustomElemenetsData( request ).then( result => result.data );
+    }
+
+    getMinStepSn ( request ) {
+        return this.dataService.getMinStepSn( request ).then( result => result.data );
     }
 
     getOpListGridColumns ( lang ) {

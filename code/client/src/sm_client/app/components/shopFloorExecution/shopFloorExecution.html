@@ -323,7 +323,7 @@
                     </div>
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
-                        <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -545,7 +545,7 @@
                             {{vm.vari[0].SFE_OPERATION_NOTES}}
                         </a>
                     </li>
-                    <li id="toolUsageEntryTab" role="presentation" class="tablinks" onclick="openTab(event, 'toolUsageEntry')">
+                    <li id="toolUsageEntryTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType == 'N'" role="presentation" class="tablinks" onclick="openTab(event, 'toolUsageEntry')">
                         <a id="mtffquery" ng-attr-title="{{vm.vari[0].TOOL_USAGE_ENTRY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].TOOL_USAGE_ENTRY}}
                         </a>
@@ -606,7 +606,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row">
                             <div class="col-sm-12" id="resultInstructionsContainer">
-                                <textarea ng-readonly="vm.isReadOnly" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-click="" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
+                                <textarea ng-readonly="vm.recordIsViewOnly" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-click="" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
                             </div>
                         </div>
                         <div class="row">
