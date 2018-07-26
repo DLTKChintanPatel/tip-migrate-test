@@ -2551,6 +2551,9 @@ class IpinspectiondetailController extends IpInspectionController {
                 }
             },
             onSelectionChanged: (e) => {
+                if ((this.initialRemarks != this.resultRemarks) && e.currentDeselectedRowKeys && e.currentDeselectedRowKeys[0]) {
+                    this.processResultsRemarks(e.currentDeselectedRowKeys[0]);
+                }
                 //if (this.validateDefectCodeEntry()) {
                 this.changeRow(e.selectedRowsData[0]);
                 //} else {
