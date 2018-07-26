@@ -1,4 +1,4 @@
-// LINT_TAG 5628E502F6FD89EC7AF1D7BB7A32F7507DB1AE39AAC65C03CF9D89F81B90240A
+// LINT_TAG 53B53ABDA607F03BDB8B51D412D2B843A5997D9E2B58026EEBFDC09BF858FCCC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -286,7 +286,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.witnessClockState = data.data.clock;
                 }
             } );
-        }else {
+        } else {
             this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
                 $log.info( 'getClockState: ', data );
                 if ( data.data.message ) {
@@ -2235,7 +2235,7 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             this.checkForWitnesses( assignedSerialNumbers );
                         }
-                    } else{
+                    } else {
                         this.updateCompletionQuantities( assignedSerialNumbers );
                     }
                 }
@@ -2279,7 +2279,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     this.updateCompletionQuantities( assignedSerialNumbers );
                 }
-            } else{
+            } else {
                 this.updateCompletionQuantities( assignedSerialNumbers );
             }
         } );
@@ -2588,7 +2588,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.getClockState( self.witnessLoginId ).then( data =>{
                 if ( !self.witnessClockState || self.witnessClockState.transactType == 'O' ) {//if no clock state or last clockstate transaction is "out"
                     angular.element( '#witnessClockOnRequestModal' ).modal( "show" );
-                }else {//if there is a clockState that is 'I' and it is NOT part of the current opcode/stepOrder/substep
+                } else {//if there is a clockState that is 'I' and it is NOT part of the current opcode/stepOrder/substep
                     //ask if they want to clock off
                     if ( self.witnessClockState.transactType == 'I' &&
                         ( !self.isWitnessClockStateCurrentOp() )
@@ -3045,8 +3045,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         self.$state.go( 'error', { "data": data.message } );
-                    }
-                    else {
+                    } else {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData( data );
                     }
@@ -3066,8 +3065,7 @@ class ShopFloorExecutionController extends ComponentController {
                 $log.info( 'Received: ', data );
                 if ( data.message && data.messageType == 'ERROR' ) {
                     self.$state.go( 'error', { "data": data.message } );
-                }
-                else {
+                } else {
                     this.operationNotes = data;
                     this.domain.setSfeOperationNotesData( data );
                 }
