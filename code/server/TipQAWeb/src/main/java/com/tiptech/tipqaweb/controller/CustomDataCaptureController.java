@@ -1,4 +1,4 @@
-// LINT_TAG F9518B52E51D8945ABE355DC617F89529F9454237ADC9EB69549C0B447EDAB8B
+// LINT_TAG 8989865BCCCE3211952774219692941442AB1C9EC00B1EC9665B27EB2C84D335
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +11,6 @@ import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -22,8 +21,6 @@ import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

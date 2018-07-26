@@ -1,4 +1,4 @@
-// LINT_TAG 92C7DBDAA3264902F46F200A16509447F546C6BCE36594FB7F69F364AC0932B4
+// LINT_TAG 71047DC7622989FA7DE3CA34B527EA7388D41F22B6BB86953E37057A18AB69F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
-import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import java.sql.Clob;
 import java.util.List;
 import org.hibernate.Criteria;
