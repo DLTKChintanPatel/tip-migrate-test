@@ -18,6 +18,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
         this.specificCriteriaListGridContainer = this.enums.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER
         this.specificCriteriaListGenericName = this.enums.SPECIFIC_CRITERIA_LIST_GENERIC_NAME
+        this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER
+        this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME
         this.specificCriteriaList = []
         this.gridCanEdit = false;
         this.qyeryButton = false;
@@ -114,6 +116,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     self.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.specificcriteriadomain.setSelectedListRow( self.critRowData );
+                    this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( self.critRowData );
                     self.updateHeaderInfo(self.critRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();

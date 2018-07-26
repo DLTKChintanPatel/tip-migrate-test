@@ -227,8 +227,19 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         }
     };
 
-    thisScope.selectFile = function ( aFile ) {
-        attachmentUploadDTO = aFile;
+    var enableDisableInsertTab = function(){
+        if(thisScope.settings.maxNumberOfAttachments && thisScope.settings.maxNumberOfAttachments > 0){
+            if(thisScope.attachments && thisScope.attachments.length >= thisScope.settings.maxNumberOfAttachments){
+                thisScope.insertDisable = true;
+            }
+            else{
+                thisScope.insertDisable = false;
+            }
+        }
+    }
+    
+    thisScope.selectFile = function(aFile) {
+        attachmentUploadDTO = aFile;    
     };
 
     thisScope.uploadFileChecks = function () {
@@ -239,7 +250,25 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             return;
         }
 
-        if ( fileRef.size > thisScope.settings.maxAttachmentSize * 1048576 ) {
+        if(fileRef && thisScope.settings.allowedFileTypes && thisScope.settings.allowedFileTypes.length > 0){
+            let filenameSplit = fileRef.name.split(".");
+            let fileExtention = filenameSplit[filenameSplit.length -1];
+            if(thisScope.settings.allowedFileTypes.indexOf(fileExtention) == -1){
+                modalSettings = getDefaultModalSettings();
+            
+                modalSettings.modalHeader = "Error:";
+                modalSettings.modalMessage = "Selected file type is not allowed to Upload. Please select allowed file types.";
+                
+                showModal(modalSettings);
+                
+                fileRef = null;                       
+                return;   
+            }
+        }
+
+        
+        if (fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {           
+            
             modalSettings = getDefaultModalSettings();
 
             modalSettings.modalHeader = "Error:";
@@ -307,36 +336,100 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
             } );
         }
     };
+    
+    var convertToBase64 = function() {
+        var reader = new FileReader();
+        
+        reader.onload = (function(evt) {
+           var binary = '';
+           var bytes = new Uint8Array(evt.target.result);
+           var len = bytes.byteLength;     
+           for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode( bytes[ i ] );
+            }
+                
+            attachmentUploadDTO.attachment = window.btoa( binary );//base64js.fromByteArray(bytes);
+            uploadFile();    
+        });
+        
+        reader.readAsArrayBuffer(fileRef);      
+    };
+    
+    var uploadFile = function() {            
+        attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
+        attachmentUploadDTO.filename = fileRef.name;
+        attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;
+        attachmentUploadDTO.storeFile = "T";
+        attachmentUploadDTO.storeDoc = "F";
+        attachmentUploadDTO.businessUnit = thisScope.settings.businessUnit;
+        attachmentUploadDTO.dmsnBusinessUnit = thisScope.settings.businessUnit;
+        attachmentUploadDTO.docViewed = "F";
+        attachmentUploadDTO.reuseAttachGrp = thisScope.settings.reuseAttachGrp ? thisScope.settings.reuseAttachGrp : false;
+        
+        //var jsonData = JSON.stringify(attachmentUploadDTO);
+        var jsonData = angular.toJson(attachmentUploadDTO);
+        
+        var url = API_BASE_URL + "updateAttachment"; 
+        
+        $http.put(url, jsonData)
+        .then(function(response) {                   
+            if (response.data.attachmentGrp != null && response.data.attachmentGrp > 0) {
+                thisScope.attachments = $filter('filter')(thisScope.attachments, 
+                    {filename: '!' + attachmentUploadDTO.filename});
+                    
+                attachmentUploadDTO.atSn = response.data.atSn;
+                attachmentUploadDTO.atRev = response.data.atRev;
+                thisScope.attachments.push(attachmentUploadDTO);  
+                thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+                thisScope.attachments.forEach(function(element, index, array) {
+                    element.attachmentGrp = response.data.attachmentGrp;    
+                }, this);
+                // $scope.response = response.data;
+                thisScope.saveParent({attachmentGrp: response.data.attachmentGrp});
+                enableDisableInsertTab();
+            } else {  
+                var modalSettings = getDefaultModalSettings();
+                modalSettings.modalHeader = "Error:";
+                modalSettings.modalMessage = response.data.message;
+                
+                showModal(modalSettings);
+            }
+        }, function(response) {});
+        
+    };
 
     thisScope.deleteFile = function () {
         attachmentUploadDTO.updateKind = "Delete";
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
         thisScope.closeMaintenanceMenu();
-        var jsonData = JSON.stringify( attachmentUploadDTO );
-        var url = API_BASE_URL + "updateAttachment";
-
-        $http.put( url, jsonData )
-            .then( function ( response ) {
-                thisScope.attachments = $filter( 'filter' )( thisScope.attachments,
-                    { "filename": '!' + attachmentUploadDTO.filename } );
-
-                thisScope.attachments.forEach( function ( element, index, array ) {
-                    element.attachmentGrp = response.data.attachmentGrp;
-                }, this );
-
-                if ( thisScope.hasAttachments ) {
-                    thisScope.settings.attachmentGrp = response.data.attachmentGrp;
-                } else {
-                    thisScope.settings.attachmentGrp = 0;
-                }
-
-                thisScope.saveParent( { "attachmentGrp": thisScope.settings.attachmentGrp } );
-            }, function ( response ) { } );
+        var jsonData = JSON.stringify(attachmentUploadDTO);
+        var url = API_BASE_URL + "updateAttachment"; 
+            
+        $http.put(url, jsonData)
+        .then(function(response) {                   
+            thisScope.attachments = $filter('filter')(thisScope.attachments, 
+                {filename: '!' + attachmentUploadDTO.filename});  
+            
+            thisScope.attachments.forEach(function(element, index, array) {
+                element.attachmentGrp = response.data.attachmentGrp;    
+            }, this);
+            
+            if (thisScope.hasAttachments) {
+                thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+            } else {
+                thisScope.settings.attachmentGrp = 0;  
+            }
+            
+            thisScope.saveParent({attachmentGrp: thisScope.settings.attachmentGrp});
+            enableDisableInsertTab();
+        }, function(response) {});
     };
 
-    thisScope.downloadFile = function ( aFile ) {
-        var url = API_BASE_URL + "downloadAttachment";
 
+    
+    thisScope.downloadFile = function(aFile) {
+        var url = API_BASE_URL + "downloadAttachment"; 
+                   
         thisScope.settings.viewingDoc = true;
 
         var form = document.createElement( "form" );
@@ -388,6 +481,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         $http.put( url, jsonData )
             .then( function ( response ) {
                 thisScope.attachments = response.data;
+				enableDisableInsertTab();
                 // $scope.response = response.data;
             }, function ( response ) { } );
     };

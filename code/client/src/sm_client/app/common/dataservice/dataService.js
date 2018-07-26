@@ -1164,6 +1164,14 @@ class DataService {
         return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
     }
 
+    getIpCriteriaHistory(params){
+        return this.doPut('ipMaintenance/getIpCriteriaHistory', params);
+    }
+
+    deleteIpCriteria(params){
+        return this.doPut('ipMaintenance/deleteIpCriteria', params);
+    }
+
     getNCListForPartNumber ( partNumber ) {
         const params = {
             "partNum":            partNumber,
@@ -1353,7 +1361,7 @@ class DataService {
     }
 
     findPartGroupList ( params ) {
-        return this.doPut( '/audit/getPartGroupListForPartGroupToCommonCritRel', params );
+        return this.doPut( 'audit/getPartGroupListForPartGroupToCommonCritRel', params );
     }
 
     savePartGroupList ( params ) {
@@ -2608,6 +2616,11 @@ class DataService {
         return this.doPut( 'dm/dmType', params );
     }
 
+    
+    getDmTypeList ( params ) {
+        return this.doPut( 'dm/dmTypeList', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -3032,9 +3045,10 @@ class DataService {
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
-
+//common relation
+    //operation to common relation
     getOperationToCommonCriteria ( params ) {
-        return this.doPut( '/getOperationToCommonCriteria', params );
+        return this.doPut( 'getOperationToCommonCriteria', params );
     }
 
     getOperationToCommonCriteriaList ( params ) {
@@ -3052,7 +3066,24 @@ class DataService {
     saveMultipleOperationToCommonCriteria( params ){
         return this.doPut( 'insertMultipleOperationToCommonCriteria', params);
     }
+    //part group to common relation
+    getPartGroupToCommonCriteriaList( params ){
+        return this.doPut( 'getPartGroupToCommonCriteriaList', params);
+    }
+    getPartGroupToCommonCriteria( params ){
+        return this.doPut( 'getPartGroupToCommonCriteria', params);
+    }
+    saveOrUpdatePartGroupToCommonCriteria( params ){
+        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params);
+    }
+    saveMultiplePartGroupToCommonCriteria ( params ){
+        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params);
+    }
 
+    deletePartGroupToCommonCriteria ( params ){
+        return this.doPut( 'deletePartGroupToCommonCriteria', params);
+    }
+    
     // First Article Inspection
     queryFai ( params ) {
         return this.doPut( 'fai/queryFai', params );
