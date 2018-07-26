@@ -1,3 +1,4 @@
+// LINT_TAG A2938382DAAF2767F522A7F2518792A0D87D05CAC5A04328114E897F21288C13
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -45,10 +46,8 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         else{
             sql.append("AND (SN_UPPER_LEVEL.UL_LOT_CODE = :orderNum) \n");
         }
-        if(isSerialized){
-            if (serials.length() > 0) { 
-                sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append(")) ");
-            }  
+        if(isSerialized && (serials.length() > 0)){
+            sql.append("AND (SN_UPPER_LEVEL.UL_SERIAL_NUMBER IN (").append(serials).append(")) ");  
         }
         sql.append(" AND (SN_UPPER_LEVEL.R_STATUS = 'A') ");
         if(isSerialized){
@@ -213,6 +212,26 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         return response;
     }
     
+            public List<SnUpperLevelDTO> getTraceableConfigurationUpperLevelAuditTrail(String businessUnit, List<String> businessUnitList,  String ulSerialNumber) throws Exception{
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(this.getSnUpperLevelQuery());
+        sql.append(" AND SN_UPPER_LEVEL.UL_SERIAL_NUMBER = :ulSerialNumber ");         
+        sql.append(" ORDER BY SN_UPPER_LEVEL.UL_REV DESC ");
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("ulSerialNumber", ulSerialNumber);
+      
+        List<Object[]> queryResponse = query.list();
+        List<SnUpperLevelDTO> response = new ArrayList();
+        for (Object[] record : queryResponse){
+            response.add(new SnUpperLevelDTO(record));
+        }
+        return response;
+    }
+            
     public SnUpperLevelDTO getTraceableConfigurationByUlsn(long ulsn, String businessUnit, List<String> businessUnitList) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());

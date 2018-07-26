@@ -1,3 +1,4 @@
+// LINT_TAG 40255DCC381654EE109979FFD599F5C27874CA946096063261C067FAEC2DB022
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,17 +6,19 @@
  */
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.DmTypeHist;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DMTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentListResultDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqaservices.service.AttachmentsService;
 import com.tiptech.tipqaservices.service.DMDocumentService;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -77,7 +80,7 @@ public class DMDocumentController {
     
     @RequestMapping(value = "/dm/dmType", method = RequestMethod.PUT)
     public @ResponseBody
-    DMTypeResponseDTO getDmadmin(@RequestBody DmTypeRequestDTO request) {
+    DMTypeResponseDTO getDmType(@RequestBody DmTypeRequestDTO request) {
         DMTypeResponseDTO response = null;
         try {
             if (request.validate()) {
@@ -85,6 +88,22 @@ public class DMDocumentController {
             }
         } catch (Exception e) {
             response = new DMTypeResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/dmTypeList", method = RequestMethod.PUT)
+    public @ResponseBody
+    DMTypeListResponseDTO getDmTypeList(@RequestBody DmTypeListRequestDTO request) {
+        DMTypeListResponseDTO response = null;
+        try {
+            if (request.validate()) {
+                response = dmDocumentService.getDmTypeList(request);
+            }
+        } catch (Exception e) {
+            response = new DMTypeListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -107,4 +126,22 @@ public class DMDocumentController {
         return response;
     }
     
+    @RequestMapping(value = "/dm/applyTemplate", method = RequestMethod.PUT)
+    public @ResponseBody
+    ApplyDMTemplateResponseDTO applyDMTemplate(@RequestBody ApplyDMTemplateRequestDTO req) {
+        ApplyDMTemplateResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = dmDocumentService.applyDMTemplate(req);
+                if(response.getMessage() != null) {
+                    logger.error(response.getMessage());
+                }
+            }
+        } catch(Exception e) {
+            response = new ApplyDMTemplateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 }

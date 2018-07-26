@@ -1,3 +1,4 @@
+// LINT_TAG F9E9F2D71E46CD5D06E0EC0E622F512D6E123F5B60BB8C6897AA917566A72A27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,11 +18,22 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long stepOrder;
     private Long subStepOrder;
     private String rStatus;
+    private Long specInstSn;
+    private boolean includeAllRevision;
+    private String businessUnit;
+    private Long specInstRev;
 
     public SFEInstructionDataRequestDTO() {
         super();
     }
 
+    public SFEInstructionDataRequestDTO(String businessUnit, Long specInstSn, Long specInstRev) {
+        this.businessUnit = businessUnit;
+        this.specInstSn = specInstSn;
+        this.specInstRev = specInstRev;
+        
+    }
+    
     public SFEInstructionDataRequestDTO(String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long subStepOrder, String businessUnit) {
         this.operationCode = operationCode;
         this.partNumber = partNumber;
@@ -88,6 +100,38 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         return rStatus;
     }
     
+    public void setSpecInstSn(long specInstSn) {
+        this.specInstSn = specInstSn;
+    }
+
+    public Long getSpecInstSn() {
+        return this.specInstSn;
+    }
+    
+    public void setIncludeAllRevision(boolean includeAllRevision) {
+        this.includeAllRevision = includeAllRevision;
+    }
+
+    public boolean getIncludeAllRevision() {
+        return this.includeAllRevision;
+    }
+    
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getBusinessUnit() {
+        return this.businessUnit;
+    }
+
+    public void setSpecInstRev(long specInstRev) {
+        this.specInstRev = specInstRev;
+    }
+
+    public Long getSpecInstRev() {
+        return this.specInstRev;
+    }
+
     public boolean validate() throws Exception {
         boolean result;
         if (this.getOperationCode() == null && this.getBusinessUnit() == null && this.getPartNumber() == null && this.getPartRevision() == null && this.getStepOrder() == null && this.getSubStepOrder() == null && this.getWorkOrder() == null) {
@@ -98,5 +142,4 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
         
         return result;
     }
-
 }

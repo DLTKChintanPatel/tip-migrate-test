@@ -1,3 +1,4 @@
+// LINT_TAG F621F548FD3F1A933026E4A6DACD17D31E13ADBFC9EBAD4F87119A32217ADEF8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -28,10 +29,10 @@ import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
+import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -570,14 +571,12 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " AND R_STATUS = 'A'  " );
 
         //mob 10/4/2016 #33271: Fixed the processCodeList error by passing as an argument from the caller
-        if ( "T".equals( useProcessToDefect ) ) {
-            if ( processCodeList != null && !processCodeList.isEmpty() ) {
+        if ( "T".equals( useProcessToDefect ) && processCodeList != null && !processCodeList.isEmpty()) {
                 sb.append( " AND DEFECT_CODE IN (  " );
                 sb.append( "     SELECT DEFECT_CODE   " );
                 sb.append( "     FROM G_PROCESS_TO_DEFECT_REL   " );
                 sb.append( "     WHERE (PROCESS_CODE IN (:PROCESS_CODE_LIST)" );
                 sb.append( "       AND (BUSINESS_UNIT = :BUSINESS_UNIT)))  " );
-            }
         }
 //            else if ("T".equals(useDefectLocRel)) {
 //            sb.append(" AND DEFECT_CODE in ( ");
@@ -595,11 +594,9 @@ public class InspectionDAO extends BaseDAO {
 
         query.setParameterList( "BUSINESS_UNITS", businessUnits );
 
-        if ( "T".equals( useProcessToDefect ) ) {
-            if ( processCodeList != null && !processCodeList.isEmpty() ) {
+        if ( "T".equals( useProcessToDefect ) && processCodeList != null && !processCodeList.isEmpty()) {
                 query.setParameterList( "PROCESS_CODE_LIST", processCodeList );   //mob 10/4/2016 #33271
                 query.setParameter( "BUSINESS_UNIT", businessUnits.get( 0 ) );
-            }
         }
 
         List<GDefectCodes> defectCodeList = query.list();
@@ -1733,7 +1730,7 @@ public class InspectionDAO extends BaseDAO {
         Criteria cr = session.createCriteria( IpTransact.class );
         cr.add( Restrictions.eq( "ipsn", ipsn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        if ( !StringHelper.isNullorEmpty( mrpStatus ) ) {
+        if ( !isNullorEmpty( mrpStatus ) ) {
             cr.add( Restrictions.eq( "mrpStatus", mrpStatus ) );
         }
         List<IpTransact> ipTransacts = cr.list();
@@ -1830,10 +1827,15 @@ public class InspectionDAO extends BaseDAO {
         return ipRecord;
     }
 
-    public List<IpCriteria> getSpecificCriteriaList ( IpSpecificCriteriaRequestDTO request, List<String> buList ) {
+    public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCriteriaList ( IpSpecificCriteriaRequestDTO request, List<String> buList, boolean useHistory) {
         StringBuilder sb = new StringBuilder( 256 );
         sb.append( "SELECT * \n" );
-        sb.append( "FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT'\n" );
+        if(useHistory){
+            sb.append( "FROM IP_CRITERIA_HIST WHERE CRIT_CODE <> 'DFLT'\n" );
+        }
+        else{
+            sb.append( "FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT'\n" );
+        }
         if ( !isNullorEmpty( request.getOperationCode() ) ) {
             if ( request.getOperationCode().contains( "%" ) || request.getOperationCode().contains( "_" ) ) {
                 sb.append( "         AND (OPERATION_CODE like :operationCode)\n" );
@@ -1963,7 +1965,12 @@ public class InspectionDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.addEntity( IpCriteria.class );
+        if(useHistory){
+            query.addEntity( IpCriteriaHist.class );
+        }
+        else{
+            query.addEntity( IpCriteria.class );
+        }
 
         query.setParameterList( "buList", buList );
         if ( !isNullorEmpty( request.getOperationCode() ) ) {
@@ -2027,8 +2034,135 @@ public class InspectionDAO extends BaseDAO {
             query.setParameter( "dateRevisedTo", dateUtils.addDay(request.getDateRevised(), 1));
         }
 //        query.setParameter( "activeDeactive", request.getActiveDeactive());
+        GetIpCriteriaHistAuditTrailResponseDTO response = new GetIpCriteriaHistAuditTrailResponseDTO();
+        if(useHistory){
+            List<IpCriteriaHist> ipCritListHist = query.list();
+            response.setIpCriteriaHistList(ipCritListHist);
+        }
+        else{
+            List<IpCriteria> ipCritList = query.list();
+            response.setIpCriteriaList(ipCritList);
+        }
+        
+        return response;
+    }
+    
+    public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCrit(IpSpecificCriteriaRequestDTO request, boolean useHistory){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT * \n");
+        if(useHistory){
+            sql.append( "FROM IP_CRITERIA_HIST WHERE CRIT_CODE <> 'DFLT' AND \n" );
+        }
+        else{
+            sql.append( "FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT' AND \n" );
+        }
+        
 
-        List<IpCriteria> response = query.list();
+        sql.append(" ((CRIT_CODE = :critCode))  AND");
+
+  
+
+        if(!isNullorEmpty(request.getOperationCode())){
+            sql.append(" ((OPERATION_CODE = :operationCode) or");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (OPERATION_CODE is null) or (OPERATION_CODE = '')) AND");
+
+        if(!isNullorEmpty(request.getPartNumber())){
+            sql.append(" ((PART_NUMBER = :partNumber) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '')) AND");
+
+        if(!isNullorEmpty(request.getProcessCode())){
+            sql.append(" ( (PROCESS_CODE = :processCode) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (PROCESS_CODE is null)  or  (PROCESS_CODE = '')) AND");
+
+        if(!isNullorEmpty(request.getPartRevision())){
+            sql.append(" ((PART_REVISION = :partRevision) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND");
+        
+        if(!isNullorEmpty(request.getCustomer())){
+            sql.append(" ((CUSTOMER_NUMBER = :customerNumber) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '')) AND");
+        
+        if(request.getStepOrder() != null){
+            sql.append(" ((STEP_ORDER = :stepOrder) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (STEP_ORDER is null)  or  (STEP_ORDER = '')) AND");
+        
+        if(request.getSubStepOrder() != null){
+            sql.append(" ((STEP_ORDER_SUB = :subStepOrder) or ");
+        }
+        else{
+            sql.append("( ");
+        }
+        sql.append(" (STEP_ORDER_SUB is null)  or  (STEP_ORDER_SUB = '')) AND");
+        
+        
+        sql.append("  BUSINESS_UNIT = :businessUnit  \n");
+        
+        //Get current session and create query:
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        //Add parameters in:
+        query.setParameter("businessUnit", request.getBusinessUnit());
+         if ( !isNullorEmpty( request.getOperationCode() ) ) {
+            query.setParameter( "operationCode", request.getOperationCode() );
+        }
+        if ( request.getStepOrder() != null && request.getStepOrder() != 0 ) {
+            query.setParameter( "stepOrder", request.getStepOrder() );
+        }
+        if ( request.getSubStepOrder() != null && request.getSubStepOrder() != 0 ) {
+            query.setParameter( "subStepOrder", request.getSubStepOrder() );
+        }
+        if ( !isNullorEmpty( request.getPartNumber() ) ) {
+            query.setParameter( "partNumber", request.getPartNumber() );
+        }
+        if ( !isNullorEmpty( request.getPartRevision() ) ) {
+            query.setParameter( "partRevision", request.getPartRevision() );
+        }
+        if ( !isNullorEmpty( request.getCritCode() ) ) {
+            query.setParameter( "critCode", request.getCritCode() );
+        }
+        if ( !isNullorEmpty( request.getCustomer() ) ) {
+            query.setParameter( "customerNumber", request.getCustomer() );
+        }
+        if ( !isNullorEmpty( request.getProcessCode() ) ) {
+            query.setParameter( "processCode", request.getProcessCode() );
+        }
+
+        //Execute query and get response:
+        GetIpCriteriaHistAuditTrailResponseDTO response = new GetIpCriteriaHistAuditTrailResponseDTO();
+        if(useHistory){
+            List<IpCriteriaHist> ipCritListHist = query.list();
+            response.setIpCriteriaHistList(ipCritListHist);
+        }
+        else{
+            List<IpCriteria> ipCritList = query.list();
+            response.setIpCriteriaList(ipCritList);
+        }
+        
         return response;
     }
 
@@ -2223,6 +2357,46 @@ public class InspectionDAO extends BaseDAO {
             throw e;
         }
     }
+    
+    
+    public List<IpCriteriaHist> getIpCriteriaHistory (long critSn, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpCriteriaHist.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        List<IpCriteriaHist> critAuditTrailList = (List<IpCriteriaHist>) cr.list();
+        return critAuditTrailList;
+    }
+    
+    public IpCriteria getIpCriteriaByCritSn(long critSn, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpCriteria.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "critSn", critSn ) );
+        IpCriteria critRecord = (IpCriteria)cr.uniqueResult();
+        return critRecord;
+    }
+    
+    public void deleteIpCriteria ( IpCriteria ipCriteria ) throws Exception {
+        if ( ipCriteria != null ) {
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout( 1000 );
+                session.delete( ipCriteria );
+                tx.commit();
+                session.close();
+            } catch ( IllegalArgumentException iae ) {
+                tx.rollback();
+                session.close();
+                Exception exception = new Exception( iae );
+                throw exception;
+            }
+        }
+    }
+    
+    
     
 
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 546C63B2A6D81DB9CB7CB859C676017E0DB70CC71D1D3A3158D18BC4271BED33
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GClassCode;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -32,7 +32,7 @@ public class GClassCodeDAO {
         Criteria ca = session.createCriteria(GClassCode.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
 //        ca.add(Restrictions.eq("RStatus","A"));
-        List<GClassCode> repsonse = ca.list(); 
-        return repsonse;
+        List<GClassCode> response = ca.list(); 
+        return response;
      }
 }

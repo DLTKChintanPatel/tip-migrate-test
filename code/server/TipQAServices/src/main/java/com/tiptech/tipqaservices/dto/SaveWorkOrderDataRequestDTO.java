@@ -6,6 +6,8 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import java.util.List;
 
 /**
  *
@@ -13,10 +15,10 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
  */
 public class SaveWorkOrderDataRequestDTO {
     private String businessUnit;
-    private boolean workOrderDetailUpdated;
     private boolean isNew;
     private boolean skipSpecificRouting;
     private GWorkOrders workOrderRecord;
+    private List<WoOpStepResultDTO> woOperationStepsList;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -25,15 +27,7 @@ public class SaveWorkOrderDataRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-    public boolean isWorkOrderDetailUpdated() {
-        return workOrderDetailUpdated;
-    }
-
-    public void setWorkOrderDetailUpdated(boolean workOrderDetailUpdated) {
-        this.workOrderDetailUpdated = workOrderDetailUpdated;
-    }
-
+    
     public boolean isIsNew() {
         return isNew;
     }
@@ -56,6 +50,14 @@ public class SaveWorkOrderDataRequestDTO {
 
     public void setWorkOrderRecord(GWorkOrders workOrderRecord) {
         this.workOrderRecord = workOrderRecord;
+    }
+
+    public List<WoOpStepResultDTO> getWoOperationStepsList() {
+        return woOperationStepsList;
+    }
+
+    public void setWoOperationStepsList(List<WoOpStepResultDTO> woOperationStepsList) {
+        this.woOperationStepsList = woOperationStepsList;
     }
     
 }

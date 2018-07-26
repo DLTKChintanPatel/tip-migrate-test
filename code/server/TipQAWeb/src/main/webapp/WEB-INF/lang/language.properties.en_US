@@ -2731,7 +2731,30 @@ COMPLETE_PARTIAL = Complete Partial
 BUSINESS_UNIT_INFO = Business Unit Information
 FILE_NAME = File Name
 LOCATION = Location
-PLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
+REVIEW_APPROVAL_COMMENTS = Review Approval Comments
+CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON = Criteria cannot be revised and approved by the same person.
+YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS = You do not belong to the Approval Group (%1%) as required in the Setup Parameters.
+IP_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching header already exists in the database.
+IP_CRIT_NOT_FOUND = Ip Criteria does not exist in the Database.
+SPECIFIC_CRITERIA_HISTORY = Specific Criteria History
+
+WARNING = Warning
+IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED = Is this attachment considered "Proprietary" or "Export Restricted"?
+ERROR = Error
+DUPLICATE_CRITERIA_EXISTS: A duplicate Common Criteria Relation already exists in the database. Please re-enter
+DUPLICATE_SPECIFIC_INSTRUCTION = A duplicate active or inactive Specific Instruction record with a matching header already exists in the database.
+SPECIFIC_INSTRUCTIONS_HISTORY = Specific Instructions History
+NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS = You are not authorized to access Specific Instructions Code maintenance.
+CLASSCODE_REQUIRED_1916 = Please enter a Classification Code, required for Sample Method 1916
+PICK_LIST = Pick List
+WO_BOM = Work Order BOM
+CURR_ROUTING_HEADER_REV = Current Routing Header Revision
+AUDIT_TRAIL_ROUTING_HEADER_REV = Audit Trail Routing Header Revision
+STEP_ORDER_NOTES = Step Order Notes
+SUBMIT_DOC = Submit Document(s)
+DOC_SUBMITTAL = Document Submittal
+SELECT_FILES = Select Files
+PO_REL_NUM = PO Released NumberPLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
 DUPLICATE_CRITERIA_EXISTS = A duplicate Common Criteria Relation already exists in the database. Please re-enter
 OPERATION_CODE_COMMON_RELATION = Operation Code Common Relation
 OPERATION_CODE_LIST = Operation Code List
