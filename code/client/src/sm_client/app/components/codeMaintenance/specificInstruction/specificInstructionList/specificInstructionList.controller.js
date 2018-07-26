@@ -11,10 +11,15 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.specificInstructionListService = specificInstructionListService;
         this.dataService = dataService;
         this.domain = specificInstructionDomain;
+        this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.isCopyHeaderDisable = true;
         this.specificInstructionListGridContainer = this.enums.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER;
         this.specificInstructionListGridCanEdit = false;
         this.specificInstructionListGenericName = this.enums.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME;
         this.loadData();
+        this.domain.isCreatingNewSpecificInstruction = false;
         let self1 = this
         $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event,arg){
             self1.changeSelectedRow();

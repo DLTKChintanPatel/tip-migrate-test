@@ -507,8 +507,8 @@ class DataService {
         return this.doPut( 'ip/findFaiRecord', params );
     }
 
-    getAqlSampleList ( params ) {
-        return this.doPut( '/getAqlSampleList', params );
+    getAqlSampleList(params){
+        return this.doPut('/getAqlSampleList', params);
     }
 
     getTcSetup ( qryParms ) {
@@ -1156,12 +1156,20 @@ class DataService {
         return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
     }
 
-    saveIpCriteriaRecord ( params ) {
+    saveIpCriteriaRecord(params){
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
-    getDescriptionListsData () {
-        return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
+    getDescriptionListsData(){
+        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    }
+
+    getIpCriteriaHistory(params){
+        return this.doPut('ipMaintenance/getIpCriteriaHistory', params);
+    }
+
+    deleteIpCriteria(params){
+        return this.doPut('ipMaintenance/deleteIpCriteria', params);
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -2608,6 +2616,11 @@ class DataService {
         return this.doPut( 'dm/dmType', params );
     }
 
+    
+    getDmTypeList ( params ) {
+        return this.doPut( 'dm/dmTypeList', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -3036,7 +3049,7 @@ class DataService {
     }
 
     getWOQueryResult ( params ) {
-        return this.doPut( '/getWOQueryResult', params );
+        return this.doPut( 'getWOQueryResult', params );
     }
 
     saveOrUpdateWorkOrderData ( params ) {
@@ -3123,12 +3136,28 @@ class DataService {
         return this.doPut( 'wo/getWoSerialNumbers', params );
     }
 
+    getWoPickList ( params ) {
+        return this.doPut( 'wo/getWoPickList', params );
+    }
+
+    getWoBOM ( params ) {
+        return this.doPut( 'wo/getWoBOM', params );
+    }
+
+    getWoOpStepRel ( params ) {
+        return this.doPut( 'wo/getWoOpStepRel', params );
+    }
+	
     getRoutingStepRelation( params ){
         return this.doPut('getRoutingStepRelation',params);
     }
 
     getWorkInstructionList( params ){
         return this.doPut('getWorkInstructionList', params );
+    }
+
+    deletespecificinstructiondata( params ){
+        return this.doPut('deletespecificinstructiondata', params );
     }
 
     static factory ( $q, $http, restService ) {

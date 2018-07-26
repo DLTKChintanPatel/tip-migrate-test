@@ -1,9 +1,9 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">   
-        <div class="col-md-6 col-sm-6">
-            <div class="equal-margin">
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.operationCode">
+                <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.operationCode"><span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
@@ -13,21 +13,22 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.subStepOrder">
             </div>
-            <div class="equal-margin">
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.partNumber">
+                <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.partNumber" /><span ng-click="vm.openPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
                 <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.partRevision">
             </div>
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.workOrder">
+                <input type="text" class="form-control" ng-model="vm.specificInstructionQuery.workOrder" /><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
-
-        <div class="col-md-6 col-sm-6">
+        <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.specificInstructionQuery.activeRecords" ></div><label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>

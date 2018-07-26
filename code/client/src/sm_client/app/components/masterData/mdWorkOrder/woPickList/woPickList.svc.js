@@ -5,6 +5,9 @@ class woPickListService {
         this.dataService = dataService;
     }
 
+    getWoPickList(request){
+        return this.dataService.getWoPickList(request).then(result => result.data);
+    }
     
     getListGridColumns(lang){
         let columns = [

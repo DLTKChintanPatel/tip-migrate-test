@@ -8,6 +8,9 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import mdWorkOrderComponent from './mdWorkOrder.component';
 import mdWorkOrderService from './mdWorkOrder.svc';
+import woOpStepRel from './woOpStepRel/woOpStepRel';
+import woBOM from './woBOM/woBOM';
+import woPickList from './woPickList/woPickList';
 import woSerialNumbers from './woSerialNumbers/woSerialNumbers';
 import woNotes from './woNotes/woNotes';
 import woQuery from './woQuery/woQuery';
@@ -25,7 +28,10 @@ let mdWorkOrder = angular.module('mdWorkOrder', [
     woList.name,
     workOrder.name,
     woNotes.name,
-    woSerialNumbers.name
+    woSerialNumbers.name,
+    woPickList.name,
+    woBOM.name,
+    woOpStepRel.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

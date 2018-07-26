@@ -1,4 +1,4 @@
-<div id="reporting" class=" white-bk" style="padding:20px">
+<div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
@@ -120,7 +120,7 @@
                 </div>
                 <div class="col-sm-6" style="height:58px;">
                     <label>{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label><span ng-show="vm.isRequired" class="required">*</span>
-                    <attachmentbar id="visibleAttachment" class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
+                    <attachmentbar id="visibleAttachment" class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.visibleAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
                 </div>
             </div>
         </div>
@@ -158,7 +158,7 @@
                         <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
                         <div class="row no-gutters">
                             <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                                <select ng-change="" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.inspectionLevelList"
+                                <select ng-change="vm.inspectLevelChanged()" ng-model="vm.critRecord.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.inspectionLevelList"
                                 ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"></select>
                             </div>
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
@@ -305,7 +305,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input type="number" ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -315,17 +315,17 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.negativeToleranceDisable" ng-model="vm.critRecord.negativeTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' || vm.negativeToleranceDisable" ng-model="vm.critRecord.negativeTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                 </div>    
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET }}</label>
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.targetDisable"  ng-model="vm.critRecord.target" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.targetDisable"  ng-model="vm.critRecord.target" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.bilateralToleranceDisable" ng-model="vm.critRecord.bilateralTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.bilateralToleranceDisable" ng-model="vm.critRecord.bilateralTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                 </div>      
                 <div class="row margin-btn-rows">
@@ -335,7 +335,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.positiveToleranceDisable" ng-model="vm.critRecord.positiveTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input type="text" ng-change="vm.dataChanged()" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementType == 'A' ||vm.positiveToleranceDisable" ng-model="vm.critRecord.positiveTolerance" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                 </div>  
             </div>
@@ -376,7 +376,7 @@
                         <input type="number" ng-model="vm.critRecord.spcCritSn" class="form-control" ng-disabled="vm.isScreenReadOnly" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()" />            
                     </div>
                     <div class="col-sm-6" >
-                        <button class="btn btn-md btn-primary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T' || vm.critRecord.spcCritSn ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
+                        <button class="btn btn-md btn-primary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T' || vm.critRecord.spcCritSn != null ">{{ vm.vari[0].CREATE_SPC_CRITERIA }}</button>              
                     </div>
                 </div>
             </div>
@@ -422,7 +422,7 @@
                     </div> 
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY}}">{{vm.vari[0].FREQUENCY }}</label>
-                        <input type="number" ng-change="vm.dataChanged()" ng-model="vm.critRecord.frequency" min="0" max="9999"  ng-disabled="vm.isScreenReadOnly || vm.frequencyDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input type="number" id="frequency" ng-model="vm.critRecord.frequency" min="0" max="9999"  ng-disabled="vm.isScreenReadOnly || vm.frequencyDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PEICES_AND_LOTS}}">{{vm.vari[0].PEICES_AND_LOTS }}</label>
@@ -432,7 +432,7 @@
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY }}</label>
-                        <input type="number" step='0.0001' ng-model="vm.critRecord.quantity" ng-disabled="vm.isScreenReadOnly || vm.quantityDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
+                        <input type="number" id="quantity" step='0.0001' ng-model="vm.critRecord.quantity" ng-disabled="vm.isScreenReadOnly || vm.quantityDisable" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_EXPIRES}}">{{vm.vari[0].DATE_EXPIRES }}</label>
@@ -470,19 +470,55 @@
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
             <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
         </div>
+        <div class="col-sm-3">
+            <button class="btn btn-primary" ng-click="vm.openIpCriteriaHistory()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+        </div>
     </div>
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="specCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="specCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" ng-click="vm.warnClickOK()" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Audit Trail Modal -->
+<div class="modal fade" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].SPECIFIC_CRITERIA_HISTORY}}</h5>
+                </div>
+                <div class="modal-body" >
+                        <div class="row">   
+                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                        <tipgrid 
+                                            gridcontainer= "vm.specificCriteriaHistoryListGridContainer" 
+                                            gridconfig= "vm.specificCriteriaHistoryListGridConfig" 
+                                            results= "vm.specificCriteriaHistoryList" 
+                                            gridcanedit= "false"
+                                            stategenericname= "vm.specificCriteriaHistoryListGenericName"
+                                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specificCriteriaHistoryListGridContainer]" 
+                                            lang= "vm.vari[0]"
+                                            securitygroups= "vm.securityGroups"
+                                            savestate= "vm.saveGridConfigOkClick"
+                                            deletestate= "vm.onGridConfigDeleteClick"
+                                            pagescope= "vm">
+                                        </tipgrid>
+                                    </div>
+                        </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>

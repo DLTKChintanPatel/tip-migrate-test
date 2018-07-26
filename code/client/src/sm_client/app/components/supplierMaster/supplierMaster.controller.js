@@ -117,7 +117,9 @@ class SupplierMasterController extends ComponentController{
             }else{
                 this.selectSupplierByIndex(this.domain.supplierList.length - 1, $element);
             }
-        }                      
+        }
+        
+        this.getPwadmin();
    
     }
 
@@ -314,6 +316,24 @@ class SupplierMasterController extends ComponentController{
         }else{
             angular.element('#confirmMess').modal('show');
         }
+    }
+
+    getPwadmin () {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getDmPwAdmin( params )
+            .then( data => {
+                $log.info( 'get pwadmin: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.domain.setDmPwadmin( data.data.dmPwadmin );
+                    this.dmPwadmin = data.data.dmPwadmin;
+                }
+            } );
     }
 
 }

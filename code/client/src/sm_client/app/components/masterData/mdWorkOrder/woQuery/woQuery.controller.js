@@ -101,7 +101,7 @@ class WOQueryController extends MasterDataController {
     }
 
     queryApply() {
-        this.domain.isWOActiveList = this.dataObject.mdActive;
+        this.domain.active = this.dataObject.mdActive;
         let params = this.setBaseParams();
         this.woQueryService.getWOQueryResult(params)
             .then(data => {
@@ -113,6 +113,7 @@ class WOQueryController extends MasterDataController {
                     this.domain.setCurrentGridResults(this.workOrderQueryResult);
                     this.domain.setIsWoUpdating(false);
                     this.domain.setIsWoCreating(false);
+                    this.domain.active = this.dataObject.mdActive;
                     this.$state.go("app.masterdata.mdworkorder.wolist");
 
                 }
@@ -210,7 +211,7 @@ class WOQueryController extends MasterDataController {
         return {
             "loginId": this.userData.loginId ? this.userData.loginId : null,
             "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
-            "rStatus": this.dataObject.mdActive ? "A" : "I",
+            "rStatus": this.dataObject.mdActive ? 'A' : 'I',
             "workOrder": this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
             "workOrderStatus": this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : null,
             "workOrderType": this.dataObject.mdWOType ? this.dataObject.mdWOType : null,

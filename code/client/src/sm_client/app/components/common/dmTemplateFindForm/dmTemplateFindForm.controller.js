@@ -1,3 +1,4 @@
+// LINT_TAG C31428B0A8594E14D185464915E0DE5F8CDFB6392215FB02FACC819625083977
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,6 +26,7 @@ class DmTemplateFindFormController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.findForm = {};
         this.dmTemplateListGridData = [];
+        this.dmTemplateListGridConfig = this.getDmTemplateListGridConfig();
     }
 
     findDmTemplate () {
@@ -48,10 +50,12 @@ class DmTemplateFindFormController extends ComponentController {
         this.dataService.findDmTemplateList( params ).then( data => {
             if ( data.data.message ) {
                 parentScope.warningMessage = data.data.message;
+                this.isOKDisabled = true;
                 angular.element( '#DmTemplateQuery' ).modal( 'hide' );
                 angular.element( '#warningMess' ).modal( 'show' );
             } else {
                 this.dmTemplateListGridData = data.data.dmTemplateList;
+                console.log(`DM template list: ${JSON.stringify(this.dmTemplateListGridData)}`);
                 if ( !this.dmTemplateListGridData || !( this.dmTemplateListGridData.length > 0 ) ) {
                     this.isOKDisabled = true;
                 }
@@ -61,7 +65,7 @@ class DmTemplateFindFormController extends ComponentController {
 
     getDmTemplateListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getDmTemplateListGridColumns( this.lang );
+        gridConfig.columns = this.getDmTemplateListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
