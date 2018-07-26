@@ -16,17 +16,6 @@ class sfeWorkInstructionSpecificInstructionsController extends sfeWorkInstructio
             this.domain.workInstructions.specificInstructionsHeader = [];
         }
 
-        // var self = this;
-        // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
-        //     if(self.recordEdited){
-        //         event.preventDefault();
-        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-        //         angular.element('#generalWorkSpecInstructionWarningModal').modal('show');   
-        //     }
-        //     // transitionTo() promise will be rejected with 
-        //     // a 'transition prevented' error
-        //  })
-
     }
 
     navToSpecificInstructions(){
@@ -106,6 +95,10 @@ class sfeWorkInstructionSpecificInstructionsController extends sfeWorkInstructio
     setSpecificInstruction(data){
         this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]; 
         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
+        if(this.domain.workInstructions.specificInstructions.partNumber == null || this.domain.workInstructions.specificInstructions.partNumber == "N/A"){
+            this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+            angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
+        }
         this.getInstructionText();
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED'); 
     }
@@ -146,13 +139,14 @@ class sfeWorkInstructionSpecificInstructionsController extends sfeWorkInstructio
     }
 
     createSpecificInstruction(){
+        
         let params = {
-            operationCode: this.domain.workInstructions.selectedOperationStep.operationCode,
-            stepOrder: this.domain.workInstructions.selectedOperationStep.stepOrder,
-            stepOrderSub: this.domain.workInstructions.selectedOperationStep.stepOrderSub,
-            partNumber: this.domain.workInstructions.selectedOperationStep.partNumber,
-            workOrder: this.domain.workInstructions.selectedOperationStep.workOrder,
-            partRevision: this.domain.workInstructions.selectedOperationStep.partRevision,
+            operationCode: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.operationCode : null,
+            stepOrder: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrder : null,
+            stepOrderSub: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrderSub : null,
+            partNumber: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.partNumber : null,
+            workOrder: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.workOrder : null,
+            partRevision: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.partRevision : null,
             attachmentGrp: 0,
             attachmentGrpViewable: 0,
             businessUnit: this.userData.businessUnit,
@@ -164,16 +158,17 @@ class sfeWorkInstructionSpecificInstructionsController extends sfeWorkInstructio
         this.domain.workInstructions.recordEdited = true;
 
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+        this.navToSpecificInstructions();
     }
 
     copyHeaderSpecificInstruction(){
         let params = {
-            operationCode: this.domain.workInstructions.specificInstructions.operationCode,
-            stepOrder: this.domain.workInstructions.specificInstructions.stepOrder,
-            stepOrderSub: this.domain.workInstructions.specificInstructions.stepOrderSub,
-            partNumber: this.domain.workInstructions.specificInstructions.partNumber,
-            workOrder: this.domain.workInstructions.specificInstructions.workOrder,
-            partRevision: this.domain.workInstructions.specificInstructions.partRevision,
+            operationCode: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.operationCode : null,
+            stepOrder: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.stepOrder : null,
+            stepOrderSub: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.stepOrderSub : null,
+            partNumber: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.partNumber : null,
+            workOrder: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.workOrder : null,
+            partRevision: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.partRevision : null,
             attachmentGrp: 0,
             attachmentGrpViewable: 0,
             businessUnit: this.userData.businessUnit,
@@ -185,6 +180,7 @@ class sfeWorkInstructionSpecificInstructionsController extends sfeWorkInstructio
         this.domain.workInstructions.recordEdited = true;
 
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+        this.navToSpecificInstructions();
     }
 
     saveSpecificInstruction(){

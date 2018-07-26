@@ -9,11 +9,23 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import sfeWorkInstructionQueryService from './sfeWorkInstructionQuery.svc';
 
+import  openWorkOrderFindForm  from '../../../common/workOrderFindForm/workOrderFindForm';
+import  openPartNumberFindForm  from '../../../common/partNumberFindForm/partNumberFindForm';
+import  openProjectFindForm  from '../../../common/projectFindForm/projectFindForm';
+import  openContractFindForm  from '../../../common/contractFindForm/contractFindForm';
+import  openProductGroupFindForm  from '../../../common/productGroupFindForm/productGroupFindForm';
+import  openProductSubGroupFindForm  from '../../../common/productSubGroupFindForm/productSubGroupFindForm';
+import  openCustomerFindForm  from '../../../common/customerFindForm/customerFindForm';
+import  openRouteCodeFindForm  from '../../../common/routeCodeFindForm/routeCodeFindForm';
+
 import 'angular-ui-sortable';
 
 let sfeWorkInstructionQuery = angular.module('sfeworkinstructionquery', [
     'ui.router',
     'ui.bootstrap',
+    openWorkOrderFindForm.name, openPartNumberFindForm.name, openProjectFindForm.name,
+    openContractFindForm.name, openProductGroupFindForm.name, openProductSubGroupFindForm.name, 
+    openCustomerFindForm.name, openRouteCodeFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
