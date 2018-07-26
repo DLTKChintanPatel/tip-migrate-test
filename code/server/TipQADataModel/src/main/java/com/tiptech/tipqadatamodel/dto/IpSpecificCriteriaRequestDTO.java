@@ -20,7 +20,7 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
     private String operationCode;
     private String skillLevel;
     private Long stepOrder;
-    private Long subStepOrder;
+    private Long stepOrderSub;
     private String partNumber;
     private String partRevision;
     private String defectLocation;
@@ -81,15 +81,13 @@ public class IpSpecificCriteriaRequestDTO extends BaseRequestDTO{
         this.stepOrder = stepOrder;
     }
 
-    public Long getSubStepOrder() {
-        return subStepOrder;
+    public Long getStepOrderSub() {
+        return stepOrderSub;
     }
 
-    public void setSubStepOrder(Long subStepOrder) {
-        this.subStepOrder = subStepOrder;
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
     }
-
-
 
     public String getPartNumber() {
         return partNumber;

@@ -1851,8 +1851,8 @@ public class InspectionDAO extends BaseDAO {
         if ( request.getStepOrder() != null && !request.getStepOrder().equals( 0 ) ) {
             sb.append( "         AND (STEP_ORDER = :stepOrder)\n" );
         }
-        if ( request.getSubStepOrder() != null && !request.getSubStepOrder().equals( 0 ) ) {
-            sb.append( "         AND (STEP_ORDER_SUB = :subStepOrder)\n" );
+        if ( request.getStepOrderSub() != null && !request.getStepOrderSub().equals( 0 ) ) {
+            sb.append( "         AND (STEP_ORDER_SUB = :stepOrderSub)\n" );
         }
         if ( !isNullorEmpty( request.getPartNumber() ) ) {
             if ( request.getPartNumber().contains( "%" ) || request.getPartNumber().contains( "_" ) ) {
@@ -1984,8 +1984,8 @@ public class InspectionDAO extends BaseDAO {
         if ( request.getStepOrder() != null && request.getStepOrder() != 0 ) {
             query.setParameter( "stepOrder", request.getStepOrder() );
         }
-        if ( request.getSubStepOrder() != null && request.getSubStepOrder() != 0 ) {
-            query.setParameter( "subStepOrder", request.getSubStepOrder() );
+        if ( request.getStepOrderSub()!= null && request.getStepOrderSub()!= 0 ) {
+            query.setParameter( "stepOrderSub", request.getStepOrderSub() );
         }
         if ( !isNullorEmpty( request.getPartNumber() ) ) {
             query.setParameter( "partNumber", request.getPartNumber() );
@@ -2115,8 +2115,8 @@ public class InspectionDAO extends BaseDAO {
         }
         sql.append(" (STEP_ORDER is null)  or  (STEP_ORDER = '')) AND");
         
-        if(request.getSubStepOrder() != null){
-            sql.append(" ((STEP_ORDER_SUB = :subStepOrder) or ");
+        if(request.getStepOrderSub()!= null){
+            sql.append(" ((STEP_ORDER_SUB = :stepOrderSub) or ");
         }
         else{
             sql.append("( ");
@@ -2138,8 +2138,8 @@ public class InspectionDAO extends BaseDAO {
         if ( request.getStepOrder() != null && request.getStepOrder() != 0 ) {
             query.setParameter( "stepOrder", request.getStepOrder() );
         }
-        if ( request.getSubStepOrder() != null && request.getSubStepOrder() != 0 ) {
-            query.setParameter( "subStepOrder", request.getSubStepOrder() );
+        if ( request.getStepOrderSub() != null && request.getStepOrderSub() != 0 ) {
+            query.setParameter( "stepOrderSub", request.getStepOrderSub() );
         }
         if ( !isNullorEmpty( request.getPartNumber() ) ) {
             query.setParameter( "partNumber", request.getPartNumber() );

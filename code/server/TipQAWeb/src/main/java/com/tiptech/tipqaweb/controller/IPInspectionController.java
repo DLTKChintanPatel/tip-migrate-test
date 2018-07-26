@@ -489,7 +489,7 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "/ipMaintenance/getIpSpecificCrit", method = RequestMethod.PUT)
-    public IpSpecificCriteriaResponseDTO getAutoFillingInspectionProcessCodes(@RequestBody IpSpecificCriteriaRequestDTO request){
+    public IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult(@RequestBody IpSpecificCriteriaRequestDTO request){
         IpSpecificCriteriaResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
