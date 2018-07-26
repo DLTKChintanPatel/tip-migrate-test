@@ -17,7 +17,7 @@ import java.util.Date;
 public class WorkOrderQueryRequestDTO extends BaseDTO{
     
     private String businessUnit;
-    @JsonProperty("RStatus") 
+    @JsonProperty("RStatus")
     private String RStatus;
     private String workOrder;
     private String workOrderStatus;
