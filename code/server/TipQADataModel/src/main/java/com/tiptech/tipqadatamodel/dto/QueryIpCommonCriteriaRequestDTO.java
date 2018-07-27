@@ -1,3 +1,4 @@
+// LINT_TAG 7ED55A8A68CE670327D7C276FD3E8658414A0DB1960F4FA97F309E96CBB9E3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +26,14 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
     private Date critDate;
     private String whoModified;
     private String critStatus;
+    private String approvedBy;
+    private String completedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateApproved;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCompleted;
     private boolean requireRevision;
 
     public String getCritCode() {
@@ -81,6 +90,38 @@ public class QueryIpCommonCriteriaRequestDTO extends BaseRequestDTO{
     
     public void setCritStatus(String critStatus) {
         this.critStatus = critStatus;
+    }
+
+    public String getApprovedBy() {
+        return approvedBy;
+    }
+
+    public void setApprovedBy(String approvedBy) {
+        this.approvedBy = approvedBy;
+    }
+
+    public String getCompletedBy() {
+        return completedBy;
+    }
+
+    public void setCompletedBy(String completedBy) {
+        this.completedBy = completedBy;
+    }
+
+    public Date getDateApproved() {
+        return dateApproved;
+    }
+
+    public void setDateApproved(Date dateApproved) {
+        this.dateApproved = dateApproved;
+    }
+
+    public Date getDateCompleted() {
+        return dateCompleted;
+    }
+
+    public void setDateCompleted(Date dateCompleted) {
+        this.dateCompleted = dateCompleted;
     }
 
     public boolean isRequireRevision() {

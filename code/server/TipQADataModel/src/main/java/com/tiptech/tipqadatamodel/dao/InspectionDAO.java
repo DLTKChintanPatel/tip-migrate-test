@@ -1,4 +1,4 @@
-// LINT_TAG F621F548FD3F1A933026E4A6DACD17D31E13ADBFC9EBAD4F87119A32217ADEF8
+// LINT_TAG 254BC392F70742FCE33C1BB5A2D60F121F596A413A996F4029F7D5DD0C715759
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2358,7 +2358,6 @@ public class InspectionDAO extends BaseDAO {
         }
     }
     
-    
     public List<IpCriteriaHist> getIpCriteriaHistory (long critSn, String businessUnit) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpCriteriaHist.class );
@@ -2396,7 +2395,53 @@ public class InspectionDAO extends BaseDAO {
         }
     }
     
+    // This method saves the Ip Criteria and it's history record for maintenance screen
+    public void saveIpCommonCriteriaAndHist ( IpCommCrit ipCommonCriteria ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            IpCommCritHist ipResultHist = new IpCommCritHist();
+            PropertyHelper.copyProperties( ipCommonCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCommonCriteria ) );
+            session.saveOrUpdate( ipCommonCriteria );
+            session.save( ipResultHist );
+            tx.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
     
+    public IpCommCrit getIpCommonCriteriaByCritCode(String critCode, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpCommCrit.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        IpCommCrit critRecord = (IpCommCrit)cr.uniqueResult();
+        return critRecord;
+    }
     
-
+    public void deleteIpCommonCriteria ( IpCommCrit ipCommonCriteria ) throws Exception {
+        if ( ipCommonCriteria != null ) {
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout( 1000 );
+                session.delete( ipCommonCriteria );
+                tx.commit();
+                session.close();
+            } catch ( IllegalArgumentException iae ) {
+                tx.rollback();
+                session.close();
+                Exception exception = new Exception( iae );
+                throw exception;
+            }
+        }
+    }
 }
