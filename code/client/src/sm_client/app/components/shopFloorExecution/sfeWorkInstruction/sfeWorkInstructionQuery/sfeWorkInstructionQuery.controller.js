@@ -1,6 +1,19 @@
 'use strict';
 import sfeWorkInstruction from '../sfeWorkInstruction.controller';
 import $log from 'hlog';
+import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openProjectFindForm } from '../../../common/projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../../common/contractFindForm/contractFindForm.controller';
+import { openProductGroupFindForm } from '../../../common/productGroupFindForm/productGroupFindForm.controller';
+import { openProductSubGroupFindForm } from '../../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
+import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
+import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
 
 class sfeWorkInstructionQueryController extends sfeWorkInstruction {
     constructor ( dataService, shopfloorexecutiondomain, sfeWorkInstructionQueryservice, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -23,10 +36,11 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
 
     }
 
-    updateQueryData(){
+    updateQueryData(type){
         this.queryData = [];
         this.dataObject = [];
-       // this.domain.workInstructions = [];
+        this.domain.workInstructions = [];
+        this.domain.workInstructions.queryType = type;
     }
 
     queryRouting(){
@@ -226,6 +240,146 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
             "woRoutingTemplateRev": this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
             "routeType": this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
         }
+    }
+
+    queryWorkOrder() {
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this);
+    }
+
+    insertPartNumber() {
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.dataObject.mdPartNumber = selectedRow[0].partNumber;
+        this.dataObject.mdPartRevision = selectedRow[0].partRevision;
+    }
+
+    openContractFindForm() {
+        angular.element('#contractQuery').modal('show');
+        openContractFindForm(this);
+    }
+
+    contractFindFormGridClickOK(selectedRow) {
+        angular.element('#contractQuery').modal('hide');
+        this.dataObject.mdContract = selectedRow[0].contract;
+    }
+
+    openProjectFindForm() {
+        // let findFormParams = {};
+        // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
+        // findFormParams.programCode = this.dataObject.programCode;
+
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this, findFormParams);
+    }
+
+    projectFindFormGridClickOK(rowData) {
+        angular.element('#projectQuery').modal('hide');
+        this.dataObject.mdProject = rowData[0].project;
+    }
+
+    queryProductGroup() {
+        angular.element('#productGroupQuery').modal('show');
+        openProductGroupFindForm(this);
+    }
+
+    openProductSubGroupFindForm() {
+        angular.element('#productSubGroupQuery').modal('show');
+        openProductSubGroupFindForm(this);
+    }
+
+    productSubGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productSubGroupQuery').modal('hide');
+        this.dataObject.mdProdSubGroup = selectedRow[0].productSubgroup;
+    }
+
+    productGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#productGroupQuery').modal('hide');
+        dataObject.mdProductGroup = selectedRow[0].productGroup;
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        this.dataObject.mdCustomerNumber = selectedRow[0].customer;
+    }
+
+    openRouteCode() {
+        angular.element("#routeCodeQuery").modal("show");
+        openRouteCodeFindForm(this);
+    }
+
+    routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
+        this.dataObject.mdRoutingTemplateUsed = routeCodeSelectedRow.routeCode;
+    }
+
+    drilldownPlanner() {
+        this.viewInfoDrilldown(this.dataObject.mdPlanner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+    }
+
+    drilldownSupervisor() {
+        this.viewInfoDrilldown(this.dataObject.mdWorkSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+    }
+
+    openNcNumber() {
+        angular.element('#nonconformanceQuery').modal('show');
+        openNonconformanceFindForm(this);
+    }
+
+    nonconformanceFindFormGridClickOK(rowData){
+        angular.element('#nonconformanceQuery').modal('hide');
+        this.queryData.ncNumber = rowData.ncnumber;
+    }
+
+    openOperation(){
+        var params = {
+            appliesTo: ["APPLIES_TO_ROUTING"] ,
+        }
+        angular.element('#operationQuery').modal('show');
+        openOperationFindForm(this,params);
+    }
+
+    selectOperationFind(rowData){
+        angular.element('#operationQuery').modal('hide');
+        this.queryData.operationCode = rowData.operationCode;
+    }
+
+    openWorkCenter() {
+        angular.element('#workCenterQuery').modal('show');
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(rowData){
+        angular.element('#workCenterQuery').modal('hide');
+        this.queryData.workCenter = rowData.workCenter;
+    }
+
+    openDepartmentCode() {
+        angular.element('#departmentQuery').modal('show');
+        openDepartmentFindForm(this);
+    }
+
+    departmentFindFormGridClickOK(rowData){
+        angular.element('#departmentQuery').modal('hide');
+        this.queryData.departmentCode = rowData[0].deptCode;
+    }
+
+    openProcessCode() {
+        angular.element('#processCodeQuery').modal('show');
+        openProcessCodeFindForm(this);
+    }
+
+    processCodeFindFormGridClickOK(rowData){
+        angular.element('#processCodeQuery').modal('hide');
+        this.queryData.processCode = rowData[0].processCode;
     }
 
 

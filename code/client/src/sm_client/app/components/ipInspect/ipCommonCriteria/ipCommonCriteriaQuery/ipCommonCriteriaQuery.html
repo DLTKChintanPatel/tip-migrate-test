@@ -45,26 +45,25 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
-                                <input type="text" class="form-control input" list="validCriteriaStatuses" ng-model="vm.ipcommoncriteriadomain.query.critStatus" />
-                                <datalist id="validCriteriaStatuses">
-                                    <option ng-repeat="status in vm.validCriteriaStatuses" value="{{status}}"></option>
-                                </datalist>
+                                <select class="form-control" ng-model="vm.ipcommoncriteriadomain.query.critStatus">
+                                    <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
+                                </select>  
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DATE_APPROVED}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.dateApproved" ng-readonly="true" />
+                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateApproved"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].APPROVED_BY}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.approvedBy" ng-readonly="true" />
+                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.approvedBy"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DATE_COMPLETED}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.dateCompleted" ng-readonly="true" />
+                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateCompleted"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].COMPLETED_BY}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.criteriaApproval.completedBy" ng-readonly="true" />
+                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.completedBy"/>
                             </div>
                         </div>
                     </div>
@@ -72,13 +71,7 @@
             </div>
             <div class="col-sm-5">
                 <div class="row">
-                        <div class="col-sm-6 col-xs-0"></div>
-                        <div class="col-sm-3 col-xs-6">
-                            <div class="row">
-                                <input type="checkbox" class="input" ng-model="vm.ipcommoncriteriadomain.query.active" />
-                                <label>{{vm.vari[0].ACTIVE}}</label>
-                            </div>
-                        </div>
+                        <div class="col-sm-9 col-xs-6"></div>
                         <div class="col-sm-3 col-xs-6">
                             <div class="row">
                                 <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>

@@ -27,7 +27,7 @@ class CorrectiveActionController extends ComponentController {
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
+        } );        
     }
 
     setHeaderInfo ( rowData, thisScope ) {
