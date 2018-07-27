@@ -6,267 +6,260 @@ import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownF
 import Enums from '../../common/enums';
 
 var parentScope = {};
-var modalScope = {}
+var modalScope = {};
 
-class ReceiverFindFormController{
-	constructor($stateParams, $state, $q, $scope, $compile, dataService){
+class ReceiverFindFormController {
+    constructor ( $stateParams, $state, $q, $scope, $compile, dataService ) {
         this.name = 'receiverFindForm';
-        this.dataService = dataService
-        this.receiverListGridContainer = 'receiverListGridContainer'
+        this.dataService = dataService;
+        this.receiverListGridContainer = 'receiverListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.$scope = $scope;
         this.$compile = $compile;
         this.enums = new Enums();
         this.initialize();
-        modalScope = this
+        modalScope = this;
     }
-    
-    initialize(){
+
+    initialize () {
         this.receiverListGridConfig = this.getReceiverListGridConfig();
         this.receiverListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null || field == 0 ) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findReceiver(){
-        angular.element('#receiverListTab').trigger('click');
+    findReceiver () {
+        angular.element( '#receiverListTab' ).trigger( 'click' );
 
         this.receiverListGridData = [];
-        let params ={
-            receiverNumber: this.findForm.receiverNumber,
-            partNumber: this.findForm.partNumber,
-            poNumber: this.findForm.poNumber,
-            poLineNumber: this.findForm.poLineNumber,
-            supplier: this.findForm.supplier,
-            inspectedBy: this.findForm.inspectedBy,
-            project: this.findForm.project,
-            dateDue: this.findForm.dateDue,
-            dateCompleted: this.findForm.dateCompleted,
-            inspectionRequired: this.findForm.inspectionRequired,
-            dateModified: this.findForm.dateModified,
-            partGroup: this.findForm.partGroup,
-            commodityCode: this.findForm.commodityCode,
-            programCode: this.findForm.programCode,
-            partCriticalityCode: this.findForm.partCriticalityCode,
-            customer: this.findForm.customer,
-            siteCode: this.findForm.siteCode? this.findForm.siteCode: "",
-            businessUnit: this.userData.businessUnit,
-            isNotTraceble: false,
-            isSerialized: false,
-            isLotControlled: false
+        let params = {
+            "receiverNumber":      this.findForm.receiverNumber,
+            "partNumber":          this.findForm.partNumber,
+            "poNumber":            this.findForm.poNumber,
+            "poLineNumber":        this.findForm.poLineNumber,
+            "supplier":            this.findForm.supplier,
+            "inspectedBy":         this.findForm.inspectedBy,
+            "project":             this.findForm.project,
+            "dateDue":             this.findForm.dateDue,
+            "dateCompleted":       this.findForm.dateCompleted,
+            "inspectionRequired":  this.findForm.inspectionRequired,
+            "dateModified":        this.findForm.dateModified,
+            "partGroup":           this.findForm.partGroup,
+            "commodityCode":       this.findForm.commodityCode,
+            "programCode":         this.findForm.programCode,
+            "partCriticalityCode": this.findForm.partCriticalityCode,
+            "customer":            this.findForm.customer,
+            "siteCode":            this.findForm.siteCode ? this.findForm.siteCode : "",
+            "businessUnit":        this.userData.businessUnit,
+            "isNotTraceble":       false,
+            "isSerialized":        false,
+            "isLotControlled":     false
+        };
+
+        if ( parentScope.addNewReceiversFlag ) {
+            if ( parentScope.ncRecord.ncSerials == "T" && parentScope.ncRecord.ncLotControlled == "T" ) {
+                params.isNotTraceble = false;
+                params.isSerialized = true;
+                params.isLotControlled = true;
+            } else if ( parentScope.ncRecord.ncSerials == "T" && parentScope.ncRecord.ncLotControlled == "F" ) {
+                params.isSerialized = true;
+                params.isNotTraceble = false;
+                params.isLotControlled = false;
+            } else if ( parentScope.ncRecord.ncSerials == "F" && parentScope.ncRecord.ncLotControlled == "T" ) {
+                params.isSerialized = false;
+                params.isNotTraceble = false;
+                params.isLotControlled = true;
+            } else {
+                params.isSerialized = false;
+                params.isNotTraceble = false;
+                params.isLotControlled = false;
+            }
         }
 
-        if(parentScope.addNewReceiversFlag){
-            if(parentScope.ncRecord.ncSerials == "T" && parentScope.ncRecord.ncLotControlled == "T"){
-                params.isNotTraceble =  false
-                params.isSerialized = true
-                params.isLotControlled =  true
-            }
-            else if(parentScope.ncRecord.ncSerials == "T" && parentScope.ncRecord.ncLotControlled == "F"){
-                params.isSerialized = true
-                params.isNotTraceble =  false
-                params.isLotControlled =  false
-            }
-            else if(parentScope.ncRecord.ncSerials == "F" && parentScope.ncRecord.ncLotControlled == "T"){
-                params.isSerialized = false
-                params.isNotTraceble =  false
-                params.isLotControlled =  true
-            }
-            else{
-                params.isSerialized = false
-                params.isNotTraceble =  false
-                params.isLotControlled =  false
-            }
-            
-        }
-
-        this.dataService.findReceiverList(params).then(data =>{
-            if(data.data.message){
+        this.dataService.findReceiverList( params ).then( data =>{
+            if ( data.data.message ) {
                 this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
-            }
-            else{
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
                 this.receiverListGridData = data.data.receiverList;
             }
-        });
+        } );
     }
 
-    getReceiverListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getReceiverListGridColumns(this.vari[0], this.$scope, this.$compile);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.receiverListGridContainer);
+    getReceiverListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getReceiverListGridColumns( this.vari[0], this.$scope, this.$compile );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.receiverListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.receiverRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.receiverRowData = e.component.getSelectedRowsData( 0 )[0];
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             this.receiverRowData = e.data;
+        };
+        return gridConfig;
+    }
+
+    drilldownInspectedBy ( index ) {
+        let datagrid = getGridInstance( this.receiverListGridContainer );
+        let key = datagrid.getKeyByRowIndex( index );
+        if ( key ) {
+            datagrid.byKey( key ).then( data => {
+                this.viewInfoDrilldown( data.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            } );
         }
-        return gridConfig; 
     }
 
-    drilldownInspectedBy(index) {
-        let datagrid = getGridInstance(this.receiverListGridContainer);
-        let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
-            datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-            });
-        }
+    drilldownInspectedByNonGrid () {
+        this.viewInfoDrilldown( this.findForm.inspectedBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
-    drilldownInspectedByNonGrid() {
-        this.viewInfoDrilldown(this.findForm.inspectedBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
-    }
-
-    getReceiverListGridColumns(lang, $scope, $compile){
+    getReceiverListGridColumns ( lang, $scope, $compile ) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'receiverNum',
-                caption: lang.RECEIVER_NUMBER,
+                "alignment": 'center',
+                "dataField": 'receiverNum',
+                "caption":   lang.RECEIVER_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'lineNumber',
-                caption: lang.LINE_NUMBER,
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption":   lang.LINE_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'poNumber',
-                caption: lang.PO_NUMBER,
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "caption":   lang.PO_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER,
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption":   lang.SUPPLIER,
             },
             {
-                alignment: 'center',
-                dataField: 'dateRec',
-                caption: lang.DATE_RECEIVED,
+                "alignment": 'center',
+                "dataField": 'dateRec',
+                "caption":   lang.DATE_RECEIVED,
             },
             {
-                alignment: 'center',
-                dataField: 'dateInsp',
-                caption: lang.ROUTING_DATE_INSPECTION_STARTED,
+                "alignment": 'center',
+                "dataField": 'dateInsp',
+                "caption":   lang.ROUTING_DATE_INSPECTION_STARTED,
             },
             {
-                alignment: 'center',
-                dataField: 'inspBy',
-                caption: lang.INSPECTED_BY,
-                cellTemplate: (container, options) => {
-                    if(options.data.inspBy) {
-                        container.append(`${options.data.inspBy} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>`)($scope));
+                "alignment":    'center',
+                "dataField":    'inspBy',
+                "caption":      lang.INSPECTED_BY,
+                "cellTemplate": ( container, options ) => {
+                    if ( options.data.inspBy ) {
+                        container.append( `${options.data.inspBy} ` );
+                        container.append( $compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>` )( $scope ) );
                     }
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'dueDate',
-                caption: lang.DATE_DUE,
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "caption":   lang.DATE_DUE,
             },
             {
-                alignment: 'center',
-                dataField: 'wdsProject',
-                caption: lang.PROJECT,
+                "alignment": 'center',
+                "dataField": 'wdsProject',
+                "caption":   lang.PROJECT,
             },
             {
-                alignment: 'center',
-                dataField: 'dateCompleted',
-                caption: lang.DATE_INSPECTION_COMPLETED,
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "caption":   lang.DATE_INSPECTION_COMPLETED,
             },
             {
-                alignment: 'center',
-                dataField: 'lotQty',
-                caption: lang.LOT_QUANTITY,
+                "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption":   lang.LOT_QUANTITY,
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_MODIFIED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_MODIFIED,
             },
             {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP,
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP,
             },
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.COMMODITY_CODE,
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.COMMODITY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE,
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'partCriticalityCode',
-                caption: lang.PART_CRITICALITY_CODE,
+                "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "caption":   lang.PART_CRITICALITY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
-                caption: lang.CUSTOMER,
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    receiverGridClickOK(){
-        parentScope.receiverFindFormGridClickOK(this.receiverRowData);
-
+    receiverGridClickOK () {
+        parentScope.receiverFindFormGridClickOK( this.receiverRowData );
     }
 
-    receiverGridClickCancel(){
-        parentScope.addNewReceiversFlag = false
+    receiverGridClickCancel () {
+        parentScope.addNewReceiversFlag = false;
         this.clearFields();
-        if(parentScope.receiverFindFormClickCancel) {
+        if ( parentScope.receiverFindFormClickCancel ) {
             parentScope.receiverFindFormClickCancel();
         }
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields () {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.receiverRowData = {}
+        this.receiverRowData = {};
     }
 
     viewInfoDrilldown ( value, caption, type ) {
@@ -283,22 +276,21 @@ class ReceiverFindFormController{
     }
 }
 
-export function openReceiverFindForm(pageScope){
-    angular.element('#receiverQueryTab').trigger('click');
+export function openReceiverFindForm ( pageScope ) {
+    angular.element( '#receiverQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
-    if(parentScope.addNewReceiversFlag == true){
-        modalScope.findForm.partNumber = parentScope.ncRecord.ncPn
-        modalScope.findForm.supplier = parentScope.ncRecord.ncSupplier
-        modalScope.findForm.siteCode = parentScope.ncRecord.siteCode
-        modalScope.isPartNumReadOnly = true
-        modalScope.isSupplierReadOnly = true
-    }
-    else{
-        modalScope.isPartNumReadOnly = false
-        modalScope.isSupplierReadOnly = false
-        modalScope.findForm.partNumber = ""
-        modalScope.findForm.supplier =""
-        modalScope.findForm.siteCode =""
+    if ( parentScope.addNewReceiversFlag == true ) {
+        modalScope.findForm.partNumber = parentScope.ncRecord.ncPn;
+        modalScope.findForm.supplier = parentScope.ncRecord.ncSupplier;
+        modalScope.findForm.siteCode = parentScope.ncRecord.siteCode;
+        modalScope.isPartNumReadOnly = true;
+        modalScope.isSupplierReadOnly = true;
+    } else {
+        modalScope.isPartNumReadOnly = false;
+        modalScope.isSupplierReadOnly = false;
+        modalScope.findForm.partNumber = "";
+        modalScope.findForm.supplier = "";
+        modalScope.findForm.siteCode = "";
     }
 }
 

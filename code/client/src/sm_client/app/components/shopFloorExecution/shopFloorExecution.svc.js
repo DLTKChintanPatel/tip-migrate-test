@@ -1,3 +1,4 @@
+// LINT_TAG 92C4BD97C44D8F51DA604D5A54559740714FF4889EB34BC29571892E47EDA4C7
 'use strict';
 import $log from 'hlog';
 
@@ -10,28 +11,48 @@ class ShopFloorExecutionService {
         return this.dataService.validateUserSkillLevelForOperation( request ).then( result => result.data );
     }
 
-    getWitnessTransList(params){//not used, for later witness work.
-        return this.dataService.getWitnessTransList(params).then(result).then(result => result.data);
+    getWitnessTransList ( params ) {//not used, for later witness work.
+        return this.dataService.getWitnessTransList( params ).then( result ).then( result => result.data );
     }
 
-    saveSFEWitnessData(params){
-        return this.dataService.saveSFEWitnessData(params).then(result).then(result => result.data);
+    saveSFEWitnessData ( params ) {
+        return this.dataService.saveSFEWitnessData( params ).then( result ).then( result => result.data );
     }
 
-    getOpNonWitnessedAsssignedSN(params){
-        return this.dataService.getOpNonWitnessedAsssignedSN(params).then(result).then(result => result.data);
+    getOpNonWitnessedAsssignedSN ( params ) {
+        return this.dataService.getOpNonWitnessedAsssignedSN( params ).then( result ).then( result => result.data );
     }
 
-    getOpWitnessedComplete( params ){
-        return this.dataService.getOpWitnessedComplete(params).then(result).then(result => result.data);
+    getOpWitnessedComplete ( params ) {
+        return this.dataService.getOpWitnessedComplete( params ).then( result ).then( result => result.data );
     }
 
-    getOpNonWitnessedSn(params){
-        return this.dataService.getOpNonWitnessedSn(params).then(result).then(result => result.data);
+    getOpNonWitnessedSn ( params ) {
+        return this.dataService.getOpNonWitnessedSn( params ).then( result ).then( result => result.data );
     }
 
-    getOpWitnessTransList(params){
-        return this.dataService.getOpWitnessTransList(params).then(result).then(result=> result.data);
+    getOpWitnessTransList ( params ) {
+        return this.dataService.getOpWitnessTransList( params ).then( result ).then( result=> result.data );
+    }
+
+    getOperationNotes ( request ) {
+        return this.dataService.getOperationNotes( request ).then( result => result.data );
+    }
+
+    updateOperationNotes ( request ) {
+        return this.dataService.updateOperationNotes( request ).then( result => result.data );
+    }
+
+    getCustomElementsSavedData ( request ) {
+        return this.dataService.getCustomElementsSavedData( request ).then( result => result.data );
+    }
+
+    saveCustomElemenetsData ( request ) {
+        return this.dataService.saveCustomElemenetsData( request ).then( result => result.data );
+    }
+
+    getMinStepSn ( request ) {
+        return this.dataService.getMinStepSn( request ).then( result => result.data );
     }
 
     getOpListGridColumns ( lang ) {
@@ -178,9 +199,9 @@ class ShopFloorExecutionService {
                 "caption":   lang.PRIORITY_OVERRIDE_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'reqSfeWitness',
-                caption: lang.SFE_OP_WITNESS_REQUIRED
+                "alignment": 'center',
+                "dataField": 'reqSfeWitness',
+                "caption":   lang.SFE_OP_WITNESS_REQUIRED
             }
         ];
         return columns;
