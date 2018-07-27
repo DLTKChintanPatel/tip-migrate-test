@@ -2,14 +2,14 @@
 var testId = 'AUTO-PMR-208';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var sideMenu = require(path.pos + 'SideMenu.js')
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var qualitative = require(path.pos + 'ProcessMonthlyResults/Qualitative.js');
+var sideMenu = requirePO('SideMenu')
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         id: testId,
         title: 'The application shall populate the process monthly results qualitative analysis tab with all the Supplier Master user defined QMI data for each supplier being rated for the period.',

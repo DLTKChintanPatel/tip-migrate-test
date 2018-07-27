@@ -1,5 +1,5 @@
 //Blended Rating Tab of Supplier Category page
-var supplierCategory = require('../SupplierCategory.js');
+var supplierCategory = requirePO('SupplierCategory');
 var BlendedRating = function () {
     var self = this;
     self.name = "BlendedRating";

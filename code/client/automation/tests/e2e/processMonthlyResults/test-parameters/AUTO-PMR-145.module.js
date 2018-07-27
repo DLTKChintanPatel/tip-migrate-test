@@ -1,19 +1,19 @@
 'use strict';
 var testId = 'AUTO-PMR-145';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require(path.pos + 'TopMenu.js')
-var sideMenu = require(path.pos + 'SideMenu.js')
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var poDelivery = require(path.pos + 'ProcessMonthlyResults/PODelivery.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var po = require(path.pos + 'SupplierCategory/PO.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
+var topMenu = requirePO('TopMenu')
+var sideMenu = requirePO('SideMenu')
+var supplierCategory = requirePO('SupplierCategory');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var poDelivery = requirePO('ProcessMonthlyResults/PODelivery');
+var list = requirePO('SupplierCategory/List');
+var po = requirePO('SupplierCategory/PO');
+var comments = requirePO('SupplierCategory/Comments');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
 module.exports = {
     id: testId,
     title: 'The Application shall use the Date Type setup parameter (Date Scheduled, Date Orginally Promised or Date MRP Needed) when determining the early/late calculations.',

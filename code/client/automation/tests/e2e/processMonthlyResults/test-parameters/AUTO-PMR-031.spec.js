@@ -1,15 +1,16 @@
 'use strict';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
 var using = require('jasmine-data-provider');
-var TipGrid = require(path.pos + 'TipGrid.js');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var em = require(path.pos + 'Modals/ErrorModal.js');
-var sql = require(path.tools + 'SQLTools.js');
+var TipGrid = requirePO('TipGrid');
+var sideMenu = requirePO('SideMenu')
+var loginPage = requirePO('LoginPage');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var em = requirePO('Modals/ErrorModal');
+var t = requireHelper('CommonTests');
+var sql = requireHelper('SQLTools');
 var Chance = require('chance');
-var dataSet = require('./AUTO-PMR-031.data.js');
+var dataSet = require('./AUTO-PMR-031.data');
 var test = this;
 test.id = 'AUTO-PMR-031';
 test.requirements = 'SM-REQ-273';
@@ -24,7 +25,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         loginPage.fullLogin();
 
         var chance = new Chance();
-        var recordQuery = 'SELECT RI_RECORD.SUPPLIER AS SUPPLIER,RI_RECORD.DATE_REC AS DATE_REC FROM RI_RECORD INNER JOIN G_VENDOR ON RI_RECORD.SUPPLIER = G_VENDOR.V_NUMBER AND RI_RECORD.DATE_REC IS NOT NULL AND G_VENDOR.PARENT_V_NUMBER IS NULL AND G_VENDOR.BUSINESS_UNIT = \'' + businessUnit + '\' AND RI_RECORD.BUSINESS_UNIT = \'' + businessUnit + '\'';
+        var recordQuery = 'SELECT R.SUPPLIER AS SUPPLIER, R.DATE_REC AS DATE_REC FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND R.DATE_REC IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND G.BUSINESS_UNIT = \'' + businessUnit + '\' AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
         sql.query(recordQuery).then(function (result) {
             console.log('Size of returned results: ' + result.length);
             var num = chance.integer({
@@ -76,29 +77,18 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
                 }
             });
 
-            var tipGrid = new TipGrid(tab.grid);
-            tipGrid.mapColumns(["Date Received"]).then(function (rows) {
-                if (rows.length > 0) {
-                    rows.forEach(function (row) {
-                        var dateReceived = new Date(row["Date Received"]);
-                        since(tab.pageObj.name + ' grid should only have records in the month of \'#{expected}\' but it includes records from the month of \'#{actual}\'').expect((dateReceived.getMonth()+1)).toBe(test.input.month);
-                        since(tab.pageObj.name + ' grid should only have records in the year of \'#{expected}\' but it includes records from the year of \'#{actual}\'').expect(dateReceived.getFullYear()).toBe(test.input.year);
-                    });
-                }
-            });
-        });
-
-        using(tab.fields, function (field) {
-            it(field.name + '\'s value is a number', function () {
-                field.elem.getAttribute('value').then(function (value) {
-                    // console.log('Value of ' + field.name + ': ' + value);
-                    since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-                    since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-                    since(field.name + ' was an empty string.').expect(value).not.toBe('');
-                    since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-                    since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
+            if (tab.Grid) {
+                var tipGrid = new TipGrid(tab.grid);
+                tipGrid.mapColumns(["Date Received"]).then(function (rows) {
+                    if (rows.length > 0) {
+                        rows.forEach(function (row) {
+                            var dateReceived = new Date(row["Date Received"]);
+                            since(tab.pageObj.name + ' grid should only have records in the month of \'#{expected}\' but it includes records from the month of \'#{actual}\'').expect((dateReceived.getMonth() + 1)).toBe(test.input.month);
+                            since(tab.pageObj.name + ' grid should only have records in the year of \'#{expected}\' but it includes records from the year of \'#{actual}\'').expect(dateReceived.getFullYear()).toBe(test.input.year);
+                        });
+                    }
                 });
-            });
+            }
         });
     });
 });

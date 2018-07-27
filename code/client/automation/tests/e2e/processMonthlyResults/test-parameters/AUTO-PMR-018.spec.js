@@ -1,12 +1,13 @@
 'use strict';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
-var em = require(path.pos + 'Modals/ErrorModal.js');
-var sql = require(path.tools + 'SQLTools.js');
+var sideMenu = requirePO('SideMenu')
+var loginPage = requirePO('LoginPage');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var em = requirePO('Modals/ErrorModal');
+var t = requireHelper('CommonTests');
+var sql = requireHelper('SQLTools');
 var Chance = require('chance');
 var test = this;
 test.id = 'AUTO-PMR-018';
@@ -62,7 +63,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
     });
 
 
-    it('Calculates supplier rating for supplier with MRP status of U', function () {
+    it('Should calculate supplier rating for supplier with MRP status of U', function () {
         var until = protractor.ExpectedConditions;
         browser.wait(until.elementToBeClickable(sideMenu.processMonthlyResultsLink), 15000, 'Element taking too long to appear in the DOM').then(function () {
             sideMenu.processMonthlyResultsLink.click();
@@ -75,17 +76,10 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             name: 'Receiving Delivery Rating Field',
             elem: receivingDelivery.riDeliveryRatingField
         };
-        field.elem.getAttribute('value').then(function (value) {
-            // console.log('Value of ' + field.name + ': ' + value);
-            since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-            since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-            since(field.name + ' was an empty string.').expect(value).not.toBe('');
-            since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-            since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-        });
+        t.containsNumber(field);
     });
 
-    it('Calculates supplier rating for supplier with MRP status of A', function () {
+    it('Should calculate supplier rating for supplier with MRP status of A', function () {
         var until = protractor.ExpectedConditions;
         browser.wait(until.elementToBeClickable(sideMenu.processMonthlyResultsLink), 15000, 'Element taking too long to appear in the DOM').then(function () {
             sideMenu.processMonthlyResultsLink.click();
@@ -98,14 +92,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             name: 'Receiving Delivery Rating Field',
             elem: receivingDelivery.riDeliveryRatingField
         };
-        field.elem.getAttribute('value').then(function (value) {
-            // console.log('Value of ' + field.name + ': ' + value);
-            since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-            since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-            since(field.name + ' was an empty string.').expect(value).not.toBe('');
-            since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-            since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-        });
+        t.containsNumber(field);
     });
 
 });

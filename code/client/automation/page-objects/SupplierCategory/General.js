@@ -1,5 +1,5 @@
 //General Tab of Supplier Category page
-var supplierCategory = require('../SupplierCategory.js');
+var supplierCategory = requirePO('SupplierCategory');
 var General = function () {
     var self = this;
     self.name = "General";

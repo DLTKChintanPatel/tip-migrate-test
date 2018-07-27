@@ -1,10 +1,10 @@
 'use strict';
-var path = require('./path.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
-var receivingQuality = require(path.pos + 'ProcessMonthlyResults/ReceivingQuality.js');
-var correctiveAction = require(path.pos + 'ProcessMonthlyResults/CorrectiveAction.js');
-var nonconformance = require(path.pos + 'ProcessMonthlyResults/Nonconformance.js');
+
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
+var correctiveAction = requirePO('ProcessMonthlyResults/CorrectiveAction');
+var nonconformance = requirePO('ProcessMonthlyResults/Nonconformance');
 module.exports = {
     receivingDelivery: {
         pageObj: receivingDelivery,

@@ -1,15 +1,15 @@
 'use strict';
 var testId = 'AUTO-PMR-209';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var since = require('jasmine2-custom-message');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var qualitative = require(path.pos + 'ProcessMonthlyResults/Qualitative.js');
+var sideMenu = requirePO('SideMenu')
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         id: testId,
         title: 'The application shall allow only read only access in the qualitative analysis tab.',

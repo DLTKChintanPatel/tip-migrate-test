@@ -5,9 +5,9 @@
 var dotenv = require('dotenv').config({path: './process.env'});
 //dotenv.load('process.env');
 //require('dotenv').load();
-var sql = require('./SQLTools.js');
+var sql = require('./SQLTools');
 var fs = require('fs');
-var fsTools = require('./FileSystemTools.js');
+var fsTools = require('./FileSystemTools');
 
 /*Error checking code for dotenv
 const result = dotenv.config({path: './process.env'});

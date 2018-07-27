@@ -1,5 +1,5 @@
 //General Tab of Supplier Master page
-var supplierMaster = require('../SupplierMaster.js');
+var supplierMaster = requirePO('SupplierMaster');
 var General = function () {
     var self = this;
     self.name = "General";

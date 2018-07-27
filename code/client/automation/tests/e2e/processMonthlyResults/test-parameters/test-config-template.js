@@ -3,7 +3,7 @@ var testId = 'AUTO-PMR-###';
 var dataSet = 'PMR###';
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
 module.exports = {
     id: testId,
     title: 'title goes here',

@@ -1,4 +1,4 @@
-var processMonthlyResults = require('../ProcessMonthlyResults.js');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var Qualitative = function () {
     var self = this;

@@ -4,7 +4,7 @@
 
 //FileSystemTools starts at project base directory for some reason, so "datapath" must be set accordingly:
 var datapath = './data/databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var fsTools = require('../../../tools/FileSystemTools.js');
+var fsTools = requireHelper('FileSystemTools');
 var fileExtension = '.module.js';
 var filesToExport = {};
 var dataSets = fsTools.fromDir(datapath,fileExtension);

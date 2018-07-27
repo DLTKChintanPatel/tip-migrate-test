@@ -1,5 +1,5 @@
 //Status Update Tab of Supplier Master page
-var supplierMaster = require('../SupplierMaster.js');
+var supplierMaster = requirePO('SupplierMaster');
 var StatusUpdate = function () {
     var self = this;
     self.name = "StatusUpdate";

@@ -2,21 +2,21 @@
 var testId = 'AUTO-PMR-215';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require(path.pos + 'TopMenu.js');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var oneMonth = require(path.pos + 'ProcessMonthlyResults/OneMonth.js');
-var threeMonth = require(path.pos + 'ProcessMonthlyResults/ThreeMonth.js');
-var sixMonth = require(path.pos + 'ProcessMonthlyResults/SixMonth.js');
-var twelveMonth = require(path.pos + 'ProcessMonthlyResults/TwelveMonth.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var blendedRating = require(path.pos + 'SupplierCategory/BlendedRating.js');
+var topMenu = requirePO('TopMenu');
+var sideMenu = requirePO('SideMenu')
+var supplierCategory = requirePO('SupplierCategory');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var oneMonth = requirePO('ProcessMonthlyResults/OneMonth');
+var threeMonth = requirePO('ProcessMonthlyResults/ThreeMonth');
+var sixMonth = requirePO('ProcessMonthlyResults/SixMonth');
+var twelveMonth = requirePO('ProcessMonthlyResults/TwelveMonth');
+var list = requirePO('SupplierCategory/List');
+var blendedRating = requirePO('SupplierCategory/BlendedRating');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         id: testId,
         title: 'The Application shall provide a "Receiving Quality Weight" row that will be available to blend.',

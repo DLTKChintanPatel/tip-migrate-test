@@ -1,18 +1,18 @@
 'use strict';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
-var TipGrid = require(path.pos + 'TipGrid.js');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var topMenu = require(path.pos + 'TopMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery');
-var sql = require(path.tools + 'SQLTools.js');
+var TipGrid = requirePO('TipGrid');
+var sideMenu = requirePO('SideMenu')
+var topMenu = requirePO('TopMenu')
+var loginPage = requirePO('LoginPage');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var sql = requireHelper('SQLTools');
 var Chance = require('chance');
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var receiving = requirePO('SupplierCategory/Receiving');
+var comments = requirePO('SupplierCategory/Comments');
 var test = this;
 test.id = 'AUTO-PMR-070';
 test.requirements = 'SM-REQ-293';

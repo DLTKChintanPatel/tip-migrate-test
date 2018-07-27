@@ -1,16 +1,16 @@
 'use strict';
 var testId = 'AUTO-PMR-171';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var since = require('jasmine2-custom-message');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var nonconformance = require(path.pos + 'ProcessMonthlyResults/nonconformance.js');
-var TipGrid = require(path.pos + 'TipGrid.js');
+var sideMenu = requirePO('SideMenu')
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var nonconformance = requirePO('ProcessMonthlyResults/nonconformance');
+var TipGrid = requirePO('TipGrid');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         id: testId,
         title: 'The Application shall set the "Nonconformance Activity" flag to "A" ( NC Activity) if there has been one or more nonconforming record applicable to the current month being rated.',

@@ -1,4 +1,4 @@
-var processMonthlyResults = require('../ProcessMonthlyResults.js');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var CorrectiveAction = function () {
     var self = this;

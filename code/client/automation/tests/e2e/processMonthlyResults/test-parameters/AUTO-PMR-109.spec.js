@@ -1,11 +1,11 @@
 'use strict';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var receivingQuality = require(path.pos + 'ProcessMonthlyResults/ReceivingQuality.js');
-var sql = require(path.tools + 'SQLTools.js');
+var sideMenu = requirePO('SideMenu')
+var loginPage = requirePO('LoginPage');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
+var sql = requireHelper('SQLTools');
 var Chance = require('chance');
 var test = this;
 test.id = 'AUTO-PMR-109';

@@ -1,6 +1,6 @@
 require('dotenv').config();
-var sql = require('./SQLTools.js');
-var fsTools = require('./FileSystemTools.js');
+var sql = require('./SQLTools');
+var fsTools = require('./FileSystemTools');
 process.env.NLS_LANG = 'AMERICAN_AMERICA.US7ASCII';
 process.env.NLS_DATE_FORMAT = 'MM/DD/YYYY';
 console.log("NLS_LANG: " + process.env.NLS_LANG);

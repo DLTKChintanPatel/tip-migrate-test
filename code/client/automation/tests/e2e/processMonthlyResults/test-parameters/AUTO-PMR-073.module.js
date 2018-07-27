@@ -1,20 +1,20 @@
 'use strict';
 var testId = 'AUTO-PMR-073';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var since = require('jasmine2-custom-message');
-var topMenu = require(path.pos + 'TopMenu.js')
-var sideMenu = require(path.pos + 'SideMenu.js')
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var supplierMaster = require(path.pos + 'SupplierMaster.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
+var topMenu = requirePO('TopMenu')
+var sideMenu = requirePO('SideMenu')
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var supplierCategory = requirePO('SupplierCategory');
+var supplierMaster = requirePO('SupplierMaster');
+var list = requirePO('SupplierCategory/List');
+var receiving = requirePO('SupplierCategory/Receiving');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
 module.exports = {
     id: testId,
     title: 'The Application shall allow internal user to set weight for lots.',

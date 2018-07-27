@@ -1,16 +1,16 @@
 'use strict';
 var testId = 'AUTO-PMR-169';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var since = require('jasmine2-custom-message');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var nonconformance = require(path.pos + 'ProcessMonthlyResults/nonconformance.js');
-var TipGrid = require(path.pos + 'TipGrid.js');
+var sideMenu = requirePO('SideMenu')
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var nonconformance = requirePO('ProcessMonthlyResults/nonconformance');
+var TipGrid = requirePO('TipGrid');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         //This test reads the "Lot Quantity" column values from the Receiving Delivery grid and adds them up, then checks the "Received Pieces" field to ensure it got the same value.
         id: testId,

@@ -1,14 +1,14 @@
 'use strict';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
-var topMenu = require(path.pos + 'TopMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
-var sql = require(path.tools + 'SQLTools.js');
+var topMenu = requirePO('TopMenu')
+var loginPage = requirePO('LoginPage');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var receiving = requirePO('SupplierCategory/Receiving');
+var sql = requireHelper('SQLTools');
 var Chance = require('chance');
-var TipGrid = require(path.pos + 'TipGrid.js');
+var TipGrid = requirePO('TipGrid');
 var partial_compare = require('partial-compare');
 var test = this;
 test.id = 'AUTO-PMR-064';

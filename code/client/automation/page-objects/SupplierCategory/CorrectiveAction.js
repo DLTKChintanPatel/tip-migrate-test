@@ -1,5 +1,5 @@
 //Corrective Action Tab of Supplier Category page
-var supplierCategory = require('../SupplierCategory.js');
+var supplierCategory = requirePO('SupplierCategory');
 var CorrectiveAction = function () {
     var self = this;
     self.name = "CorrectiveAction";

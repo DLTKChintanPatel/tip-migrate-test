@@ -1,5 +1,5 @@
 //Receiving Tab of Supplier Category page
-var supplierCategory = require('../SupplierCategory.js');
+var supplierCategory = requirePO('SupplierCategory');
 var Receiving = function () {
     var self = this;
     self.name = "Receiving";

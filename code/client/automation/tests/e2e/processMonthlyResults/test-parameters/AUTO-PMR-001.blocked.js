@@ -1,16 +1,19 @@
 'use strict';
 var since = require('jasmine2-custom-message');
 var using = require('jasmine-data-provider');
-var TipGrid = require(path.pos + 'TipGrid.js');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var sql = require(path.tools + 'SQLTools.js');
+var TipGrid = requirePO('TipGrid');
+var sideMenu = requirePO('SideMenu')
+var loginPage = requirePO('LoginPage');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var sql = requireHelper('SQLTools');
 var Chance = require('chance');
-var dataSet = require('./AUTO-PMR-001.data.js');
+var dataSet = require('./AUTO-PMR-001.data');
+var test = this;
+test.id = 'AUTO-PMR-001';
+test.requirements = 'No Matching Requirements';
+test.description = 'The Application shall evaluate Receiver records that contain the Supplier Number and Site Code if rating at the Site Code level.';
 
-describe('AUTO-PMR-001 - The Application shall evaluate Receiver records that contain the Supplier Number and Site Code if rating at the Site Code level', function () {
-    var test = this;
+describe(test.id + ' - ' + test.requirements + ' - ' + test.description, function () {
     //TODO: Add function that will read BU from login API call and populate businessUnit variable that way
     var businessUnit = browser.params.businessUnit;
 

@@ -1,5 +1,5 @@
 //Nonconformance Tab of Supplier Category page
-var supplierCategory = require('../SupplierCategory.js');
+var supplierCategory = requirePO('SupplierCategory');
 var Nonconformance = function () {
     var self = this;
     self.name = "Nonconformance";

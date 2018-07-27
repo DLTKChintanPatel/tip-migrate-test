@@ -2,18 +2,18 @@
 var testId = 'AUTO-PMR-221';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require(path.pos + 'TopMenu.js')
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
-var general = require(path.pos + 'SupplierCategory/General.js');
-var blendedRating = require(path.pos + 'SupplierCategory/BlendedRating.js');
-var em = require(path.pos + 'Modals/ErrorModal.js');
+var topMenu = requirePO('TopMenu')
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var comments = requirePO('SupplierCategory/Comments');
+var general = requirePO('SupplierCategory/General');
+var blendedRating = requirePO('SupplierCategory/BlendedRating');
+var em = requirePO('Modals/ErrorModal');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
 module.exports = {
     id: testId,
     title: 'The Application shall provide the ability to manage a Quality blend.',

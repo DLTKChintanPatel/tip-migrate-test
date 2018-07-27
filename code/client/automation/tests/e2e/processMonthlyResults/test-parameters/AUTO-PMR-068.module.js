@@ -1,20 +1,20 @@
 'use strict';
 var testId = 'AUTO-PMR-068';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var since = require('jasmine2-custom-message');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var topMenu = require(path.pos + 'TopMenu.js');
-var loginPage = require(path.pos + 'LoginPage.js');
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
+var sideMenu = requirePO('SideMenu')
+var topMenu = requirePO('TopMenu');
+var loginPage = requirePO('LoginPage');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var receiving = requirePO('SupplierCategory/Receiving');
+var comments = requirePO('SupplierCategory/Comments');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         id: testId,
         title: 'The Application shall use the MRP needed date when determining the early/late calculations.',

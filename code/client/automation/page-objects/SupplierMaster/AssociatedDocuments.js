@@ -1,5 +1,5 @@
 //Associated Documents Tab of Supplier Master page
-var supplierMaster = require('../SupplierMaster.js');
+var supplierMaster = requirePO('SupplierMaster');
 var AssociatedDocuments = function () {
     var self = this;
     self.name = "AssociatedDocuments";

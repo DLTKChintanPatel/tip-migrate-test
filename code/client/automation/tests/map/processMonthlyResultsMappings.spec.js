@@ -1,12 +1,12 @@
 //This is a set of tests just to validate that all elements of all page objects have been mapped correctly by me.
-var c = require('../../tools/CommonTools.js');
-var loginPage = require('../../page-objects/LoginPage.js');
-var topMenu = require('../../page-objects/TopMenu.js');
-var sideMenu = require('../../page-objects/SideMenu.js');
-var supplierCategory = require('../../page-objects/SupplierCategory.js');
-var processMonthlyResults = require('../../page-objects/ProcessMonthlyResults.js');
-var qualitative = require('../../page-objects/ProcessMonthlyResults/Qualitative.js');
-var TipGrid = require('../../page-objects/TipGrid.js');
+var c = requireHelper('CommonTools');
+var loginPage = requirePO('LoginPage');
+var topMenu = requirePO('TopMenu');
+var sideMenu = requirePO('SideMenu');
+var supplierCategory = requirePO('SupplierCategory');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
+var TipGrid = requirePO('TipGrid');
 var using = require('jasmine-data-provider');
 var since = require('jasmine2-custom-message');
 

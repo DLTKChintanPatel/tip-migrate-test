@@ -1,15 +1,15 @@
 'use strict';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
-var TipGrid = require(path.pos + 'TipGrid.js');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
-var em = require(path.pos + 'Modals/ErrorModal.js');
-var sql = require(path.tools + 'SQLTools.js');
+var TipGrid = requirePO('TipGrid');
+var sideMenu = requirePO('SideMenu')
+var loginPage = requirePO('LoginPage');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var em = requirePO('Modals/ErrorModal');
+var sql = requireHelper('SQLTools');
 var Chance = require('chance');
-// var dataSet = require('./AUTO-PMR-025.data.js');
+// var dataSet = require('./AUTO-PMR-025.data');
 var test = this;
 test.id = 'AUTO-PMR-025';
 test.requirements = 'SM-REQ-267';

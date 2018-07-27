@@ -2,16 +2,16 @@
 var testId = 'AUTO-PMR-213';
 var dataSet = 'PMR001';
 var since = require('jasmine2-custom-message');
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require(path.pos + 'TopMenu.js')
-var sideMenu = require(path.pos + 'SideMenu.js')
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var blendedRating = require(path.pos + 'SupplierCategory/BlendedRating.js');
+var topMenu = requirePO('TopMenu')
+var sideMenu = requirePO('SideMenu')
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var blendedRating = requirePO('SupplierCategory/BlendedRating');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
 module.exports = {
     id: testId,
     title: 'The Application shall ensure that all weights defined add up to 100 for computing blended ratings.',

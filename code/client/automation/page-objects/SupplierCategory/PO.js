@@ -1,5 +1,5 @@
 //PO Tab of Supplier Category page
-var supplierCategory = require('../SupplierCategory.js');
+var supplierCategory = requirePO('SupplierCategory');
 var PO = function () {
     var self = this;
     self.name = "PO";

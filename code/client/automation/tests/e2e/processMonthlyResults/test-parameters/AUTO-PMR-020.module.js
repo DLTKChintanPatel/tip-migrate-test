@@ -2,25 +2,25 @@
 
 var testId = 'AUTO-PMR-020';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var sideMenu = require(path.pos + 'SideMenu.js')
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var oneMonth = require(path.pos + 'ProcessMonthlyResults/OneMonth.js');
-var threeMonth = require(path.pos + 'ProcessMonthlyResults/ThreeMonth.js');
-var sixMonth = require(path.pos + 'ProcessMonthlyResults/SixMonth.js');
-var twelveMonth = require(path.pos + 'ProcessMonthlyResults/TwelveMonth.js');
-var topMenu = require(path.pos + 'TopMenu.js');
-var loginPage = require(path.pos + 'LoginPage.js');
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
-var general = require(path.pos + 'SupplierCategory/General.js');
+var sideMenu = requirePO('SideMenu')
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var oneMonth = requirePO('ProcessMonthlyResults/OneMonth');
+var threeMonth = requirePO('ProcessMonthlyResults/ThreeMonth');
+var sixMonth = requirePO('ProcessMonthlyResults/SixMonth');
+var twelveMonth = requirePO('ProcessMonthlyResults/TwelveMonth');
+var topMenu = requirePO('TopMenu');
+var loginPage = requirePO('LoginPage');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var receiving = requirePO('SupplierCategory/Receiving');
+var comments = requirePO('SupplierCategory/Comments');
+var general = requirePO('SupplierCategory/General');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = { 
         id: testId,
         title: 'The Application shall allow internal user to use active months when processing blended ratings for 1,3,6,12 month periods.',

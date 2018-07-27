@@ -1,5 +1,5 @@
-// var topMenu = require('./TopMenu.js');
-// var sideMenu = require('./SideMenu.js');
+// var topMenu = require('./TopMenu');
+// var sideMenu = require('./SideMenu');
 
 var SupplierCategory = function () {
     var self = this;

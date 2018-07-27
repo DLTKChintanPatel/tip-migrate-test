@@ -2,6 +2,9 @@
 let SpecReporter = require('jasmine-spec-reporter').SpecReporter;
 var HtmlReporter = require('protractor-beautiful-reporter');
 var path = require('path');
+// __dirname is a NodeJS keyword(?) that retuns a path of this particular config file
+// assuming that protractor.conf.js is in the root of the project
+var basePath = __dirname + '/';
 
 exports.config = {
 	framework: 'jasmine',
@@ -63,10 +66,29 @@ exports.config = {
 	// Also for the automation VMs so that they have enough time to build the app from the WAR file.
 	allScriptsTimeout: (15*60*1000),
 	jasmineNodeOpts: {
+		stopSpecOnExpectationFailure: true,
 		defaultTimeoutInterval: (15*60*1000),
 		print: function() {}
 	},
 	onPrepare: function() {
+		global.since = require('jasmine2-custom-message');
+		global.using = require('jasmine-data-provider');
+
+		//Found below solution to relative paths and require statements in Specs from:
+		//https://stackoverflow.com/questions/31491952/using-require-with-relative-paths
+		global.requirePO = function(relativePath) {
+			return require(basePath + 'page-objects/' + relativePath + '.js');
+		};
+
+		global.requireHelper = function(relativePath) {
+			return require(basePath + 'tools/' + relativePath + '.js');
+		};
+
+		global.loginPage = requirePO('LoginPage');
+		global.sideMenu = requirePO('SideMenu');
+		global.topMenu = requirePO('TopMenu');
+
+
 		browser.manage().window().maximize();
 		var currentDate = new Date(),
 		//The '0' + and .slice(-2) is to add leading zeroes to everything and then cut it down to only the final two characters.

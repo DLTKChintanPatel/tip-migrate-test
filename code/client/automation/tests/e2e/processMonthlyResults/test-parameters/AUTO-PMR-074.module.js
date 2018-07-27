@@ -1,19 +1,19 @@
 'use strict';
 var testId = 'AUTO-PMR-074';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = require(path.pos + 'TopMenu.js')
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
-var general = require(path.pos + 'SupplierCategory/General.js');
-var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
-var em = require(path.pos + 'Modals/ErrorModal.js');
+var topMenu = requirePO('TopMenu')
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var comments = requirePO('SupplierCategory/Comments');
+var general = requirePO('SupplierCategory/General');
+var receiving = requirePO('SupplierCategory/Receiving');
+var em = requirePO('Modals/ErrorModal');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
 module.exports = {
     id: testId,
     title: 'The Application shall ensure that the Pieces/Lot weight total = 100',

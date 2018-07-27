@@ -1,20 +1,20 @@
 'use strict';
 var testId = 'AUTO-PMR-166'
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var since = require('jasmine2-custom-message');
-var topMenu = require(path.pos + 'TopMenu.js')
-var sideMenu = require(path.pos + 'SideMenu.js')
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var nonconformance = require(path.pos + 'ProcessMonthlyResults/Nonconformance.js');
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
-var scNonconformance = require(path.pos + 'SupplierCategory/Nonconformance.js');
+var topMenu = requirePO('TopMenu')
+var sideMenu = requirePO('SideMenu')
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var nonconformance = requirePO('ProcessMonthlyResults/Nonconformance');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var comments = requirePO('SupplierCategory/Comments');
+var scNonconformance = requirePO('SupplierCategory/Nonconformance');
 
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         id: testId,
         title: 'The Application shall calculate both NC ratings using the Disposition Scale factors if enabled for the reporting periods.',

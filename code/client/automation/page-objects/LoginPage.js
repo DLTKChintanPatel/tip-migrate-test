@@ -1,4 +1,4 @@
-var c = require('../tools/CommonTools.js');
+var c = requireHelper('CommonTools');
 
 var LoginPage = function () {
     var self = this;

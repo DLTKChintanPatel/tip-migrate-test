@@ -1,18 +1,18 @@
 'use strict';
 var testId = 'AUTO-PMR-062';
 var dataSet = 'PMR001';
-var path = require('./path.js');
+
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 var since = require('jasmine2-custom-message');
-var c = require(path.tools + 'CommonTools.js');
-var topMenu = require(path.pos + 'TopMenu.js');
-var loginPage = require(path.pos + 'LoginPage.js');
-var supplierCategory = require(path.pos + 'SupplierCategory.js');
-var list = require(path.pos + 'SupplierCategory/List.js');
-var receiving = require(path.pos + 'SupplierCategory/Receiving.js');
-var comments = require(path.pos + 'SupplierCategory/Comments.js');
+var c = requireHelper('CommonTools');
+var topMenu = requirePO('TopMenu');
+var loginPage = requirePO('LoginPage');
+var supplierCategory = requirePO('SupplierCategory');
+var list = requirePO('SupplierCategory/List');
+var receiving = requirePO('SupplierCategory/Receiving');
+var comments = requirePO('SupplierCategory/Comments');
 try {
-    var data = require(datapath + dataSet + '.module.js');
+    var data = require(datapath + dataSet + '.module');
     module.exports = {
         id: testId,
         title: 'The Application shall allow user to set allowable days early when rate method is window.',

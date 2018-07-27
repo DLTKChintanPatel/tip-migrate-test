@@ -1,5 +1,5 @@
 //Part Certification Tab of Supplier Master page
-var supplierMaster = require('../SupplierMaster.js');
+var supplierMaster = requirePO('SupplierMaster');
 var PartCertification = function () {
     var self = this;
     self.name = "CommodityStatus";

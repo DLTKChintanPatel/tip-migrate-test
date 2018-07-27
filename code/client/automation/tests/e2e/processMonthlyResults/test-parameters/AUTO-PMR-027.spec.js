@@ -1,15 +1,16 @@
 'use strict';
-var path = require('./path.js');
+
 var since = require('jasmine2-custom-message');
 var using = require('jasmine-data-provider');
-var TipGrid = require(path.pos + 'TipGrid.js');
-var sideMenu = require(path.pos + 'SideMenu.js')
-var loginPage = require(path.pos + 'LoginPage.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var em = require(path.pos + 'Modals/ErrorModal.js');
-var sql = require(path.tools + 'SQLTools.js');
+var TipGrid = requirePO('TipGrid');
+var sideMenu = requirePO('SideMenu')
+var loginPage = requirePO('LoginPage');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var em = requirePO('Modals/ErrorModal');
+var sql = requireHelper('SQLTools');
+var t = requireHelper('CommonTests');
 var Chance = require('chance');
-var dataSet = require('./AUTO-PMR-027.data.js');
+var dataSet = require('./AUTO-PMR-027.data');
 var test = this;
 test.id = 'AUTO-PMR-027';
 test.requirements = 'SM-REQ-269';
@@ -83,14 +84,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
 
         using(tab.fields, function (field) {
             it(field.name + '\'s value is a number', function () {
-                field.elem.getAttribute('value').then(function (value) {
-                    // console.log('Value of ' + field.name + ': ' + value);
-                    since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-                    since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-                    since(field.name + ' was an empty string.').expect(value).not.toBe('');
-                    since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-                    since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-                });
+                t.containsNumber(field);
             });
         });
     });

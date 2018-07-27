@@ -1,10 +1,13 @@
 'use strict';
-var path = require('./path.js');
-var processMonthlyResults = require(path.pos + 'ProcessMonthlyResults.js');
-var receivingDelivery = require(path.pos + 'ProcessMonthlyResults/ReceivingDelivery.js');
-var receivingQuality = require(path.pos + 'ProcessMonthlyResults/ReceivingQuality.js');
-var correctiveAction = require(path.pos + 'ProcessMonthlyResults/CorrectiveAction.js');
-var nonconformance = require(path.pos + 'ProcessMonthlyResults/Nonconformance.js');
+
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
+var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
+var correctiveAction = requirePO('ProcessMonthlyResults/CorrectiveAction');
+var nonconformance = requirePO('ProcessMonthlyResults/Nonconformance');
+var poDelivery = requirePO('ProcessMonthlyResults/PODelivery');
+var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
+
 module.exports = {
     receivingDelivery: {
         pageObj: receivingDelivery,
@@ -20,6 +23,13 @@ module.exports = {
         grid: receivingQuality.receivingQualityGrid,
         fields: [
             {name: 'receivingQuality.riQualityRatingField', elem: receivingQuality.riQualityRatingField}
+        ]
+    },
+    poDelivery: {
+        pageObj: poDelivery,
+        link: processMonthlyResults.poDeliveryTab,
+        fields: [
+            {name: 'poDelivery.poLineRatingField', elem: poDelivery.poLineRatingField}
         ]
     },
     correctiveAction: {
@@ -38,6 +48,13 @@ module.exports = {
         fields: [
             {name: 'nonconformance.trueNcRatingField', elem: nonconformance.trueNcRatingField},
             {name: 'nonconformance.finalNcRatingField', elem: nonconformance.finalNcRatingField}
+        ]
+    },
+    qualitative: {
+        pageObj: qualitative,
+        link: processMonthlyResults.qualitativeTab,
+        fields: [
+            {name: 'qualitative.qualitativeRatingField', elem: qualitative.qualitativeRatingField}
         ]
     }
 }
