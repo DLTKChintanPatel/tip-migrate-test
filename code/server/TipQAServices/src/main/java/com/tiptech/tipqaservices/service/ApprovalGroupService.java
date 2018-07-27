@@ -236,6 +236,11 @@ public class ApprovalGroupService {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
+                case DM:
+                    if ("T".equals(acidsRec.getReceiveDmEmail())) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
                 default:
                     throw new IllegalStateException("Unsupported module name :" + moduleName.toString());
 
