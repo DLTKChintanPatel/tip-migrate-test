@@ -1,10 +1,4 @@
-<<<<<<< HEAD
-// LINT_TAG 5387766ACB4BF5A75A500F6B06415609CCC505792363F544A0264B764786B2A3
-// LINT_TAG D73FFBC47CD980DBB669A382EA014932A8BF0E49E4091DE679D79AE281ECEE13
-=======
-// LINT_TAG 88E747ED1D64D2654F59638556C4BE1F755B7531913FEEAF50F890CE356DA6E3
-// LINT_TAG C72A9FE71210085FD422D3CDE02BE624705E3AF0B064CD11E2A1774EF66620E5
->>>>>>> 75f933ea97d4d9239d983cea1caa56aa8f9678c0
+// LINT_TAG EBD5012757EF2C36774BF27F902E8B54486DEEEA5ABB3838A857A54FC3E26808
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3091,8 +3085,6 @@ class DataService {
 
     saveMultipleOperationToCommonCriteria ( params ) {
         return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
-<<<<<<< HEAD
-=======
     }
     //part group to common relation
     getPartGroupToCommonCriteriaList( params ){
@@ -3106,7 +3098,6 @@ class DataService {
     }
     saveMultiplePartGroupToCommonCriteria ( params ){
         return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params);
->>>>>>> 75f933ea97d4d9239d983cea1caa56aa8f9678c0
     }
 
     deletePartGroupToCommonCriteria ( params ){
