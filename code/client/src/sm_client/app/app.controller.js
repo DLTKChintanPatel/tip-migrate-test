@@ -1306,48 +1306,70 @@ let megaMenu = {
           },
           {
           "name": "General",
-            "li": [
+
+"li": [
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389);
+                return ngHideValue;
+            },
               "ifCondation": true,
               "name": "Commodity to Common Relation",
-              "url": "#"
+              "url": "app.auditadministration.amcommodityquery"
               },
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userCanViewPage('IPfrmIpCommCrit121') || this.vari[0].ENVIRONMENT === 'PROD');
+                return ngHideValue;
+            },
               "ifCondation": true,
-              "name": "Common Criteria",
-              "url": "#"
+              "name": lang.COMMON_CRITERIA,
+              "url": "app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriteriaquery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpFirstReceipt121);
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return (this.vari[0].ENVIRONMENT != 'PROD');
+            },
+              "name": lang.FAI_INSPECT,
+              "url": "app.fai.faiquery"
               },
               {
               "isHide": false,
-              "ifCondation": true,
-              "name": "First Article Inspection",
-              "url": "#"
+              "ifCondation": function () {
+                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N'));
+            },
+              "name": lang.OPERATION_COMMON_RELATION,
+              "url": "app.operationtocommonrelation.operationtocommonquery"
               },
               {
               "isHide": false,
-              "ifCondation": true,
-              "name": "Operation to Common Relation",
-              "url": "#"
+              "ifCondation": function () {
+                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N'));
+            },
+              "name": lang.PART_GROUP_TO_COMMON_RELATION,
+              "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
               },
               {
-              "isHide": false,
-              "ifCondation": true,
-              "name": "Part Group to Common Relation",
-              "url": "#"
-              },
-              {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.AMfrmAmProcToCrit389);
+                return ngHideValue;
+            },
               "ifCondation": true,
               "name": "Process to Common Relation",
-              "url": "#"
+              "url": "app.auditadministration.amprocessquery"
               },
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCriteria121);
+                return ngHideValue;
+            },
               "ifCondation": true,
-              "name": "Specific Criteria",
-              "url": "#"
+              "name": lang.SPECIFIC_CRITERIA,
+              "url": "app.specificcriteria.specificcriteriaquery"
               }             
             ]
           }
@@ -1361,7 +1383,6 @@ let megaMenu = {
 };
         return megaMenu;
         }
-
 
 getDocumentManagement( lang ) {
 let megaMenu = {
