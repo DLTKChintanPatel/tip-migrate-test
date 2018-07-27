@@ -109,7 +109,6 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private String reviewText;
      private String isApprovedByModified;
      private String isCompletedByModified;
-     private Long minDecimalPrecision;
      
     public IpCriteria() {
         super();
@@ -219,7 +218,7 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
        this.stepOrderSub = stepOrderSub;
     }
 
-    public IpCriteria(long ipCriteriaPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String rework, Long displayOrder, Long percentQty, String skillLevel, Long instMtsn, String engineering, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String processCode, String periodType, String frequencyType, Long frequency, String quantityType, BigDecimal quantity, Date dateExpires, Date dateNextLoad, BigDecimal quantityCount, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, Long forceCompReplacementCount, String hostMrpType, Date hostLastImportDate, Long stepOrder, String prvntIfPriorCritIncmp, String customerNumber, String hostOrganization, Long stepOrderSub, Long minimumDecimalPrecision, String isInstTextRevised, String isDmTempAttachmentRevised, String isVisibleAttachmentRevised, String instAttachmentRevised, String instText, String reviewText, String isApprovedByModified, String isCompletedByModified, Long minDecimalPrecision) {
+    public IpCriteria(long ipCriteriaPk, long critSn, String operationCode, String partNumber, String partRevision, String critCode, Long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String planCode, String units2, String firstarticle, String lotByLot, String classification, String inspectionLevel, String rework, Long displayOrder, Long percentQty, String skillLevel, Long instMtsn, String engineering, Long spcCritSn, long attachmentGrp, String businessUnit, String defectLocation, String processCode, String periodType, String frequencyType, Long frequency, String quantityType, BigDecimal quantity, Date dateExpires, Date dateNextLoad, BigDecimal quantityCount, String referenceLocation, String accountability, String approvedBy, Date dateApproved, String critStatus, long attachmentGrpTemplate, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String requireRevision, Long reviewCommentsMtsn, String isReviewTextRevised, String completedBy, Date dateCompleted, Long forceCompReplacementCount, String hostMrpType, Date hostLastImportDate, Long stepOrder, String prvntIfPriorCritIncmp, String customerNumber, String hostOrganization, Long stepOrderSub, Long minimumDecimalPrecision, String isInstTextRevised, String isDmTempAttachmentRevised, String isVisibleAttachmentRevised, String instAttachmentRevised, String instText, String reviewText, String isApprovedByModified, String isCompletedByModified) {
         this.ipCriteriaPk = ipCriteriaPk;
         this.critSn = critSn;
         this.operationCode = operationCode;
@@ -302,7 +301,6 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
         this.reviewText = reviewText;
         this.isApprovedByModified = isApprovedByModified;
         this.isCompletedByModified = isCompletedByModified;
-        this.minDecimalPrecision = minDecimalPrecision;
     }
 
     public long getIpCriteriaPk() {
@@ -894,18 +892,7 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     public void setIsCompletedByModified(String isCompletedByModified) {
         this.isCompletedByModified = isCompletedByModified;
     }
-
-    public Long getMinDecimalPrecision() {
-        return minDecimalPrecision;
-    }
-
-    public void setMinDecimalPrecision(Long minDecimalPrecision) {
-        this.minDecimalPrecision = minDecimalPrecision;
-    }
-    
-    
-    
-    
+     
     
     @Override
     public Long getMinimumDecimalPrecision() {

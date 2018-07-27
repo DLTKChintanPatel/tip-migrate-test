@@ -1,3 +1,4 @@
+// LINT_TAG 88B2FB9179F4607F5527FA707D3D9CFD8502D57CA8EE4591929512D3538BDD1A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -37,6 +38,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
@@ -51,6 +53,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
@@ -495,7 +498,7 @@ public class IPInspectionController {
     }
     
     @RequestMapping(value = "/ipMaintenance/getIpSpecificCrit", method = RequestMethod.PUT)
-    public IpSpecificCriteriaResponseDTO getAutoFillingInspectionProcessCodes(@RequestBody IpSpecificCriteriaRequestDTO request){
+    public IpSpecificCriteriaResponseDTO getIpSpecificCriteriaQueryResult(@RequestBody IpSpecificCriteriaRequestDTO request){
         IpSpecificCriteriaResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
@@ -604,7 +607,6 @@ public class IPInspectionController {
         return response;
     }
     
-    
     @RequestMapping(value = "ipMaintenance/getIpCriteriaHistory", method = RequestMethod.PUT)
     public GetIpCriteriaHistAuditTrailResponseDTO getIpCriteriaHistory(@RequestBody IpCriteriaBaseRequestDTO request){
         GetIpCriteriaHistAuditTrailResponseDTO response = null;
@@ -615,6 +617,22 @@ public class IPInspectionController {
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GetIpCriteriaHistAuditTrailResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ipMaintenance/saveIpCommonCriteria", method = RequestMethod.PUT)
+    public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(@RequestBody SaveIpCommonCriteriaRequestDTO request){
+        SaveIpCommonCriteriaRequestDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = inspectionService.saveIpCommonCriteriaForMaintenanceScreen(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveIpCommonCriteriaRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -637,6 +655,21 @@ public class IPInspectionController {
         return response;
     }
     
+    @RequestMapping(value = "ipMaintenance/deleteIpCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deleteIpCommonCriteria(@RequestBody IpCommonCriteriaBaseRequestDTO request){
+        BaseDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                inspectionService.deleteIpCommonCriteria(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     @RequestMapping(value = "getIpProcessToCommonCriteriaList", method = RequestMethod.PUT)
     public BaseDTO getIpProcessToCommonCriteriaList(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
         BaseDTO response = null;

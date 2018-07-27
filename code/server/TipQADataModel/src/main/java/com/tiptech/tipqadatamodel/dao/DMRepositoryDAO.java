@@ -27,74 +27,72 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author jmc
  */
-
-@Repository(value = "DMRepositoryDAO")
+@Repository( value = "DMRepositoryDAO" )
 @Transactional
 
 public class DMRepositoryDAO extends BaseDAO {
- 
+
     @Autowired
     private SessionFactory sessionFactory;
-    
-    public DMRepositoryResultDTO getDmRepository(long dmrsn, String businessUnit) {
+
+    public DMRepositoryResultDTO getDmRepository ( long dmrsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmRepository.class);
-        cr.add(Restrictions.eq("dmrsn", dmrsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Criteria cr = session.createCriteria( DmRepository.class );
+        cr.add( Restrictions.eq( "dmrsn", dmrsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         DmRepository vendor = (DmRepository) cr.uniqueResult();
         DMRepositoryResultDTO result = new DMRepositoryResultDTO();
-        BeanUtils.copyProperties(vendor, result);
-            
+        BeanUtils.copyProperties( vendor, result );
+
         return result;
-        
+
     }
-        
-        
-    public DMRepositoryResultDTO getMaxDmRepository(String businessUnit) {
-        
+
+    public DMRepositoryResultDTO getMaxDmRepository ( String businessUnit ) {
+
         Session session = sessionFactory.getCurrentSession();
-        
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(DmRepository.class);
-        Projection proj = Projections.max("dmrsn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));    
-        maxRevisionQuery.setProjection(proj);      
-        
-        Criteria cr = session.createCriteria(DmRepository.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("dmrsn", maxRevisionQuery));
-        
+
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmRepository.class );
+        Projection proj = Projections.max( "dmrsn" );
+        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        maxRevisionQuery.setProjection( proj );
+
+        Criteria cr = session.createCriteria( DmRepository.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Subqueries.propertyEq( "dmrsn", maxRevisionQuery ) );
+
         DmRepository dmRepository = (DmRepository) cr.uniqueResult();
         DMRepositoryResultDTO result = new DMRepositoryResultDTO();
-        BeanUtils.copyProperties(dmRepository, result);
-            
+        BeanUtils.copyProperties( dmRepository, result );
+
         return result;
     }
-    
-    public Boolean saveDmRepository(DmRepository smRecord) throws Exception{
+
+    public Boolean saveDmRepository ( DmRepository smRecord ) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdDmDocument = null;
-        if(smRecord.getDmrsn() == 0){
-            zNextIdDmDocument = getNext("DM_REPOSITORY", smRecord.getBusinessUnit(), "DMRSN");   
-            smRecord.setDmrsn(zNextIdDmDocument.getNextId());
+        if ( smRecord.getDmrsn() == 0 ) {
+            zNextIdDmDocument = getNext( "DM_REPOSITORY", smRecord.getBusinessUnit(), "DMRSN" );
+            smRecord.setDmrsn( zNextIdDmDocument.getNextId() );
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            session.saveOrUpdate(smRecord); 
-            tx.commit(); 
-            session.close(); 
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( smRecord );
+            tx.commit();
             isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
             isSuccess = false;
-            throw e; 
-        } 
+            throw e;
+        } finally {
+            session.close();
+        }
         return isSuccess;
     }
-    
+
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 316C1F84444DFBB2C38C2E6FA8829766EBF49D62BAB0559F42341983BE0186DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -512,7 +513,6 @@ public class LookupService {
 
     public FindFormRepairOrderResponseDTO getRepairOrderList(FindFormRepairOrderRequestDTO req){
         FindFormRepairOrderResponseDTO response = new FindFormRepairOrderResponseDTO();
-        Integer dcnt = 0;
 
         String bu = userInfo.getBusinessUnit();
         List<String> criteria = new ArrayList<>();
@@ -703,7 +703,7 @@ public class LookupService {
     public FindFormIpCommonCriteriaResponseDTO queryIpCommonCriteriaList(QueryIpCommonCriteriaRequestDTO req){
         FindFormIpCommonCriteriaResponseDTO response = new FindFormIpCommonCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.isRequireRevision());
+        List<IpCommCrit> commCritList = critieraDAO.queryIpCommonCriteriaList(businessUnits, req.getCritCode(), req.getSkillLevel(), req.getDefectLocation(), req.getReferenceLocation(), req.getCritDate(), req.getWhoModified(), req.getCritStatus(), req.getApprovedBy(), req.getCompletedBy(), req.getDateApproved(), req.getDateCompleted(), req.isRequireRevision());
         response.setCommonCriteriaList(commCritList);
         return response;
     }
