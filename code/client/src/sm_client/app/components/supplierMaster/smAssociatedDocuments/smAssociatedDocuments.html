@@ -1,31 +1,25 @@
-
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMListParentId" class="white-bk">
-         <div class="row">
+        <div class="row">
             <div class="col-sm-7">
                 <button class="btn btn-default" ng-disabled="vm.isSmAssocViewOnly" ng-click="vm.clickAdd()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-               <button class="btn btn-default" ng-disabled="vm.isSmAssocViewOnly" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-disabled="vm.isSmAssocViewOnly" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
+                </button>
+                <button type="button" class="btn btn-primary" ng-click="vm.initSubmitDocument()" ng-disabled="vm.dmPwadmin.allowDocumentCreation == 'F'" ng-attr-title="{{ vm.vari[0].SUBMIT_DOC }}">
+                    <div class="fixed-length" style="width: 150px;">{{vm.vari[0].SUBMIT_DOC}}</div>
                 </button>
             </div>
         </div>
-        <tipgrid 
-            gridcontainer="vm.smAssociatedDocumentsGridContainer" 
-            gridconfig="vm.smAssociatedDocumentsGridConfig" 
-            results="vm.smAssociatedDocumentsGridData" 
-            gridcanedit="vm.gridCanEdit"
-            stategenericname= "vm.smAssociatedDocumentsGenericName"
-            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smAssociatedDocumentsGridContainer]" 
-            lang= "vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate= "vm.saveGridConfigOkClick"
-            deletestate= "vm.onGridConfigDeleteClick"
-            pagescope= "vm">
+        <tipgrid gridcontainer="vm.smAssociatedDocumentsGridContainer" gridconfig="vm.smAssociatedDocumentsGridConfig" results="vm.smAssociatedDocumentsGridData"
+            gridcanedit="vm.gridCanEdit" stategenericname="vm.smAssociatedDocumentsGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.smAssociatedDocumentsGridContainer]"
+            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
+            pagescope="vm">
         </tipgrid>
         <div class="fixed-footer-button" ng-show="vm.smPwadmin.allowDocumentCreation == 'T'">
-           <div class="div-display-inline"> 
+            <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()" ng-hide="vm.isSmAssocViewOnly">{{vm.vari[0].CREATE}}</button>
             </div>
         </div>
@@ -38,8 +32,73 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                </button>
             </div>
         </div>
     </div>
 </div>
+
+<!--Modal to Submit Document-->
+<div class="modal" id="submitDocument" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].DOC_SUBMITTAL}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="pull-right">
+                        <button class="btn btn-md btn-primary" ng-click="vm.selectFiles()" ng-disabled="vm.initViewOnlyDocSubmittal" ng-attr-title="{{vm.vari[0].SELECT_FILES}}">{{vm.vari[0].SELECT_FILES}}</button>
+                        <button class="btn btn-md btn-primary" ng-click="vm.cancelDocumentSubmit()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+                        <button class="btn btn-md btn-primary" ng-click="vm.submitAttachedDocs()" ng-disabled="vm.disableSubmitBtn" ng-attr-title="{{vm.vari[0].SUBMIT}}">{{vm.vari[0].SUBMIT}}</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vm.vari[0].DOCUMENT_TYPE}}</label>
+                        <select ng-model="vm.smDocumentsSubmittal.selectedDmType" ng-click="vm.getDmType()" class="form-control input-sm" ng-options="dmType.dmTypeCode for dmType in vm.smDocumentsSubmittal.dmTypeList"></select>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vm.vari[0].DESCRIPTION}}</label>
+                        <input class="form-control text-uppercase input-sm" ng-model="vm.smDocumentsSubmittal.dmTypeDesc" readonly>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                        <label for="mdRoutingNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <input class="form-control  text-uppercase input-sm" ng-model="vm.smDocumentsSubmittal.receiverNum" ng-disabled="vm.initViewOnlyDocSubmittal">
+                        <span ng-click="vm.openReceiverFindForm()" ng-hide="!vm.enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
+                        <label for="mdRoutingNum">{{vm.vari[0].PO_NUMBER}}</label>
+                        <input class="form-control  text-uppercase input-sm" ng-model="vm.smDocumentsSubmittal.poNumber" ng-disabled="vm.initViewOnlyDocSubmittal">
+                        <span ng-click="vm.insertPoNumber()" ng-hide="!vm.enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vm.vari[0].PO_REL_NUM}}</label>
+                        <input class="form-control  text-uppercase input-sm" ng-model="vm.smDocumentsSubmittal.poReleaseNum" ng-disabled="vm.initViewOnlyDocSubmittal">
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        <input class="form-control  text-uppercase input-sm" ng-model="vm.smDocumentsSubmittal.poLineNum" ng-disabled="vm.initViewOnlyDocSubmittal">
+                    </div>
+                </div>
+                <tipgrid gridcontainer="vm.smDocumentsSubmittalGridContainer" gridconfig="vm.smDocumentsSubmittalGridConfig" results="vm.smDocumentsSubmittalGridData"
+                    gridcanedit="vm.gridCanEdit" stategenericname="vm.smDocumentsSubmittalGenericName" selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.smDocumentsSubmittalGridContainer]"
+                    lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+            <div class="modal-footer"></div>
+        </div>
+    </div>
+</div>
+
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>

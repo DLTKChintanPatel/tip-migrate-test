@@ -11,12 +11,12 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 // import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class SpecificCriteriaController extends ComponentController {
-    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout) {
         super( name, dataService, $state, $q, $scope );
         this.domain = specificcriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
-        // this.$stateParams = $stateParams;
+        this.$state = $state;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.specificCriteriaService = specificcriteriaservice;
@@ -279,6 +279,7 @@ class SpecificCriteriaController extends ComponentController {
                 } else {
                     this.domain.currentGridResults.push( data.data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.domain.criteriaGridData.push(data.data.critRecord);
                 }
                 this.setRecord( data.data.critRecord, this.Scope );
             }
@@ -438,10 +439,10 @@ class SpecificCriteriaController extends ComponentController {
 
     checkIfHeaderValuesEmpty () {
         $log.info( "checkIfHeaderValuesEmpty" );
-        if ( !this.domain.headerData || this.isEmptyOrNull( this.domain.headerData.partNumber ) || this.isEmptyOrNull( this.domain.headerData.operationCode )
-            || this.isEmptyOrNull( this.domain.headerData.customerNumber ) || this.isEmptyOrNull( this.domain.headerData.partRevision ) ||
-            this.isEmptyOrNull( this.domain.headerData.processCode ) || this.isEmptyOrNull( this.domain.headerData.stepOrder ) ||
-            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) ) {
+        if ( !this.domain.headerData || (this.isEmptyOrNull( this.domain.headerData.partNumber ) &&  this.isEmptyOrNull( this.domain.headerData.operationCode )
+        &&  this.isEmptyOrNull( this.domain.headerData.customerNumber ) &&  this.isEmptyOrNull( this.domain.headerData.partRevision ) && 
+            this.isEmptyOrNull( this.domain.headerData.processCode ) && this.isEmptyOrNull( this.domain.headerData.stepOrder ) && 
+            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) )) {
             return true;
         }
         return false;
@@ -452,6 +453,28 @@ class SpecificCriteriaController extends ComponentController {
             return true;
         }
     }
+
+    dataChangedParentClass(){
+        this.domain.saveDataDisable = false
+        this.domain.createNewDisable = true
+        this.domain.deleteDisable = true
+    }
+
+    checkGoingToStateToSaveModifiedData(){
+        let goingToState = super.getGoingToState();
+        if(goingToState == "app.specificcriteria.specificcriteriadetail"
+            || goingToState == "app.specificcriteria.specificcriteriareview"
+            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail"
+            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritreview"){
+            return false
+        }
+        return true
+    }
+
+    checkSaveDataFlag(){
+        return this.domain.saveDataDisable
+    }
+    
 }
 
 export default SpecificCriteriaController;

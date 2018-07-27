@@ -8,6 +8,7 @@ class SupplierMasterDomain {
          this.smResults = {};
          this.smRecords = {};
          this.smPwadmin = {};
+         this.dmPwadmin = {};
          this.supplierList = [];
          this.query = "";
          this.siteCodes = null;
@@ -162,6 +163,15 @@ class SupplierMasterDomain {
     getSupplierBusinessUnit() {
         return this.supplierBusinessUnit;
     }
+
+    setDmPwadmin ( dmPwadmin ) {
+        this.dmPwadmin = dmPwadmin;
+    }
+
+    getDmPwadmin () {
+        return this.dmPwadmin;
+    }
+
 
     static factory () {
         return new SupplierMasterDomain();

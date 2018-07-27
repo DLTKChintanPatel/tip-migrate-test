@@ -45,6 +45,11 @@ class ComponentController {
             this.cleanup( "stateChange", event );
         } );
 
+        //sets warning message
+        $scope.$on( 'SET_WARNING_MESS', function(event,data){
+            self.warningMessage = data;
+        } );
+
         /**
          * Following function handles the DX-Check-Box events
          * and toggles to the appropriate value/state.

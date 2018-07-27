@@ -285,7 +285,7 @@ documentBarModule.controller('DocumentBarCtrl', function($scope, $http, $filter,
     };
 
     
-    var uploadFile = function() {            
+    var uploadFile = function() {
         attachmentUploadDTO.moduleType = thisScope.settings.moduleType;
         attachmentUploadDTO.filename = fileRef.name;
         attachmentUploadDTO.attachmentGrp = thisScope.settings.attachmentGrp;

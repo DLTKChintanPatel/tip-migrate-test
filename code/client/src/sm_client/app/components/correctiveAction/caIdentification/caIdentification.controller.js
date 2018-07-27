@@ -39,6 +39,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.userAcceptedClientWarnings = false;
         this.domain.setProcessEnabled( false ); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
 
+        //child Scope
+        this.identScope = $scope;
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "caIdent tip:logout" );
             this.removeOrAddListeners( false );
@@ -1890,7 +1893,7 @@ class CaIdentificationController extends CorrectiveActionController {
     openSupPartFindForm () {
         this.focusId = 'caSupPn';
         angular.element( '#alternatePartQuery' ).modal( 'show' );
-        openAlternatePartFindForm( this, this.caRecord.caPn );
+        openAlternatePartFindForm( this, this.caRecord.caPn , this.identScope );
     }
 
     openMfgPartFindForm () {

@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 // LINT_TAG 5387766ACB4BF5A75A500F6B06415609CCC505792363F544A0264B764786B2A3
 // LINT_TAG D73FFBC47CD980DBB669A382EA014932A8BF0E49E4091DE679D79AE281ECEE13
+=======
+// LINT_TAG 88E747ED1D64D2654F59638556C4BE1F755B7531913FEEAF50F890CE356DA6E3
+// LINT_TAG C72A9FE71210085FD422D3CDE02BE624705E3AF0B064CD11E2A1774EF66620E5
+>>>>>>> 75f933ea97d4d9239d983cea1caa56aa8f9678c0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1370,7 +1375,7 @@ class DataService {
     }
 
     findPartGroupList ( params ) {
-        return this.doPut( '/audit/getPartGroupListForPartGroupToCommonCritRel', params );
+        return this.doPut( 'audit/getPartGroupListForPartGroupToCommonCritRel', params );
     }
 
     savePartGroupList ( params ) {
@@ -2625,6 +2630,10 @@ class DataService {
         return this.doPut( 'dm/dmType', params );
     }
 
+    getDmTypeList ( params ) {
+        return this.doPut( 'dm/dmTypeList', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -2986,6 +2995,19 @@ class DataService {
     updateCustomDataCaptureActivationStatus ( params ) {
         return this.doPut( 'dataCapture/activate', params );
     }
+
+    getCustomElementsSavedData ( params ) {
+        return this.doPut( 'dataCapture/getSavedData', params );
+    }
+
+    saveCustomElemenetsData ( params ) {
+        return this.doPut( 'dataCapture/saveData', params );
+    }
+
+    getMinStepSn ( params ) {
+        return this.doPut( 'sf/getMinStepSn', params );
+    }
+
     retriveDMDocuments ( params ) {
         return this.doPut( '/dv/dmDocumentList', params );
     }
@@ -3049,9 +3071,10 @@ class DataService {
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
-
+//common relation
+    //operation to common relation
     getOperationToCommonCriteria ( params ) {
-        return this.doPut( '/getOperationToCommonCriteria', params );
+        return this.doPut( 'getOperationToCommonCriteria', params );
     }
 
     getOperationToCommonCriteriaList ( params ) {
@@ -3068,8 +3091,28 @@ class DataService {
 
     saveMultipleOperationToCommonCriteria ( params ) {
         return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
+<<<<<<< HEAD
+=======
+    }
+    //part group to common relation
+    getPartGroupToCommonCriteriaList( params ){
+        return this.doPut( 'getPartGroupToCommonCriteriaList', params);
+    }
+    getPartGroupToCommonCriteria( params ){
+        return this.doPut( 'getPartGroupToCommonCriteria', params);
+    }
+    saveOrUpdatePartGroupToCommonCriteria( params ){
+        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params);
+    }
+    saveMultiplePartGroupToCommonCriteria ( params ){
+        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params);
+>>>>>>> 75f933ea97d4d9239d983cea1caa56aa8f9678c0
     }
 
+    deletePartGroupToCommonCriteria ( params ){
+        return this.doPut( 'deletePartGroupToCommonCriteria', params);
+    }
+    
     // First Article Inspection
     queryFai ( params ) {
         return this.doPut( 'fai/queryFai', params );
