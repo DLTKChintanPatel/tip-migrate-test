@@ -1,3 +1,4 @@
+// LINT_TAG 922FAD9D71F01C3947F84515363AC65921CABEEC200F8E0C4E652EADEA61F37C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -14,7 +15,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.scope = $scope;
         this.skillLevelMRUValues = this.dataService.getMRUList("skillLevelMRU");
         this.defectLocationMRUValues = this.dataService.getMRUList("defectLocationMRU");
-        this.validCriteriaStatuses = ['', 'N', 'W', 'A'];
+        this.critStatusArray = ['', 'N', 'W', 'A'];
    }
 
     activate () {
@@ -37,29 +38,39 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             critDate: this.ipcommoncriteriadomain.query.critDate ? this.dateToFrmtDate(this.ipcommoncriteriadomain.query.critDate) : null,
             whoModified: this.ipcommoncriteriadomain.query.whoModified,
             critStatus: this.ipcommoncriteriadomain.query.critStatus,
-            revisionRequired: this.ipcommoncriteriadomain.query.revisionRequired
+            revisionRequired: this.ipcommoncriteriadomain.query.revisionRequired,
+            approvedBy: this.ipcommoncriteriadomain.query.approvedBy,
+            completedBy: this.ipcommoncriteriadomain.query.completedBy,
+            dateApproved: this.ipcommoncriteriadomain.query.dateApproved? this.dateToFrmtDate(this.ipcommoncriteriadomain.query.dateApproved) : this.ipcommoncriteriadomain.query.dateApproved,
+            dateCompleted: this.ipcommoncriteriadomain.query.dateCompleted? this.dateToFrmtDate(this.ipcommoncriteriadomain.query.dateCompleted) : this.ipcommoncriteriadomain.query.dateCompleted
         };
         this.ipCommonCriteriaService.queryIpCommonCriteria(params).then(data => {
             if (data.message) {
                 this.ipCommonCriteriaQueryWarningMessage = this.vari[0][data.message] || data.message;
                 angular.element('#ipCommonCriteriaQueryWarningMess').modal('show');
             } else {
+                this.ipcommoncriteriadomain.clear();
                 this.ipcommoncriteriadomain.criteriaGridData = data.commonCriteriaList;
-                this.ipcommoncriteriadomain.currentGridResults = [];
-                for(let row of this.ipcommoncriteriadomain.criteriaGridData) {
-                    this.ipcommoncriteriadomain.currentGridResults.push(row);
-                }
-                if(this.ipcommoncriteriadomain.criteriaGridData.length > 0) {
-                    this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[0];
-                } else {
-                    this.ipcommoncriteriadomain.selectedListRow = null;
-                }
-                this.ipcommoncriteriadomain.currentCritRecordIndex = 0;
-                this.ipcommoncriteriadomain.currentRecordIndex = 0;
                 this.ipcommoncriteriadomain.newQueryExecuted = true;
-                this.scope.$broadcast('CRIT_LIST_UPDATED');
+                this.ipcommoncriteriadomain.modifiedCritRecord = null;
+                //this.$state.go("app.specificcriteria.specificcriterialist");
             }
         });
+    }
+
+    queryClear() {
+        this.query = {
+            critCode: null,
+            skillLevel: null,
+            defectLocation: null,
+            referenceLocation: null,
+            critDate: null,
+            whoModified: null,
+            critStatus: null,
+            revisionRequired: false,
+            active: false
+        };
+        this.ipcommoncriteriadomain.clear();
     }
 
     clickWarningOk() {

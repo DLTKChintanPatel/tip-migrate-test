@@ -1,10 +1,10 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-2">
-            <input type="radio" ng-change="vm.updateQueryData()" ng-model="vm.domain.workInstructions.queryType" value="routing"><label> {{vm.vari[0].MANAGE_BY_ROUTING}}</label>
+            <input type="radio" ng-change="vm.updateQueryData(vm.domain.workInstructions.queryType)" ng-model="vm.domain.workInstructions.queryType" value="routing"><label> {{vm.vari[0].MANAGE_BY_ROUTING}}</label>
         </div>
         <div class="col-md-2">
-            <input type="radio" ng-change="vm.updateQueryData()" ng-model="vm.domain.workInstructions.queryType" value="workOrder"><label> {{vm.vari[0].MANAGE_BY_WORK_ORDER}}</label>
+            <input type="radio" ng-change="vm.updateQueryData(vm.domain.workInstructions.queryType)" ng-model="vm.domain.workInstructions.queryType" value="workOrder"><label> {{vm.vari[0].MANAGE_BY_WORK_ORDER}}</label>
         </div>
     </div>
     <div id="routeCodeForm" ng-hide="vm.domain.workInstructions.queryType != 'routing'">
@@ -436,3 +436,13 @@
         </div>
     </div>
 </div>
+
+<tipworkorderfindform lang="vm.lang" pagescope="vm"></tipworkorderfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipproductgroupfindform lang="vm.lang" pagescope="vm"></tipproductgroupfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
+<tipcustomerfindform lang="vm.lang" pagescope="vm"></tipcustomerfindform>
+<tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>

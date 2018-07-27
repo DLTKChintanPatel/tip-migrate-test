@@ -1,3 +1,4 @@
+// LINT_TAG B93A651D65CC994C38C009E03061C83EDD6B0B7D783780F79CCF097BE2CA077C
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -8,6 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import ipCommonCriteriaDetailComponent from './ipCommonCriteriaDetail.component';
+import ipCommonCriteriaDetailService from './ipCommonCriteriaDetail.svc';
 import TipqaUi from '../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 
@@ -23,6 +25,7 @@ let IpCommonCriteriaDetail = angular.module( 'ipcommoncriteriadetail', [
                 "template": '<ipcommoncriteriadetail></ipcommoncriteriadetail>'
             } );
     } )
-    .directive('ipcommoncriteriadetail', ipCommonCriteriaDetailComponent)
+    .directive( 'ipcommoncriteriadetail', ipCommonCriteriaDetailComponent )
+    .factory( 'ipCommonCriteriaDetailService', ipCommonCriteriaDetailService.factory );
 
 export default IpCommonCriteriaDetail;

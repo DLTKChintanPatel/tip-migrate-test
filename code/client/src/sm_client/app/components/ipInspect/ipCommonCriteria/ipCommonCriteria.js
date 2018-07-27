@@ -1,3 +1,4 @@
+// LINT_TAG 905C4E4CE653BD78AD5E17E91B59F0E028A3FEE4EF3340E20B8B46977767024
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -15,7 +16,7 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import ipCommonCriteriaQuery from './ipCommonCriteriaQuery/ipCommonCriteriaQuery';
 import ipCommonCriteriaList from './ipCommonCriteriaList/ipCommonCriteriaList';
 import ipCommonCriteriaDetail from './ipCommonCriteriaDetail/ipCommonCriteriaDetail';
-import ipCommonCriteriaReviewApproval from './ipCommonCriteriaReviewApproval/ipCommonCriteriaReviewApproval';
+import ipCommonCriteriaReview from './ipCommonCriteriaReview/ipCommonCriteriaReview';
 
 let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
     'ui.router',
@@ -26,7 +27,7 @@ let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
     ipCommonCriteriaQuery.name,
     ipCommonCriteriaList.name,
     ipCommonCriteriaDetail.name,
-    ipCommonCriteriaReviewApproval.name
+    ipCommonCriteriaReview.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -1,5 +1,4 @@
-// LINT_TAG 88E747ED1D64D2654F59638556C4BE1F755B7531913FEEAF50F890CE356DA6E3
-// LINT_TAG C72A9FE71210085FD422D3CDE02BE624705E3AF0B064CD11E2A1774EF66620E5
+// LINT_TAG EBD5012757EF2C36774BF27F902E8B54486DEEEA5ABB3838A857A54FC3E26808
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1161,6 +1160,10 @@ class DataService {
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
+    saveIpCommonCriteriaRecord ( params ) {
+        return this.doPut( 'ipMaintenance/saveIpCommonCriteria', params );
+    }
+
     getDescriptionListsData () {
         return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
     }
@@ -1171,6 +1174,10 @@ class DataService {
 
     deleteIpCriteria ( params ) {
         return this.doPut( 'ipMaintenance/deleteIpCriteria', params );
+    }
+
+    deleteIpCommonCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCommonCriteria', params );
     }
 
     getNCListForPartNumber ( partNumber ) {
