@@ -76,7 +76,7 @@ class specificCriteriaListService {
            },
            {
                alignment: 'center',
-               dataField: 'subStepOrder',
+               dataField: 'stepOrderSub',
                caption: lang.SUB_STEP_ORDER,
                visible: false,
            },

@@ -99,9 +99,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
     dataChanged(){
         if(!this.dataLoading && !this.isScreenReadOnly){
             this.isDataModified = true;
-            this.specificcriteriadomain.saveDataDisable = false
-            this.specificcriteriadomain.createNewDisable = true
-            this.specificcriteriadomain.deleteDisable = true
+            this.dataChangedParentClass();
         }
     }
 
@@ -197,8 +195,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( (super.getGoingToState().includes("app.specificcriteria.specificcriterialist") || super.getGoingToState().includes("app.specificcriteria.specificcriteriaquery") ) 
-                        && this.isDataModified ) {
+                if (  this.checkGoingToStateToSaveModifiedData() && (this.isDataModified || this.specificcriteriadomain.modifiedCritRecord )) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );

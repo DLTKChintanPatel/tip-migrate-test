@@ -24,6 +24,9 @@ class SpecificCriteriaDomain {
         this.ipSetup = null
 
         this.headerData = {}
+        this.isFromSfeWorkIns = false
+
+        this.queryObject = {}
     }
 
     clear () {
