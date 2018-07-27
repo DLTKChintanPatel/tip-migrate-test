@@ -1,4 +1,4 @@
-// LINT_TAG EBD5012757EF2C36774BF27F902E8B54486DEEEA5ABB3838A857A54FC3E26808
+﻿// LINT_TAG EBD5012757EF2C36774BF27F902E8B54486DEEEA5ABB3838A857A54FC3E26808
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3065,7 +3065,7 @@ class DataService {
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
-//common relation
+    //common relation
     //operation to common relation
     getOperationToCommonCriteria ( params ) {
         return this.doPut( 'getOperationToCommonCriteria', params );
@@ -3087,23 +3087,23 @@ class DataService {
         return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
     }
     //part group to common relation
-    getPartGroupToCommonCriteriaList( params ){
-        return this.doPut( 'getPartGroupToCommonCriteriaList', params);
+    getPartGroupToCommonCriteriaList ( params ) {
+        return this.doPut( 'getPartGroupToCommonCriteriaList', params );
     }
-    getPartGroupToCommonCriteria( params ){
-        return this.doPut( 'getPartGroupToCommonCriteria', params);
+    getPartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'getPartGroupToCommonCriteria', params );
     }
-    saveOrUpdatePartGroupToCommonCriteria( params ){
-        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params);
+    saveOrUpdatePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params );
     }
-    saveMultiplePartGroupToCommonCriteria ( params ){
-        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params);
+    saveMultiplePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params );
     }
 
-    deletePartGroupToCommonCriteria ( params ){
-        return this.doPut( 'deletePartGroupToCommonCriteria', params);
+    deletePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'deletePartGroupToCommonCriteria', params );
     }
-    
+
     // First Article Inspection
     queryFai ( params ) {
         return this.doPut( 'fai/queryFai', params );
