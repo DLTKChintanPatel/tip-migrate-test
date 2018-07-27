@@ -21,6 +21,7 @@ class WorkOrderFindFormController extends ComponentController {
         this.routeTypes = [];
         this.setupDone = false;
         this.forcedPartNumber = "";
+    
     }
 
     setup ( forcedPartNumber, traceMethod ) {
@@ -319,7 +320,7 @@ export function openWorkOrderFindForm ( pageScope, traceMethod, forcedPartNumber
     parentScope = pageScope;
     woff.lang = parentScope.vari[0];
     woff.setup( forcedPartNumber, traceMethod );
-    angular.element( '#fwoQueryTab' ).trigger( 'click' );
+    //angular.element( '#fwoQueryTab' ).trigger( 'click' );
 }
 
 export default WorkOrderFindFormController;

@@ -4,13 +4,13 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.lang.DOC_REASSIGNMENTS}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].DOC_REASSIGNMENTS}}</h5>
             </div>
             <div class="modal-body">
                 <div ng-if="vm.userData.restrictSupplier && vm.loadContacts()">
                     <div class="row">
                         <div class="col-sm-4 "> 
-                            <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                            <label ng-attr-title="{{vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
                             <select ng-model="vm.newWhoResp" class="form-control" ng-options="who.id as who.name for who in vm.defaultContacts"></select>
@@ -20,24 +20,24 @@
                 <div ng-if="!vm.userData.restrictSupplier">
                     <div class="row">
                         <div class="col-sm-4 "> 
-                            <label ng-attr-title="{{vm.lang.ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.lang.ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                            <label ng-attr-title="{{vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP }}"  > {{ vm.vari[0].ASSIGNEE_LOGINID_APPR_GRP}}</label>
                         </div>
                         <div class="col-sm-8 has-feedback"> 
                             <input type="text" class="form-control" ng-model="vm.newWhoResp" id="newAssigneeId" ng-change="vm.validateAssignee()"><span ng-click="vm.findAssignee()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
-                            <span ng-if="vm.errorShow" style="color:red">{{ vm.lang.INVALID_ASSIGNEE }}</span>
+                            <span ng-if="vm.errorShow" style="color:red">{{ vm.vari[0].INVALID_ASSIGNEE }}</span>
                         </div>
                     </div>
                 </div>
                 <div class="row" id="commentSection">
                     <div class="col-sm-12 "> 
-                        <div ng-attr-title="{{vm.lang.OK }}" class="fixed-length" style="width: 160px;"> {{ vm.lang.ENTER_REASSIGNMENT_COMMENT }}</div>
+                        <div ng-attr-title="{{vm.vari[0].OK }}" class="fixed-length" style="width: 160px;"> {{ vm.vari[0].ENTER_REASSIGNMENT_COMMENT }}</div>
                         <textarea id="reassignCmntTextArea" ng-model="vm.reassignComntText" ng-change="vm.commentTextChanged()" class="form-control"></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.lang.CANCEL }}" ng-click="vm.reassignCmntCancelClick()"><div class="fixed-length" style="width: 55px;">{{ vm.lang.CANCEL }}</div></button>                    
-                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.lang.OK }}" ng-disabled="!vm.isNewAssigneeValid" ng-click="vm.reassignCmntOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
+                <button type="button" class="btn btn-default"  ng-attr-title="{{vm.vari[0].CANCEL }}" ng-click="vm.reassignCmntCancelClick()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].CANCEL }}</div></button>                    
+                <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="!vm.isNewAssigneeValid" ng-click="vm.reassignCmntOkClick()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
@@ -49,18 +49,18 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content" style="height:605px">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.lang.VIEW_PERSON_APPR_GRP}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].VIEW_PERSON_APPR_GRP}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findAssigneeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findAssigneeQuery')">
-                        <a id="approvalGroupQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.QUERY}}
+                        <a id="approvalGroupQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findAssigneeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssigneeQueryResult')">
-                        <a id="approvalGroupListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.LIST}}
+                        <a id="approvalGroupListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
@@ -70,31 +70,31 @@
                             <label for="">Search On :</label>
                         </div>
                         <div class="col-sm-offset-3 col-sm-5" >
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFieldsForAssigneeFindForm()" >{{vm.lang.CLEAR }}</button>
-                            <button type="button" class="btn btn-default" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>                            
-                            <button type="button" class="btn btn-primary" ng-click="vm.queryToFindAssignee()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>    
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFieldsForAssigneeFindForm()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>                            
+                            <button type="button" class="btn btn-primary" ng-click="vm.queryToFindAssignee()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>    
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-sm-5 "> 
-                                    <label ng-attr-title="{{vm.lang.PERSON_APPR_GRP }}" class="fixed-length">
-                                        <input type="radio"  ng-model="vm.searchBy" value="personOrApprGroup"> {{ vm.lang.PERSON_APPR_GRP }}
+                                    <label ng-attr-title="{{vm.vari[0].PERSON_APPR_GRP }}" class="fixed-length">
+                                        <input type="radio"  ng-model="vm.searchBy" value="personOrApprGroup"> {{ vm.vari[0].PERSON_APPR_GRP }}
                                     </label>
                                 </div>
                             </div>
                             <div class="row ">
                                 <div class="col-sm-5 "> 
-                                    <label ng-attr-title="{{vm.lang.COMMODITY_CODE }}" class="fixed-length">
-                                        <input type="radio"  ng-model="vm.searchBy" value="commCode"> {{ vm.lang.COMMODITY_CODE }}
+                                    <label ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}" class="fixed-length">
+                                        <input type="radio"  ng-model="vm.searchBy" value="commCode"> {{ vm.vari[0].COMMODITY_CODE }}
                                     </label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-5 "> 
-                                    <label ng-attr-title="{{vm.lang.END_USE_PART_MODEL_NUM }}" class="fixed-length">
-                                        <input type="radio"  ng-model="vm.searchBy" value="endUsePartOrModelNum"> {{ vm.lang.END_USE_PART_MODEL_NUM }}
+                                    <label ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM }}" class="fixed-length">
+                                        <input type="radio"  ng-model="vm.searchBy" value="endUsePartOrModelNum"> {{ vm.vari[0].END_USE_PART_MODEL_NUM }}
                                     </label>
                                 </div>
                             </div>
@@ -104,7 +104,7 @@
                         <div class="col-sm-12 " ng-if="vm.searchBy == 'personOrApprGroup'"> 
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.LOGIN_ID }}" class="fixed-length">{{vm.lang.LOGIN_ID }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].LOGIN_ID }}" class="fixed-length">{{vm.vari[0].LOGIN_ID }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.loginId" />       
@@ -115,7 +115,7 @@
                             </div>
                             <div class="row margin-btn-rows ">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.APPROVAL_GROUP }}" class="fixed-length">{{vm.lang.APPROVAL_GROUP }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].APPROVAL_GROUP }}" class="fixed-length">{{vm.vari[0].APPROVAL_GROUP }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control uppercase" ng-model="vm.assigneeFindForm.apprGrp" />       
@@ -126,7 +126,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.DESCRIPTION }}" class="fixed-length">{{vm.lang.DESCRIPTION }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].DESCRIPTION }}" class="fixed-length">{{vm.vari[0].DESCRIPTION }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.description" >                                    
@@ -134,7 +134,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.DEPARTMENT_NUMBER }}" class="fixed-length">{{vm.lang.DEPARTMENT_NUMBER }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER }}" class="fixed-length">{{vm.vari[0].DEPARTMENT_NUMBER }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.departmentNumber" >                                    
@@ -142,7 +142,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.FIRST_NAME }}" class="fixed-length">{{vm.lang.FIRST_NAME }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].FIRST_NAME }}" class="fixed-length">{{vm.vari[0].FIRST_NAME }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.firstName">                                    
@@ -150,7 +150,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.LAST_NAME }}" class="fixed-length">{{vm.lang.LAST_NAME }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].LAST_NAME }}" class="fixed-length">{{vm.vari[0].LAST_NAME }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.lastName">                                    
@@ -158,7 +158,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.EMAIL }}" class="fixed-length">{{vm.lang.EMAIL }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].EMAIL }}" class="fixed-length">{{vm.vari[0].EMAIL }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.email">                                    
@@ -168,7 +168,7 @@
                         <div class="col-sm-12 " ng-if="vm.searchBy == 'commCode'"> 
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.COMMODITY_CODE }}" class="fixed-length">{{vm.lang.COMMODITY_CODE }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}" class="fixed-length">{{vm.vari[0].COMMODITY_CODE }}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.commodityCode" >                                    
@@ -178,7 +178,7 @@
                         <div class="col-sm-12 " ng-if="vm.searchBy == 'endUsePartOrModelNum'"> 
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.END_USE_PART_MODEL_NUM }}" class="fixed-length">{{vm.lang.END_USE_PART_MODEL_NUM }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUM }}" class="fixed-length">{{vm.vari[0].END_USE_PART_MODEL_NUM }}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.endUsePartNum" >                                    
@@ -186,7 +186,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-4">
-                                    <label ng-attr-title="{{vm.lang.TITLE }}" class="fixed-length">{{vm.lang.TITLE }}</label>
+                                    <label ng-attr-title="{{vm.vari[0].TITLE }}" class="fixed-length">{{vm.vari[0].TITLE }}</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" ng-model="vm.assigneeFindForm.title" >                                    
@@ -198,8 +198,8 @@
                 <div id="findAssigneeQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.assigneeGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                            <button class="btn btn-default " type="button" ng-click="vm.findAssigneeModalClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.assigneeGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -217,7 +217,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.lang.VIEW_PERSON_APPR_GRP}}
+                {{vm.vari[0].VIEW_PERSON_APPR_GRP}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
