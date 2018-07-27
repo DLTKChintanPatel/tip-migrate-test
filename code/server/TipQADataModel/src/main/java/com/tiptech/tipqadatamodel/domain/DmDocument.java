@@ -819,7 +819,6 @@ public class DmDocument implements java.io.Serializable {
         this.setDocLinkActive( "F" );
         this.setIsApprovalTextRevised( "F" );
         this.setIsApprovalAttachmentRevised( "F" );
-        this.setDateReleased( new Date() );
         this.setDocSuperseded( "F" );
         this.setAttachGrpAppr( 0L );
         this.setIsVerified( "F" );

@@ -1474,6 +1474,7 @@ public class SupplierMasterService {
         document.setRevision( 1L );
         document.setBusinessUnit( req.getBusinessUnit() );
         document.setDocRev( "1A" );
+        document.setWhoResp( userInfo.getLoginId() );
 
         if ( dmType != null && "T".equals( dmType.getAutoAssignDocAuthor() ) ) {
             document.setDocAuthor( userInfo.getLoginId() );
@@ -1571,7 +1572,7 @@ public class SupplierMasterService {
 
         document.setDmCategory( req.getDmCategory() );
         document.setDeptNumber( req.getDeptNumber() );
-        document.setDmTypeCode( "DM" );
+        document.setDmTypeCode( req.getDmTypeCode() );
         document.setDateModified( now );
         document.setWhoModified( userInfo.getLoginId() );
         document.setDateReleased( now );
@@ -1597,7 +1598,8 @@ public class SupplierMasterService {
         if ( dmType != null ) {
             if ( "T".equals( dmType.getReqReviewScheduled() ) ) {
 
-                int cnt = dmType.getFrequencyNumber();
+                Short sres = dmType.getFrequencyNumber();
+                int cnt = sres != null ? sres : 0;
 
                 switch ( dmType.getFrequencyType() ) {
                     case "D":
@@ -1620,24 +1622,25 @@ public class SupplierMasterService {
             }
 
             // escalation date
-            int notify = 0;
+            Integer ires = null;
             Date baseDate = tnow;
             switch ( document.getDmStatus() ) {
                 case "REL":
-                    notify = dmType.getEscNotifyRel();
+                    ires = dmType.getEscNotifyRel();
                     baseDate = revDate;
                     break;
                 case "WA":
-                    notify = dmType.getEscNotifyWa();
+                    ires = dmType.getEscNotifyWa();
                     baseDate = tnow;
                     break;
                 case "WE":
-                    notify = dmType.getEscNotifyWe();
+                    ires = dmType.getEscNotifyWe();
                     baseDate = tnow;
                     break;
                 default:
                     break;
             }
+            int notify = ires != null ? ires : 0;
 
             Date warnDate = dateUtils.addDay( baseDate, notify );
             document.setNextEscDate( warnDate );
@@ -1684,7 +1687,9 @@ public class SupplierMasterService {
         aging.setAfterStat( document.getDmStatus() );
         aging.setAfterResp( document.getWhoResp() );
         aging.setActionBy( userInfo.getLoginId() );
-        aging.setActionDate( document.getNextEscDate() == null ? now : document.getNextEscDate() );
+        Date nextDate = document.getNextEscDate();
+        aging.setActionDate( nextDate == null ? now : nextDate );
+        aging.setPrevActionDate( now );
         aging.setAgingMtsn( Long.valueOf( 0 ) );
         aging.setDelayMin( Long.valueOf( 0 ) );
         dmDocumentDAO.saveAgingInfo( aging );

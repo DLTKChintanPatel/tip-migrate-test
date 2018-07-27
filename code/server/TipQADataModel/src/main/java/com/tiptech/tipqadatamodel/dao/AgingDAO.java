@@ -8,6 +8,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.Date;
 import java.util.Objects;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
@@ -21,6 +23,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository( value = "AgingDAO" )
 @Transactional
 public class AgingDAO extends BaseDAO {
+    
+    final static Logger logger = LogManager.getLogger( AgingDAO.class );
 
     public Date getPreviousActionDate ( String module, long sequenceNumber, String businessUnit ) {
         String agingTableName = module + "_AGING";
@@ -79,8 +83,9 @@ public class AgingDAO extends BaseDAO {
                 .append( " :ACTION_DATE ,:BEFORE_STAT, :AFTER_STAT, :AFTER_RESP, :AFTER_DEPT, :ACTION_BY, " )
                 .append( " :PREV_ACTION_DATE, :DELAY_MIN, :AGING_MTSN, :BUSINESS_UNIT)" );
 
+        logger.debug( "saveAgingInfo: " + sql.toString() );
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sql.toString() );
+        NativeQuery query = session.createNativeQuery( sql.toString() );
 
         query.setParameter( "SN", sequenceNumber );
         query.setParameter( "REV", revision );
@@ -102,11 +107,11 @@ public class AgingDAO extends BaseDAO {
         String sql = getAgingCalcSql();
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery( sql );
+        NativeQuery query = session.createNativeQuery( sql );
 
         //query.setParameter("ACTION_DATE", actionDate);
-        query.setTime( "ACTION_DATE", actionDate );
-        query.setTime( "PREV_ACTION_DATE", prevActionDate );
+        query.setParameter( "ACTION_DATE", actionDate );
+        query.setParameter( "PREV_ACTION_DATE", prevActionDate );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
 
         Number result = (Number) query.uniqueResult();
