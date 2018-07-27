@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
@@ -60,25 +62,28 @@ public class DMDocumentService {
     final static Logger logger = LogManager.getLogger(SupplierMasterService.class);
     
     @Autowired
-    DMDocumentDAO dmDocumentDAO;
+    private AttachmentsDAO attachmentsDAO;
     
     @Autowired
-    private UserInfo userInfo;
-    
-    @Autowired
-    private SecurityDAO securityDAO;
-    
-    @Autowired
-    private DMTypeDAO dmTypeDAO;
+    private BusinessUnitDAO businessUnitDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
-    private AttachmentsDAO attachmentsDAO;
+    DMDocumentDAO dmDocumentDAO;
     
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;
+    private DMTypeDAO dmTypeDAO;
+    
+    @Autowired
+    private SecurityDAO securityDAO;
+    
+    @Autowired
+    private UserDAO userDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public List<DmDocumentResultDTO> getDmDocumentList(DMDocumentQueryRequestDTO req) throws Exception {
         
@@ -284,6 +289,15 @@ public class DMDocumentService {
         }
         
         return response;
+    }
+    
+    public boolean sendDocumentEmail( String loginId ) {
+        AcIds user = userDAO.getAcIds( loginId );
+        if ( !"T".equals( user.getReceiveDmEmail() ) ) {
+            return false;
+        }
+        // TODO sort out email
+        return false;
     }
    
 }

@@ -109,4 +109,16 @@ public class StringHelperTest {
         assertEquals("Double apostrophe", "'What''s just won''t'", StringHelper.stringListToSQLString(tlist));
     }
     
+    @Test
+    public void testIsUpperCase() {
+        String a = "ABRPQZ98";
+        String b = "ALL GOOD BOYs.";
+        String c = "123456789F";
+        
+        assertTrue( StringHelper.isUpperCase( a ) );
+        assertFalse( StringHelper.isUpperCase( b ) );
+        assertTrue( StringHelper.isUpperCase( c ) );
+                
+    }
+    
 }

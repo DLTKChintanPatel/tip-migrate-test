@@ -277,4 +277,16 @@ public class ApprovalGroupService {
         approvalGrpByModule.put(EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>()); 
         approvalGrpByModule.put(EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>()); 
     }
+    
+    public List<String> getApprovalGroupsModulePrimaryUsers( String group, String businessUnit, String module ) {
+        List<String> response = new ArrayList<>();
+        
+        List<GApprGroupsToLoginRel> tempList = gApprGroupsToLoginRelDAO.getApprovalGroupModulePrimary( group, businessUnit, module);
+        
+        for ( GApprGroupsToLoginRel rec : tempList ) {
+            response.add( rec.getLoginid() );
+        }
+        
+        return response;
+    }
 }

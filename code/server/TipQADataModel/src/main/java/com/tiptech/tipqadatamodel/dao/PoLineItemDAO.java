@@ -5,15 +5,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 /**
@@ -24,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class PoLineItemDAO extends BaseDAO{
     
-    public List<RiPoLineItemDTO> getPoNumberPerModule(List<String> businessUnit, FindFormPoListRequestDTO req){
+    public List<RiPoLineItemDTO> getPoNumberPerModule(List<String> buList, FindFormPoListRequestDTO req){
       
         List<RiPoLineItemDTO> response = new ArrayList<>();
          StringBuilder sql = new StringBuilder(512);
@@ -41,12 +40,12 @@ public class PoLineItemDAO extends BaseDAO{
          sql.append("FROM RI_PO_LINE_ITEM \n");
          sql.append("LEFT JOIN G_ITEM_MASTER \n");
          sql.append(" ON (RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n");
-         sql.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN ('ORA', 'MBU')) \n");
+         sql.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnits ) ) \n");
          sql.append("LEFT JOIN G_VENDOR \n");
          sql.append("ON     (RI_PO_LINE_ITEM.SUPPLIER = G_VENDOR.V_NUMBER) \n");
-         sql.append("AND (G_VENDOR.BUSINESS_UNIT IN ('ORA', 'MBU')) \n");
+         sql.append("AND (G_VENDOR.BUSINESS_UNIT IN ( :businessUnits ) ) \n");
          sql.append("WHERE RI_PO_LINE_ITEM.R_STATUS = 'A' \n");
-         sql.append("AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN (:businessUnits) \n");
+         sql.append("AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnits ) \n");
 
          if(!StringHelper.isNullorEmpty(req.getCommodityCode())){
                 sql.append("  AND (G_ITEM_MASTER.COMM_REF_NUMBER = :commodity) \n");
@@ -74,8 +73,8 @@ public class PoLineItemDAO extends BaseDAO{
             }
          
          Session session = sessionFactory.getCurrentSession();
-         SQLQuery query = session.createSQLQuery(sql.toString());
-         query.setParameterList("businessUnits", businessUnit);
+         NativeQuery query = session.createNativeQuery(sql.toString());
+         query.setParameterList( "businessUnits", buList );
          
          if(!StringHelper.isNullorEmpty(req.getCommodityCode())){
                 query.setParameter("commodity", req.getCommodityCode());

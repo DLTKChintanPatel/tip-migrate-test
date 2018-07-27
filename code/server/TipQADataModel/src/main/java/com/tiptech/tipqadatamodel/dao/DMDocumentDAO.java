@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
@@ -14,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -159,13 +159,16 @@ public class DMDocumentDAO extends BaseDAO {
 
         return result;
     }
+    
+    public long getNextDmsn ( String businessUnit ) {
+        ZNextId zNextIdDmDocument = getNext("DM_DOCUMENT", businessUnit, "DMSN");
+        return zNextIdDmDocument.getNextId();
+    }
 
     public Boolean saveDmDocument(DmDocument smRecord) throws Exception {
         Transaction tx = null;
-        ZNextId zNextIdDmDocument = null;
         if (smRecord.getDmsn() == 0) {
-            zNextIdDmDocument = getNext("DM_DOCUMENT", smRecord.getBusinessUnit(), "DMSN");
-            smRecord.setDmsn(zNextIdDmDocument.getNextId());
+            smRecord.setDmsn( getNextDmsn( smRecord.getBusinessUnit() ) );
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
@@ -174,15 +177,37 @@ public class DMDocumentDAO extends BaseDAO {
             tx.setTimeout(1000);
             session.saveOrUpdate(smRecord);
             tx.commit();
-            session.close();
             isSuccess = true;
         } catch (Exception e) {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             isSuccess = false;
             throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
+    }
+    
+    public Boolean saveDmAppr( DmAppr record ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate( record );
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
         }
         return isSuccess;
     }

@@ -2755,4 +2755,6 @@ STEP_ORDER_NOTES = Step Order Notes
 SUBMIT_DOC = Submit Document(s)
 DOC_SUBMITTAL = Document Submittal
 SELECT_FILES = Select Files
-PO_REL_NUM = PO Released Number
+PO_REL_NUM = PO Released NumberRECEIVER_REQUIRED = Please enter a valid Receiver Number before continuing
+PO_SET_VALID_REQUIRED = Please enter a valid PO Number / Release Number / PO Line Number combination before continuing
+DM_TYPE_REQUIRED = A valid DM Type is required.

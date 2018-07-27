@@ -226,7 +226,27 @@ public class RiRecordDAO extends BaseDAO{
       List<RiRecord> siRecord = (List<RiRecord>) cr.list();
       return siRecord;
     }
-     
+    
+    public RiRecord getRiRecordByReceiver( String receiverNum, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        RiRecord riRecord = ( RiRecord ) cr.uniqueResult();
+        return riRecord;
+    }
+    
+    public  List<RiRecord> getRiRecordsByReceiver( String receiverNum, List<String> businessUnits){
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiRecord.class);
+      cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
+      cr.add( Restrictions.in( "businessUnit", businessUnits) );
+      List<RiRecord> riList = (List<RiRecord>) cr.list();
+      if ( riList == null ) {
+          riList = new ArrayList<>();
+      }
+      return riList;
+    }
      
     public Boolean createSIRecord(RiRecord siRecord) throws Exception{
         Transaction tx = null;
