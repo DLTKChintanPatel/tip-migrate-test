@@ -61,6 +61,9 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.queryData.ncNumber">
+                                <span ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="row">
@@ -95,20 +98,32 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                                 <input type="text" class="form-control" ng-model="vm.queryData.operationCode">
+                                <span ng-click="vm.openOperation()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.queryData.workCenter">
+                                <span ng-click="vm.openWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_CODE}}">{{vm.vari[0].DEPARTMENT_CODE}}</label>
                                 <input type="text" class="form-control" ng-model="vm.queryData.departmentCode">
+                                <span ng-click="vm.openDepartmentCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
                                 <input type="text" class="form-control" ng-model="vm.queryData.processCode">
+                                <span ng-click="vm.openProcessCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="row">
@@ -446,3 +461,8 @@
 <tipcustomerfindform lang="vm.lang" pagescope="vm"></tipcustomerfindform>
 <tiproutecodefindform lang="vm.vari[0]" pagescope="vm"></tiproutecodefindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tipnonconformancefindform lang="vm.lang" pagescope="vm"></tipnonconformancefindform>
+<tipoperationfindform lang="vm.lang" pagescope="vm"></tipoperationfindform>
+<tipworkcenterfindform lang="vm.lang" pagescope="vm"></tipworkcenterfindform>
+<tipdepartmentfindform lang="vm.lang" pagescope="vm"></tipdepartmentfindform>
+<tipprocesscodefindform lang="vm.lang" pagescope="vm"></tipprocesscodefindform>

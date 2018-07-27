@@ -3,33 +3,33 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.lang.FIND_WAREHOUSE}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_WAREHOUSE}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findWarehouseQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findWarehouseQuery')">
-                        <a id="warehouseQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.QUERY}}
+                        <a id="warehouseQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findWarehouseQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findWarehouseQueryResult')">
-                        <a id="warehouseListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.LIST}}
+                        <a id="warehouseListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
                 <div id="findWarehouseQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findWarehouse()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findWarehouse()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
                     </br> 
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="Warehouse">{{vm.lang.WAREHOUSE}}</label>
+                            <label for="Warehouse">{{vm.vari[0].WAREHOUSE}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.warehouse" />
@@ -37,7 +37,7 @@
                     </div>  
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="Warehouse">{{vm.lang.LOCATION_CODE}}</label>
+                            <label for="Warehouse">{{vm.vari[0].LOCATION_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.location" />
@@ -45,7 +45,7 @@
                     </div> 
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="Warehouse">{{vm.lang.COUNTRY}}</label>
+                            <label for="Warehouse">{{vm.vari[0].COUNTRY}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.country" />
@@ -56,7 +56,7 @@
                             <div dx-check-box='{value: undefined}' ng-model="vm.findForm.reqBaanAutomation"></div>
                         </div>
                         <div class="col-sm-11">
-                            <label for="Warehouse">{{vm.lang.AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}}</label>
+                            <label for="Warehouse">{{vm.vari[0].AUTOMATE_INSPECTION_FOR_CERTIFIED_AND_SOURCE_INSPECTED_RECEIVERS}}</label>
                         </div>
                     </div> 
                     <div class="row">
@@ -64,15 +64,15 @@
                             <div dx-check-box='{value: undefined}' ng-model="vm.findForm.autoCompleteReceiver"></div>
                         </div>
                         <div class="col-sm-11">
-                            <label for="Warehouse">{{vm.lang.AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}}</label>
+                            <label for="Warehouse">{{vm.vari[0].AUTOMATICALLY_COMPLETE_ALL_RECEIVERS_ACCOCIATED_WITH_THIS_WAREHOUSE}}</label>
                         </div>
                     </div>           
                 </div>
                 <div id="findWarehouseQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.warehouseGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warehouseGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.warehouseGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warehouseGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

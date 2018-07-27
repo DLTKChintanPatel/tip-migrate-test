@@ -3,33 +3,33 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.lang.FIND_RECEIVER}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_RECEIVER}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findReceiverQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findReceiverQuery')">
-                        <a id="receiverQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.QUERY}}
+                        <a id="receiverQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findReceiverQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findReceiverQueryResult')">
-                        <a id="receiverListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.LIST}}
+                        <a id="receiverListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
                 <div id="findReceiverQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row margin-btn-rows">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findReceiver()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findReceiver()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.RECEIVER_NUMBER}}</label>
+                            <label for="Receiver">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber" />
@@ -37,7 +37,7 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.PART_NUMBER}}</label>
+                            <label for="Receiver">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-readonly="vm.isPartNumReadOnly" ng-model="vm.findForm.partNumber" />
@@ -45,7 +45,7 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.PO_NUMBER}}</label>
+                            <label for="Receiver">{{vm.vari[0].PO_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.poNumber" />
@@ -53,7 +53,7 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.PO_LINE_NUMBER}}</label>
+                            <label for="Receiver">{{vm.vari[0].PO_LINE_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.poLineNumber" />
@@ -61,7 +61,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.SUPPLIER}}</label>
+                            <label for="Receiver">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-readonly="vm.isSupplierReadOnly" ng-model="vm.findForm.supplier" />
@@ -69,7 +69,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.INSPECTED_BY}}</label>
+                            <label for="Receiver">{{vm.vari[0].INSPECTED_BY}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on"
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectedBy" />
@@ -80,7 +80,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.PROJECT}}</label>
+                            <label for="Receiver">{{vm.vari[0].PROJECT}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.project" />
@@ -88,7 +88,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.DATE_DUE}}</label>
+                            <label for="Receiver">{{vm.vari[0].DATE_DUE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateDue" />
@@ -96,7 +96,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.INSPECTION_REQUIRED}}</label>
+                            <label for="Receiver">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.inspectionRequired" />
@@ -104,7 +104,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.DATE_COMPLETED}}</label>
+                            <label for="Receiver">{{vm.vari[0].DATE_COMPLETED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCompleted" />
@@ -112,7 +112,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.DATE_MODIFIED}}</label>
+                            <label for="Receiver">{{vm.vari[0].DATE_MODIFIED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModified" />
@@ -120,7 +120,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.PART_GROUP}}</label>
+                            <label for="Receiver">{{vm.vari[0].PART_GROUP}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partGroup" />
@@ -128,7 +128,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.COMMODITY_CODE}}</label>
+                            <label for="Receiver">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.commodityCode" />
@@ -136,7 +136,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.PROGRAM_CODE}}</label>
+                            <label for="Receiver">{{vm.vari[0].PROGRAM_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode" />
@@ -144,7 +144,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.PART_CRITICALITY_CODE}}</label>
+                            <label for="Receiver">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode" />
@@ -152,7 +152,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="Receiver">{{vm.lang.CUSTOMER}}</label>
+                            <label for="Receiver">{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer" />
@@ -162,8 +162,8 @@
                 <div id="findReceiverQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.receiverGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.receiverGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.receiverGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.receiverGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

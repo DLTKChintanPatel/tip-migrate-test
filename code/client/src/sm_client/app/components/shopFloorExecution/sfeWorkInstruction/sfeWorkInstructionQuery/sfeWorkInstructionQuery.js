@@ -17,6 +17,11 @@ import  openProductGroupFindForm  from '../../../common/productGroupFindForm/pro
 import  openProductSubGroupFindForm  from '../../../common/productSubGroupFindForm/productSubGroupFindForm';
 import  openCustomerFindForm  from '../../../common/customerFindForm/customerFindForm';
 import  openRouteCodeFindForm  from '../../../common/routeCodeFindForm/routeCodeFindForm';
+import  openNcNumberFindForm  from '../../../common/nonconformanceFindForm/nonconformanceFindForm';
+import  openOperationFindForm  from '../../../common/operationFindForm/operationFindForm';
+import  openWorkCenterFindForm  from '../../../common/workCenterFindForm/workCenterFindForm';
+import  openDepartmentFindForm  from '../../../common/departmentFindForm/departmentFindForm';
+import  openProcessFindForm  from '../../../common/processCodeFindForm/processCodeFindForm';
 
 import 'angular-ui-sortable';
 
@@ -25,7 +30,8 @@ let sfeWorkInstructionQuery = angular.module('sfeworkinstructionquery', [
     'ui.bootstrap',
     openWorkOrderFindForm.name, openPartNumberFindForm.name, openProjectFindForm.name,
     openContractFindForm.name, openProductGroupFindForm.name, openProductSubGroupFindForm.name, 
-    openCustomerFindForm.name, openRouteCodeFindForm.name,
+    openCustomerFindForm.name, openRouteCodeFindForm.name, openNcNumberFindForm.name, openOperationFindForm.name,
+    openWorkCenterFindForm.name, openDepartmentFindForm.name, openProcessFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

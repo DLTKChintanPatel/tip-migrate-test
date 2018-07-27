@@ -110,14 +110,19 @@ class smAssociatedDocumentsService {
         return columns;
     }
 
-    getDocumentsSubmittalListGridColumns(lang) {
+    getDocumentsSubmittalListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 alignment: 'center',
+                // cellTemplate: (container, options) => {
+                //     if(options.data.businessUnit) {
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
-                dataField: 'filename',
+                dataField: 'docTitle',
                 caption: lang.TITLE
             },
             {
