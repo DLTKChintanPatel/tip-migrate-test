@@ -1,3 +1,4 @@
+// LINT_TAG 265D3BF41FBE4F83218F327199ACAA2DF781098148DA8501815154B98834FACE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,10 +32,10 @@ import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
+import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
 import com.tiptech.tipqaservices.dto.SFEClockOnValidationsResponseDTO;
-//import com.tiptech.tipqaservices.dto.FindOperationRequestDTO;
-//import com.tiptech.tipqaservices.dto.FindOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEFindWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.SFEInstructionDataResponseDTO;
 import com.tiptech.tipqaservices.dto.SFETraceableItemListResponseDTO;
@@ -45,7 +46,6 @@ import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
-import com.tiptech.tipqaservices.dto.SerialReassignRequestDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.SupervisorAuthenticateRequestDTO;
@@ -57,10 +57,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
-import com.tiptech.tipqaservices.service.UserInfo;
-import static com.tiptech.tipqaweb.controller.RoutingCodeController.logger;
-import java.util.ArrayList;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -80,9 +76,6 @@ public class ShopFloorController {
 
     @Autowired
     private ShopFloorService shopFloorService;
-
-    @Autowired
-    private UserInfo userInfo;
 
     @RequestMapping( value = "sf/getWorkOrderList", method = RequestMethod.PUT )
     public SFEWorkOrderListResponseDTO getWorkOrderList ( @RequestBody QueryRequestDTO req ) {
@@ -335,6 +328,21 @@ public class ShopFloorController {
         }
 
 
+        return response;
+    }
+    
+    @RequestMapping( value = "sf/getMinStepSn", method = RequestMethod.PUT )
+    public MinStepSnResponseDTO getMinStepSn ( @RequestBody MinStepSnRequestDTO req ) {
+        MinStepSnResponseDTO response = new MinStepSnResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getMinStepSn( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new MinStepSnResponseDTO();
+            response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
+        }
         return response;
     }
     

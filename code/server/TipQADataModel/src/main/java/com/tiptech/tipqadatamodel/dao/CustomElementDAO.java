@@ -1,4 +1,4 @@
-// LINT_TAG 92C7DBDAA3264902F46F200A16509447F546C6BCE36594FB7F69F364AC0932B4
+// LINT_TAG CA0DBD5B27B1308ECEB67149AEAE41EAD918C35EC141325A339CD6E0AF1E0DD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
-import com.tiptech.tipqadatamodel.domain.GUiLayout;
 import java.sql.Clob;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -35,6 +34,43 @@ public class CustomElementDAO extends BaseDAO {
         cr.add(Restrictions.eq("moduleFk", moduleFk));
         cr.add(Restrictions.le("moduleRev", moduleRev));
         List<GUiCustomRecords> result = cr.list();
+        return result;
+    }
+    
+    public GUiElementsData getAlreadySavedData(long moduleFk, long moduleSn) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElementsData.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("GUiElementsFk", moduleFk));
+        maxRevisionQuery.add(Restrictions.eq("moduleSn", moduleSn));
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(GUiElementsData.class);
+        cr.add(Restrictions.eq("GUiElementsFk", moduleFk));
+        cr.add(Restrictions.eq("moduleSn", moduleSn));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GUiElementsData result = (GUiElementsData) cr.uniqueResult();
+        return result;
+    }
+    
+    public List<GUiElementsData> getSavedDataBySn(long moduleSn, List<Long> gUiElementsFkList) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                        "FROM G_UI_ELEMENTS_DATA A\n" +
+                        "LEFT JOIN G_UI_ELEMENTS_DATA B\n" +
+                        "ON A.G_UI_ELEMENTS_FK   = B.G_UI_ELEMENTS_FK\n" +
+                        "AND A.MODULE_SN         = B.MODULE_SN\n" +
+                        "AND A.REVISION          < B.REVISION\n" +
+                        "WHERE B.REVISION       IS NULL\n" +
+                        "AND A.G_UI_ELEMENTS_FK IN (:gUiElementsFkList)\n" +
+                        "AND A.MODULE_SN = :moduleSn");
+            
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiElementsData.class);
+        query.setParameter("moduleSn", moduleSn);
+        query.setParameterList("gUiElementsFkList", gUiElementsFkList);
+        List<GUiElementsData> result = query.list();
         return result;
     }
     

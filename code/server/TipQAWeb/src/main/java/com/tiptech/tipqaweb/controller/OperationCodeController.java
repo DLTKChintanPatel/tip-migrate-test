@@ -1,3 +1,4 @@
+// LINT_TAG C216BD73E3AF28A5B157B7F8124999A5A3257C584050C895EA2FBC2ED470174D
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
@@ -183,7 +184,7 @@ public class OperationCodeController {
     public BaseDTO deleteOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaListRequestDTO request){
         BaseDTO response = null;
         try{
-            response = operationCodeService.createOrUpdateMultipleCriteria(request);            
+            response = operationCodeService.createOrUpdateMultipleOpToCommonCriteria(request);            
         }catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

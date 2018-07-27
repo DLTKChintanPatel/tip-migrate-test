@@ -1,3 +1,4 @@
+// LINT_TAG C69D1C0316194C38C1B5EC192E7E0B8AD640E5BB97DA11A7752602BFA303BCA1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -28,7 +28,7 @@ public class GPartGroupDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-      public List<GPartGroup> getPartGroupForPartGroupToCommonInAudit(List<String> businessUnitList, String partGroup, String partGroupDesc){
+      public List<GPartGroup> getPartGroupForPartGroupQuery(List<String> businessUnitList, String partGroup, String partGroupDesc){
        Session session = sessionFactory.getCurrentSession();
        Criteria cr = session.createCriteria(GPartGroup.class);
        cr.add(Restrictions.in("businessUnit", businessUnitList));

@@ -3103,6 +3103,13 @@ public class InspectionService {
         IpSpecificCriteriaResponseDTO response = new IpSpecificCriteriaResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits( request.getBusinessUnit() );
         GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCriteriaList( request, businessUnits , false);
+        if(!isNull(critList)){
+            for(IpCriteria ipCriteria: critList.getIpCriteriaList()){
+                ipCriteria.setIsInstTextRevised("F");
+                ipCriteria.setIsReviewTextRevised("F");
+            }
+        }
+
         response.setIpCriteriaList(critList.getIpCriteriaList());
         return response;
     }
@@ -3548,7 +3555,7 @@ public class InspectionService {
         critRequest.setPartNumber(requestData.getPartNumber());
         critRequest.setProcessCode(requestData.getProcessCode());
         critRequest.setStepOrder(requestData.getStepOrder());
-        critRequest.setSubStepOrder(requestData.getStepOrderSub());
+        critRequest.setStepOrderSub(requestData.getStepOrderSub());
         critRequest.setCustomer(requestData.getCustomerNumber());
         critRequest.setPartRevision(requestData.getPartRevision());
         critRequest.setBusinessUnit(requestData.getBusinessUnit());
