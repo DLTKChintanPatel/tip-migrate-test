@@ -2761,7 +2761,8 @@ DM_TYPE_REQUIRED = A valid DM Type is required.
 PO_REL_NUM = PO Released Number
 WORK_ORDER_OPERATION_STEPS_NOT_FOUND = Work order operation steps not found.
 CUSTOM_FIELDS_ARE_EMPTY = One or more required Custom Data Capture fields (Data) have not been populated.
-PO_REL_NUM = PO Released NumberPLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
+PO_REL_NUM = PO Released Number
+PLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
 DUPLICATE_CRITERIA_EXISTS = A duplicate Common Criteria Relation already exists in the database. Please re-enter
 OPERATION_CODE_COMMON_RELATION = Operation Code Common Relation
 OPERATION_CODE_LIST = Operation Code List

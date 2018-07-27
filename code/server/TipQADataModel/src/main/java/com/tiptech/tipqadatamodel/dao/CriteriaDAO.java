@@ -1,4 +1,4 @@
-// LINT_TAG E3B0191B89393C96DAD559DC3E0BE16E16BC644DC3078FDE9BB3BF73FE91169B
+// LINT_TAG 8861591FBE1B8C525D57D91A9EAECDB51AB2355BDD040DBD08377A7723AE85F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -826,7 +826,7 @@ public class CriteriaDAO extends BaseDAO{
         return response;
     }
     
-    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, boolean requireRevision){
+    public List<IpCommCrit> queryIpCommonCriteriaList(List<String> businessUnits, String critCode, String skillLevel, String defectLocation, String referenceLocation, Date critDate, String whoModified, String critStatus, String approvedBy, String completedBy, Date dateApproved, Date dateCompleted, boolean requireRevision){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(IpCommCrit.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
@@ -859,7 +859,7 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         if(critDate != null){
-           cr.add(Restrictions.like("critDate", critDate));
+           cr.add(Restrictions.eq("critDate", critDate));
         }
         if(!isNullorEmpty(whoModified)){
            if(whoModified.contains("%") || whoModified.contains("_")){
@@ -870,6 +870,26 @@ public class CriteriaDAO extends BaseDAO{
         }
         if(!isNullorEmpty(critStatus)) {
             cr.add(Restrictions.eq("critStatus", critStatus));
+        }
+        if(!isNullorEmpty(approvedBy)) {
+            if(approvedBy.contains("%") || approvedBy.contains("_")){
+               cr.add(Restrictions.like("approvedBy", approvedBy));
+           }else{
+               cr.add(Restrictions.eq("approvedBy", approvedBy));
+           }
+        }
+        if(!isNullorEmpty(completedBy)) {
+            if(completedBy.contains("%") || completedBy.contains("_")){
+               cr.add(Restrictions.like("completedBy", completedBy));
+           }else{
+               cr.add(Restrictions.eq("completedBy", completedBy));
+           }
+        }
+        if(dateApproved != null){
+           cr.add(Restrictions.eq("dateApproved", dateApproved));
+        }
+        if(dateCompleted != null){
+           cr.add(Restrictions.eq("dateCompleted", dateCompleted));
         }
         if(requireRevision) {
             cr.add(Restrictions.eq("requireRevision", "T"));
