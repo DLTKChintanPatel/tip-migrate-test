@@ -1,3 +1,4 @@
+// LINT_TAG 74E6426032665C54CB4731A3091AF7C01B79A6D58A316A6EE4CA524E6FDBC8C3
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -13,7 +14,7 @@ import TipAdminUIDrawer from '../../../common/adminUiDrawer/adminUiDrawer';
 import sfeIpCommonCriteriaQuery from './sfeIpCommonCriteriaQuery/sfeIpCommonCriteriaQuery';
 import sfeIpCommonCriteriaList from './sfeIpCommonCriteriaList/sfeIpCommonCriteriaList';
 import sfeIpCommonCriteriaDetail from './sfeIpCommonCriteriaDetail/sfeIpCommonCriteriaDetail';
-import sfeIpCommonCriteriaReviewApproval from './sfeIpCommonCriteriaReviewApproval/sfeIpCommonCriteriaReviewApproval';
+import sfeIpCommonCriteriaReview from './sfeIpCommonCriteriaReview/sfeIpCommonCriteriaReview';
 
 import controller from '../../../ipInspect/ipCommonCriteria/ipCommonCriteriaState.controller';
 import domain from '../../../ipInspect/ipCommonCriteria/ipCommonCriteria.domain';
@@ -39,7 +40,7 @@ let ipCommonCriteria = angular.module( 'sfeipcommoncriteria', [
     sfeIpCommonCriteriaQuery.name,
     sfeIpCommonCriteriaList.name,
     sfeIpCommonCriteriaDetail.name,
-    sfeIpCommonCriteriaReviewApproval.name
+    sfeIpCommonCriteriaReview.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

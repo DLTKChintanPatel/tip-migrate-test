@@ -85,7 +85,7 @@ class Enums {
         this.TC_LOWER_AUDIT_GRID_GENERIC_NAME = 'tcloweraudit';
         this.TC_UPPER_LEVEL_GRID_CONTAINER = 'tcUpperLevelGridContainer';
         this.TC_UPPER_LEVEL_GRID_GENERIC_NAME = 'tcUpperLevel';
-        
+
         //SFE Grids
         this.SFE_LIST_GENERIC_NAME_WO = "shopfloorexecutionlistwo";
         this.SFE_LIST_GENERIC_NAME_TI = "shopfloorexecutionlistti";
@@ -201,7 +201,7 @@ class Enums {
         };
 
         //Operation to Common Relation
-        this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER= "operationToCommonListGridContainer";
+        this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER = "operationToCommonListGridContainer";
         this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";
         this.OPERATION_TO_COMMON_CRITERIA_GRID_CONTAINER = "operationToCommonCriteriaGridContainer";
         this.OPERATION_TO_COMMON_CRITERIA_GENERIC_NAME = "operationToCommonCriteria";
@@ -211,7 +211,9 @@ class Enums {
 
         // specificCriteria
         this.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER = "specificCriteriaListGridContainer";
-        this.SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaList"
+        this.SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaList";
+        this.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "specificCriteriaHistoryListGridContainer";
+        this.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryList";
 
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
@@ -222,7 +224,8 @@ class Enums {
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
-        
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
     }
 }
 

@@ -5,12 +5,14 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain) {
         super('specificCriteriaList', dataService, specificcriteriadomain,specificCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
+        this.$state = $state;
         this.specificcriteriadomain = specificcriteriadomain;
+        this.shopfloorexecutiondomain = shopfloorexecutiondomain;
         this.specificCriteriaListService = specificCriteriaListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -18,6 +20,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
         this.specificCriteriaListGridContainer = this.enums.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER
         this.specificCriteriaListGenericName = this.enums.SPECIFIC_CRITERIA_LIST_GENERIC_NAME
+        this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER
+        this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME
         this.specificCriteriaList = []
         this.gridCanEdit = false;
         this.qyeryButton = false;
@@ -52,8 +56,19 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.changeSelectedRow();
          });
+        if(this.$state.previousState.name == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionsteprelation"){
+            this.domain.deleteDisable = true;
+            this.domain.createNewDisable = true;
+            this.domain.saveDataDisable = true;
+            this.performQueryForWorkInsSpecCrit().then(() =>{
+                this.loadListData()
+            });
+        }
+        else{
+            this.loadListData()
+        }
 
-        this.loadListData()
+        
 
     }
 
@@ -114,6 +129,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     self.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.specificcriteriadomain.setSelectedListRow( self.critRowData );
+                    this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( self.critRowData );
                     self.updateHeaderInfo(self.critRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -182,7 +198,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( e.data );
             this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[this.specificcriteriadomain.currentCritRecordIndex];
             this.changeSelectedRow()
-            this.$state.go( 'app.specificcriteria.specificcriteriadetail' );
+            this.navigateToDetailPage();
 
         };
         gridConfig.onRowRemoving = ( e ) => {
@@ -217,7 +233,49 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             }
         }
     }
+
+
+    // Below Code is related to IP Spec Crit in SFE Work Instruction
+
+    performQueryForWorkInsSpecCrit(){
+        let deferred = this.$q.defer();
+        if(this.shopfloorexecutiondomain.workInstructions.selectedOperationStep){
+            let selectedOperationStep = this.shopfloorexecutiondomain.workInstructions.selectedOperationStep;
+            let params ={
+                operationCode: selectedOperationStep.operationCode,
+                stepOrderSub: selectedOperationStep.stepOrderSub,
+                stepOrder: selectedOperationStep.stepOrder,
+                businessUnit: selectedOperationStep.businessUnit
+            }
+            this.updateHeaderInfo(params);
+            this.dataService.getSpecificCriteriaList(params).then(data =>{
+                if(data.data.message){
+                    this.warningMessage = data.data.message;
+                    angular.element("#specCriteriaListWarningModal").modal("show")
+                    deferred.reject();
+                }
+                else{
+                    this.specificcriteriadomain.clear();
+                    this.specificcriteriadomain.criteriaGridData = data.data.ipCriteriaList;
+                    this.specificcriteriadomain.newQueryExecuted = true
+                    this.specificcriteriadomain.modifiedCritRecord = null;
+                    deferred.resolve();
+                    // this.specificcriteriadomain.clear();
+                    // this.$state.go( 'app.specificcriteria.specificcriterialist' );
+                }
+            })
+        }
+        return deferred.promise;
+    }
     
+    navigateToDetailPage(){
+        if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
+            this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' ); 
+        }
+        else if(this.$state.current.name == "app.specificcriteria.specificcriterialist"){
+            this.$state.go( 'app.specificcriteria.specificcriteriadetail' ); 
+        }
+    }
   
 }
 

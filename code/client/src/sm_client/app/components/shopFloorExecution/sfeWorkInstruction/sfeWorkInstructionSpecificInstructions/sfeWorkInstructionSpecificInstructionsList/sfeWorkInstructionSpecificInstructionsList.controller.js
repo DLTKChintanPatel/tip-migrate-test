@@ -21,6 +21,11 @@ class sfeWorkInstructionSpecificInstructionsListController extends sfeWorkInstru
             this.specificListGridData = this.domain.workInstructions.specificInstructionList;
         }
 
+        var self = this;
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+           self.specificListGridData = [];
+        });
+
     }
 
     
@@ -38,20 +43,27 @@ class sfeWorkInstructionSpecificInstructionsListController extends sfeWorkInstru
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
             }else{
-
+                e.component.selectRowsByIndexes( self.domain.workInstructions.specificInstructionsIndex );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e ); 
-            self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
-            self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex]; 
-            self.domain.workInstructions.specificInstructionsHeader = angular.copy(self.domain.workInstructions.specificInstructions);
+            $log.info( 'onSelectionChanged', e );
+            if(self.recordEdited != true && self.specificListGridData.length > 0){
+                self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
+                self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex]; 
+                self.domain.workInstructions.specificInstructionsHeader = angular.copy(self.domain.workInstructions.specificInstructions);
+                self.getInstructionText();  
+                
+            }
+              
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            self.navToSpecificInstructions();
         };
         return gridConfig;
     }
+
 
     getSpecificListGridColumns(lang){
         let columns = [

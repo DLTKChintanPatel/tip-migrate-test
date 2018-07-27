@@ -5,7 +5,7 @@
       </button>
       <fieldset ng-show="!showDelete" class="uib-dropdown-menu" aria-labelledby="attachment-management">
         <div role="menuitem" class="padLeft" ng-show="!settings.useDmTemplate">
-          <input type="radio" value="insert" ng-model="maintenanceType" id="insert">
+          <input type="radio" value="insert" ng-model="maintenanceType" id="insert" ng-disabled="insertDisable">
           <label class="smallText padLeft" for="insert">{{vari[0].INSERT_FILE }}
           </label>
         </div>
@@ -93,4 +93,7 @@
     </script>
 </div>
 
-<tipdmtemplatefindform lang="vari[0]"></tipdmtemplatefindform>
+<div ng-if="settings.useDmTemplate">
+  <tipdmtemplatefindform lang="vari[0]"></tipdmtemplatefindform>
+</div>
+

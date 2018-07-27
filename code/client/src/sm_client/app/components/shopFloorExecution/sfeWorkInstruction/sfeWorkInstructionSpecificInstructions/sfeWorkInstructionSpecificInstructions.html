@@ -5,29 +5,29 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary"  ng-click="" >{{vm.vari[0].COPY_HEADER}}</button> 
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-click="">
+                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.workInstructions.recordEdited == true"  ng-click="vm.copyHeaderSpecificInstruction()" >{{vm.vari[0].COPY_HEADER}}</button> 
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.workInstructions.recordEdited == true" ng-click="vm.createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true" ng-click="vm.deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true" ng-click="vm.saveSpecificInstruction()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true" ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -36,29 +36,29 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control">
+            <input type="text" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
-            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control">
+            <input type="text" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrder" class="form-control">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
-            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control">
+            <input type="text" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.stepOrderSub" class="form-control">
         </div>
     </div>
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control">
+            <input type="text" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control">
+            <input type="text" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-            <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control">
+            <input type="text" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control">
         </div>
     </div>
 </div>
@@ -82,4 +82,18 @@
         </div>
     </div>
     <ui-view></ui-view>
+</div>
+
+<!-- General warning model -->
+<div class="modal" id="generalWorkSpecInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
 </div>

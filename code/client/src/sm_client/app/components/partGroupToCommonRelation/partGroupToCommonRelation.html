@@ -1,0 +1,62 @@
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-8 col-sm-4">
+            <h4>{{vm.vari[0].PART_GROUP_TO_COMMON_RELATION}}</h4>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <!-- <button class="btn" title="New" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="true" ng-click=""><i class="glyphicon glyphicon-remove noMargin"></i></button>-->
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vm.vari[0].PART_GROUP}}</label>
+                </div>    
+                <div class="col-md-5">
+                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedPartGroupRecord.partGroup" readonly>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-5">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
+                </div>    
+                <div class="col-md-7"><!--ng-model=""-->
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedPartGroupRecord.partGroupDesc" readonly>
+                </div >
+            </div>
+        </div>
+    </div>
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="partGroupList" role="presentation" ui-sref-active="active" style="max-width:12em">
+                <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.partgrouptocommonrelation.partgrouptocommonlist"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].PART_GROUP_LIST}}
+                </a>
+            </li>
+            <li id="commonCriteriaRelation" role="presentation" ui-sref-active="active" style="max-width:15em">
+                <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.partgrouptocommonrelation.partgrouptocommoncriteria"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].COMMON_CRITERIA}}
+                </a>
+            </li>
+            <li id="partGroupToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
+                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.partgrouptocommonrelation.partgrouptocommonquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].QUERY}}
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<ui-view></ui-view>

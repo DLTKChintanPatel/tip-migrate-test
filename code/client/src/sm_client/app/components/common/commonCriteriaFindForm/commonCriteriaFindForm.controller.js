@@ -7,165 +7,160 @@ var moduleType = "";
 var multiSelect = false;
 //Currently supported module types (IP) From web release II
 
-class CommonCriteriaFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class CommonCriteriaFindFormController {
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
         this.name = 'commonCriteriaFindForm';
-        this.dataService = dataService
-        this.commonCriteriaListGridContainer = 'commonCriteriaListGridContainer'
+        this.dataService = dataService;
+        this.commonCriteriaListGridContainer = 'commonCriteriaListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.addedColumns = false;
         this.allowMultipleSelect = false;
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize () {
         this.commonCriteriaListGridConfig = this.getCommonCriteriaListGridConfig();
         this.commonCriteriaListGridData = [];
         this.findForm = {};
-        this.commonCriteriaMRUValues = this.dataService.getMRUList("commonCriteriaMRU");
+        this.commonCriteriaMRUValues = this.dataService.getMRUList( "commonCriteriaMRU" );
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null || field == 0 ) {
             return true;
         }
         return false;
     }
 
-    findCommonCriteria(){
-        angular.element('#commonCriteriaListTab').trigger('click');
+    findCommonCriteria () {
+        angular.element( '#commonCriteriaListTab' ).trigger( 'click' );
         this.updateColumns();
         this.commonCriteriaListGridData = [];
-        if(moduleType == "IP"){
-            if(this.findForm.critCode) {
-                this.dataService.addMRUEntry("commonCriteriaMRU", this.findForm.critCode);
+        if ( moduleType == "IP" ) {
+            if ( this.findForm.critCode ) {
+                this.dataService.addMRUEntry( "commonCriteriaMRU", this.findForm.critCode );
             }
-            let params ={
-                critCode: this.findForm.critCode,
-                critDesc: this.findForm.critDesc,
-                classification: this.findForm.classification,
-                businessUnit: this.userData.businessUnit
-            }
+            let params = {
+                "critCode":       this.findForm.critCode,
+                "critDesc":       this.findForm.critDesc,
+                "classification": this.findForm.classification,
+                "businessUnit":   this.userData.businessUnit
+            };
 
-            this.dataService.findCommonCriteriaIpList(params).then(data =>{
-                if(data.data.message){
+            this.dataService.findCommonCriteriaIpList( params ).then( data =>{
+                if ( data.data.message ) {
                     this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else{
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
                     this.commonCriteriaListGridData = data.data.commonCriteriaList;
                 }
-            });
+            } );
         }
     }
 
-    getCommonCriteriaListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getCommonCriteriaListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['selection']= {
-            allowSelectAll: false,
-            showCheckBoxesMode: 'none'
-        }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e);
+    getCommonCriteriaListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getCommonCriteriaListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.selection = {
+            "allowSelectAll":     false,
+            "showCheckBoxesMode": 'none'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
             if ( multiSelect ) {
                 getGridInstance( this.commonCriteriaListGridContainer ).option( 'selection.mode', 'multiple' );
-            } else{
+            } else {
                 getGridInstance( this.commonCriteriaListGridContainer ).option( 'selection.mode', 'single' );
             }
-            var dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
+            var dataGrid = getGridInstance( this.commonCriteriaListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.commonCriteriaRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.commonCriteriaRowData = e.component.getSelectedRowsData( 0 )[0];
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             this.commonCriteriaRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    updateColumns(){
-        if(moduleType == "IP" && !this.addedColumns){
+    updateColumns () {
+        if ( moduleType == "IP" && !this.addedColumns ) {
             this.addedColumns = true;
-            var dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
-            dataGrid.addColumn(
-                {
-                    alignment: 'center',
-                    dataField: 'classification',
-                    caption: this.vari[0].CLASSIFICATION_CODE,
-                }
-            );
+            var dataGrid = getGridInstance( this.commonCriteriaListGridContainer );
+            dataGrid.addColumn({
+                    "alignment": 'center',
+                    "dataField": 'classification',
+                    "caption":   this.vari[0].CLASSIFICATION_CODE,
+                });
         }
     }
 
-    getCommonCriteriaListGridColumns(lang){
-
+    getCommonCriteriaListGridColumns ( lang ) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: lang.COMMON_CRITERIA,
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.COMMON_CRITERIA,
             },
             {
-                alignment: 'center',
-                dataField: 'critDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-        
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    commonCriteriaGridClickOK(){
-        let dataGrid = getGridInstance(this.commonCriteriaListGridContainer);
+    commonCriteriaGridClickOK () {
+        let dataGrid = getGridInstance( this.commonCriteriaListGridContainer );
         let selectedCriterias = dataGrid.getSelectedRowsData();
-        parentScope.commonCriteriaFindFormGridClickOK(selectedCriterias);
+        parentScope.commonCriteriaFindFormGridClickOK( selectedCriterias );
     }
 
-    commonCriteriaGridClickCancel(){
+    commonCriteriaGridClickCancel () {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.commonCriteriaRowData = {}
+    clearFields () {
+        this.findForm = {};
+        this.commonCriteriaRowData = {};
     }
 }
 
-export function openCommonCriteriaFindForm(pageScope, type, selectionModeMultiple){
-    angular.element('#commonCriteriaQueryTab').trigger('click');
-    if(type == "IP"){
-        angular.element('#ipCriteria').show();
+export function openCommonCriteriaFindForm ( pageScope, type, selectionModeMultiple ) {
+    angular.element( '#commonCriteriaQueryTab' ).trigger( 'click' );
+    if ( type == "IP" ) {
+        angular.element( '#ipCriteria' ).show();
     }
     if ( selectionModeMultiple ) {
         if ( selectionModeMultiple == true ) {
             multiSelect = true;
-        }
-        else {
+        } else {
             multiSelect = false;
         }
     } else {
         multiSelect = false;
     }
-    
+
     parentScope = pageScope;
     moduleType = type;
 }

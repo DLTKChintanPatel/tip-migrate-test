@@ -3,22 +3,22 @@
         <div class="row">
             <div class="col-sm-6">
                 <div class="row">
-                    <div class="col-sm-12 form-group has-feedback">
+                    <div class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" list="workOrderMRUList" ng-model="vm.header.workOrder" />
+                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType == 'routing'" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" />
                             <datalist id="workOrderMRUList">
                                 <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                             </datalist>
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.openWorkOrderFindForm()">
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-disabled="vm.domain.workInstructions.queryType == 'routing'" ng-click="vm.openWorkOrderFindForm()">
                                 <i class="fa fa-ellipsis-v" />
                             </span>
                         </div>
                     </div>
-                    <div class="col-sm-12 form-group has-feedback">
+                    <div class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].ROUTE_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" list="routeCodeMRUList" ng-model="vm.header.routeCode" />
+                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" ng-model="vm.domain.workInstructions.header.routeCode" />
                             <datalist id="routeCodeMRUList">
                                 <option ng-repeat="routeCodeMRUData in vm.routeCodeMRUValues" value="{{routeCodeMRUData}}"></option>
                             </datalist>
@@ -27,10 +27,10 @@
                             </span>
                         </div>
                     </div>
-                    <div class="col-sm-12 form-group has-feedback">
+                    <div class="col-sm-12  has-feedback">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" list="partNumberMRUList" ng-model="vm.header.partNumber" />
+                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" ng-model="vm.domain.workInstructions.header.partNumber" />
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -41,25 +41,25 @@
                     </div>
                 </div>
             </div>
-            <div class="col-sm-4 col-xs-12">
+            <div class="col-sm-4 col-xs-12" style="padding-top: 23px">
                 <div class="row" style="margin-left: 5px;">
-                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.clear()">
+                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.clear(vm.domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-erase "></i>
                     </button>
-                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.refresh()">
+                    <button class="btn btn-default" ng-disabled="false" title="Refresh" ng-click="vm.refresh(vm.domain.workInstructions.queryType)">
                         <i class="glyphicon glyphicon-refresh "></i>
                     </button>
                 </div>
                 <div class="row" style="margin-top: 10px; margin-bottom: 10px;">
                     <div class="col-sm-12">
-                        <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
                         <div>
-                            <input type="text" class="input" ng-model="vm.header.routingNumber" />
+                            <input type="text" class="input" ng-model="vm.domain.workInstructions.header.routingNumber" />
                         </div>
                     </div>
                 </div>
                 <div class="row" style="margin-left: 5px;">
-                    <button class="btn btn-default" ng-disabled="false" title="Clear" ng-click="vm.putSomethingHere()">
+                    <button class="btn btn-default" ng-disabled="false" title="" ng-click="">
                         <i class="glyphicon glyphicon-tasks "></i>
                     </button>
                 </div>
@@ -98,8 +98,8 @@
                     </a>
                 </li>
                 <li id="sfeWorkInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria"
-                        aria-controls="tab_disposition"
+                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritlist"
+                        aria-controls="tab_disposition"                                                                                                         
                         role="tab">
                         {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
                     </a>
@@ -112,7 +112,7 @@
 
 <!-- General warning model -->
 <div class="modal" id="generalWorkInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="white-bk" role="document" style="margin-top: 160px;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}

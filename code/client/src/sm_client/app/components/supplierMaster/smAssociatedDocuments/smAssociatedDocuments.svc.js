@@ -13,7 +13,7 @@ class smAssociatedDocumentsService {
             businessUnit: userData.businessUnit,
             securityGroups: userData.securityGroups
         }
-     //   return this.dataService.getSMList(request).then(result => result.data);
+        //   return this.dataService.getSMList(request).then(result => result.data);
     }
 
     getSmData(data) {
@@ -24,72 +24,80 @@ class smAssociatedDocumentsService {
             businessUnit: userData.businessUnit,
             smsn: data.smsn,
             typeRev: data.typeRev,
-            smType : data.smType
+            smType: data.smType
         }
         return this.dataService.getSmRecord(request).then(result => result.data);
     }
 
-    getListGridColumns(lang){
-         let columns = [
-            {            
+    getDmTypeList(request){
+        return this.dataService.getDmTypeList(request).then(result => result.data);
+    }
+
+    getDmType(request){
+        return this.dataService.getDmType(request).then(result => result.data);
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
                 alignment: 'center',
                 dataField: 'dmsn',
                 caption: lang.DM_NUMBER
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'filename',
                 allowEditing: false,
                 caption: lang.DOCUMENT
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'docTitle',
                 allowEditing: false,
                 caption: lang.TITLE
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'docRev',
                 allowEditing: false,
                 caption: lang.DOC_REVISION
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'dmStatus',
                 allowEditing: false,
                 caption: lang.DM_STATUS
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'dmTypeCode',
                 allowEditing: false,
                 caption: lang.DM_TYPE
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'dmCategory',
                 allowEditing: false,
                 caption: lang.CATEGORY
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'deptNumber',
                 allowEditing: false,
                 caption: lang.DEPARTMENT
             },
-            {            
+            {
                 alignment: 'center',
                 dataField: 'docAuthor',
                 allowEditing: false,
                 caption: lang.AUTHOR
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'owner',
                 allowEditing: false,
                 caption: lang.OWNER
-            }, 
+            },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
@@ -97,12 +105,47 @@ class smAssociatedDocumentsService {
                 allowEditing: false,
                 caption: lang.DATE_REVISED
             }
-            
+
         ];
         return columns;
     }
 
-      static factory(dataService) {
+    getDocumentsSubmittalListGridColumns(lang, $scope, $compile) {
+        let columns = [
+            {
+                alignment: 'center',
+                // cellTemplate: (container, options) => {
+                //     if(options.data.businessUnit) {
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign"></i>`)($scope));
+                //     }
+                // }
+            },
+            {
+                alignment: 'center',
+                dataField: 'docTitle',
+                caption: lang.TITLE
+            },
+            {
+                alignment: 'center',
+                dataField: 'documentIdentifier',
+                caption: lang.IDENTIFIER
+            },
+            {
+                alignment: 'center',
+                dataField: 'documentRevision',
+                caption: lang.DOCUMENT_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'dmReferenceDoc',
+                caption: lang.REFERENCE_DOCUMENT
+            }
+
+        ];
+        return columns;
+    }
+
+    static factory(dataService) {
         return new smAssociatedDocumentsService(dataService);
     }
 }

@@ -1,4 +1,4 @@
-﻿// LINT_TAG 5E83190DA7CE6BF7AD7916134ADAEF8A6427C1D7EFCCD48D512C8D5F74E2204B
+// LINT_TAG EBD5012757EF2C36774BF27F902E8B54486DEEEA5ABB3838A857A54FC3E26808
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1160,8 +1160,24 @@ class DataService {
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
+    saveIpCommonCriteriaRecord ( params ) {
+        return this.doPut( 'ipMaintenance/saveIpCommonCriteria', params );
+    }
+
     getDescriptionListsData () {
         return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
+    }
+
+    getIpCriteriaHistory ( params ) {
+        return this.doPut( 'ipMaintenance/getIpCriteriaHistory', params );
+    }
+
+    deleteIpCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCriteria', params );
+    }
+
+    deleteIpCommonCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCommonCriteria', params );
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -1353,7 +1369,7 @@ class DataService {
     }
 
     findPartGroupList ( params ) {
-        return this.doPut( '/audit/getPartGroupListForPartGroupToCommonCritRel', params );
+        return this.doPut( 'audit/getPartGroupListForPartGroupToCommonCritRel', params );
     }
 
     savePartGroupList ( params ) {
@@ -2608,6 +2624,10 @@ class DataService {
         return this.doPut( 'dm/dmType', params );
     }
 
+    getDmTypeList ( params ) {
+        return this.doPut( 'dm/dmTypeList', params );
+    }
+
     getSnSetup () {
         return this.doPut( 'sf/snSetup' );
     }
@@ -2969,6 +2989,19 @@ class DataService {
     updateCustomDataCaptureActivationStatus ( params ) {
         return this.doPut( 'dataCapture/activate', params );
     }
+
+    getCustomElementsSavedData ( params ) {
+        return this.doPut( 'dataCapture/getSavedData', params );
+    }
+
+    saveCustomElemenetsData ( params ) {
+        return this.doPut( 'dataCapture/saveData', params );
+    }
+
+    getMinStepSn ( params ) {
+        return this.doPut( 'sf/getMinStepSn', params );
+    }
+
     retriveDMDocuments ( params ) {
         return this.doPut( '/dv/dmDocumentList', params );
     }
@@ -3026,15 +3059,16 @@ class DataService {
     }
 
     getWOQueryResult ( params ) {
-        return this.doPut( '/getWOQueryResult', params );
+        return this.doPut( 'getWOQueryResult', params );
     }
 
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
-
+//common relation
+    //operation to common relation
     getOperationToCommonCriteria ( params ) {
-        return this.doPut( '/getOperationToCommonCriteria', params );
+        return this.doPut( 'getOperationToCommonCriteria', params );
     }
 
     getOperationToCommonCriteriaList ( params ) {
@@ -3052,7 +3086,24 @@ class DataService {
     saveMultipleOperationToCommonCriteria ( params ) {
         return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
     }
+    //part group to common relation
+    getPartGroupToCommonCriteriaList( params ){
+        return this.doPut( 'getPartGroupToCommonCriteriaList', params);
+    }
+    getPartGroupToCommonCriteria( params ){
+        return this.doPut( 'getPartGroupToCommonCriteria', params);
+    }
+    saveOrUpdatePartGroupToCommonCriteria( params ){
+        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params);
+    }
+    saveMultiplePartGroupToCommonCriteria ( params ){
+        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params);
+    }
 
+    deletePartGroupToCommonCriteria ( params ){
+        return this.doPut( 'deletePartGroupToCommonCriteria', params);
+    }
+    
     // First Article Inspection
     queryFai ( params ) {
         return this.doPut( 'fai/queryFai', params );
@@ -3124,14 +3175,20 @@ class DataService {
     getWoOpStepRel ( params ) {
         return this.doPut( 'wo/getWoOpStepRel', params );
     }
-	
-	getRoutingStepRelation ( params ) {
+
+    getRoutingStepRelation ( params ) {
         return this.doPut( 'getRoutingStepRelation', params );
     }
 
     getWorkInstructionList ( params ) {
         return this.doPut( 'getWorkInstructionList', params );
-    }    static factory ( $q, $http, restService ) {
+    }
+
+    deletespecificinstructiondata ( params ) {
+        return this.doPut( 'deletespecificinstructiondata', params );
+    }
+
+    static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
     }
