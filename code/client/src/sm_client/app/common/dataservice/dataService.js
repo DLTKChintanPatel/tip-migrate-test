@@ -1,4 +1,5 @@
-﻿// LINT_TAG 5E83190DA7CE6BF7AD7916134ADAEF8A6427C1D7EFCCD48D512C8D5F74E2204B
+// LINT_TAG 5387766ACB4BF5A75A500F6B06415609CCC505792363F544A0264B764786B2A3
+// LINT_TAG D73FFBC47CD980DBB669A382EA014932A8BF0E49E4091DE679D79AE281ECEE13
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -507,8 +508,8 @@ class DataService {
         return this.doPut( 'ip/findFaiRecord', params );
     }
 
-    getAqlSampleList(params){
-        return this.doPut('/getAqlSampleList', params);
+    getAqlSampleList ( params ) {
+        return this.doPut( '/getAqlSampleList', params );
     }
 
     getTcSetup ( qryParms ) {
@@ -1156,20 +1157,28 @@ class DataService {
         return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
     }
 
-    saveIpCriteriaRecord(params){
+    saveIpCriteriaRecord ( params ) {
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
-    getDescriptionListsData(){
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    saveIpCommonCriteriaRecord ( params ) {
+        return this.doPut( 'ipMaintenance/saveIpCommonCriteria', params );
     }
 
-    getIpCriteriaHistory(params){
-        return this.doPut('ipMaintenance/getIpCriteriaHistory', params);
+    getDescriptionListsData () {
+        return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
     }
 
-    deleteIpCriteria(params){
-        return this.doPut('ipMaintenance/deleteIpCriteria', params);
+    getIpCriteriaHistory ( params ) {
+        return this.doPut( 'ipMaintenance/getIpCriteriaHistory', params );
+    }
+
+    deleteIpCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCriteria', params );
+    }
+
+    deleteIpCommonCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCommonCriteria', params );
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -3052,13 +3061,13 @@ class DataService {
     saveOrUpdateOperationToCommonCriteria ( params ) {
         return this.doPut( 'createOrUpdateOperationToCommonCriteria', params );
     }
-    
-    deleteOperationToCommonCriteria( params ){
+
+    deleteOperationToCommonCriteria ( params ) {
         return this.doPut( 'deleteOperationToCommonCriteria', params );
     }
 
-    saveMultipleOperationToCommonCriteria( params ){
-        return this.doPut( 'insertMultipleOperationToCommonCriteria', params);
+    saveMultipleOperationToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
     }
 
     // First Article Inspection
@@ -3132,17 +3141,17 @@ class DataService {
     getWoOpStepRel ( params ) {
         return this.doPut( 'wo/getWoOpStepRel', params );
     }
-	
-    getRoutingStepRelation( params ){
-        return this.doPut('getRoutingStepRelation',params);
+
+    getRoutingStepRelation ( params ) {
+        return this.doPut( 'getRoutingStepRelation', params );
     }
 
-    getWorkInstructionList( params ){
-        return this.doPut('getWorkInstructionList', params );
+    getWorkInstructionList ( params ) {
+        return this.doPut( 'getWorkInstructionList', params );
     }
 
-    deletespecificinstructiondata( params ){
-        return this.doPut('deletespecificinstructiondata', params );
+    deletespecificinstructiondata ( params ) {
+        return this.doPut( 'deletespecificinstructiondata', params );
     }
 
     static factory ( $q, $http, restService ) {
