@@ -237,6 +237,8 @@ class Enums {
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
+        this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
     }
 }
 

@@ -1,3 +1,4 @@
+// LINT_TAG 72A3E83507F72DF8D0ECE2D2F848B8BFED3FF57A3F4C1C552BF663F9606997B9
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -7,9 +8,9 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
         super( 'ipCommonCriteriaList', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
-        
+
         this.scope = $scope;
-        this.location =  $location;
+        this.location = $location;
         this.fromState = $stateParams.fromState;
         this.ipcommoncriteriadomain = ipcommoncriteriadomain;
         this.ipdomain = ipinspectdomain;
@@ -18,9 +19,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
-        
+
         this.ipCommonCriteriaListGridContainer = this.enums.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER;
         this.ipCommonCriteriaListGenericName = this.enums.IP_COMMON_CRITERIA_LIST_GENERIC_NAME;
+        this.specificCriteriaHistoryListGridContainer = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.specificCriteriaHistoryListGenericName = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.ipCommonCriteriaList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
@@ -28,18 +31,18 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.firstLoad = true;
 
         $scope.$on( 'tip:logout', () => {
-            $log.info("ipCommonCriteriaList tip:logout");
-            this.removeOrAddListeners(false);
-            let doLogout = this.cleanup("tip:logout");
-            if ( angular.isUndefined(doLogout) ) {
+            $log.info( "ipCommonCriteriaList tip:logout" );
+            this.removeOrAddListeners( false );
+            let doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
                 doLogout = true;
             }
-            if (doLogout) {
-                this.logout(true);
+            if ( doLogout ) {
+                this.logout( true );
             } else {
                 this.springlogout();
             }
-        });
+        } );
 
         if ( this.vari ) {
             this.ipCommonCriteriaListGridConfig = this.listGetGridConfig();
@@ -50,39 +53,31 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED', (event, arg) => {
-            this.changeSelectedRow();
-        });
+        $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
+            self.changeSelectedRow();
+        } );
 
-        $scope.$on('CRIT_LIST_UPDATED', (event, arg) => {
-            this.loadListData();
-        });
-
-        this.loadListData()
+        this.loadListData();
     }
 
-    loadListData(){
-        this.ipCommonCriteriaList = this.ipcommoncriteriadomain.criteriaGridData? this.ipcommoncriteriadomain.criteriaGridData: [];
+    loadListData () {
+        this.ipCommonCriteriaList = this.ipcommoncriteriadomain.criteriaGridData ? this.ipcommoncriteriadomain.criteriaGridData: [];
         this.pivotGridConfig = updatePivotGridConfig( this.ipCommonCriteriaList );
 
-        // let copiedList = [];
-        // for (let row of this.ipCommonCriteriaList) {
-        //     copiedList.push(row);
-        // }
-        // this.mapSource = new DevExpress.data.DataSource({
-        //     "store": copiedList,
-        //     "paginate": false
-        // });
+        let self_ = this;
+        this.mapSource = new DevExpress.data.DataSource( {
+            "store":    self.ipCommonCriteriaList,
+            "paginate": false
+        } );
 
-        if(this.ipcommoncriteriadomain.newQueryExecuted){
+        if ( this.ipcommoncriteriadomain.newQueryExecuted ) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.ipcommoncriteriadomain.newQueryExecuted = false
+            this.ipcommoncriteriadomain.newQueryExecuted = false;
             this.ipcommoncriteriadomain.currentRecordIndex = 0;
         }
-        
     }
-    
+
     listGetGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
@@ -104,7 +99,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady( e );
 
             if ( this.ipcommoncriteriadomain.criteriaGridData && this.ipcommoncriteriadomain.criteriaGridData.length > 0 /* && this.firstLoad */ ) {
                 this.firstLoad = false;
@@ -119,33 +114,34 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.ipcommoncriteriadomain.setSelectedListRow( this.critRowData );
+                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( self.critRowData );
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
-                this.ipcommoncriteriadomain.setCurrentGridResults(this.ipcommoncriteriadomain.criteriaGridData);
+                this.ipcommoncriteriadomain.setCurrentGridResults( this.ipcommoncriteriadomain.criteriaGridData );
 
-                // this.mapSource.filter( filter ? filter : null );
-                // this.mapSource.sort( sortOptions ? sortOptions : null );
+                this.mapSource.filter( filter ? filter : null );
+                this.mapSource.sort( sortOptions ? sortOptions : null );
 
-                // this.ipcommoncriteriadomain.setCurrentGridResults( this.mapSource.store()._array );
+                this.ipcommoncriteriadomain.setCurrentGridResults( this.mapSource.store()._array );
 
-                // if ( filter || sortOptions ) {
-                //     this.mapSource.load()
-                //         .done( items => {
-                //             $log.info( 'My filtered datasource', items );
-                //             this.ipcommoncriteriadomain.setCurrentGridResults( items );
-                //             //if ( !this.firstLoad ) {
-                //             //    this.ipcommoncriteriadomain.currentRecordIndex = 0;
-                //             //    this.setRecord( ( this.ipcommoncriteriadomain.getCurrentGridResults()[this.ipcommoncriteriadomain.currentRecordIndex] ), this.parentScope );
-                //             //    this.changeSelectedRow();
-                //             // } else {
-                //             //     this.firstLoad = false;
-                //             //}
-                //         } );
-                // // } else {
-                // //     this.firstLoad = false;
-                // }
+                if ( filter || sortOptions ) {
+                    this.mapSource.load()
+                        .done( items => {
+                            $log.info( 'My filtered datasource', items );
+                            this.ipcommoncriteriadomain.setCurrentGridResults( items );
+                            if ( !this.firstLoad ) {
+                                this.ipcommoncriteriadomain.currentRecordIndex = 0;
+                                this.setRecord( ( this.ipcommoncriteriadomain.getCurrentGridResults()[this.ipcommoncriteriadomain.currentRecordIndex] ), this.parentScope );
+                                this.changeSelectedRow();
+                            // } else {
+                            //     this.firstLoad = false;
+                            }
+                        } );
+                // } else {
+                //     this.firstLoad = false;
+                }
 
                 // if ( Object.keys( this.domain.getNcData() ).length == 0 ) {
                 //     this.loadSelectedListRow( this.domain.selectedListRow );
@@ -186,7 +182,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             // }
             this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( e.data );
             this.ipcommoncriteriadomain.selectedListRow = this.ipcommoncriteriadomain.currentGridResults[this.ipcommoncriteriadomain.currentCritRecordIndex];
-            this.changeSelectedRow()
+            this.changeSelectedRow();
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -207,6 +203,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.ipcommoncriteriadomain.currentCritRecordIndex );
+        this.updateHeaderInfo( this.specificcriteriadomain.selectedListRow );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -220,118 +217,118 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         }
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns ( lang ) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'critCode',
-                caption: lang.COMMON_CRITERIA_CODE
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption":   lang.COMMON_CRITERIA_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'classification',
-                caption: lang.CLASSIFICATION_CODE
+                "alignment": 'center',
+                "dataField": 'classification',
+                "caption":   lang.CLASSIFICATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'firstarticle',
-                caption: lang.FIRST_ARTICLE
+                "alignment": 'center',
+                "dataField": 'firstarticle',
+                "caption":   lang.FIRST_ARTICLE
             },
             {
-                alignment: 'center',
-                dataField: 'lotByLot',
-                caption: lang.STANDARD_LOT
+                "alignment": 'center',
+                "dataField": 'lotByLot',
+                "caption":   lang.STANDARD_LOT
             },
             {
-                alignment: 'center',
-                dataField: 'engineering',
-                caption: lang.ENGINEERING
+                "alignment": 'center',
+                "dataField": 'engineering',
+                "caption":   lang.ENGINEERING
             },
             {
-                alignment: 'center',
-                dataField: 'rework',
-                caption: lang.REWORK
+                "alignment": 'center',
+                "dataField": 'rework',
+                "caption":   lang.REWORK
             },
             {
-                alignment: 'center',
-                dataField: 'aql',
-                caption: lang.AQL
+                "alignment": 'center',
+                "dataField": 'aql',
+                "caption":   lang.AQL
             },
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY_OR_PERCENT
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY_OR_PERCENT
             },
             {
-                alignment: 'center',
-                dataField: 'inspectionLevel',
-                caption: lang.INSPECTION_LEVEL
+                "alignment": 'center',
+                "dataField": 'inspectionLevel',
+                "caption":   lang.INSPECTION_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'critRev',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'critRev',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'critDate',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'critDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'measurementReq',
-                caption: lang.MEASUREMENT_REQURED
+                "alignment": 'center',
+                "dataField": 'measurementReq',
+                "caption":   lang.MEASUREMENT_REQURED
             },
             {
-                alignment: 'center',
-                dataField: 'minimumDecimalPrecision',
-                caption: lang.MINIMUM_DECIMAL_PRECISION
+                "alignment": 'center',
+                "dataField": 'minimumDecimalPrecision',
+                "caption":   lang.MINIMUM_DECIMAL_PRECISION
             },
             {
-                alignment: 'center',
-                dataField: 'specMin',
-                caption: lang.MINIMUM
+                "alignment": 'center',
+                "dataField": 'specMin',
+                "caption":   lang.MINIMUM
             },
             {
-                alignment: 'center',
-                dataField: 'specMax',
-                caption: lang.MAXIMUM
+                "alignment": 'center',
+                "dataField": 'specMax',
+                "caption":   lang.MAXIMUM
             },
             {
-                alignment: 'center',
-                dataField: 'target',
-                caption: lang.TARGET
+                "alignment": 'center',
+                "dataField": 'target',
+                "caption":   lang.TARGET
             },
             {
-                alignment: 'center',
-                dataField: 'negativeTolerance',
-                caption: lang.NEGATIVE_TOLERANCE
+                "alignment": 'center',
+                "dataField": 'negativeTolerance',
+                "caption":   lang.NEGATIVE_TOLERANCE
             },
             {
-                alignment: 'center',
-                dataField: 'bileteralTolerance',
-                caption: lang.BILETERAL_TOLERANCE
+                "alignment": 'center',
+                "dataField": 'bileteralTolerance',
+                "caption":   lang.BILETERAL_TOLERANCE
             },
             {
-                alignment: 'center',
-                dataField: 'positiveTolerance',
-                caption: lang.POSITIVE_TOLERANCE
+                "alignment": 'center',
+                "dataField": 'positiveTolerance',
+                "caption":   lang.POSITIVE_TOLERANCE
             },
             //{
             //    alignment: 'center',
@@ -339,71 +336,71 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //    caption: lang.ATTRIBUTE_VARIABLE
             //},
             {
-                alignment: 'center',
-                dataField: 'toleranceType',
-                caption: lang.TOLERANCE_CONTROL
+                "alignment": 'center',
+                "dataField": 'toleranceType',
+                "caption":   lang.TOLERANCE_CONTROL
             },
             {
-                alignment: 'center',
-                dataField: 'measurementType',
-                caption: lang.METHOD
+                "alignment": 'center',
+                "dataField": 'measurementType',
+                "caption":   lang.METHOD
             },
             {
-                alignment: 'center',
-                dataField: 'units2',
-                caption: lang.UNIT_OF_MEASURE
+                "alignment": 'center',
+                "dataField": 'units2',
+                "caption":   lang.UNIT_OF_MEASURE
             },
             {
-                alignment: 'center',
-                dataField: 'gdtPrimary',
-                caption: lang.GDT
+                "alignment": 'center',
+                "dataField": 'gdtPrimary',
+                "caption":   lang.GDT
             },
             {
-                alignment: 'center',
-                dataField: 'gdtDescription',
-                caption: lang.GDT_DESC
+                "alignment": 'center',
+                "dataField": 'gdtDescription',
+                "caption":   lang.GDT_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'spcCritSn',
-                caption: lang.SPC_CRITERIA_SN
+                "alignment": 'center',
+                "dataField": 'spcCritSn',
+                "caption":   lang.SPC_CRITERIA_SN
             },
             {
-                alignment: 'center',
-                dataField: 'defectLocation',
-                caption: lang.DEFECT_LOCATION
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DEFECT_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'referenceLocation',
-                caption: lang.REFERENCE_LOCATION
+                "alignment": 'center',
+                "dataField": 'referenceLocation',
+                "caption":   lang.REFERENCE_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'critStatus',
-                caption: lang.CRITERIA_STATUS
+                "alignment": 'center',
+                "dataField": 'critStatus',
+                "caption":   lang.CRITERIA_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'approvedBy',
-                caption: lang.APPROVED_BY
+                "alignment": 'center',
+                "dataField": 'approvedBy',
+                "caption":   lang.APPROVED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateApproved',
-                dataType: "date",
-                caption: lang.DATE_APPROVED
+                "alignment": 'center',
+                "dataField": 'dateApproved',
+                "dataType":  "date",
+                "caption":   lang.DATE_APPROVED
             },
             {
-                alignment: 'center',
-                dataField: 'completedBy',
-                caption: lang.COMPLETED_BY
+                "alignment": 'center',
+                "dataField": 'completedBy',
+                "caption":   lang.COMPLETED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'dateCompleted',
-                dataType: "date",
-                caption: lang.DATE_COMPLETED
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "dataType":  "date",
+                "caption":   lang.DATE_COMPLETED
             },
             //{
             //    alignment: 'center',
@@ -411,19 +408,19 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //    caption: lang.PRELOAD_DATA_CAPTURE_GRID
             //},
             {
-                alignment: 'center',
-                dataField: 'numberRowsPerPiece',
-                caption: lang.NUMBER_OF_ROWS_PER_PIECE
+                "alignment": 'center',
+                "dataField": 'numberRowsPerPiece',
+                "caption":   lang.NUMBER_OF_ROWS_PER_PIECE
             },
             {
-                alignment: 'center',
-                dataField: 'toolNumbersRequired',
-                caption: lang.REQUIRE_TOOL_NUMBER_ENTRY
+                "alignment": 'center',
+                "dataField": 'toolNumbersRequired',
+                "caption":   lang.REQUIRE_TOOL_NUMBER_ENTRY
             },
             {
-                alignment: 'center',
-                dataField: 'minimumNumberToolsRequired',
-                caption: lang.MINIMUM_NUM_OF_TOOL_REQUIRED
+                "alignment": 'center',
+                "dataField": 'minimumNumberToolsRequired',
+                "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
             //{
             //    alignment: 'center',
@@ -431,24 +428,24 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             //    caption: lang.SHOW_MEASUREMENT_LIMITS
             //},
             {
-                alignment: 'center',
-                dataField: 'requireRevision',
-                caption: lang.REVISION_REQUIRED
+                "alignment": 'center',
+                "dataField": 'requireRevision',
+                "caption":   lang.REVISION_REQUIRED
             },
             {
-                alignment: 'center',
-                dataField: 'isReviewTextRevised',
-                caption: lang.REVISION_APPR_COMMENT_REVISED
+                "alignment": 'center',
+                "dataField": 'isReviewTextRevised',
+                "caption":   lang.REVISION_APPR_COMMENT_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'prvntIfPriorCritIncmp',
-                caption: lang.PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP
+                "alignment": 'center',
+                "dataField": 'prvntIfPriorCritIncmp',
+                "caption":   lang.PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

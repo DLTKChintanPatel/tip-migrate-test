@@ -211,7 +211,7 @@ class WOQueryController extends MasterDataController {
         return {
             "loginId": this.userData.loginId ? this.userData.loginId : null,
             "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
-            "rStatus": this.dataObject.mdActive ? 'A' : 'I',
+            "RStatus": this.dataObject.mdActive ? 'A' : 'I',
             "workOrder": this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
             "workOrderStatus": this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : null,
             "workOrderType": this.dataObject.mdWOType ? this.dataObject.mdWOType : null,

@@ -3,33 +3,33 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.lang.FIND_CORRECTIVE_ACTION}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_CORRECTIVE_ACTION}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findCorrectiveActionQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findCorrectiveActionQuery')">
-                        <a id="correctiveActionQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.QUERY}}
+                        <a id="correctiveActionQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findCorrectiveActionQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findCorrectiveActionQueryResult')">
-                        <a id="correctiveActionListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.LIST}}
+                        <a id="correctiveActionListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
                 <div id="findCorrectiveActionQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()">{{vm.lang.CLEAR }}</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findCorrectiveAction()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findCorrectiveAction()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
                     </br>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.CA_NUMBER}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].CA_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " list="caNumberMRUList" ng-model="vm.findForm.caNumber"/>
@@ -40,7 +40,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.PART_NUMBER}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.findForm.partNumber"><span ng-click="vm.queryPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -51,7 +51,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.RECEIVER_NUMBER}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " list="receiverNumberMRUList" ng-model="vm.findForm.receiverNumber"><span ng-click="vm.queryReceiverNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -62,7 +62,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.WORK_ORDER}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].WORK_ORDER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " list="workOrderMRUList" ng-model="vm.findForm.workOrder"><span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -73,7 +73,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.SUPPLIER}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier"><span ng-click="vm.querySupplier()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -84,7 +84,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.SUMMARY}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].SUMMARY}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.summary" />
@@ -92,7 +92,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.COMMODITY_CODE}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " list="commodityCodeMRUList" ng-model="vm.findForm.commodityCode"><span ng-click="vm.queryCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -103,7 +103,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.FACTORY_CODE}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode"><span ng-click="vm.queryFactoryCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -111,7 +111,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.LOCATION_CODE}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].LOCATION_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode"><span ng-click="vm.queryLocationCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -119,7 +119,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.CUSTOMER}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " list="customerMRUList" ng-model="vm.findForm.customer"><span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -130,7 +130,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.DATE_CREATED}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].DATE_CREATED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="date" class="form-control text-uppercase input-sm " ng-model="vm.findForm.dateCreated" />
@@ -138,7 +138,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.DATE_CLOSED}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].DATE_CLOSED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="date" class="form-control text-uppercase input-sm " ng-model="vm.findForm.dateClosed" />
@@ -146,7 +146,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.DATE_MODIFIED}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].DATE_MODIFIED}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="date" class="form-control text-uppercase input-sm " ng-model="vm.findForm.dateModified" />
@@ -154,7 +154,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.PROJECT}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].PROJECT}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.project"><span ng-click="vm.queryProject()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -162,7 +162,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.PROGRAM_CODE}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].PROGRAM_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode"><span ng-click="vm.queryProgramCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -170,7 +170,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.PART_CRITICALITY_CODE}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.partCriticalityCode"><span ng-click="vm.queryPartCriticalityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -178,7 +178,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="CorrectiveAction">{{vm.lang.PRODUCT_GROUP}}</label>
+                            <label for="CorrectiveAction">{{vm.vari[0].PRODUCT_GROUP}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.productGroup"><span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span></input>
@@ -188,11 +188,11 @@
                 <div id="findCorrectiveActionQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.correctiveActionGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}">
-                                <div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div>
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.correctiveActionGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                                <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div>
                             </button>
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.correctiveActionGridClickOK()" ng-attr-title="{{vm.lang.OK }}">
-                                <div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div>
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.correctiveActionGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}">
+                                <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
                             </button>
                         </div>
                     </div>
@@ -215,32 +215,32 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.lang.OK }}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tippartnumberfindform lang='vm.lang' pagescope='vm'></tippartnumberfindform>
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
 
-<tipreceiverfindform lang='vm.lang' pagescope='vm'></tipreceiverfindform>
+<tipreceiverfindform lang='vm.vari[0]' pagescope='vm'></tipreceiverfindform>
 
-<tipworkorderfindform lang='vm.lang' pagescope='vm'></tipworkorderfindform>
+<tipworkorderfindform lang='vm.vari[0]' pagescope='vm'></tipworkorderfindform>
 
-<tipsupplierfindform lang='vm.lang' pagescope='vm'></tipsupplierfindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
 
-<tipcommodityfindform lang='vm.lang' pagescope='vm'></tipcommodityfindform>
+<tipcommodityfindform lang='vm.vari[0]' pagescope='vm'></tipcommodityfindform>
 
-<tipfactoryfindform lang='vm.lang' pagescope='vm'></tipfactoryfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
 
-<tiplocationfindform lang='vm.lang' pagescope='vm'></tiplocationfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
 
-<tipcustomerfindform lang='vm.lang' pagescope='vm'></tipcustomerfindform>
+<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
 
-<tipprojectfindform lang='vm.lang' pagescope='vm'></tipprojectfindform>
+<tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
 
-<tipprogramfindform lang='vm.lang' pagescope='vm'></tipprogramfindform>
+<tipprogramfindform lang='vm.vari[0]' pagescope='vm'></tipprogramfindform>
 
-<tippartcriticalityfindform lang='vm.lang' pagescope='vm'></tippartcriticalityfindform>
+<tippartcriticalityfindform lang='vm.vari[0]' pagescope='vm'></tippartcriticalityfindform>
 
-<tipproductgroupfindform lang='vm.lang' pagescope='vm'></tipproductgroupfindform>
+<tipproductgroupfindform lang='vm.vari[0]' pagescope='vm'></tipproductgroupfindform>

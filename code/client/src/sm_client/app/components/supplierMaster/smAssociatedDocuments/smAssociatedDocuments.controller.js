@@ -3,17 +3,18 @@ import $log from 'hlog';
 import 'angular-ui';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, gridGetRowIndexByKey, gridDeleteRow, getGridInstance, getToolBarConfig, initGridStateStoring, gridRefresh } from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, restService) {
-        super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
+    constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService ) {
+        super( 'smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location );
 
         this.location = $location;
+        this.$compile = $compile;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
@@ -32,13 +33,17 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smDomainData = {};
         this.smRecord = {};
         this.smDocumentsSubmittal = {};
-        var thisScope = $scope;
-        if (!this.domain.accessMap.tsAssocDox7) {
+        this.Scope = $scope;
+        this.inputElem = null;
+        this.fileRef = [];
+        this.disableSubmitBtn = true;
+        this.attachedDocuments = [];
+        if ( !this.domain.accessMap.tsAssocDox7 ) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { data: this.warningMessage });
-        } else if (this.domain.accessMap.tsAssocDox7 == "E") {
+            this.$state.go( 'error', { "data": this.warningMessage } );
+        } else if ( this.domain.accessMap.tsAssocDox7 == "E" ) {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
@@ -46,155 +51,149 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
         this.gridCanEdit = !this.isSmAssocViewOnly;
 
-        $scope.$on('UPDATE_LANG', function (event, arg) {
+        $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
             this.vari = this.dataService.returnLanguage();
-        });
+        } );
 
         let self = this;
-        $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
+        $scope.$on( 'SITE_CODE_CHANGED', function ( event, arg ) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
-                self.domain.setSupplierReadOnly(true);
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A' ) {
+                self.domain.setSupplierReadOnly( true );
                 self.setScreenViewOnly();
-                if (self.domain.rwChange) {
-                    self.$state.go(self.stateName, {}, { reload: self.stateName });
+                if ( self.domain.rwChange ) {
+                    self.$state.go( self.stateName, {}, { "reload": self.stateName } );
                 }
             } else {
-                self.domain.setSupplierReadOnly(false);
+                self.domain.setSupplierReadOnly( false );
                 self.isSmAssocViewOnly = !self.userCanEdit;
-                if (self.isSmAssocViewOnly) {
+                if ( self.isSmAssocViewOnly ) {
                     self.setScreenViewOnly();
                 } else {
                     self.gridCanEdit = true;
                 }
-                if (self.domain.rwChange) {
-                    self.$state.go(self.stateName, {}, { reload: self.stateName });
+                if ( self.domain.rwChange ) {
+                    self.$state.go( self.stateName, {}, { "reload": self.stateName } );
                 }
             }
             self.loadSMAssociatedDocumentsGrid();
-        });
+        } );
 
-        $scope.$on('SUPPLIER_CHANGED', function (event, arg) {
+        $scope.$on( 'SUPPLIER_CHANGED', function ( event, arg ) {
             //self variable is a workaround to access scope variable in events
-            if (self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
-                self.domain.setSupplierReadOnly(true);
+            if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A' ) {
+                self.domain.setSupplierReadOnly( true );
                 self.setScreenViewOnly();
-                if (self.domain.rwChange) {
-                    self.$state.go(self.stateName, {}, { reload: self.stateName });
+                if ( self.domain.rwChange ) {
+                    self.$state.go( self.stateName, {}, { "reload": self.stateName } );
                 }
             } else {
-                self.domain.setSupplierReadOnly(false);
+                self.domain.setSupplierReadOnly( false );
                 self.isSmAssocViewOnly = !self.userCanEdit;
-                if (self.isSmAssocViewOnly) {
+                if ( self.isSmAssocViewOnly ) {
                     self.setScreenViewOnly();
                 } else {
                     self.gridCanEdit = true;
                 }
-                if (self.domain.rwChange) {
-                    self.$state.go(self.stateName, {}, { reload: self.stateName });
+                if ( self.domain.rwChange ) {
+                    self.$state.go( self.stateName, {}, { "reload": self.stateName } );
                 }
             }
             self.loadSMAssociatedDocumentsGrid();
-        });
-
-
+        } );
 
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
         this.loadSMAssociatedDocumentsGrid();
-        this.gridCanEdit = this.userData.allowDenyMap['DMTypesCreate'].includes('DM'); //.contains('DM')?true:false;  
+        this.gridCanEdit = this.userData.allowDenyMap.DMTypesCreate.includes( 'DM' ); //.contains('DM')?true:false;
         this.applyMenuItemAccess();
     }
 
-    getListGridConfig() {
+    getListGridConfig () {
         let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smAssociatedDocumentsService.getListGridColumns(this.vari[0]);
-        gridConfig['selection'] = { mode: 'single' };
-        gridConfig['editing'] = { mode: 'row', editEnabled: false };
-        gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns( this.vari[0] );
+        gridConfig.selection = { "mode": 'single' };
+        gridConfig.editing = { "mode": 'row', "editEnabled": false };
+        gridConfig.bindingOptions = {
+            "dataSource":          'vm.results',
             'editing.allowAdding': 'vm.gridcanedit'
-        }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady(e);
-            var dataGrid = getGridInstance(this.smAssociatedDocumentsGridContainer);
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.smAssociatedDocumentsGridContainer );
             this.gridInstance = e.component;
-            e.component.selectRowsByIndexes(0);
+            e.component.selectRowsByIndexes( 0 );
             var keys = this.gridInstance.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.smRowData = e.component.getSelectedRowsData(0)[0];
-                if (this.smRowData) {
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.smRowData = e.component.getSelectedRowsData( 0 )[0];
+                if ( this.smRowData ) {
                     let rowData = this.smRowData;
-                    super.setHeaderInfo(rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber);
+                    super.setHeaderInfo( rowData.revision, rowData.smStatus, rowData.whoModified, rowData.dateModified, rowData.smWhoResp, rowData.businessUnit, rowData.smnumber );
                 }
             }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
             /*   if (e.selectedRowsData.length) {
                   this.currentIndex = this.smAssociatedDocumentsGridData.indexOf(e.selectedRowsData[0]);
               } */
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
 
             var dmsn = e.data.dmsn;
-            if (dmsn === undefined) {
+            if ( dmsn === undefined ) {
                 e.cancel = true;
                 return;
             }
 
-            self.domain.setDomainData(e.data);
+            self.domain.setDomainData( e.data );
             let dmDocumentDownloadRequestDTO = {
-                dmsn: e.data.dmsn,
-                docRev: e.data.docRev,
-                fileName: e.data.filename,
-                businessUnit: this.userData.businessUnit
+                "dmsn":         e.data.dmsn,
+                "docRev":       e.data.docRev,
+                "fileName":     e.data.filename,
+                "businessUnit": this.userData.businessUnit
             };
-            this.showDocument(dmDocumentDownloadRequestDTO);
+            this.showDocument( dmDocumentDownloadRequestDTO );
+        };
 
-        }
-
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
+        gridConfig.onRowRemoving = ( e ) => {
+            $log.info( 'onRowRemoving', e );
             this.rowToDelete = e.data;
             let dmDocumentSaveRequestDTO = {
-                businessUnit: this.userData.businessUnit,
-                dmsn: this.rowToDelete.dmsn,
-                siteCode: this.domain.currentSiteCode,
-                supplier: this.domain.currentSupplierNumber
-            }
+                "businessUnit": this.userData.businessUnit,
+                "dmsn":         this.rowToDelete.dmsn,
+                "siteCode":     this.domain.currentSiteCode,
+                "supplier":     this.domain.currentSupplierNumber
+            };
 
-
-            this.dataService.deleteGDmVendorRel(dmDocumentSaveRequestDTO)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message) {
-                        this.$state.go('error', { data: data.message });
+            this.dataService.deleteGDmVendorRel( dmDocumentSaveRequestDTO )
+                .then( data => {
+                    $log.info( 'Received: ', data );
+                    if ( data.message ) {
+                        this.$state.go( 'error', { "data": data.message } );
                     }
-                    $log.info('row deleted');
-                });
-
-        }
-        gridConfig['onInitNewRow'] = (e) => {
-
+                    $log.info( 'row deleted' );
+                } );
+        };
+        gridConfig.onInitNewRow = ( e ) => {
             let newRow = {};
-            $log.info('onInitNewRow', e);
+            $log.info( 'onInitNewRow', e );
             e.data.businessUnit = this.userData.businessUnit;
-            e.component.columnOption("businessUnit", "allowEditing", false);
+            e.component.columnOption( "businessUnit", "allowEditing", false );
             e.data.docAuthor = this.userData.loginId;
-            e.component.columnOption("docAuthor", "allowEditing", false);
+            e.component.columnOption( "docAuthor", "allowEditing", false );
             e.data.owner = this.userData.loginId;
-            e.component.columnOption("owner", "allowEditing", false);
+            e.component.columnOption( "owner", "allowEditing", false );
             e.data.dateModified = new Date();
-            e.component.columnOption("dateModified", "allowEditing", false);
+            e.component.columnOption( "dateModified", "allowEditing", false );
             e.data.dmStatus = 'REL';
-            e.component.columnOption("dmStatus", "allowEditing", false);
+            e.component.columnOption( "dmStatus", "allowEditing", false );
             e.data.dmTypeCode = 'DM';
-            e.component.columnOption("dmTypeCode", "allowEditing", false);
+            e.component.columnOption( "dmTypeCode", "allowEditing", false );
 
             e.data.dmsn = undefined;
             this.newRow = e.data;
@@ -204,406 +203,389 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             this.newRow.isSmUpdating = 'F';
             this.newRow.srAssociatedDocumentsStatusPk = null;
 
-            this.newRow.dateModified = this.newRow.dateModified ? this.dateToFrmtDate(this.newRow.dateModified) : null;
+            this.newRow.dateModified = this.newRow.dateModified ? this.dateToFrmtDate( this.newRow.dateModified ) : null;
             this.gridInstance.saveEditData();
 
             // this.setupAttachBars(this.resultAttachSettings);
+        };
 
-        }
-
-        gridConfig['onRowInserting'] = (e) => {
-            $log.info('onRowInserting', e);
+        gridConfig.onRowInserting = ( e ) => {
+            $log.info( 'onRowInserting', e );
 
             var dmsn = e.data.dmsn;
-            if (dmsn === undefined) {
+            if ( dmsn === undefined ) {
                 this.warningMessage = "Invalid DMSN";
-                angular.element('#warningMess').modal('show');
+                angular.element( '#warningMess' ).modal( 'show' );
                 e.cancel = true;
             } else {
-                this.validateDmsn(dmsn);
+                this.validateDmsn( dmsn );
             }
-        }
-        gridConfig['onRowInserted'] = (e) => {
-            $log.info('onRowInserted', e);
+        };
+        gridConfig.onRowInserted = ( e ) => {
+            $log.info( 'onRowInserted', e );
             this.loadSMAssociatedDocumentsGrid();
-        }
+        };
 
-        gridConfig['rowUpdating'] = (e) => {
-            $.each(e, function (index, col) {
-                if (col.dataField === 'hostOrganization') {
+        gridConfig.rowUpdating = ( e ) => {
+            $.each( e, function ( index, col ) {
+                if ( col.dataField === 'hostOrganization' ) {
                     col.lookup = {
-                        dataSource: this.hostOrganizationList,
-                        valueExpr: 'pfCode',
-                        displayExpr: 'pfCode'
-                    }
+                        "dataSource":  this.hostOrganizationList,
+                        "valueExpr":   'pfCode',
+                        "displayExpr": 'pfCode'
+                    };
                 }
-            }
-            )
-        }
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0]);
+            } );
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0] );
         return gridConfig;
     }
 
-    loadSMAssociatedDocumentsGrid() {
+    loadSMAssociatedDocumentsGrid () {
         let associatedDocumentsRequestDTO = {
-            businessUnit: this.domain.supplierBusinessUnit,
-            supplierNumber: this.domain.currentSupplierNumber,
-            siteCode: this.domain.currentSiteCode
+            "businessUnit":   this.domain.supplierBusinessUnit,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode":       this.domain.currentSiteCode
         };
-        this.smAssociatedDocumentsGridData = this.dataService.getDmDocumentList(associatedDocumentsRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { data: data.message });
+        this.smAssociatedDocumentsGridData = this.dataService.getDmDocumentList( associatedDocumentsRequestDTO )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.smAssociatedDocumentsGridData = data.data.resultList;
                 }
-            });
-
+            } );
     }
 
-    validateDmsn(dmsn) {
-
-        if (dmsn === undefined) {
+    validateDmsn ( dmsn ) {
+        if ( dmsn === undefined ) {
             this.warningMessage = "Invalid DMSN";
-            angular.element('#warningMess').modal('show');
+            angular.element( '#warningMess' ).modal( 'show' );
             this.loadSMAssociatedDocumentsGrid();
             return;
         }
 
         let associatedDocumentsRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            dmsn: dmsn
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         dmsn
         };
-        this.document = this.dataService.getDmDocument(associatedDocumentsRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.data.message) {
-                    this.$state.go('error', { data: data.message });
+        this.document = this.dataService.getDmDocument( associatedDocumentsRequestDTO )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    $log.info("validated dmsn:" + dmsn + ' -- ' + data.data);
-                    if (!data.data.success) {
+                    $log.info( "validated dmsn:" + dmsn + ' -- ' + data.data );
+                    if ( !data.data.success ) {
                         this.warningMessage = "Invalid DMSN";
-                        angular.element('#warningMess').modal('show');
+                        angular.element( '#warningMess' ).modal( 'show' );
                     } else {
-                        this.addVendorRel(dmsn);
+                        this.addVendorRel( dmsn );
                     }
                     this.loadSMAssociatedDocumentsGrid();
                 }
-            });
+            } );
     }
 
-    addVendorRel(dmsn) {
+    addVendorRel ( dmsn ) {
         let associatedDocumentsRequestDTO = {
-            businessUnit: this.userData.businessUnit,
-            dmsn: dmsn,
-            siteCode: this.domain.currentSiteCode,
-            supplier: this.domain.currentSupplierNumber,
-            whoModified: this.document.whoModified,
-            dateModified: this.document.dateModified
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         dmsn,
+            "siteCode":     this.domain.currentSiteCode,
+            "supplier":     this.domain.currentSupplierNumber,
+            "whoModified":  this.document.whoModified,
+            "dateModified": this.document.dateModified
         };
-        this.vendorRel = this.dataService.addGDmVendorRel(associatedDocumentsRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.data.message) {
-                    this.$state.go('error', { data: data.message });
+        this.vendorRel = this.dataService.addGDmVendorRel( associatedDocumentsRequestDTO )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    $log.info("created associated document for dmsn:" + dmsn);
+                    $log.info( "created associated document for dmsn:" + dmsn );
                 }
                 this.loadSMAssociatedDocumentsGrid();
-            });
+            } );
     }
-    clickDelete() {
-        $log.info('clickDelete');
+    clickDelete () {
+        $log.info( 'clickDelete' );
         let rowKeys = this.gridInstance.getSelectedRowKeys();
 
         let self = this;
-        angular.forEach(rowKeys, (row, key) => {
-            let rIndex = gridGetRowIndexByKey(self.smAssociatedDocumentsGridContainer, row);
-            gridDeleteRow(self.smAssociatedDocumentsGridContainer, rIndex);
-        });
-
+        angular.forEach( rowKeys, ( row, key ) => {
+            let rIndex = gridGetRowIndexByKey( self.smAssociatedDocumentsGridContainer, row );
+            gridDeleteRow( self.smAssociatedDocumentsGridContainer, rIndex );
+        } );
     }
 
-    clickAdd() {
-        $log.info('clickAdd');
+    clickAdd () {
+        $log.info( 'clickAdd' );
         //this.setupAttachBars(this.resultAttachSettings);
         //this.shadowGrid = this.smAssociatedDocumentsGridData;
-        this.gridInstance.addRow(this.smAssociatedDocumentsGridContainer);
+        this.gridInstance.addRow( this.smAssociatedDocumentsGridContainer );
     }
 
-    setDomainData(result) {
+    setDomainData ( result ) {
         this.smRecords = result;
     }
 
-    getDomainData() {
+    getDomainData () {
         return this.smRecords;
     }
 
-    rowValidation() {
-
-        if (!this.newRow.commRefNum) {
+    rowValidation () {
+        if ( !this.newRow.commRefNum ) {
             this.warningMessage = this.vari[0].ENTER_COMM_CODE;
-            angular.element('#warningMess').modal('show');
+            angular.element( '#warningMess' ).modal( 'show' );
         }
 
-        if (!this.newRow.supplierStatus) {
+        if ( !this.newRow.supplierStatus ) {
             this.warningMessage = this.vari[0].ENTER_SUUPLIER_STATUS;
-            angular.element('#warningMess').modal('show');
+            angular.element( '#warningMess' ).modal( 'show' );
         }
         return true;
     }
 
-
-    checkPrerequisites() {
-        if (angular.isObject(this.domain.currentSiteCode)) {
-            this.$state.go('error', { data: "SITE_CODE not set" });
-            angular.element('#warnMess').modal('show');
+    checkPrerequisites () {
+        if ( angular.isObject( this.domain.currentSiteCode ) ) {
+            this.$state.go( 'error', { "data": "SITE_CODE not set" } );
+            angular.element( '#warnMess' ).modal( 'show' );
         }
-        if (angular.isObject(this.domain.currentSupplierNumber)) {
-            this.$state.go('error', { data: "SUPPLIER not set" });
-            angular.element('#warnMess').modal('show');
+        if ( angular.isObject( this.domain.currentSupplierNumber ) ) {
+            this.$state.go( 'error', { "data": "SUPPLIER not set" } );
+            angular.element( '#warnMess' ).modal( 'show' );
         }
     }
 
-    clickHideWarning() {
-        angular.element('#warningMess').modal('hide');
+    clickHideWarning () {
+        angular.element( '#warningMess' ).modal( 'hide' );
     }
 
-    getDefaultModalSettings() {
-
+    getDefaultModalSettings () {
         return {
-            modalHeader: "Warning:",
-            modalMessage: "",
-            canShowCancel: false,
-            modalOkText: "Ok",
-            modalCancelText: "Cancel"
+            "modalHeader":     "Warning:",
+            "modalMessage":    "",
+            "canShowCancel":   false,
+            "modalOkText":     "Ok",
+            "modalCancelText": "Cancel"
         };
     }
 
-    showDocument(data) {
-        this.downloadFile(data);
+    showDocument ( data ) {
+        this.downloadFile( data );
     }
 
-    downloadFile(data) {
-
+    downloadFile ( data ) {
         this.API_BASE_URL = this.restService.getUrl();
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        var form = document.createElement("form");
+        var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        var hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "dmsn");
-        hiddenField.setAttribute("value", data.dmsn);
-        form.appendChild(hiddenField);
+        var hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "dmsn" );
+        hiddenField.setAttribute( "value", data.dmsn );
+        form.appendChild( hiddenField );
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "docRev");
-        hiddenField.setAttribute("value", data.docRev);
-        form.appendChild(hiddenField);
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "docRev" );
+        hiddenField.setAttribute( "value", data.docRev );
+        form.appendChild( hiddenField );
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "fileName");
-        hiddenField.setAttribute("value", data.fileName);
-        form.appendChild(hiddenField);
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "fileName" );
+        hiddenField.setAttribute( "value", data.fileName );
+        form.appendChild( hiddenField );
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "businessUnit");
-        hiddenField.setAttribute("value", data.businessUnit);
-        form.appendChild(hiddenField);
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "businessUnit" );
+        hiddenField.setAttribute( "value", data.businessUnit );
+        form.appendChild( hiddenField );
 
-        hiddenField = document.createElement("input");
-        hiddenField.setAttribute("type", "hidden");
-        hiddenField.setAttribute("name", "_csrf");
-        hiddenField.setAttribute("value", this.xsrf);
-        form.appendChild(hiddenField);
+        hiddenField = document.createElement( "input" );
+        hiddenField.setAttribute( "type", "hidden" );
+        hiddenField.setAttribute( "name", "_csrf" );
+        hiddenField.setAttribute( "value", this.xsrf );
+        form.appendChild( hiddenField );
 
-        document.body.appendChild(form);
+        document.body.appendChild( form );
         form.submit();
-        document.body.removeChild(form);
+        document.body.removeChild( form );
         return form.data;
-    };
-
+    }
 
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
-    bindDataToScreen() {
+    bindDataToScreen () {
         //this.loadUILayout();
     }
 
-    assingViewDataSources(quantityView) {
-        this.assignUILayoutDataSources(quantityView);
+    assingViewDataSources ( quantityView ) {
+        this.assignUILayoutDataSources( quantityView );
     }
 
-    loadUILayout() {
+    loadUILayout () {
         let params = {
-            loginId: this.userData.loginId,
-            screenName: 'smSurveyResults',
-            businessUnit: this.userData.businessUnit
-        }
-        super.loadUILayout(params).then(result => {
-            if (result && angular.isString(result.layoutObject)) {
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    if (uiLayoutObj.quantityView) {
+            "loginId":      this.userData.loginId,
+            "screenName":   'smSurveyResults',
+            "businessUnit": this.userData.businessUnit
+        };
+        super.loadUILayout( params ).then( result => {
+            if ( result && angular.isString( result.layoutObject ) ) {
+                let uiLayoutObj = angular.fromJson( result.layoutObject );
+                if ( uiLayoutObj ) {
+                    $log.info( "Loading custom layout from server" );
+                    if ( uiLayoutObj.quantityView ) {
                         this.quantityView = uiLayoutObj.quantityView;
                     }
                 } else {
-                    //this.defaultUiFields();                
+                    //this.defaultUiFields();
                 }
-            }
-            else {
+            } else {
                 //this.defaultUiFields();
                 //$log.info("using default UI Layout for screen:"+params.screenName+" type:"+smType);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                if ( result && result.message ) {
+                    $log.warn( "Error from server on uiLoad: ", result.message );
                 }
             }
             //this.assingViewDataSources(this.quantityView);
             //let combinedArrayOfAllSection = [this.quantityView];
             //this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        });
+        } );
     }
 
-
-    defaultUiFields() {
+    defaultUiFields () {
         this.quantityView = [
             {
-                id: "comments",
-                elementType: "documentbar",
-                displayLabelID: "DOCUMENT",
-                isVisible: true,
-                isReadOnly: false,
-                isRequired: false,
-                drawRedBorder: false,
-                dataSourceName: "smRecord",
-                bindValue: "comments",
-                width: "col-xs-12 col-sm-12 col-md-12",
-                attachmentSettingsName: "commentsAttachSettings",
-                attachmentSaveEventName: "saveCommentsAttachments",
-                ngChangeEventName: "updateCommentsText"
+                "id":                      "comments",
+                "elementType":             "documentbar",
+                "displayLabelID":          "DOCUMENT",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "smRecord",
+                "bindValue":               "comments",
+                "width":                   "col-xs-12 col-sm-12 col-md-12",
+                "attachmentSettingsName":  "commentsAttachSettings",
+                "attachmentSaveEventName": "saveCommentsAttachments",
+                "ngChangeEventName":       "updateCommentsText"
             }
 
         ];
     }
 
-    initAttachmentBars() {
+    initAttachmentBars () {
         this.commentsAttachSettings = {
-            isViewOnly: false,
-            moduleType: "SR",
-            canInsertAttachment: true,
-            maxAttachmentSize: 50000000,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: this.smRecord.attachmentGrp,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "SR",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   50000000,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       this.smRecord.attachmentGrp,
+            "viewingDoc":          false
         };
         this.standardTextAttachSettings = {
-            isViewOnly: true,
-            moduleType: "SR",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          true,
+            "moduleType":          "SR",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         //this.setupAttachBars(this.commentsAttachSettings);
         //this.setupAttachBars(this.standardTextAttachSettings);
     }
 
-    applyMenuItemAccess() {
+    applyMenuItemAccess () {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         /*If user is restrictSupplier, they have no permission to edit docs regardless of menu security*/
 
-        if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
+        if ( this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
             this.setScreenViewOnly();
         }
     }
 
     /**Set screen in view only mode */
-    setScreenViewOnly() {
+    setScreenViewOnly () {
         this.isSmAssocViewOnly = true;
         this.gridCanEdit = false;
     }
 
-    saveCommentsAttachments(attachmentGrp) {
+    saveCommentsAttachments ( attachmentGrp ) {
         this.smRecord.attachmentGrp = attachmentGrp;
         this.smRecord.isAttachmentRevised = 'T';
     }
 
-    updateCommentsText() {
-        console.log("updateCommentsText");
+    updateCommentsText () {
+        console.log( "updateCommentsText" );
         this.smRecord.isCommentsRevised = "T";
-
     }
 
-    initSubmitDocument() {
+    initSubmitDocument () {
         let params = {
             "businessUnit": this.userData.businessUnit
-        }
+        };
 
-        this.smAssociatedDocumentsService.getDmTypeList(params)
-            .then(data => {
-                $log.info('dmTypeList: ', data);
-                if (data.message) {
+        this.smAssociatedDocumentsService.getDmTypeList( params )
+            .then( data => {
+                $log.info( 'dmTypeList: ', data );
+                if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element('#warningMess').modal('show');
-                }
-                else {
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
                     this.smDocumentsSubmittal.dmTypeList = data.dmTypeList;
-                    angular.element('#submitDocument').modal('show');
+                    angular.element( '#submitDocument' ).modal( 'show' );
                     this.initViewOnlyDocSubmittal = true;
                 }
-            });
+            } );
     }
 
-    getDmType() {
-        if (this.smDocumentsSubmittal.selectedDmType && (this.smDocumentsSubmittal.lastDmType != this.smDocumentsSubmittal.selectedDmType)) {
+    getDmType () {
+        if ( this.smDocumentsSubmittal.selectedDmType && ( this.smDocumentsSubmittal.lastDmType != this.smDocumentsSubmittal.selectedDmType ) ) {
             this.smDocumentsSubmittal.lastDmType = this.smDocumentsSubmittal.selectedDmType;
             this.clearDocumentSubmitData();
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "dmType": this.smDocumentsSubmittal.selectedDmType.dmTypeCode
-            }
+                "dmType":       this.smDocumentsSubmittal.selectedDmType.dmTypeCode
+            };
 
-            this.smAssociatedDocumentsService.getDmType(params)
-                .then(data => {
-                    $log.info('dmTypeList: ', data);
-                    if (data.message) {
+            this.smAssociatedDocumentsService.getDmType( params )
+                .then( data => {
+                    $log.info( 'dmTypeList: ', data );
+                    if ( data.message ) {
                         this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
-                    }
-                    else {
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    } else {
                         this.initViewOnlyDocSubmittal = false;
-                        if(data.dmType.autoLinkDoc == 'R'){
+                        if ( data.dmType.autoLinkDoc == 'R' ) {
                             this.enableReceiverNumFindForm = true;
                             this.enablePoNumberFindForm = false;
-                        }else if(data.dmType.autoLinkDoc == 'P'){
+                        } else if ( data.dmType.autoLinkDoc == 'P' ) {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = true;
-                        }else{
+                        } else {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = false;
                         }
                         this.smDocumentsSubmittal.dmTypeDesc = data.dmType.typeDesc;
                     }
-                });
+                } );
         }
-
     }
 
-    
     openReceiverFindForm () {
         angular.element( '#receiverQuery' ).modal( 'show' );
         openReceiverFindForm( this );
@@ -626,56 +608,155 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smDocumentsSubmittal.poReleaseNum = selectedRow[0].releaseNum;
     }
 
-    getDocumentsSubmittalListGridConfig() {
+    getDocumentsSubmittalListGridConfig () {
         let self = this;
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0]);
-        gridConfig['selection'] = { mode: 'single' };
-        gridConfig['editing'] = { mode: 'row', editEnabled: false };
-        gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
-            'editing.allowAdding': 'vm.gridcanedit'
-        }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
-            superOnContentReady(e);
-            var dataGrid = getGridInstance(this.smDocumentsSubmittalGridContainer);
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns( this.vari[0], this.Scope, this.$compile );
+        gridConfig.selection = { "mode": 'single' };
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            'editing.allowUpdating': 'vm.gridcanedit',
+        };
+        gridConfig.paging = {
+            "pageSize": 10
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
             this.gridInstance = e.component;
-            e.component.selectRowsByIndexes(0);
+            e.component.selectRowsByIndexes( 0 );
             var keys = this.gridInstance.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
             }
-        }
-        gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
 
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-
-        }
-
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.gridConfigList, this.vari[0]);
+        // gridConfig['stateStoring'] = initGridStateStoring(this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName);
+        // gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;
     }
 
-    cancelDocumentSubmit(){
+    cancelDocumentSubmit () {
         this.clearDocumentSubmitData();
-        angular.element('#submitDocument').modal('hide');
+        angular.element( '#submitDocument' ).modal( 'hide' );
     }
 
-    clearDocumentSubmitData(){
+    clearDocumentSubmitData () {
         this.smDocumentsSubmittal.receiverNum = "";
         this.smDocumentsSubmittal.poNumber = "";
         this.smDocumentsSubmittal.poLineNum = "";
         this.smDocumentsSubmittal.poReleaseNum = "";
         this.smDocumentsSubmittal.dmTypeDesc = "";
+        this.attachedDocuments = [];
+        this.smDocumentsSubmittalGridData = [];
+        this.disableSubmitBtn = true;
+    }
+
+    selectFiles () {
+        let self = this;
+        if ( this.inputElem == null ) {
+            this.inputElem = document.createElement( "INPUT" );
+            this.inputElem.setAttribute( "type", "file" );
+            this.inputElem.setAttribute( "ng-model", "file" );
+            this.inputElem.setAttribute( "ng-change", "uploadFileChecks()" );
+            this.inputElem.setAttribute( "multiple", "true" );
+            this.inputElem.addEventListener( 'change', function ( evt ) {
+                var selectedFiles = evt.target.files;
+                self.fileRef = selectedFiles;
+                self.uploadFileChecks();
+                evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
+            }, false );
+        }
+        this.inputElem.click();
+    }
+
+    uploadFileChecks () {
+        let self = this;
+        //User presses cancel on the file dialog the fileRef can be null.
+        if ( !this.fileRef ) {
+            return;
+        }
+
+        if ( this.fileRef.length > 0 ) {
+            this.disableSubmitBtn = false;
+            Array.prototype.forEach.call( this.fileRef, fileObj => {
+                self.preparedFile( fileObj );
+            } );
+            this.smDocumentsSubmittalGridData = this.attachedDocuments;
+            gridRefresh( this.smDocumentsSubmittalGridContainer );
+        }
+    }
+
+    preparedFile ( fileInfo ) {
+        let attachmentUploadDTO = {};
+
+        attachmentUploadDTO.filename = fileInfo.name;
+        attachmentUploadDTO.businessUnit = this.userData.businessUnit;
+        attachmentUploadDTO.supplier = this.domain.currentSupplierNumber;
+        attachmentUploadDTO.siteCode = this.domain.currentSiteCode;
+        attachmentUploadDTO.docTitle = fileInfo.name;
+        attachmentUploadDTO.documentIdentifier = "";
+        attachmentUploadDTO.documentRevision = "";
+        attachmentUploadDTO.dmReferenceDoc = "";
+
+        //converting Base64
+        var reader = new FileReader();
+        let self_ = this;
+        reader.onload = ( function ( evt ) {
+            var binary = '';
+            var bytes = new Uint8Array( evt.target.result );
+            var len = bytes.byteLength;
+            for ( var i = 0; i < len; i++ ) {
+                binary += String.fromCharCode( bytes[i] );
+            }
+
+            attachmentUploadDTO.document = window.btoa( binary );//base64js.fromByteArray(bytes);
+        } );
+
+        reader.readAsArrayBuffer( fileInfo );
+        this.attachedDocuments.push( attachmentUploadDTO );
+    }
+
+    submitAttachedDocs () {
+        this.saveAttachedDocs( this.smDocumentsSubmittalGridData[0] );
+    }
+
+    saveAttachedDocs ( params ) {
+        // set visible/changeable screen values (may have changed since table load)
+        params.dmTypeCode = this.smDocumentsSubmittal.selectedDmType.dmTypeCode;
+        params.poNumber = this.smDocumentsSubmittal.poNumber;
+        params.poLine = this.smDocumentsSubmittal.poLineNum;
+        params.releaseNum = this.smDocumentsSubmittal.poReleaseNum;
+        params.receiverNum = this.smDocumentsSubmittal.receiverNum;
+        this.dataService.addDmDocument( params )
+            .then( data => {
+                $log.info( 'attachmentDocs: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = this.getVariMessage( data.data.message );
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    this.smDocumentsSubmittalGridData.shift();
+                    if ( this.smDocumentsSubmittalGridData.length == 0 ) {
+                        //clear all field, close model and update Associated Doc grid
+                        this.clearDocumentSubmitData();
+                        angular.element( '#submitDocument' ).modal( 'hide' );
+                        this.loadSMAssociatedDocumentsGrid();
+                    } else {
+                        //pass next obj from array
+                        this.saveAttachedDocs( this.smDocumentsSubmittalGridData[0] );
+                    }
+                }
+            } );
     }
 }
 
 export default SmAssociatedDocumentsController;
-
 

@@ -1,4 +1,4 @@
-﻿// LINT_TAG 5E83190DA7CE6BF7AD7916134ADAEF8A6427C1D7EFCCD48D512C8D5F74E2204B
+﻿// LINT_TAG EBD5012757EF2C36774BF27F902E8B54486DEEEA5ABB3838A857A54FC3E26808
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1160,6 +1160,10 @@ class DataService {
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
+    saveIpCommonCriteriaRecord ( params ) {
+        return this.doPut( 'ipMaintenance/saveIpCommonCriteria', params );
+    }
+
     getDescriptionListsData () {
         return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
     }
@@ -1170,6 +1174,10 @@ class DataService {
 
     deleteIpCriteria ( params ) {
         return this.doPut( 'ipMaintenance/deleteIpCriteria', params );
+    }
+
+    deleteIpCommonCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCommonCriteria', params );
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -2983,6 +2991,19 @@ class DataService {
     updateCustomDataCaptureActivationStatus ( params ) {
         return this.doPut( 'dataCapture/activate', params );
     }
+
+    getCustomElementsSavedData ( params ) {
+        return this.doPut( 'dataCapture/getSavedData', params );
+    }
+
+    saveCustomElemenetsData ( params ) {
+        return this.doPut( 'dataCapture/saveData', params );
+    }
+
+    getMinStepSn ( params ) {
+        return this.doPut( 'sf/getMinStepSn', params );
+    }
+
     retriveDMDocuments ( params ) {
         return this.doPut( '/dv/dmDocumentList', params );
     }

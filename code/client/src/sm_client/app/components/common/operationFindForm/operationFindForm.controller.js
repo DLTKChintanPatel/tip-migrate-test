@@ -34,17 +34,17 @@ class OperationFindFormController extends ComponentController {
 
             let item = {
                 "id":   "I",
-                "name": this.lang.IP_INSPECTION
+                "name": this.vari[0].IP_INSPECTION
             };
             this.methodTypes.push( item );
             item = {
                 "id":   "S",
-                "name": this.lang.SIMPLE_PF_INSPECT
+                "name": this.vari[0].SIMPLE_PF_INSPECT
             };
             this.methodTypes.push( item );
             item = {
                 "id":   "N",
-                "name": this.lang.NORMAL_MANUFACTURING
+                "name": this.vari[0].NORMAL_MANUFACTURING
             };
             this.methodTypes.push( item );
 
@@ -91,7 +91,7 @@ class OperationFindFormController extends ComponentController {
 
     getOperationListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getOperationListGridColumns( this.lang );
+        gridConfig.columns = this.getOperationListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {

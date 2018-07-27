@@ -1,3 +1,4 @@
+// LINT_TAG 751C825E131AAB75B8911D0E660FFC48BD572B6CA3F76D91C7C5B1C54D9D3D57
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,12 +11,12 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 // import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class SpecificCriteriaController extends ComponentController {
-    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout) {
         super( name, dataService, $state, $q, $scope );
         this.domain = specificcriteriadomain;
         this.Scope = $scope.vm;
         this.critCodeScope = $scope;
-        // this.$stateParams = $stateParams;
+        this.$state = $state;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.specificCriteriaService = specificcriteriaservice;
@@ -152,16 +153,16 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.headerData.customer = selectedRow[0].customer;
     }
 
-    saveRecord(){
-        this.critCodeScope.$broadcast('UPDATE_DOMAIN_OBJ');
-        if(this.domain.modifiedCritRecord){
-            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML(this.domain.modifiedCritRecord.instText)
-            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML(this.domain.modifiedCritRecord.reviewText)
-            if(this.domain.recordCreationInProcess){
-                this.mergeHeaderInfoToDataToBeSaved(this.domain.headerData, this.domain.modifiedCritRecord);
-                if(!this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == ''){
-                    this.warningMessage =this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING
-                    angular.element("#specCriteriaParentWarningModal").modal("show")
+    saveRecord () {
+        this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
+        if ( this.domain.modifiedCritRecord ) {
+            this.domain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.instText );
+            this.domain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedCritRecord.reviewText );
+            if ( this.domain.recordCreationInProcess ) {
+                this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedCritRecord );
+                if ( !this.domain.modifiedCritRecord.critCode || this.domain.modifiedCritRecord.critCode.trim() == '' ) {
+                    this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                     return;
                 } else if ( this.checkIfHeaderValuesEmpty() ) {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
@@ -217,18 +218,17 @@ class SpecificCriteriaController extends ComponentController {
         return objToBeMergedWith;
     }
 
-    deleteRecord(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0){
+    deleteRecord () {
+        if ( this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0 ) {
             let params = {
-                critSn : this.domain.selectedListRow.critSn,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
-            this.dataService.deleteIpCriteria(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessage = data.data.message
-                    angular.element("#specCriteriaParentWarningModal").modal("show")
-                }
-                else{
+                "critSn":       this.domain.selectedListRow.critSn,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
+            this.dataService.deleteIpCriteria( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                } else {
                     if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
                         let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
                         if ( rowIndex > -1 ) {
@@ -241,12 +241,12 @@ class SpecificCriteriaController extends ComponentController {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
                         }
                     }
-                    this.domain.selectedListRow  = null
-                    this.domain.modifiedCritRecord = null
+                    this.domain.selectedListRow = null;
+                    this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go("app.specificcriteria.specificcriterialist");
+                    this.$state.go( "app.specificcriteria.specificcriterialist" );
                 }
-            })
+            } );
         }
     }
 
@@ -262,26 +262,24 @@ class SpecificCriteriaController extends ComponentController {
         this.dataService.saveIpCriteriaRecord( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message ) {
-                if(data.data.message == "IP_CRIT_EXIST"){
+                if ( data.data.message == "IP_CRIT_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message];
-                    angular.element("#specCriteriaParentWarningModal").modal("show")
-                }
-                else if(data.data.message == "IP_CRIT_NOT_FOUND"){
+                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                } else if ( data.data.message == "IP_CRIT_NOT_FOUND" ) {
                     this.warningMessage = this.vari[0][data.data.message];
-                    angular.element("#specCriteriaParentWarningModal").modal("show")
-                }
-                else{
+                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+                } else {
                     this.saveFunc = this.saveDataToDb;
                     this.handleValidationErrors( data.data.message );
                 }
-            }
-            else{
+            } else {
                 // this.domain.modifiedCritRecord = null;
                 if ( params.isUpdating ) {
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
                 } else {
                     this.domain.currentGridResults.push( data.data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                    this.domain.criteriaGridData.push(data.data.critRecord);
                 }
                 this.setRecord( data.data.critRecord, this.Scope );
             }
@@ -330,15 +328,15 @@ class SpecificCriteriaController extends ComponentController {
         }
     }
 
-    checkIfHeaderValuesEmpty(){
-        if(!this.domain.headerData || (this.isEmptyOrNull(this.domain.headerData.partNumber) && this.isEmptyOrNull(this.domain.headerData.operationCode)
-            && this.isEmptyOrNull(this.domain.headerData.customerNumber) && this.isEmptyOrNull(this.domain.headerData.partRevision) &&
-            this.isEmptyOrNull(this.domain.headerData.processCode) && this.isEmptyOrNull(this.domain.headerData.stepOrder) &&
-            this.isEmptyOrNull(this.domain.headerData.stepOrderSub))){
-            return true
-		}
-		return false
-	}
+    checkIfHeaderValuesEmpty () {
+        if ( !this.domain.headerData || ( this.isEmptyOrNull( this.domain.headerData.partNumber ) && this.isEmptyOrNull( this.domain.headerData.operationCode )
+            && this.isEmptyOrNull( this.domain.headerData.customerNumber ) && this.isEmptyOrNull( this.domain.headerData.partRevision ) &&
+            this.isEmptyOrNull( this.domain.headerData.processCode ) && this.isEmptyOrNull( this.domain.headerData.stepOrder ) &&
+            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) ) ) {
+            return true;
+        }
+        return false;
+    }
     handleValidationErrors ( message ) {
         let errors;
         let isJson = true;
@@ -413,6 +411,25 @@ class SpecificCriteriaController extends ComponentController {
             return true;
         }
     }
+
+    showNextWarningMessage () {
+        if ( this.domain.savedDataWarningMsgs.length ) {
+            let key = this.domain.savedDataWarningMsgs[0][0];
+            let ekey = this.domain.savedDataWarningMsgs[0][1];
+            let dkey = this.lookupObj[key];
+
+            this.domain.focusId = key;
+            let createWarningMessage = this.vari[0][ekey];
+            this.warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            angular.element( '#specCriteriaYesNoParentWarningModal' ).modal( 'show' );
+            return false;
+        } else {
+            $log.info( "showNextWarn-save: ", this.domain.ipDto );
+            this.saveFunc();
+            return true;
+        }
+    }
+
     doFocus () {
         if ( this.domain.focusId ) { //set focus for validation.
             $( '#' + this.domain.focusId ).focus();
@@ -422,10 +439,10 @@ class SpecificCriteriaController extends ComponentController {
 
     checkIfHeaderValuesEmpty () {
         $log.info( "checkIfHeaderValuesEmpty" );
-        if ( !this.domain.headerData || this.isEmptyOrNull( this.domain.headerData.partNumber ) || this.isEmptyOrNull( this.domain.headerData.operationCode )
-            || this.isEmptyOrNull( this.domain.headerData.customerNumber ) || this.isEmptyOrNull( this.domain.headerData.partRevision ) ||
-            this.isEmptyOrNull( this.domain.headerData.processCode ) || this.isEmptyOrNull( this.domain.headerData.stepOrder ) ||
-            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) ) {
+        if ( !this.domain.headerData || (this.isEmptyOrNull( this.domain.headerData.partNumber ) &&  this.isEmptyOrNull( this.domain.headerData.operationCode )
+        &&  this.isEmptyOrNull( this.domain.headerData.customerNumber ) &&  this.isEmptyOrNull( this.domain.headerData.partRevision ) && 
+            this.isEmptyOrNull( this.domain.headerData.processCode ) && this.isEmptyOrNull( this.domain.headerData.stepOrder ) && 
+            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) )) {
             return true;
         }
         return false;
@@ -436,6 +453,28 @@ class SpecificCriteriaController extends ComponentController {
             return true;
         }
     }
+
+    dataChangedParentClass(){
+        this.domain.saveDataDisable = false
+        this.domain.createNewDisable = true
+        this.domain.deleteDisable = true
+    }
+
+    checkGoingToStateToSaveModifiedData(){
+        let goingToState = super.getGoingToState();
+        if(goingToState == "app.specificcriteria.specificcriteriadetail"
+            || goingToState == "app.specificcriteria.specificcriteriareview"
+            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail"
+            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritreview"){
+            return false
+        }
+        return true
+    }
+
+    checkSaveDataFlag(){
+        return this.domain.saveDataDisable
+    }
+    
 }
 
 export default SpecificCriteriaController;

@@ -29,6 +29,12 @@
         evt.currentTarget.className += " active";
         // }
     }
+    $(document).ready(function(){
+        $(".page-sidebar .page-sidebar-menu > li").click(function(){
+            $(".page-sidebar .page-sidebar-menu > li").removeClass("active");
+            $(this).addClass("active");
+        });
+    });
 </script>
 
 <div>
@@ -48,12 +54,15 @@
         <div class="page-header-inner ng-scope">
             <!-- BEGIN LOGO -->
             <div class="page-logo">
-                <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
-                    <span class="glyphicon glyphicon-info-sign" style="color: white;"/>
+                <a href="#" class="sidebar-toggler">
+                    <span class="glyphicon glyphicon-menu-hamburger"/>
                 </a>
-                <a ui-sref="dashboard">
-                    <img src="images/logo_mine.png" alt="logo" class="logo-default" />
-                    <span class="logo-title"><b>TIP</b><i>WEB</i><sup>TM</sup> | {{vm.companyName}}</span>
+
+                <a ui-sref="app.documentviewer.documentviewerquery">
+                    <span class="glyphicon glyphicon glyphicon-open-file"/>
+                </a>
+                <a ui-sref="app.wolistchartWizard">
+                    <span class="glyphicon glyphicon-dashboard"/>
                 </a>
             </div>
             <!-- END LOGO -->
@@ -71,9 +80,14 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+            <a ui-sref="dashboard">
+                    <img src="images/logo_mine.png" alt="logo" class="logo-default" />
+                    <span class="logo-title"><b>TIP</b><i>WEB</i><sup>TM</sup> | {{vm.companyName}}</span>
+                </a>
             <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
             <span></span>
         </a>
+        
             <!-- END RESPONSIVE MENU TOGGLER -->
             <!-- BEGIN TOP NAVIGATION MENU -->
             <div class="top-menu" id="topNavMenu">
@@ -96,10 +110,11 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-default multi-level">
                             <!-- If none of the child menu is visible then there is no need to display list item-->
+<!--
                             <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467 && !vm.userData.menuAccessMap.SRfrmSrSetup468 && !vm.userData.menuAccessMap.SFEfrmGOperation828}">
                                 <a tabindex="-1" href="#">{{vm.vari[0].ADMINISTRATION}}</a>
                                 <ul class="dropdown-menu">
-                                    <!-- If none of the child menu is visible then there is no need to display list item-->
+                                    -- If none of the child menu is visible then there is no need to display list item--
                                     <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrPCodeStatus467 && !vm.userData.menuAccessMap.SRfrmSrVendorType467 && !vm.userData.menuAccessMap.SRfrmSrStatus467 && !vm.userData.menuAccessMap.SRfrmGApprClass467  && !vm.userData.menuAccessMap.SFEfrmGOperation828 && !vm.userData.menuAccessMap.IPfrmIpCriteria121}">
                                         <a>{{vm.vari[0].CODE_MAINTENANCE}}</a>
                                         <ul class="dropdown-menu">
@@ -129,7 +144,7 @@
                                             </li>
                                         </ul>
                                     </li>
-                                    <!-- If none of the child menu is visible then there is no need to display list item-->
+                                    -- If none of the child menu is visible then there is no need to display list item--
                                     <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSrSetup468 }">
                                         <a href="#">{{vm.vari[0].SET_UP}}</a>
                                         <ul class="dropdown-menu">
@@ -146,8 +161,8 @@
                                     <li class="pull-left">
                                         <a ng-click="vm.setURL('app.sntestinsptcmaintenance.deviceapprovalmaintenance')" href="#">{{vm.vari[0].SN_PARAMETERS}}</a>
                                     </li>
-                                    <!-- If none of the child menu is visible then there is no need to display list item-->
-                                    <!-- <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': vm.userData.restrictSupplier}">
+                                    -- If none of the child menu is visible then there is no need to display list item--
+                                    -- <li class="dropdown-submenu pull-left" ng-class="{'ng-hide': vm.userData.restrictSupplier}">
                                         <a href="#">Audit Administration </a>
                                         <ul class="dropdown-menu">
                                             <li ng-class="{'ng-hide': !vm.userData.menuAccessMap.AMfrmAmCommodityToCriteria389}">
@@ -167,12 +182,15 @@
                                             </li>
                                         </ul>
                                     </li> 
-                                    <!-- User Preference -->
+                                    -- User Preference --
                                     <li>
                                         <a href="#" data-toggle="modal" ng-click="vm.userPreference()">{{vm.vari[0].USER_PREFERENCE}}</a>
                                     </li>
                                 </ul>
                             </li>
+-->
+
+<!-- 
                             <li>
                                 <a href="#" data-toggle="modal" ng-click="vm.changeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
                             </li>
@@ -181,6 +199,29 @@
                             </li>
                             <li>
                                 <a href="#"  ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
+                            </li>
+                            <li>
+                                <a href="#" ng-click="vm.logout()">{{vm.vari[0].LOGOUT}}</a>
+                            </li> -->
+                            <li>
+                                <a href="#"  ng-click="vm.openAboutModal()">{{vm.vari[0].ABOUT}}</a>
+                            </li>
+                            <li>
+                                <a href="#" data-toggle="modal" ng-click="vm.changeBU()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</a>
+                            </li>
+
+                            <li>
+                                <a href="#" ng-click="vm.changeLANG()"> {{vm.vari[0].CHANGE_LANGUAGE}} </a>
+                            </li>
+
+                            <li>
+                                <a href="#" data-toggle="modal" ng-click="vm.cleanData()">{{vm.vari[0].CHANGE_PASSWORD}}</a>
+                            </li>
+                            <li>
+                                <a href="#" ng-click="vm.enableLanguage()">{{vm.vari[0].ENABLE_LANGUAGE}} </a>
+                            </li>
+                            <li>
+                                <a href="#" data-toggle="modal" ng-click="vm.userPreference()">{{vm.vari[0].USER_PREFERENCE}}</a>
                             </li>
                             <li>
                                 <a href="#" ng-click="vm.logout()">{{vm.vari[0].LOGOUT}}</a>
@@ -226,12 +267,12 @@
                                 </span>
                             </div>
                         </form-->
-                        <div class="menu-toggler sidebar-toggler">
+                        <!-- <div class="menu-toggler sidebar-toggler">
                             <span></span>
-                        </div>
+                        </div> -->
                         <!-- END RESPONSIVE QUICK SEARCH FORM -->
                     </li>
-                    <li class="start nav-item">
+                   <!-- <li class="start nav-item">
                         <a ui-sref="app.wolist" class="nav-link nav-toggle">
                             <i class="fa fa-dashboard"></i>
                             <span class="title">{{vm.vari[0].DASHBOARD}}</span>
@@ -253,43 +294,118 @@
                         </ul>
 
 
-                        <!-- <ul class="sub-menu">
+                         <ul class="sub-menu">
                             <li class="nav-item" ng-repeat="query in vm.userData.listOfDashboardQueries">
                                 <a ng-click="vm.openAddChartModal(query);">
                                     <span class="title" title="{{ query.description }}"> {{ query.title }} </span>
                                 </a>
                             </li>
-                        </ul> -->
+                        </ul> 
+                    </li>-->
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('Favorites')">
+                            <span class="icon-img"><img src="images/icons/favorites.png" title="Favorites"></span>
+                            <span class="title">Favorites</span>
+                        </a>
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
-                        <a ui-sref="app.masterdata">
-                            <i class="glyphicon glyphicon-check"></i>
+                        <a ng-click="vm.megaMenu('MASTER_DATA')">
+                            <span class="icon-img"><img src="images/icons/favorites.png" title="Favorites"></span>
                             <span class="title">{{vm.vari[0].MASTER_DATA}}</span>
                         </a>
                     </li>
-					
+                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('AC')">
+                            <span class="icon-img"><img src="images/icons/access_control.png" title="Access Control"></span>
+                            <span class="title">Access Control</span>
+                        </a>
+                    </li>
+                    
                     <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
-                        <a ui-sref="app.auditprocess.auditlist">
-                            <i class="glyphicon glyphicon-edit"></i>
+                        <a ng-click="vm.megaMenu('AM')">
+                            <span class="icon-img"><img src="images/icons/audit_management.png" title="Audit Management"></span>
                             <span class="title">{{vm.vari[0].AM}}</span>
                         </a>
                     </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
-                        <a ui-sref="app.correctiveaction.calist">
-                            <i class="glyphicon glyphicon-ok" aria-hidden="true"></i>
+                        <a ng-click="vm.megaMenu('CA')">
+                            <span class="icon-img"><img src="images/icons/corrective_action.png" title="Corrective Action"></span>
                             <span class="title">{{vm.vari[0].CA}}</span>
                         </a>
                     </li>
-
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('CH')">
+                            <span class="icon-img"><img src="images/icons/complaint_handling.png" title="Complaint Handling"></span>
+                            <span class="title">Complaint Handling</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('DM')">
+                            <span class="icon-img"><img src="images/icons/document_management.png" title="Document Management"></span>
+                            <span class="title">Document Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('GTM')">
+                            <span class="icon-img"><img src="images/icons/gage_tool.png" title="Gage Tool"></span>
+                            <span class="title">Gage/Tool Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('IPI')">
+                            <span class="icon-img"><img src="images/icons/ip_inspection.png" title="In-Process Inspection"></span>
+                            <span class="title">In-Process Inspection</span>
+                        </a>
+                    </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
-                        <a ui-sref="app.nonconformance.nclist">
-                            <i class="glyphicon glyphicon-remove-circle"></i>
+                        <a ng-click="vm.megaMenu('NC')">
+                            <span class="icon-img"><img src="images/icons/nonconformance.png" title="Nonconformance"></span>
                             <span class="title">{{vm.vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('IPI')">
+                            <span class="icon-img"><img src="images/icons/receiving_nspection.png" title="Receiving Inspection"></span>
+                            <span class="title">Receiving Inspection</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('CM')">
+                            <span class="icon-img"><img src="images/icons/serialized_inspection.png" title="Serialized Inspection"></span>
+                            <span class="title">Serialized Test & Inspection</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('SPC')">
+                            <span class="icon-img"><img src="images/icons/statistical_process_control.png" title="Statistical Process Control"></span>
+                            <span class="title">Statistical Process Control</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item" >
+                        <a ng-click="vm.megaMenu('SM')">
+                            <span class="icon-img"><img src="images/icons/supplier_management.png" title="Supplier Management"></span>
+                            <span class="title">Supplier Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                        <a ng-click="vm.megaMenu('TM')">
+                            <span class="icon-img"><img src="images/icons/training_management.png" title="Training Management"></span>
+                            <span class="title">Training Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" ng-if="(vm.userData.moduleId == vm.enums.MODULE_NAME.SFE)&&vm.vari[0].ENVIRONMENT != 'PROD'" >
+                        <a ng-click="vm.megaMenu('SFE')">
+                            <span class="icon-img"><img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution"></span>
+                            <span class="title">Shop Floor Execution</span>
+                        </a>
+                    </li>
+
+
+
+                   <!--  <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.sourceinspection.sourcelist">
-                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="icon-img"><img src="images/icons/Favorites-02.png" title="Favorites"></span>
                             <span class="title">{{vm.vari[0].SI}}</span>
                         </a>
                     </li>
@@ -304,14 +420,14 @@
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].FAI_INSPECT}}</span>
                         </a>
-                    </li>
+                    </li>-->
                     <!-- <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRBidCalc3}">
                         <a ui-sref="app.suppliermanagement.bidcalculator">
                             <i class="glyphicon glyphicon-th"></i>
                             <span class="title">{{vm.vari[0].BID_CALCULATOR}}</span>
                         </a>
                     </li> -->
-                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
+                   <!-- <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.SRfrmSRMonthlyLetter35}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                         <a ui-sref="app.suppliermanagement.letterdistribution">
                             <i class="glyphicon glyphicon-envelope"></i>
                             <span class="title">{{vm.vari[0].LETTER_DISTRIBUTION}}</span>
@@ -385,7 +501,7 @@
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].DOCUMENT_VIEWER}}</span>
                         </a>
-                    </li>
+                    </li>-->
 
                     <!-- <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
                         <a ui-sref="app.deviceapprovals">
@@ -395,19 +511,12 @@
                         </a>
                     </li> -->
                     <!--IPfrmIpOperationToCrit121 operation common to relation-->
-                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && vm.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N')"> 
+                    <!--<li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && !(this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType == 'N')"> 
                         <a ui-sref="app.operationtocommonrelation.operationtocommonquery">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].OPERATION_COMMON_RELATION}}</span>
                         </a>
-                    </li>
-                    <!-- part group to common relation-->
-                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && vm.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N')">
-                        <a ui-sref="app.partgrouptocommonrelation.partgrouptocommonquery">
-                            <i class="glyphicon glyphicon-check"></i>
-                            <span class="title">{{vm.vari[0].PART_GROUP_TO_COMMON_RELATION}}</span>
-                        </a>
-                    </li>
+                    </li>-->
                     <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpProcessToCrit121 && vm.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType != 'N')">
                         <a ui-sref="app.processtocommonrelation.processtocommonquery">
                             <i class="glyphicon glyphicon-check"></i>
@@ -442,6 +551,68 @@
     </div>
 </div>
 
+
+<!-- General warning model -->
+
+<div class="modal" id="favoritesMenu" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
+        <div class="modal-content">
+            <div class="modal-body">
+                 <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12"> <h2> Favorites </h2> </div>
+                    </div>
+                    <div class="row" ng-if="vm.iFavorites">
+                        <div class="col-md-12" style="min-height: 400px;">
+                                    <a  ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> Manage Favorites </a>
+                                
+                        </div>                        
+                    </div>
+                    <div class="row" ng-if="vm.isManageFavorites">
+                        <div class="col-md-12" style="min-height: 400px;">
+                             <label> Module Filter   </label>  
+<select ng-model="selectedMenu">
+<option ng-repeat="module in vm.getModuleFilter()" value="{{module.value}}">{{module.name}}</option>
+</select>
+                          <h1>Selected: {{selectedMenu}}</h1>   
+                        </div>                        
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mega Menu -->
+
+<div class="modal" id="megaMenu" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
+        <div class="modal-content">
+            <div class="modal-body">
+                 <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12"> <h2> {{vm.megaMenuItem.megaMenu.heading}} </h2> </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3" style="min-height: 450px;" ng-repeat="menu in vm.megaMenuItem.megaMenu.menuItem">
+                            <label>{{menu.menuName}}</label>
+                            
+                            <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
+                                <label ng-if="ul.name">{{ul.name}}</label>
+                                <li ng-repeat="li in ul.li" ng-if="li.ifCondation">
+                                    <a ui-sref="{{li.url}}" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!--Modals-->
 <!-- Business Unit Info Modal-->
