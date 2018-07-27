@@ -7,12 +7,13 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
         super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.specificcriteriadomain = specificcriteriadomain;
+        this.shopfloorexecutiondomain = shopfloorexecutiondomain;
         this.specificCriteriaDetailService = specificCriteriaDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -48,6 +49,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
+            self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
 
@@ -123,7 +125,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             "attachmentGrp":       0,
             "viewingDoc":          false,
             "maxNumberOfAttachments": 1,
-            "allowedFileTypes"      : ["png","gif","jpg","jpeg","wmf","tiff"]
+            "allowedFileTypes"      : ["png","gif","jpg","jpeg","wmf","tiff","PNG"]
         }
 
         this.instructionAttachSettings = {
@@ -289,14 +291,14 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         if ( this.critRecord.measurementReq == "T" ) {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
-                this.critRecord.minDecimalPrecision = null;
+                this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
         } else {
             this.toleranceControlDisable = true;
             if ( !this.dataLoading ) {
-                this.critRecord.minDecimalPrecision = null;
+                this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
@@ -643,7 +645,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.critRecord.lotByLot = this.specificcriteriadomain.ipSetup.dfltLotByLot == "T" ? "T" : "F";
         this.critRecord.rework = this.specificcriteriadomain.ipSetup.dfltRework == "T" ? "T" : "F";
         this.critRecord.engineering = this.specificcriteriadomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
-        this.critRecord.partNumber = null;
+        this.critRecord.partNumber = this.getPartNumberBasedOnState();
         this.critRecord.operationCode = null;
         this.critRecord.processCode = null;
         this.critRecord.customerNumber = null;
@@ -675,6 +677,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
+        this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -694,7 +697,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     getCritStatusBasedOnParams () {
         let critStatus = "";
-        if ( this.specificcriteriadomain.ipSetup.reqCritApproval = "F" ) {
+        if ( this.specificcriteriadomain.ipSetup.reqCritApproval == "F" ) {
             critStatus = "A";
         } else {
             if ( this.specificcriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
@@ -797,8 +800,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     }
 
     convertToDecimalPlaces(fieldValue){
-        if(fieldValue && this.critRecord.minDecimalPrecision != null && this.critRecord.minDecimalPrecision > 0){
-            return parseFloat(fieldValue).toFixed(this.critRecord.minDecimalPrecision)
+        if(fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0){
+            return parseFloat(fieldValue).toFixed(this.critRecord.minimumDecimalPrecision)
         }
         return fieldValue
     }
@@ -936,8 +939,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( ( super.getGoingToState().includes( "app.specificcriteria.specificcriterialist" ) || super.getGoingToState().includes( "app.specificcriteria.specificcriteriaquery" ) )
-                        && this.isDataModified ) {
+                if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.specificcriteriadomain.modifiedCritRecord )) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
@@ -968,6 +970,22 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         }
         this.okExecute = null;
     }
+
+    emptyDescriptionFields(){
+        this.methodDesc = ""
+        this.classificationCodeDesc =""
+        this.skillLevelDesc=""
+        this.inspectionLevelDesc = ""
+    }
+
+    getPartNumberBasedOnState(){
+        let partNumber = null;
+        if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
+            partNumber = (this.shopfloorexecutiondomain.workInstructions && this.shopfloorexecutiondomain.workInstructions.selectedOperationStep && this.shopfloorexecutiondomain.workInstructions.selectedOperationStep.partNumber)?  this.shopfloorexecutiondomain.workInstructions.selectedOperationStep.partNumber: partNumber;
+        }
+        return partNumber;
+    }
+
 }
 
 export default SpecificCriteriaListController;

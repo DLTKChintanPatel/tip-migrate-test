@@ -117,22 +117,22 @@ class smAssociatedDocumentsService {
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'filename',
                 caption: lang.TITLE
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'documentIdentifier',
                 caption: lang.IDENTIFIER
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'documentRevision',
                 caption: lang.DOCUMENT_REVISION
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'dmReferenceDoc',
                 caption: lang.REFERENCE_DOCUMENT
             }
 

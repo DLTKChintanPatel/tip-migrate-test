@@ -162,12 +162,12 @@
                     {{vm.vari[0].SFE_INSTRUCTIONS}}
                 </a>
         </li>
-        <li id="sfeOpretationNotes" role="presentation" ui-sref-active="active" style="max-width:19em">
+        <!-- <li id="sfeOpretationNotes" role="presentation" ui-sref-active="active" style="max-width:19em">
             <a id="operationNotes" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperationnotes"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SFE_OPERATION_NOTES}}
                 </a>
-        </li>
+        </li> -->
         <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
             <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
                 aria-controls="tab_disposition" role="tab">
@@ -323,7 +323,7 @@
                     </div>
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
-                        <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label>{{ vm.vari[0].PASSWORD }}</label>
@@ -534,18 +534,24 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="toolUsageEntryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'toolUsageEntry')">
+                    <li id="customElementsTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType != 'S' && vm.enableCustomDataCapture"  role="presentation" class="tablinks" 
+                            onclick="openTab(event, 'customElements')">
+                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].SHOP_DATA}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].DATA_COLLECTION}}
+                        </a>
+                    </li>
+                    <li id="operationNotesTab" role="presentation" class="tablinks active" onclick="openTab(event, 'operationNotes')">
+                        <a id="mtffopnote" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].SFE_OPERATION_NOTES}}
+                        </a>
+                    </li>
+                    <li id="toolUsageEntryTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType == 'N'" role="presentation" class="tablinks" onclick="openTab(event, 'toolUsageEntry')">
                         <a id="mtffquery" ng-attr-title="{{vm.vari[0].TOOL_USAGE_ENTRY}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].TOOL_USAGE_ENTRY}}
                         </a>
                     </li>
-                    <li id="customElementsTab" role="presentation" class="tablinks" onclick="openTab(event, 'customElements')">
-                        <a id="mtffresult" ng-attr-title="{{vm.vari[0].SHOP_DATA}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.vari[0].SHOP_DATA}}
-                        </a>
-                    </li>
                 </ul>
-                <div id="toolUsageEntry" class="tabcontent white-bk" style="display: block;">
+                <div id="toolUsageEntry" class="tabcontent" style="display: none;">
                     <div class="row">
                         <div class="col-sm-12">
                             <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
@@ -565,9 +571,15 @@
                         </div>
                     </div>
                 </div>
-                <div id="customElements" class="tabcontent white-bk" style="display: none;">
+                <div id="customElements" class="tabcontent" style="display: none;">
                     <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.enableCustomDataCapture">
                         {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="pull-right" style='display:inline-block; margin-left:10px'>
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveCustomElementsData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.loadCustomElements()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                        </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
@@ -575,6 +587,32 @@
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                             <div style="clear: both;"></div>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-8 col-md-4">
+                            <button type="button" class="btn btn-sm btn-primary pull-right" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="operationNotes" class="tabcontent" style="display: block;">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="pull-right" style='display:inline-block; margin-left:10px'>
+                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveOperationData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getOperationNotesData()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="col-xs-12 col-sm-12 col-md-12">
+                        <div class="row">
+                            <div class="col-sm-12" id="resultInstructionsContainer">
+                                <textarea ng-readonly="vm.recordIsViewOnly" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-click="" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <attachmentbar  settings="vm.operationAttachSettings" save-parent="vm.saveOperationNotesAttachments(attachmentGrp)"></attachmentbar>
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
