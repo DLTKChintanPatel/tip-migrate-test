@@ -10,10 +10,11 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope,  $filter, $location, restService) {
+    constructor(smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService) {
         super('smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
 
         this.location = $location;
+        this.$compile = $compile;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
@@ -591,13 +592,13 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     }
                     else {
                         this.initViewOnlyDocSubmittal = false;
-                        if(data.dmType.autoLinkDoc == 'R'){
+                        if (data.dmType.autoLinkDoc == 'R') {
                             this.enableReceiverNumFindForm = true;
                             this.enablePoNumberFindForm = false;
-                        }else if(data.dmType.autoLinkDoc == 'P'){
+                        } else if (data.dmType.autoLinkDoc == 'P') {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = true;
-                        }else{
+                        } else {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = false;
                         }
@@ -608,24 +609,24 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     }
 
-    
-    openReceiverFindForm () {
-        angular.element( '#receiverQuery' ).modal( 'show' );
-        openReceiverFindForm( this );
+
+    openReceiverFindForm() {
+        angular.element('#receiverQuery').modal('show');
+        openReceiverFindForm(this);
     }
 
-    receiverFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#receiverQuery' ).modal( 'hide' );
+    receiverFindFormGridClickOK(selectedRow) {
+        angular.element('#receiverQuery').modal('hide');
         this.smDocumentsSubmittal.receiverNum = selectedRow.receiverNum;
     }
 
-    insertPoNumber () {
-        angular.element( '#poNumberQuery' ).modal( 'show' );
-        openPoNumberFindForm( this, true );
+    insertPoNumber() {
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this, true);
     }
 
-    poNumberFindFormGridClickOK ( selectedRow ) {
-        angular.element( '#poNumberQuery' ).modal( 'hide' );
+    poNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#poNumberQuery').modal('hide');
         this.smDocumentsSubmittal.poNumber = selectedRow[0].poNumber;
         this.smDocumentsSubmittal.poLineNum = selectedRow[0].poLine;
         this.smDocumentsSubmittal.poReleaseNum = selectedRow[0].releaseNum;
@@ -634,12 +635,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     getDocumentsSubmittalListGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0], this.Scope, this.$compile);
         gridConfig['selection'] = { mode: 'single' };
-        gridConfig['editing'] =  {
+        gridConfig['editing'] = {
             mode: 'row'
         }
-        gridConfig['bindingOptions'] =  {
+        gridConfig['bindingOptions'] = {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         }
@@ -669,12 +670,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         return gridConfig;
     }
 
-    cancelDocumentSubmit(){
+    cancelDocumentSubmit() {
         this.clearDocumentSubmitData();
         angular.element('#submitDocument').modal('hide');
     }
 
-    clearDocumentSubmitData(){
+    clearDocumentSubmitData() {
         this.smDocumentsSubmittal.receiverNum = "";
         this.smDocumentsSubmittal.poNumber = "";
         this.smDocumentsSubmittal.poLineNum = "";
@@ -687,52 +688,52 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     selectFiles() {
         let self = this;
-        if ( this.inputElem == null ) {
-            this.inputElem = document.createElement( "INPUT" );
-            this.inputElem.setAttribute( "type", "file" );
-            this.inputElem.setAttribute( "ng-model", "file" );
-            this.inputElem.setAttribute( "ng-change", "uploadFileChecks()" );
+        if (this.inputElem == null) {
+            this.inputElem = document.createElement("INPUT");
+            this.inputElem.setAttribute("type", "file");
+            this.inputElem.setAttribute("ng-model", "file");
+            this.inputElem.setAttribute("ng-change", "uploadFileChecks()");
             this.inputElem.setAttribute("multiple", "true");
-            this.inputElem.addEventListener( 'change', function ( evt ) {
+            this.inputElem.addEventListener('change', function (evt) {
                 var selectedFiles = evt.target.files;
                 self.fileRef = selectedFiles;
                 self.uploadFileChecks();
                 evt.target.value = null; //JPC 3/16/16 Joe found that inserting the same attachment again does nothing.
-            }, false );
+            }, false);
         }
         this.inputElem.click();
     }
 
-    uploadFileChecks () {
+    uploadFileChecks() {
         let self = this;
         //User presses cancel on the file dialog the fileRef can be null.
-        if ( !this.fileRef ) {
+        if (!this.fileRef) {
             return;
         }
 
-        if ( this.fileRef.length > 0 ) {
+        if (this.fileRef.length > 0) {
             this.disableSubmitBtn = false;
             Array.prototype.forEach.call(this.fileRef, fileObj => {
                 self.preparedFile(fileObj);
-            }); 
+            });
             this.smDocumentsSubmittalGridData = this.attachedDocuments;
-            gridRefresh( this.smDocumentsSubmittalGridContainer ); 
+            gridRefresh(this.smDocumentsSubmittalGridContainer);
         }
     }
-    
-    preparedFile (fileInfo) {            
-        let attachmentUploadDTO ={};
+
+    preparedFile(fileInfo) {
+        let attachmentUploadDTO = {};
 
         attachmentUploadDTO.filename = fileInfo.name;
-        attachmentUploadDTO.businessUnit = "";
-        attachmentUploadDTO.supplier = "";
-        attachmentUploadDTO.siteCode = "";
-        attachmentUploadDTO.dmTypeCode = "";
-        attachmentUploadDTO.poNumber = "";
-        attachmentUploadDTO.poLine = "";
-        attachmentUploadDTO.releaseNum = "";
-        attachmentUploadDTO.receiverNum = "";
-        attachmentUploadDTO.docTitle = "";
+        attachmentUploadDTO.businessUnit = this.userData.businessUnit;
+        attachmentUploadDTO.supplier = this.domain.currentSupplierNumber;
+        attachmentUploadDTO.siteCode = this.domain.currentSiteCode;
+        attachmentUploadDTO.dmTypeCode = this.smDocumentsSubmittal.selectedDmType.dmTypeCode;
+        attachmentUploadDTO.poNumber = this.smDocumentsSubmittal.poNumber;
+        attachmentUploadDTO.poLine = this.smDocumentsSubmittal.poLineNum;
+        attachmentUploadDTO.releaseNum = this.smDocumentsSubmittal.poReleaseNum;
+        attachmentUploadDTO.receiverNum = this.smDocumentsSubmittal.receiverNum;
+        attachmentUploadDTO.docTitle = fileInfo.name;
         attachmentUploadDTO.documentIdentifier = "";
         attachmentUploadDTO.documentRevision = "";
         attachmentUploadDTO.dmReferenceDoc = "";
@@ -740,23 +741,49 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         //converting Base64
         var reader = new FileReader();
         let self_ = this;
-        reader.onload = (function(evt) {
-           var binary = '';
-           var bytes = new Uint8Array(evt.target.result);
-           var len = bytes.byteLength;     
-           for (var i = 0; i < len; i++) {
-                binary += String.fromCharCode( bytes[ i ] );
+        reader.onload = (function (evt) {
+            var binary = '';
+            var bytes = new Uint8Array(evt.target.result);
+            var len = bytes.byteLength;
+            for (var i = 0; i < len; i++) {
+                binary += String.fromCharCode(bytes[i]);
             }
-                
-            attachmentUploadDTO.document = window.btoa( binary );//base64js.fromByteArray(bytes);
+
+            attachmentUploadDTO.document = window.btoa(binary);//base64js.fromByteArray(bytes);
         });
-        
+
         reader.readAsArrayBuffer(fileInfo);
-        this.attachedDocuments.push(attachmentUploadDTO);     
+        this.attachedDocuments.push(attachmentUploadDTO);
     }
 
-    submitAttachedDocs(){
-        //Submit the attachedDocuments
+    submitAttachedDocs() {
+        this.saveAttachedDocs(this.smDocumentsSubmittalGridData[0]);
+    }
+
+    saveAttachedDocs(params) {
+        this.dataService.addDmDocument(params)
+            .then(data => {
+                $log.info('attachmentDocs: ', data);
+                if (!data.message) {
+                    //Remove first obj from array
+                    this.smDocumentsSubmittalGridData.shift();
+                }
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                }
+                else {
+                    if (this.smDocumentsSubmittalGridData.length == 0) {
+                        //clear all field, close model and update Associated Doc grid
+                        this.clearDocumentSubmitData();
+                        angular.element('#submitDocument').modal('hide');
+                        this.loadSMAssociatedDocumentsGrid();
+                    } else {
+                        //pass next obj from array
+                        this.saveAttachedDocs(this.smDocumentsSubmittalGridData[0]);
+                    }
+                }
+            });
     }
 
 }
