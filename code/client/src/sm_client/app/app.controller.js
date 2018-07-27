@@ -942,7 +942,7 @@ class AppController extends ComponentController {
         angular.element( '#businessUnitInfo' ).modal( 'show' );
     }
 
-    manageFavorites(){ 
+     manageFavorites(){ 
         
         this.isMegaMenu = false;      
         this.isManageFavorites = true;
@@ -1182,10 +1182,13 @@ let megaMenu = {
           {
             "li": [
               {
-              "isHide": false,
+              "isHide":  function ( ) {
+                let ngHideValue = !this.userCanViewPage('SFEfrmGSerialAssignments822');
+                return ngHideValue;
+            },
               "ifCondation": true,
-              "name": "Serial Number Assignment",
-              "url": "#"
+              "name": lang.SERIALNUM_ASSIGNMENT,
+              "url": "app.shopfloorexecution.sfeserialassign"
               }
             ]
           }
@@ -1195,16 +1198,21 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration",
+      "menuName": lang.ADMINISTRATION,
       "ul": [
           {
-          "name": "Code Maintenance",
+          "name": lang.CODE_MAINTENANCE,
             "li": [
               {
-              "isHide": false,
-              "ifCondation": true,
-              "name": "Specific Instructions",
-              "url": "#"
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218);
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || (this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N'));
+            },
+              "name": lang.SPECIFIC_INSTRUCTIONS,
+              "url": "app.codemaintenance.specificinstruction.specificinstructionquery"
               }              
             ]
           },
@@ -1214,7 +1222,30 @@ let megaMenu = {
         ]
       },      
       { 
-      "menuName": "Setup"
+      "menuName": lang.SET_UP,
+      "ul": [
+          {
+            "li": [
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SRfrmSrSetup468);
+                 $log.info( "ngHideValue: ", ngHideValue);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.SUPPLIER_CATEGORY,
+              "url": "app.suppliercategory"
+              },
+              {
+              "isHide": false,
+              "ifCondation": true,
+              "name": lang.SUPPLIER_LETTER_TYPE,
+              "url": "app.suppliermanagement.suppliercommadmin.letterlist"
+              }
+              
+            ]
+          }
+        ]
       }
     ]
   }
@@ -1812,17 +1843,20 @@ let megaMenu = {
           {
             "li": [
               {
-            "isHide": false,
+            "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SFEfrmGOperation828);
+                return ngHideValue;
+            },
             "ifCondation": true,
             "name": lang.OPERATION_CODE,
-            "url": "app.shopfloorexecution"
+            "url": "app.operationcode.operationcodequery"
               }
             ]
           }
         ]
       },
       { 
-      "menuName": lang.CODE_MAINTENANCE
+      "menuName": "General"
       },
       { 
         "menuName": "Master Data",
