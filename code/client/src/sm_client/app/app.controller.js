@@ -1049,22 +1049,37 @@ let megaMenu = {
           {
             "li": [
               {
-              "isHide": false,
-              "ifCondation": true,
-              "name": "Serial Number Assignment",
-              "url": "#"
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userCanViewPage('SFEfrmGSerialAssignments822'));
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return (this.userCanViewPage('SFEfrmGSerialAssignments822'))
+            },
+              "name": lang.SERIALNUM_ASSIGNMENT,
+              "url": "app.shopfloorexecution.sfeserialassign"
               },
               {
-              "isHide": false,
-              "ifCondation": true,
-              "name": "Shop Floor",
-              "url": "#"
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userCanViewPage('SFEfrmSfeProcess822'));
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return (this.userData.moduleId == this.enums.MODULE_NAME.SFE);
+            },
+              "name": lang.SHOP_FLOOR,
+              "url": "app.shopfloorexecution.sfelist"
               },
               {
-              "isHide": false,
-              "ifCondation": true,
-              "name": "Work Instructions",
-              "url": "#"
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userCanViewPage('SFEfrmSfeWorkInstructions822'));
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return ((this.vari[0].ENVIRONMENT != 'PROD')&&this.userCanViewPage('SFEfrmGSerialAssignments822'));
+            },
+              "name": lang.WORK_INSTRUCTION,
+              "url": "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery"
               }
             ]
           }
@@ -1074,77 +1089,107 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration",
+      "menuName": lang.ADMINISTRATION,
       "ul": [
           {
-          "name": "Code Maintenance",
+          "name": lang.CODE_MAINTENANCE,
             "li": [
               {
-              "isHide": false,
-              "ifCondation": true,
-              "name": "Specific Instructions",
-              "url": "#"
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218);
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N')
+            },
+              "name": lang.SPECIFIC_INSTRUCTIONS,
+              "url": "app.codemaintenance.specificinstruction.specificinstructionquery"
               }              
             ]
           },
           {
           "name": "General",
-            "li": [
+           "li": [
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389);
+                return ngHideValue;
+            },
               "ifCondation": true,
               "name": "Commodity to Common Relation",
-              "url": "#"
+              "url": "app.auditadministration.amcommodityquery"
               },
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userCanViewPage('IPfrmIpCommCrit121') || this.vari[0].ENVIRONMENT === 'PROD');
+                return ngHideValue;
+            },
               "ifCondation": true,
-              "name": "Common Criteria",
-              "url": "#"
+              "name": lang.COMMON_CRITERIA,
+              "url": "app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriteriaquery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpFirstReceipt121);
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return (this.vari[0].ENVIRONMENT != 'PROD');
+            },
+              "name": lang.FAI_INSPECT,
+              "url": "app.fai.faiquery"
               },
               {
               "isHide": false,
-              "ifCondation": true,
-              "name": "First Article Inspection",
-              "url": "#"
+              "ifCondation": function () {
+                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N'));
+            },
+              "name": lang.OPERATION_COMMON_RELATION,
+              "url": "app.operationtocommonrelation.operationtocommonquery"
               },
               {
               "isHide": false,
-              "ifCondation": true,
-              "name": "Operation to Common Relation",
-              "url": "#"
+              "ifCondation": function () {
+                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N'));
+            },
+              "name": lang.PART_GROUP_TO_COMMON_RELATION,
+              "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
               },
               {
-              "isHide": false,
-              "ifCondation": true,
-              "name": "Part Group to Common Relation",
-              "url": "#"
-              },
-              {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.AMfrmAmProcToCrit389);
+                return ngHideValue;
+            },
               "ifCondation": true,
               "name": "Process to Common Relation",
-              "url": "#"
+              "url": "app.auditadministration.amprocessquery"
               },
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCriteria121);
+                return ngHideValue;
+            },
               "ifCondation": true,
-              "name": "Specific Criteria",
-              "url": "#"
-              }              
+              "name": lang.SPECIFIC_CRITERIA,
+              "url": "app.specificcriteria.specificcriteriaquery"
+              }             
             ]
           }
         ]
       },      
       { 
-      "menuName": "Setup","ul": [
+      "menuName": lang.SET_UP,
+      "ul": [
           {
             "li": [
               {
-              "isHide": false,
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.SFEfrmGOperation828);
+                return ngHideValue;
+            },
               "ifCondation": true,
-              "name": "Operation Code",
-              "url": "#"
+              "name": lang.OPERATION_CODE,
+              "url": "app.operationcode.operationcodequery"
               },
               {
               "isHide": false,
@@ -1168,8 +1213,6 @@ let megaMenu = {
 };
         return megaMenu;
         }
-
-
 
 getConfigurationManagement( lang ) {
 let megaMenu = {
@@ -1276,10 +1319,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1299,10 +1342,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration",
+      "menuName": lang.ADMINISTRATION,
       "ul": [
           {
-          "name": "Code Maintenance"
+          "name": lang.CODE_MAINTENANCE
           },
           {
           "name": "General",
@@ -1376,7 +1419,7 @@ let megaMenu = {
         ]
       },      
       { 
-      "menuName": "Setup"
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1408,10 +1451,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration",
+      "menuName": lang.ADMINISTRATION,
       "ul": [
           {
-          "name": "Code Maintenance",
+          "name": lang.CODE_MAINTENANCE,
             "li": [
               {
               "isHide": false,
@@ -1435,7 +1478,7 @@ let megaMenu = {
         ]
       },      
       { 
-      "menuName": "Setup"
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1456,10 +1499,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1479,10 +1522,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP 
       }
     ]
   }
@@ -1632,7 +1675,8 @@ let megaMenu = {
         ]
       },      
       { 
-      "menuName": "Setup","ul": [
+      "menuName": lang.SET_UP,
+      "ul": [
           {
             "li": [
               {
@@ -1694,10 +1738,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP 
       }
     ]
   }
@@ -1734,10 +1778,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP 
       }
     ]
   }
@@ -1757,10 +1801,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1780,10 +1824,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1803,10 +1847,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1842,10 +1886,10 @@ let megaMenu = {
       "menuName": "Reports"
       },
       { 
-      "menuName": "Administration"
+      "menuName": lang.ADMINISTRATION
       },      
       { 
-      "menuName": "Setup" 
+      "menuName": lang.SET_UP
       }
     ]
   }
@@ -1909,6 +1953,7 @@ let megaMenu = {
 };
         return megaMenu;
         }
+
 
 }
 
