@@ -757,7 +757,7 @@ input[type="button"].btn-block {
 .page-header.navbar .page-logo {
     float: left;
     display: block;
-    width: auto!important;
+    width: 235px !important;
     height: 50px;
     padding-left: 20px!important;
     padding-right: 20px!important;
@@ -768,13 +768,13 @@ a {
     color: $anchore-color;
 }
 
-.page-header.navbar .page-logo .logo-default {
+.page-header.navbar .logo-default {
     width: 35px;
     height: 25px;
     margin: 12px 10px 12px 0;
 }
 
-.page-header.navbar .page-logo .logo-title {
+.page-header.navbar .logo-title {
     color: $userinfo-color;
 }
 
@@ -1334,7 +1334,8 @@ $screen-md-min: 992px !default;
 @media (min-width: $screen-md-min) {  /* 992px */
 	/* Page Header Fixed */
 	#stickySidebar {
-			position: fixed;
+      position: fixed;
+      z-index: 9999999 !important;
     }
 }
 
@@ -1805,6 +1806,9 @@ $screen-md-min: 992px !default;
     .page-sidebar .sidebar-search.sidebar-search-bordered .input-group .input-group-btn .btn,
     .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .sidebar-search.sidebar-search-bordered .input-group .input-group-btn .btn {
       margin-right: 6px; }
+    .page-sidebar-fixed .page-sidebar .page-sidebar-menu > li > a .icon-img img{
+        width: 24px;
+      }
 
 @media (min-width: 992px) {
   /* 992px */
@@ -2082,6 +2086,20 @@ $screen-md-min: 992px !default;
   overflow-x: hidden;
   height: calc(100vh - 15vh);
  }
+
+ .page-logo a {
+  display: inline-block;
+  width: 30px;
+  padding: 2px;
+  font-size: 16px;
+  border: solid 1px rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.2);
+  border-radius: 6px;
+  margin: 10px 5px;
+  text-align: center;
+  color: #fff;
+	}
+
 @media (max-width: 991px) {
   /* 991px */
   .page-sidebar {
@@ -2098,7 +2116,7 @@ $screen-md-min: 992px !default;
         display: none !important; }
       .page-sidebar.navbar-collapse.in {
         border-top: 0 !important;
-        margin: 20px;
+        margin: 0px;
         position: relative;
         overflow: hidden !important;
         overflow-y: auto !important;
