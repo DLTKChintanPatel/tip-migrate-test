@@ -1,4 +1,4 @@
-// LINT_TAG 88B2FB9179F4607F5527FA707D3D9CFD8502D57CA8EE4591929512D3538BDD1A
+// LINT_TAG 3FC1BD24934C4B86510BC6D035E92500AE4D7EA3BF0B5F844B4FEFCD50BB833F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
+import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
@@ -611,6 +612,22 @@ public class IPInspectionController {
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GetIpCriteriaHistAuditTrailResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ipMaintenance/getIpCommonCriteriaHistory", method = RequestMethod.PUT)
+    public GetIpCommonCriteriaHistAuditTrailResponseDTO getIpCommonCriteriaHistory(@RequestBody IpCommonCriteriaBaseRequestDTO request){
+        GetIpCommonCriteriaHistAuditTrailResponseDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = inspectionService.getIpCommonCriteriaHistory(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GetIpCommonCriteriaHistAuditTrailResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

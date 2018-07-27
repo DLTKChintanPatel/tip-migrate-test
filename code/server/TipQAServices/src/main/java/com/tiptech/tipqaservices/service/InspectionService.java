@@ -1,4 +1,4 @@
-// LINT_TAG C5C1490EF40999AB112B18C253492265E23634A0B0A5907937A272D6699B36E2
+// LINT_TAG C9C5735E9B2B8D3E4BB64BE3E2953EA5042C234AE6728821DC443B7D07B41345
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -109,6 +109,7 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
+import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
@@ -3787,6 +3788,12 @@ public class InspectionService {
     public GetIpCriteriaHistAuditTrailResponseDTO getIpCriteriaHistory(IpCriteriaBaseRequestDTO request) throws Exception{
         GetIpCriteriaHistAuditTrailResponseDTO response = new GetIpCriteriaHistAuditTrailResponseDTO();
         response.setIpCriteriaHistList(inspectionDAO.getIpCriteriaHistory(request.getCritSn(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public GetIpCommonCriteriaHistAuditTrailResponseDTO getIpCommonCriteriaHistory(IpCommonCriteriaBaseRequestDTO request) throws Exception{
+        GetIpCommonCriteriaHistAuditTrailResponseDTO response = new GetIpCommonCriteriaHistAuditTrailResponseDTO();
+        response.setIpCommonCriteriaHistList(inspectionDAO.getIpCommonCriteriaHistory(request.getCritCode(), request.getBusinessUnit()));
         return response;
     }
     

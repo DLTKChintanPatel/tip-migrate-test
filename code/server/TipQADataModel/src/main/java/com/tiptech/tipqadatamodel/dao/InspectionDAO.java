@@ -1,4 +1,4 @@
-// LINT_TAG 254BC392F70742FCE33C1BB5A2D60F121F596A413A996F4029F7D5DD0C715759
+// LINT_TAG AA940A396C4D0E3B44919FFA62527B6CF4668ECDF2B745C87082C48FF312ED1A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -2364,6 +2364,15 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Restrictions.eq( "critSn", critSn ) );
         List<IpCriteriaHist> critAuditTrailList = (List<IpCriteriaHist>) cr.list();
+        return critAuditTrailList;
+    }
+    
+    public List<IpCommCritHist> getIpCommonCriteriaHistory (String critCode, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpCommCritHist.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        List<IpCommCritHist> critAuditTrailList = (List<IpCommCritHist>) cr.list();
         return critAuditTrailList;
     }
     

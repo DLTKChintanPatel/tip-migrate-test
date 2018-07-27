@@ -2737,7 +2737,6 @@ YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS = Yo
 IP_CRIT_EXIST = A duplicate active or inactive Criteria record with a matching header already exists in the database.
 IP_CRIT_NOT_FOUND = Ip Criteria does not exist in the Database.
 SPECIFIC_CRITERIA_HISTORY = Specific Criteria History
-
 WARNING = Warning
 IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED = Is this attachment considered "Proprietary" or "Export Restricted"?
 ERROR = Error
@@ -2770,3 +2769,4 @@ PART_GROUP_LIST = Part Group List
 COMMON_CRITERIA_RELATION = Common Criteria Relation
 PART_GROUP_TO_COMMON_RELATION = Part Group to Common Relation
 NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST = No Part Numbers were found that are associated to the selected Routing Record. If you wish to use a Part Number to manage your Work Instructions, please enter a Part Number in the header and refresh
+COMMON_CRITERIA_HISTORY = Common Criteria History
