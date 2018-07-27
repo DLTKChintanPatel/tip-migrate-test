@@ -1,14 +1,10 @@
 'use strict';
 var testId = 'AUTO-PMR-095';
 var dataSet = 'PMR006';
-
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var since = require('jasmine2-custom-message');
 var TipGrid = requirePO('TipGrid');
-var sideMenu = requirePO('SideMenu')
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
-var topMenu = requirePO('TopMenu')
 var supplierCategory = requirePO('SupplierCategory');
 var list = requirePO('SupplierCategory/List');
 var receiving = requirePO('SupplierCategory/Receiving');

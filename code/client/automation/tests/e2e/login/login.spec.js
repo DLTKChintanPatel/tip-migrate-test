@@ -1,6 +1,6 @@
-var loginPage = requirePO('LoginPage');
-var sideMenu = requirePO('SideMenu');
-var topMenu = requirePO('TopMenu');
+
+;
+
 
 describe('Login Page', function() {
 	beforeEach(function() {

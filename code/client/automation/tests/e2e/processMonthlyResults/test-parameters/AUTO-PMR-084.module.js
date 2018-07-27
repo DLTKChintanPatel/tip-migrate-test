@@ -1,7 +1,6 @@
 'use strict';
 var testId = 'AUTO-PMR-084';
 var dataSet = 'PMR001';
-
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
 try {
     var data = require(datapath + dataSet + '.module');

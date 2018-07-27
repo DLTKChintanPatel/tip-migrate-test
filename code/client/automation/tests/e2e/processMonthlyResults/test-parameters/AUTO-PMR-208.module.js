@@ -1,10 +1,7 @@
 'use strict';
 var testId = 'AUTO-PMR-208';
 var dataSet = 'PMR001';
-var since = require('jasmine2-custom-message');
-
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var sideMenu = requirePO('SideMenu')
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
 

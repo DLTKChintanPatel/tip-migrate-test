@@ -2,17 +2,12 @@
 
 var testId = 'AUTO-PMR-020';
 var dataSet = 'PMR001';
-
-var since = require('jasmine2-custom-message');
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var sideMenu = requirePO('SideMenu')
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var oneMonth = requirePO('ProcessMonthlyResults/OneMonth');
 var threeMonth = requirePO('ProcessMonthlyResults/ThreeMonth');
 var sixMonth = requirePO('ProcessMonthlyResults/SixMonth');
 var twelveMonth = requirePO('ProcessMonthlyResults/TwelveMonth');
-var topMenu = requirePO('TopMenu');
-var loginPage = requirePO('LoginPage');
 var supplierCategory = requirePO('SupplierCategory');
 var list = requirePO('SupplierCategory/List');
 var receiving = requirePO('SupplierCategory/Receiving');

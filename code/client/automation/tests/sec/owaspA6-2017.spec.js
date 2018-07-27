@@ -1,6 +1,6 @@
 //OWASP A6-2017 Security Misconfiguration Tests
-var loginPage = requirePO('LoginPage');
-var topMenu = requirePO('TopMenu');
+
+
 
 describe('OWASP-A6-2017 - Security Misconfiguration Tests', function() {
 	beforeEach(function() {

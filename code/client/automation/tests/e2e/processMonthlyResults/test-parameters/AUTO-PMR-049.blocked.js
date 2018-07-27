@@ -1,8 +1,4 @@
 'use strict';
-
-var since = require('jasmine2-custom-message');
-var sideMenu = requirePO('SideMenu')
-var loginPage = requirePO('LoginPage');
 var TipGrid = requirePO('TipGrid');
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var receivingDelivery = requirePO('/ProcessMonthlyResults/ReceivingDelivery');

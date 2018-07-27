@@ -1,5 +1,5 @@
 var c = requireHelper('CommonTools');
-var since = require('jasmine2-custom-message');
+
 
 var TipGrid = function () {
     var self = this;

@@ -13,7 +13,7 @@ var CommonTests = function () {
             since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
             since(field.name + ' was an empty string.').expect(value).not.toBe('');
             since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-            since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
+            since(field.name + ' contained a falsy value.').expect(value).toBeTruthy();
         });
     };
 

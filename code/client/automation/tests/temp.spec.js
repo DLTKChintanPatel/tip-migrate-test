@@ -1,8 +1,8 @@
 //temp.js
 var c = requireHelper('CommonTools');
-var loginPage = requirePO('LoginPage');
-var topMenu = requirePO('TopMenu');
-var sideMenu = requirePO('SideMenu');
+
+
+;
 var supplierCategory = requirePO('SupplierCategory');
 var receiving = requirePO('SupplierCategory/Receiving');
 var comments = requirePO('SupplierCategory/Comments');
@@ -14,8 +14,8 @@ var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
 var poDelivery = requirePO('ProcessMonthlyResults/PODelivery');
 var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
 var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
-var using = require('jasmine-data-provider');
-var since = require('jasmine2-custom-message');
+
+
 var data = require('../data/databases/ora12cr2-dt/test_710/pmr001.module');
 var supplierMaster = requirePO('SupplierMaster');
 var smQuery = requirePO('SupplierMaster/Query');

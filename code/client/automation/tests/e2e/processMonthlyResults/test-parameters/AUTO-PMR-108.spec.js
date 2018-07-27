@@ -1,8 +1,4 @@
 'use strict';
-
-var since = require('jasmine2-custom-message');
-var sideMenu = requirePO('SideMenu')
-var loginPage = requirePO('LoginPage');
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
 var sql = requireHelper('SQLTools');

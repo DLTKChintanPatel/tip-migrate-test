@@ -5,6 +5,7 @@ var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
 var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
 var correctiveAction = requirePO('ProcessMonthlyResults/CorrectiveAction');
 var nonconformance = requirePO('ProcessMonthlyResults/Nonconformance');
+
 module.exports = {
     receivingDelivery: {
         pageObj: receivingDelivery,

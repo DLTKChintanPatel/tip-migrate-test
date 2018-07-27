@@ -1,11 +1,8 @@
 'use strict';
 var testId = 'AUTO-PMR-142';
 var dataSet = 'PMR001';
-
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var topMenu = requirePO('TopMenu')
 var supplierCategory = requirePO('SupplierCategory');
-var sideMenu = requirePO('SideMenu')
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var poDelivery = requirePO('ProcessMonthlyResults/PODelivery');
 var list = requirePO('SupplierCategory/List');

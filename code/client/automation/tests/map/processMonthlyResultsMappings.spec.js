@@ -1,14 +1,14 @@
 //This is a set of tests just to validate that all elements of all page objects have been mapped correctly by me.
 var c = requireHelper('CommonTools');
-var loginPage = requirePO('LoginPage');
-var topMenu = requirePO('TopMenu');
-var sideMenu = requirePO('SideMenu');
+
+
+;
 var supplierCategory = requirePO('SupplierCategory');
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
 var TipGrid = requirePO('TipGrid');
-var using = require('jasmine-data-provider');
-var since = require('jasmine2-custom-message');
+
+
 
 
 describe('Process Monthly Results Page Mappings', function() {

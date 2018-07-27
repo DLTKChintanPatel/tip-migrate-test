@@ -1,16 +1,12 @@
 'use strict';
 var testId = 'AUTO-PMR-211';
 var dataSet = 'PMR001';
-var since = require('jasmine2-custom-message');
-
 var datapath = path.data + 'databases/' + browser.params.database.server + '/' + browser.params.database.user + '/';
-var since = require('jasmine2-custom-message');
-var sideMenu = requirePO('SideMenu')
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
 //TODO: There's an issue with logging all the way out in this test module that I will need to fix later. It's probably due to how the PMR.spec file is set up.
-// var topMenu = requirePO('TopMenu');
-// var loginPage = requirePO('LoginPage');
+// 
+// 
 
 try {
     var data = require(datapath + dataSet + '.module');

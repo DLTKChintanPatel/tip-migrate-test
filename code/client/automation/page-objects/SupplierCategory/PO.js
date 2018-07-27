@@ -8,6 +8,11 @@ var PO = function () {
 
     //Scale Factor
     self.rateMethodDropdown = self.scope.$('select[ng-model="vm.poRateMethod"]');
+    // self.rateMethodDropdown = {
+    //     name: 'PO Rate Method Dropdown',
+    //     elem: self.scope.$('select[ng-model="vm.poRateMethod"]'),
+    //     db: 'SR_CATEGORY.PO_WINDOW_OR_SCALE'
+    // };
     self.allowPurchaseTypeField = self.scope.$('input[ng-model="vm.poPurchaseTypes"]');
 
     //Date Type

@@ -1,10 +1,5 @@
 'use strict';
-
-var since = require('jasmine2-custom-message');
 var TipGrid = requirePO('TipGrid');
-var sideMenu = requirePO('SideMenu')
-var topMenu = requirePO('TopMenu')
-var loginPage = requirePO('LoginPage');
 var sql = requireHelper('SQLTools');
 var em = requirePO('Modals/ErrorModal');
 var Chance = require('chance');

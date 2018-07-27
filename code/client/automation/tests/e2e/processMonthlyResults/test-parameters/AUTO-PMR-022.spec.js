@@ -20,10 +20,11 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
 
         var chance = new Chance();
         var recordQuery = 'SELECT R.SUPPLIER AS SUPPLIER, R.DATE_REC AS DATE_REC FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND R.DATE_REC IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND G.BUSINESS_UNIT = \'' + businessUnit + '\' AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
-        var failQuery = 'select * from ri_record where date_rec > sysdate';
+        // var failQuery = 'select * from ri_record where date_rec > sysdate';
         sql.query(recordQuery).then(function (result) {
             since('No usable data returned from SQL query.').expect(result.length > 0).toBe(true);
             console.log('Size of returned results: ' + result.length);
+            console.log('Sample line from DB: ' + JSON.stringify(result[0]));
             var num = chance.integer({
                 min: 0,
                 max: result.length - 1
