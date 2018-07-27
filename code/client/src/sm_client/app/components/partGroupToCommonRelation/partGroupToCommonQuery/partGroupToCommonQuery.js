@@ -13,20 +13,20 @@ import Grid from '../../grid/grid';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
-let partGroupToCommonQuery = angular.module('partgrouptocommonquery', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+let partGroupToCommonQuery = angular.module( 'partgrouptocommonquery', [
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'
     // 'adminuidrawer','tipqauicomponent'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.partgrouptocommonrelation.partgrouptocommonquery', {
-                url: '/partgrouptocommonquery',
-                template: '<partgrouptocommonquery></partgrouptocommonquery>'
-            });
-    })
-.directive('partgrouptocommonquery', partGroupToCommonQueryComponent)
-.factory('partGroupToCommonQueryService', partGroupToCommonQueryService.factory);
+            .state( 'app.partgrouptocommonrelation.partgrouptocommonquery', {
+                "url":      '/partgrouptocommonquery',
+                "template": '<partgrouptocommonquery></partgrouptocommonquery>'
+            } );
+    } )
+    .directive( 'partgrouptocommonquery', partGroupToCommonQueryComponent )
+    .factory( 'partGroupToCommonQueryService', partGroupToCommonQueryService.factory );
 
 export default partGroupToCommonQuery;

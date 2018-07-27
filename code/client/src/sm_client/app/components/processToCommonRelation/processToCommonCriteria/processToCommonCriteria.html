@@ -1,0 +1,20 @@
+<div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
+    <div class="row ">
+        <div class="col-xs-12">
+            <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openCommonCriteriaForm()">Insert Multiple</button>
+        </div>
+    </div>
+    <div class="row">        
+        <div class="col-xs-12">
+            <tipgrid 
+                gridcontainer="vm.processToCommonCriteriaGridContainer" 
+                gridconfig="vm.processToCommonCriteriaGridConfig" 
+                results="vm.processToCommonCriteriaGridData" 
+                gridcanedit="!vm.screenIsViewOnly"
+                lang="vm.vari[0]"
+                pagescope="vm">
+            </tipgrid>
+        </div>
+    </div>
+</div>
+<tipcommoncriteriafindform lang="vm.vari[0]" style="z-index: 1070;" pagescope="vm"></tipcommoncriteriafindform>

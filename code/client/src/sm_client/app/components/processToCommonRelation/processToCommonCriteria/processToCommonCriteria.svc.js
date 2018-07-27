@@ -1,0 +1,87 @@
+'use strict';
+import $log from 'hlog';
+
+class ProcessToCommonCriteriaService {
+    constructor ( dataService ) {
+        this.dataService = dataService;
+    }
+
+    getProcessToCommonCriteriaList ( params ) {
+        return this.dataService.getIpProcessToCommonCriteriaList( params ).then( result => result.data );
+    }
+
+    getProcessToCommonCriteria ( params ) {
+        return this.dataService.getIpProcessToCommonCriteria( params ).then( result => result.data );
+    }
+
+    saveOrUpdateProcessToCommonCriteria ( params ) {
+        return this.dataService.saveOrUpdateIpProcessToCommonCriteria( params ).then( result => result.data );
+    }
+
+    saveMultipleProcessToCommonCriteria  ( params ) {
+        return this.dataService.saveMultipleIpProcessToCommonCriteria( params ).then( result => result.data );
+    }
+
+    deleteProcessToCommonCriteria ( params ) {
+        return this.dataService.deleteIpProcessToCommonCriteria( params ).then (result => result.data );
+    }
+
+    getCriteriaGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'criteriaCode',
+                "allowEditing": false,
+                "caption":      lang.SPECIFIC_CRIT_CODE,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'description',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption":   lang.DISPLAY_ORDER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revisedBy',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateRevised',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }, 
+            {
+                "alignment":    'center',
+                "dataField":    'originatingBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+        ];
+        return columns;
+    }
+
+    static factory ( dataService ) {
+        return new ProcessToCommonCriteriaService( dataService );
+    }
+}
+
+ProcessToCommonCriteriaService.factory.$inject = [ 'dataService' ];
+export default ProcessToCommonCriteriaService;

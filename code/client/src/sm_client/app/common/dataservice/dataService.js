@@ -507,8 +507,8 @@ class DataService {
         return this.doPut( 'ip/findFaiRecord', params );
     }
 
-    getAqlSampleList(params){
-        return this.doPut('/getAqlSampleList', params);
+    getAqlSampleList ( params ) {
+        return this.doPut( '/getAqlSampleList', params );
     }
 
     getTcSetup ( qryParms ) {
@@ -1156,20 +1156,20 @@ class DataService {
         return this.doPut( 'ipMaintenance/getIpSpecificCrit', params );
     }
 
-    saveIpCriteriaRecord(params){
+    saveIpCriteriaRecord ( params ) {
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
-    getDescriptionListsData(){
-        return this.doPut('ipMaintenance/getSpecCritDetailDropDownInfo');
+    getDescriptionListsData () {
+        return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
     }
 
-    getIpCriteriaHistory(params){
-        return this.doPut('ipMaintenance/getIpCriteriaHistory', params);
+    getIpCriteriaHistory ( params ) {
+        return this.doPut( 'ipMaintenance/getIpCriteriaHistory', params );
     }
 
-    deleteIpCriteria(params){
-        return this.doPut('ipMaintenance/deleteIpCriteria', params);
+    deleteIpCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCriteria', params );
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -1422,7 +1422,7 @@ class DataService {
         return this.doPut( 'audit/getProcessCodeListForProcessCodesToCommonCritRel', params );
     }
 
-    getProcessToCommonCriteriaList ( params ) {
+    getAmProcessToCommonCriteriaList ( params ) {
         return this.doPut( 'audit/getAmProcessToCommonCritRelList', params );
     }
 
@@ -2547,7 +2547,9 @@ class DataService {
 
     findWorkCenterList ( params ) {
         return this.doPut( 'find/getWorkCenter', params );
-    } findProcessCodeList ( params ) {
+    }
+
+    findProcessCodeList ( params ) {
         return this.doPut( 'find/getProcessCodeListPerModule', params );
     }
 
@@ -2616,7 +2618,6 @@ class DataService {
         return this.doPut( 'dm/dmType', params );
     }
 
-    
     getDmTypeList ( params ) {
         return this.doPut( 'dm/dmTypeList', params );
     }
@@ -3045,7 +3046,7 @@ class DataService {
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
-//common relation
+    //common relation
     //operation to common relation
     getOperationToCommonCriteria ( params ) {
         return this.doPut( 'getOperationToCommonCriteria', params );
@@ -3058,32 +3059,53 @@ class DataService {
     saveOrUpdateOperationToCommonCriteria ( params ) {
         return this.doPut( 'createOrUpdateOperationToCommonCriteria', params );
     }
-    
-    deleteOperationToCommonCriteria( params ){
+
+    deleteOperationToCommonCriteria ( params ) {
         return this.doPut( 'deleteOperationToCommonCriteria', params );
     }
 
-    saveMultipleOperationToCommonCriteria( params ){
-        return this.doPut( 'insertMultipleOperationToCommonCriteria', params);
+    saveMultipleOperationToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
     }
     //part group to common relation
-    getPartGroupToCommonCriteriaList( params ){
-        return this.doPut( 'getPartGroupToCommonCriteriaList', params);
+    getPartGroupToCommonCriteriaList ( params ) {
+        return this.doPut( 'getPartGroupToCommonCriteriaList', params );
     }
-    getPartGroupToCommonCriteria( params ){
-        return this.doPut( 'getPartGroupToCommonCriteria', params);
+    getPartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'getPartGroupToCommonCriteria', params );
     }
-    saveOrUpdatePartGroupToCommonCriteria( params ){
-        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params);
+    saveOrUpdatePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params );
     }
-    saveMultiplePartGroupToCommonCriteria ( params ){
-        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params);
+    saveMultiplePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params );
     }
 
-    deletePartGroupToCommonCriteria ( params ){
-        return this.doPut( 'deletePartGroupToCommonCriteria', params);
+    deletePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'deletePartGroupToCommonCriteria', params );
     }
-    
+
+    //process to common relation
+    getIpProcessToCommonCriteriaList ( params ) {
+        return this.doPut( 'getIpProcessToCommonCriteriaList', params );
+    }
+
+    getIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'getIpProcessToCommonCriteria', params );
+    }
+
+    saveOrUpdateIpProcessToCommonCriteria  ( params ) {
+        return this.doPut( 'createOrUpdateIpProcessToCommonCriteria', params );
+    }
+
+    saveMultipleIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleIpProcessToCommonCriteria', params );
+    }
+
+    deleteIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'deleteIpProcessToCommonCriteria', params );
+    }
+
     // First Article Inspection
     queryFai ( params ) {
         return this.doPut( 'fai/queryFai', params );
@@ -3155,17 +3177,17 @@ class DataService {
     getWoOpStepRel ( params ) {
         return this.doPut( 'wo/getWoOpStepRel', params );
     }
-	
-    getRoutingStepRelation( params ){
-        return this.doPut('getRoutingStepRelation',params);
+
+    getRoutingStepRelation ( params ) {
+        return this.doPut( 'getRoutingStepRelation', params );
     }
 
-    getWorkInstructionList( params ){
-        return this.doPut('getWorkInstructionList', params );
+    getWorkInstructionList ( params ) {
+        return this.doPut( 'getWorkInstructionList', params );
     }
 
-    deletespecificinstructiondata( params ){
-        return this.doPut('deletespecificinstructiondata', params );
+    deletespecificinstructiondata ( params ) {
+        return this.doPut( 'deletespecificinstructiondata', params );
     }
 
     static factory ( $q, $http, restService ) {
