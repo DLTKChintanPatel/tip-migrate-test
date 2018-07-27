@@ -1,3 +1,4 @@
+// LINT_TAG 7452D6CDFC7977BE7DEC7ED03170F93EAEE92FEF9A6F70DAC4EFA7FA2BAA53E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,9 +6,11 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
@@ -38,170 +41,159 @@ import org.springframework.transaction.annotation.Transactional;
  *
  * @author jmc
  */
-@Repository(value = "DMDocumentDAO")
+@Repository( value = "DMDocumentDAO" )
 @Transactional
 
 public class DMDocumentDAO extends BaseDAO {
 
     @Autowired
+    private AgingDAO agingDAO;
+
+    @Autowired
     private SessionFactory sessionFactory;
 
-    public List<DmDocumentResultDTO> getDmDocumentList(String businessUnit, String supplier, String siteCode) {
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT DM_DOCUMENT.DMSN, \n");
-        sql.append("       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n");
-        sql.append("       DM_DOCUMENT.DOC_TITLE, \n");
-        sql.append("       DM_DOCUMENT.DOC_REV, \n");
-        sql.append("       DM_DOCUMENT.DM_STATUS, \n");
-        sql.append("       DM_DOCUMENT.DM_TYPE_CODE, \n");
-        sql.append("       DM_DOCUMENT.DM_CATEGORY, \n");
-        sql.append("       DM_DOCUMENT.DEPT_NUMBER, \n");
-        sql.append("       DM_DOCUMENT.DOC_AUTHOR, \n");
-        sql.append("       DM_DOCUMENT.OWNER, \n");
-        sql.append("       DM_DOCUMENT.DATE_MODIFIED, \n");
-        sql.append("       DM_DOCUMENT.FILENAME \n");
-        sql.append("FROM DM_DOCUMENT \n");
-        sql.append("INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n");
-        sql.append("    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
-        sql.append("INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n");
-        sql.append("    AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
-        sql.append("WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n");
-        sql.append("AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n");
-        sql.append("UNION \n");
-        sql.append("SELECT DM_DOCUMENT.DMSN, \n");
-        sql.append("  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n");
-        sql.append("  DM_DOCUMENT.DOC_TITLE, \n");
-        sql.append("  DM_DOCUMENT.DOC_REV, \n");
-        sql.append("  DM_DOCUMENT.DM_STATUS, \n");
-        sql.append("  DM_DOCUMENT.DM_TYPE_CODE, \n");
-        sql.append("  DM_DOCUMENT.DM_CATEGORY, \n");
-        sql.append("  DM_DOCUMENT.DEPT_NUMBER, \n");
-        sql.append("  DM_DOCUMENT.DOC_AUTHOR, \n");
-        sql.append("  DM_DOCUMENT.OWNER, \n");
-        sql.append("  DM_DOCUMENT.DATE_MODIFIED, \n");
-        sql.append("  DM_DOCUMENT.FILENAME \n");
-        sql.append("FROM DM_DOCUMENT \n");
-        sql.append("INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n");
-        sql.append("  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
-        sql.append("WHERE DM_DOCUMENT.BUSINESS_UNIT = :businessUnit \n");
-        sql.append("  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n");
+    public List<DmDocumentResultDTO> getDmDocumentList ( String businessUnit, String supplier, String siteCode ) {
+        StringBuilder sql = new StringBuilder( 1024 );
+        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
+        sql.append( "       DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_TITLE, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_REV, \n" );
+        sql.append( "       DM_DOCUMENT.DM_STATUS, \n" );
+        sql.append( "       DM_DOCUMENT.DM_TYPE_CODE, \n" );
+        sql.append( "       DM_DOCUMENT.DM_CATEGORY, \n" );
+        sql.append( "       DM_DOCUMENT.DEPT_NUMBER, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_AUTHOR, \n" );
+        sql.append( "       DM_DOCUMENT.OWNER, \n" );
+        sql.append( "       DM_DOCUMENT.DATE_MODIFIED, \n" );
+        sql.append( "       DM_DOCUMENT.FILENAME \n" );
+        sql.append( "FROM DM_DOCUMENT \n" );
+        sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
+        sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
+        sql.append( "    AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n" );
+        sql.append( "AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n" );
+        sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
+        sql.append( "UNION \n" );
+        sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
+        sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_TITLE, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_REV, \n" );
+        sql.append( "  DM_DOCUMENT.DM_STATUS, \n" );
+        sql.append( "  DM_DOCUMENT.DM_TYPE_CODE, \n" );
+        sql.append( "  DM_DOCUMENT.DM_CATEGORY, \n" );
+        sql.append( "  DM_DOCUMENT.DEPT_NUMBER, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_AUTHOR, \n" );
+        sql.append( "  DM_DOCUMENT.OWNER, \n" );
+        sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
+        sql.append( "  DM_DOCUMENT.FILENAME \n" );
+        sql.append( "FROM DM_DOCUMENT \n" );
+        sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
+        sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
+        sql.append( "WHERE DM_DOCUMENT.BUSINESS_UNIT = :businessUnit \n" );
+        sql.append( "  AND DM_DOCUMENT.ALLOW_VIEW_FROM_PORTAL = 'T' \n" );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("supplier", supplier);
-        query.setParameter("siteCode", siteCode);
+        SQLQuery query = session.createSQLQuery( sql.toString() );
+        query.setParameter( "businessUnit", businessUnit );
+        query.setParameter( "supplier", supplier );
+        query.setParameter( "siteCode", siteCode );
 
         List<Object[]> queryResponse = query.list();
         List<DmDocumentResultDTO> response = new ArrayList();
-        for (Object item[] : queryResponse) {
+        for ( Object item[] : queryResponse ) {
 
             DmDocumentResultDTO document = new DmDocumentResultDTO();
 
-            document.setDmsn(((BigDecimal) item[0]).longValueExact());
-            document.setDocumentIdentifier((String) item[1]);
-            document.setDocTitle((String) item[2]);
-            document.setDocRev((String) item[3]);
-            document.setDmStatus((String) item[4]);
-            document.setDmTypeCode((String) item[5]);
-            document.setDmCategory((String) item[6]);
-            document.setDeptNumber((String) item[7]);
-            document.setDocAuthor((String) item[8]);
-            document.setOwner((String) item[9]);
-            document.setDateModified((Date) item[10]);
-            document.setFilename((String) item[11]);
+            document.setDmsn( ( (BigDecimal) item[0] ).longValueExact() );
+            document.setDocumentIdentifier( (String) item[1] );
+            document.setDocTitle( (String) item[2] );
+            document.setDocRev( (String) item[3] );
+            document.setDmStatus( (String) item[4] );
+            document.setDmTypeCode( (String) item[5] );
+            document.setDmCategory( (String) item[6] );
+            document.setDeptNumber( (String) item[7] );
+            document.setDocAuthor( (String) item[8] );
+            document.setOwner( (String) item[9] );
+            document.setDateModified( (Date) item[10] );
+            document.setFilename( (String) item[11] );
 
-            response.add(document);
+            response.add( document );
         }
 
         return response;
     }
 
-    public DmDocumentResultDTO getDmDocument(long dmsn, String businessUnit) {
+    public DmDocumentResultDTO getDmDocument ( long dmsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(DmDocument.class);
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        Criteria cr = session.createCriteria( DmDocument.class );
+        cr.add( Restrictions.eq( "dmsn", dmsn ) );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         DmDocument vendor = (DmDocument) cr.uniqueResult();
 
         DmDocumentResultDTO result = new DmDocumentResultDTO();
 
-        if ((DmDocument) vendor == null) {
+        if ( (DmDocument) vendor == null ) {
             vendor = new DmDocument();
         }
-        BeanUtils.copyProperties(vendor, result);
+        BeanUtils.copyProperties( vendor, result );
 
-        if (vendor.getFilename() != null) {
-            result.setSuccess(Boolean.TRUE);
+        if ( vendor.getFilename() != null ) {
+            result.setSuccess( Boolean.TRUE );
         } else {
-            result.setSuccess(Boolean.FALSE);
+            result.setSuccess( Boolean.FALSE );
         }
         return result;
     }
 
-    public DmDocumentResultDTO getMaxDmDocument(String businessUnit) {
+    public DmDocumentResultDTO getMaxDmDocument ( String businessUnit ) {
 
         Session session = sessionFactory.getCurrentSession();
 
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(DmDocument.class);
-        Projection proj = Projections.max("dmsn");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.setProjection(proj);
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmDocument.class );
+        Projection proj = Projections.max( "dmsn" );
+        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        maxRevisionQuery.setProjection( proj );
 
-        Criteria cr = session.createCriteria(DmDocument.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Subqueries.propertyEq("dmsn", maxRevisionQuery));
+        Criteria cr = session.createCriteria( DmDocument.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Subqueries.propertyEq( "dmsn", maxRevisionQuery ) );
 
         DmDocument dmDocument = (DmDocument) cr.uniqueResult();
         DmDocumentResultDTO result = new DmDocumentResultDTO();
-        BeanUtils.copyProperties(dmDocument, result);
+        BeanUtils.copyProperties( dmDocument, result );
 
         return result;
     }
-    
+
     public long getNextDmsn ( String businessUnit ) {
-        ZNextId zNextIdDmDocument = getNext("DM_DOCUMENT", businessUnit, "DMSN");
+        ZNextId zNextIdDmDocument = getNext( "DM_DOCUMENT", businessUnit, "DMSN" );
         return zNextIdDmDocument.getNextId();
     }
 
-    public Boolean saveDmDocument(DmDocument smRecord) throws Exception {
+    public Boolean saveDmDocument ( DmDocument doc ) throws Exception {
         Transaction tx = null;
-        if (smRecord.getDmsn() == 0) {
-            smRecord.setDmsn( getNextDmsn( smRecord.getBusinessUnit() ) );
+        if ( doc.getDmsn() == 0 ) {
+            doc.setDmsn( getNextDmsn( doc.getBusinessUnit() ) );
+            isNew = true;
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate(smRecord);
+            tx.setTimeout( 1000 );
+
+            DmDocumentHist docHist = new DmDocumentHist();
+            org.apache.commons.beanutils.BeanUtils.copyProperties( docHist, doc );
+
+            session.saveOrUpdate( doc );
+
+            session.save( docHist );
+
             tx.commit();
             isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            isSuccess = false;
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
-    
-    public Boolean saveDmAppr( DmAppr record ) throws Exception {
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        Boolean isSuccess = false;
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            session.saveOrUpdate( record );
-            tx.commit();
-            isSuccess = true;
-        } catch (Exception e) {
-            if (tx != null) {
+        } catch ( Exception e ) {
+            if ( tx != null ) {
                 tx.rollback();
             }
             isSuccess = false;
@@ -212,457 +204,482 @@ public class DMDocumentDAO extends BaseDAO {
         return isSuccess;
     }
 
-    public List<DmDocumentResultDTO> getDmDocumentQueryList(DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes, DmPwadmin dmPwAdmin) {
-        StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT d.dmsn, \n");
-        sql.append(" d.doc_title, \n");
-        sql.append(" d.document_revision, \n");
-        sql.append(" d.date_create, \n");
-        sql.append(" d.dm_reference_doc, \n");
-        sql.append(" d.Project, \n");
-        sql.append(" d.Contract, \n");
-        sql.append(" d.priority_rating, \n");
-        sql.append(" d.Factory_code, \n");
-        sql.append(" d.location, \n");
-        sql.append(" d.program_code, \n");
-        sql.append(" d.fracas_identifier, \n");
-        sql.append(" d.product_group, \n");
-        sql.append(" d.product_subgroup, \n");
-        sql.append(" d.date_released, \n");
-        sql.append(" d.dept_number, \n");
-        sql.append(" d.dm_status, \n");
-        sql.append(" r.doc_superseded, \n");
-        sql.append(" d.document_identifier, \n");
-        sql.append(" d.who_resp, \n");
-        sql.append(" d.doc_review_date, \n");
-        sql.append(" t.type_restricted, \n");
-        sql.append(" d.doc_rev, \n");
-        sql.append(" r.doc_rev_index, \n");
-        sql.append(" r.dmrsn AS RelDmrsn, \n");
-        sql.append(" r.filename, \n");
-        sql.append(" d.dm_category, \n");
-        sql.append(" d.dm_type_code, \n");
-        sql.append(" d.dmrsn, \n");
-        sql.append(" d.doc_author, \n");
-        sql.append(" d.owner, \n");
-        sql.append(" d.business_unit, \n");
-        sql.append(" t.alw_view_obs_doc, \n");
-        sql.append(" t.alw_view_superseded_doc, \n");
-        sql.append(" t.alw_view_exp_review_date_doc, \n");
-        sql.append(" r.document_stored_as\n");
-        if ("T".equals(req.getIsOwnedByParent())) {
-            sql.append(" FROM  dm_released r, dm_type t, DM_CHILD_DOCS CHD, DM_DOCUMENT_HIST D \n");
-        }else{
-            sql.append(" FROM  dm_released r, dm_type t, DM_DOCUMENT_HIST D \n");
+    public Boolean saveDmAppr ( DmAppr record ) throws Exception {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.saveOrUpdate( record );
+            tx.commit();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
         }
-        sql.append(" WHERE (r.dmsn = d.dmsn \n");
-        sql.append(" AND r.business_unit = d.business_unit \n");
-        sql.append(" AND r.doc_rev = d.doc_rev) \n");
-        sql.append(" AND d.revision = \n");
-        sql.append(" (SELECT MAX (revision) \n");
-        sql.append("  FROM dm_document_hist x \n");
-        sql.append(" WHERE     x.doc_rev = r.doc_rev \n");
-        sql.append("  AND x.dmsn = d.dmsn \n");
-        sql.append(" AND x.business_unit = d.business_unit) \n");
-        sql.append(" AND t.dm_type_code = d.dm_type_code \n");
-        sql.append(" AND (   (t.business_unit = d.business_unit) \n");
-        sql.append(" OR (t.BUSINESS_UNIT IN (:businessUnitList))) \n");
-        sql.append(" AND d.dm_type_code NOT IN \n");
-        sql.append(" (SELECT dm_type_code \n");
-        sql.append(" FROM g_sec_to_dm_type \n");
-        sql.append(" WHERE     security_group IN \n");
-        sql.append(" (SELECT security_group \n");
-        sql.append(" FROM ac_id_secgrp_rel \n");
-        sql.append(" WHERE     loginid = :loginid \n");
-        sql.append(" AND business_unit = d.business_unit) \n");
-        sql.append(" AND business_unit = d.business_unit \n");
-        sql.append(" AND deny_view_edit = 'T') \n");
-        sql.append(" AND ( (d.dm_status <> 'VD')) \n");
-        if("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsdocSuperseded()) && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()))){
-        sql.append(" AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n");
-        }else{
-            sql.append(" AND ( (t.alw_view_superseded_doc <> 'P') ) \n");
+        return isSuccess;
+    }
+
+    public List<DmDocumentResultDTO> getDmDocumentQueryList ( DMDocumentQueryRequestDTO req, List<String> businessUnits, List<String> allowedTypes, DmPwadmin dmPwAdmin ) {
+        StringBuilder sql = new StringBuilder( 512 );
+        sql.append( "SELECT d.dmsn, \n" );
+        sql.append( " d.doc_title, \n" );
+        sql.append( " d.document_revision, \n" );
+        sql.append( " d.date_create, \n" );
+        sql.append( " d.dm_reference_doc, \n" );
+        sql.append( " d.Project, \n" );
+        sql.append( " d.Contract, \n" );
+        sql.append( " d.priority_rating, \n" );
+        sql.append( " d.Factory_code, \n" );
+        sql.append( " d.location, \n" );
+        sql.append( " d.program_code, \n" );
+        sql.append( " d.fracas_identifier, \n" );
+        sql.append( " d.product_group, \n" );
+        sql.append( " d.product_subgroup, \n" );
+        sql.append( " d.date_released, \n" );
+        sql.append( " d.dept_number, \n" );
+        sql.append( " d.dm_status, \n" );
+        sql.append( " r.doc_superseded, \n" );
+        sql.append( " d.document_identifier, \n" );
+        sql.append( " d.who_resp, \n" );
+        sql.append( " d.doc_review_date, \n" );
+        sql.append( " t.type_restricted, \n" );
+        sql.append( " d.doc_rev, \n" );
+        sql.append( " r.doc_rev_index, \n" );
+        sql.append( " r.dmrsn AS RelDmrsn, \n" );
+        sql.append( " r.filename, \n" );
+        sql.append( " d.dm_category, \n" );
+        sql.append( " d.dm_type_code, \n" );
+        sql.append( " d.dmrsn, \n" );
+        sql.append( " d.doc_author, \n" );
+        sql.append( " d.owner, \n" );
+        sql.append( " d.business_unit, \n" );
+        sql.append( " t.alw_view_obs_doc, \n" );
+        sql.append( " t.alw_view_superseded_doc, \n" );
+        sql.append( " t.alw_view_exp_review_date_doc, \n" );
+        sql.append( " r.document_stored_as\n" );
+        if ( "T".equals( req.getIsOwnedByParent() ) ) {
+            sql.append( " FROM  dm_released r, dm_type t, DM_CHILD_DOCS CHD, DM_DOCUMENT_HIST D \n" );
+        } else {
+            sql.append( " FROM  dm_released r, dm_type t, DM_DOCUMENT_HIST D \n" );
+        }
+        sql.append( " WHERE (r.dmsn = d.dmsn \n" );
+        sql.append( " AND r.business_unit = d.business_unit \n" );
+        sql.append( " AND r.doc_rev = d.doc_rev) \n" );
+        sql.append( " AND d.revision = \n" );
+        sql.append( " (SELECT MAX (revision) \n" );
+        sql.append( "  FROM dm_document_hist x \n" );
+        sql.append( " WHERE     x.doc_rev = r.doc_rev \n" );
+        sql.append( "  AND x.dmsn = d.dmsn \n" );
+        sql.append( " AND x.business_unit = d.business_unit) \n" );
+        sql.append( " AND t.dm_type_code = d.dm_type_code \n" );
+        sql.append( " AND (   (t.business_unit = d.business_unit) \n" );
+        sql.append( " OR (t.BUSINESS_UNIT IN (:businessUnitList))) \n" );
+        sql.append( " AND d.dm_type_code NOT IN \n" );
+        sql.append( " (SELECT dm_type_code \n" );
+        sql.append( " FROM g_sec_to_dm_type \n" );
+        sql.append( " WHERE     security_group IN \n" );
+        sql.append( " (SELECT security_group \n" );
+        sql.append( " FROM ac_id_secgrp_rel \n" );
+        sql.append( " WHERE     loginid = :loginid \n" );
+        sql.append( " AND business_unit = d.business_unit) \n" );
+        sql.append( " AND business_unit = d.business_unit \n" );
+        sql.append( " AND deny_view_edit = 'T') \n" );
+        sql.append( " AND ( (d.dm_status <> 'VD')) \n" );
+        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
+            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') OR (r.doc_superseded = 'F')) \n" );
+        } else {
+            sql.append( " AND ( (t.alw_view_superseded_doc <> 'P') ) \n" );
         }
 
 //         AND (    r.dmsn = d.dmsn
 //            AND r.business_unit = d.business_unit
 //            AND r.doc_rev = d.doc_rev)
 //         
-        sql.append(" AND r.business_unit IN (:businessUnitList) \n");
-        sql.append(" AND d.dmsn IN \n");
-        sql.append(" (SELECT dmsn \n");
-        sql.append(" FROM dm_document \n");
-        sql.append(" WHERE     dm_status NOT IN ('OBS') \n");
-        sql.append(" AND (business_unit = d.business_unit)) \n");
-        if ("F".equals(dmPwAdmin.getAlwObsoleteDocPrint())) {
-            sql.append(" AND (t.alw_view_obs_doc <> 'P') \n");
+        sql.append( " AND r.business_unit IN (:businessUnitList) \n" );
+        sql.append( " AND d.dmsn IN \n" );
+        sql.append( " (SELECT dmsn \n" );
+        sql.append( " FROM dm_document \n" );
+        sql.append( " WHERE     dm_status NOT IN ('OBS') \n" );
+        sql.append( " AND (business_unit = d.business_unit)) \n" );
+        if ( "F".equals( dmPwAdmin.getAlwObsoleteDocPrint() ) ) {
+            sql.append( " AND (t.alw_view_obs_doc <> 'P') \n" );
         }
 
-        if("F".equals(dmPwAdmin.getAlwSupersededDocPrint()) || ("F".equals(req.getIsdocSuperseded()) && "T".equals(dmPwAdmin.getAlwSupersededDocPrint()))){
-            sql.append(" AND (r.doc_superseded = 'F') \n");
+        if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
+            sql.append( " AND (r.doc_superseded = 'F') \n" );
         }
-        sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");
+        sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );
 
-        if ("T".equals(req.getIsParentDocument())) {
-            sql.append(" AND (d.Parent_Document = :isParentDocument) \n");
+        if ( "T".equals( req.getIsParentDocument() ) ) {
+            sql.append( " AND (d.Parent_Document = :isParentDocument) \n" );
         }
-        if ("T".equals(req.getIsOwnedByParent())) {
-            sql.append(" AND (chd.owned_by_parent = :isOwnedByParent) \n");
+        if ( "T".equals( req.getIsOwnedByParent() ) ) {
+            sql.append( " AND (chd.owned_by_parent = :isOwnedByParent) \n" );
         }
-        if ("T".equals(req.getIsFillInTemplate())) {
-            sql.append(" AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n");
+        if ( "T".equals( req.getIsFillInTemplate() ) ) {
+            sql.append( " AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n" );
         }
-        if (req.getDmsn() != 0) {
-            sql.append(" AND (D.DMSN = :dmsn) \n");
+        if ( req.getDmsn() != 0 ) {
+            sql.append( " AND (D.DMSN = :dmsn) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
-            sql.append(" AND (UPPER (D.DOC_TITLE) = :docTitle) \n");
+        if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
+            sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getDmTypeCode())) {
-            sql.append(" AND (D.DM_TYPE_CODE = :dmTypeCode) \n");
+        if ( !StringHelper.isNullorEmpty( req.getDmTypeCode() ) ) {
+            sql.append( " AND (D.DM_TYPE_CODE = :dmTypeCode) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getDocAuthor())) {
-            sql.append(" AND (D.DOC_AUTHOR = :author) \n");
+        if ( !StringHelper.isNullorEmpty( req.getDocAuthor() ) ) {
+            sql.append( " AND (D.DOC_AUTHOR = :author) \n" );
         }
-        sql.append(" AND (D.BUSINESS_UNIT = :businessUnit) \n");;
-        if (!StringHelper.isNullorEmpty(req.getOwner())) {
-            sql.append(" AND (D.OWNER = :owner) \n");
+        sql.append( " AND (D.BUSINESS_UNIT = :businessUnit) \n" );;
+        if ( !StringHelper.isNullorEmpty( req.getOwner() ) ) {
+            sql.append( " AND (D.OWNER = :owner) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getDocumentIdentifier())) {
-            sql.append(" AND (UPPER (D.DOCUMENT_IDENTIFIER) = :identifier) \n");
+        if ( !StringHelper.isNullorEmpty( req.getDocumentIdentifier() ) ) {
+            sql.append( " AND (UPPER (D.DOCUMENT_IDENTIFIER) = :identifier) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
-            sql.append(" AND (D.DEPT_NUMBER = :deptNumber) \n");
+        if ( !StringHelper.isNullorEmpty( req.getDeptNumber() ) ) {
+            sql.append( " AND (D.DEPT_NUMBER = :deptNumber) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
-            sql.append(" AND (UPPER (D.DM_REFERENCE_DOC) = :referenceDoc) \n");
+        if ( !StringHelper.isNullorEmpty( req.getDmReferenceDoc() ) ) {
+            sql.append( " AND (UPPER (D.DM_REFERENCE_DOC) = :referenceDoc) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getFactoryCode())) {
-            sql.append(" AND (D.FACTORY_CODE = :factoryCode) \n");
+        if ( !StringHelper.isNullorEmpty( req.getFactoryCode() ) ) {
+            sql.append( " AND (D.FACTORY_CODE = :factoryCode) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getLocation())) {
-            sql.append(" AND (D.LOCATION = :location) \n");
+        if ( !StringHelper.isNullorEmpty( req.getLocation() ) ) {
+            sql.append( " AND (D.LOCATION = :location) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getProgramCode())) {
-            sql.append(" AND (D.PROGRAM_CODE = 'PROGRAM1') \n");
+        if ( !StringHelper.isNullorEmpty( req.getProgramCode() ) ) {
+            sql.append( " AND (D.PROGRAM_CODE = 'PROGRAM1') \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getPriorityRating())) {
-            sql.append(" AND (D.PRIORITY_RATING = :priorityRating) \n");
+        if ( !StringHelper.isNullorEmpty( req.getPriorityRating() ) ) {
+            sql.append( " AND (D.PRIORITY_RATING = :priorityRating) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getProject())) {
-            sql.append(" AND ( (D.PROJECT = :project) \n");
+        if ( !StringHelper.isNullorEmpty( req.getProject() ) ) {
+            sql.append( " AND ( (D.PROJECT = :project) \n" );
         }
-        sql.append(" AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n");
-        sql.append(" (SELECT project \n");
-        sql.append(" FROM G_PROJECT_ID_REL \n");
-        sql.append(" WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n");
-        sql.append(" OR (d.project IS NULL))) \n");
-        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
-            sql.append(" AND r.dmsn IN \n");
-            sql.append(" (SELECT dmsn \n");
-            sql.append(" FROM G_DM_ITEM_MASTER_REL \n");
-            sql.append(" WHERE (PART_NUMBER = :partNumber) \n");
-            sql.append(" AND business_unit = r.business_unit) \n");
+        sql.append( " AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n" );
+        sql.append( " (SELECT project \n" );
+        sql.append( " FROM G_PROJECT_ID_REL \n" );
+        sql.append( " WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n" );
+        sql.append( " OR (d.project IS NULL))) \n" );
+        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
+            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " (SELECT dmsn \n" );
+            sql.append( " FROM G_DM_ITEM_MASTER_REL \n" );
+            sql.append( " WHERE (PART_NUMBER = :partNumber) \n" );
+            sql.append( " AND business_unit = r.business_unit) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
-            sql.append(" AND r.dmsn IN \n");
-            sql.append(" (SELECT DISTINCT DR.DMSN \n");
-            sql.append(" FROM DM_RELEASED DR, \n");
-            sql.append(" G_DM_CUSTOMER_REL  DCL, \n");
-            sql.append(" DM_DOCUMENT DD,\n");
-            sql.append(" G_CUSTOMER_SITES GCS \n");
-            sql.append(" WHERE DCL.G_CUSTOMER_PK IN \n");
-            sql.append(" (SELECT G_CUSTOMER_PK \n");
-            sql.append(" FROM G_CUSTOMER \n");
-            sql.append(" WHERE     (CUSTOMER_NUMBER = :customerNumber) \n");
-            sql.append(" AND business_unit = :businessUnit \n");
-            sql.append(" AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK \n");
-            sql.append(" AND DR.DMSN = DD.DMSN \n");
-            sql.append(" AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n");
+        if ( !StringHelper.isNullorEmpty( req.getCustomerNumber() ) ) {
+            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " (SELECT DISTINCT DR.DMSN \n" );
+            sql.append( " FROM DM_RELEASED DR, \n" );
+            sql.append( " G_DM_CUSTOMER_REL  DCL, \n" );
+            sql.append( " DM_DOCUMENT DD,\n" );
+            sql.append( " G_CUSTOMER_SITES GCS \n" );
+            sql.append( " WHERE DCL.G_CUSTOMER_PK IN \n" );
+            sql.append( " (SELECT G_CUSTOMER_PK \n" );
+            sql.append( " FROM G_CUSTOMER \n" );
+            sql.append( " WHERE     (CUSTOMER_NUMBER = :customerNumber) \n" );
+            sql.append( " AND business_unit = :businessUnit \n" );
+            sql.append( " AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK \n" );
+            sql.append( " AND DR.DMSN = DD.DMSN \n" );
+            sql.append( " AND DR.BUSINESS_UNIT = DD.BUSINESS_UNIT)) \n" );
         }
-        if (allowedTypes != null && !allowedTypes.isEmpty()) {
-            sql.append(" AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n");
+        if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
+            sql.append( " AND (d.DM_TYPE_CODE IN (:DM_TYPE_CODES)) \n" );
         } else {
-            sql.append(" AND (d.DM_TYPE_CODE = '999') \n");
+            sql.append( " AND (d.DM_TYPE_CODE = '999') \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getSupplier())) {
-            sql.append(" AND r.dmsn IN \n");
-            sql.append(" (SELECT dmsn \n");
-            sql.append(" FROM G_DM_VENDOR_REL \n");
-            sql.append(" WHERE (SUPPLIER = :supplier) AND business_unit = r.business_unit) \n");
+        if ( !StringHelper.isNullorEmpty( req.getSupplier() ) ) {
+            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " (SELECT dmsn \n" );
+            sql.append( " FROM G_DM_VENDOR_REL \n" );
+            sql.append( " WHERE (SUPPLIER = :supplier) AND business_unit = r.business_unit) \n" );
         }
-        if (!StringHelper.isNullorEmpty(req.getSiteCode())) {
-            sql.append(" AND r.dmsn IN \n");
-            sql.append(" (SELECT dmsn \n");
-            sql.append(" FROM G_DM_VENDOR_REL \n");
-            sql.append(" WHERE (SITE_CODE = :siteCode) \n");
-            sql.append(" AND business_unit = r.business_unit) \n");
+        if ( !StringHelper.isNullorEmpty( req.getSiteCode() ) ) {
+            sql.append( " AND r.dmsn IN \n" );
+            sql.append( " (SELECT dmsn \n" );
+            sql.append( " FROM G_DM_VENDOR_REL \n" );
+            sql.append( " WHERE (SITE_CODE = :siteCode) \n" );
+            sql.append( " AND business_unit = r.business_unit) \n" );
         }
-        sql.append("order by d.dmsn ASC");
+        sql.append( "order by d.dmsn ASC" );
 
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery( sql.toString() );
         //Add parameters in:
-        query.setParameterList("businessUnitList", businessUnits);
-        query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameter("loginid", req.getLoginId());
-        if (!StringHelper.isNullorEmpty(req.getSiteCode())) {
-            query.setParameter("siteCode", req.getSiteCode());
+        query.setParameterList( "businessUnitList", businessUnits );
+        query.setParameter( "businessUnit", req.getBusinessUnit() );
+        query.setParameter( "loginid", req.getLoginId() );
+        if ( !StringHelper.isNullorEmpty( req.getSiteCode() ) ) {
+            query.setParameter( "siteCode", req.getSiteCode() );
         }
-        if (!StringHelper.isNullorEmpty(req.getSupplier())) {
-            query.setParameter("supplier", req.getSupplier());
+        if ( !StringHelper.isNullorEmpty( req.getSupplier() ) ) {
+            query.setParameter( "supplier", req.getSupplier() );
         }
-        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
-            query.setParameter("partNumber", req.getPartNumber());
+        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
+            query.setParameter( "partNumber", req.getPartNumber() );
         }
-        if (!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
-            query.setParameter("customerNumber", req.getCustomerNumber());
+        if ( !StringHelper.isNullorEmpty( req.getCustomerNumber() ) ) {
+            query.setParameter( "customerNumber", req.getCustomerNumber() );
         }
-        if ("T".equals(req.getIsParentDocument())) {
-           query.setParameter("isParentDocument", req.getIsParentDocument());
+        if ( "T".equals( req.getIsParentDocument() ) ) {
+            query.setParameter( "isParentDocument", req.getIsParentDocument() );
         }
-        if ("T".equals(req.getIsOwnedByParent())) {
-            query.setParameter("isOwnedByParent", req.getIsOwnedByParent());
+        if ( "T".equals( req.getIsOwnedByParent() ) ) {
+            query.setParameter( "isOwnedByParent", req.getIsOwnedByParent() );
         }
-        if ("T".equals(req.getIsFillInTemplate())) {
-            query.setParameter("isFillInTemplate", req.getIsFillInTemplate());
+        if ( "T".equals( req.getIsFillInTemplate() ) ) {
+            query.setParameter( "isFillInTemplate", req.getIsFillInTemplate() );
         }
-        if (allowedTypes != null && !allowedTypes.isEmpty()) {
-            query.setParameterList("DM_TYPE_CODES", allowedTypes);
+        if ( allowedTypes != null && !allowedTypes.isEmpty() ) {
+            query.setParameterList( "DM_TYPE_CODES", allowedTypes );
         }
-        if (!StringHelper.isNullorEmpty(req.getDocTitle())) {
-            query.setParameter("docTitle", req.getDocTitle());
+        if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
+            query.setParameter( "docTitle", req.getDocTitle() );
         }
-        if (!StringHelper.isNullorEmpty(req.getDmTypeCode())) {
-            query.setParameter("dmTypeCode", req.getDmTypeCode());
+        if ( !StringHelper.isNullorEmpty( req.getDmTypeCode() ) ) {
+            query.setParameter( "dmTypeCode", req.getDmTypeCode() );
         }
-        if (!StringHelper.isNullorEmpty(req.getDocAuthor())) {
-            query.setParameter("author", req.getDocAuthor());
+        if ( !StringHelper.isNullorEmpty( req.getDocAuthor() ) ) {
+            query.setParameter( "author", req.getDocAuthor() );
         }
-        if (!StringHelper.isNullorEmpty(req.getOwner())) {
-            query.setParameter("owner", req.getOwner());
+        if ( !StringHelper.isNullorEmpty( req.getOwner() ) ) {
+            query.setParameter( "owner", req.getOwner() );
         }
-        if (!StringHelper.isNullorEmpty(req.getDocumentIdentifier())) {
-            query.setParameter("identifier", req.getDocumentIdentifier());
+        if ( !StringHelper.isNullorEmpty( req.getDocumentIdentifier() ) ) {
+            query.setParameter( "identifier", req.getDocumentIdentifier() );
         }
-        if (!StringHelper.isNullorEmpty(req.getDeptNumber())) {
-            query.setParameter("deptNumber", req.getDeptNumber());
+        if ( !StringHelper.isNullorEmpty( req.getDeptNumber() ) ) {
+            query.setParameter( "deptNumber", req.getDeptNumber() );
         }
-        if (!StringHelper.isNullorEmpty(req.getDmReferenceDoc())) {
-            query.setParameter("referenceDoc", req.getDmReferenceDoc());
+        if ( !StringHelper.isNullorEmpty( req.getDmReferenceDoc() ) ) {
+            query.setParameter( "referenceDoc", req.getDmReferenceDoc() );
         }
-        if (!StringHelper.isNullorEmpty(req.getFactoryCode())) {
-            query.setParameter("factoryCode", req.getFactoryCode());
+        if ( !StringHelper.isNullorEmpty( req.getFactoryCode() ) ) {
+            query.setParameter( "factoryCode", req.getFactoryCode() );
         }
-        if (!StringHelper.isNullorEmpty(req.getLocation())) {
-            query.setParameter("location", req.getLocation());
+        if ( !StringHelper.isNullorEmpty( req.getLocation() ) ) {
+            query.setParameter( "location", req.getLocation() );
         }
-        if (!StringHelper.isNullorEmpty(req.getProgramCode())) {
-            query.setParameter("programCode", req.getProgramCode());
+        if ( !StringHelper.isNullorEmpty( req.getProgramCode() ) ) {
+            query.setParameter( "programCode", req.getProgramCode() );
         }
-        if (!StringHelper.isNullorEmpty(req.getPriorityRating())) {
-            query.setParameter("priorityRating", req.getPriorityRating());
+        if ( !StringHelper.isNullorEmpty( req.getPriorityRating() ) ) {
+            query.setParameter( "priorityRating", req.getPriorityRating() );
         }
-        if (!StringHelper.isNullorEmpty(req.getProject())) {
-            query.setParameter("project", req.getProject());
+        if ( !StringHelper.isNullorEmpty( req.getProject() ) ) {
+            query.setParameter( "project", req.getProject() );
         }
-        if (req.getDmsn() != 0) {
-            query.setParameter("dmsn", req.getDmsn());
+        if ( req.getDmsn() != 0 ) {
+            query.setParameter( "dmsn", req.getDmsn() );
         }
 
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<DmDocumentResultDTO> response = new ArrayList<>();
-        for (Object[] element : queryResponseList) {
+        for ( Object[] element : queryResponseList ) {
             DmDocumentResultDTO record = new DmDocumentResultDTO();
-            record.setDmsn(((BigDecimal) element[0]).longValueExact());
-            record.setDocTitle((String) element[1]);
-            record.setDocumentRevision((String) element[2]);
-            record.setDateCreate((Date) element[3]);
-            record.setDmReferenceDoc((String) element[4]);
-            record.setProject((String) element[5]);
-            record.setContract((String) element[6]);
-            record.setPriorityRating((String) element[7]);
-            record.setFactoryCode((String) element[8]);
-            record.setLocation((String) element[9]);
-            record.setProgramCode((String) element[10]);
-            record.setFracasIdentifier((String) element[11]);
-            record.setProductGroup((String) element[12]);
-            record.setProductSubgroup((String) element[13]);
-            record.setDateReleased((Date) element[14]);
-            record.setDeptNumber((String) element[15]);
-            record.setDmStatus((String) element[16]);
-            record.setDocSuperseded((String) element[17]);
-            record.setDocumentIdentifier((String) element[18]);
-            record.setWhoResp((String) element[19]);
-            record.setDocReviewDate((Date) element[20]);
-            record.setTypeRestricted((String) element[21]);
-            record.setDocRev((String) element[22]);
-            record.setDocRevIndex((String) element[23]);
-            record.setDmrsn(((BigDecimal) element[24]).longValueExact());
-            record.setFilename((String) element[25]);
-            record.setDmCategory((String) element[26]);
-            record.setDmTypeCode((String) element[27]);
-            record.setDmsn(((BigDecimal) element[28]).longValueExact());
-            record.setDocAuthor((String) element[29]);
-            record.setOwner((String) element[30]);
-            record.setBusinessUnit((String) element[31]);
-            record.setAlwViewObsDoc((String) element[32]);
-            record.setAlwViewSupersededDoc((String) element[33]);
-            record.setAlwViewExpReviewDateDoc((String) element[34]);
-            record.setDocumentStoredAs((String) element[35]);
+            record.setDmsn( ( (BigDecimal) element[0] ).longValueExact() );
+            record.setDocTitle( (String) element[1] );
+            record.setDocumentRevision( (String) element[2] );
+            record.setDateCreate( (Date) element[3] );
+            record.setDmReferenceDoc( (String) element[4] );
+            record.setProject( (String) element[5] );
+            record.setContract( (String) element[6] );
+            record.setPriorityRating( (String) element[7] );
+            record.setFactoryCode( (String) element[8] );
+            record.setLocation( (String) element[9] );
+            record.setProgramCode( (String) element[10] );
+            record.setFracasIdentifier( (String) element[11] );
+            record.setProductGroup( (String) element[12] );
+            record.setProductSubgroup( (String) element[13] );
+            record.setDateReleased( (Date) element[14] );
+            record.setDeptNumber( (String) element[15] );
+            record.setDmStatus( (String) element[16] );
+            record.setDocSuperseded( (String) element[17] );
+            record.setDocumentIdentifier( (String) element[18] );
+            record.setWhoResp( (String) element[19] );
+            record.setDocReviewDate( (Date) element[20] );
+            record.setTypeRestricted( (String) element[21] );
+            record.setDocRev( (String) element[22] );
+            record.setDocRevIndex( (String) element[23] );
+            record.setDmrsn( ( (BigDecimal) element[24] ).longValueExact() );
+            record.setFilename( (String) element[25] );
+            record.setDmCategory( (String) element[26] );
+            record.setDmTypeCode( (String) element[27] );
+            record.setDmsn( ( (BigDecimal) element[28] ).longValueExact() );
+            record.setDocAuthor( (String) element[29] );
+            record.setOwner( (String) element[30] );
+            record.setBusinessUnit( (String) element[31] );
+            record.setAlwViewObsDoc( (String) element[32] );
+            record.setAlwViewSupersededDoc( (String) element[33] );
+            record.setAlwViewExpReviewDateDoc( (String) element[34] );
+            record.setDocumentStoredAs( (String) element[35] );
 
-            response.add(record);
+            response.add( record );
         }
         return response;
 
     }
-    
-    public DmDocument getupperLevelDocument(String businessUnit, Long dmsn) {
 
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT DM_DOCUMENT.*, \n");
-        sb.append("(SELECT DOCUMENT_STORED_AS  \n");
-        sb.append("FROM DM_RELEASED  \n");
-        sb.append("WHERE     DM_DOCUMENT.DOC_REV = DM_RELEASED.DOC_REV  \n");
-        sb.append("AND DM_DOCUMENT.DMSN = DM_RELEASED.DMSN  \n");
-        sb.append("AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)  \n");
-        sb.append(") AS DOCUMENTSTORED \n");
-        sb.append("FROM DM_DOCUMENT \n");
-        sb.append("WHERE     DMSN = :DMSN \n");
-        sb.append("AND BUSINESS_UNIT = :BUSINESS_UNIT \n");
-        sb.append("AND REVISION = (SELECT MAX (REVISION) \n");
-        sb.append("FROM DM_DOCUMENT_HIST \n");
-        sb.append(" WHERE DMSN = :DMSN AND \n");
-         sb.append("BUSINESS_UNIT = :BUSINESS_UNIT)");
+    public DmDocument getupperLevelDocument ( String businessUnit, Long dmsn ) {
+
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT DM_DOCUMENT.*, \n" );
+        sb.append( "(SELECT DOCUMENT_STORED_AS  \n" );
+        sb.append( "FROM DM_RELEASED  \n" );
+        sb.append( "WHERE     DM_DOCUMENT.DOC_REV = DM_RELEASED.DOC_REV  \n" );
+        sb.append( "AND DM_DOCUMENT.DMSN = DM_RELEASED.DMSN  \n" );
+        sb.append( "AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)  \n" );
+        sb.append( ") AS DOCUMENTSTORED \n" );
+        sb.append( "FROM DM_DOCUMENT \n" );
+        sb.append( "WHERE     DMSN = :DMSN \n" );
+        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
+        sb.append( "AND REVISION = (SELECT MAX (REVISION) \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST \n" );
+        sb.append( " WHERE DMSN = :DMSN AND \n" );
+        sb.append( "BUSINESS_UNIT = :BUSINESS_UNIT)" );
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.addEntity(DmDocument.class);
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("DMSN", dmsn);
+        SQLQuery query = session.createSQLQuery( sb.toString() );
+        query.addEntity( DmDocument.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
         DmDocument dmDocument = (DmDocument) query.uniqueResult();
         return dmDocument;
-    }         
-    
-    
-    public DmChildDocs getDMChildUseGroup(String businessUnit, Long dmsn, String docRev) {
-        Session session = sessionFactory.getCurrentSession();
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(DmChildDocs.class);
-        Projection proj = Projections.max("childUseGroup");
-        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
-        maxRevisionQuery.add(Restrictions.eq("dmsn", dmsn));
-        maxRevisionQuery.add(Restrictions.eq("docRev", docRev));
-        maxRevisionQuery.setProjection(proj);
-        
-        Criteria cr = session.createCriteria(DmChildDocs.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("dmsn", dmsn));
-        cr.add(Restrictions.eq("docRev", docRev));
-        cr.add(Subqueries.propertyEq("childUseGroup", maxRevisionQuery));
+    }
 
-        DmChildDocs  dmChildDocs =  (DmChildDocs) cr.uniqueResult();
+    public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmChildDocs.class );
+        Projection proj = Projections.max( "childUseGroup" );
+        maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        maxRevisionQuery.add( Restrictions.eq( "dmsn", dmsn ) );
+        maxRevisionQuery.add( Restrictions.eq( "docRev", docRev ) );
+        maxRevisionQuery.setProjection( proj );
+
+        Criteria cr = session.createCriteria( DmChildDocs.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "dmsn", dmsn ) );
+        cr.add( Restrictions.eq( "docRev", docRev ) );
+        cr.add( Subqueries.propertyEq( "childUseGroup", maxRevisionQuery ) );
+
+        DmChildDocs dmChildDocs = (DmChildDocs) cr.uniqueResult();
         return dmChildDocs;
-    }   
-    
-    
-    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments(String businessUnit, Long dmsn, String loginId, Long dMChildUseGroup) {
+    }
 
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("SELECT C.DMSN, \n");
-        sb.append("C.CHILD_DMSN, \n");
-        sb.append("C.DOC_REV, \n");
-        sb.append("C.CHILD_DOC_REV, \n");
-        sb.append("C.BUSINESS_UNIT, \n");
-        sb.append("C.DATE_MODIFIED, \n");
-        sb.append("C.WHO_MODIFIED, \n");
-        sb.append("C.REASON_MODIFIED, \n");
-        sb.append("C.CHILD_USE_GROUP, \n");
-        sb.append("C.OWNED_BY_PARENT, \n");
-        sb.append("R.DMRSN ,\n");
-        sb.append("R.DATE_RELEASED ,\n");
-        sb.append("R.DOC_SUPERSEDED ,\n");
-        sb.append("R.REV_SUPERSEDES_PRE_REV ,\n");
-        sb.append("R.FACTORY_CODE ,\n");
-        sb.append("R.LOCATION ,\n");
-        sb.append("R.DM_REFERENCE_DOC ,\n");
-        sb.append("R.DOCUMENT_REVISION ,\n");
-        sb.append("R.DOC_REV_INDEX ,\n");
-        sb.append("R.DOCUMENT_IDENTIFIER ,\n");
-        sb.append("R.NCSN ,\n");
-        sb.append("R.DOCUMENT_STORED_AS ,\n");
-        sb.append("T.ALW_VIEW_OBS_DOC, \n");
-        sb.append("T.ALW_VIEW_SUPERSEDED_DOC, \n");
-        sb.append("T.ALW_VIEW_EXP_REVIEW_DATE_DOC, \n");
-        sb.append("D.DM_STATUS, \n");
-        sb.append("D.FILENAME_SECONDARY, \n");
-        sb.append("D.DMRSN_SECONDARY, \n");
-        sb.append("D.DOC_TITLE, \n");
-        sb.append("D.FILENAME, \n");
-        sb.append("D.DOC_REVIEW_DATE, \n");
-        sb.append("(SELECT DOCUMENT_STORED_AS \n");
-        sb.append("FROM DM_RELEASED \n");
-        sb.append("WHERE     D.DMSN = DM_RELEASED.DMSN \n");
-        sb.append("AND D.DOC_REV = DM_RELEASED.DOC_REV \n");
-        sb.append("AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)) \n");
-        sb.append("AS DOCUMENTSTORED \n");
-        sb.append("FROM DM_CHILD_DOCS C, \n");
-        sb.append("DM_RELEASED R, \n");
-        sb.append("DM_DOCUMENT_HIST D, \n");
-        sb.append("DM_TYPE  T \n");
-        sb.append("WHERE     (C.BUSINESS_UNIT = R.BUSINESS_UNIT(+)) \n");
-        sb.append("AND (C.CHILD_DMSN = R.DMSN(+)) \n");
-        sb.append("AND (C.CHILD_DOC_REV = R.DOC_REV(+)) \n");
-        sb.append("AND (C.BUSINESS_UNIT = D.BUSINESS_UNIT(+)) \n");
-        sb.append("AND (C.CHILD_DMSN = D.DMSN(+)) \n");
-        sb.append("AND (C.CHILD_DOC_REV = D.DOC_REV(+)) \n");
-        sb.append("AND T.DM_TYPE_CODE = D.DM_TYPE_CODE \n");
-        sb.append("AND T.BUSINESS_UNIT = D.BUSINESS_UNIT \n");
-        sb.append("AND D.REVISION = \n");
-        sb.append("(SELECT MAX (REVISION) \n");
-        sb.append("FROM DM_DOCUMENT_HIST x \n");
-        sb.append("WHERE     x.DOC_REV = R.DOC_REV \n");
-        sb.append("AND x.DMSN = D.DMSN \n");
-        sb.append("AND x.BUSINESS_UNIT = D.BUSINESS_UNIT) \n");
-        sb.append("AND R.DOC_REV_INDEX = \n");
-        sb.append("(SELECT MAX (DOC_REV_INDEX) \n");
-        sb.append("FROM DM_RELEASED x \n");
-        sb.append("WHERE     x.DMSN = R.DMSN \n");
-        sb.append("AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n");
-        sb.append("AND x.DOC_REV = R.DOC_REV) \n");
-        sb.append("AND D.DM_TYPE_CODE NOT IN \n");
-        sb.append("(SELECT DM_TYPE_CODE \n");
-        sb.append("FROM G_SEC_TO_DM_TYPE \n");
-        sb.append("WHERE     SECURITY_GROUP IN \n");
-        sb.append("(SELECT SECURITY_GROUP \n");
-        sb.append("FROM AC_ID_SECGRP_REL \n");
-        sb.append("WHERE     LOGINID = :LOGIN_ID \n");
-        sb.append("AND BUSINESS_UNIT = \n");
-        sb.append("D.BUSINESS_UNIT) \n");
-        sb.append("AND BUSINESS_UNIT = D.BUSINESS_UNIT \n");
-        sb.append("AND DENY_VIEW_EDIT = 'T') \n");
-        sb.append("AND ( (D.DM_STATUS <> 'VD')) \n");
-        sb.append("AND (C.DMSN = :DMSN) \n");
-        sb.append("AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n");
-        sb.append("AND (C.CHILD_USE_GROUP = :DM_CHILD_USE_GROUP) \n");
-        
+    public List<DMLowerLevelDocumentResponseDTO> getDMLowerLevelDocuments ( String businessUnit, Long dmsn, String loginId, Long dMChildUseGroup ) {
+
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT C.DMSN, \n" );
+        sb.append( "C.CHILD_DMSN, \n" );
+        sb.append( "C.DOC_REV, \n" );
+        sb.append( "C.CHILD_DOC_REV, \n" );
+        sb.append( "C.BUSINESS_UNIT, \n" );
+        sb.append( "C.DATE_MODIFIED, \n" );
+        sb.append( "C.WHO_MODIFIED, \n" );
+        sb.append( "C.REASON_MODIFIED, \n" );
+        sb.append( "C.CHILD_USE_GROUP, \n" );
+        sb.append( "C.OWNED_BY_PARENT, \n" );
+        sb.append( "R.DMRSN ,\n" );
+        sb.append( "R.DATE_RELEASED ,\n" );
+        sb.append( "R.DOC_SUPERSEDED ,\n" );
+        sb.append( "R.REV_SUPERSEDES_PRE_REV ,\n" );
+        sb.append( "R.FACTORY_CODE ,\n" );
+        sb.append( "R.LOCATION ,\n" );
+        sb.append( "R.DM_REFERENCE_DOC ,\n" );
+        sb.append( "R.DOCUMENT_REVISION ,\n" );
+        sb.append( "R.DOC_REV_INDEX ,\n" );
+        sb.append( "R.DOCUMENT_IDENTIFIER ,\n" );
+        sb.append( "R.NCSN ,\n" );
+        sb.append( "R.DOCUMENT_STORED_AS ,\n" );
+        sb.append( "T.ALW_VIEW_OBS_DOC, \n" );
+        sb.append( "T.ALW_VIEW_SUPERSEDED_DOC, \n" );
+        sb.append( "T.ALW_VIEW_EXP_REVIEW_DATE_DOC, \n" );
+        sb.append( "D.DM_STATUS, \n" );
+        sb.append( "D.FILENAME_SECONDARY, \n" );
+        sb.append( "D.DMRSN_SECONDARY, \n" );
+        sb.append( "D.DOC_TITLE, \n" );
+        sb.append( "D.FILENAME, \n" );
+        sb.append( "D.DOC_REVIEW_DATE, \n" );
+        sb.append( "(SELECT DOCUMENT_STORED_AS \n" );
+        sb.append( "FROM DM_RELEASED \n" );
+        sb.append( "WHERE     D.DMSN = DM_RELEASED.DMSN \n" );
+        sb.append( "AND D.DOC_REV = DM_RELEASED.DOC_REV \n" );
+        sb.append( "AND (DM_RELEASED.BUSINESS_UNIT = :BUSINESS_UNIT)) \n" );
+        sb.append( "AS DOCUMENTSTORED \n" );
+        sb.append( "FROM DM_CHILD_DOCS C, \n" );
+        sb.append( "DM_RELEASED R, \n" );
+        sb.append( "DM_DOCUMENT_HIST D, \n" );
+        sb.append( "DM_TYPE  T \n" );
+        sb.append( "WHERE     (C.BUSINESS_UNIT = R.BUSINESS_UNIT(+)) \n" );
+        sb.append( "AND (C.CHILD_DMSN = R.DMSN(+)) \n" );
+        sb.append( "AND (C.CHILD_DOC_REV = R.DOC_REV(+)) \n" );
+        sb.append( "AND (C.BUSINESS_UNIT = D.BUSINESS_UNIT(+)) \n" );
+        sb.append( "AND (C.CHILD_DMSN = D.DMSN(+)) \n" );
+        sb.append( "AND (C.CHILD_DOC_REV = D.DOC_REV(+)) \n" );
+        sb.append( "AND T.DM_TYPE_CODE = D.DM_TYPE_CODE \n" );
+        sb.append( "AND T.BUSINESS_UNIT = D.BUSINESS_UNIT \n" );
+        sb.append( "AND D.REVISION = \n" );
+        sb.append( "(SELECT MAX (REVISION) \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST x \n" );
+        sb.append( "WHERE     x.DOC_REV = R.DOC_REV \n" );
+        sb.append( "AND x.DMSN = D.DMSN \n" );
+        sb.append( "AND x.BUSINESS_UNIT = D.BUSINESS_UNIT) \n" );
+        sb.append( "AND R.DOC_REV_INDEX = \n" );
+        sb.append( "(SELECT MAX (DOC_REV_INDEX) \n" );
+        sb.append( "FROM DM_RELEASED x \n" );
+        sb.append( "WHERE     x.DMSN = R.DMSN \n" );
+        sb.append( "AND x.BUSINESS_UNIT = R.BUSINESS_UNIT \n" );
+        sb.append( "AND x.DOC_REV = R.DOC_REV) \n" );
+        sb.append( "AND D.DM_TYPE_CODE NOT IN \n" );
+        sb.append( "(SELECT DM_TYPE_CODE \n" );
+        sb.append( "FROM G_SEC_TO_DM_TYPE \n" );
+        sb.append( "WHERE     SECURITY_GROUP IN \n" );
+        sb.append( "(SELECT SECURITY_GROUP \n" );
+        sb.append( "FROM AC_ID_SECGRP_REL \n" );
+        sb.append( "WHERE     LOGINID = :LOGIN_ID \n" );
+        sb.append( "AND BUSINESS_UNIT = \n" );
+        sb.append( "D.BUSINESS_UNIT) \n" );
+        sb.append( "AND BUSINESS_UNIT = D.BUSINESS_UNIT \n" );
+        sb.append( "AND DENY_VIEW_EDIT = 'T') \n" );
+        sb.append( "AND ( (D.DM_STATUS <> 'VD')) \n" );
+        sb.append( "AND (C.DMSN = :DMSN) \n" );
+        sb.append( "AND (C.BUSINESS_UNIT = :BUSINESS_UNIT) \n" );
+        sb.append( "AND (C.CHILD_USE_GROUP = :DM_CHILD_USE_GROUP) \n" );
+
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameter("LOGIN_ID", loginId);
-        query.setParameter("DMSN", dmsn);
-        query.setParameter("DM_CHILD_USE_GROUP", dMChildUseGroup);
-        
+        SQLQuery query = session.createSQLQuery( sb.toString() );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "LOGIN_ID", loginId );
+        query.setParameter( "DMSN", dmsn );
+        query.setParameter( "DM_CHILD_USE_GROUP", dMChildUseGroup );
+
         //Execute query and get lowerLevelResponseDTO:
         List<Object[]> queryResponseList = query.list();
         List<DMLowerLevelDocumentResponseDTO> dmLowerLevelDocumentResponseDTO = new ArrayList();
         //Convert query lowerLevelResponseDTO to return type:
-        for (Object[] queryResponse : queryResponseList) {
-            dmLowerLevelDocumentResponseDTO.add(new DMLowerLevelDocumentResponseDTO(queryResponse));
+        for ( Object[] queryResponse : queryResponseList ) {
+            dmLowerLevelDocumentResponseDTO.add( new DMLowerLevelDocumentResponseDTO( queryResponse ) );
         }
         return dmLowerLevelDocumentResponseDTO;
-    }   
+    }
 
-    
+    public void saveAgingInfo ( DmAging aging ) throws Exception {
+        agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
+                aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin() );
+    }
+
 }

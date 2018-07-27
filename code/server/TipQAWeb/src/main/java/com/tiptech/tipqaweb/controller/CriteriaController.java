@@ -102,7 +102,7 @@ public class CriteriaController {
     }
     //savePartGroupToCommonCriteria
     @RequestMapping(value = "/createOrUpdatePartGroupToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO getPartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+    public BaseDTO createOrUpdatePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
             response = partGroupService.createOrUpdatePartGroupToCommonCriteria(request);
@@ -117,7 +117,7 @@ public class CriteriaController {
     }
     
     @RequestMapping(value = "/insertMultiplePartGroupToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO deletePartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaListRequestDTO request){
+    public BaseDTO insertMultiplePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaListRequestDTO request){
         BaseDTO response = null;
         try{
             response = partGroupService.createOrUpdateMultiplePgToCommonCriteria(request);            
@@ -131,7 +131,7 @@ public class CriteriaController {
     }
     
     @RequestMapping(value = "/deletePartGroupToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO deletePartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+    public BaseDTO deletePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
             response = partGroupService.deletePartGroupToCommonCriteria( request );

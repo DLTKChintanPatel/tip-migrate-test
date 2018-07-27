@@ -2770,3 +2770,5 @@ COMMON_CRITERIA_RELATION = Common Criteria Relation
 PART_GROUP_TO_COMMON_RELATION = Part Group to Common Relation
 NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST = No Part Numbers were found that are associated to the selected Routing Record. If you wish to use a Part Number to manage your Work Instructions, please enter a Part Number in the header and refresh
 COMMON_CRITERIA_HISTORY = Common Criteria History
+PROCESS_LIST = Process List
+PROCESS_TO_COMMON_RELATION = Process To Common Relation

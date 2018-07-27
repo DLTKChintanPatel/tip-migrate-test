@@ -44,7 +44,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
@@ -102,9 +102,9 @@ import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorSurveyRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.ProcessCapabilityDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SrCommodityStatusListResponseDTO;
@@ -134,6 +134,8 @@ import com.tiptech.tipqaservices.dto.SupplierProcessCapabilityListResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqaservices.dto.SrQICRanksRequestDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksResponseDTO;
 import com.tiptech.tipqaservices.dto.SrQICRanksSaveRequestDTO;
@@ -151,7 +153,9 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -174,13 +178,13 @@ public class SupplierMasterService {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
-    
+
     @Autowired
     private DMDocumentService dmDocumentService;
-    
+
     @Autowired
     private DMTypeDAO dmTypeDAO;
-    
+
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
 
@@ -273,7 +277,7 @@ public class SupplierMasterService {
 
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private UserDAO userDAO;
 
@@ -1397,6 +1401,8 @@ public class SupplierMasterService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits( req.getBusinessUnit() );
         List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         List<DmAppr> apprList = null;
+        Set<String> emailSet = null;
+        Set<String> notifySet = null;
         // validate
         RiRecord riRec = null;
         DmType dmType = null;
@@ -1455,7 +1461,7 @@ public class SupplierMasterService {
         Date now = dateUtils.getCurrentDBDate();
         Date tnow = DateUtils.truncate( now );
         repository.setDateModified( now );
-        
+
         byte[] bytes = req.getDocument();
         Blob blob = new javax.sql.rowset.serial.SerialBlob( bytes );
 
@@ -1468,6 +1474,7 @@ public class SupplierMasterService {
         document.setRevision( 1L );
         document.setBusinessUnit( req.getBusinessUnit() );
         document.setDocRev( "1A" );
+        document.setWhoResp( userInfo.getLoginId() );
 
         if ( dmType != null && "T".equals( dmType.getAutoAssignDocAuthor() ) ) {
             document.setDocAuthor( userInfo.getLoginId() );
@@ -1505,6 +1512,7 @@ public class SupplierMasterService {
                 case "WA":
                     // create DM_APPR records.
                     apprList = new ArrayList<>();
+                    emailSet = new HashSet<>();
                     boolean first = true;
                     for ( DmTypeToAprovals item : tappr ) {
                         if ( !"T".equals( item.getApprovals() ) ) {
@@ -1517,22 +1525,20 @@ public class SupplierMasterService {
                                 // group
                                 List<String> logins = approvalGroupService.getApprovalGroupsModulePrimaryUsers( item.getApprovalGroup(), req.getBusinessUnit(), "DM" );
                                 if ( logins.size() > 0 ) {
-                                    dmDocumentService.sendDocumentEmail( logins.get( 0 ) );
+                                    emailSet.add( logins.get( 0 ) );
                                 }
                             } else {
                                 // login
-                                dmDocumentService.sendDocumentEmail( document.getWhoResp() );
+                                emailSet.add( document.getWhoResp() );
                             }
                         } else if ( "T".equals( dmType.getActivateParallelEmails() ) ) {
                             if ( StringHelper.isUpperCase( item.getApprovalGroup() ) ) {
                                 // group
                                 List<String> logins = approvalGroupService.getApprovalGroupsModulePrimaryUsers( item.getApprovalGroup(), req.getBusinessUnit(), "DM" );
-                                if ( logins.size() > 0 ) {
-                                    dmDocumentService.sendDocumentEmail( logins.get( 0 ) );
-                                }
+                                emailSet.addAll( logins );
                             } else {
                                 // login
-                                dmDocumentService.sendDocumentEmail( item.getApprovalGroup() );
+                                emailSet.add( item.getApprovalGroup() );
                             }
                         }
                         DmAppr newAppr = new DmAppr();
@@ -1544,11 +1550,13 @@ public class SupplierMasterService {
                     }
                     break;
                 case "REL":
+                    notifySet = new HashSet<>();
                     for ( DmTypeToAprovals item : tappr ) {
                         if ( !"T".equals( item.getNotification() ) ) {
                             continue;
                         }
-                        dmDocumentService.sendDocumentEmail( item.getApprovalGroup() );
+                        Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.WARN_USER, buList, item.getApprovalGroup() );
+                        notifySet.addAll( tlog );
                     }
                     break;
                 default:
@@ -1564,8 +1572,9 @@ public class SupplierMasterService {
 
         document.setDmCategory( req.getDmCategory() );
         document.setDeptNumber( req.getDeptNumber() );
-        document.setDmTypeCode( "DM" );
+        document.setDmTypeCode( req.getDmTypeCode() );
         document.setDateModified( now );
+        document.setWhoModified( userInfo.getLoginId() );
         document.setDateReleased( now );
         document.setFilename( req.getFilename() );
         if ( dmType != null ) {
@@ -1589,7 +1598,8 @@ public class SupplierMasterService {
         if ( dmType != null ) {
             if ( "T".equals( dmType.getReqReviewScheduled() ) ) {
 
-                int cnt = dmType.getFrequencyNumber();
+                Short sres = dmType.getFrequencyNumber();
+                int cnt = sres != null ? sres : 0;
 
                 switch ( dmType.getFrequencyType() ) {
                     case "D":
@@ -1612,24 +1622,25 @@ public class SupplierMasterService {
             }
 
             // escalation date
-            int notify = 0;
+            Integer ires = null;
             Date baseDate = tnow;
             switch ( document.getDmStatus() ) {
                 case "REL":
-                    notify = dmType.getEscNotifyRel();
+                    ires = dmType.getEscNotifyRel();
                     baseDate = revDate;
                     break;
                 case "WA":
-                    notify = dmType.getEscNotifyWa();
+                    ires = dmType.getEscNotifyWa();
                     baseDate = tnow;
                     break;
                 case "WE":
-                    notify = dmType.getEscNotifyWe();
+                    ires = dmType.getEscNotifyWe();
                     baseDate = tnow;
                     break;
                 default:
                     break;
             }
+            int notify = ires != null ? ires : 0;
 
             Date warnDate = dateUtils.addDay( baseDate, notify );
             document.setNextEscDate( warnDate );
@@ -1637,11 +1648,22 @@ public class SupplierMasterService {
         }
 
         success = dmDocumentDAO.saveDmDocument( document );
-        
+
         if ( apprList != null && apprList.size() > 0 ) {
             for ( DmAppr appr : apprList ) {
                 appr.setDmsn( document.getDmsn() );
                 success = dmDocumentDAO.saveDmAppr( appr );
+            }
+        }
+
+        if ( emailSet != null && emailSet.size() > 0 ) {
+            for ( String login : emailSet ) {
+                dmDocumentService.sendDocumentEmail( login, "approval", document );
+            }
+        }
+        if ( notifySet != null && notifySet.size() > 0 ) {
+            for ( String login : notifySet ) {
+                dmDocumentService.sendDocumentEmail( login, "notify", document );
             }
         }
 
@@ -1655,6 +1677,22 @@ public class SupplierMasterService {
         gDmVendorRel.setDateModified( new Date() );
 
         success = gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
+
+        // aging
+        DmAging aging = new DmAging();
+        aging.setDmsn( document.getDmsn() );
+        aging.setDocRev( document.getDocRev() );
+        aging.setBusinessUnit( document.getBusinessUnit() );
+        aging.setBeforeStat( "_" );
+        aging.setAfterStat( document.getDmStatus() );
+        aging.setAfterResp( document.getWhoResp() );
+        aging.setActionBy( userInfo.getLoginId() );
+        Date nextDate = document.getNextEscDate();
+        aging.setActionDate( nextDate == null ? now : nextDate );
+        aging.setPrevActionDate( now );
+        aging.setAgingMtsn( Long.valueOf( 0 ) );
+        aging.setDelayMin( Long.valueOf( 0 ) );
+        dmDocumentDAO.saveAgingInfo( aging );
 
         if ( dmType == null || "T".equals( dmType.getAutoReleaseDoc() ) ) {
             // TODO validations? on IDENTIFIER_VALIDATE, TITLE_VALIDATE, REFERENCEDOC_VALIDATE,

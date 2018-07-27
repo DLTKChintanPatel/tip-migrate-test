@@ -932,8 +932,12 @@ public class WorkOrderDAO extends BaseDAO {
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT * ");
-        sb.append("FROM (  SELECT G_WORK_ORDERS.WORK_ORDER, \n ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("SELECT  ");
+        }else{
+            sb.append("SELECT  TOP(1000) ");
+        }
+        sb.append("G_WORK_ORDERS.WORK_ORDER, \n ");
         sb.append("G_WORK_ORDERS.PART_NUMBER, \n ");
         sb.append("G_WORK_ORDERS.SUBJOB_NUM, \n ");
         sb.append("G_WORK_ORDERS.ADDDATE, \n ");
@@ -1007,9 +1011,11 @@ public class WorkOrderDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( req.getWorkOrderStatus() ) ) {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus \n ");
         }
-        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER) \n ");
-        sb.append("WHERE ROWNUM <= 1000 \n ");
-
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sb.append("AND ROWNUM <= 1000 \n ");
+        }
+        sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n ");
+        
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1037,7 +1043,8 @@ public class WorkOrderDAO extends BaseDAO {
             record.setAdddate((element[3] != null) ? (Date) element[3] : null);
             record.setJobdate((element[4] != null) ? (Date) element[4] : null);
             record.setProject((String) element[5]);
-            record.setOrderQty(((BigDecimal) element[6]));
+            //record.setOrderQty(((BigDecimal) element[6]));
+            record.setOrderQty((element[6] != null) ? new BigDecimal(((Number)element[6]).toString()) : BigDecimal.ZERO);
             record.setPartRevision((String) element[7]);
             record.setPlanner((String) element[8]);
             record.setRStatus((String) element[9]);

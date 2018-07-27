@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import java.util.Date;
 
 
 /**
@@ -9,28 +10,38 @@ package com.tiptech.tipqadatamodel.domain;
 public class IpProcessToCrit  implements java.io.Serializable {
 
 
-     private long ipProcessToCritPk;
-     private String processCode;
-     private String critCode;
-     private Long critCodeOrder;
-     private String businessUnit;
-
+    private String processCode;
+    private String critCode;
+    private Long critCodeOrder; //nullable
+    private String businessUnit;
+    private long ipProcessToCritPk;
+    private String warehouse; //nullable
+    //extension table values, not included in hibernate mapping.
+    //not included in constructors
+    private String revisedBy;
+    private Date dateRevised;
+    
+    //not included in table mapping, part of ip_comm_crit
+    private String Description; //crit code description
+    private String originatingBusinessUnit; //businessUnit of ip_comm_crit
+    
     public IpProcessToCrit() {
     }
 
 	
-    public IpProcessToCrit(long ipProcessToCritPk, String processCode, String critCode, String businessUnit) {
-        this.ipProcessToCritPk = ipProcessToCritPk;
+    public IpProcessToCrit(String processCode, String critCode, String businessUnit, long ipProcessToCritPk) {
         this.processCode = processCode;
         this.critCode = critCode;
         this.businessUnit = businessUnit;
+        this.ipProcessToCritPk = ipProcessToCritPk;
     }
-    public IpProcessToCrit(long ipProcessToCritPk, String processCode, String critCode, Long critCodeOrder, String businessUnit) {
-       this.ipProcessToCritPk = ipProcessToCritPk;
+    
+    public IpProcessToCrit(String processCode, String critCode, Long critCodeOrder, String businessUnit, long ipProcessToCritPk) {
        this.processCode = processCode;
        this.critCode = critCode;
        this.critCodeOrder = critCodeOrder;
        this.businessUnit = businessUnit;
+       this.ipProcessToCritPk = ipProcessToCritPk;
     }
    
     public long getIpProcessToCritPk() {
@@ -40,6 +51,7 @@ public class IpProcessToCrit  implements java.io.Serializable {
     public void setIpProcessToCritPk(long ipProcessToCritPk) {
         this.ipProcessToCritPk = ipProcessToCritPk;
     }
+    
     public String getProcessCode() {
         return this.processCode;
     }
@@ -47,6 +59,7 @@ public class IpProcessToCrit  implements java.io.Serializable {
     public void setProcessCode(String processCode) {
         this.processCode = processCode;
     }
+    
     public String getCritCode() {
         return this.critCode;
     }
@@ -54,6 +67,7 @@ public class IpProcessToCrit  implements java.io.Serializable {
     public void setCritCode(String critCode) {
         this.critCode = critCode;
     }
+    
     public Long getCritCodeOrder() {
         return this.critCodeOrder;
     }
@@ -61,6 +75,7 @@ public class IpProcessToCrit  implements java.io.Serializable {
     public void setCritCodeOrder(Long critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
     }
+    
     public String getBusinessUnit() {
         return this.businessUnit;
     }
@@ -69,9 +84,48 @@ public class IpProcessToCrit  implements java.io.Serializable {
         this.businessUnit = businessUnit;
     }
 
+    public String getWarehouse() {
+        return warehouse;
+    }
 
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+//extension table
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+//end extension table
+
+    public String getDescription() {
+        return Description;
+    }
+
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
+
+    public String getOriginatingBusinessUnit() {
+        return originatingBusinessUnit;
+    }
+
+    public void setOriginatingBusinessUnit(String originatingBusinessUnit) {
+        this.originatingBusinessUnit = originatingBusinessUnit;
+    }
+
+    
 }
 
 

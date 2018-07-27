@@ -13,6 +13,8 @@ import com.tiptech.tipqaservices.dto.DeleteInspectionRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
@@ -56,6 +58,7 @@ import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
+import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.UserInfo;
 import com.tiptech.tipqaservices.service.UserService;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -76,6 +79,9 @@ public class IPInspectionController {
     @Autowired
     private RecordLockingService recordLockingService;
 
+    @Autowired
+    private ProcessCodeService processCodeService;
+    
     @Autowired
     private ServletContext context;
     
@@ -681,4 +687,75 @@ public class IPInspectionController {
         }
         return response;
     }
+    @RequestMapping(value = "getIpProcessToCommonCriteriaList", method = RequestMethod.PUT)
+    public BaseDTO getIpProcessToCommonCriteriaList(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = processCodeService.getIpProcessToCommonCriteriaList(request);            
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "getIpProcessToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO getIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = processCodeService.getIpProcessToCommonCriteria(request);
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "createOrUpdateIpProcessToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = processCodeService.createOrUpdateIpProcessToCommonCriteria(request);
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "insertMultipleIpProcessToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO insertMultipleIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaListRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = processCodeService.createOrUpdateMultipleIpProcessToCommonCriteria(request);
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "deleteIpProcessToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deleteIpProcessToCommonCriteria(@RequestBody IpProcessToCommonCriteriaRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = processCodeService.deleteIpProcessToCommonCriteria(request);
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
 }
