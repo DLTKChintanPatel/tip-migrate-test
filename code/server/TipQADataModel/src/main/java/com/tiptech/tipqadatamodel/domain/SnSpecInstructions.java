@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -26,6 +27,7 @@ public class SnSpecInstructions  implements java.io.Serializable {
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
      private String routeCode;
@@ -143,6 +145,8 @@ public class SnSpecInstructions  implements java.io.Serializable {
     public void setWhoModified(String whoModified) {
         this.whoModified = whoModified;
     }
+    
+    @JsonProperty("RStatus")
     public String getRStatus() {
         return this.RStatus;
     }
