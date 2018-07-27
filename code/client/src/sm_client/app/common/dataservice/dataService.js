@@ -1,4 +1,4 @@
-// LINT_TAG EBD5012757EF2C36774BF27F902E8B54486DEEEA5ABB3838A857A54FC3E26808
+// LINT_TAG 20CEDDA66AB68C0DCB1BF77B151F83997C1456042B2B3911E1355FEFEC524862
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1170,6 +1170,10 @@ class DataService {
 
     getIpCriteriaHistory ( params ) {
         return this.doPut( 'ipMaintenance/getIpCriteriaHistory', params );
+    }
+
+    getIpCommonCriteriaHistory ( params ) {
+        return this.doPut( 'ipMaintenance/getIpCommonCriteriaHistory', params );
     }
 
     deleteIpCriteria ( params ) {

@@ -1,10 +1,11 @@
-// LINT_TAG 922FAD9D71F01C3947F84515363AC65921CABEEC200F8E0C4E652EADEA61F37C
+// LINT_TAG 5396A853D8575BD7811370044FFBE3BF1F2B467427208E8D482A40BA6EE1B3BC
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 
 class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        
         super( 'ipCommonCriteriaQuery', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
 
         this.ipcommoncriteriadomain = ipcommoncriteriadomain;
@@ -15,7 +16,23 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.scope = $scope;
         this.skillLevelMRUValues = this.dataService.getMRUList("skillLevelMRU");
         this.defectLocationMRUValues = this.dataService.getMRUList("defectLocationMRU");
-        this.critStatusArray = ['', 'N', 'W', 'A'];
+        this.ipcommoncriteriadomain.deleteDisable = true;
+        this.ipcommoncriteriadomain.createNewDisable = true;
+        this.ipcommoncriteriadomain.saveDataDisable = true;
+        this.query = {
+            critCode: "",
+            skillLevel: "",
+            defectLocation: "",
+            referenceLocation: "",
+            critDate: null,
+            whoModified: "",
+            critStatus: "",
+            revisionRequired: "",
+            dateApproved: null,
+            approvedBy: "",
+            dateCompleted: null,
+            completedBy: ""
+        };
    }
 
     activate () {
@@ -53,22 +70,29 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
                 this.ipcommoncriteriadomain.criteriaGridData = data.commonCriteriaList;
                 this.ipcommoncriteriadomain.newQueryExecuted = true;
                 this.ipcommoncriteriadomain.modifiedCritRecord = null;
-                //this.$state.go("app.specificcriteria.specificcriterialist");
+                if(this.ipcommoncriteriadomain.locus === 'SFE') {
+                    this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriterialist');
+                } else {
+                    this.$state.go('app.ipinspect.ipcommoncriteria.ipcommoncriterialist');
+                }
             }
         });
     }
 
     queryClear() {
         this.query = {
-            critCode: null,
-            skillLevel: null,
-            defectLocation: null,
-            referenceLocation: null,
+            critCode: "",
+            skillLevel: "",
+            defectLocation: "",
+            referenceLocation: "",
             critDate: null,
-            whoModified: null,
-            critStatus: null,
-            revisionRequired: false,
-            active: false
+            whoModified: "",
+            critStatus: "",
+            revisionRequired: "",
+            dateApproved: null,
+            approvedBy: "",
+            dateCompleted: null,
+            completedBy: ""
         };
         this.ipcommoncriteriadomain.clear();
     }

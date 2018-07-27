@@ -1,4 +1,4 @@
-// LINT_TAG E868867B387562A2AA890E8B102F8699BAAF7EDD5C647A5FF71EAEB1E48C4EE6
+// LINT_TAG B019D404FF1BDBBAE4D411E1AEE9C72CE53EDDA7344A69005631902801321502
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class IpCommonCriteriaDomain {
         this.currentCritRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.headerData = {};
 
         this.modifiedCritRecord = null;
 
@@ -36,6 +37,8 @@ class IpCommonCriteriaDomain {
             "revisionRequired":  false,
             "active":            false
         };
+
+        this.locus = 'IP';
     }
 
     clear () {
@@ -45,6 +48,7 @@ class IpCommonCriteriaDomain {
         this.currentCritRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
+        this.headerData = {};
     }
 
     getSelectedListRow () {

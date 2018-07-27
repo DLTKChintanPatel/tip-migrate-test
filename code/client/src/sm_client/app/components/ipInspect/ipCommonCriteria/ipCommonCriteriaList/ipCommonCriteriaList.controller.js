@@ -1,4 +1,4 @@
-// LINT_TAG 72A3E83507F72DF8D0ECE2D2F848B8BFED3FF57A3F4C1C552BF663F9606997B9
+// LINT_TAG E8D2BBF35E68D091F65B8699FCFA06BF5C99B78F38ABBE2D6808A7B08043A35F
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -22,13 +22,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
         this.ipCommonCriteriaListGridContainer = this.enums.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER;
         this.ipCommonCriteriaListGenericName = this.enums.IP_COMMON_CRITERIA_LIST_GENERIC_NAME;
-        this.specificCriteriaHistoryListGridContainer = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
-        this.specificCriteriaHistoryListGenericName = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
+        this.ipCommonCriteriaHistoryListGridContainer = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
+        this.ipCommonCriteriaHistoryListGenericName = this.enums.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
         this.ipCommonCriteriaList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
+        this.ipcommoncriteriadomain.deleteDisable = true;
+        this.ipcommoncriteriadomain.createNewDisable = true;
+        this.ipcommoncriteriadomain.saveDataDisable = true;
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ipCommonCriteriaList tip:logout" );
@@ -53,8 +56,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             } );
         }
 
-        $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
-            self.changeSelectedRow();
+        $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', ( event, arg ) => {
+            this.changeSelectedRow();
         } );
 
         this.loadListData();
@@ -64,9 +67,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipCommonCriteriaList = this.ipcommoncriteriadomain.criteriaGridData ? this.ipcommoncriteriadomain.criteriaGridData: [];
         this.pivotGridConfig = updatePivotGridConfig( this.ipCommonCriteriaList );
 
-        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
-            "store":    self.ipCommonCriteriaList,
+            "store":    this.ipCommonCriteriaList,
             "paginate": false
         } );
 
@@ -114,7 +116,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     e.component.selectRowsByIndexes( 0 );
                     this.critRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.ipcommoncriteriadomain.setSelectedListRow( this.critRowData );
-                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( self.critRowData );
+                    this.ipcommoncriteriadomain.currentCritRecordIndex = this.ipcommoncriteriadomain.currentGridResults.indexOf( this.critRowData );
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -203,7 +205,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.ipcommoncriteriadomain.currentCritRecordIndex );
-        this.updateHeaderInfo( this.specificcriteriadomain.selectedListRow );
+        this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
@@ -226,7 +228,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'description',
+                "dataField": 'critDesc',
                 "caption":   lang.DESCRIPTION
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG C4309CD0E1D75A942E6F540821CB1926ED94D584E882B46D4BEE2A6E0118EB97
+// LINT_TAG 4F5B8FADED8229E32C2D78C69C1C030FEB36147731A90EE11A440707D396C376
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaReviewService, dataService, $state, ipcommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteriaReview', dataService, ipcommoncriteriadomain, ipCommonCriteriaReviewService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( ipCommonCriteriaReviewService, dataService, ipCommonCriteriaService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'ipCommonCriteriaReview', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -213,3 +213,5 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         return doLogout;
     }
 }
+
+export default IpCommonCriteriaReviewController;

@@ -1,4 +1,4 @@
-// LINT_TAG A1E1D5EAD4520ADE82BA5A4E94766C4E04EF22040089507314DD7E6A84ED0F5
+// LINT_TAG AA17B51D0BD310D12E3DAE125AD9095E02AAC4935B686356169FD6942DA02CD1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -13,11 +13,15 @@ class IpCommonCriteriaController extends IpInspectController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
+        this.$state = $state;
         this.vari = this.dataService.returnLanguage();
 
         this.ipdomain.showIpInspectHeader = false;
         if ( this.sfedomain ) {
             this.sfedomain.showSfeHeader = false;
+            this.domain.locus = 'SFE';
+        } else {
+            this.domain.locus = 'IP';
         }
 
         if ( !this.vari ) {
@@ -132,14 +136,14 @@ class IpCommonCriteriaController extends IpInspectController {
     }
 
     deleteRecord () {
-        if ( this.canDeleteRecord() ) {
+        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess ) {
             this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
             angular.element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
         }
     }
 
     deleteDataFromDb () {
-        if ( !this.domain.newRecord ) {
+        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess ) {
             let params = {
                 "critCode":     this.domain.selectedRow.critCode,
                 "businessUnit": this.domain.selectedRow.businessUnit
@@ -165,7 +169,11 @@ class IpCommonCriteriaController extends IpInspectController {
                     this.domain.selectedListRow = null;
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go( "app.specificcriteria.specificcriterialist" );
+                    if (this.ipcommoncriteriadomain.locus === 'SFE') {
+                        this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriterialist');
+                    } else {
+                        this.$state.go('app.ipinspect.ipcommoncriteria.ipcommoncriterialist');
+                    }
                 }
             } );
         } else {
@@ -230,38 +238,6 @@ class IpCommonCriteriaController extends IpInspectController {
         this.yesAction = null;
     }
 
-    deleteRecord () {
-        if ( this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0 ) {
-            let params = {
-                "critSn":       this.domain.selectedListRow.critSn,
-                "businessUnit": this.domain.selectedListRow.businessUnit
-            };
-            this.dataService.deleteIpCriteria( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-                } else {
-                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
-                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.criteriaGridData.splice( rowIndex, 1 );
-                        }
-                    }
-                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
-                        if ( rowIndex > -1 ) {
-                            this.domain.currentGridResults.splice( rowIndex, 1 );
-                        }
-                    }
-                    this.domain.selectedListRow = null;
-                    this.domain.modifiedCritRecord = null;
-                    this.updateHeaderInfo();
-                    //this.$state.go("app.specificcriteria.specificcriterialist");
-                }
-            } );
-        }
-    }
-
     saveRecord () {
         this.critCodeScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
         if ( this.domain.modifiedCritRecord ) {
@@ -282,6 +258,14 @@ class IpCommonCriteriaController extends IpInspectController {
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
         }
+    }
+
+    mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
+        $log.info( "mergeHeaderInfoToDataToBeSaved" );
+        Object.keys( objToBeMerged ).forEach( function ( key ) {
+            objToBeMergedWith[key] = objToBeMerged[key];
+        } );
+        return objToBeMergedWith;
     }
 
     saveDataToDb () {
@@ -465,6 +449,10 @@ class IpCommonCriteriaController extends IpInspectController {
         if ( !fieldValue || fieldValue.trim() == "" ) {
             return true;
         }
+    }
+
+    checkSaveDataFlag () {
+        return this.domain.saveDataDisable;
     }
 }
 
