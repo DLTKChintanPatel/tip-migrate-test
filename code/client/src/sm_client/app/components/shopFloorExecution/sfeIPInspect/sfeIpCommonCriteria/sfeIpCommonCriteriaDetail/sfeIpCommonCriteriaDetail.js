@@ -1,3 +1,4 @@
+// LINT_TAG 90EDFADE37838333B0BF0FEF553D1239424C68FB2C36F89B4D3F2025EDDB5BDB
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -9,6 +10,7 @@ import * as dx from 'DevExpress';
 import Grid from '../../../../grid/grid';
 import TipqaUi from '../../../../common/tipqaUi/tipqaUi';
 import TipAdminUIDrawer from '../../../../common/adminUiDrawer/adminUiDrawer';
+import ipCommonCriteriaDetailService from '../../../../ipInspect/ipCommonCriteria/ipCommonCriteriaDetail/ipCommonCriteriaDetail.svc';
 
 import controller from '../../../../ipInspect/ipCommonCriteria/ipCommonCriteriaDetail/ipCommonCriteriaDetail.controller';
 import template from '../../../../ipInspect/ipCommonCriteria/ipCommonCriteriaDetail/ipCommonCriteriaDetail.html!text';
@@ -36,6 +38,7 @@ let ipCommonCriteriaDetail = angular.module( 'sfeipcommoncriteriadetail', [
                 "template": '<sfeipcommoncriteriadetail></sfeipcommoncriteriadetail>'
             } );
     } )
-    .directive( 'sfeipcommoncriteriadetail', ipCommonCriteriaDetailComponent );
+    .directive( 'sfeipcommoncriteriadetail', ipCommonCriteriaDetailComponent )
+    .factory('ipCommonCriteriaDetailService', ipCommonCriteriaDetailService.factory);;
 
 export default ipCommonCriteriaDetail;

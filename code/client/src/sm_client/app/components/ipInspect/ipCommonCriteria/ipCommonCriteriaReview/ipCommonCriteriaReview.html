@@ -1,0 +1,54 @@
+<div id="ipCommonCritDetailScreen" class=" white-bk" style="padding:20px">
+    <div class="tipitem margin-betn-divs">
+        <label class="section-font-size-header">{{ vm.vari[0].APPROVAL }}</label>
+        <div class="row margin-btn-rows">   
+            <div class="col-sm-3">
+                <button class="btn btn-md btn-primary" ng-click="vm.readyForApproval()" ng-disabled="vm.isScreenReadOnly || (vm.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr == 'F' && vm.ipcommoncriteriadomain.ipSetup.reqCritApproval == 'T')  || !vm.critRecord || vm.critRecord.critStatus =='W' || vm.critRecord.critStatus =='A'">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+            </div>
+            <div class="col-sm-3">
+                <label >{{ vm.vari[0].DATE_COMPLETED }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.dateCompleted" readonly>
+            </div>
+            <div class="col-sm-3">
+                <label >{{ vm.vari[0].COMPLETED_BY }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.completedBy" readonly>
+            </div>
+        </div>
+    </div>
+    <div class="tipitem margin-betn-divs">
+        <label class="section-font-size-header">{{ vm.vari[0].COMPLETION }}</label>
+        <div class="row margin-btn-rows">   
+            <div class="col-sm-3">
+                <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus !='W' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
+            </div>
+            <div class="col-sm-3">
+                <label >{{ vm.vari[0].DATE_APPROVED }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.dateApproved" readonly>
+            </div>
+            <div class="col-sm-3">
+                <label >{{ vm.vari[0].APPROVED_BY }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.approvedBy" readonly>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <label>{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
+            <div id="reviewApprovalComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:500px"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="ipCommonCriteriaReviewWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
