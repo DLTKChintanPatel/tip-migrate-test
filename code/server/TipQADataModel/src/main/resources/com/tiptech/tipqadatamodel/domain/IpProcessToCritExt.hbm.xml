@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<!-- -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.IpProcessToCritExt" optimistic-lock="version" table="IP_PROCESS_TO_CRIT_EXT">
+    <composite-id>
+        <key-property name="ipProcessToCritPk" type="long">
+            <column precision="10" scale="0" name="IP_PROCESS_TO_CRIT_PK">
+                <comment>links to IP_OPERATION_TO_CRIT table</comment>
+            </column>
+        </key-property>
+    </composite-id>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED">
+        <comment>Date/Time the record has been modified by a user or system.</comment>
+      </column>
+    </property>
+    <property name="RStatus" type="string">
+      <column length="1" name="R_STATUS" not-null="true"/>
+    </property>
+  </class>
+</hibernate-mapping>

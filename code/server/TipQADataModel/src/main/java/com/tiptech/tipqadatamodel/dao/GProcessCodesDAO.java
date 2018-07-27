@@ -197,23 +197,25 @@ public class GProcessCodesDAO {
 
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
-        if(screenOrModule.equals("AM")){
-            cr.add(Restrictions.eq("appliesToAm", "T"));
-        }
-        else if(screenOrModule.equals("CA")){
-            cr.add(Restrictions.eq("appliesToCa", "T"));
-        }
-        else if(screenOrModule.equals("IP")){
-            cr.add(Restrictions.eq("appliesToIp", "T"));
-        }
-        else if(screenOrModule.equals("SR")){
-            cr.add(Restrictions.eq("appliesToSr", "T"));
-        }
-        else if(screenOrModule.equals("NC_IDENTIFICATION")){
-            cr.add(Restrictions.eq("appliesToNcIdent", "T"));
-        }
-        else if(screenOrModule.equals("NC_CREATE_PRE_DISP")){
-            cr.add(Restrictions.eq("appliesToNcCreate", "T"));
+        if(!isNullorEmpty(screenOrModule)){//added because it did not seem required for processToCommonRelation
+            if(screenOrModule.equals("AM")){
+                cr.add(Restrictions.eq("appliesToAm", "T"));
+            }
+            else if(screenOrModule.equals("CA")){
+                cr.add(Restrictions.eq("appliesToCa", "T"));
+            }
+            else if(screenOrModule.equals("IP")){
+                cr.add(Restrictions.eq("appliesToIp", "T"));
+            }
+            else if(screenOrModule.equals("SR")){
+                cr.add(Restrictions.eq("appliesToSr", "T"));
+            }
+            else if(screenOrModule.equals("NC_IDENTIFICATION")){
+                cr.add(Restrictions.eq("appliesToNcIdent", "T"));
+            }
+            else if(screenOrModule.equals("NC_CREATE_PRE_DISP")){
+                cr.add(Restrictions.eq("appliesToNcCreate", "T"));
+            }
         }
         
         List<GProcessCodes> processCodes = cr.list();   
