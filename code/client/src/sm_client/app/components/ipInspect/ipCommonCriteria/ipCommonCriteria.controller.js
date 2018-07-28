@@ -1,4 +1,4 @@
-// LINT_TAG 75FF3646E957F5441891DCF704F36F7222C3EBC44352BEC28C973C777F35F096
+// LINT_TAG DCD92A4A2F857251CA68EEBBC2B581860F76DBD1419FB11476A6E20266066F08
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -138,7 +138,7 @@ class IpCommonCriteriaController extends IpInspectController {
     deleteRecord () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess ) {
             this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
-            element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
+            angular.element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
         }
     }
 
