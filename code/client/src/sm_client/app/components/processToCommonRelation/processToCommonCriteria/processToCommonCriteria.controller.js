@@ -6,7 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class ProcessToCommonCriteriaController extends ProcessToCommonRelationController {
-    constructor ( processToCommonCriteriaService, dataService, $state, processtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( processToCommonCriteriaService, dataService, $state, processtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
         super( 'processToCommonCriteria', dataService, processtocommonrelationdomain, processToCommonCriteriaService, $state, $stateParams, $q, $scope, $timeout, $location );
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -21,9 +21,14 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.domain.createNewDisable = true;
         this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != "E";
         this.currentCriteriaRecord = {};
+        this.currentRowIndex = null;
+        this.$compile = $compile;
+        this.$scope = $scope;
         this.loadData();
         this.gridClean = true;
         let self1 = this;
+        this.criteriaFindFormOpen = null;
+
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self1.vari = self.dataService.returnLanguage();
         } );
@@ -63,7 +68,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
 
     processToCommonCriteriaSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns( this.vari[0] );
+        gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editable = false;
@@ -289,43 +294,55 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.gridClean = true;
     }
 
-    openCommonCriteriaForm () {
+    openCommonCriteriaFormMultiple () {
+        this.criteriaFindFormOpen = "multiple";
         angular.element( '#commonCriteriaQuery' ).modal( 'show' );
         openCommonCriteriaFindForm( this, "IP", true );
+    }
+    openCommonCriteriaFindFormSingle ( rowIndex ) {
+        this.currentRowIndex = rowIndex;
+        this.criteriaFindFormOPen = "single";
+        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
+        openCommonCriteriaFindForm( this, "IP", false );
     }
 
     commonCriteriaFindFormGridClickOK ( data ) {
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
-        let params = {
-            "processToCritList": []
-        };
-        for ( var i = 0; i < data.length; i++ ) {
-            let exists = false;
-            for ( var j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
-                exists = false;
-                if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
-                    exists = true;
-                    break;
+        if ( this.criteriaFindFormOpen = "single" ) {
+            var x = 2;
+        }
+        if ( this.criteriaFindFormOpen = "multiple" ) {
+            let params = {
+                "processToCritList": []
+            };
+            for ( var i = 0; i < data.length; i++ ) {
+                let exists = false;
+                for ( var j = 0; j < this.processToCommonCriteriaGridData.length; j++ ) {
+                    exists = false;
+                    if ( this.processToCommonCriteriaGridData[j].criteriaCode == data[i].critCode ) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if ( !exists ) {
+                    var processToCrit = {
+                        "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                        "criteriaCode": data[i].critCode,
+                        "businessUnit": data[i].businessUnit,
+                        "loginId":      this.userData.loginId
+                    };
+                    params.processToCritList.push( processToCrit );
                 }
             }
-            if ( !exists ) {
-                var processToCrit = {
-                    "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
-                    "criteriaCode": data[i].critCode,
-                    "businessUnit": data[i].businessUnit,
-                    "loginId":      this.userData.loginId
-                };
-                params.processToCritList.push( processToCrit );
-            }
+            this.processToCommonCriteriaService.saveMultipleProcessToCommonCriteria( params ).then( data2 =>{
+                if ( data2.message ) {
+                    this.warningMessage = data2.message;
+                } else {
+                    this.loadProcessCommonCriteriaList();
+                    getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
+                }
+            } );
         }
-        this.processToCommonCriteriaService.saveMultipleProcessToCommonCriteria( params ).then( data2 =>{
-            if ( data2.message ) {
-                this.warningMessage = data2.message;
-            } else {
-                this.loadProcessCommonCriteriaList();
-                getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
-            }
-        } );
     }
 }
 

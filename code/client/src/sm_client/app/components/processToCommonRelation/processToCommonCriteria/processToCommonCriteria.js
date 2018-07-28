@@ -8,12 +8,13 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
+import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
 let processToCommonCriteria = angular.module( 'processtocommoncriteria', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'commoncriteriafindform'
+    'ui.router', 'tipqauicomponent', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'commoncriteriafindform'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

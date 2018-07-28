@@ -18,21 +18,27 @@ class ProcessToCommonCriteriaService {
         return this.dataService.saveOrUpdateIpProcessToCommonCriteria( params ).then( result => result.data );
     }
 
-    saveMultipleProcessToCommonCriteria  ( params ) {
+    saveMultipleProcessToCommonCriteria ( params ) {
         return this.dataService.saveMultipleIpProcessToCommonCriteria( params ).then( result => result.data );
     }
 
     deleteProcessToCommonCriteria ( params ) {
-        return this.dataService.deleteIpProcessToCommonCriteria( params ).then (result => result.data );
+        return this.dataService.deleteIpProcessToCommonCriteria( params ).then ( result => result.data );
     }
 
-    getCriteriaGridColumns ( lang ) {
+    getCriteriaGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment":    'center',
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
+                // "cellTemplate":   ( container, options ) => { // NOT WORKING, when you click edit you completely lose the button to open the findform
+                //     if ( options.data.criteriaCode ) {
+                //         container.append( `${options.data.criteriaCode} ` );
+                //         container.append( $compile( `<i class="fa fa-ellipsis-v" ng-click="vm.openCriteriaFindForm(${options.rowIndex})"></i>` )( $scope ) );
+                //     }
+                // }
             },
             {
                 "alignment":    'center',
@@ -59,7 +65,7 @@ class ProcessToCommonCriteriaService {
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            }, 
+            },
             {
                 "alignment":    'center',
                 "dataField":    'originatingBusinessUnit',
