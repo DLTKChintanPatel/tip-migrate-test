@@ -1,4 +1,4 @@
-// LINT_TAG D2D94787341EB9D723C64CFC381175C540DD081BDB55BB9BE0E02DDFE8275983
+// LINT_TAG 7A1A9B2DEF13849F8677602D6510531BF1F9CD1B18B31F0C6D9AF39DED01202B
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -8,8 +8,8 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaDetailService, dataService, ipCommonCriteriaService, $state, ipcommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteriaDetail', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $location );
+    constructor ( ipCommonCriteriaDetailService, dataService, ipCommonCriteriaService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'ipCommonCriteriaDetail', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -799,22 +799,22 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         return fieldValue;
     }
 
-    openIpCriteriaHistory () {
-        if ( this.critRecord && this.critRecord.critSn > 0 ) {
+    openIpCommonCriteriaHistory () {
+        if ( this.critRecord && this.critRecord.critCode ) {
             let params = {
-                "critSn":       this.critRecord.critSn,
+                "critCode":     this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
-            this.ipCommonCriteriaDetailService.getIpCriteriaHistory( params ).then( data =>{
+            this.ipCommonCriteriaDetailService.getIpCommonCriteriaHistory( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                    angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 } else {
-                    angular.element( "#criteriaAuditTrailModal" ).modal( "show" );
+                    angular.element( "#ipCommonCriteriaAuditTrailModal" ).modal( "show" );
                     this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig( this );
                     this.ipCommonCriteriaHistoryList = [];
-                    if ( data.ipCriteriaHistList ) {
-                        this.ipCommonCriteriaHistoryList = data.ipCriteriaHistList;
+                    if ( data.ipCommonCriteriaHistList ) {
+                        this.ipCommonCriteriaHistoryList = data.ipCommonCriteriaHistList;
                     }
                 }
             } );
