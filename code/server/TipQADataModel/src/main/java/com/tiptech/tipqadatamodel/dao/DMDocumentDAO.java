@@ -1,4 +1,4 @@
-// LINT_TAG 7452D6CDFC7977BE7DEC7ED03170F93EAEE92FEF9A6F70DAC4EFA7FA2BAA53E5
+// LINT_TAG 591C9B10ACC63D2535A37C6DC6EB4E34664BF4C404672C7A5BF45B3ECCC0FD28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,7 +175,6 @@ public class DMDocumentDAO extends BaseDAO {
         Transaction tx = null;
         if ( doc.getDmsn() == 0 ) {
             doc.setDmsn( getNextDmsn( doc.getBusinessUnit() ) );
-            isNew = true;
         }
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
