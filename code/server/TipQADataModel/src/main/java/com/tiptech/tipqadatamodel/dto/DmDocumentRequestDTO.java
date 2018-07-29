@@ -15,7 +15,7 @@ public class DmDocumentRequestDTO {
      private String supplierNumber;
      private String siteCode;
      private String businessUnit;
-     private long dmsn;
+     private Long dmsn;
 
     public long getDmsn() {
         return dmsn;

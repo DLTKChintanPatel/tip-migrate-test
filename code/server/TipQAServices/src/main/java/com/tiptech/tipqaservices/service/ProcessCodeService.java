@@ -5,8 +5,16 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.domain.IpProcessToCrit;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -29,6 +37,9 @@ public class ProcessCodeService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private CriteriaDAO criteriaDAO;
+    
     
 
     public ProcessCodeListDTO getProcessCodeList(){
@@ -38,6 +49,65 @@ public class ProcessCodeService {
         response.setProcessCodesList(gprocessCodesDAO.getProcessCodesForAM(businessUnitList));
         return response;
     }
+    //returns list of response object
+    public IpProcessToCommonCriteriaListResponseDTO getIpProcessToCommonCriteriaList(IpProcessToCommonCriteriaRequestDTO request){
+        List<String> businessUnits = new ArrayList<String>();
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        IpProcessToCommonCriteriaListResponseDTO response = criteriaDAO.getIpProcessToCommonCriteriaList(request.getProcessCode(), businessUnits);
+
+        return response;
+    }
+    //get singular object and sets to response
+    public IpProcessToCommonCriteriaResponseDTO getIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request){
+        List<String> businessUnits = new ArrayList<String>();
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        IpProcessToCommonCriteriaResponseDTO response = new IpProcessToCommonCriteriaResponseDTO();
+        IpProcessToCrit ipProcessToCrit = criteriaDAO.getIpProcessToCommonCriteria(request.getProcessCode(), request.getCriteriaCode(), businessUnits);
+        response.setCriteriaCode(ipProcessToCrit.getCritCode());
+        response.setDescription(ipProcessToCrit.getDescription());
+        response.setCritCodeOrder(ipProcessToCrit.getCritCodeOrder());
+        response.setRevisedBy(ipProcessToCrit.getRevisedBy());
+        response.setDateRevised(ipProcessToCrit.getDateRevised());
+        response.setOriginatingBusinessUnit(ipProcessToCrit.getOriginatingBusinessUnit());
+        response.setBusinessUnit(ipProcessToCrit.getBusinessUnit());
+
+        return response;
+    }
     
+    public BaseDTO createOrUpdateIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.isIsNew()){
+            boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
+            if(!critExists){
+                response.setMessage("No Active Part Group Exists");
+                return response;
+            }
+            boolean processCritExists = (criteriaDAO.getIpProcessToCommonCriteria(request.getProcessCode(), request.getCriteriaCode(), businessUnitList) != null);
+            if(processCritExists == true){
+                response.setMessage("Part Group Relation Exists");
+                return response;
+            }
+        }
+        criteriaDAO.createOrUpdateIpProcessToCommonCriteria(request, businessUnitList);
+        
+        return response;
+    }
     
+    public BaseDTO createOrUpdateMultipleIpProcessToCommonCriteria(IpProcessToCommonCriteriaListRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList;
+        for(IpProcessToCommonCriteriaRequestDTO pgToCrit : request.getProcessToCritList()){
+            businessUnitList = businessUnitService.getBusinessUnitList(pgToCrit.getBusinessUnit());
+            criteriaDAO.createOrUpdateIpProcessToCommonCriteria(pgToCrit, businessUnitList);
+        }
+
+        return response;
+    }
+
+    public BaseDTO deleteIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        criteriaDAO.deleteIpProcessToCommonCriteria( request );
+        return response;
+    }
 }

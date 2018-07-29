@@ -67,6 +67,7 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
         this.businessUnit = businessUnit;
     }
 
+    @JsonProperty("RStatus")
     public String getRStatus() {
         return RStatus;
     }
