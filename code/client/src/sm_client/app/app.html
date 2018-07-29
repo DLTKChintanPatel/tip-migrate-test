@@ -408,6 +408,13 @@
                             <span class="title">{{vm.vari[0].PART_GROUP_TO_COMMON_RELATION}}</span>
                         </a>
                     </li>
+                    <!-- part group to common relation-->
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpCommodityToCriteria121)">
+                        <a ui-sref="app.ipcommoditytocommonrelation.commoditytocommonquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].COMMODITY_TO_COMMON_RELATION}}</span>
+                        </a>
+                    </li>
 
 
                 </ul>

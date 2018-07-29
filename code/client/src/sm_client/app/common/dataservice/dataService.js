@@ -3058,7 +3058,8 @@ class DataService {
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
-//common relation
+
+    //common relation---------------------
     //operation to common relation
     getOperationToCommonCriteria ( params ) {
         return this.doPut( 'getOperationToCommonCriteria', params );
@@ -3079,6 +3080,29 @@ class DataService {
     saveMultipleOperationToCommonCriteria ( params ) {
         return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
     }
+
+    // Ip Commodity to Common Crit
+
+    getIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'getIpCommodityToCommonCriteria', params );
+    }
+    
+    getIpCommodityToCommonCriteriaList ( params ) {
+        return this.doPut( 'getIpCommodityToCommonCriteriaList', params );
+    }
+
+    saveOrUpdateIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'createOrUpdateIpCommodityToCommonCriteria', params );
+    }
+
+    saveMultipleIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleIpCommodityToCommonCriteria', params );
+    }
+
+    deleteIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'deleteIpCommodityToCommonCriteria', params );
+    }
+
     //part group to common relation
     getPartGroupToCommonCriteriaList( params ){
         return this.doPut( 'getPartGroupToCommonCriteriaList', params);

@@ -212,6 +212,12 @@ class Enums {
         this.PART_GROUP_TO_COMMON_CRITERIA_GRID_CONTAINER = "partGroupToCommonCriteriaGridContainer";
         this.PART_GROUP_TO_COMMON_CRITERIA_GENERIC_NAME = "partGroupToCommonCriteria";
 
+        //Commodity to Common Relation
+        this.IP_COMMODITY_LIST_GRID_CONTAINER = "ipCommodityListGridContainer";
+        this.IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName"
+        this.IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer";
+        this.IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "ipCommodityToCommonCriteriaGenericName";
+
         // nonconformance
         this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
         this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";

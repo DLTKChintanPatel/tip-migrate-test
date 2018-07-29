@@ -16,7 +16,7 @@ class PartGroupToCommonRelationDomain {
     }
 
     dumpToLog () {
-        $log.info( 'partGroupToCommonRelationDomain ', AP.get( this ) );
+        $log.info( 'partGroupToCommonRelationDomain', AP.get( this ) );
     }    
 
     static factory () {
