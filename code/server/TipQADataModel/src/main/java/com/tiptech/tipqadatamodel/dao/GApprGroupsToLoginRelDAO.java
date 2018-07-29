@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -28,18 +29,24 @@ public class GApprGroupsToLoginRelDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords ( String approvalGroup, List<String> businessUnitList, String appliesToModule ) {
+    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords ( String approvalGroup, List<String> businessUnitList, String appliesToModule, String appliesToApprovals ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GApprGroupsToLoginRel.class );
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "approvalGroup", approvalGroup ) );
         cr.add( Restrictions.eq( "appliesToModule", appliesToModule ) );
-        cr.add( Restrictions.eq( "appliesToApprovals", "T" ) );
+        if ( StringUtils.isNotEmpty( appliesToApprovals ) ) {
+            cr.add( Restrictions.eq( "appliesToApprovals", appliesToApprovals ) );
+        }
         List<GApprGroupsToLoginRel> recordList = cr.list();
         if ( isNull( recordList ) || recordList.isEmpty() ) {
             return null;
         }
         return recordList;
+    }
+
+    public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelRecords ( String approvalGroup, List<String> businessUnitList, String appliesToModule ) {
+        return getGApprGroupsToLoginRelRecords( approvalGroup, businessUnitList, appliesToModule, "T" );
     }
 
     public List<GApprGroupsToLoginRel> getGApprGroupsToLoginRelByLoginId ( String loginId, List<String> businessUnitList ) {

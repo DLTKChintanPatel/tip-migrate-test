@@ -1442,6 +1442,11 @@ public class SupplierMasterService {
             }
             if ( "P".equals( dmType.getAutoLinkDoc() ) ) {
                 FindFormPoListRequestDTO poreq = new FindFormPoListRequestDTO();
+                if ( StringUtils.isEmpty( req.getPoNumber() ) || req.getPoLine() == null
+                        || req.getReleaseNum() == null ) {
+                    response.setMessage( "PO_SET_VALID_REQUIRED" );
+                    return response;
+                }
                 poreq.setPoNumber( req.getPoNumber() );
                 poreq.setPoLineNumber( req.getPoLine() );
                 poreq.setReleaseNumber( req.getReleaseNum() );
@@ -1555,7 +1560,7 @@ public class SupplierMasterService {
                         if ( !"T".equals( item.getNotification() ) ) {
                             continue;
                         }
-                        Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.WARN_USER, buList, item.getApprovalGroup() );
+                        Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.ASSIGN, buList, item.getApprovalGroup() );
                         notifySet.addAll( tlog );
                     }
                     break;
@@ -1618,6 +1623,9 @@ public class SupplierMasterService {
                         revDate = tnow;
                         break;
                 }
+                if ( revDate.before( now ) ) {
+                    revDate = now;
+                }
                 document.setDocReviewDate( revDate );
             }
 
@@ -1627,15 +1635,13 @@ public class SupplierMasterService {
             switch ( document.getDmStatus() ) {
                 case "REL":
                     ires = dmType.getEscNotifyRel();
-                    baseDate = revDate;
+                    baseDate = revDate != null ? revDate : tnow;
                     break;
                 case "WA":
                     ires = dmType.getEscNotifyWa();
-                    baseDate = tnow;
                     break;
                 case "WE":
                     ires = dmType.getEscNotifyWe();
-                    baseDate = tnow;
                     break;
                 default:
                     break;
@@ -1643,6 +1649,9 @@ public class SupplierMasterService {
             int notify = ires != null ? ires : 0;
 
             Date warnDate = dateUtils.addDay( baseDate, notify );
+            if ( warnDate.before( now ) ) {
+                warnDate = now;
+            }
             document.setNextEscDate( warnDate );
 
         }
