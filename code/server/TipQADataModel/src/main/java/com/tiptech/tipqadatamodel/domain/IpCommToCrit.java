@@ -15,6 +15,9 @@ public class IpCommToCrit  implements java.io.Serializable {
      private Long critCodeOrder;
      private String operationCode;
      private String businessUnit;
+     private String warehouse;
+     
+     
 
     public IpCommToCrit() {
     }
@@ -34,6 +37,28 @@ public class IpCommToCrit  implements java.io.Serializable {
        this.operationCode = operationCode;
        this.businessUnit = businessUnit;
     }
+
+    public IpCommToCrit(long ipCommToCritPk, String commRefNum, String critCode, Long critCodeOrder, String operationCode, String businessUnit, String warehouse) {
+        this.ipCommToCritPk = ipCommToCritPk;
+        this.commRefNum = commRefNum;
+        this.critCode = critCode;
+        this.critCodeOrder = critCodeOrder;
+        this.operationCode = operationCode;
+        this.businessUnit = businessUnit;
+        this.warehouse = warehouse;
+    }
+    
+    
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
+    }
+    
+    
    
     public long getIpCommToCritPk() {
         return this.ipCommToCritPk;

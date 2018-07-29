@@ -2757,7 +2757,8 @@ SELECT_FILES = Select Files
 PO_REL_NUM = PO Released Number
 WORK_ORDER_OPERATION_STEPS_NOT_FOUND = Work order operation steps not found.
 CUSTOM_FIELDS_ARE_EMPTY = One or more required Custom Data Capture fields (Data) have not been populated.
-PO_REL_NUM = PO Released NumberPLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
+PO_REL_NUM = PO Released Number
+PLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
 DUPLICATE_CRITERIA_EXISTS = A duplicate Common Criteria Relation already exists in the database. Please re-enter
 OPERATION_CODE_COMMON_RELATION = Operation Code Common Relation
 OPERATION_CODE_LIST = Operation Code List
@@ -2765,3 +2766,5 @@ PART_GROUP_LIST = Part Group List
 COMMON_CRITERIA_RELATION = Common Criteria Relation
 PART_GROUP_TO_COMMON_RELATION = Part Group to Common Relation
 NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST = No Part Numbers were found that are associated to the selected Routing Record. If you wish to use a Part Number to manage your Work Instructions, please enter a Part Number in the header and refresh
+COMMODITY_TO_COMMON_RELATION = Commodity To Common Relation
+PLEASE_ENTER_VALID_OPERATION = Please enter a valid Operation Code.

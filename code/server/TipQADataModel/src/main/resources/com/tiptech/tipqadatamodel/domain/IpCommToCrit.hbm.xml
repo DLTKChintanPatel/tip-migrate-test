@@ -37,5 +37,11 @@
                 system.</comment>
       </column>
     </property>
+    
+    <property name="warehouse" type="string">
+      <column length="3" name="WAREHOUSE" not-null="false">
+        <comment>Warehouse</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
