@@ -7,6 +7,7 @@ import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manu
 var parentScope = {};
 var params = {};
 var ffo;
+var childScope = {};
 
 class AlternatePartFindFormController{
 	constructor($stateParams, $state, $q, $scope, $compile, dataService){
@@ -39,7 +40,10 @@ class AlternatePartFindFormController{
 
     setup() {
         if (this.isNullOrEmpty(params.partNumber)) {
-            parentScope.warningMessage = this.lang.ENTER_VALID_PART_NUMBER;
+            //parentScope.warningMessage = this.lang.ENTER_VALID_PART_NUMBER;
+
+            //emit to component controller to set warning mess scope
+            childScope.$emit("SET_WARNING_MESS",this.lang.ENTER_VALID_PART_NUMBER);
             angular.element('#alternatePartQuery').modal('hide');
             angular.element('#warningMess').modal('show');
             return false;
@@ -254,9 +258,10 @@ class AlternatePartFindFormController{
     }
 }
 
-export function openAlternatePartFindForm(pageScope, param){
+export function openAlternatePartFindForm(pageScope, param, scope){
     parentScope = pageScope;
     params.partNumber = param;
+    childScope = scope;
     ffo.setup();
     // if () {
         openTab(event, 'findAlternatePartQuery');

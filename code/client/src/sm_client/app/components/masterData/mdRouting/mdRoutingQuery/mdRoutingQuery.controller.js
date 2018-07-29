@@ -1,5 +1,11 @@
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
+import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
+import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+
 import $log from 'hlog';
 
 class mdRoutingQueryController extends mdRoutingController {
@@ -119,6 +125,60 @@ class mdRoutingQueryController extends mdRoutingController {
             this.queryData.routeType = null;
         }
     }
+
+    openNcNumber() {
+        angular.element('#nonconformanceQuery').modal('show');
+        openNonconformanceFindForm(this);
+    }
+
+    nonconformanceFindFormGridClickOK(rowData){
+        angular.element('#nonconformanceQuery').modal('hide');
+        this.queryData.ncNumber = rowData.ncnumber;
+    }
+
+    openOperation(){
+        var params = {
+            appliesTo: ["APPLIES_TO_ROUTING"] ,
+        }
+        angular.element('#operationQuery').modal('show');
+        openOperationFindForm(this,params);
+    }
+
+    selectOperationFind(rowData){
+        angular.element('#operationQuery').modal('hide');
+        this.queryData.operationCode = rowData.operationCode;
+    }
+
+    openWorkCenter() {
+        angular.element('#workCenterQuery').modal('show');
+        openWorkCenterFindForm(this);
+    }
+
+    workCenterFindFormGridClickOK(rowData){
+        angular.element('#workCenterQuery').modal('hide');
+        this.queryData.workCenter = rowData.workCenter;
+    }
+
+    openDepartmentCode() {
+        angular.element('#departmentQuery').modal('show');
+        openDepartmentFindForm(this);
+    }
+
+    departmentFindFormGridClickOK(rowData){
+        angular.element('#departmentQuery').modal('hide');
+        this.queryData.departmentCode = rowData[0].deptCode;
+    }
+
+    openProcessCode() {
+        angular.element('#processCodeQuery').modal('show');
+        openProcessCodeFindForm(this);
+    }
+
+    processCodeFindFormGridClickOK(rowData){
+        angular.element('#processCodeQuery').modal('hide');
+        this.queryData.processCode = rowData[0].processCode;
+    }
+
 
 }
 

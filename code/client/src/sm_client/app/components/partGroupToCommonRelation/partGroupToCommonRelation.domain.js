@@ -7,17 +7,15 @@ class PartGroupToCommonRelationDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
-       
     }
 
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {
         $log.info( 'partGroupToCommonRelationDomain', AP.get( this ) );
-    }    
+    }
 
     static factory () {
         return new PartGroupToCommonRelationDomain();

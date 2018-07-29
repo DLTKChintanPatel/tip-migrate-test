@@ -10,23 +10,27 @@ import * as dx from 'DevExpress';
 import operationToCommonQueryService from './operationToCommonQuery.svc';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
+import operationFindForm from '../../common/operationFindForm/operationFindForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
-let operationToCommonQuery = angular.module('operationtocommonquery', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
+let operationToCommonQuery = angular.module( 'operationtocommonquery', [
+    'ui.router',
+    'dx', 'ngSanitize',
+    'app.common', 'ui.sortable',
+    'operationfindform'
     // 'adminuidrawer','tipqauicomponent'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.operationtocommonrelation.operationtocommonquery', {
-                url: '/operationtocommonquery',
-                template: '<operationtocommonquery></operationtocommonquery>'
-            });
-    })
-.directive('operationtocommonquery', operationToCommonQueryComponent)
-.factory('operationToCommonQueryService', operationToCommonQueryService.factory);
+            .state( 'app.operationtocommonrelation.operationtocommonquery', {
+                "url":      '/operationtocommonquery',
+                "template": '<operationtocommonquery></operationtocommonquery>'
+            } );
+    } )
+    .directive( 'operationtocommonquery', operationToCommonQueryComponent )
+    .factory( 'operationToCommonQueryService', operationToCommonQueryService.factory );
 
 export default operationToCommonQuery;

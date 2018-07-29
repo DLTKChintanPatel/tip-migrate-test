@@ -1,5 +1,4 @@
-// LINT_TAG 88E747ED1D64D2654F59638556C4BE1F755B7531913FEEAF50F890CE356DA6E3
-// LINT_TAG C72A9FE71210085FD422D3CDE02BE624705E3AF0B064CD11E2A1774EF66620E5
+// LINT_TAG 20CEDDA66AB68C0DCB1BF77B151F83997C1456042B2B3911E1355FEFEC524862
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1161,6 +1160,10 @@ class DataService {
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
+    saveIpCommonCriteriaRecord ( params ) {
+        return this.doPut( 'ipMaintenance/saveIpCommonCriteria', params );
+    }
+
     getDescriptionListsData () {
         return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
     }
@@ -1169,8 +1172,16 @@ class DataService {
         return this.doPut( 'ipMaintenance/getIpCriteriaHistory', params );
     }
 
+    getIpCommonCriteriaHistory ( params ) {
+        return this.doPut( 'ipMaintenance/getIpCommonCriteriaHistory', params );
+    }
+
     deleteIpCriteria ( params ) {
         return this.doPut( 'ipMaintenance/deleteIpCriteria', params );
+    }
+
+    deleteIpCommonCriteria ( params ) {
+        return this.doPut( 'ipMaintenance/deleteIpCommonCriteria', params );
     }
 
     getNCListForPartNumber ( partNumber ) {
@@ -1423,7 +1434,7 @@ class DataService {
         return this.doPut( 'audit/getProcessCodeListForProcessCodesToCommonCritRel', params );
     }
 
-    getProcessToCommonCriteriaList ( params ) {
+    getAmProcessToCommonCriteriaList ( params ) {
         return this.doPut( 'audit/getAmProcessToCommonCritRelList', params );
     }
 
@@ -2548,7 +2559,9 @@ class DataService {
 
     findWorkCenterList ( params ) {
         return this.doPut( 'find/getWorkCenter', params );
-    } findProcessCodeList ( params ) {
+    }
+
+    findProcessCodeList ( params ) {
         return this.doPut( 'find/getProcessCodeListPerModule', params );
     }
 
@@ -3104,23 +3117,44 @@ class DataService {
     }
 
     //part group to common relation
-    getPartGroupToCommonCriteriaList( params ){
-        return this.doPut( 'getPartGroupToCommonCriteriaList', params);
+    getPartGroupToCommonCriteriaList ( params ) {
+        return this.doPut( 'getPartGroupToCommonCriteriaList', params );
     }
-    getPartGroupToCommonCriteria( params ){
-        return this.doPut( 'getPartGroupToCommonCriteria', params);
+    getPartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'getPartGroupToCommonCriteria', params );
     }
-    saveOrUpdatePartGroupToCommonCriteria( params ){
-        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params);
+    saveOrUpdatePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'createOrUpdatePartGroupToCommonCriteria', params );
     }
-    saveMultiplePartGroupToCommonCriteria ( params ){
-        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params);
+    saveMultiplePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultiplePartGroupToCommonCriteria', params );
     }
 
-    deletePartGroupToCommonCriteria ( params ){
-        return this.doPut( 'deletePartGroupToCommonCriteria', params);
+    deletePartGroupToCommonCriteria ( params ) {
+        return this.doPut( 'deletePartGroupToCommonCriteria', params );
     }
-    
+
+    //process to common relation
+    getIpProcessToCommonCriteriaList ( params ) {
+        return this.doPut( 'getIpProcessToCommonCriteriaList', params );
+    }
+
+    getIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'getIpProcessToCommonCriteria', params );
+    }
+
+    saveOrUpdateIpProcessToCommonCriteria  ( params ) {
+        return this.doPut( 'createOrUpdateIpProcessToCommonCriteria', params );
+    }
+
+    saveMultipleIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleIpProcessToCommonCriteria', params );
+    }
+
+    deleteIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'deleteIpProcessToCommonCriteria', params );
+    }
+
     // First Article Inspection
     queryFai ( params ) {
         return this.doPut( 'fai/queryFai', params );

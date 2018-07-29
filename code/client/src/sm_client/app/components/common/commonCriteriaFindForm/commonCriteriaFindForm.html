@@ -3,34 +3,34 @@
         <div class="modal-dialog" role="document" style="margin-top: 90px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vm.lang.FIND_COMMON_CRITERIA}}</h5>
+                    <h5 class="modal-title text-center">{{vm.vari[0].FIND_COMMON_CRITERIA}}</h5>
                 </div>
                 <div class="modal-body">
                     <ul class="nav nav-tabs" role="tablist">
                         <li id="findCommonCriteriaQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findCommonCriteriaQuery')">
-                            <a id="commonCriteriaQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                                {{vm.lang.QUERY}}
+                            <a id="commonCriteriaQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.vari[0].QUERY}}
                             </a>
                         </li>
                         <li id="findCommonCriteriaQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findCommonCriteriaQueryResult')" >
-                            <a id="commonCriteriaListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                                {{vm.lang.LIST}}
+                            <a id="commonCriteriaListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                                {{vm.vari[0].LIST}}
                             </a>
                         </li>
                     </ul>
                     <div id="findCommonCriteriaQuery" class="tabcontent white-bk" style="display: block;">
                         <div class="row">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
-                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                                <button type="button" class="btn btn-primary" ng-click="vm.findCommonCriteria()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.findCommonCriteria()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                             </div>
                         </div>
                         </br> 
                         <div id="ipCriteria" style="display: none">
                             <div class="row">
                                 <div class="col-sm-3">
-                                    <label for="CommonCriteria">{{vm.lang.COMMON_CRITERIA}}</label>
+                                    <label for="CommonCriteria">{{vm.vari[0].COMMON_CRITERIA}}</label>
                                 </div>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control input-sm " list="commonCriteriaMRUList" ng-model="vm.findForm.critCode" />
@@ -41,7 +41,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-3">
-                                    <label for="CommonCriteria">{{vm.lang.DESCRIPTION}}</label>
+                                    <label for="CommonCriteria">{{vm.vari[0].DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control input-sm " ng-model="vm.findForm.critDesc" />
@@ -49,7 +49,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-3">
-                                    <label for="CommonCriteria">{{vm.lang.CLASSIFICATION_CODE}}</label>
+                                    <label for="CommonCriteria">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                                 </div>
                                 <div class="col-sm-9">
                                     <input type="text" class="form-control input-sm " ng-model="vm.findForm.classification" />
@@ -60,8 +60,8 @@
                     <div id="findCommonCriteriaQueryResult" class="tabcontent white-bk">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-offset-8 col-sm-4">
-                                <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.commonCriteriaGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
-                                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.commonCriteriaGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                                <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.commonCriteriaGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.commonCriteriaGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

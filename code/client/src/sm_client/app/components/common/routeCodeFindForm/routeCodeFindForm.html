@@ -3,33 +3,33 @@
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.lang.FIND_ROUTE_CODE}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].FIND_ROUTE_CODE}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findRouteCodeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findRouteCodeQuery')">
-                        <a id="routeCodeQueryTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.QUERY}}
+                        <a id="routeCodeQueryTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
                         </a>
                     </li>
                     <li id="findRouteCodeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findRouteCodeQueryResult')">
-                        <a id="routeCodeListTab" ng-attr-title="{{vm.lang.GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.lang.LIST}}
+                        <a id="routeCodeListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
                 <div id="findRouteCodeQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()" >{{vm.lang.CLEAR }}</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">{{vm.lang.CANCEL }}</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findRouteCode()" ng-attr-title="{{vm.lang.QUERY}}">{{vm.lang.QUERY }}</button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findRouteCode()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
                     </br>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.ROUTE_CODE}}</label>
+                            <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.routeCode" />
@@ -37,7 +37,7 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.ROUTING_NUMBER}}</label>
+                            <label for="routeCode">{{vm.vari[0].ROUTING_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.routingNumber" />
@@ -45,7 +45,7 @@
                     </div>  
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.DESCRIPTION}}</label>
+                            <label for="routeCode">{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.description" />
@@ -53,7 +53,7 @@
                     </div>  
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.MRP_REVISION}}</label>
+                            <label for="routeCode">{{vm.vari[0].MRP_REVISION}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.mrpRevision" />
@@ -61,7 +61,7 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.ALTERNATE}}</label>
+                            <label for="routeCode">{{vm.vari[0].ALTERNATE}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.alternate" />
@@ -69,7 +69,7 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.HOST_ORGANIZATION}}</label>
+                            <label for="routeCode">{{vm.vari[0].HOST_ORGANIZATION}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.hostOrganization" />
@@ -77,7 +77,7 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.ORIGINAL_ROUTE_CODE}}</label>
+                            <label for="routeCode">{{vm.vari[0].ORIGINAL_ROUTE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.originalRouteCode" />
@@ -85,7 +85,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.NC_NUMBER}}</label>
+                            <label for="routeCode">{{vm.vari[0].NC_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
                             <input type="text" class="form-control input-sm " ng-model="vm.findForm.ncNumber" />
@@ -93,20 +93,20 @@
                     </div>  
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label for="routeCode">{{vm.lang.ROUTING_TYPE}}</label>
+                            <label for="routeCode">{{vm.vari[0].ROUTING_TYPE}}</label>
                         </div>
                         <div class="col-sm-9">
                             <select type="text" class="form-control input-sm " ng-model="vm.findForm.routingType" >
-                                <option value="P">{{vm.lang.PRIMARY}}</option>
-                                <option value="S">{{vm.lang.STANDARD}}</option>
-                                <option value="R">{{vm.lang.REWORK}}</option>
-                                <option value="O">{{vm.lang.OTHER}}</option>
+                                <option value="P">{{vm.vari[0].PRIMARY}}</option>
+                                <option value="S">{{vm.vari[0].STANDARD}}</option>
+                                <option value="R">{{vm.vari[0].REWORK}}</option>
+                                <option value="O">{{vm.vari[0].OTHER}}</option>
                             </select>
                         </div>
                     </div>   
                     <div class="row margin-btn-rows">
                         <div class="col-sm-3">
-                            <label>{{vm.lang.ROUTING_RELEASED}}</label>
+                            <label>{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                         <div class="col-sm-9">
                             <div dx-check-box='{value: undefined}' ng-model="vm.findForm.routingReleased"></div>
@@ -116,8 +116,8 @@
                 <div id="findRouteCodeQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.routeCodeGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.lang.CANCEL }} </div></button>                
-                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.routeCodeGridClickOK()" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK }}</div></button>                            
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.routeCodeGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div></button>                
+                            <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.routeCodeGridClickOK()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>                            
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

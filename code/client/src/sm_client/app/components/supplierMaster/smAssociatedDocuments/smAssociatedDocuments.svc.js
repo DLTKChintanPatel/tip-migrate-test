@@ -110,29 +110,34 @@ class smAssociatedDocumentsService {
         return columns;
     }
 
-    getDocumentsSubmittalListGridColumns(lang) {
+    getDocumentsSubmittalListGridColumns(lang, $scope, $compile) {
         let columns = [
             {
                 alignment: 'center',
+                // cellTemplate: (container, options) => {
+                //     if(options.data.businessUnit) {
+                //         container.append($compile(`<i class="glyphicon glyphicon-info-sign"></i>`)($scope));
+                //     }
+                // }
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'docTitle',
                 caption: lang.TITLE
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'documentIdentifier',
                 caption: lang.IDENTIFIER
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'documentRevision',
                 caption: lang.DOCUMENT_REVISION
             },
             {
                 alignment: 'center',
-                dataField: '',
+                dataField: 'dmReferenceDoc',
                 caption: lang.REFERENCE_DOCUMENT
             }
 

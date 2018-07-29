@@ -27,6 +27,13 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
         if( this.domain.workInstructions.workOrderList){
             this.woListGridData = this.domain.workInstructions.workOrderList
         }
+
+        var self = this;
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+           self.woListGridData = [];
+           self.routeListGridData = [];
+        });
+
     }
 
 
@@ -40,19 +47,21 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
-                e.component.selectRowsByIndexes( 0 );
-                self.domain.workInstructions.selectedRoutingIndex = 0;
-                self.domain.workInstructions.selectedRouting = this.domain.workInstructions.routingList[0];
-            }else{
-                e.component.selectRowsByIndexes(self.domain.workInstructions.selectedRoutingIndex);
+            if(this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length > 0){
+                var keys = e.component.getSelectedRowKeys();
+                if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.domain.workInstructions.selectedRoutingIndex = 0;
+                    self.domain.workInstructions.selectedRouting = this.domain.workInstructions.routingList[0];
+                }else{
+                    e.component.selectRowsByIndexes(self.domain.workInstructions.selectedRoutingIndex);
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e ); 
             var currentIndex = this.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
-            if(currentIndex != self.domain.workInstructions.selectedRoutingIndex){
+            if(currentIndex != self.domain.workInstructions.selectedRoutingIndex && self.routeListGridData.length > 0){
                 self.domain.workInstructions.selectedRoutingIndex = this.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.selectedRouting = this.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex]; 
 
@@ -78,22 +87,32 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
-            var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-            }else{
-
+            if(this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0){
+                var keys = e.component.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.domain.workInstructions.selectedWoIndex = 0;
+                    self.domain.workInstructions.selectedWo = this.domain.workInstructions.routingList[0];
+                }else{
+                    e.component.selectRowsByIndexes(self.domain.workInstructions.selectedWoIndex);
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e ); 
-            
-            //wipe out step index in domain due to refreshed operation Step
-            //self.domain.workInstructions.selectedOperationStepIndex = null;
-            //self.domain.workInstructions.selectedOperationStep = null;
+            var currentIndex = this.domain.workInstructions.workOrderList.indexOf(e.selectedRowsData[0]);
+            if(currentIndex != self.domain.workInstructions.selectedWoIndex){
+                self.domain.workInstructions.selectedWoIndex = this.domain.workInstructions.workOrderList.indexOf(e.selectedRowsData[0]);
+                self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[self.domain.workInstructions.selectedWoIndex]; 
+
+                //wipe out step index in domain due to refreshed operation Step
+                self.domain.workInstructions.selectedOperationStepIndex = null;
+                self.domain.workInstructions.selectedOperationStep = null;
+            }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            self.getWoStepRelation(self.domain.workInstructions.selectedWo);
         };
         return gridConfig;
     }

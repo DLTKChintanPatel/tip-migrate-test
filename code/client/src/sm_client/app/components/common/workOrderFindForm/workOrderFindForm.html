@@ -4,119 +4,119 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">
-                    <span>{{vm.lang.FIND_WORK_ORDER}}</span>
+                    <span>{{vm.vari[0].FIND_WORK_ORDER}}</span>
                 </h4>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="findWorkOrderQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findWorkOrderQuery')">
-                        <a id="fwoQueryTab" ng-attr-title="{{vm.lang.QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
-                            <span>{{vm.lang.QUERY}}</span>
+                        <a id="fwoQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.vari[0].QUERY}}</span>
                         </a>
                     </li>
                     <li id="findWorkOrderQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findWorkOrderQueryResult')">
-                        <a id="fwoResultTab" ng-attr-title="{{vm.lang.LIST}}" class="inner_tab wrap-lablel " aria-controls="">
-                            <span>{{vm.lang.LIST}}</span>
+                        <a id="fwoResultTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.vari[0].LIST}}</span>
                         </a>
                     </li>
                 </ul>
                 <div id="findWorkOrderQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.lang.CLEAR}}" ng-click="vm.clearFields()">Clear</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.lang.CANCEL}}">Cancel</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findWorkOrder()" ng-attr-title="{{vm.lang.QUERY}}">Query</button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">Clear</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">Cancel</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findWorkOrder()" ng-attr-title="{{vm.vari[0].QUERY}}">Query</button>
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.WORK_ORDER}}</label>
+                                <label>{{vm.vari[0].WORK_ORDER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.workOrder" list="woList" />
                                 <datalist id="woList">
                                     <option ng-repeat="woData in vm.woMRU" value="{{woData}}">
                                 </datalist>
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.PART_NUMBER}}</label>
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
                                 <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != ''" ng-model="vm.findForm.partNumber" list="pnList" />
                                 <datalist id="pnList">
                                     <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
                                 </datalist>
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.PART_REVISION}}</label>
+                                <label>{{vm.vari[0].PART_REVISION}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.partRevision" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.SERIAL_NUMBER}}</label>
+                                <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.serialnum" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.PROJECT}}</label>
+                                <label>{{vm.vari[0].PROJECT}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.project" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.CONTRACT}}</label>
+                                <label>{{vm.vari[0].CONTRACT}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.contract" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.PRIORITY}}</label>
+                                <label>{{vm.vari[0].PRIORITY}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.priority" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.WORK_ORDER_TYPE}}</label>
+                                <label>{{vm.vari[0].WORK_ORDER_TYPE}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.workOrderType" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.ACCT_CLASS_CODE}}</label>
+                                <label>{{vm.vari[0].ACCT_CLASS_CODE}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.acctClassCode" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.ORDER_QUANTITY}}</label>
+                                <label>{{vm.vari[0].ORDER_QUANTITY}}</label>
                                 <input type="number" class="form-control" ng-model="vm.findForm.orderQty" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.ROUTE_RELEASED}}</label>
+                                <label>{{vm.vari[0].ROUTE_RELEASED}}</label>
                                 <div dx-check-box='{value: undefined}' ng-model="vm.findForm.routeReleased"></div>
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.WORK_ORDER_STATUS}}</label>
+                                <label>{{vm.vari[0].WORK_ORDER_STATUS}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.workOrderStatus" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.PLANNER}}</label>
+                                <label>{{vm.vari[0].PLANNER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.planner" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.SUBJOB_NUMBER}}</label>
+                                <label>{{vm.vari[0].SUBJOB_NUMBER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.subjobNum" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.CUSTOMER}}</label>
+                                <label>{{vm.vari[0].CUSTOMER}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.customerId" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.WORKORDER_PRIORITY}}</label>
+                                <label>{{vm.vari[0].WORKORDER_PRIORITY}}</label>
                                 <input type="number" class="form-control" ng-model="vm.findForm.woPriority" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.WORKORDER_OFFSET}}</label>
+                                <label>{{vm.vari[0].WORKORDER_OFFSET}}</label>
                                 <input type="number" class="form-control" ng-model="vm.findForm.woOffset" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.WORK_SUPERVISOR}}</label>
+                                <label>{{vm.vari[0].WORK_SUPERVISOR}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
                                     <input type="text" class="form-control" ng-model="vm.findForm.workSupervisor" />
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" ng-click="vm.drilldownFormWorkSupervisor()">
@@ -127,21 +127,21 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.ROUTE_TEMPLATE}}</label>
+                                <label>{{vm.vari[0].ROUTE_TEMPLATE}}</label>
                                 <input type="text" class="form-control" ng-model="vm.findForm.templateRouteCodeUsed" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.ROUTE_TEMPLATE_REV}}</label>
+                                <label>{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
                                 <input type="number" class="form-control" ng-model="vm.findForm.templateRouteRevUsed" />
                             </div>
                             <div class="col-sm-4">
-                                <label>{{vm.lang.ROUTING_TYPE}}</label>
+                                <label>{{vm.vari[0].ROUTING_TYPE}}</label>
                                 <select ng-model="vm.findForm.routeType" class="form-control" ng-options="temp.id as temp.name for temp in vm.routeTypes"></select>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.DATE_ADDED_TO_SYSTEM}}</label>
+                                <label>{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <input type="date" class="form-control" ng-model="vm.findForm.adddate" />
@@ -152,7 +152,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.DATE_RELEASED}}</label>
+                                <label>{{vm.vari[0].DATE_RELEASED}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <input type="date" class="form-control" ng-model="vm.findForm.jobdate" />
@@ -163,7 +163,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
-                                <label>{{vm.lang.DATE_COMPLETE_SCHED}}</label>
+                                <label>{{vm.vari[0].DATE_COMPLETE_SCHED}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <input type="date" class="form-control" ng-model="vm.findForm.schCompleteDate" />
@@ -177,10 +177,10 @@
                 <div id="findWorkOrderQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.workOrderGridClickCancel()" ng-attr-title="{{vm.lang.CANCEL }}">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.workOrderGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">
                                 <div class="fixed-length" style="width: 60px;">Cancel</div>
                             </button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.clickWorkOrderOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.lang.OK }}">
+                            <button type="button" class="btn btn-primary" ng-click="vm.clickWorkOrderOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}">
                                 <div class="fixed-length" style="width: 30px;">OK</div>
                             </button>
                         </div>
