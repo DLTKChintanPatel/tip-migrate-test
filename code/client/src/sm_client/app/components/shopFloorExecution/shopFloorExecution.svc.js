@@ -1,4 +1,4 @@
-// LINT_TAG 92C4BD97C44D8F51DA604D5A54559740714FF4889EB34BC29571892E47EDA4C7
+// LINT_TAG B9CAC4C1CA3EF90BB468E87C4E21EA386BCDB6BE100A7F46D1140CDE2DE4609
 'use strict';
 import $log from 'hlog';
 
@@ -202,6 +202,148 @@ class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'reqSfeWitness',
                 "caption":   lang.SFE_OP_WITNESS_REQUIRED
+            }
+        ];
+        return columns;
+    }
+
+    getLowerLevelGridColumns ( lang, userCanEdit ) {
+        $log.info( "getLowerLevelGridColumns: ", userCanEdit );
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'ulSerialNumber',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulLotCode',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.UPPER_LOT_CODE
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulPartNumber',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.PART_NUMBER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'partDescription',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.PART_Description
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'ulQuantity',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "caption":      lang.QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'llSerialNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
+                "lookup":       {
+                    "dataSource":    null,
+                    "allowClearing": true
+                },
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.llSerialNumber;
+                    if ( options.data.traceBySerialNumber === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.LOT_CODE,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.lotCode;
+                    if ( options.data.traceByLotCode === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.DATE_CODE,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.dateCode;
+                    if ( options.data.traceByDateCode === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.HEAT_CODE,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.heatCode;
+                    if ( options.data.traceByHeatCode === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'receiverNumber',
+                "allowEditing": userCanEdit,
+                "caption":      lang.RECEIVER_NUMBER,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.receiverNumber;
+                    if ( options.data.traceByReceiverNumber === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'workOrder',
+                "allowEditing": userCanEdit,
+                "caption":      lang.WORK_ORDER,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.workOrder;
+                    if ( options.data.traceByWorkOrder === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'softwareCscName',
+                "allowEditing": userCanEdit,
+                "caption":      lang.SOFTWARE_NAME,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.softwareCscName;
+                    if ( options.data.softwareRequired === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'softwareVersion',
+                "allowEditing": userCanEdit,
+                "caption":      lang.SOFTWARE_VERSION,
+                "cellTemplate": function ( container, options ) {
+                    container[0].innerText = options.data.softwareVersion;
+                    if ( options.data.softwareRequired === 'T' ) {
+                        container.css( 'background-color', '#3693F8' );
+                    }
+                }
             }
         ];
         return columns;

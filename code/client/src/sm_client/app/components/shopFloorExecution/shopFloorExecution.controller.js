@@ -1,10 +1,10 @@
-// LINT_TAG 13A8414BEE8EF72024E7A593B51EAD0E603DD3FD511B3DE0BEC48ACC19E3630F
+// LINT_TAG BA6A6D63855682BEEC79453C62CD06D228CE91213A774D6149D93EF77039BEE9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import lodash from 'lodash';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../grid/grid.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -12,7 +12,7 @@ import { openOperationFindForm } from '../common/operationFindForm/operationFind
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
-    constructor ( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
         super( name, dataService, $state, $q, $scope );
         $log.info( "shopFloorExecution" );
         this.domain = shopfloorexecutiondomain;
@@ -34,6 +34,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
+        this.tcDetailService = tcDetailService;
         this.getClockState();
         let promisePwadmin = this.getPwadmin();
         this.getSnSetup();
@@ -171,7 +172,19 @@ class ShopFloorExecutionController extends ComponentController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+        this.lowerLevelAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "SN",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         this.setupAttachBars( this.operationAttachSettings );
+        this.setupAttachBars( this.lowerLevelAttachSettings );
 
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
@@ -819,7 +832,7 @@ class ShopFloorExecutionController extends ComponentController {
 
 	 //get SnSetup Data
     getSnSetup () {
-	    this.dataService.getSnSetup()
+	    return this.dataService.getSnSetup()
 	        .then( data => {
 	            $log.info( 'get snSetup: ', data.data );
 	            if ( data.data.message ) {
@@ -1790,6 +1803,18 @@ class ShopFloorExecutionController extends ComponentController {
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         //Load operation notes data
         this.getOperationNotesData();
+
+        //Load Record Traceability
+        this.snSetupObj = this.snSetup;
+        if ( !this.snSetupObj ) {
+            this.getSnSetup();
+        }
+        this.showCurrentOperationSelected = true;
+        this.gridCanEdit = !this.recordIsViewOnly;
+        this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
+        this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
+        this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
+        this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( this.vari[0], !this.recordIsViewOnly );
     }
 
     fullScreenModal () {
@@ -3117,6 +3142,216 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.setSfeOperationNotesData( data );
                 }
             } );
+    }
+
+    getTcLowerLevelListForMassDataEntry () {
+        let deferred = this.$q.defer();
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "ulOperation":  this.showCurrentOperationSelected ? this.domain.currentOperationInfo.woOperationStepRecord.operationCode : null
+        };
+        this.tcDetailService.filterTraceableConfiguration( params ).then( data => {
+            $log.info( "getTcLowerLevelList: ", data );
+            let message = data.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                this.tcModifiedLowerLevelList = [];
+                this.tcLowerLevelList = [];
+                this.mapSource = {};
+                this.newData = {} ;
+                this.tcDetailService.updateTcDetailData( data.itemList, this );
+                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( this.vari[0], !this.recordIsViewOnly );
+                return deferred.resolve( [] );
+            }
+        } );
+        return deferred.promise;
+    }
+
+    getLowerLevelGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns( this.vari[0], true );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.keyExpr = "id";
+        gridConfig.editing = {
+            "mode":          'row',
+            'allowUpdating': 'vm.gridcanedit'
+        };
+        gridConfig.height = 280;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if ( e.selectedRowsData.length > 0 ) {
+                let row = this.getSelectedRow();
+                if ( row ) {
+                    this.loadLowerLevelCommentAttachments( row );
+                    this.configurationComplete = row.isConfigComplete === 'T';
+                }
+                this.currentLowerRecord = row;
+            }
+        };
+        gridConfig.onEditingStart = ( e ) => {
+            if ( e.data.isConfigComplete === 'T' ) {
+                e.cancel = true;
+            }
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            this.tcDetailService.onEditorPreparing( e );
+        };
+        gridConfig.onEditorPrepared = ( e ) => {
+            this.tcDetailService.onEditorPrepared( e );
+        };
+        gridConfig.onRowUpdating = ( e ) => {
+            $log.info( 'onRowUpdating', e );
+            if ( this.newData && this.newData.rowId && this.newData.data && angular.equals( this.newData.rowId, e.oldData.id ) && angular.equals( this.newData.data, e.newData ) ) {
+                e.cancel = true;
+            } else if ( !angular.equals( e.oldData, this.currentLowerRecord ) ) {
+                if ( this.tcDetailService.needValidations( e, this.snSetupObj ) ) {
+                    this.newData.data = angular.copy( e.newData );
+                    this.newData.rowId = angular.copy( e.oldData.id );
+                    this.tcDetailService.rowUpdating( e, this );
+                }
+            }
+        };
+        gridConfig.onRowUpdated = ( e ) => {
+            if ( !this.skipDupRowValidation ) {
+                let rowdata = {};
+                getGridInstance( this.tcLowerLevelGridContainer ).byKey( e.key ).then( result => {
+                    rowdata = result;
+                } );
+                if ( ( rowdata.llSerialNumber ) && ( rowdata.llSerialNumber.trim() ) ) { //JPC 8/2/16 ID#32909
+                    this.tcDetailService.checkDoubles( rowdata ).then( rtn =>{
+                        this.tcDetailService.checkDupCount( rtn, rowdata, this );
+                    } );
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) =>{
+            $log.info( 'onRowClick', e );
+            this.tcDetailService.onRowClick( e );
+        };
+        gridConfig.stateStoring = initGridStateStoring( this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.gridConfigList, this.vari[0] );
+        };
+        return gridConfig;
+    }
+
+    getSelectedRow () {
+        let rows = gridGetSelectedRowsDataAll( this.tcLowerLevelGridContainer );
+        return rows[0];
+    }
+
+    refreshTcGrid () {
+        getGridInstance( this.tcLowerLevelGridContainer ).refresh();
+    }
+
+    clickApplyChanges () {
+        this.skipDupRowValidation = true;
+        this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
+        this.tcDetailService.validateChanges( false, this ).then( result =>{ //mob 7/15/16 #32909
+            if ( result ) {
+                if ( !this.massDataEntry ) {
+                    $log.info( "clickApplyChanges" );
+                    this.tcOldLowerLevelList = this.tcLowerLevelList.slice( 0 );
+                    this.tcModifiedLowerLevelList = [];
+                    for ( let row of this.tcLowerLevelList ) {
+                        this.tcModifiedLowerLevelList.push( this.tcDetailService.convertRow( row, row.isDeleted, row.isModified, row.isInserted ) );
+                    }
+                }
+                this.updateRows();
+            }
+        } );
+        // else{
+        //      this.warningMessage = "An error occured while saving changes.";
+        //      angular.element('#warningMess').modal('show');
+        // }
+    }
+
+    updateRows () {
+        let rows = [];
+        for ( let row of this.tcModifiedLowerLevelList ) {
+            if ( row.isConfigComplete !== 'T' ) {
+                rows.push( row );
+            }
+        }
+        let upperLevels = [];
+        for ( let row of rows ) {
+            let upperLevel = this.tcDetailService.findUpperLevel( upperLevels, this.userData.businessUnit, row.llUlsn, row.ulRev );
+            upperLevel.lowerConfigurationList.push( row );
+        }
+        let filteredUpperLevels = [];
+        for ( let upperLevel of upperLevels ) {
+            for ( let lowerLevel of upperLevel.lowerConfigurationList ) {
+                if ( lowerLevel.isDeleted || lowerLevel.isModified || lowerLevel.isInserted ) {
+                    filteredUpperLevels.push( upperLevel );
+                    break;
+                }
+            }
+        }
+        this.actuallyUpdateRows( filteredUpperLevels );
+    }
+
+    actuallyUpdateRows ( upperLevels ) {
+        if ( upperLevels.length > 0 ) {
+            this.tcDetailService.updateTcLowerLevel( upperLevels[0] ).then( data => {
+                upperLevels.splice( 0, 1 );
+                this.actuallyUpdateRows( upperLevels );
+            } );
+        } else {
+            this.getTcLowerLevelListForMassDataEntry();
+        }
+    }
+
+    toggleShowCurrentOperation () {
+        this.showCurrentOperationSelected = !this.showCurrentOperationSelected;
+        this.getTcLowerLevelListForMassDataEntry();
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    loadLowerLevelCommentAttachments ( lowerLevelData ) {
+        if ( lowerLevelData ) {
+            this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
+            let upperLevelTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         lowerLevelData.llCustMtsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
+                this.tcDetailService.getMemoText( upperLevelTextReqDto )
+                    .then( data => {
+                        this.lowerLevelComments = data.text;
+                    } );
+            } else {
+                this.lowerLevelComments = '';
+            }
+        }
+    }
+
+    updateLowerLevelCommentsText () {
+        $log.info( 'updateTaskPlanText ' );
+        let row = this.getSelectedRow();
+        if ( row != null ) {
+            row.isModified = true;
+            row.isLowerLevelTextRevised = true;
+            row.llcustText = this.lowerLevelComments;
+        }
+    }
+
+    saveLowerLevelAttachments ( attachmentGrp ) {
+        $log.info( 'updateTaskPlanText ' );
+        let row = this.getSelectedRow();
+        if ( row != null ) {
+            row.isModified = true;
+            row.attachmentGrp = attachmentGrp;
+        }
     }
 }
 
