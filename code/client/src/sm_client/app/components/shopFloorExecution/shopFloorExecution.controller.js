@@ -1814,7 +1814,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
-        this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( this.vari[0], !this.recordIsViewOnly );
+        this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
+        this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( !this.recordIsViewOnly, this.isSerialized );
     }
 
     fullScreenModal () {
@@ -1944,6 +1945,7 @@ class ShopFloorExecutionController extends ComponentController {
             $( '#txtToolNumber' ).focus();
             this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
             this.toolNumEntry.toolNumDesc = "";
+            this.startOperationIfNotStarted();
         } );
     }
 
@@ -1977,7 +1979,9 @@ class ShopFloorExecutionController extends ComponentController {
                 "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.sfeDeleteTool( params ).then( result => result.data ); //Delete from database.
+            this.dataService.sfeDeleteTool( params ).then( result => {
+                this.startOperationIfNotStarted();
+            }); //Delete from database.
             shopToolsGridData.splice( index, 1 ); //Delete tool from tool storage array.
         }
     }
@@ -3033,6 +3037,8 @@ class ShopFloorExecutionController extends ComponentController {
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                this.startOperationIfNotStarted();
             }
         } );
     }
@@ -3140,6 +3146,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     this.operationNotes = data;
                     this.domain.setSfeOperationNotesData( data );
+                    this.startOperationIfNotStarted();
                 }
             } );
     }
@@ -3163,16 +3170,16 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {} ;
                 this.tcDetailService.updateTcDetailData( data.itemList, this );
-                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( this.vari[0], !this.recordIsViewOnly );
+                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( !this.recordIsViewOnly, this.isSerialized );
                 return deferred.resolve( [] );
             }
         } );
         return deferred.promise;
     }
 
-    getLowerLevelGridConfig () {
+    getLowerLevelGridConfig ( userCanEdit, isSerialized ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns( this.vari[0], true );
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns( this.vari[0], userCanEdit, isSerialized );
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
@@ -3244,6 +3251,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     refreshTcGrid () {
+        getGridInstance( this.tcLowerLevelGridContainer ).columnOption( "ulSerialNumber", "visible", this.isSerialized );
+        getGridInstance( this.tcLowerLevelGridContainer ).columnOption( "ulLotCode", "visible", !this.isSerialized );
         getGridInstance( this.tcLowerLevelGridContainer ).refresh();
     }
 
@@ -3261,6 +3270,7 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                 }
                 this.updateRows();
+                this.startOperationIfNotStarted();
             }
         } );
         // else{
@@ -3351,6 +3361,29 @@ class ShopFloorExecutionController extends ComponentController {
         if ( row != null ) {
             row.isModified = true;
             row.attachmentGrp = attachmentGrp;
+        }
+    }
+
+    getWorkOrderStep () {
+        let gWorkOrderStep = {
+            "workOrder":       this.domain.selectedWorkOrderData.workOrder,
+            "operationStatus": this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
+            "whoModifiedStep": this.userData.loginId,
+            "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+            "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
+            "businessUnit":    this.userData.businessUnit,
+            "routeRev":        this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
+            "mfgQty":          null,
+            "partNumber":      this.domain.selectedWorkOrderData.partNumber
+        };
+        return gWorkOrderStep;
+    }
+
+    startOperationIfNotStarted () {
+        if ( this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W' ) {
+            this.shopFloorExecutionService.startWorkOrderOperation ( this.getWorkOrderStep() ).then( data => {
+                this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
+            });
         }
     }
 }

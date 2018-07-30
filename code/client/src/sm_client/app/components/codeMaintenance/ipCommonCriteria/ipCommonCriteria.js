@@ -18,7 +18,7 @@ import ipCommonCriteriaList from './ipCommonCriteriaList/ipCommonCriteriaList';
 import ipCommonCriteriaDetail from './ipCommonCriteriaDetail/ipCommonCriteriaDetail';
 import ipCommonCriteriaReview from './ipCommonCriteriaReview/ipCommonCriteriaReview';
 
-let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
+let IpCommonCriteria = angular.module( 'app.ipcommoncriteria', [
     'ui.router',
     'dx',
     'ngSanitize',
@@ -33,7 +33,7 @@ let IpCommonCriteria = angular.module( 'ipcommoncriteria', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.ipinspect.ipcommoncriteria', {
+            .state( 'app.ipcommoncriteria', {
                 "abstract": true,
                 "url":      '/ipcommoncriteria',
                 "template": '<ipcommoncriteria></ipcommoncriteria>'
