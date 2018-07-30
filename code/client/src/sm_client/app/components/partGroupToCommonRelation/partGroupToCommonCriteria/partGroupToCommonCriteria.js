@@ -12,19 +12,19 @@ import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 import commonCriteriaFindForm from '../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 
-let partGroupToCommonCriteria = angular.module('partgrouptocommoncriteria', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'commoncriteriafindform'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+let partGroupToCommonCriteria = angular.module( 'partgrouptocommoncriteria', [
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'commoncriteriafindform'
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.partgrouptocommonrelation.partgrouptocommoncriteria', {
-                url: '/partgrouptocommoncriteria',
-                template: '<partgrouptocommoncriteria></partgrouptocommoncriteria>'
-            });
-    })
-.directive('partgrouptocommoncriteria', partGroupToCommonCriteriaComponent)
-.factory('partGroupToCommonCriteriaService', partGroupToCommonCriteriaService.factory);
+            .state( 'app.partgrouptocommonrelation.partgrouptocommoncriteria', {
+                "url":      '/partgrouptocommoncriteria',
+                "template": '<partgrouptocommoncriteria></partgrouptocommoncriteria>'
+            } );
+    } )
+    .directive( 'partgrouptocommoncriteria', partGroupToCommonCriteriaComponent )
+    .factory( 'partGroupToCommonCriteriaService', partGroupToCommonCriteriaService.factory );
 
 export default partGroupToCommonCriteria;

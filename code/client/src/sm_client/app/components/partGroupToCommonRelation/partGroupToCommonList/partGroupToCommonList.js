@@ -11,19 +11,19 @@ import * as dx from 'DevExpress';
 import 'angular-ui-sortable';
 import Grid from '../../grid/grid';
 
-let partGroupToCommonList = angular.module('partgrouptocommonlist', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable'
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+let partGroupToCommonList = angular.module( 'partgrouptocommonlist', [
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.partgrouptocommonrelation.partgrouptocommonlist', {
-                url: '/partgrouptocommonlist',
-                template: '<partgrouptocommonlist></partgrouptocommonlist>'
-            });
-    })
-.directive('partgrouptocommonlist', partGroupToCommonListComponent)
-.factory('partGroupToCommonListService', partGroupToCommonListService.factory);
+            .state( 'app.partgrouptocommonrelation.partgrouptocommonlist', {
+                "url":      '/partgrouptocommonlist',
+                "template": '<partgrouptocommonlist></partgrouptocommonlist>'
+            } );
+    } )
+    .directive( 'partgrouptocommonlist', partGroupToCommonListComponent )
+    .factory( 'partGroupToCommonListService', partGroupToCommonListService.factory );
 
 export default partGroupToCommonList;

@@ -15,16 +15,22 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
         this.workOrderMRUValues = [];
         this.routeCodeMRUValues = [];
         this.partNumberMRUValues = [];
-        this.header = {
-            "workOrder":  "",
-            "routeCode":  "",
-            "partNumber": ""
-        };
         this.scope = $scope;
         this.domain.showSfeHeader = false;
 
         if ( !this.domain.workInstructions ) {
             this.domain.workInstructions = [];
+            this.domain.workInstructions.header = [];
+        } else {
+            if ( this.domain.workInstructions.selectedWo ) {
+                this.domain.workInstructions.header.workOrder = this.domain.workInstructions.selectedWo.workOrder;
+            } else if ( this.domain.workInstructions.selectedRouting ) {
+                this.domain.workInstructions.header.routeCode = this.domain.workInstructions.selectedRouting.routeCode;
+                this.domain.workInstructions.header.partNumber = this.domain.workInstructions.selectedRouting.partNumber;
+                this.domain.workInstructions.header.routingNumber = this.domain.workInstructions.selectedRouting.routeNumber;
+            } else{
+                this.domain.workInstructions.header = [];
+            }
         }
 
         this.activate();
@@ -72,6 +78,24 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
             } );
     }
 
+    getWoStepRelation ( req ) {
+        let params = {
+            "workOrder":    req.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getWoOpStepRel( params )
+            .then( data => {
+                $log.info( 'operationList: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                }
+            } );
+    }
+
     getSpecificInstructionList ( req ) {
         let params = {
             "businessUnit":  this.userData.businessUnit,
@@ -97,39 +121,87 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
     }
 
     openWorkOrderFindForm () {
-        angular.element( '#WorkOrderFind' ).modal( 'show' );
-        openWorkOrderFindForm( this, null, null );
+        if ( this.domain.workInstructions.queryType == 'workOrder' ) {
+            angular.element( '#WorkOrderFind' ).modal( 'show' );
+            openWorkOrderFindForm( this, null, null );
+        }
     }
 
     openRouteCodeFindForm () {
-        angular.element( "#routeCodeQuery" ).modal( "show" );
-        openRouteCodeFindForm( this );
+        if ( this.domain.workInstructions.queryType == 'routing' ) {
+            angular.element( "#routeCodeQuery" ).modal( "show" );
+            openRouteCodeFindForm( this );
+        }
     }
 
     openPartNumberFindForm () {
-        angular.element( '#partNumberQuery' ).modal( 'show' );
-        openPartNumberFindForm( this, true );
+        if ( this.domain.workInstructions.queryType == 'routing' ) {
+            angular.element( '#partNumberQuery' ).modal( 'show' );
+            openPartNumberFindForm( this, true );
+        }
     }
 
     selectWorkOrderFind ( row ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
         if ( row ) {
-            this.header.workOrder = row.workOrder;
+            this.domain.workInstructions.header.workOrder = row.workOrder;
         }
     }
 
     routeCodeFindFormGridClickOK ( row ) {
         angular.element( "#routeCodeQuery" ).modal( "hide" );
         if ( row ) {
-            this.header.routeCode = row.routeCode;
+            this.domain.workInstructions.header.routeCode = row.routeCode;
         }
     }
 
     partNumberFindFormGridClickOK ( rows ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if ( rows && rows.length > 0 ) {
-            this.header.partNumber = rows[0].partNumber;
+            this.domain.workInstructions.header.partNumber = rows[0].partNumber;
         }
+    }
+
+    clear ( type ) {
+        this.queryData = [];
+        this.dataObject = [];
+        this.domain.workInstructions = [];
+        this.domain.workInstructions.header = [];
+        this.domain.workInstructions.queryType = type;
+        this.scope.$broadcast( 'WORK_INSTRUCTIONS_CLEARED' );
+    }
+
+    refresh ( type ) {
+        var header = {
+            "routeCode":  angular.copy( this.domain.workInstructions.header.routeCode ),
+            "workOrder":  angular.copy( this.domain.workInstructions.header.workOrder ),
+            "partNumber": angular.copy( this.domain.workInstructions.header.partNumber ),
+        };
+        this.queryData = [];
+        this.dataObject = [];
+        this.domain.workInstructions = [];
+        this.domain.workInstructions.header = [];
+
+        this.domain.workInstructions.queryType = type;
+        this.domain.workInstructions.header = header;
+
+        if ( type == "workOrder" ) {
+            this.domain.workInstructions.selectedWo = this.domain.workInstructions.header;
+        } else {
+            this.domain.workInstructions.selectedRouting = this.domain.workInstructions.header;
+        }
+        header.businessUnit = this.userData.businessUnit;
+        this.dataService.getSpecificInstructionQueryResult( header )
+            .then( data => {
+                $log.info( 'workInstruction: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.workInstructions.specificInstructionList = data.data.specificInstructionList;
+                    this.navigateToSpecificInstructionTab();
+                }
+            } );
     }
 }
 

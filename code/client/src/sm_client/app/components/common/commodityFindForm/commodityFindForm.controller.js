@@ -4,128 +4,125 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class CommodityFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class CommodityFindFormController {
+    constructor ( $stateParams, $state, $q, $scope, dataService ) {
         this.name = 'commodityFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.commodityListGridContainer = 'commodityListGridContainer'
+        this.commodityListGridContainer = 'commodityListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize () {
         this.commodityListGridConfig = this.getCommodityListGridConfig();
         this.commodityListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null || field == 0 ) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findCommodities(){
-        angular.element('#findCmdtyResult').trigger('click');
+    findCommodities () {
+        angular.element( '#findCmdtyResult' ).trigger( 'click' );
         this.commodityListGridData = [];
-        let params ={
-            description: this.findForm.description,
-            commodityCode: this.findForm.commodity ? this.findForm.commodity.toUpperCase(): this.findForm.commodity,
-        }
-        this.dataService.getCommodityList(params).then(data =>{
-            if(data.data.message){
+        let params = {
+            "description":   this.findForm.description,
+            "commodityCode": this.findForm.commodity ? this.findForm.commodity.toUpperCase() : this.findForm.commodity,
+        };
+        this.dataService.getCommodityList( params ).then( data =>{
+            if ( data.data.message ) {
                 parentScope.warningMessage = data.data.message;
-                angular.element('#commodityQuery').modal('hide');
-                angular.element('#warningMess').modal('show');
-            }
-            else{
+                angular.element( '#commodityQuery' ).modal( 'hide' );
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
                 this.commodityListGridData = data.data.commodityCodeList;
-                if(!this.commodityListGridData || !(this.commodityListGridData.length > 0) ){
-                    this.isOKDisabled = true
+                if ( !this.commodityListGridData || !( this.commodityListGridData.length > 0 ) ) {
+                    this.isOKDisabled = true;
                 }
             }
-        });
+        } );
     }
 
-    getCommodityListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getCommodityListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['selection'] = {
-            mode: "multiple"
-        }
-        gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            $log.info('onContentReady');
-            superOnContentReady(e); 
-            var dataGrid = getGridInstance(this.commodityListGridContainer);
+    getCommodityListGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getCommodityListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady' );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.commodityListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0) {
-                e.component.selectRowsByIndexes(0);
-                this.commodityRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.commodityRowData = e.component.getSelectedRowsData( 0 )[0];
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
             this.commodityRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getCommodityListGridColumns(lang){
+    getCommodityListGridColumns ( lang ) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: 'Commodity Code'
-            }, 
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   'Commodity Code'
+            },
             {
-                alignment: 'center',
-                dataField: 'commDesc',
-                caption: 'Description'
-            }, 
+                "alignment": 'center',
+                "dataField": 'commDesc',
+                "caption":   'Description'
+            },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: 'Business Unit'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   'Business Unit'
             }
-            
+
         ];
         return columns;
     }
 
-    clickCommodityOkFunction(){
-        let dataGrid = getGridInstance(this.commodityListGridContainer);
+    clickCommodityOkFunction () {
+        let dataGrid = getGridInstance( this.commodityListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.commodityFindFormGridClickOK(selectedRows)
-        
+        parentScope.commodityFindFormGridClickOK( selectedRows );
     }
 
-    commodityGridClickCancel(){
+    commodityGridClickCancel () {
         this.clearFields();
-        if(parentScope.commodityFindFormClickCancel) {
+        if ( parentScope.commodityFindFormClickCancel ) {
             parentScope.commodityFindFormClickCancel();
         }
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.commodityRowData = {}
+    clearFields () {
+        this.findForm = {};
+        this.commodityRowData = {};
     }
-
 }
 
-export function openCommodityFindForm(pageScope){
-    angular.element('#findCmdtyQuery').trigger('click');
+export function openCommodityFindForm ( pageScope ) {
+    angular.element( '#findCmdtyQuery' ).trigger( 'click' );
     parentScope = pageScope;
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

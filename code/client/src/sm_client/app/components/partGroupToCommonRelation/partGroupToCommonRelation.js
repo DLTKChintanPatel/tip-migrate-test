@@ -16,24 +16,24 @@ import partGroupToCommonCriteria from './partGroupToCommonCriteria/partGroupToCo
 
 import 'angular-ui-sortable';
 
-let partGroupToCommonRelation = angular.module('app.partgrouptocommonrelation', [
+let partGroupToCommonRelation = angular.module( 'app.partgrouptocommonrelation', [
     'ui.router',
     'ui.bootstrap',
     partGroupToCommonQuery.name,
     partGroupToCommonList.name,
     partGroupToCommonCriteria.name
-])
-    .config(($stateProvider, $urlRouterProvider)=>{
-        $urlRouterProvider.otherwise('/');
+] )
+    .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state('app.partgrouptocommonrelation', {
-                abstract: true,
-                url: '/partgrouptocommonrelation',
-                template: '<partgrouptocommonrelation></partgrouptocommonrelation>'
-            });
-    })
-.directive('partgrouptocommonrelation', partGroupToCommonRelationComponent)
-.factory('partgrouptocommonrelationdomain', partGroupToCommonRelationDomain.factory)
-.factory('partgrouptocommonrelationservice', partGroupToCommonRelationService.factory);
+            .state( 'app.partgrouptocommonrelation', {
+                "abstract": true,
+                "url":      '/partgrouptocommonrelation',
+                "template": '<partgrouptocommonrelation></partgrouptocommonrelation>'
+            } );
+    } )
+    .directive( 'partgrouptocommonrelation', partGroupToCommonRelationComponent )
+    .factory( 'partgrouptocommonrelationdomain', partGroupToCommonRelationDomain.factory )
+    .factory( 'partgrouptocommonrelationservice', partGroupToCommonRelationService.factory );
 export default partGroupToCommonRelation;

@@ -15,7 +15,7 @@ class PartGroupToCommonCriteriaService {
     }
 
     saveOrUpdatePartGroupToCommonCriteria ( params ) {
-        return this.dataService.createOrUpdatePartGroupToCommonCriteria( params ).then( result => result.data );
+        return this.dataService.saveOrUpdatePartGroupToCommonCriteria( params ).then( result => result.data );
     }
 
     saveMultiplePartGroupToCommonCriteria  ( params ) {

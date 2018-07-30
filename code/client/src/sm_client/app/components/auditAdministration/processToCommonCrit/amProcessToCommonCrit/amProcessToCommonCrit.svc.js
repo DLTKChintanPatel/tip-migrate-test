@@ -76,8 +76,8 @@ class AmProcessToCommonCritService
         return this.dataService.findCommonCritForAudit(request).then(result => result.data);
     }
 
-    getProcessToCommonCriteriaList(request){
-        return this.dataService.getProcessToCommonCriteriaList(request).then(result => result.data);
+    getAmProcessToCommonCriteriaList(request){
+        return this.dataService.getAmProcessToCommonCriteriaList(request).then(result => result.data);
     }
 
     static factory (dataService) {
