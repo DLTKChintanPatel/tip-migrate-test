@@ -1011,6 +1011,15 @@ public class WorkOrderDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( req.getWorkOrderStatus() ) ) {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus \n ");
         }
+        if ( StringUtils.isNotEmpty( req.getWorkOrderType() ) ) {
+            sb.append("AND G_WORK_ORDERS.WORK_ORDER_TYPE = :workOrderType \n ");
+        }
+        if ( StringUtils.isNotEmpty( req.getPartNumber() ) ) {
+            sb.append("AND G_WORK_ORDERS.PART_NUMBER = :partNumber \n ");
+        }
+        if ( StringUtils.isNotEmpty( req.getPartRevision() ) ) {
+            sb.append("AND G_WORK_ORDERS.PART_REVISION = :partRevision \n ");
+        }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
@@ -1030,8 +1039,15 @@ public class WorkOrderDAO extends BaseDAO {
         if (StringUtils.isNotEmpty(req.getWorkOrderStatus())) {
             query.setParameter("workOrderStatus", req.getWorkOrderStatus());
         }
-        
-
+        if (StringUtils.isNotEmpty(req.getWorkOrderType())) {
+            query.setParameter("workOrderType", req.getWorkOrderType());
+        }
+        if (StringUtils.isNotEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        if (StringUtils.isNotEmpty(req.getPartRevision())) {
+            query.setParameter("partRevision", req.getPartRevision());
+        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<WorkOrderQueryResult> response = new ArrayList<>();

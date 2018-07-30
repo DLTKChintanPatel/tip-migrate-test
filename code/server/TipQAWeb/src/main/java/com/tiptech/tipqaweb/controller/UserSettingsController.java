@@ -142,5 +142,42 @@ public class UserSettingsController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/web/getUserFavorites", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO getUserFavorites(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return userSettingsService.getUserFavorites(req);
+            }
+        } catch (Exception e) {
+            response = new UserSettingsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/web/setUserFavorites", method = RequestMethod.PUT)
+    public @ResponseBody
+    UserSettingsResponseDTO setUserFavorites(@RequestBody UserSettingsRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = userSettingsService.setUserFavorites(req);
+                if (result == false) {
+                    response = new UserSettingsResponseDTO();
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage("The UserPreference Update was not successfull");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserSettingsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
 }
