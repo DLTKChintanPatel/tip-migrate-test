@@ -1,10 +1,11 @@
-// LINT_TAG 55927A7F0CDB9026CD77EF1A2146409F7707C9AC68339967E7850B39D2EB5BD6
+// LINT_TAG C9C5735E9B2B8D3E4BB64BE3E2953EA5042C234AE6728821DC443B7D07B41345
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GAqlSampleDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
@@ -107,15 +109,13 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
+import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaBaseRequestDTO;
 //import com.tiptech.tipqaservices.dto.GetIpCriteriaAuditTrailResponseDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectDetailRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionResponseDTO;
@@ -129,10 +129,12 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
@@ -252,6 +254,9 @@ public class InspectionService {
     
     @Autowired
     SnProcDAO snProcDAO;
+    
+    @Autowired
+    CriteriaDAO criteriaDAO;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -3660,6 +3665,93 @@ public class InspectionService {
         return request;   
     }
     
+    public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
+        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        IpCommCrit requestData = request.getCritRecord();
+        IpCommCrit ipCommonCriteria = null;
+        long ipCommCritPk = 0;
+        if(request.isIsUpdating()){
+            List<IpCommCrit> ipCommonCriteriaList =
+                    criteriaDAO.queryIpCommonCriteriaList(
+                            businessUnitList,
+                            requestData.getCritCode(),
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            false);
+            if(!isNull(ipCommonCriteriaList) &&  ipCommonCriteriaList.size() > 0){
+                ipCommonCriteria = ipCommonCriteriaList.get(0);
+                ipCommCritPk = ipCommonCriteria.getIpCommCritPk();
+                requestData.setCritRev(ipCommonCriteria.getCritRev()+1);
+            }
+            else{
+                request.setMessage("IP_CRIT_NOT_FOUND");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return request;
+            }
+        }
+        else if(request.isIsCreating()){
+            List<IpCommCrit> ipCommonCriteriaList =
+                    criteriaDAO.queryIpCommonCriteriaList(
+                            businessUnitList,
+                            requestData.getCritCode(),
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            false);
+            if(isNull(ipCommonCriteriaList) || ipCommonCriteriaList.size() == 0) {
+                ipCommonCriteria = new IpCommCrit();
+            } else {
+                request.setMessage("DUPLICATE_CRITERIA_RECORD");
+                request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return request;
+            }
+        }
+        
+        if(ipCommonCriteria != null && isNullorEmpty(request.getMessage())){
+            // TODO: Validate the data based on requirements
+            org.springframework.beans.BeanUtils.copyProperties(requestData, ipCommonCriteria, PropertyHelper.getNullPropertyNames(request));
+            
+            if(ipCommCritPk != 0){
+                ipCommonCriteria.setIpCommCritPk(ipCommCritPk);
+            }
+            
+            ipCommonCriteria.setCritDate(dateUtils.getCurrentDBDate());
+            ipCommonCriteria.setWhoModified(userInfo.getLoginId());
+            if(request.isIsCreating()){
+                ipCommonCriteria.setCritRev(new Long(1));
+                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
+            }
+            else if(request.isIsUpdating()){
+                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria);
+            }
+//            String[] excludedProperties = {"ndate", "isInstTextRevised","isVisibleAttachmentRevised","isDmTempAttachmentRevised","instAttachmentRevised","ipCriteriaPk","isPopupRevised"};
+//                    canSave = (PropertyHelper.isModified(fetchedNcline, updatesNcline, false, excludedProperties) ||
+//                            ("T".equalsIgnoreCase(ncline.getIsTextRevised()))  ||
+//                            ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised())) ||
+//                            ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) ||
+//                            ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
+            
+            request.setCritRecord(ipCommonCriteria);
+        }
+        
+        return request;   
+    }
+    
     private void initializeOrUpdateIpCrit(SaveIpCriteriaRequestDTO request, IpCriteria ipCriteria, IpSetup ipSetup) {
         if (request.isIsCreating() && !isNullorEmpty(ipSetup.getDfltKeyValue())) {
             String dfltKeyValue = ipSetup.getDfltKeyValue();
@@ -3699,8 +3791,19 @@ public class InspectionService {
         return response;
     }
     
+    public GetIpCommonCriteriaHistAuditTrailResponseDTO getIpCommonCriteriaHistory(IpCommonCriteriaBaseRequestDTO request) throws Exception{
+        GetIpCommonCriteriaHistAuditTrailResponseDTO response = new GetIpCommonCriteriaHistAuditTrailResponseDTO();
+        response.setIpCommonCriteriaHistList(inspectionDAO.getIpCommonCriteriaHistory(request.getCritCode(), request.getBusinessUnit()));
+        return response;
+    }
+    
     public void deleteIpCriteria(IpCriteriaBaseRequestDTO request) throws Exception{
         IpCriteria iprecord = inspectionDAO.getIpCriteriaByCritSn(request.getCritSn(), request.getBusinessUnit());
         inspectionDAO.deleteIpCriteria(iprecord);
+    }
+    
+    public void deleteIpCommonCriteria(IpCommonCriteriaBaseRequestDTO request) throws Exception{
+        IpCommCrit iprecord = inspectionDAO.getIpCommonCriteriaByCritCode(request.getCritCode(), request.getBusinessUnit());
+        inspectionDAO.deleteIpCommonCriteria(iprecord);
     }
 }

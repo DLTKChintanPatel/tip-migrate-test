@@ -18,150 +18,231 @@ import static java.util.Objects.isNull;
  * @author jmc
  */
 public class DmDocumentSaveRequestDTO {
-     private long dmrsn;
-     private long dmsn;
-     private String filename;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateModified;
-     private byte [] document;
-     private String businessUnit;
-     private String supplier;
-     private String siteCode;
-     private String docRev;
-     private String dmStatus;
-     private String docAuthor;
-     private String owner;
-     private String dmCategory;
-     private String deptNumber;
 
-    public DmDocumentSaveRequestDTO() {
+    private Long dmrsn;
+    private Long dmsn;
+    private String filename;
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
+    private Date dateModified;
+    private byte[] document;
+    private String businessUnit;
+    private String supplier;
+    private String siteCode;
+    private String docRev;
+    private String dmStatus;
+    private String docAuthor;
+    private String owner;
+    private String dmCategory;
+    private String deptNumber;
+    private String dmTypeCode;
+    private String poNumber;
+    private Long poLine;
+    private Long releaseNum;
+    private String receiverNum;
+    private String docTitle;
+    private String documentIdentifier;
+    private String documentRevision;
+    private String dmReferenceDoc;
+
+    public DmDocumentSaveRequestDTO () {
     }
 
-    public long getDmrsn() {
+    public long getDmrsn () {
         return dmrsn;
     }
 
-    public void setDmrsn(long dmrsn) {
+    public void setDmrsn ( long dmrsn ) {
         this.dmrsn = dmrsn;
     }
 
-    public long getDmsn() {
+    public long getDmsn () {
         return dmsn;
     }
 
-    public void setDmsn(long dmsn) {
+    public void setDmsn ( long dmsn ) {
         this.dmsn = dmsn;
     }
 
-    public String getFilename() {
+    public String getFilename () {
         return filename;
     }
 
-    public void setFilename(String filename) {
+    public void setFilename ( String filename ) {
         this.filename = filename;
     }
 
-    public Date getDateModified() {
+    public Date getDateModified () {
         return dateModified;
     }
 
-    public void setDateModified(Date dateModified) {
+    public void setDateModified ( Date dateModified ) {
         this.dateModified = dateModified;
     }
 
-    public byte [] getDocument() {
+    public byte[] getDocument () {
         return document;
     }
 
-    public void setDocument(byte [] document) {
+    public void setDocument ( byte[] document ) {
         this.document = document;
     }
 
-    public String getBusinessUnit() {
+    public String getBusinessUnit () {
         return businessUnit;
     }
 
-    public void setBusinessUnit(String businessUnit) {
+    public void setBusinessUnit ( String businessUnit ) {
         this.businessUnit = businessUnit;
     }
 
-    public String getSupplier() {
+    public String getSupplier () {
         return supplier;
     }
 
-    public void setSupplier(String supplier) {
+    public void setSupplier ( String supplier ) {
         this.supplier = supplier;
     }
 
-    public String getSiteCode() {
+    public String getSiteCode () {
         return siteCode;
     }
 
-    public void setSiteCode(String siteCode) {
+    public void setSiteCode ( String siteCode ) {
         this.siteCode = siteCode;
     }
 
-    public String getDocRev() {
+    public String getDocRev () {
         return docRev;
     }
 
-    public void setDocRev(String docRev) {
+    public void setDocRev ( String docRev ) {
         this.docRev = docRev;
     }
 
-    public String getDmStatus() {
+    public String getDmStatus () {
         return dmStatus;
     }
 
-    public void setDmStatus(String dmStatus) {
+    public void setDmStatus ( String dmStatus ) {
         this.dmStatus = dmStatus;
     }
 
-    public String getDocAuthor() {
+    public String getDocAuthor () {
         return docAuthor;
     }
 
-    public void setDocAuthor(String docAuthor) {
+    public void setDocAuthor ( String docAuthor ) {
         this.docAuthor = docAuthor;
     }
 
-    public String getOwner() {
+    public String getOwner () {
         return owner;
     }
 
-    public void setOwner(String owner) {
+    public void setOwner ( String owner ) {
         this.owner = owner;
     }
 
-    public String getDmCategory() {
+    public String getDmCategory () {
         return dmCategory;
     }
 
-    public void setDmCategory(String dmCategory) {
+    public void setDmCategory ( String dmCategory ) {
         this.dmCategory = dmCategory;
     }
 
-    public String getDeptNumber() {
+    public String getDeptNumber () {
         return deptNumber;
     }
 
-    public void setDeptNumber(String deptNumber) {
+    public void setDeptNumber ( String deptNumber ) {
         this.deptNumber = deptNumber;
     }
-     
-    public boolean validate() throws Exception {
+
+    public String getDmTypeCode () {
+        return dmTypeCode;
+    }
+
+    public void setDmTypeCode ( String dmTypeCode ) {
+        this.dmTypeCode = dmTypeCode;
+    }
+
+    public String getPoNumber () {
+        return poNumber;
+    }
+
+    public void setPoNumber ( String poNumber ) {
+        this.poNumber = poNumber;
+    }
+
+    public Long getPoLine () {
+        return poLine;
+    }
+
+    public void setPoLine ( Long poLine ) {
+        this.poLine = poLine;
+    }
+
+    public Long getReleaseNum () {
+        return releaseNum;
+    }
+
+    public void setReleaseNum ( Long releaseNum ) {
+        this.releaseNum = releaseNum;
+    }
+
+    public String getReceiverNum () {
+        return receiverNum;
+    }
+
+    public void setReceiverNum ( String receiverNum ) {
+        this.receiverNum = receiverNum;
+    }
+
+    public String getDocTitle () {
+        return docTitle;
+    }
+
+    public void setDocTitle ( String docTitle ) {
+        this.docTitle = docTitle;
+    }
+
+    public String getDocumentIdentifier () {
+        return documentIdentifier;
+    }
+
+    public void setDocumentIdentifier ( String documentIdentifier ) {
+        this.documentIdentifier = documentIdentifier;
+    }
+
+    public String getDocumentRevision () {
+        return documentRevision;
+    }
+
+    public void setDocumentRevision ( String documentRevision ) {
+        this.documentRevision = documentRevision;
+    }
+
+    public String getDmReferenceDoc () {
+        return dmReferenceDoc;
+    }
+
+    public void setDmReferenceDoc ( String dmReferenceDoc ) {
+        this.dmReferenceDoc = dmReferenceDoc;
+    }
+
+    public boolean validate () throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplier() == null || isNull(this.getDmsn()) || this.getDmsn() == 0) {
+        if ( this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplier() == null ) {
             String message = "DM Document Save request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nSite Code : " + getSiteCode()
-                    + ":\nSupplier : " + getSupplier()
-                    + ":\nDMSN : " + getDmsn();
-            throw new IllegalArgumentException(message);
-        } 
+                    + ":\nSupplier : " + getSupplier();
+            throw new IllegalArgumentException( message );
+        }
         result = true;
-        
+
         return result;
     }
-    
+
 }

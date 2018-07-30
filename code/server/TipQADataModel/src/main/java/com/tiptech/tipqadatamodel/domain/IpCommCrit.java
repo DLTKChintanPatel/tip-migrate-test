@@ -1,8 +1,13 @@
+// LINT_TAG 36BE1447911DA7C4A039BD0B4899554D112CFAF08325F3AF5282C72049C16242
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,6 +23,8 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
      private String critDesc;
      private BigDecimal aql;
      private String measurementReq;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date critDate;
      private String whoModified;
      private BigDecimal specMin;
@@ -41,6 +48,8 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
      private String referenceLocation;
      private String accountability;
      private String approvedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private long attachmentGrpTemplate;
@@ -61,6 +70,8 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
      private Long reviewCommentsMtsn;
      private String isReviewTextRevised;
      private String completedBy;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private String prvntIfPriorCritIncmp;
      private Long critCodeOrder;
@@ -539,7 +550,7 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
     }
 
     public BigDecimal getQuantity() {
-        return new BigDecimal("0");
+        return BigDecimal.ZERO;
     }
 
     public void setQuantity(BigDecimal quantity) {
@@ -563,7 +574,7 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
     }
 
     public BigDecimal getQuantityCount() {
-        return new BigDecimal("0");
+        return BigDecimal.ZERO;
     }
 
     public void setQuantityCount(BigDecimal quantityCount) {

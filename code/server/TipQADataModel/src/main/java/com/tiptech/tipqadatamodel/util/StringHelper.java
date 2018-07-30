@@ -126,4 +126,15 @@ public final class StringHelper {
         }
         return (resultString.toString().trim());
     }
+    
+    // true if all alphabetic characters are upper case. 
+    // Ignores non-alpha characters for determination
+    public static boolean isUpperCase( String str ) {
+        for( char c : str.toCharArray() ) {
+            if( Character.isLowerCase(c) ) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

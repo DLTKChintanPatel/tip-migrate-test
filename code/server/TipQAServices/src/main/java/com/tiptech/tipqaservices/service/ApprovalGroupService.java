@@ -3,7 +3,6 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -29,169 +28,171 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-
-@Service(value = "ApprovalGroupService")
-@Scope("singleton")
+@Service( value = "ApprovalGroupService" )
+@Scope( "singleton" )
 public class ApprovalGroupService {
-    
+
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
-    
+
     @Autowired
     private GSetupDAO gSetupDAO;
-    
+
     @Autowired
     private UserDAO userDAO;
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private UserService userService;
-    
+
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
-    public ValidateApprovedGrpResponseDTO validateApprovedGrp(ValidateApprovedGrpRequestDTO req) throws Exception{ 
+    public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Exception {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
-        
-        if (req.getLoginid().equals(req.getResponsibleForAppr())){
-            /** Handles the scenario where the approver is same as the person logged in */
-            if (!req.isUserChanged()) {
-                response.setIsValid(true);
+
+        if ( req.getLoginid().equals( req.getResponsibleForAppr() ) ) {
+            /** Handles the scenario where the approver is same as the person
+             * logged in */
+            if ( !req.isUserChanged() ) {
+                response.setIsValid( true );
             } else {
-                response = validateLoginIdAndPassword(req, response);
+                response = validateLoginIdAndPassword( req, response );
             }
             return response;
-        }else{
+        } else {
             //Validate if Login id is same as responsible for approvale. If not then validate if login id is valid member of approval group
-            if(req.getResponsibleForAppr().toUpperCase().equals(req.getResponsibleForAppr())){
-                if(this.validateLoginIdOrApprGrp(req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response) && req.isUserChanged()){
-                   response  = validateLoginIdAndPassword(req, response); 
+            if ( req.getResponsibleForAppr().toUpperCase().equals( req.getResponsibleForAppr() ) ) {
+                if ( this.validateLoginIdOrApprGrp( req.getLoginid(), req.getBusinessUnit(), req.getResponsibleForAppr(), req.getModuleName(), response ) && req.isUserChanged() ) {
+                    response = validateLoginIdAndPassword( req, response );
                 }
-            }
-            else{
-                response.setIsValid(Boolean.FALSE);
+            } else {
+                response.setIsValid( Boolean.FALSE );
             }
         }
-        
+
         return response;
     }
-    
-    private ValidateApprovedGrpResponseDTO validateLoginIdAndPassword(ValidateApprovedGrpRequestDTO req, ValidateApprovedGrpResponseDTO response) throws SQLException{
+
+    private ValidateApprovedGrpResponseDTO validateLoginIdAndPassword ( ValidateApprovedGrpRequestDTO req, ValidateApprovedGrpResponseDTO response ) throws SQLException {
         //Validate login id and password when approving as another user
-                AcIds acIds = businessUnitDAO.getAcIds(req.getLoginid());
+        AcIds acIds = businessUnitDAO.getAcIds( req.getLoginid() );
 //                if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {
 //                    response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
 //                    response.setIsValid(false);
 //                    return response;
 //                } else 
-                if(!"A".equals(acIds.getRStatus()) || !userService.validate(req.getLoginid(), req.getPasswd(), acIds)){
-                    response.setMessage("Please enter a valid Login ID and Password Combination before continuing");
-                    response.setIsValid(false);
-                    businessUnitDAO.setLoginSuccess(req.getLoginid(), false);
-                    return response;
-                }
+        if ( !"A".equals( acIds.getRStatus() ) || !userService.validate( req.getLoginid(), req.getPasswd(), acIds ) ) {
+            response.setMessage( "Please enter a valid Login ID and Password Combination before continuing" );
+            response.setIsValid( false );
+            businessUnitDAO.setLoginSuccess( req.getLoginid(), false );
+            return response;
+        }
 
-                GSetup gSetup = gSetupDAO.getGSetup();
-                if (gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount()) {
-                    response.setMessage("'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator");
-                    response.setIsValid(false);
-                    return response;
-                } 
-                businessUnitDAO.setLoginSuccess(req.getLoginid(), true); // need to update table on successful login
-                response.setIsValid(true);
-                return response;
+        GSetup gSetup = gSetupDAO.getGSetup();
+        if ( gSetup.getLockLoginCount() > 0L && acIds.getFailedLogins() >= gSetup.getLockLoginCount() ) {
+            response.setMessage( "'You have attempted to use an invalid password too many times and have been locked out of the system.  Please contact your System Administrator" );
+            response.setIsValid( false );
+            return response;
+        }
+        businessUnitDAO.setLoginSuccess( req.getLoginid(), true ); // need to update table on successful login
+        response.setIsValid( true );
+        return response;
     }
-    
-    private Set<String> getApprovalGroupsBySecurityGroup(String loginId, String businessUnit){
-        List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp(loginId, businessUnit);
+
+    private Set<String> getApprovalGroupsBySecurityGroup ( String loginId, String businessUnit ) {
+        List<AcIdSecgrpRel> loginIdToSecurityGrpList = userDAO.getSecurityGrp( loginId, businessUnit );
         List<String> allowedSecurityGroupList = new ArrayList<>();
         Set<String> allowedApprovalGroupsSet = new HashSet<>();
-        if(loginIdToSecurityGrpList != null) {
-            loginIdToSecurityGrpList.forEach((loginIdToSecurityGrp) -> {
-                allowedSecurityGroupList.add(loginIdToSecurityGrp.getSecurityGroup());
-            });
+        if ( loginIdToSecurityGrpList != null ) {
+            loginIdToSecurityGrpList.forEach( ( loginIdToSecurityGrp ) -> {
+                allowedSecurityGroupList.add( loginIdToSecurityGrp.getSecurityGroup() );
+            } );
         }
-        if(!allowedSecurityGroupList.isEmpty()) {
-            List<GSecToApprGrp> securityGrpToApprovalGrpList  = userDAO.getApprovalGrp(allowedSecurityGroupList, businessUnit);
-            if(securityGrpToApprovalGrpList != null) {
-                securityGrpToApprovalGrpList.forEach((securityGrpToApprovalGrp) -> {
-                    allowedApprovalGroupsSet.add(securityGrpToApprovalGrp.getApprovalGroup());
-                });
+        if ( !allowedSecurityGroupList.isEmpty() ) {
+            List<GSecToApprGrp> securityGrpToApprovalGrpList = userDAO.getApprovalGrp( allowedSecurityGroupList, businessUnit );
+            if ( securityGrpToApprovalGrpList != null ) {
+                securityGrpToApprovalGrpList.forEach( ( securityGrpToApprovalGrp ) -> {
+                    allowedApprovalGroupsSet.add( securityGrpToApprovalGrp.getApprovalGroup() );
+                } );
             }
         }
         return allowedApprovalGroupsSet;
     }
-    
-    public boolean validateLoginIdOrApprGrp(String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response){
-        boolean isValid = false; 
-        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup(loginId, businessUnit);
-        if(allowedApprovalGroupsSet.contains(responsibleForAppr)) {
-            /** Handles the case where the logged in user has authority to approve based on security group and approval group relations */
-            response.setIsValid(true);
+
+    public boolean validateLoginIdOrApprGrp ( String loginId, String businessUnit, String responsibleForAppr, EnumTypes.MODULE_NAME moduleName, ValidateApprovedGrpResponseDTO response ) {
+        boolean isValid = false;
+        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup( loginId, businessUnit );
+        if ( allowedApprovalGroupsSet.contains( responsibleForAppr ) ) {
+            /** Handles the case where the logged in user has authority to
+             * approve based on security group and approval group relations */
+            response.setIsValid( true );
             isValid = true;
         } else {
-            Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification(moduleName, EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList(businessUnit), responsibleForAppr);
-            if(allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains(loginId)) {
-                /** Handles the case where the logged in user has authority to approve based on approval group to login relation */
-                response.setIsValid(true);
+            Set<String> allowedLoginIdsForApproval = getLoginIdsForNotification( moduleName, EnumTypes.EMAIL_TYPE.APPROVALS, businessUnitService.getBusinessUnitList( businessUnit ), responsibleForAppr );
+            if ( allowedLoginIdsForApproval != null && allowedLoginIdsForApproval.contains( loginId ) ) {
+                /** Handles the case where the logged in user has authority to
+                 * approve based on approval group to login relation */
+                response.setIsValid( true );
                 isValid = true;
-            }else{
-                response.setIsValid(false);
+            } else {
+                response.setIsValid( false );
             }
         }
-        
+
         return isValid;
-    } 
-    
+    }
+
     /**
      * This method returns the list of login id's that need email notification.
+     *
      * @param moduleName
      * @param emailType
      * @param buList
      * @param approvalGrpOrLoginId
-     * @return 
+     * @return
      */
-    public Set<String> getLoginIdsForNotification(EnumTypes.MODULE_NAME moduleName, EnumTypes.EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId) {
+    public Set<String> getLoginIdsForNotification ( EnumTypes.MODULE_NAME moduleName, EnumTypes.EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId ) {
         Set<String> emailAddressesToNotify = new HashSet<String>();
 
-        if (moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null) {
+        if ( moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null ) {
 
-            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(approvalGrpOrLoginId, buList, moduleName.toString());
-            if (approvalGroupsToLoginIdRelation != null && approvalGroupsToLoginIdRelation.size() > 0) {
+            List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords( approvalGrpOrLoginId, buList, moduleName.toString(), null );
+            if ( approvalGroupsToLoginIdRelation != null && approvalGroupsToLoginIdRelation.size() > 0 ) {
                 /**
                  * Logic to handle approval groups
                  */
-                for (GApprGroupsToLoginRel apprGroupsToLoginRelation : approvalGroupsToLoginIdRelation) {
-                    switch (emailType) {
+                for ( GApprGroupsToLoginRel apprGroupsToLoginRelation : approvalGroupsToLoginIdRelation ) {
+                    switch ( emailType ) {
                         case WARN_USER:
                         case ASSIGN:
-                            if ("T".equals(apprGroupsToLoginRelation.getUseAsPrimary())) {
-                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
-                                if (loginIdToNotify != null) {
-                                    emailAddressesToNotify.add(loginIdToNotify);
+                            if ( "T".equals( apprGroupsToLoginRelation.getUseAsPrimary() ) ) {
+                                String loginIdToNotify = getLoginIdToNotify( moduleName, apprGroupsToLoginRelation.getLoginid() );
+                                if ( loginIdToNotify != null ) {
+                                    emailAddressesToNotify.add( loginIdToNotify );
                                 }
                             }
                             break;
                         case APPROVALS:
-                            if ("T".equals(apprGroupsToLoginRelation.getAppliesToApprovals())) {
-                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
-                                if (loginIdToNotify != null) {
-                                    emailAddressesToNotify.add(loginIdToNotify);
+                            if ( "T".equals( apprGroupsToLoginRelation.getAppliesToApprovals() ) ) {
+                                String loginIdToNotify = getLoginIdToNotify( moduleName, apprGroupsToLoginRelation.getLoginid() );
+                                if ( loginIdToNotify != null ) {
+                                    emailAddressesToNotify.add( loginIdToNotify );
                                 }
                             }
                             break;
                         case ESCALATION:
-                            if ("T".equals(apprGroupsToLoginRelation.getUseAsEscalation())) {
-                                String loginIdToNotify = getLoginIdToNotify(moduleName, apprGroupsToLoginRelation.getLoginid());
-                                if (loginIdToNotify != null) {
-                                    emailAddressesToNotify.add(loginIdToNotify);
+                            if ( "T".equals( apprGroupsToLoginRelation.getUseAsEscalation() ) ) {
+                                String loginIdToNotify = getLoginIdToNotify( moduleName, apprGroupsToLoginRelation.getLoginid() );
+                                if ( loginIdToNotify != null ) {
+                                    emailAddressesToNotify.add( loginIdToNotify );
                                 }
                             }
                             break;
                         default:
-                            throw new IllegalStateException("Unsupported email type :" + emailType);
+                            throw new IllegalStateException( "Unsupported email type :" + emailType );
 
                     }
                 }
@@ -200,9 +201,9 @@ public class ApprovalGroupService {
                 /**
                  * Logic to handle login id
                  */
-                String loginIdToNotify = getLoginIdToNotify(moduleName, approvalGrpOrLoginId);
-                if (loginIdToNotify != null) {
-                    emailAddressesToNotify.add(loginIdToNotify);
+                String loginIdToNotify = getLoginIdToNotify( moduleName, approvalGrpOrLoginId );
+                if ( loginIdToNotify != null ) {
+                    emailAddressesToNotify.add( loginIdToNotify );
                 }
             }
 
@@ -210,71 +211,88 @@ public class ApprovalGroupService {
         return emailAddressesToNotify;
     }
 
-    private String getLoginIdToNotify(EnumTypes.MODULE_NAME moduleName, String loginIdToCheckForNotification) {
-        AcIds acidsRec = businessUnitDAO.getAcIds(loginIdToCheckForNotification);
+    private String getLoginIdToNotify ( EnumTypes.MODULE_NAME moduleName, String loginIdToCheckForNotification ) {
+        AcIds acidsRec = businessUnitDAO.getAcIds( loginIdToCheckForNotification );
         String loginIdToNotify = null;
-        if (acidsRec != null) {
-            switch (moduleName) {
+        if ( acidsRec != null ) {
+            switch ( moduleName ) {
                 case AM:
-                    if ("T".equals(acidsRec.getReceiveAmEmail())) {
+                    if ( "T".equals( acidsRec.getReceiveAmEmail() ) ) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
                 case CA:
-                    if ("T".equals(acidsRec.getReceiveCaEmail())) {
+                    if ( "T".equals( acidsRec.getReceiveCaEmail() ) ) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
                 case NC:
-                    if ("T".equals(acidsRec.getReceiveNcEmail())) {
+                    if ( "T".equals( acidsRec.getReceiveNcEmail() ) ) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
                 case RI:
                 case SI:
-                    if ("T".equals(acidsRec.getReceiveRiEmail())) {
+                    if ( "T".equals( acidsRec.getReceiveRiEmail() ) ) {
+                        loginIdToNotify = loginIdToCheckForNotification;
+                    }
+                    break;
+                case DM:
+                    if ( "T".equals( acidsRec.getReceiveDmEmail() ) ) {
                         loginIdToNotify = loginIdToCheckForNotification;
                     }
                     break;
                 default:
-                    throw new IllegalStateException("Unsupported module name :" + moduleName.toString());
+                    throw new IllegalStateException( "Unsupported module name :" + moduleName.toString() );
 
             }
 
         }
         return loginIdToNotify;
     }
-    
-    public Map<String, Set<String>> getAllApprovalGrousByLoginId(String loginId, String businessUnit){
+
+    public Map<String, Set<String>> getAllApprovalGrousByLoginId ( String loginId, String businessUnit ) {
         Map<String, Set<String>> approvalGrpByModule = new HashMap<>();
-        this.initEmptyApprGrpByModule(approvalGrpByModule);
+        this.initEmptyApprGrpByModule( approvalGrpByModule );
         //Get security group to approval group relation and add them into approvalGrpByModule
-        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup(loginId, businessUnit);
-        for(String approvalGrp : allowedApprovalGroupsSet){
-            approvalGrpByModule.keySet().forEach((moduleName) -> {
-                Set<String> approvalGrps = approvalGrpByModule.get(moduleName);
-                approvalGrps.add(approvalGrp);
-                approvalGrpByModule.put(moduleName, approvalGrps);
-            });
+        Set<String> allowedApprovalGroupsSet = this.getApprovalGroupsBySecurityGroup( loginId, businessUnit );
+        for ( String approvalGrp : allowedApprovalGroupsSet ) {
+            approvalGrpByModule.keySet().forEach( ( moduleName ) -> {
+                Set<String> approvalGrps = approvalGrpByModule.get( moduleName );
+                approvalGrps.add( approvalGrp );
+                approvalGrpByModule.put( moduleName, approvalGrps );
+            } );
         }
         //Get login id to approval group relation and add them into approvalGrpByModule
-        List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelByLoginId(loginId, businessUnitService.getBusinessUnitList(businessUnit));
-        for(GApprGroupsToLoginRel approvalGrpToLoginIdRel : approvalGroupsToLoginIdRelation){
-            Set<String> approvalGrps = approvalGrpByModule.get(approvalGrpToLoginIdRel.getAppliesToModule());
-            approvalGrps.add(approvalGrpToLoginIdRel.getApprovalGroup());
-            approvalGrpByModule.put(approvalGrpToLoginIdRel.getAppliesToModule(), approvalGrps);
+        List<GApprGroupsToLoginRel> approvalGroupsToLoginIdRelation = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelByLoginId( loginId, businessUnitService.getBusinessUnitList( businessUnit ) );
+        for ( GApprGroupsToLoginRel approvalGrpToLoginIdRel : approvalGroupsToLoginIdRelation ) {
+            Set<String> approvalGrps = approvalGrpByModule.get( approvalGrpToLoginIdRel.getAppliesToModule() );
+            approvalGrps.add( approvalGrpToLoginIdRel.getApprovalGroup() );
+            approvalGrpByModule.put( approvalGrpToLoginIdRel.getAppliesToModule(), approvalGrps );
         }
         return approvalGrpByModule;
     }
-    
-    private void initEmptyApprGrpByModule(Map<String, Set<String>> approvalGrpByModule){
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.AM.toString(), new HashSet<>());
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.CA.toString(), new HashSet<>());
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.CH.toString(), new HashSet<>());
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.DM.toString(), new HashSet<>());
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.NC.toString(), new HashSet<>());
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.SPR.toString(), new HashSet<>());
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>()); 
-        approvalGrpByModule.put(EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>()); 
+
+    private void initEmptyApprGrpByModule ( Map<String, Set<String>> approvalGrpByModule ) {
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.AM.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.CA.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.CH.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.DM.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.NC.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.SPR.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.TM.toString(), new HashSet<>() );
+        approvalGrpByModule.put( EnumTypes.MODULE_NAME.IP.toString(), new HashSet<>() );
+    }
+
+    public List<String> getApprovalGroupsModulePrimaryUsers ( String group, String businessUnit, String module ) {
+        List<String> response = new ArrayList<>();
+
+        List<GApprGroupsToLoginRel> tempList = gApprGroupsToLoginRelDAO.getApprovalGroupModulePrimary( group, businessUnit, module );
+
+        for ( GApprGroupsToLoginRel rec : tempList ) {
+            response.add( rec.getLoginid() );
+        }
+
+        return response;
     }
 }

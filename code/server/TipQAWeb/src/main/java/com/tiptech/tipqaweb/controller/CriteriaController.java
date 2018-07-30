@@ -4,6 +4,10 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupToCommonCriteriaResponseDTO;
@@ -102,7 +106,7 @@ public class CriteriaController {
     }
     //savePartGroupToCommonCriteria
     @RequestMapping(value = "/createOrUpdatePartGroupToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO getPartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+    public BaseDTO createOrUpdatePartGroupToCommonCrit(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
             response = partGroupService.createOrUpdatePartGroupToCommonCriteria(request);
@@ -117,7 +121,7 @@ public class CriteriaController {
     }
     
     @RequestMapping(value = "/insertMultiplePartGroupToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO deletePartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaListRequestDTO request){
+    public BaseDTO insertMultiplePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaListRequestDTO request){
         BaseDTO response = null;
         try{
             response = partGroupService.createOrUpdateMultiplePgToCommonCriteria(request);            
@@ -131,10 +135,86 @@ public class CriteriaController {
     }
     
     @RequestMapping(value = "/deletePartGroupToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO deletePartGroupCodeToCommonCriteriaList(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
+    public BaseDTO deletePartGroupToCommonCriteria(@RequestBody PartGroupToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
             response = partGroupService.deletePartGroupToCommonCriteria( request );
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/getIpCommodityToCommonCriteriaList", method = RequestMethod.PUT)
+    public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCriteriaList(@RequestBody IpCommodityToCommonCritRequestDTO request){
+        IpCommodityCodeToCommonCriteriaResponseListDTO response = null;
+        try {
+            response = criteriaService.getIpCommodityToCommonCritList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new IpCommodityCodeToCommonCriteriaResponseListDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/getIpCommodityToCommonCriteria", method = RequestMethod.PUT)
+    public IpCommodityToCommonCritResponseDTO getIpCommodityToCommonCriteria(@RequestBody IpCommodityToCommonCritRequestDTO request){
+        IpCommodityToCommonCritResponseDTO response = null;
+        try {
+            response = criteriaService.getIpCommodityToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new IpCommodityToCommonCritResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    //saveIpCommodityToCommonCriteria
+    @RequestMapping(value = "/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = criteriaService.createOrUpdateIpCommodityToCommonCriteria(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/insertMultipleIpCommodityToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO insertMultipleIpCommodityToCommonCriteria(@RequestBody IpCommodityToCommonCritListRequestDTO request){
+        BaseDTO response = null;
+        try{
+            response = criteriaService.createOrUpdateMultipleIpCommToCommonCriteria(request);            
+        }catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "/deleteIpCommodityToCommonCriteria", method = RequestMethod.PUT)
+    public BaseDTO deleteIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = criteriaService.deleteIpCommodityToCommonCriteria(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
