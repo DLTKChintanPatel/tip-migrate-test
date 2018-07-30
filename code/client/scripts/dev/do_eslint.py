@@ -61,7 +61,7 @@ import random
 ESLINT_PATH = '.\\node_modules\\.bin\\eslint.cmd'
 ESLINTRC_PATH = '.\\.eslintrc.json'
 
-changeRegex = re.compile(r'^.M\ (.*\.js)$')
+changeRegex = re.compile(r'^(?:.M|A.|M.)\ (.*\.js)$')
 
 def getChangedFiles():
     paths = []
