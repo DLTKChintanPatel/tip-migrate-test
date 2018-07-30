@@ -1,3 +1,4 @@
+// LINT_TAG DF8EDA391FBFF3F0AE48CC5BE2C5F7C453D939559D16F317770C58DC577B3496
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import java.sql.Blob;
 import java.util.Date;
 import static java.util.Objects.isNull;
 
@@ -234,7 +234,7 @@ public class DmDocumentSaveRequestDTO {
 
     public boolean validate () throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if ( this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplier() == null ) {
+        if ( this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplier() == null || isNull( this.getDmsn() ) || this.getDmsn() == 0 ) {
             String message = "DM Document Save request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nSite Code : " + getSiteCode()
                     + ":\nSupplier : " + getSupplier();
