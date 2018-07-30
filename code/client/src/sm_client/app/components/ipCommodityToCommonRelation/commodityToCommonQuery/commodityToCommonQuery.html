@@ -1,0 +1,55 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-2 col-sm-3">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>    
+        </div> 
+        <div class="col-md-4 co-md-6">
+            <input type="text" class="form-control"  style="text-transform:uppercase" ng-model="vm.domain.queryObj.commodityCode">    
+        </div> 
+        <div class="col-md-offset-3 col-md-3 co-md-4">
+            <button class="btn btn-default" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>   
+            <button class="btn btn-primary" ng-click="vm.performQuery()">{{vm.vari[0].OK}}</button>  
+        </div>  
+    </div> 
+    <div class="row margin-btn-rows">
+        <div class="col-md-2 col-sm-4">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>    
+        </div> 
+        <div class="col-md-4 co-md-8">
+            <input type="text" class="form-control" ng-model="vm.domain.queryObj.description">    
+        </div>   
+    </div> 
+        <!-- <div class="col-md-6">
+            <div class="equal-margin ">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                <input type="text" style="max-width:500px; text-transform:uppercase" class="form-control" ng-model="vm.domain.queryObj.commodityCode">
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" style="max-width:500px" class="form-control" ng-model="vm.domain.queryObj.description" >
+            </div>
+        </div>
+        <div class="pull-right col-md-6">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.clear()">Clear</button>
+                <button class="btn btn-md btn-primary ng-binding" ng-click="vm.performQuery()">Ok</button>
+            </div>
+        </div>
+    </div> -->
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="commodityToCommonQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+

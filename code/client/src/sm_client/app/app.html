@@ -61,6 +61,9 @@
                 <a ui-sref="app.documentviewer.documentviewerquery">
                     <span class="glyphicon glyphicon glyphicon-open-file"/>
                 </a>
+                <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
+                    <span class="glyphicon glyphicon-info-sign" style="color: white;"/>
+                </a>
                 <a ui-sref="app.wolistchartWizard">
                     <span class="glyphicon glyphicon-dashboard"/>
                 </a>
@@ -517,6 +520,19 @@
                             <span class="title">{{vm.vari[0].OPERATION_COMMON_RELATION}}</span>
                         </a>
                     </li>-->
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpProcessToCrit121 && vm.userData.menuAccessMap.IPfrmIpProcessToCrit121.accessType != 'N')">
+                        <a ui-sref="app.processtocommonrelation.processtocommonquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].PROCESS_TO_COMMON_RELATION}}</span>
+                        </a>
+                    </li>
+                    <!-- part group to common relation-->
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpCommodityToCriteria121)">
+                        <a ui-sref="app.ipcommoditytocommonrelation.commoditytocommonquery">
+                            <i class="glyphicon glyphicon-check"></i>
+                            <span class="title">{{vm.vari[0].COMMODITY_TO_COMMON_RELATION}}</span>
+                        </a>
+                    </li>
 
 
                 </ul>
@@ -546,9 +562,9 @@
 </div>
 
 
-<!-- General warning model -->
+<!-- Favourite model -->
 
-<div class="modal" id="favoritesMenu" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="favoritesMenu" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
         <div class="modal-content">
             <div class="modal-body">
@@ -582,7 +598,7 @@
 
 <!-- Mega Menu -->
 
-<div class="modal" id="megaMenu" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="megaMenu" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog;tab-pane" role="document" style="margin-top: 31px;margin-left: 232px; margin-right: 160px; margin-bottom: 300px">>
         <div class="modal-content">
             <div class="modal-body">
@@ -611,7 +627,7 @@
 <!--Modals-->
 <!-- Business Unit Info Modal-->
 <!-- Zoom Memo modal : from tipqaUI.html -->
-<div class="modal" id="businessUnitInfo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="businessUnitInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">

@@ -1,5 +1,7 @@
+// LINT_TAG 25FD5A75E880397484E1199203419B01F6C70485C803F5750FFA36D3C7262D5A
 'use strict';
 import $log from 'hlog';
+import { getGridInstance } from '../../grid/grid.controller';
 
 class tcDetailService {
     constructor ( dataService ) {
@@ -21,7 +23,7 @@ class tcDetailService {
     getDrillUpTraceableConfig ( params ) {
         return this.dataService.getDrillUpTraceableConfig( params ).then( result => result.data );
     }
-    
+
     getTcLowerLevelAudit ( params ) {
         return this.dataService.getTcLowerLevelAudit( params ).then( result => result.data );
     }
@@ -45,8 +47,8 @@ class tcDetailService {
     getPartData ( params ) {
         return this.dataService.getItemMaster( params ).then ( data => data.data );
     }
-    
-    updateSnUpperLevel( params ) {
+
+    updateSnUpperLevel ( params ) {
         return this.dataService.updateSnUpperLevel( params ).then( result => result.data );
     }
 
@@ -914,8 +916,7 @@ class tcDetailService {
         return tccBottomView;
     }
 
-
-   getUpperLevelGridColumns ( lang  ) {
+    getUpperLevelGridColumns ( lang ) {
         $log.info( "getUpperLevelGridColumns: " );
         let columns = [
             {
@@ -997,10 +998,10 @@ class tcDetailService {
                 "caption":      lang.UPPER_LEVEL_RECEIVER_NUMBER
             },
             {
-                "alignment":          'center',
-                "dataField":          'externallyManaged',
-                "allowEditing":       false,
-                "caption":            lang.EXTERNALLY_MANAGED
+                "alignment":    'center',
+                "dataField":    'externallyManaged',
+                "allowEditing": false,
+                "caption":      lang.EXTERNALLY_MANAGED
             },
             {
                 "alignment":    'center',
@@ -1012,7 +1013,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'ulRev',
                 "allowEditing": false,
-                "caption":      lang.CONFIGURATION_REVISION 
+                "caption":      lang.CONFIGURATION_REVISION
             },
             {
                 "alignment":    'center',
@@ -1024,7 +1025,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'ulDateCode',
                 "allowEditing": false,
-                "caption":      lang.DATE_CODE 
+                "caption":      lang.DATE_CODE
             },
             {
                 "alignment":    'center',
@@ -1072,31 +1073,31 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'drawingNumber',
                 "allowEditing": false,
-                "caption":      lang.DRAWING_NUMBER 
+                "caption":      lang.DRAWING_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'systemVersion',
                 "allowEditing": false,
-                "caption":      lang.SYSTEM_VERSION 
+                "caption":      lang.SYSTEM_VERSION
             },
             {
                 "alignment":    'center',
                 "dataField":    'systemRevision',
                 "allowEditing": false,
-                "caption":      lang.SYSTEM_REVISION 
-            },          
+                "caption":      lang.SYSTEM_REVISION
+            },
             {
-                "alignment":          'center',
-                "dataField":          'lineReplaceableUnit',
-                "allowEditing":       false,
-                "caption":            lang.LINE_REPLACEABLE_UNIT
-            },          
+                "alignment":    'center',
+                "dataField":    'lineReplaceableUnit',
+                "allowEditing": false,
+                "caption":      lang.LINE_REPLACEABLE_UNIT
+            },
             {
-                "alignment":          'center',
-                "dataField":          'customerReportable',
-                "allowEditing":       false,
-                "caption":            lang.CUSTOMER_REPORTABLE
+                "alignment":    'center',
+                "dataField":    'customerReportable',
+                "allowEditing": false,
+                "caption":      lang.CUSTOMER_REPORTABLE
             },
             {
                 "alignment":    'center',
@@ -1106,11 +1107,11 @@ class tcDetailService {
             }
         ];
         return columns;
-    }     
-                
-     getLowerLevelAuditGridColumns ( lang ) {
+    }
+
+    getLowerLevelAuditGridColumns ( lang ) {
         $log.info( "getLowerLevelAuditGridColumns: " );
-       
+
         let columns = [
             {
                 "alignment":    'center',
@@ -1149,10 +1150,10 @@ class tcDetailService {
                 "caption":      lang.LOWER_LEVEL_BUILD_REVISION
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowRevDifference',
-                "allowEditing":       false,
-                "caption":            lang.ALLOW_REVISION_DIFFERENCE
+                "alignment":    'center',
+                "dataField":    'allowRevDifference',
+                "allowEditing": false,
+                "caption":      lang.ALLOW_REVISION_DIFFERENCE
             },
             {
                 "alignment":    'center',
@@ -1206,7 +1207,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": false,
-                "caption":      lang.DATE_CODE 
+                "caption":      lang.DATE_CODE
             },
             {
                 "alignment":    'center',
@@ -1233,64 +1234,64 @@ class tcDetailService {
                 "caption":      lang.WORK_ORDER
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceBySerialNumber',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_SERIAL_NUMBER
+                "alignment":    'center',
+                "dataField":    'traceBySerialNumber',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_SERIAL_NUMBER
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByLotCode',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_LOT_CODE
+                "alignment":    'center',
+                "dataField":    'traceByLotCode',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_LOT_CODE
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByDateCode',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_DATE_CODE
+                "alignment":    'center',
+                "dataField":    'traceByDateCode',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_DATE_CODE
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByReceiverNumber',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_RECEIVER_NUMBER
+                "alignment":    'center',
+                "dataField":    'traceByReceiverNumber',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_RECEIVER_NUMBER
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByHeatCode',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_HEAT_CODE
+                "alignment":    'center',
+                "dataField":    'traceByHeatCode',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_HEAT_CODE
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByTraceCode',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_TRACE_CODE
+                "alignment":    'center',
+                "dataField":    'traceByTraceCode',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_TRACE_CODE
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByWorkOrder',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_WORK_ORDER
+                "alignment":    'center',
+                "dataField":    'traceByWorkOrder',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_WORK_ORDER
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByUid',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_UID
+                "alignment":    'center',
+                "dataField":    'traceByUid',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_UID
             },
             {
-                "alignment":          'center',
-                "dataField":          'traceByShelfLife',
-                "allowEditing":       false,
-                "caption":            lang.TRACE_BY_SHELF_LIFE
+                "alignment":    'center',
+                "dataField":    'traceByShelfLife',
+                "allowEditing": false,
+                "caption":      lang.TRACE_BY_SHELF_LIFE
             },
             {
-                "alignment":          'center',
-                "dataField":          'softwareRequired',
-                "allowEditing":       false,
-                "caption":            lang.SOFTWARE_REQUIRED
+                "alignment":    'center',
+                "dataField":    'softwareRequired',
+                "allowEditing": false,
+                "caption":      lang.SOFTWARE_REQUIRED
             },
             {
                 "alignment":    'center',
@@ -1335,10 +1336,10 @@ class tcDetailService {
                 "caption":      lang.COMPONENT_TYPE
             },
             {
-                "alignment":          'center',
-                "dataField":          'llComponentRelease',
-                "allowEditing":       false,
-                "caption":            lang.COMPONENT_RELEASED
+                "alignment":    'center',
+                "dataField":    'llComponentRelease',
+                "allowEditing": false,
+                "caption":      lang.COMPONENT_RELEASED
             },
             {
                 "alignment":    'center',
@@ -1392,23 +1393,23 @@ class tcDetailService {
                 "caption":      lang.LIFE_CYCLE_DURATION
             },
             {
-                "alignment":          'center',
-                "dataField":          'timeControlledItem',
-                "allowEditing":       false,
-                "caption":            lang.TIME_CONTROLLED_ITEM,
-                
+                "alignment":    'center',
+                "dataField":    'timeControlledItem',
+                "allowEditing": false,
+                "caption":      lang.TIME_CONTROLLED_ITEM,
+
             },
             {
-                "alignment":          'center',
-                "dataField":          'lineReplaceableUnit',
-                "allowEditing":       false,
-                "caption":            lang.LINE_REPLACEABLE_UNIT
+                "alignment":    'center',
+                "dataField":    'lineReplaceableUnit',
+                "allowEditing": false,
+                "caption":      lang.LINE_REPLACEABLE_UNIT
             },
             {
-                "alignment":          'center',
-                "dataField":          'customerReportable',
-                "allowEditing":       false,
-                "caption":            lang.CUSTOMER_REPORTABLE
+                "alignment":    'center',
+                "dataField":    'customerReportable',
+                "allowEditing": false,
+                "caption":      lang.CUSTOMER_REPORTABLE
             },
             {
                 "alignment":    'center',
@@ -1423,10 +1424,10 @@ class tcDetailService {
                 "caption":      lang.RAW_UID
             },
             {
-                "alignment":          'center',
-                "dataField":          'uidConfirmed',
-                "allowEditing":       false,
-                "caption":            lang.UID_CONFIRMED
+                "alignment":    'center',
+                "dataField":    'uidConfirmed',
+                "allowEditing": false,
+                "caption":      lang.UID_CONFIRMED
             },
             {
                 "alignment":    'center',
@@ -1492,10 +1493,10 @@ class tcDetailService {
                 "caption":      lang.SUPPLIER
             },
             {
-                "alignment":          'center',
-                "dataField":          'externallyManaged',
-                "allowEditing":       false,
-                "caption":            lang.EXTERNALLY_MANAGED
+                "alignment":    'center',
+                "dataField":    'externallyManaged',
+                "allowEditing": false,
+                "caption":      lang.EXTERNALLY_MANAGED
             },
             {
                 "alignment":    'center',
@@ -1511,6 +1512,887 @@ class tcDetailService {
             }
         ];
         return columns;
+    }
+
+    updateTcDetailData ( resultList, thisScope ) {
+        while ( thisScope.tcLowerLevelList.length > 0 ) {
+            thisScope.tcLowerLevelList.pop();
+        }
+        for ( let item of resultList ) {
+            if ( item.snUpperLevel.rstatus !== 'A' ) {
+                console.log( `HAS NON A R STATUS: ${JSON.stringify( item.snUpperLevel )}` );
+            }
+            for ( let snLowerLevel of item.lowerConfigurationList ) {
+                let entry = {
+                    "ulSerialNumber":   item.snUpperLevel.ulSerialNumber,
+                    "ulLotCode":        item.snUpperLevel.ulLotCode,
+                    "ulPartNumber":     item.snUpperLevel.ulPartNumber,
+                    "partDescription":  item.snUpperLevel.partDescription,
+                    "ulQuantity":       item.snUpperLevel.ulQuantity,
+                    "isConfigComplete": item.snUpperLevel.isConfigComplete
+                };
+                for ( let key in snLowerLevel ) {
+                    entry[key] = snLowerLevel[key];
+                }
+                thisScope.tcLowerLevelList.push( entry );
+            }
+        }
+        this.nextId = 0;
+        thisScope.tcLowerLevelList.forEach( function ( element ) {
+            element.id = this.nextId++;
+        }, this );
+        for ( let row of thisScope.tcLowerLevelList ) {
+            if ( row.isConfigComplete !== 'T' ) {
+                thisScope.tcModifiedLowerLevelList.push( this.convertRow( row, false, false, false ) );
+            }
+        }
+        thisScope.mapSource = new DevExpress.data.DataSource( {
+            "store":    thisScope.tcLowerLevelList,
+            "paginate": false
+        } );
+        //if (this.snUpperLevel.isConfigComplete == 'T') {
+        //    this.userCanEditLower = false;
+        //    thisScope.tcLowerLevelListCanEdit = this.userCanEditLower;
+        //    this.domain.snUpperLevel = this.snUpperLevel;
+        //}
+    }
+
+    convertRow ( row, isDeleted, isModified, isInserted ) {
+        let fields = [
+            'llUlsn',
+            'llSerialNumber',
+            'llPartNumber',
+            'llCustCode',
+            'llsn',
+            'llPartRevision',
+            'ulRev',
+            'risn',
+            'llCustMtsn',
+            'llRefDesignator',
+            'businessUnit',
+            'llOrder',
+            'attachmentGrp',
+            'lotCode',
+            'dateCode',
+            'receiverNumber',
+            'traceBySerialNumber',
+            'traceByLotCode',
+            'traceByDateCode',
+            'traceByReceiverNumber',
+            'heatCode',
+            'traceCode',
+            'traceByHeatCode',
+            'traceByTraceCode',
+            'uidConfirmed',
+            'dateConfirmed',
+            'whoConfirmed',
+            'storedUid',
+            'llQuantity',
+            'llQtyType',
+            'llComponentFindNumber',
+            'llComponentLnNumber',
+            'llComponentType',
+            'llMakeBuy',
+            'llEffectStartDate',
+            'llEffectEndDate',
+            'llComponentRelease',
+            'llComponentReleaseDate',
+            'llComponentBomConfigId',
+            'traceByUid',
+            'rawUid',
+            'concatenatedUid',
+            'traceByWorkOrder',
+            'workOrder',
+            'llDesignRevision',
+            'allowRevDifference',
+            'traceByShelfLife',
+            'lifeCycleDuration',
+            'timeControlledItem',
+            'softwareRequired',
+            'itemType',
+            'softwareType',
+            'softwareCscName',
+            'softwareVersion',
+            'removedLlSerialNumber',
+            'buildComment',
+            'lineReplaceableUnit',
+            'componentId',
+            'componentRev',
+            'qaConfirmed',
+            'dateQaConfirmed',
+            'whoQaConfirmed',
+            'drawingRev',
+            'drawingNumber',
+            'supplier',
+            'faiNumber',
+            'customerReportable',
+            'llPartPlanner',
+            'phantomNextAssembly',
+            'ecpNumber',
+            'partDesc',
+            'llcustText',
+            'totalQuantity',
+            'lowerLevelComments',
+        ];
+        let rowCopy = this.cloneFields( row, fields );
+        rowCopy.isDeleted = isDeleted;
+        rowCopy.isModified = isModified;
+        rowCopy.isInserted = isInserted;
+        rowCopy.validateLotCode = false;
+        rowCopy.isTextRevised = row.isLowerLevelTextRevised ? true : false;
+        return rowCopy;
+    }
+
+    cloneFields ( ourObject, fields ) {
+        if ( ourObject === null || typeof ourObject !== 'object' ) {
+            return ourObject;
+        }
+        let copy = {};
+        for ( let field of fields ) {
+            if ( ourObject[field] !== undefined ) {
+                copy[field] = ourObject[field];
+            } else {
+                copy[field] = null;
+            }
+        }
+        return copy;
+    }
+
+    onEditorPreparing ( e ) {
+        if ( e.parentType == 'dataRow' ) {
+            if ( e.dataField == 'llSerialNumber' ) {
+                e.editorOptions.dataSource = e.row.data.serialNumList;
+                if ( !e.row.data.serialNumList || e.row.data.serialNumList.length == 0 ) {
+                    e.editorOptions.fieldEditEnabled = true;
+                    e.editorName = "dxTextBox"; // from "dxSelectBox"
+                } else {
+                    e.editorOptions.fieldEditEnabled = false;
+                }
+            }
+            if ( e.dataField == 'lotCode' ) {
+                e.editorOptions.dataSource = e.row.data.lotCodeList;
+                if ( !e.row.data.lotCodeList || e.row.data.lotCodeList.length == 0 ) {
+                    e.editorOptions.fieldEditEnabled = true;
+                    e.editorName = "dxTextBox";
+                } else {
+                    e.editorOptions.fieldEditEnabled = false;
+                }
+            }
+            if ( e.dataField == 'dateCode' ) {
+                e.editorOptions.dataSource = e.row.data.dateCodeList;
+                if ( !e.row.data.dateCodeList || e.row.data.dateCodeList.length == 0 ) {
+                    e.editorOptions.fieldEditEnabled = true;
+                    e.editorName = "dxTextBox";
+                } else {
+                    e.editorOptions.fieldEditEnabled = false;
+                }
+            }
+            if ( e.dataField == 'heatCode' ) {
+                e.editorOptions.dataSource = e.row.data.heatCodeList;
+                if ( !e.row.data.heatCodeList || e.row.data.heatCodeList.length == 0 ) {
+                    e.editorOptions.fieldEditEnabled = true;
+                    e.editorName = "dxTextBox";
+                } else {
+                    e.editorOptions.fieldEditEnabled = false;
+                }
+            }
+        }
+    }
+
+    onEditorPrepared ( e ) {
+        if ( e.parentType === 'dataRow' ) {
+            if ( e.dataField == 'softwareCscName' ) {
+                let fld = e.editorElement[e.editorElement.data().dxComponents[0]]( 'instance' );
+                if ( fld !== undefined ) {
+                    fld.option( "disabled", !( e.row.data.softwareRequired == 'T' ) );
+                }
+            }
+            if ( e.dataField == 'softwareVersion' ) {
+                let fld = e.editorElement[e.editorElement.data().dxComponents[0]]( 'instance' );
+                if ( fld !== undefined ) {
+                    fld.option( "disabled", !( e.row.data.softwareRequired == 'T' ) );
+                }
+            }
+        }
+    }
+
+    onRowClick ( e ) {
+        if ( e.component.hasEditData() ) {
+            e.component.saveEditData().then( data =>{
+                e.component.editRow( e.rowIndex );
+            } );
+        } else {
+            e.component.editRow( e.rowIndex );
+        }
+    }
+
+    needValidations ( e, snSetupObj ) {
+        if ( snSetupObj.validateConfigAfterChange == "F" ) {
+            return false;
+        }
+        return true;
+    }
+
+    rowUpdating ( e, thisScope ) {
+        $log.info( 'rowUpdating:e', e );
+        // this.stopNav = true;
+        // if((e.oldData.softwareRequired == "F" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "") || (!e.oldData.softwareCscName && !e.newData.softwareCscName) || (e.oldData.softwareCscName && e.oldData.softwareCscName == "") ))){
+        //     e.cancel = true
+        //     this.warningMessage = "Software Name and Version entry is required for Lower Level Part Numbers ("+ e.oldData.llPartNumber +") that have not been entered."
+        //     angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+        //     getGridInstance(tcLowerLevelGridContainer ).selectRows([e.oldData], false);
+        //     return
+        // }
+        if ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) {
+            e.newData.llSerialNumber = angular.uppercase( e.newData.llSerialNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateSerialNumber = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "" ) {
+            e.newData.heatCode = angular.uppercase( e.newData.heatCode );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateHeatCode = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "" ) {
+            e.newData.lotCode = angular.uppercase( e.newData.lotCode );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateLotCode = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "" ) {
+            e.newData.traceCode = angular.uppercase( e.newData.traceCode );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateTraceCode = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "" ) {
+            e.newData.dateCode = angular.uppercase( e.newData.dateCode );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateDateCode = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "" ) {
+            e.newData.workOrder = angular.uppercase( e.newData.workOrder );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateWorkOrder = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
+            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateReceiverNumber = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
+            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateReceiverNumber = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
+            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateReceiverNumber = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
+            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateReceiverNumber = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
+            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateReceiverNumber = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
+            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+                e.oldData.validateReceiverNumber = true;
+                thisScope.skipLowerLevelValidation = false;
+            }
+        }
+        if ( !e.newData.lotCode ) {
+            e.oldData.validateLotCode = false;
+        }
+        if ( !e.newData.heatCode ) {
+            e.oldData.validateHeatCode = false;
+        }
+        if ( !e.newData.dateCode ) {
+            e.oldData.validateDateCode = false;
+        }
+        if ( !e.newData.traceCode ) {
+            e.oldData.validateTraceCode = false;
+        }
+        if ( !e.newData.workOrder ) {
+            e.oldData.validateWorkOrder = false;
+        }
+        if ( !e.newData.receiverNumber ) {
+            e.oldData.validateReceiverNumber = false;
+        }
+        // if(angular.isArray(e.oldData.lotCodeList)){
+        //    if(e.oldData.lotCodeList.length > 1){
+        //        if(e.oldData.lotCodeList[0] == e.newData.lotCode || e.oldData.lotCodeList[1] == e.newData.lotCode){
+        //            e.oldData.validateLotCode = false;
+        //        }
+        //    }
+        // }
+        if ( ( e.newData.llPartNumber || e.newData.llPartNumber === "" && e.oldData.llPartNumber !== "" ) ||
+            ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) ||
+            ( e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "" ) ||
+            ( e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "" ) ||
+            ( e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "" ) ||
+            ( e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "" ) ||
+            ( e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "" ) ||
+            ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) ||
+            ( e.newData.llDesignRevision || e.newData.llDesignRevision === "" && e.oldData.llDesignRevision !== "" ) ||
+            ( e.newData.llPartRevision || e.newData.llPartRevision === "" && e.oldData.llPartRevision !== "" ) ||
+            ( e.newData.allowRevDifference || e.newData.allowRevDifference === "" && e.oldData.allowRevDifference !== "" ) ||
+            ( e.newData.drawingRev || e.newData.drawingRev === "" && e.oldData.drawingRev !== "" ) ||
+            ( e.newData.drawingNumber || e.newData.drawingNumber === "" && e.oldData.drawingNumber !== "" ) ||
+            ( e.newData.llQuantity || e.newData.llQuantity === "" && e.oldData.llQuantity !== "" ) ||
+            ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) ||
+            ( e.newData.llQtyType || e.newData.llQtyType === "" && e.oldData.llQtyType !== "" ) ||
+            ( e.newData.totalQuantity || e.newData.totalQuantity === "" && e.oldData.totalQuantity !== "" ) ||
+            ( e.newData.traceBySerialNumber || e.newData.traceBySerialNumber === "" && e.oldData.traceBySerialNumber !== "" ) ||
+            ( e.newData.traceByLotCode || e.newData.traceByLotCode === "" && e.oldData.traceByLotCode !== "" ) ||
+            ( e.newData.traceByDateCode || e.newData.traceByDateCode === "" && e.oldData.traceByDateCode !== "" ) ||
+            ( e.newData.traceByReceiverNumber || e.newData.traceByReceiverNumber === "" && e.oldData.traceByReceiverNumber !== "" ) ||
+            ( e.newData.traceByHeatCode || e.newData.traceByHeatCode === "" && e.oldData.traceByHeatCode !== "" ) ||
+            ( e.newData.traceByTraceCode || e.newData.traceByTraceCode === "" && e.oldData.traceByTraceCode !== "" ) ||
+            ( e.newData.traceByWorkOrder || e.newData.traceByWorkOrder === "" && e.oldData.traceByWorkOrder !== "" ) ||
+            ( e.newData.traceByUid || e.newData.traceByUid === "" && e.oldData.traceByUid !== "" ) ||
+            ( e.newData.traceByShelfLife || e.newData.traceByShelfLife === "" && e.oldData.traceByShelfLife !== "" ) ||
+            ( e.newData.softwareVersion || e.newData.softwareVersion === "" && e.oldData.softwareVersion !== "" ) ||
+            ( e.newData.llCustCode || e.newData.llCustCode === "" && e.oldData.llCustCode !== "" ) ||
+            ( e.newData.buildComment || e.newData.buildComment === "" && e.oldData.buildComment !== "" ) ||
+            ( e.newData.supplier || e.newData.supplier === "" && e.oldData.supplier !== "" ) ||
+            ( e.newData.faiNumber || e.newData.faiNumber === "" && e.oldData.faiNumber !== "" ) ||
+            ( e.newData.ecpNumber || e.newData.ecpNumber === "" && e.oldData.ecpNumber !== "" ) ||
+            ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ) {
+            // ||
+            // (e.oldData.softwareRequired == "T" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "")))) {
+            if ( e.newData.llSerialNumber === undefined ) {
+                e.newData.llSerialNumber = e.oldData.llSerialNumber;
+            }
+            if ( e.newData.lotCode === undefined ) {
+                e.newData.lotCode = e.oldData.lotCode;
+            }
+            if ( e.newData.heatCode === undefined ) {
+                e.newData.heatCode = e.oldData.heatCode;
+            }
+            if ( e.newData.traceCode === undefined ) {
+                e.newData.traceCode = e.oldData.traceCode;
+            }
+            if ( e.newData.dateCode === undefined ) {
+                e.newData.dateCode = e.oldData.dateCode;
+            }
+            if ( e.newData.llPartNumber === undefined ) {
+                e.newData.llPartNumber = e.oldData.llPartNumber;
+            }
+            if ( e.newData.workOrder === undefined ) {
+                e.newData.workOrder = e.oldData.workOrder;
+            }
+            if ( e.newData.receiverNumber === undefined ) {
+                e.newData.receiverNumber = e.oldData.receiverNumber;
+            }
+            if ( e.newData.llDesignRevision === undefined ) {
+                e.newData.llDesignRevision = e.oldData.llDesignRevision;
+            }
+            if ( e.newData.llPartRevision === undefined ) {
+                e.newData.llPartRevision = e.oldData.llPartRevision;
+            }
+            if ( e.newData.allowRevDifference === undefined ) {
+                e.newData.allowRevDifference = e.oldData.allowRevDifference;
+            }
+            if ( e.newData.drawingRev === undefined ) {
+                e.newData.drawingRev = e.oldData.drawingRev;
+            }
+            if ( e.newData.drawingNumber === undefined ) {
+                e.newData.drawingNumber = e.oldData.drawingNumber;
+            }
+            if ( e.newData.llQuantity === undefined ) {
+                e.newData.llQuantity = e.oldData.llQuantity;
+            }
+            if ( e.newData.llQtyType === undefined ) {
+                e.newData.llQtyType = e.oldData.llQtyType;
+            }
+            if ( e.newData.totalQuantity === undefined ) {
+                e.newData.totalQuantity = e.oldData.totalQuantity;
+            }
+            if ( e.newData.softwareVersion === undefined ) {
+                e.newData.softwareVersion = e.oldData.softwareVersion;
+            }
+            if ( e.newData.llCustCode === undefined ) {
+                e.newData.llCustCode = e.oldData.llCustCode;
+            }
+            if ( e.newData.buildComment === undefined ) {
+                e.newData.buildComment = e.oldData.buildComment;
+            }
+            if ( e.newData.llRefDesignator === undefined ) {
+                e.newData.llRefDesignator = e.oldData.llRefDesignator;
+            }
+            if ( e.newData.supplier === undefined ) {
+                e.newData.supplier = e.oldData.supplier;
+            }
+            if ( e.newData.faiNumber === undefined ) {
+                e.newData.faiNumber = e.oldData.faiNumber;
+            }
+            if ( e.newData.ecpNumber === undefined ) {
+                e.newData.ecpNumber = e.oldData.ecpNumber;
+            }
+            if ( e.newData.softwareCscName === undefined ) {
+                e.newData.softwareCscName = e.oldData.softwareCscName;
+            }
+            if ( e.newData.traceByLotCode === undefined ) {
+                e.newData.traceByLotCode = e.oldData.traceByLotCode;
+            }
+            if ( e.newData.traceByDateCode === undefined ) {
+                e.newData.traceByDateCode = e.oldData.traceByDateCode;
+            }
+            if ( e.newData.traceByReceiverNumber === undefined ) {
+                e.newData.traceByReceiverNumber = e.oldData.traceByReceiverNumber;
+            }
+            if ( e.newData.traceByHeatCode === undefined ) {
+                e.newData.traceByHeatCode = e.oldData.traceByHeatCode;
+            }
+            if ( e.newData.traceByTraceCode === undefined ) {
+                e.newData.traceByTraceCode = e.oldData.traceByTraceCode;
+            }
+            if ( e.newData.traceByWorkOrder === undefined ) {
+                e.newData.traceByWorkOrder = e.oldData.traceByWorkOrder;
+            }
+            if ( e.newData.traceByUid === undefined ) {
+                e.newData.traceByUid = e.oldData.traceByUid;
+            }
+            if ( e.newData.traceByShelfLife === undefined ) {
+                e.newData.traceByShelfLife = e.oldData.traceByShelfLife;
+            }
+
+            e.newData.llPartNumber = angular.uppercase( e.newData.llPartNumber );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+            }
+            if ( !thisScope.skipLowerLevelValidation ) {
+                thisScope.currentLowerRecord = e.oldData;
+                let d = $.Deferred();
+                e.cancel = d.promise();
+                this.validateLowerLevelRowInputs( e )
+                    .then( data => {
+                        if ( data.isValid ) {
+                            e.oldData.traceBySerialNumber = data.traceBySerialNumber;
+                            e.oldData.traceByLotCode = data.traceByLotCode;
+                            e.oldData.traceByHeatCode = data.traceByHeatCode;
+                            e.oldData.partDesc = data.partDesc;
+                            d.resolve();
+                        } else {
+                            let errors = JSON.parse( data.invalidFieldMessage );
+                            let warnings = JSON.parse( data.notFoundFieldMessage );
+                            let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
+                            if ( errors || inValidSnPnCombination ) {
+                                d.reject();
+                            } else {
+                                d.resolve();
+                            }
+                            this.handleErrorAndWarnings( errors, warnings, inValidSnPnCombination, e, null, thisScope );
+                        //    this.successCheck = "F";
+                        //    angular.element('#warningMessageTcDetail').modal('show');
+                        //    let dataGrid = getGridInstance( tcLowerLevelGridContainer );
+                        //    dataGrid.selectRows(e.oldData.id, false);
+                        //    let row = dataGrid.getRowIndexByKey(e.oldData.id);
+                        //    dataGrid.editCell(row, 'llPartNumber');
+                        }
+                    } );
+            }
+        }
+        if ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) {
+            e.newData.llRefDesignator = angular.uppercase( e.newData.llRefDesignator );
+            if ( !e.oldData.isInserted ) {
+                e.oldData.isModified = true;
+            }
+        }
+    }
+
+    validateLowerLevelRowInputs ( e ) {
+        let qryParms = {};
+        qryParms.id = e.oldData.id;
+        qryParms.partNumber = e.newData.llPartNumber;
+        qryParms.serialNumber = e.newData.llSerialNumber;
+        qryParms.lotCode = e.newData.lotCode;
+        qryParms.dateCode = e.newData.dateCode;
+        qryParms.traceCode = e.newData.traceCode;
+        qryParms.heatCode = e.newData.heatCode;
+        qryParms.workOrder = e.newData.workOrder;
+        qryParms.receiverNumber = e.newData.receiverNumber;
+        qryParms.businessUnit = this.dataService.getUser().getUserData().businessUnit;
+        qryParms.masterBusinessUnit = this.dataService.getUser().getUserData().masterBusinessUnit;
+        qryParms.validateLotCode = e.oldData.validateLotCode;
+        qryParms.validateDateCode = e.oldData.validateDateCode;
+        qryParms.validateTraceCode = e.oldData.validateTraceCode;
+        qryParms.validateHeatCode = e.oldData.validateHeatCode;
+        qryParms.validateWorkOrder = e.oldData.validateWorkOrder;
+        qryParms.validateReceiverNumber = e.oldData.validateReceiverNumber;
+        // qryParms.software
+        $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
+        let rtn = this.checkLowerLevelRowInputs( qryParms )
+            .then( data => {
+                return data;
+            } );
+        return rtn;
+    }
+
+    handleErrorAndWarnings ( errorString, warningString, inValidSnPnCombination, e, failedRow, thisScope ) {
+        let rowData = e ? e.oldData : failedRow;
+        let invalidFields = "";
+        let invalidFieldsArray = [];
+        let notFoundFields = "";
+        let notFoundFieldsArray = [];
+        let lang = thisScope.vari[0];
+        if ( inValidSnPnCombination ) {
+            thisScope.warningMessage = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
+            let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
+            Object.keys( inValidSnPnCombination ).some( function ( key, index, _arr ) {
+                thisScope.warningMessage += inValidSnPnCombination[key] + " \n";
+                let keyNum = dataGrid.getRowIndexByKey( Number( key ) );
+                if ( dataGrid.getCellElement( keyNum, "llSerialNumber" ) ) {
+                    dataGrid.getCellElement( keyNum, "llSerialNumber" ).addClass( "tip-red-background" );
+                }
+                if ( dataGrid.getCellElement( keyNum, "llPartNumber" ) ) {
+                    dataGrid.getCellElement( keyNum, "llPartNumber" ).addClass( "tip-red-background" );
+                }
+            }, this );
+            getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
+            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+        } else if ( errorString ) {
+            Object.keys( errorString ).some( function ( key, index, _arr ) {
+                switch ( key ) {
+                    case "LOT_CODE":
+                        invalidFields += lang.LOT_CODE;
+                        invalidFieldsArray.push( "LOT_CODE" );
+                        break;
+                    case "DATE_CODE":
+                        invalidFields += " " + lang.DATE_CODE;
+                        invalidFieldsArray.push( "DATE_CODE" );
+                        break;
+                    case "TRACE_CODE":
+                        invalidFields += " " + lang.TRACE_CODE;
+                        invalidFieldsArray.push( "TRACE_CODE" );
+                        break;
+                    case "HEAT_CODE":
+                        invalidFields += " " + lang.HEAT_CODE;
+                        invalidFieldsArray.push( "HEAT_CODE" );
+                        break;
+                    case "WO":
+                        invalidFields += " " + lang.WORK_ORDER;
+                        invalidFieldsArray.push( "WO" );
+                        break;
+                    case "REC_NUM":
+                        invalidFields += " " + lang.REC_NUM;
+                        invalidFieldsArray.push( "REC_NUM" );
+                        break;
+                    case "PN":
+                        invalidFields += " " + lang.PART_NUMBER;
+                        invalidFieldsArray.push( "PN" );
+                        break;
+                    case "SN":
+                        invalidFields += lang.SERIAL_NUMBER;
+                        invalidFieldsArray.push( "SERIAL_NUMBER" );
+                        break;
+                }
+                if ( invalidFieldsArray.length > 0 ) {
+                    return true;
+                }
+            }, this );
+        }
+        if ( invalidFields.length > 0 ) {
+            thisScope.warningMessage = lang.FOLLOWING_FIELDS_ARE_INVALID + invalidFields;
+            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            this.showFailedCellRed( invalidFieldsArray, rowData, thisScope.tcLowerLevelGridContainer );
+        } else if ( warningString && !inValidSnPnCombination ) {
+            Object.keys( warningString ).some( function ( key, index, _arr ) {
+                switch ( key ) {
+                    case "LOT_CODE":
+                        notFoundFields += lang.LOT_CODE;
+                        notFoundFieldsArray.push( "LOT_CODE" );
+                        break;
+                    case "DATE_CODE":
+                        notFoundFields += " " + lang.DATE_CODE;
+                        notFoundFieldsArray.push( "DATE_CODE" );
+                        break;
+                    case "TRACE_CODE":
+                        notFoundFields += " " + lang.TRACE_CODE;
+                        notFoundFieldsArray.push( "TRACE_CODE" );
+                        break;
+                    case "HEAT_CODE":
+                        notFoundFields += " " + lang.HEAT_CODE;
+                        notFoundFieldsArray.push( "HEAT_CODE" );
+                        break;
+                    case "WO":
+                        notFoundFields += " " + lang.WORK_ORDER;
+                        notFoundFieldsArray.push( "WO" );
+                        break;
+                    case "REC_NUM":
+                        notFoundFields += " " + lang.RECEIVER_NUMBER;
+                        notFoundFieldsArray.push( "REC_NUM" );
+                        break;
+                    case "PN":
+                        notFoundFields += " " + lang.PART_NUMBER;
+                        notFoundFieldsArray.push( "PN" );
+                        break;
+                }
+            }, this );
+            if ( notFoundFields.length > 0 ) {
+                thisScope.warningMessageYesNo = lang.FOLLOWING_FIELDS_ARE_NOT_FOUND.replace( "%1%", notFoundFields );
+                angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
+                this.showFailedCellYellow( notFoundFieldsArray, rowData, thisScope.tcLowerLevelGridContainer );
+            }
+        }
+    }
+
+    showFailedCellRed ( invalidFieldArrayList, rowData, tcLowerLevelGridContainer ) {
+        let dataGrid = getGridInstance( tcLowerLevelGridContainer );
+        let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
+        getGridInstance( tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
+        let fieldMap = this.getFieldMap();
+        for ( let i = 0 ; i < invalidFieldArrayList.length;i++ ) {
+            if ( dataGrid.getCellElement( rowIndex, fieldMap.get( invalidFieldArrayList[i] ) ) ) {
+                dataGrid.getCellElement( rowIndex, fieldMap.get( invalidFieldArrayList[i] ) ).addClass( "tip-red-background" );
+            }
+        }
+    }
+
+    showFailedCellYellow ( notFoundFieldArrayList, rowData, tcLowerLevelGridContainer ) {
+        let dataGrid = getGridInstance( tcLowerLevelGridContainer );
+        let rowIndex = dataGrid.getRowIndexByKey( rowData.id );
+        getGridInstance( tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
+        let fieldMap = this.getFieldMap();
+        for ( let i = 0 ; i < notFoundFieldArrayList.length;i++ ) {
+            if ( dataGrid.getCellElement( rowIndex, fieldMap.get( notFoundFieldArrayList[i] ) ) ) {
+                dataGrid.getCellElement( rowIndex, fieldMap.get( notFoundFieldArrayList[i] ) ).addClass( "tip-yellow-background" );
+            }
+        }
+    }
+
+    getFieldMap () {
+        let fieldMap = new Map();
+        fieldMap.set( "LOT_CODE", "lotCode" );
+        fieldMap.set( "DATE_CODE", "dateCode" );
+        fieldMap.set( "HEAT_CODE", "heatCode" );
+        fieldMap.set( "TRACE_CODE", "traceCode" );
+        fieldMap.set( "REC_NUM", "receiverNumber" );
+        fieldMap.set( "WO", "workOrder" );
+        fieldMap.set( "PN", "llPartNumber" );
+        fieldMap.set( "SERIAL_NUMBER", "llSerialNumber" );
+        return fieldMap;
+    }
+
+    commitRowChangesForValidate ( tcLowerLevelGridContainer, skipDupRowValidation ) {
+        skipDupRowValidation = true; //Skip duplicate sn/pn check on row change.
+        getGridInstance( tcLowerLevelGridContainer ).saveEditData().then( ()=>{
+            skipDupRowValidation = false;
+        } );
+    }
+
+    validateChanges ( validateAll, thisScope ) {
+        var deferred = thisScope.$q.defer(); //mob 7/15/16 #32909
+
+        this.waitForAutoPopulatedData = () =>{
+            if ( this.isPopulating ) {
+                setTimeout( this.waitForAutoPopulatedData, 500 );
+            } else {
+                let cont = true;
+                //check if TraceBy match given info
+                cont = true;
+                if ( cont && ( validateAll ) ) { //|| this.isUlTextRevised || this.isUlAttachmentRevised)){
+                    cont = this.matchSnPartNumFromLlToUl( thisScope );
+                }
+                if ( cont ) {
+                    let rows = [];
+                    thisScope.mapSource._store._array.forEach( function ( element ) {
+                        if ( element.isInserted || element.isModified || validateAll ) {
+                            rows.push( element );
+                        }
+                    }, this );
+                    //JPC 7/29/16 ID#32909 call server(rows)  validateLowerLevel() Pass down the rows that need to be validated.
+                    let qryParms = { "lowerConfigurationList": rows };
+                    qryParms = this.mergeWithCommonData( qryParms );
+                    this.validateLowerLevel( qryParms ).then( result =>{
+                        $log.info( "validateLowerLevel", result );
+                        if ( result.lowerLevelRowValidationResponseDTO && result.lowerLevelRowValidationResponseDTO.isValid == false ) {
+                            cont = false;
+                            let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
+                            let errors = JSON.parse( result.lowerLevelRowValidationResponseDTO.invalidFieldMessage );
+                            let warning = JSON.parse( result.lowerLevelRowValidationResponseDTO.notFoundFieldMessage );
+                            let inValidSnPnCombination = JSON.parse( result.lowerLevelRowValidationResponseDTO.notValidSnPnCombination );
+                            let rowIndex = dataGrid.getRowIndexByKey( result.lowerLevelRowValidationResponseDTO.id );
+                            let failedRow = thisScope.tcLowerLevelList[rowIndex];
+                            this.handleErrorAndWarnings( errors, warning, inValidSnPnCombination, null, failedRow, thisScope );
+                        } else {
+                            //TODO - get snsetup object
+                            if ( result.llCheckRows ) {
+                                result.llCheckRows.forEach( row =>{
+                                    cont = this.checkDupCount( row.ulLlDupCheckResponseDTO, row.lowerConfigurationRecord, thisScope );
+                                } );
+                            }
+                        }
+
+                        if ( cont && ( result.message ) && ( result.messageType == "ERROR" ) ) {
+                            cont = false;
+                            warningMessage = "Cannot Complete this Configuration: " + result.message;
+                            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+                        }
+
+                        deferred.resolve( cont );
+                    } );
+                } else {
+                    deferred.resolve( cont );
+                }
+            }
+        };
+        this.waitForAutoPopulatedData();
+        return deferred.promise;
+    }
+
+    matchSnPartNumFromLlToUl ( thisScope ) {
+        // $log.info('matchSnPartNumFromLlToUl',  this.store);
+        let found = false;
+        let itemFound = {};
+        this.mapSource._array.forEach( function ( element ) {
+            if ( thisScope.snUpperLevel.ulSerialNumber == element.llSerialNumber && thisScope.snUpperLevel.lPartNumber == element.llPartNumber ) {
+                found = true;
+                itemFound = element;
+            }
+        }, this );
+        if ( found ) {
+            thisScope.warningMessage = "You cannot have the upper level serial number and part number as a lower level serial number and part number.";
+            //    this.successCheck = "F";
+            getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( itemFound.id, false );
+            angular.element( '#warningMess' ).modal( 'show' );
+        }
+        return !found;
+    }
+
+    //Merge in the work order, business unit and master business unit.
+    mergeWithCommonData ( data ) {
+        return angular.merge( {}, this.dataService.getUser().getUserData(), data );
+    }
+
+    checkDoubles ( data ) {
+        $log.info( "checkDoubles", data );
+        let qryParms = {};
+        qryParms.ulsn = data.llUlsn,
+        qryParms.partNumber = data.llPartNumber,
+        qryParms.serialNumber = data.llSerialNumber,
+        // spelling issues, 2 different spellings require this
+        qryParms.businessUnit = data.businessUnit || data.businesUnit;
+        $log.info( "checkDoubles:qryParms", qryParms );
+        let rtn = this.checkTcLlDups( qryParms )
+            .then( response => {
+                return response;
+            } );
+        return rtn;
+    }
+
+    //Given the server side database query for duplicates results (dupCheckCount) and the current row data, complete the validation of sn/pn duplicates.
+    checkDupCount ( dupCheckCount, rowdata, thisScope ) {
+        let cont = true;
+        let dups = thisScope.mapSource._store._array.filter( ( el ) =>{
+            return el.llSerialNumber == rowdata.llSerialNumber &&
+                    el.llPartNumber == rowdata.llPartNumber;
+        } );
+
+        let maxDups = 1;
+        if ( dupCheckCount.allowDupLlForAQty == 'T' ) {
+            maxDups = dupCheckCount.allowDupLlForQty;
+        }
+        if ( ( thisScope.snSetupObj.allowDupLl == "F" && dups > 1 ) || dups.length + dupCheckCount.duplicateCount > maxDups ) {
+            thisScope.warningMessage = '';
+            if ( dupCheckCount.ulSerialNumber || dupCheckCount.ulPartNumber ) {
+                thisScope.warningMessage = "This serial number / part number already exists in the configuration identified by: Serial number: ".concat( dupCheckCount.ulSerialNumber ).concat( " Part number: " ).concat( dupCheckCount.ulPartNumber ).concat( " Revision: " ).concat( dupCheckCount.ulRev )
+                    .concat( ".  \n" );
+            }
+            if ( thisScope.snSetupObj.allowDupLl != "F" ) {
+                thisScope.warningMessage = thisScope.warningMessage.concat( "This serial number " ).concat( rowdata.llSerialNumber ).concat( " / part number " ).concat( rowdata.llPartNumber )
+                    .concat( " combination exceeded the maximum allowed of " ).concat( maxDups ).concat( ".  \n" );
+            }
+            thisScope.warningMessage = thisScope.warningMessage.concat( "Please re-enter the correct data on the selected row." );
+
+            let grid = getGridInstance( thisScope.tcLowerLevelGridContainer );
+            let key = grid.keyOf( rowdata );
+            /** Clear the duplicate row so the user can re-enter */
+            grid.selectRows( key, false );
+            let rowDataToClear = grid.getSelectedRowsData()[0];
+            if ( rowDataToClear ) {
+                if ( rowDataToClear.llSerialNumber && rowDataToClear.llSerialNumber !== "" ) {
+                    rowDataToClear.llSerialNumber = "";
+                }
+                if ( rowDataToClear.heatCode && rowDataToClear.heatCode !== "" ) {
+                    rowDataToClear.heatCode = "";
+                }
+                if ( rowDataToClear.lotCode && rowDataToClear.lotCode !== "" ) {
+                    rowDataToClear.lotCode = "";
+                }
+                if ( rowDataToClear.traceCode && rowDataToClear.traceCode !== "" ) {
+                    rowDataToClear.traceCode = "";
+                }
+                if ( rowDataToClear.dateCode && rowDataToClear.dateCode !== "" ) {
+                    rowDataToClear.dateCode = "";
+                }
+                $log.info( 'rowDataToClear', rowDataToClear );
+                rowDataToClear.isModified = true;
+                grid.saveEditData();
+                grid.refresh();
+            }
+            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+
+            // thisScope.curEditRow = key;
+            cont = false;
+        }
+        return cont;
+    }
+
+    findUpperLevel ( upperLevels, businessUnit, ulsn, ulRev ) {
+        for ( let upperLevel of upperLevels ) {
+            if ( upperLevel.businessUnit === businessUnit && upperLevel.ulsn === ulsn && upperLevel.ulRev == ulRev ) {
+                return upperLevel;
+            }
+        }
+        let upperLevel = {
+            "loginId":                this.dataService.getUser().getUserData().loginId,
+            "businessUnit":           businessUnit,
+            "ulsn":                   ulsn,
+            "ulRev":                  ulRev,
+            "lowerConfigurationList": []
+        };
+        upperLevels.push( upperLevel );
+        return upperLevel;
     }
 
     static factory ( dataService ) {

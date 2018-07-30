@@ -1,3 +1,4 @@
+// LINT_TAG 95963B3B990317AAFF4D7377CD6BED9439BE96D6B57311B7A929330927B90732
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -10,8 +11,8 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
 
 class SfeSerialAssignController extends ShopFloorExecutionController {
-    constructor ( sfeSerialAssignService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'sfeSerialAssign', dataService, shopfloorexecutiondomain, sfeSerialAssignService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( sfeSerialAssignService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
+        super( 'sfeSerialAssign', dataService, shopfloorexecutiondomain, sfeSerialAssignService, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
