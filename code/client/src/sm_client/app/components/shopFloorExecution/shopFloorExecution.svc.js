@@ -55,6 +55,10 @@ class ShopFloorExecutionService {
         return this.dataService.getMinStepSn( request ).then( result => result.data );
     }
 
+    startWorkOrderOperation ( request ) {
+        return this.dataService.startWorkOrderOperation( request ).then( result => result.data );
+    }
+
     getOpListGridColumns ( lang ) {
         let columns = [
             {
@@ -207,7 +211,7 @@ class ShopFloorExecutionService {
         return columns;
     }
 
-    getLowerLevelGridColumns ( lang, userCanEdit ) {
+    getLowerLevelGridColumns ( lang, userCanEdit, isSerialized ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let columns = [
             {
@@ -215,14 +219,16 @@ class ShopFloorExecutionService {
                 "dataField":    'ulSerialNumber',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER
+                "caption":      lang.UPPER_LEVEL_SERIAL_NUMBER,
+                "visible":      isSerialized
             },
             {
                 "alignment":    'center',
                 "dataField":    'ulLotCode',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "caption":      lang.UPPER_LOT_CODE
+                "caption":      lang.UPPER_LOT_CODE,
+                "visible":      !isSerialized
             },
             {
                 "alignment":    'center',
@@ -236,7 +242,7 @@ class ShopFloorExecutionService {
                 "dataField":    'partDescription',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "caption":      lang.PART_Description
+                "caption":      lang.PART_DESCRIPTION
             },
             {
                 "alignment":    'center',

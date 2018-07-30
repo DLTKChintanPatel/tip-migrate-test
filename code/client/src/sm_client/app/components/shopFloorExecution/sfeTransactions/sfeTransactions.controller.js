@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 
 class SfeTransactionsController extends ShopFloorExecutionController {
     constructor ( sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, tcDetailService ) {
@@ -13,7 +13,7 @@ class SfeTransactionsController extends ShopFloorExecutionController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.transGridContainer = 'transGridContainer';
-        this.transGenericName = this.enums.TRANS_GENERIC_NAME;
+        this.transGenericName = this.enums.SFE_TRANSACTIONS_GENERIC_NAME;
         this.transDataGridResults = [];
         this.transGridData = [];
         this.mapSource = new DevExpress.data.DataSource( {
@@ -128,10 +128,10 @@ class SfeTransactionsController extends ShopFloorExecutionController {
             this.selectedGridRow = e.data;
             this.updateViews();
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transListGenericName );
-        // gridConfig['onToolbarPreparing'] = (e) => {
-        //     getToolBarConfig(e, self, self.transGridContainer, self.transListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-        // }
+        gridConfig.stateStoring = initGridStateStoring( self, self.transGridContainer, self.transGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.transGridContainer, self.transGenericName, self.gridConfigList, self.vari[0] );
+        }
         return gridConfig;
     }
 
