@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.IpCommToCritExt" optimistic-lock="version" table="IP_COMM_TO_CRIT_EXT">
+<!--    <comment>Commodity Code to Common Criteria Relationship Extended Table. Each Commodity Code can be associated to multiple Common Criteria.</comment>-->
+<!--    <id name="ipCommToCritPk" type="long">
+      <column name="IP_COMM_TO_CRIT_PK" precision="10" scale="0" not-null="true"/>
+        <generator class="native">
+          <param name="sequence">IP_COMM_TO_CRIT_SEQ</param>
+        </generator>
+    </id>-->
+    <composite-id>
+        <key-property name="ipCommToCritPk" type="long">
+            <column precision="10" scale="0" name="IP_COMM_TO_CRIT_PK">
+                <comment>links to IP_COMM_TO_CRIT table</comment>
+            </column>
+        </key-property>
+    </composite-id>
+<!--    <property name="ipCommToCritPk" type="long">
+      <column precision="10" scale="0" name="IP_COMM_TO_CRIT_PK" not-null="true" />
+    </property>-->
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY" not-null="true"/>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column name="DATE_REVISED" length="7" not-null="true" />
+    </property>
+    <property name="rStatus" type="string">
+      <column name="R_STATUS" length="1" not-null="true" />
+    </property>
+  </class>
+</hibernate-mapping>
