@@ -2,6 +2,7 @@
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var nonconformance = requirePO('ProcessMonthlyResults/Nonconformance');
 var sql = requireHelper('SQLTools');
+var t = requireHelper('CommonTests');
 var Chance = require('chance');
 var test = this;
 test.id = 'AUTO-PMR-178';
@@ -52,13 +53,6 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             elem: nonconformance.finalNcRatingField
         }
 
-        field.elem.getAttribute('value').then(function (value) {
-            // console.log('Value of ' + field.name + ': ' + value);
-            since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-            since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-            since(field.name + ' was an empty string.').expect(value).not.toBe('');
-            since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-            since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-        });
+        t.containsNumber(field);
     });
 });

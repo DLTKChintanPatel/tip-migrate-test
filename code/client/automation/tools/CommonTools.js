@@ -26,21 +26,6 @@ var CommonTools = function() {
         });
     };
 
-    self.containsNumber = function(field) {
-        // var field = {
-        //     name: 'Receiving Delivery Rating Field',
-        //     elem: receivingDelivery.riDeliveryRatingField
-        // };
-        field.elem.getAttribute('value').then(function (value) {
-            // console.log('Value of ' + field.name + ': ' + value);
-            since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-            since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-            since(field.name + ' was an empty string.').expect(value).not.toBe('');
-            since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-            since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-        });
-    };
-
     self.validateFields = function(page,fields) {
         for(x in fields) {
             var elem = eval(page[x]);

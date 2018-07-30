@@ -1,7 +1,6 @@
 'use strict';
 var sql = requireHelper('SQLTools');
 var em = requirePO('Modals/ErrorModal');
-var c = requireHelper('CommonTools');
 var t = requireHelper('CommonTests');
 var Chance = require('chance');
 var processMonthlyResults = requirePO('ProcessMonthlyResults');

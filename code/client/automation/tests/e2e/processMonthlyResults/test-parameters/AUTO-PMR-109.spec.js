@@ -3,6 +3,7 @@ var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
 var sql = requireHelper('SQLTools');
 var Chance = require('chance');
+var t = requireHelper('CommonTests');
 var test = this;
 test.id = 'AUTO-PMR-109';
 test.requirements = 'SM-REQ-1856';
@@ -49,25 +50,12 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
 
         var field = {name: 'Rejected Pieces Field',elem: receivingQuality.rejectedPiecesField};
         since(field.name + ' is not present on screen.').expect(field.elem.isPresent()).toBe(true);
-        field.elem.getAttribute('value').then(function (value) {
-            // console.log('Value of ' + field.name + ': ' + value);
-            since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-            since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-            since(field.name + ' was an empty string.').expect(value).not.toBe('');
-            since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-            since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-        });
+        t.containsNumber(field);
     });
 
     it('Should display the number of lots rejected for the reporting period', function () {
         var field = {name: 'Rejected Lots Field',elem: receivingQuality.rejectedLotsField};
         since(field.name + ' is not present on screen.').expect(field.elem.isPresent()).toBe(true);
-        field.elem.getAttribute('value').then(function (value) {
-            // console.log('Value of ' + field.name + ': ' + value);
-            since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-            since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-            since(field.name + ' was an empty string.').expect(value).not.toBe('');
-            since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-            since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-        });    });
+        t.containsNumber(field);
+    });
 });

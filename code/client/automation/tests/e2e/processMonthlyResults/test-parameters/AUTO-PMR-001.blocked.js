@@ -1,9 +1,6 @@
 'use strict';
-
-
 var TipGrid = requirePO('TipGrid');
-
-
+var t = requireHelper('CommonTests');
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var sql = requireHelper('SQLTools');
 var Chance = require('chance');
@@ -79,14 +76,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
 
         using(tab.fields, function (field) {
             it(field.name + '\'s value is a number', function () {
-                field.elem.getAttribute('value').then(function (value) {
-                    // console.log('Value of ' + field.name + ': ' + value);
-                    since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');
-                    since('isNaN(parseFloat(' + field.name + ')) returned true.').expect(isNaN(parseFloat(value))).toBe(false);
-                    since(field.name + ' was an empty string.').expect(value).not.toBe('');
-                    since(field.name + ' was an empty string.').expect(value).not.toBe(' ');
-                    since(field.name + '\'s value was falsy.').expect(value).toBeTruthy();
-                });
+                t.containsNumber(field);
             });
         });
     });
