@@ -1,4 +1,4 @@
-// LINT_TAG 20CEDDA66AB68C0DCB1BF77B151F83997C1456042B2B3911E1355FEFEC524862
+// LINT_TAG 369254A52A085ED116D70B36F3687FAF1E912479D5BF94E0DA34B68D34D73FD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1160,7 +1160,7 @@ class DataService {
         return this.doPut( 'ipMaintenance/saveIpCriteria', params );
     }
 
-    saveIpCommonCriteriaRecord ( params ) {
+    saveIpCommonCriteria ( params ) {
         return this.doPut( 'ipMaintenance/saveIpCommonCriteria', params );
     }
 

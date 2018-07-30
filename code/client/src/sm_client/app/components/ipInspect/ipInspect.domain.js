@@ -1,3 +1,4 @@
+// LINT_TAG C5D5D5D803DACD8131C168199C6050B23A1119199A3783048EECF1C7FCFFF9A2
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +7,7 @@ class IpInspectDomain {
     constructor () {
         IP.set( this, {} );
         this.memoMap = new Map();
+        this.showIpInspectHeader = true;
         this.isStateFromIpUIConfig = false;
         this.ipType = null;
         this.inspectDetails = { "ipRec": {} };
@@ -15,7 +17,6 @@ class IpInspectDomain {
         this.flagChange = false;
         this.ncPwAdmin = {};
         this.isShopFloorIP = false;
-        this.showIpInspectHeader = true;
     }
 
     clear () {

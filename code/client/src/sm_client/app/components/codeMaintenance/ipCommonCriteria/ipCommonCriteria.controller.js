@@ -1,28 +1,18 @@
 // LINT_TAG DCD92A4A2F857251CA68EEBBC2B581860F76DBD1419FB11476A6E20266066F08
 'use strict';
 import $log from 'hlog';
-import IpInspectController from '../ipInspect.controller';
+import ComponentController from '../../components.controller';
 
-class IpCommonCriteriaController extends IpInspectController {
-    constructor ( name, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout ) {
-        super( name, dataService, ipinspectdomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $timeout );
+class IpCommonCriteriaController extends ComponentController {
+    constructor ( name, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+        super( name, dataService, $state, $q, $scope );
         this.domain = ipcommoncriteriadomain;
-        this.ipdomain = ipinspectdomain;
-        this.sfedomain = shopfloorexecutiondomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
         this.vari = this.dataService.returnLanguage();
-
-        this.ipdomain.showIpInspectHeader = false;
-        if ( this.sfedomain ) {
-            this.sfedomain.showSfeHeader = false;
-            this.domain.locus = 'SFE';
-        } else {
-            this.domain.locus = 'IP';
-        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -136,19 +126,19 @@ class IpCommonCriteriaController extends IpInspectController {
     }
 
     deleteRecord () {
-        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess ) {
+        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
             angular.element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
         }
     }
 
     deleteDataFromDb () {
-        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess ) {
+        if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             let params = {
-                "critCode":     this.domain.selectedRow.critCode,
-                "businessUnit": this.domain.selectedRow.businessUnit
+                "critCode":     this.domain.selectedListRow.critCode,
+                "businessUnit": this.domain.selectedListRow.businessUnit
             };
-            this.ipCommonCriteriaService.deleteIpCommonCriteria( { params } ).then( data => {
+            this.ipCommonCriteriaService.deleteIpCommonCriteria( params ).then( data => {
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] || data.message;
                     this.focusId = null;
@@ -169,11 +159,7 @@ class IpCommonCriteriaController extends IpInspectController {
                     this.domain.selectedListRow = null;
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
-                    if (this.ipcommoncriteriadomain.locus === 'SFE') {
-                        this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriterialist');
-                    } else {
-                        this.$state.go('app.ipinspect.ipcommoncriteria.ipcommoncriterialist');
-                    }
+                    this.$state.go('app.ipcommoncriteria.ipcommoncriterialist');
                 }
             } );
         } else {
@@ -277,28 +263,28 @@ class IpCommonCriteriaController extends IpInspectController {
             "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings
         };
-        this.dataService.saveIpCommonCriteriaRecord( params ).then( data =>{
+        this.ipCommonCriteriaService.saveIpCommonCriteria( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
-            if ( data.data.message ) {
-                if ( data.data.message == "DUPLICATE_CRITERIA_RECORD" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
+            if ( data.message ) {
+                if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
+                    this.warningMessage = this.vari[0][data.message];
                     angular.element( "#ipCommonCriteriaParentWarningModal" ).modal( "show" );
-                } else if ( data.data.message == "IP_CRIT_NOT_FOUND" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
+                } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
+                    this.warningMessage = this.vari[0][data.message];
                     angular.element( "#ipCommonCriteriaParentWarningModal" ).modal( "show" );
                 } else {
                     this.saveFunc = this.saveDataToDb;
-                    this.handleValidationErrors( data.data.message );
+                    this.handleValidationErrors( data.message );
                 }
             } else {
                 // this.domain.modifiedCritRecord = null;
                 if ( params.isUpdating ) {
-                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                    this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
                 } else {
-                    this.domain.currentGridResults.push( data.data.critRecord );
+                    this.domain.currentGridResults.push( data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
-                this.setRecord( data.data.critRecord, this.Scope );
+                this.setRecord( data.critRecord, this.Scope );
             }
         } );
     }
