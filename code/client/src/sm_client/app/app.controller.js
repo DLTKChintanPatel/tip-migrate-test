@@ -17,18 +17,19 @@ class AppController extends ComponentController {
         this.dataService = dataService;
         //alert(dataService.returnLanguage());
         this.domain = domain;
+        this.$scope = $scope;
         this.newBU;
         this.frcPasswordChange = false;
         this.setURL = function ( path ) {
             console.log( "set_url=", path );
             this.$state.go( path ); //'app.woList'
         };
-
+        var self = this;
         this.megaMenuItem = {};
         this.recursiveSelectionEnabled = false;
         this.selectedRowKeys = [];
-        this.$watch( "recursiveSelectionEnabled", function ( value ) {
-            this.selectedRowKeys = [];
+        this.$scope.$watch( "recursiveSelectionEnabled", function ( value ) {
+            self.selectedRowKeys = [];
         } );
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
@@ -37,7 +38,6 @@ class AppController extends ComponentController {
         this.isMegaMenu = true;
 
         this.tipQaVersion = "";
-        this.$scope = $scope;
         this.userService = userService;
         this.loginId;
         this.password;
@@ -130,7 +130,6 @@ class AppController extends ComponentController {
         //     }
         // }
         // this.isSFS = false;
-        var self = this;
         // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
         Layout.init();
         this.dropdownSettings = {
