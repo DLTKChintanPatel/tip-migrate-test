@@ -559,8 +559,8 @@
                 <div id="recordTraceability" class="tabcontent" style="display: none;">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="pull-right" style='display:inline-block; margin-left:10px'>
-                            <button class="btn" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
-                            <button class="btn btn-primary" title="{{vm.vari[0].SHOW_ALL_OPERATIONS}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_ALL_OPERATIONS}}</button>
+                            <button class="btn btn-primary" title="{{vm.vari[0].SHOW_CURRENT_OPERATION}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_CURRENT_OPERATION}}</button>
+                            <button class="btn btn-primary" title="{{vm.vari[0].SHOW_ALL_OPERATIONS}}" ng-click="vm.toggleShowCurrentOperation()" ng-if="!vm.showCurrentOperationSelected">{{vm.vari[0].SHOW_ALL_OPERATIONS}}</button>
                             <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.clickApplyChanges()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.getTcLowerLevelListForMassDataEntry()" ng-disabled="vm.sfeViewOnly"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>

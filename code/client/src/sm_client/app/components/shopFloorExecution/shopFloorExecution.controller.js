@@ -3179,7 +3179,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     getLowerLevelGridConfig ( userCanEdit, isSerialized ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns( userCanEdit, isSerialized );
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns( this.vari[0], userCanEdit, isSerialized );
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
