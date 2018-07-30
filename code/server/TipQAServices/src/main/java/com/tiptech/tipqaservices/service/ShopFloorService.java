@@ -85,6 +85,7 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
@@ -489,24 +490,29 @@ public class ShopFloorService {
         isSuccessClock = sfeClockDAO.saveSfeClockRecord(request.getSfeClock());
         if(request.getSfeClock().getTransactType().equals("I") && request.getgWorkOrderStep().getOperationStatus().equals("W")){
             if(isSuccessClock){
-                request.getgWorkOrderStep().setOperationStatus("S");
-                isSuccessWoSteps = workOrderDAO.startOperationStep(request.getgWorkOrderStep());
+                isSuccessWoSteps = this.startWorkOrderOperation(request.getgWorkOrderStep());
             }
             if ( !isSuccessClock && !isSuccessWoSteps ) {
                 response.setMessage( "SAVE_FAILED" );
-            } else {
-                startWorkOrderOperation(request.getgWorkOrderStep().getWorkOrder(), request.getgWorkOrderStep().getBusinessUnit() );
             }
         }
         return response;
     }
     
-    private boolean startWorkOrderOperation(String workOrder, String businessUnit) {
+    public boolean startWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
         boolean success = false;
-        GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(workOrder, businessUnit);
-        if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
-            record.setWorkOrderStatus( "WIP" );
-            success = woStatusDAO.updateWorkOrderStatusRecord( record );
+        if(request.getOperationStatus().equals("W")) {
+            request.setOperationStatus("S");
+            boolean isSuccessWoSteps = workOrderDAO.startOperationStep(request);
+            if( isSuccessWoSteps ) {
+                GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(request.getWorkOrder(), request.getBusinessUnit());
+                if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
+                    record.setWorkOrderStatus( "WIP" );
+                    success = woStatusDAO.updateWorkOrderStatusRecord( record );
+                }
+            }
+        } else {
+            success = true;
         }
         return success;
     }

@@ -1,3 +1,4 @@
+// LINT_TAG D39A80C61A34DAAD8E54D5D2D2D9F4E1FB8876D4497775DDC8BFE410D3CCA146
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,7 +156,7 @@ public class ApprovalGroupService {
      * @return
      */
     public Set<String> getLoginIdsForNotification ( EnumTypes.MODULE_NAME moduleName, EnumTypes.EMAIL_TYPE emailType, List<String> buList, String approvalGrpOrLoginId ) {
-        Set<String> emailAddressesToNotify = new HashSet<String>();
+        Set<String> emailAddressesToNotify = new HashSet<>();
 
         if ( moduleName != null && emailType != null && buList != null && approvalGrpOrLoginId != null ) {
 
