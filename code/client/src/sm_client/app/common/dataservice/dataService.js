@@ -2886,6 +2886,10 @@ class DataService {
         return this.doPut( 'traceableConfiguration/validateLowerLevelRowInputs ', qryParms );
     }
 
+    startWorkOrderOperation ( qryParms ) {
+        return this.doPut( 'sf/startWorkOrderOperation ', qryParms );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
