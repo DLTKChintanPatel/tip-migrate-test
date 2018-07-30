@@ -74,8 +74,8 @@ def getChangedFiles():
         match = changeRegex.match(line)
         if match != None:
             paths.append(os.path.normpath(match.group(1)))
-    exitCode = process.wait();
-    sys.stderr.write(process.stderr.read());
+    exitCode = process.wait()
+    sys.stderr.write(process.stderr.read())
     if exitCode != 0:
         sys.stderr.write('git status failed!\n')
     return paths
