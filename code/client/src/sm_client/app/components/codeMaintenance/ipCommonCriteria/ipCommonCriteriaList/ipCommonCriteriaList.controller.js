@@ -6,15 +6,13 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteriaList', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'ipCommonCriteriaList', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
 
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.ipcommoncriteriadomain = ipcommoncriteriadomain;
-        this.ipdomain = ipinspectdomain;
-        this.sfedomain = shopfloorexecutiondomain;
         this.dataService = dataService;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();

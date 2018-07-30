@@ -1,3 +1,4 @@
+// LINT_TAG 68C010BDB11528BF082EDC529FF8EF25FF2CEBBA18EC38E3A854C2399D1D2D81
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -10,6 +11,7 @@ import './codeMaintenance/codeMaintenance';
 import './codeMaintenance/operationCode/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
+import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
 import './auditAdministration/auditAdministration';
 import './correctiveAction/correctiveAction';
 import './nonconformance/nonconformance';
@@ -58,6 +60,7 @@ export default angular.module( 'app.components', [
     'app.fai',
     'app.documentviewer',
     'app.specificcriteria',
+    'app.ipcommoncriteria',
     'app.masterdata',
     'app.traceableconfiguration',
     // 'app.deviceapproval',

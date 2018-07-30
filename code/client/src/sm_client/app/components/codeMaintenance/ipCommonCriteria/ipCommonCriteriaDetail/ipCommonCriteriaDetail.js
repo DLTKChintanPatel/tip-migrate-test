@@ -20,7 +20,7 @@ let IpCommonCriteriaDetail = angular.module( 'ipcommoncriteriadetail', [
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
-            .state( 'app.ipinspect.ipcommoncriteria.ipcommoncriteriadetail', {
+            .state( 'app.ipcommoncriteria.ipcommoncriteriadetail', {
                 "url":      '/ipcommoncriteriadetail',
                 "template": '<ipcommoncriteriadetail></ipcommoncriteriadetail>'
             } );
