@@ -3,13 +3,20 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityCodeToCommonCriteriaResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpCommodityToCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SingleCommonCriteriaLookupDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupRequestDTO;
 import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
 import com.tiptech.tipqaservices.util.CalculationHelper;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -24,6 +31,9 @@ public class CriteriaService {
     
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private OperationCodeService operationCodeService;
 
     public CommonCriteriaLookupResponseDTO lookupCommonCriteria(CommonCriteriaLookupRequestDTO request) throws Exception{
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -41,6 +51,78 @@ public class CriteriaService {
         SingleCommonCriteriaLookupDTO singleCriteria = criteriaDAO.lookupSingleCommonCriteria(businessUnit, critCode, request.getCritRev());
         BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(singleCriteria.getPlanCode(), singleCriteria.getPercentQty(), request.getLotQty());
         SingleCommonCriteriaLookupResponseDTO response = new SingleCommonCriteriaLookupResponseDTO(singleCriteria, sampleSize);
+        return response;
+    }
+    
+    public IpCommodityCodeToCommonCriteriaResponseListDTO getIpCommodityToCommonCritList(IpCommodityToCommonCritRequestDTO request) throws Exception{
+        List<String> businessUnits = null;
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        IpCommodityCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getIpCommodityToCommonCriteriaList(request.getCommRefNum(), businessUnits);
+        return response;
+    }
+    
+    public IpCommodityToCommonCritResponseDTO getIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request){
+        List<String> businessUnits = new ArrayList<String>();
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        IpCommodityToCommonCritResponseDTO response = criteriaDAO.getIpCommodityToCommonCriteria(request.getCommRefNum(), request.getCritCode(), businessUnits);
+        return response;
+    }
+        
+    public BaseDTO createOrUpdateIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        if(request.isIsNew()){
+            boolean isCritValid = isNewCritRelationValid(request.getCommRefNum(),request.getCritCode(), businessUnitList, response);
+            if(!isCritValid){
+                return response;
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
+            if(!opCodeExists){
+                response.setMessage("INVALID_OPERATION");
+                return response;
+            }
+        }
+        criteriaDAO.createOrUpdateIpCommodityToCommonCriteria(request, businessUnitList);
+        
+        return response;
+    }
+    
+    private boolean isNewCritRelationValid(String commRefNum, String critCode, List<String> businessUnitList, BaseDTO response){
+        boolean critExists = criteriaDAO.commonCriteriaExists(critCode, businessUnitList);
+        if(!critExists){
+            response.setMessage("INVALID_CRITERIA");
+            return false;
+        }
+        boolean pgToCritExists = (criteriaDAO.getIpCommodityToCommonCriteria(commRefNum, critCode, businessUnitList) != null);
+        if(pgToCritExists){
+            response.setMessage("RELATION_EXIST");
+            return false;
+        }
+        return true;
+    }
+    
+    public BaseDTO createOrUpdateMultipleIpCommToCommonCriteria(IpCommodityToCommonCritListRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList;
+        for(IpCommodityToCommonCritRequestDTO ipCommToCrit : request.getIpCommToCritList()){
+            businessUnitList = businessUnitService.getBusinessUnitList(ipCommToCrit.getBusinessUnit());
+            boolean isCritValid = isNewCritRelationValid(ipCommToCrit.getCommRefNum(),ipCommToCrit.getCritCode(), businessUnitList, response);
+            if(!isCritValid){
+                return response;
+            }
+            else{
+                criteriaDAO.createOrUpdateIpCommodityToCommonCriteria(ipCommToCrit, businessUnitList);
+            }
+            
+        }
+        return response;
+    }
+    
+    public BaseDTO deleteIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        criteriaDAO.deleteIpCommodityToCommonCriteria(request);
         return response;
     }
 }

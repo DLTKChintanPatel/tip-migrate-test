@@ -1686,7 +1686,7 @@ public class ValidationService {
                 ResultAndMessage lotCodeResultAndMessage = validateLotCode(lotCode, partNumber, lotCodeValidationType, businessUnit);
                 isLotCodeValid = lotCodeResultAndMessage.isIsSuccessful();
                 if(!isLotCodeValid){
-                    if(lotCodeResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")){
+                    if(lotCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
                         setValueinInvalidAndNotFoundFieldHashMaps("LOT_CODE", invalidFieldResultMap, requestDTO.getId());
                     }
                     else{
@@ -1699,7 +1699,7 @@ public class ValidationService {
                 ResultAndMessage heatCodeResultAndMessage = validateHeatCode(heatCode, partNumber, heatCodeValidationType, businessUnit);
                 isHeatCodeValid = heatCodeResultAndMessage.isIsSuccessful();
                 if(!isHeatCodeValid){
-                    if(heatCodeResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")){
+                    if(heatCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
                         setValueinInvalidAndNotFoundFieldHashMaps("HEAT_CODE", invalidFieldResultMap, requestDTO.getId());
                     }
                     else{
@@ -1712,7 +1712,7 @@ public class ValidationService {
                 ResultAndMessage traceCodeResultAndMessage = validateTraceCode(traceCode, partNumber, traceCodeValidationType, businessUnit);
                 isTraceCodeValid = traceCodeResultAndMessage.isIsSuccessful();
                 if(!isTraceCodeValid){
-                    if(traceCodeResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")){
+                    if(traceCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
                         setValueinInvalidAndNotFoundFieldHashMaps("TRACE_CODE", invalidFieldResultMap, requestDTO.getId());
                     }
                     else{
@@ -1725,7 +1725,7 @@ public class ValidationService {
                 ResultAndMessage dateCodeResultAndMessage = validateDateCode(dateCode, partNumber, dateCodeValidationType, businessUnit);
                 isDateCodeValid = dateCodeResultAndMessage.isIsSuccessful();
                 if(!isDateCodeValid){
-                    if(dateCodeResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")){
+                    if(dateCodeResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
                         setValueinInvalidAndNotFoundFieldHashMaps("DATE_CODE", invalidFieldResultMap, requestDTO.getId());
                     }
                     else{
@@ -1738,7 +1738,7 @@ public class ValidationService {
                 ResultAndMessage receiverResultAndMessage = validateReceiver(receiverNumber, businessUnit, receiverNumberValidationType);
                 isReceiverNumberValid = receiverResultAndMessage.isIsSuccessful();
                 if(!isReceiverNumberValid){
-                    if(receiverResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")){
+                    if(receiverResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
                         setValueinInvalidAndNotFoundFieldHashMaps("REC_NUM", invalidFieldResultMap, requestDTO.getId());
                     }
                     else{
@@ -1751,7 +1751,7 @@ public class ValidationService {
                 ResultAndMessage woResultAndMessage = validateWorkOrder(workOrder, businessUnit, workOrderValidationType);
                 isWorkOrderValid = woResultAndMessage.isIsSuccessful();
                 if(!isWorkOrderValid){
-                    if(woResultAndMessage.getMessage().equals("ENTER_VALID_VARIABLE")){
+                    if(woResultAndMessage.getMessage().equals("NOT_VALID_VALUE")){
                         setValueinInvalidAndNotFoundFieldHashMaps("WO", invalidFieldResultMap, requestDTO.getId());
                     }
                     else{

@@ -1,3 +1,4 @@
+// LINT_TAG 689191334959308C13CDFAF4EC04906F8A346423084403674C1ED01CDDE87D73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +43,6 @@ import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.dao.SupplierProcessCapabilityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.ZNextIdDAO;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
@@ -279,9 +279,6 @@ public class SupplierMasterService {
     private UserInfo userInfo;
 
     @Autowired
-    private UserDAO userDAO;
-
-    @Autowired
     private UtilService utilService;
 
     @Autowired
@@ -405,7 +402,7 @@ public class SupplierMasterService {
             canSave = true;
         }
 
-        if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && StringHelper.isNullorEmpty( response.getMessage() ) ) {
+        if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
             BeanUtils.copyProperties( request, smRecord );
             //this.initializeOrUpdateSM(request, smRecord);
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
@@ -466,7 +463,7 @@ public class SupplierMasterService {
         siteCreateReq.setIacEanUcc9( "F" );
         siteCreateReq.setCodeUsedForUid( "F" );
         SiteDetailsCreateOrUpdateResponseDTO result = this.createOrUpdateSiteDetails( siteCreateReq );
-        if ( !StringHelper.isNullorEmpty( result.getMessage() ) ) {
+        if ( !isNullorEmpty( result.getMessage() ) ) {
             response.setMessage( result.getMessage() );
         } else {
             response.setDefualtSiteCreated( true );
@@ -490,13 +487,13 @@ public class SupplierMasterService {
         return temp;
     }
 
-    private void initializeOrUpdateSM ( SmCreateOrUpdateRequestDTO req, GVendor smRecord ) {
-
-        if ( "T".equalsIgnoreCase( req.getIsSmCreating() ) ) {
-            smRecord.setBusinessUnit( req.getBusinessUnit() );
-            smRecord.setSupplierMtsn( new Long( 0 ) );
-        }
-    }
+//    private void initializeOrUpdateSM ( SmCreateOrUpdateRequestDTO req, GVendor smRecord ) {
+//
+//        if ( "T".equalsIgnoreCase( req.getIsSmCreating() ) ) {
+//            smRecord.setBusinessUnit( req.getBusinessUnit() );
+//            smRecord.setSupplierMtsn( new Long( 0 ) );
+//        }
+//    }
 
     private void updateSmMemoText ( SmCreateOrUpdateRequestDTO smRecord ) {
         if ( smRecord.getIsCommentsRevised().equalsIgnoreCase( "T" ) ) {
@@ -512,26 +509,26 @@ public class SupplierMasterService {
         }
     }
 
-    private void mapRequestToGVendor ( SmCreateOrUpdateRequestDTO req, GVendor smRecord ) {
-        smRecord.setVNumber( req.getVNumber() );
-        smRecord.setVName( req.getVName() );
-        smRecord.setVStatus( req.getVStatus() );
-        smRecord.setParentVNumber( req.getParentVNumber() );
-        smRecord.setVLastRec( req.getVLastRec() );
-        smRecord.setVType( req.getVType() );
-        smRecord.setPoYrToDateAmt( req.getPoYrToDateAmt() );
-        smRecord.setPrevsYrPoTotalAmt( req.getPrevsYrPoTotalAmt() );
-        smRecord.setAppliesToFracas( req.getAppliesToFracas() );
-        smRecord.setToolMfgOnly( req.getToolMfgOnly() );
-        smRecord.setBusinessUnit( req.getBusinessUnit() );
-        smRecord.setSrCategory( req.getSrCategory() );
-        smRecord.setSubtierType( req.getSubtierType() );
-        smRecord.setDateLastLogin( req.getDateLastLogin() );
-        smRecord.setPymntYrToDateAmt( req.getPymntYrToDateAmt() );
-        smRecord.setSupplierMtsn( req.getSupplierMtsn() );
-        smRecord.setSupplierStatus( req.getVStatus() );
-        smRecord.setAttachmentGrp( req.getAttachmentGrp() );
-    }
+//    private void mapRequestToGVendor ( SmCreateOrUpdateRequestDTO req, GVendor smRecord ) {
+//        smRecord.setVNumber( req.getVNumber() );
+//        smRecord.setVName( req.getVName() );
+//        smRecord.setVStatus( req.getVStatus() );
+//        smRecord.setParentVNumber( req.getParentVNumber() );
+//        smRecord.setVLastRec( req.getVLastRec() );
+//        smRecord.setVType( req.getVType() );
+//        smRecord.setPoYrToDateAmt( req.getPoYrToDateAmt() );
+//        smRecord.setPrevsYrPoTotalAmt( req.getPrevsYrPoTotalAmt() );
+//        smRecord.setAppliesToFracas( req.getAppliesToFracas() );
+//        smRecord.setToolMfgOnly( req.getToolMfgOnly() );
+//        smRecord.setBusinessUnit( req.getBusinessUnit() );
+//        smRecord.setSrCategory( req.getSrCategory() );
+//        smRecord.setSubtierType( req.getSubtierType() );
+//        smRecord.setDateLastLogin( req.getDateLastLogin() );
+//        smRecord.setPymntYrToDateAmt( req.getPymntYrToDateAmt() );
+//        smRecord.setSupplierMtsn( req.getSupplierMtsn() );
+//        smRecord.setSupplierStatus( req.getVStatus() );
+//        smRecord.setAttachmentGrp( req.getAttachmentGrp() );
+//    }
 
     public SubtierSupplierResponseDTO getSupplierSubtiers ( SupplierListRequestDTO req ) {
 
@@ -639,7 +636,7 @@ public class SupplierMasterService {
             canSave = true;
         }
 
-        if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && StringHelper.isNullorEmpty( response.getMessage() ) ) {
+        if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && isNullorEmpty( response.getMessage() ) ) {
             String[] excludedProperties = { "GVendorSitesPk" };
             BeanUtils.copyProperties( request, smRecord, excludedProperties );
             if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
@@ -674,15 +671,14 @@ public class SupplierMasterService {
     }
 
     private void updateUseForReportsFlag ( SiteDetailsCreateOrUpdateRequestDTO request, GVendorSites smRecord ) throws Exception {
-        if ( smRecord != null && "T".equalsIgnoreCase( request.getIsReportsUpdating() ) ) {//if the reports flag is being set to "T"               
-            if ( "T".equalsIgnoreCase( request.getUseForReports() ) ) {
-                //if there are multiple sites and the current one has the reports flag "T".
-                List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList( request.getVNumber(), request.getBusinessUnit(), "A", null );
-                for ( GVendorSites site : list ) {//set all site (useForReports) to F because there can be only one king (T)
-                    if ( "T".equalsIgnoreCase( site.getUseForReports() ) && !request.getSiteCode().equals( site.getSiteCode() ) ) {
-                        site.setUseForReports( "F" );
-                        gVendorSitesDAO.updateSmRecord( site );
-                    }
+        if ( smRecord != null && "T".equalsIgnoreCase( request.getIsReportsUpdating() ) && //if the reports flag is being set to "T"               
+                "T".equalsIgnoreCase( request.getUseForReports() ) ) {
+            //if there are multiple sites and the current one has the reports flag "T".
+            List<GVendorSites> list = gVendorSitesDAO.getVendorSiteList( request.getVNumber(), request.getBusinessUnit(), "A", null );
+            for ( GVendorSites site : list ) {//set all site (useForReports) to F because there can be only one king (T)
+                if ( "T".equalsIgnoreCase( site.getUseForReports() ) && !request.getSiteCode().equals( site.getSiteCode() ) ) {
+                    site.setUseForReports( "F" );
+                    gVendorSitesDAO.updateSmRecord( site );
                 }
             }
         }
@@ -853,8 +849,8 @@ public class SupplierMasterService {
 
     private void updateSrPCode ( SrPCodes srPCodes, ProcessCapabilityUpdateRequestDTO request ) throws SQLException {
         srPCodes.setAddDate( dateUtils.getCurrentDBDate() );
-        srPCodes.setRStatus( StringHelper.isNullorEmpty( srPCodes.getRStatus() ) ? "A" : srPCodes.getRStatus() );
-        srPCodes.setBusinessUnit( StringHelper.isNullorEmpty( srPCodes.getBusinessUnit() ) ? request.getBusinessUnit() : srPCodes.getBusinessUnit() );
+        srPCodes.setRStatus( isNullorEmpty( srPCodes.getRStatus() ) ? "A" : srPCodes.getRStatus() );
+        srPCodes.setBusinessUnit( isNullorEmpty( srPCodes.getBusinessUnit() ) ? request.getBusinessUnit() : srPCodes.getBusinessUnit() );
         srPCodes.setLoginId( request.getLoginId() );
     }
 
@@ -900,7 +896,7 @@ public class SupplierMasterService {
             canSave = true;
         }
 
-        if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && StringHelper.isNullorEmpty( response.getMessage() ) ) {
+        if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && isNullorEmpty( response.getMessage() ) ) {
             String[] excludedProperties = { "GVendorReportSetupPk" };
             BeanUtils.copyProperties( request, smRecord, excludedProperties );
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
@@ -1033,14 +1029,14 @@ public class SupplierMasterService {
 
         //Create outbound record
         if ( success ) {
-            this.updateGHostVendorStatus( supplierStatus, supplierStatusDto, req, vendor, businessUnits );
+            this.updateGHostVendorStatus( supplierStatus, supplierStatusDto, req, vendor );
         }
 
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
         return response;
     }
 
-    private void updateGHostVendorStatus ( SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor, List<String> businessUnits ) throws SQLException {
+    private void updateGHostVendorStatus ( SrStatChange supplierStatus, SupplierStatusDTO supplierStatusDto, SupplierStatusUpdateRequestDTO req, GVendor gVendor ) throws SQLException {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
         BeanUtils.copyProperties( supplierStatus, gHostVendorStatus );
         gHostVendorStatus.setVStatus( supplierStatus.getNewStatus() );
@@ -1174,8 +1170,6 @@ public class SupplierMasterService {
     }
 
     public EffectiveDateFlagsResponseDTO getEffectiveDateFlags ( VendorSurveyRequestDTO req ) {
-
-        EffectiveDateFlagsResponseDTO response = new EffectiveDateFlagsResponseDTO();
         return supplierMasterDAO.getEffectiveDateFlags( req.getBusinessUnit(), req.getSupplierNumber() );
     }
 
@@ -1198,19 +1192,14 @@ public class SupplierMasterService {
         SrCommodityStatusMassUpdateResponseDTO response = new SrCommodityStatusMassUpdateResponseDTO();
 
         List<SrCommodityStatusSaveRequestDTO> commodityRecords = req.getCommodityRecords();
-        List<SrCommodityStatusSaveResponseDTO> responseRecords = new ArrayList<SrCommodityStatusSaveResponseDTO>();
-
+        
         SrCommodityStatus partStatus = null;
-        SrCommodityStatusSaveResponseDTO partStatusResponse = null;
         for ( SrCommodityStatusSaveRequestDTO record : commodityRecords ) {
-            boolean isNew;
             partStatus = srCommodityStatusDAO.getCommodityStatus( record.getCommRefNum(), record.getSupplierNumber(), record.getSiteCode(), record.getBusinessUnit() );
             if ( partStatus == null ) {
                 record.setSrCommodityStatusPk( 0L );
-                isNew = true;
             } else {
                 record.setSrCommodityStatusPk( partStatus.getSrCommodityStatusPk() );
-                isNew = false;
             }
             SrCommodityStatus commodityStatus = new SrCommodityStatus();
             BeanUtils.copyProperties( record, commodityStatus, "" );
@@ -1218,7 +1207,7 @@ public class SupplierMasterService {
             boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus );
 
             if ( success ) {
-                success = srCommodityStatusDAO.updateGHostVendorCommodityStatus( record.getBusinessUnit(), record.getSupplierNumber(), record.getSupplierStatus(), record.getSiteCode(), record.getCommRefNum() );
+                srCommodityStatusDAO.updateGHostVendorCommodityStatus( record.getBusinessUnit(), record.getSupplierNumber(), record.getSupplierStatus(), record.getSiteCode(), record.getCommRefNum() );
             }
 
             //responseRecords.add(partStatusResponse);
@@ -1442,6 +1431,11 @@ public class SupplierMasterService {
             }
             if ( "P".equals( dmType.getAutoLinkDoc() ) ) {
                 FindFormPoListRequestDTO poreq = new FindFormPoListRequestDTO();
+                if ( StringUtils.isEmpty( req.getPoNumber() ) || req.getPoLine() == null
+                        || req.getReleaseNum() == null ) {
+                    response.setMessage( "PO_SET_VALID_REQUIRED" );
+                    return response;
+                }
                 poreq.setPoNumber( req.getPoNumber() );
                 poreq.setPoLineNumber( req.getPoLine() );
                 poreq.setReleaseNumber( req.getReleaseNum() );
@@ -1467,7 +1461,7 @@ public class SupplierMasterService {
 
         repository.setDocument( blob );
 
-        Boolean success = dmRepositoryDAO.saveDmRepository( repository );
+        dmRepositoryDAO.saveDmRepository( repository );
 
         DmDocument document = new DmDocument();
         document.setDefaults();
@@ -1555,7 +1549,7 @@ public class SupplierMasterService {
                         if ( !"T".equals( item.getNotification() ) ) {
                             continue;
                         }
-                        Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.WARN_USER, buList, item.getApprovalGroup() );
+                        Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.ASSIGN, buList, item.getApprovalGroup() );
                         notifySet.addAll( tlog );
                     }
                     break;
@@ -1618,6 +1612,9 @@ public class SupplierMasterService {
                         revDate = tnow;
                         break;
                 }
+                if ( revDate.before( now ) ) {
+                    revDate = now;
+                }
                 document.setDocReviewDate( revDate );
             }
 
@@ -1627,15 +1624,13 @@ public class SupplierMasterService {
             switch ( document.getDmStatus() ) {
                 case "REL":
                     ires = dmType.getEscNotifyRel();
-                    baseDate = revDate;
+                    baseDate = revDate != null ? revDate : tnow;
                     break;
                 case "WA":
                     ires = dmType.getEscNotifyWa();
-                    baseDate = tnow;
                     break;
                 case "WE":
                     ires = dmType.getEscNotifyWe();
-                    baseDate = tnow;
                     break;
                 default:
                     break;
@@ -1643,16 +1638,19 @@ public class SupplierMasterService {
             int notify = ires != null ? ires : 0;
 
             Date warnDate = dateUtils.addDay( baseDate, notify );
+            if ( warnDate.before( now ) ) {
+                warnDate = now;
+            }
             document.setNextEscDate( warnDate );
 
         }
 
-        success = dmDocumentDAO.saveDmDocument( document );
+        dmDocumentDAO.saveDmDocument( document );
 
         if ( apprList != null && apprList.size() > 0 ) {
             for ( DmAppr appr : apprList ) {
                 appr.setDmsn( document.getDmsn() );
-                success = dmDocumentDAO.saveDmAppr( appr );
+                dmDocumentDAO.saveDmAppr( appr );
             }
         }
 
@@ -1676,7 +1674,7 @@ public class SupplierMasterService {
         gDmVendorRel.setWhoModified( req.getOwner() );
         gDmVendorRel.setDateModified( new Date() );
 
-        success = gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
+        gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
 
         // aging
         DmAging aging = new DmAging();
@@ -1709,15 +1707,13 @@ public class SupplierMasterService {
             dmReleased.setNcsn( 0L );
             dmReleased.setDocumentStoredAs( repository.getDocumentStoredAs() );
 
-            success = dmReleasedDAO.saveDmReleased( dmReleased );
+            dmReleasedDAO.saveDmReleased( dmReleased );
         }
 
         return response;
     }
 
     public DMRepositoryResultDTO addGDmVendorRel ( DmDocumentSaveRequestDTO req ) throws Exception {
-
-        Boolean success = false;
 
         GDmVendorRel gDmVendorRel = new GDmVendorRel();
         gDmVendorRel.setDmsn( req.getDmsn() );
@@ -1728,7 +1724,7 @@ public class SupplierMasterService {
         gDmVendorRel.setWhoModified( req.getOwner() );
         gDmVendorRel.setDateModified( req.getDateModified() );
 
-        success = gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
+        gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
 
         return new DMRepositoryResultDTO();
     }

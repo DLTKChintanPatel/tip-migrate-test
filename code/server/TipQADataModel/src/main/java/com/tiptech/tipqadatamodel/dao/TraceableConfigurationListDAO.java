@@ -1,4 +1,4 @@
-// LINT_TAG A2938382DAAF2767F522A7F2518792A0D87D05CAC5A04328114E897F21288C13
+// LINT_TAG 4425A5A00C88E8A05F39AD1F1A0B639F2583857854B559A2AB8C70B415EF8EF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -279,6 +279,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             String workOrder,
             String ulReceiverNumber,
             String ulTraceCode,
+            String ulOperation,
             List<String> businessUnitList) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
         sql.append(this.getSnUpperLevelQuery());
@@ -305,6 +306,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         if(ulTraceCode != null) {
             sql.append(" AND SN_UPPER_LEVEL.UL_TRACE_CODE LIKE :ulTraceCode ");
+        }
+        if(ulOperation != null) {
+            sql.append(" AND SN_UPPER_LEVEL.UL_OPERATION LIKE :ulOperation ");
         }
         sql.append(" AND SN_UPPER_LEVEL.R_STATUS = 'A' ");
         Session session = sessionFactory.getCurrentSession();
@@ -333,6 +337,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         }
         if(ulTraceCode != null) {
             query.setParameter("ulTraceCode", ulTraceCode);
+        }
+        if(ulOperation != null) {
+            query.setParameter("ulOperation", ulOperation);
         }
         List<Object[]> queryResponse = query.list();
         List<SnUpperLevelDTO> response = new ArrayList();

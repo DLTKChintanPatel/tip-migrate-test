@@ -1,3 +1,4 @@
+// LINT_TAG D68C4465F3ADDB8D8C70097A880DB04658B97FD55CF71006D3AC702F915CA24F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,7 +94,6 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
-import com.tiptech.tipqaservices.service.SupplierCategoryService;
 import com.tiptech.tipqaservices.service.SupplierMasterService;
 import com.tiptech.tipqaservices.service.SupplierPartCertificationsService;
 import com.tiptech.tipqaservices.service.ValidationService;
@@ -134,9 +134,6 @@ public class SupplierMasterController {
 
     @Autowired
     private ValidationService validationService;
-
-    @Autowired
-    private SupplierCategoryService supplierCategoryService;
 
     public SupplierMasterController() {
     }
