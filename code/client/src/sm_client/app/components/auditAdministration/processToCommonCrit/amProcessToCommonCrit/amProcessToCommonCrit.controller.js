@@ -49,7 +49,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
                 activatedCriterias: !this.queryInactiveCriterias,
                 getAllRecords: false
             }
-            this.amProcessToCommonCritService.getProcessToCommonCriteriaList(params).then(data =>{
+            this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
                     angular.element('#warningMessage').modal('show');
@@ -244,7 +244,7 @@ class AmProcessToCommonCritController extends AuditAdministrationController {
                 activatedCriterias: false,
                 getAllRecords: true
             }
-            this.amProcessToCommonCritService.getProcessToCommonCriteriaList(params).then(data =>{
+            this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params).then(data =>{
                 if(data.message){
                     this.warningMessage = data.message
                     angular.element('#warningMessage').modal('show');

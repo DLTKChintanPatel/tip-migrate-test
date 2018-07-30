@@ -171,11 +171,11 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
             "loginId":       this.userData.businessUnit
         };
-        this.dataService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
+        this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                if ( data.data.message == "No Operation Exists" ) {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                if ( data.message == "No Operation Exists" ) {
                     //this.warningMessage = data.message; //update for vari[0] message;                    
                 }
                 row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
@@ -188,7 +188,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     "businessUnit": this.userData.businessUnit
                 };
                 defer.resolve();
-                this.dataService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
+                this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
                     $log.info( 'getting full row data:', data2 );
                     let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
                         return item.criteriaCode == data2.data.criteriaCode;
@@ -218,15 +218,15 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "loginId":       this.userData.loginId,
             "isNew":         true
         };
-        this.dataService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
+        this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
             $log.info( 'inserting row: ', data );
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
-                if ( data.data.messsage == "Part Group Relation Exists" ) {
+            if ( data.message ) {
+                this.warningMessage = data.message;
+                if ( data.messsage == "Part Group Relation Exists" ) {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                } else if ( data.data.message == "No Active Part Group Exists" ) {
+                } else if ( data.message == "No Active Part Group Exists" ) {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                } else if ( data.data.message == "No Operation Exists" ) {
+                } else if ( data.message == "No Operation Exists" ) {
                     //this.warningMessage = data.message; //update for vari[0] message;
                 }
                 defer.reject( this.warningMessage );
@@ -239,20 +239,20 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     "businessUnit":  this.userData.businessUnit
                 };
                 defer.resolve();
-                this.dataService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
+                this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
                     $log.info( 'getting full row data' );
                     let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
-                        return item.criteriaCode == data2.data.criteriaCode;
+                        return item.criteriaCode == data2.criteriaCode;
                     } );
 
-                    element.criteriaCode = data2.data.criteriaCode;
-                    element.description = data2.data.description;
-                    element.critCodeOrder = data2.data.critCodeOrder;
-                    element.operationCode = data2.data.operationCode;
-                    element.revisedBy = data2.data.revisedBy;
-                    element.dateRevised = data2.data.dateRevised;
-                    element.originatingBusinessUnit = data2.data.originatingBusinessUnit;
-                    element.businessUnit = data2.data.businessUnit;
+                    element.criteriaCode = data2.criteriaCode;
+                    element.description = data2.description;
+                    element.critCodeOrder = data2.critCodeOrder;
+                    element.operationCode = data2.operationCode;
+                    element.revisedBy = data2.revisedBy;
+                    element.dateRevised = data2.dateRevised;
+                    element.originatingBusinessUnit = data2.originatingBusinessUnit;
+                    element.businessUnit = data2.businessUnit;
 
                     getGridInstance( this.partGroupToCommonCriteriaGridContainer ).refresh();
                 } );
@@ -267,9 +267,9 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "businessUnit": row.businessUnit,
             "loginId":      this.userData.loginId
         };
-        this.dataService.deletePartGroupToCommonCriteria( params ).then( data =>{
-            if ( data.data.message ) {
-                this.warningMessage = data.data.message;
+        this.partGroupToCommonCriteriaService.deletePartGroupToCommonCriteria( params ).then( data =>{
+            if ( data.message ) {
+                this.warningMessage = data.message;
                 defer.reject( this.warningMessage );
                 e.cancel();
             } else {
@@ -317,7 +317,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 params.pgToCritList.push( opToCrit );
             }
         }
-        this.dataService.saveMultiplePartGroupToCommonCriteria( params ).then( data2 =>{
+        this.partGroupToCommonCriteriaService.saveMultiplePartGroupToCommonCriteria( params ).then( data2 =>{
             if ( data2.message ) {
                 this.warningMessage = data2.message;
             } else {

@@ -104,6 +104,8 @@ class Enums {
         this.SFE_OPERATION_MIN_GENERIC_NAME = 'sfeOperationMinimizedView';
         this.SFE_INTCUSTDATA_GENERIC_NAME = 'sfeinternalcustdatalist';
         this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
+        this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
+        this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
 
         // MRU
         this.MRUWORKORDER = "workorder";
@@ -205,6 +207,25 @@ class Enums {
         this.OPERATION_TO_COMMON_LIST_GENERIC_NAME = "operationToCommonList";
         this.OPERATION_TO_COMMON_CRITERIA_GRID_CONTAINER = "operationToCommonCriteriaGridContainer";
         this.OPERATION_TO_COMMON_CRITERIA_GENERIC_NAME = "operationToCommonCriteria";
+
+        //Part Group To Common Relation
+        this.PART_GROUP_TO_COMMON_LIST_GRID_CONTAINER = "partGroupToCommonListGridContainer";
+        this.PART_GROUP_TO_COMMON_LIST_GENERIC_NAME = "partGroupToCommonList";
+        this.PART_GROUP_TO_COMMON_CRITERIA_GRID_CONTAINER = "partGroupToCommonCriteriaGridContainer";
+        this.PART_GROUP_TO_COMMON_CRITERIA_GENERIC_NAME = "partGroupToCommonCriteria";
+
+        //Commodity to Common Relation
+        this.IP_COMMODITY_LIST_GRID_CONTAINER = "ipCommodityListGridContainer";
+        this.IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName"
+        this.IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer";
+        this.IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "ipCommodityToCommonCriteriaGenericName";
+
+        //Process to Common Relation
+        this.PROCESS_TO_COMMON_LIST_GRID_CONTAINER = "processToCommonListGridContainer";
+        this.PROCESS_TO_COMMON_LIST_GENERIC_NAME = "processToCommonList";
+        this.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER = "processToCommonCriteriaGridContainer";
+        this.PROCESS_TO_COMMON_CRITERIA_GENERIC_NAME = "processToCommonCriteria";
+
         // nonconformance
         this.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER = "ncActionHistoryGridContainer";
         this.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME = "ncActionHistoryGenericName";

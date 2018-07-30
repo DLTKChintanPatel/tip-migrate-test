@@ -65,6 +65,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             });
         }
         else{
+            this.domain.createNewDisable = true;
+            this.domain.deleteDisable = true;
             this.loadListData()
         }
 

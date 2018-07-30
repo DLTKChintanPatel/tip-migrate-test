@@ -1,8 +1,9 @@
-// LINT_TAG 5CE0B8C73AA6648EB4B760B459C5AF09AC56B5CC5FF0F4D5696FE1D4B71956C6
+// LINT_TAG 1274D39A3E674E98C99918CAC07961C773E752C5E7780160EAF971474E41F99
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
+import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
 import lodash from 'lodash';
 
@@ -24,6 +25,12 @@ class AppController extends ComponentController {
         };
 
         this.megaMenuItem = {};
+        this.recursiveSelectionEnabled = false;
+        this.selectedRowKeys = [];
+        this.$watch( "recursiveSelectionEnabled", function ( value ) {
+            this.selectedRowKeys = [];
+        } );
+        this.treeViewListGridContainer = 'treeViewListGridContainer';
 
         this.isManageFavorites = false;
         this.iFavorites = true;
@@ -943,20 +950,79 @@ class AppController extends ComponentController {
     }
 
     manageFavorites () {
-        this.isMegaMenu = false;
-        this.isManageFavorites = true;
-        this.iFavorites = false;
-        this.isMegaMenu = true;
+        this.dmTreeGridList = [ {
+            "keyId":          1,
+            "Task_Subject":   "Plans 2015",
+            "Task_Status":    "Completed",
+            "Task_Parent_ID": 0
+        }, {
+            "keyId":          2,
+            "Task_Subject":   "Health Insurance",
+            "Task_Status":    "In Progress",
+            "Task_Parent_ID": 0
+        }, {
+            "keyId":          3,
+            "Task_Subject":   "New Brochures",
+            "Task_Status":    "Completed",
+            "Task_Parent_ID": 1
+        }, {
+            "keyId":          4,
+            "Task_Subject":   "New Brochures",
+            "Task_Status":    "Completed",
+            "Task_Parent_ID": 1
+        } ];
+
+        this.recursiveOptions = {
+            "text":           "Recursive Selection",
+            "bindingOptions": {
+                "value": "recursiveSelectionEnabled"
+            }
+        };
+        this.treeListOptions = this.getTreeListGridConfig();
+        angular.element( '#selectfavoritesModal' ).modal( 'show' );
     }
 
-    getModuleFilter () {
-        let module = [
-            { "value": "MASTER_DATA", "name": "MD" },
-            { "value": "AM", "name": "AM" },
-            { "value": "CA", "name": "CA" },
-            { "value": "NC", "name": "NC" },
+    getTreeListGridConfig () {
+        let gridConfig = new TreeListController().getGridDefaultConfig();
+        gridConfig.columns = this.getIndentureGridColumns( this.vari[0] );
+        gridConfig.height = 500;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+
+        };
+
+        gridConfig.selection = {
+            "mode": "multiple"
+        };
+        gridConfig.columnChooser = {
+            "enabled": false
+        };
+        gridConfig.headerFilter = { "visible": false };
+
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.keyExpr = "keyId";
+        gridConfig.parentIdExpr = "Task_Parent_ID";
+        gridConfig.showRowLines = true;
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+
+        return gridConfig;
+    }
+
+    getIndentureGridColumns ( lang ) {
+        let columns = [
+            {
+                "dataField": "Task_Subject",
+                "caption":   "MenuItem",
+                "alignment": "center"
+            }
         ];
-        return module;
+        return columns;
     }
 
     megaMenu ( menuName ) {

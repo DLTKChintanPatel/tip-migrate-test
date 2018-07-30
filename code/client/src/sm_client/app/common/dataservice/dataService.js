@@ -1,4 +1,4 @@
-// LINT_TAG C559BDFD799D3D8A8BBD2AAB3C52DCE97A0E675D478F911453E792889D704EC2
+// LINT_TAG 369254A52A085ED116D70B36F3687FAF1E912479D5BF94E0DA34B68D34D73FD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1434,7 +1434,7 @@ class DataService {
         return this.doPut( 'audit/getProcessCodeListForProcessCodesToCommonCritRel', params );
     }
 
-    getProcessToCommonCriteriaList ( params ) {
+    getAmProcessToCommonCriteriaList ( params ) {
         return this.doPut( 'audit/getAmProcessToCommonCritRelList', params );
     }
 
@@ -2559,7 +2559,9 @@ class DataService {
 
     findWorkCenterList ( params ) {
         return this.doPut( 'find/getWorkCenter', params );
-    } findProcessCodeList ( params ) {
+    }
+
+    findProcessCodeList ( params ) {
         return this.doPut( 'find/getProcessCodeListPerModule', params );
     }
 
@@ -2884,6 +2886,10 @@ class DataService {
         return this.doPut( 'traceableConfiguration/validateLowerLevelRowInputs ', qryParms );
     }
 
+    startWorkOrderOperation ( qryParms ) {
+        return this.doPut( 'sf/startWorkOrderOperation ', qryParms );
+    }
+
     // Opearation Code Maintenance
     getOperation ( params ) {
         return this.doPut( '/getOperationCode', params );
@@ -3069,7 +3075,8 @@ class DataService {
     saveOrUpdateWorkOrderData ( params ) {
         return this.doPut( 'saveOrUpdateWorkOrderData', params );
     }
-    //common relation
+
+    //common relation---------------------
     //operation to common relation
     getOperationToCommonCriteria ( params ) {
         return this.doPut( 'getOperationToCommonCriteria', params );
@@ -3090,6 +3097,29 @@ class DataService {
     saveMultipleOperationToCommonCriteria ( params ) {
         return this.doPut( 'insertMultipleOperationToCommonCriteria', params );
     }
+
+    // Ip Commodity to Common Crit
+
+    getIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'getIpCommodityToCommonCriteria', params );
+    }
+    
+    getIpCommodityToCommonCriteriaList ( params ) {
+        return this.doPut( 'getIpCommodityToCommonCriteriaList', params );
+    }
+
+    saveOrUpdateIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'createOrUpdateIpCommodityToCommonCriteria', params );
+    }
+
+    saveMultipleIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleIpCommodityToCommonCriteria', params );
+    }
+
+    deleteIpCommToCommonCriteria ( params ) {
+        return this.doPut( 'deleteIpCommodityToCommonCriteria', params );
+    }
+
     //part group to common relation
     getPartGroupToCommonCriteriaList ( params ) {
         return this.doPut( 'getPartGroupToCommonCriteriaList', params );
@@ -3106,6 +3136,27 @@ class DataService {
 
     deletePartGroupToCommonCriteria ( params ) {
         return this.doPut( 'deletePartGroupToCommonCriteria', params );
+    }
+
+    //process to common relation
+    getIpProcessToCommonCriteriaList ( params ) {
+        return this.doPut( 'getIpProcessToCommonCriteriaList', params );
+    }
+
+    getIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'getIpProcessToCommonCriteria', params );
+    }
+
+    saveOrUpdateIpProcessToCommonCriteria  ( params ) {
+        return this.doPut( 'createOrUpdateIpProcessToCommonCriteria', params );
+    }
+
+    saveMultipleIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'insertMultipleIpProcessToCommonCriteria', params );
+    }
+
+    deleteIpProcessToCommonCriteria ( params ) {
+        return this.doPut( 'deleteIpProcessToCommonCriteria', params );
     }
 
     // First Article Inspection

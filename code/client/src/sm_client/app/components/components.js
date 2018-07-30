@@ -31,6 +31,8 @@ import './traceableConfiguration/traceableConfiguration';
 import './masterData/masterData';
 import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
+import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
+import './processToCommonRelation/processToCommonRelation';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -67,6 +69,8 @@ export default angular.module( 'app.components', [
     'app.sntestinsptcmaintenance',
     'app.operationtocommonrelation',
     'app.partgrouptocommonrelation',
+    'app.ipcommoditytocommonrelation',
+    'app.processtocommonrelation',
     error.name,
     'angularjs-dropdown-multiselect'
 ] )

@@ -1,4 +1,4 @@
-// LINT_TAG EF87FDA1C306845DBAA3739ABB4F156D9636F49350FC897828745C60C939CDB6
+// LINT_TAG C162C246DA277E9FBD4CCB1D5AB098748287A12C912CECB92925686B9583B0F1
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../g
 import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 
 class SfeListController extends ShopFloorExecutionController {
-    constructor ( sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
+        super( 'sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
         $log.info( "sfeList" );
         this.myScope = $scope;
         this.timeout = $timeout;
