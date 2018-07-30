@@ -1,4 +1,4 @@
-// LINT_TAG D68C4465F3ADDB8D8C70097A880DB04658B97FD55CF71006D3AC702F915CA24F
+// LINT_TAG F6573BCC56295B0CD557D77EA594C9F5A87F4B256328BAE88EF7B470471534C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,10 +118,10 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author rs
  */
-@RestController(value = "SupplerMasterController")
+@RestController( value = "SupplerMasterController" )
 public class SupplierMasterController {
 
-    final static Logger logger = LogManager.getLogger(SupplierMasterController.class);
+    static final Logger logger = LogManager.getLogger( SupplierMasterController.class );
 
     @Autowired
     private SupplierMasterService supplierMasterService;
@@ -135,961 +135,964 @@ public class SupplierMasterController {
     @Autowired
     private ValidationService validationService;
 
-    public SupplierMasterController() {
+    public SupplierMasterController () {
     }
 
-    @RequestMapping(value = "/supplierMaster/getSupplierList", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/getSupplierList", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierListResponseDTO getSupplierList(@RequestBody QueryRequestDTO req) {
+    SupplierListResponseDTO getSupplierList ( @RequestBody QueryRequestDTO req ) {
         SupplierListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSupplierList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSupplierList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SupplierListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/getDefaultVNumbers", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/getDefaultVNumbers", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierDefaultResponseDTO getDefaultVNumbers() {
+    SupplierDefaultResponseDTO getDefaultVNumbers () {
         SupplierDefaultResponseDTO response = null;
         try {
             response = supplierMasterService.getDefaultVNumbers();
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new SupplierDefaultResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/getSubtierSuppliers", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/getSubtierSuppliers", method = RequestMethod.PUT )
     public @ResponseBody
-    SubtierSupplierResponseDTO getSupplierSubtiers(@RequestBody SupplierListRequestDTO req) {
+    SubtierSupplierResponseDTO getSupplierSubtiers ( @RequestBody SupplierListRequestDTO req ) {
         SubtierSupplierResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSupplierSubtiers(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSupplierSubtiers( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SubtierSupplierResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/getSubtierSuppliersList", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/getSubtierSuppliersList", method = RequestMethod.PUT )
     public @ResponseBody
-    SubtierSupplierListResponseDTO getSupplierSubtiersList(@RequestBody SupplierListRequestDTO req) {
+    SubtierSupplierListResponseDTO getSupplierSubtiersList ( @RequestBody SupplierListRequestDTO req ) {
         SubtierSupplierListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSupplierSubtiersList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSupplierSubtiersList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SubtierSupplierListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/addSubtierSupplier", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/addSubtierSupplier", method = RequestMethod.PUT )
     public @ResponseBody
-    SubtierSupplierListResponseDTO addSubtierSupplier(@RequestBody SubtierSupplierAddDTO req) {
+    SubtierSupplierListResponseDTO addSubtierSupplier ( @RequestBody SubtierSupplierAddDTO req ) {
         SubtierSupplierListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.addSubtierSupplier(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.addSubtierSupplier( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SubtierSupplierListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/delSubtierSupplier", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/delSubtierSupplier", method = RequestMethod.PUT )
     public @ResponseBody
-    SubtierSupplierListResponseDTO delSubtierSupplier(@RequestBody SubtierSupplierDeleteDTO req) {
+    SubtierSupplierListResponseDTO delSubtierSupplier ( @RequestBody SubtierSupplierDeleteDTO req ) {
         SubtierSupplierListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.delSubtierSupplier(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.delSubtierSupplier( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SubtierSupplierListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/createOrUpdate", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/createOrUpdate", method = RequestMethod.PUT )
     public @ResponseBody
-    SmCreateOrUpdateResponseDTO createOrUpdate(@RequestBody SmCreateOrUpdateRequestDTO req) {
+    SmCreateOrUpdateResponseDTO createOrUpdate ( @RequestBody SmCreateOrUpdateRequestDTO req ) {
         SmCreateOrUpdateResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.createOrUpdate(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.createOrUpdate( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new SmCreateOrUpdateResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "/sm/reactivateSupplier", method = RequestMethod.PUT)
-    public @ResponseBody SmCreateOrUpdateResponseDTO reactivateSupplier(@RequestBody BaseSupplierRequestDTO req) {
-        SmCreateOrUpdateResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.reactivateSupplier(req);
-            }
-        } catch (Exception e) {
-            response = new SmCreateOrUpdateResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/supplierRecoveryList", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/reactivateSupplier", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierRecoveryList supplierRecoveryList(@RequestBody SupplierRecoveryRequestDTO req) {
+    SmCreateOrUpdateResponseDTO reactivateSupplier ( @RequestBody BaseSupplierRequestDTO req ) {
+        SmCreateOrUpdateResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.reactivateSupplier( req );
+            }
+        } catch ( Exception e ) {
+            response = new SmCreateOrUpdateResponseDTO();
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+
+    @RequestMapping( value = "/supplierMaster/supplierRecoveryList", method = RequestMethod.PUT )
+    public @ResponseBody
+    SupplierRecoveryList supplierRecoveryList ( @RequestBody SupplierRecoveryRequestDTO req ) {
         SupplierRecoveryList response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSupplierRecoveryList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSupplierRecoveryList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SupplierRecoveryList();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/getSupplierRecoveryDocumentTypeList", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/getSupplierRecoveryDocumentTypeList", method = RequestMethod.PUT )
     public @ResponseBody
-    List<SupplierRecoveryDocTypeResponseDTO> getSupplierRecoveryDocumentTypeList(@RequestBody BaseRequestDTO req) {
+    List<SupplierRecoveryDocTypeResponseDTO> getSupplierRecoveryDocumentTypeList ( @RequestBody BaseRequestDTO req ) {
         List<SupplierRecoveryDocTypeResponseDTO> response = null;
         try {
-            if (req != null && req.validate()) {
-                return supplierMasterService.getSupplierRecoveryDocumentTypeList(req);
+            if ( req != null && req.validate() ) {
+                return supplierMasterService.getSupplierRecoveryDocumentTypeList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new ArrayList();
-            response.add(new SupplierRecoveryDocTypeResponseDTO());
-            response.get(0).setMessage(e.getMessage());
+            response.add( new SupplierRecoveryDocTypeResponseDTO() );
+            response.get( 0 ).setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/list", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/supplierProcessCapability/list", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierProcessCapabilityListResponseDTO supplierProcessCapabilityList(@RequestBody BaseSupplierRequestDTO req) {
+    SupplierProcessCapabilityListResponseDTO supplierProcessCapabilityList ( @RequestBody BaseSupplierRequestDTO req ) {
         SupplierProcessCapabilityListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSupplierProcessCapabilityList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSupplierProcessCapabilityList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SupplierProcessCapabilityListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT )
     public @ResponseBody
-    ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req) {
+    ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList ( @RequestBody ProcessCapabilityUpdateRequestDTO req ) {
         ProcessCapabilityUpdateResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.updateSupplierProcessCapabilities(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.updateSupplierProcessCapabilities( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new ProcessCapabilityUpdateResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/processCodes", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/processCodes", method = RequestMethod.PUT )
     public @ResponseBody
-    ProcessCodeListDTO getProcessCodesForSr() {
+    ProcessCodeListDTO getProcessCodesForSr () {
         ProcessCodeListDTO response = null;
         try {
             response = supplierMasterService.getProcessCodes();
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new ProcessCodeListDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/getSiteDetails", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/getSiteDetails", method = RequestMethod.PUT )
     public @ResponseBody
-    SiteDetailsResultDTO getSiteDetails(@RequestBody SiteDetailsRequestDTO req) {
+    SiteDetailsResultDTO getSiteDetails ( @RequestBody SiteDetailsRequestDTO req ) {
         SiteDetailsResultDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSiteDetails(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSiteDetails( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             //System.out.println(req.toString());
-            logger.error(e.getMessage(), e);
+            logger.error( e.getMessage(), e );
             response = new SiteDetailsResultDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/createOrUpdateSiteDetails", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/createOrUpdateSiteDetails", method = RequestMethod.PUT )
     public @ResponseBody
-    SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails(@RequestBody SiteDetailsCreateOrUpdateRequestDTO req) {
+    SiteDetailsCreateOrUpdateResponseDTO createOrUpdateSiteDetails ( @RequestBody SiteDetailsCreateOrUpdateRequestDTO req ) {
         SiteDetailsCreateOrUpdateResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.createOrUpdateSiteDetails(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.createOrUpdateSiteDetails( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new SiteDetailsCreateOrUpdateResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getReportSetupRecord", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getReportSetupRecord", method = RequestMethod.PUT )
     public @ResponseBody
-    VendorReportSetupResponseDTO getReportSetupRecord(@RequestBody VendorReportSetupRequestDTO req) {
+    VendorReportSetupResponseDTO getReportSetupRecord ( @RequestBody VendorReportSetupRequestDTO req ) {
         VendorReportSetupResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getReportSetupRecord(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getReportSetupRecord( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new VendorReportSetupResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/saveReportSetupRecord", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/saveReportSetupRecord", method = RequestMethod.PUT )
     public @ResponseBody
-    VendorReportSetupSaveResponseDTO saveReportSetupRecord(@RequestBody VendorReportSetupSaveRequestDTO req) {
+    VendorReportSetupSaveResponseDTO saveReportSetupRecord ( @RequestBody VendorReportSetupSaveRequestDTO req ) {
         VendorReportSetupSaveResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.createOrUpdateVendorReportSetup(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.createOrUpdateVendorReportSetup( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new VendorReportSetupSaveResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getSurveyRecord", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getSurveyRecord", method = RequestMethod.PUT )
     public @ResponseBody
-    VendorSurveyResponseDTO getSurveyRecord(@RequestBody VendorSurveyRequestDTO req) {
+    VendorSurveyResponseDTO getSurveyRecord ( @RequestBody VendorSurveyRequestDTO req ) {
         VendorSurveyResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSurveyRecord(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSurveyRecord( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new VendorSurveyResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/saveSurveyRecord", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/saveSurveyRecord", method = RequestMethod.PUT )
     public @ResponseBody
-    VendorSurveyCreateOrUpdateResponseDTO saveSurveyRecord(@RequestBody VendorSurveyCreateOrUpdateRequestDTO req) {
+    VendorSurveyCreateOrUpdateResponseDTO saveSurveyRecord ( @RequestBody VendorSurveyCreateOrUpdateRequestDTO req ) {
         VendorSurveyCreateOrUpdateResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.createOrUpdateVendorSurvey(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.createOrUpdateVendorSurvey( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new VendorSurveyCreateOrUpdateResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
     //TODO remove supplier site retrieval code
-    @RequestMapping(value = "/sm/getSupplierSites", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getSupplierSites", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierSiteCodeListDTO getSupplierSiteCodes(@RequestBody SupplierSiteCodeRequestDTO req) {
+    SupplierSiteCodeListDTO getSupplierSiteCodes ( @RequestBody SupplierSiteCodeRequestDTO req ) {
         SupplierSiteCodeListDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSupplierSiteCodes(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSupplierSiteCodes( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new SupplierSiteCodeListDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getDefaultInternalContacts", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getDefaultInternalContacts", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierDefaultContactResponseDTO getDefaultInternalContacts(@RequestBody SupplierDefaultContactRequestDTO req) {
+    SupplierDefaultContactResponseDTO getDefaultInternalContacts ( @RequestBody SupplierDefaultContactRequestDTO req ) {
         SupplierDefaultContactResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getDefaultInternalContacts(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getDefaultInternalContacts( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new SupplierDefaultContactResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/supplierStatus/list", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/supplierStatus/list", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierStatusListResponseDTO getSupplierStatusList(@RequestBody BaseSupplierRequestDTO req) {
+    SupplierStatusListResponseDTO getSupplierStatusList ( @RequestBody BaseSupplierRequestDTO req ) {
         SupplierStatusListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSupplierStatusList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSupplierStatusList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SupplierStatusListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/supplierMaster/supplierStatus/update", method = RequestMethod.PUT)
+    @RequestMapping( value = "/supplierMaster/supplierStatus/update", method = RequestMethod.PUT )
     public @ResponseBody
-    SupplierStatusListResponseDTO updateSupplierStatus(@RequestBody SupplierStatusUpdateRequestDTO req) {
+    SupplierStatusListResponseDTO updateSupplierStatus ( @RequestBody SupplierStatusUpdateRequestDTO req ) {
         SupplierStatusListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.updateSupplierStatus(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.updateSupplierStatus( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SupplierStatusListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-//    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT)
-//    public @ResponseBody ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req){
-//        ProcessCapabilityUpdateResponseDTO response = new ProcessCapabilityUpdateResponseDTO();
-//        try {
-//            response = supplierMasterService.updateSupplierProcessCapabilities(req);
-//        } catch (Exception e){
-//            logger.error(e.getMessage(),e);
-//            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
-//        }
-//        return response;
-//    }
-//
-//    @RequestMapping(value = "/supplierMaster/processCodes", method = RequestMethod.PUT)
-//    public @ResponseBody ProcessCodeListDTO getProcessCodesForSr(@RequestBody BaseSupplierRequestDTO req){
-//        ProcessCodeListDTO response = new ProcessCodeListDTO();
-//        try {
-//            response = supplierMasterService.getProcessCodes(req);
-//        } catch (Exception e){
-//            logger.error(e.getMessage(),e);
-//            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
-//        }
-//        return response;
-//    }
-    @RequestMapping(value = "/sm/partStatusList", method = RequestMethod.PUT)
+    /*
+    @RequestMapping(value = "/supplierMaster/supplierProcessCapability/update", method = RequestMethod.PUT)
+    public @ResponseBody ProcessCapabilityUpdateResponseDTO supplierProcessCapabilityList(@RequestBody ProcessCapabilityUpdateRequestDTO req){
+        ProcessCapabilityUpdateResponseDTO response = new ProcessCapabilityUpdateResponseDTO();
+        try {
+            response = supplierMasterService.updateSupplierProcessCapabilities(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/supplierMaster/processCodes", method = RequestMethod.PUT)
+    public @ResponseBody ProcessCodeListDTO getProcessCodesForSr(@RequestBody BaseSupplierRequestDTO req){
+        ProcessCodeListDTO response = new ProcessCodeListDTO();
+        try {
+            response = supplierMasterService.getProcessCodes(req);
+        } catch (Exception e){
+            logger.error(e.getMessage(),e);
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    } */
+    @RequestMapping( value = "/sm/partStatusList", method = RequestMethod.PUT )
     public @ResponseBody
-    PartStatusListResponseDTO getPartStatusList(@RequestBody PartStatusRequestDTO req) {
+    PartStatusListResponseDTO getPartStatusList ( @RequestBody PartStatusRequestDTO req ) {
         PartStatusListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getPartStatusList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getPartStatusList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new PartStatusListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/savePartStatus", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/savePartStatus", method = RequestMethod.PUT )
     public @ResponseBody
-    PartStatusSaveResponseDTO savePartStatus(@RequestBody PartStatusSaveRequestDTO req) {
+    PartStatusSaveResponseDTO savePartStatus ( @RequestBody PartStatusSaveRequestDTO req ) {
         PartStatusSaveResponseDTO response = null;
         try {
-            if (req != null) { // && req.validate()) {
-                response = supplierMasterService.createOrUpdatePartStatus(req);
+            if ( req != null ) { // && req.validate()) {
+                response = supplierMasterService.createOrUpdatePartStatus( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new PartStatusSaveResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getPartStatusRecord", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getPartStatusRecord", method = RequestMethod.PUT )
     public @ResponseBody
-    PartStatusResponseDTO getPartStatusRecord(@RequestBody PartStatusRequestDTO req) {
+    PartStatusResponseDTO getPartStatusRecord ( @RequestBody PartStatusRequestDTO req ) {
         PartStatusResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getPartStatusRecord(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getPartStatusRecord( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new PartStatusResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getHostOrganization", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getHostOrganization", method = RequestMethod.PUT )
     public @ResponseBody
-    GBusinessUnitResponseDTO getHostOrganization(@RequestBody CodeRequestDTO req) {
+    GBusinessUnitResponseDTO getHostOrganization ( @RequestBody CodeRequestDTO req ) {
         GBusinessUnitResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getHostOrganization(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getHostOrganization( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new GBusinessUnitResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "sm/partStatusMassUpdate", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/partStatusMassUpdate", method = RequestMethod.PUT )
     public @ResponseBody
-    PartStatusMassUpdateResponseDTO processPartStatusMassUpdate(@RequestBody PartStatusMassUpdateRequestDTO req) {
+    PartStatusMassUpdateResponseDTO processPartStatusMassUpdate ( @RequestBody PartStatusMassUpdateRequestDTO req ) {
         PartStatusMassUpdateResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                return supplierMasterService.processPartStatusMassUpdate(req);
+            if ( req != null && req.validate() ) {
+                return supplierMasterService.processPartStatusMassUpdate( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new PartStatusMassUpdateResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "sm/getEffectiveDateFlags", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/getEffectiveDateFlags", method = RequestMethod.PUT )
     public @ResponseBody
-    EffectiveDateFlagsResponseDTO getEffectiveDateFlags(@RequestBody VendorSurveyRequestDTO req) {
+    EffectiveDateFlagsResponseDTO getEffectiveDateFlags ( @RequestBody VendorSurveyRequestDTO req ) {
         EffectiveDateFlagsResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                return supplierMasterService.getEffectiveDateFlags(req);
+            if ( req != null && req.validate() ) {
+                return supplierMasterService.getEffectiveDateFlags( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new EffectiveDateFlagsResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "sm/deletePartStatus", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/deletePartStatus", method = RequestMethod.PUT )
     public @ResponseBody
-    Boolean deletePartStatus(@RequestBody PartStatusSaveRequestDTO req) {
+    Boolean deletePartStatus ( @RequestBody PartStatusSaveRequestDTO req ) {
         try {
-            if (req != null && req.validate()) {
-                return supplierMasterService.deletePartStatus(req);
+            if ( req != null && req.validate() ) {
+                return supplierMasterService.deletePartStatus( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
         }
         return false;
     }
 
-    @RequestMapping(value = "sm/commodityStatusList", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/commodityStatusList", method = RequestMethod.PUT )
     public @ResponseBody
-    SrCommodityStatusListResponseDTO getCommodityStatusList(@RequestBody SrCommodityStatusRequestDTO req) {
+    SrCommodityStatusListResponseDTO getCommodityStatusList ( @RequestBody SrCommodityStatusRequestDTO req ) {
         SrCommodityStatusListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getCommodityStatusList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getCommodityStatusList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrCommodityStatusListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "sm/saveCommodityStatus", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/saveCommodityStatus", method = RequestMethod.PUT )
     public @ResponseBody
-    SrCommodityStatusSaveResponseDTO saveCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req) {
+    SrCommodityStatusSaveResponseDTO saveCommodityStatus ( @RequestBody SrCommodityStatusSaveRequestDTO req ) {
         SrCommodityStatusSaveResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.saveSrCommodityStatus(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.saveSrCommodityStatus( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new SrCommodityStatusSaveResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "sm/getCommodityStatus", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/getCommodityStatus", method = RequestMethod.PUT )
     public @ResponseBody
-    SrCommodityStatusResponseDTO getCommodityStatusRecord(@RequestBody SrCommodityStatusRequestDTO req) {
+    SrCommodityStatusResponseDTO getCommodityStatusRecord ( @RequestBody SrCommodityStatusRequestDTO req ) {
         SrCommodityStatusResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getSrCommodityStatusRecord(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getSrCommodityStatusRecord( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrCommodityStatusResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "sm/commodityStatusMassUpdate", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/commodityStatusMassUpdate", method = RequestMethod.PUT )
     public @ResponseBody
-    SrCommodityStatusMassUpdateResponseDTO processCommodityStatusMassUpdate(@RequestBody SrCommodityStatusMassUpdateRequestDTO req) {
+    SrCommodityStatusMassUpdateResponseDTO processCommodityStatusMassUpdate ( @RequestBody SrCommodityStatusMassUpdateRequestDTO req ) {
         SrCommodityStatusMassUpdateResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                return supplierMasterService.processSrCommodityStatusMassUpdate(req);
+            if ( req != null && req.validate() ) {
+                return supplierMasterService.processSrCommodityStatusMassUpdate( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrCommodityStatusMassUpdateResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT )
     public @ResponseBody
-    SrQICRanksResponseDTO getQualitativeAnanlysisData(@RequestBody SrQICRanksRequestDTO req) {
+    SrQICRanksResponseDTO getQualitativeAnanlysisData ( @RequestBody SrQICRanksRequestDTO req ) {
         SrQICRanksResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getQADataFromDB(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getQADataFromDB( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrQICRanksResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/updateSrQICRanks", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/updateSrQICRanks", method = RequestMethod.PUT )
     public @ResponseBody
-    SrQICRanksSaveResponseDTO updateSrQICRanks(@RequestBody SrQICRanksSaveRequestDTO req) {
+    SrQICRanksSaveResponseDTO updateSrQICRanks ( @RequestBody SrQICRanksSaveRequestDTO req ) {
         SrQICRanksSaveResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.updateSrQICRanksRecords(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.updateSrQICRanksRecords( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrQICRanksSaveResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "sm/deleteCommodityStatus", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/deleteCommodityStatus", method = RequestMethod.PUT )
     public @ResponseBody
-    Boolean deleteCommodityStatus(@RequestBody SrCommodityStatusSaveRequestDTO req) {
+    Boolean deleteCommodityStatus ( @RequestBody SrCommodityStatusSaveRequestDTO req ) {
         try {
-            if (req != null && req.validate()) {
-                return supplierMasterService.deleteCommodityStatus(req);
+            if ( req != null && req.validate() ) {
+                return supplierMasterService.deleteCommodityStatus( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
         }
         return false;
     }
 
-    @RequestMapping(value = "sm/getCommCodeList", method = RequestMethod.PUT)
+    @RequestMapping( value = "sm/getCommCodeList", method = RequestMethod.PUT )
     public @ResponseBody
-    CommCodeListResponseDTO getCommCodeList(@RequestBody CodeRequestDTO req) {
+    CommCodeListResponseDTO getCommCodeList ( @RequestBody CodeRequestDTO req ) {
         CommCodeListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.getCommCodeList(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.getCommCodeList( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new CommCodeListResponseDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/supplierPartCertifications/list", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/supplierPartCertifications/list", method = RequestMethod.PUT )
     public @ResponseBody
-    SrPnCertListDTO getSupplierPartCertificationList(@RequestBody BaseSupplierRequestDTO req) {
+    SrPnCertListDTO getSupplierPartCertificationList ( @RequestBody BaseSupplierRequestDTO req ) {
         SrPnCertListDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                return partCertificationsService.getSupplierPartCertifications(req);
+            if ( req != null && req.validate() ) {
+                return partCertificationsService.getSupplierPartCertifications( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrPnCertListDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/supplierPartCertifications/update", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/supplierPartCertifications/update", method = RequestMethod.PUT )
     public @ResponseBody
-    SrPnCertListDTO updateSupplierPartCertificationList(@RequestBody SupplierPartCertificationListDTO req) {
+    SrPnCertListDTO updateSupplierPartCertificationList ( @RequestBody SupplierPartCertificationListDTO req ) {
         SrPnCertListDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = partCertificationsService.updateSupplierPartCertifications(req);
+            if ( req != null && req.validate() ) {
+                response = partCertificationsService.updateSupplierPartCertifications( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrPnCertListDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/supplierPartCertifications/params", method = RequestMethod.PUT)
-    public SrPnCertParamsResponseDTO getPnCertParams(@RequestBody SrCategoryRequestDTO request) {
+    @RequestMapping( value = "/sm/supplierPartCertifications/params", method = RequestMethod.PUT )
+    public SrPnCertParamsResponseDTO getPnCertParams ( @RequestBody SrCategoryRequestDTO request ) {
         SrPnCertParamsResponseDTO response = null;
         try {
-            if (request != null && request.validate()) {
-                response = partCertificationsService.getPnCertParams(request);
+            if ( request != null && request.validate() ) {
+                response = partCertificationsService.getPnCertParams( request );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new SrPnCertParamsResponseDTO();
-            response.setMessage(e.getMessage());
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage( e.getMessage() );
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/dmDocumentList", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/dmDocumentList", method = RequestMethod.PUT )
     public @ResponseBody
-    DmDocumentListResultDTO getDmDocumentList(@RequestBody DmDocumentRequestDTO req) {
+    DmDocumentListResultDTO getDmDocumentList ( @RequestBody DmDocumentRequestDTO req ) {
         DmDocumentListResultDTO response = null;
         List<DmDocumentResultDTO> resultList = null;
         try {
-            if (req != null && req.validate()) {
+            if ( req != null && req.validate() ) {
                 response = new DmDocumentListResultDTO();
-                resultList = supplierMasterService.getDmDocumentList(req);
-                response.setResultList(resultList);
+                resultList = supplierMasterService.getDmDocumentList( req );
+                response.setResultList( resultList );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             response = new DmDocumentListResultDTO();
-            response.setMessage(e.getMessage());
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
     //Not in use. downloadDMDocument in Attachment Controller is being used.
     //@RequestMapping(value="/sm/downloadDMDocument", consumes=MediaType.APPLICATION_JSON_VALUE, method=RequestMethod.POST)
-    @RequestMapping(value = "/sm/downloadDMDocument", method = RequestMethod.PUT)
-    //public ResponseEntity<byte[]> downloadDMDocument(@RequestParam long dmsn, @RequestParam String docRev, @RequestParam String fileName, @RequestParam String businessUnit) {
-    public ResponseEntity<byte[]> downloadDMDocument(@RequestParam DMDocumentDownloadRequestDTO req) {
+    @RequestMapping( value = "/sm/downloadDMDocument", method = RequestMethod.PUT )
+    public ResponseEntity<byte[]> downloadDMDocument ( @RequestParam DMDocumentDownloadRequestDTO req ) {
         ResponseEntity<byte[]> response = null;
         try {
             //if (req != null && req.validate()) {
-                AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit());
+            AttachmentResponseDTO attachment
+                    = attachmentsService.getDMDocumentFile( req.getDmsn(), req.getDocRev(), req.getFileName(), req.getBusinessUnit() );
 
-                byte[] contents = attachment.getAttachment();
+            byte[] contents = attachment.getAttachment();
 
-                HttpHeaders headers = new HttpHeaders();
-                //MediaType.
-                //headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
-                headers.setContentType(MediaType.MULTIPART_FORM_DATA); //lgh: need a good way to detect type based on file extension or stream
-                String filename = attachment.getFilename();
-
-                headers.setContentDispositionFormData("attachment", filename);
-                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-            //}
-        } catch (Exception e) {
-            System.out.println(" dmsm : " + req.getDmsn() + ", docRev : " + req.getDocRev() + ", fileName : " + req.getFileName() + ", businessUnit : " + req.getBusinessUnit());
-            logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
-            headers.setContentDispositionFormData("", "");
+            //MediaType.
+            //headers.setContentType(MediaType.APPLICATION_OCTET_STREAM); //lgh: need a good way to detect type based on file extension or stream
+            headers.setContentType( MediaType.MULTIPART_FORM_DATA ); //lgh: need a good way to detect type based on file extension or stream
+            String filename = attachment.getFilename();
+
+            headers.setContentDispositionFormData( "attachment", filename );
+            headers.setCacheControl( "must-revalidate, post-check=0, pre-check=0" );
+            response = new ResponseEntity<>( contents, headers, HttpStatus.OK );
+            //}
+        } catch ( Exception e ) {
+            System.out.println( " dmsm : " + req.getDmsn() + ", docRev : " + req.getDocRev() + ", fileName : "
+                    + req.getFileName() + ", businessUnit : " + req.getBusinessUnit() );
+            logger.error( e.getMessage(), e );
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData( "", "" );
             byte[] contents = new byte[0];
-            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            response = new ResponseEntity<>( contents, headers, HttpStatus.INTERNAL_SERVER_ERROR );
             //response.setMessage("Service failed due to unexpected exception.");
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getMaxDmRepository", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getMaxDmRepository", method = RequestMethod.PUT )
     public @ResponseBody
-    DMRepositoryResultDTO getMaxDmRepository(@RequestBody DMRepositoryRequestDTO req) {
+    DMRepositoryResultDTO getMaxDmRepository ( @RequestBody DMRepositoryRequestDTO req ) {
         DMRepositoryResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.getMaxDmRepository(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.getMaxDmRepository( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new DMRepositoryResultDTO();
-            result.setMessage(e.getMessage());
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/getDmRepository", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getDmRepository", method = RequestMethod.PUT )
     public @ResponseBody
-    DMRepositoryResultDTO getDmRepository(@RequestBody DMRepositoryRequestDTO req) {
+    DMRepositoryResultDTO getDmRepository ( @RequestBody DMRepositoryRequestDTO req ) {
         DMRepositoryResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.getDmRepository(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.getDmRepository( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new DMRepositoryResultDTO();
-            result.setMessage(e.getMessage());
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/getMaxDmDocument", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getMaxDmDocument", method = RequestMethod.PUT )
     public @ResponseBody
-    DmDocumentResultDTO getMaxDmDocument(@RequestBody DmDocumentRequestDTO req) {
+    DmDocumentResultDTO getMaxDmDocument ( @RequestBody DmDocumentRequestDTO req ) {
         DmDocumentResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.getMaxDmDocument(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.getMaxDmDocument( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new DmDocumentResultDTO();
-            result.setMessage(e.getMessage());
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/getDmDocument", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getDmDocument", method = RequestMethod.PUT )
     public @ResponseBody
-    DmDocumentResultDTO getDmDocument(@RequestBody DmDocumentRequestDTO req) {
+    DmDocumentResultDTO getDmDocument ( @RequestBody DmDocumentRequestDTO req ) {
         DmDocumentResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.getDmDocument(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.getDmDocument( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new DmDocumentResultDTO();
-            result.setMessage(e.getMessage());
-            result.setSuccess(Boolean.FALSE);
+            result.setMessage( e.getMessage() );
+            result.setSuccess( Boolean.FALSE );
         }
         return result;
     }
 
-    @RequestMapping(value = "/smDmDocumentResultDTO/isDmsnUnique", method = RequestMethod.PUT)
+    @RequestMapping( value = "/smDmDocumentResultDTO/isDmsnUnique", method = RequestMethod.PUT )
     public @ResponseBody
-    DmDocumentResultDTO isDmsnUnique(@RequestBody DmDocumentRequestDTO req) {
+    DmDocumentResultDTO isDmsnUnique ( @RequestBody DmDocumentRequestDTO req ) {
         DmDocumentResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.isDmsnUnique(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.isDmsnUnique( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new DmDocumentResultDTO();
-            result.setMessage(e.getMessage());
-            result.setSuccess(Boolean.FALSE);
+            result.setMessage( e.getMessage() );
+            result.setSuccess( Boolean.FALSE );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/addDmDocument", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/addDmDocument", method = RequestMethod.PUT )
     public @ResponseBody
-    DMRepositoryResultDTO addDmDocument(@RequestBody DmDocumentSaveRequestDTO req) {
+    DMRepositoryResultDTO addDmDocument ( @RequestBody DmDocumentSaveRequestDTO req ) {
         DMRepositoryResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.addDmDocument(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.addDmDocument( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new DMRepositoryResultDTO();
-            result.setMessage(e.getMessage());
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "   ", method = RequestMethod.PUT)
+    @RequestMapping( value = "   ", method = RequestMethod.PUT )
     public @ResponseBody
-    ZNextIdResultDTO getZNextId(@RequestBody ZNextIdRequestDTO req) {
+    ZNextIdResultDTO getZNextId ( @RequestBody ZNextIdRequestDTO req ) {
         ZNextIdResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.getZNextId(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.getZNextId( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new ZNextIdResultDTO();
-            result.setMessage(e.getMessage());
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/saveUserSavedQuery", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/saveUserSavedQuery", method = RequestMethod.PUT )
     public @ResponseBody
-    UserSavedQueryResponseDTO saveUserSavedQuery(@RequestBody UserSavedQueryDTO req) {
+    UserSavedQueryResponseDTO saveUserSavedQuery ( @RequestBody UserSavedQueryDTO req ) {
         UserSavedQueryResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
-                response = supplierMasterService.createOrUpdateUserSavedQuery(req);
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.createOrUpdateUserSavedQuery( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new UserSavedQueryResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/getUserSavedQueries", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getUserSavedQueries", method = RequestMethod.PUT )
     public @ResponseBody
-    UserSavedQueriesResponseDTO getUserSavedQueries(@RequestBody UserSavedQueriesRequestDTO req) {
+    UserSavedQueriesResponseDTO getUserSavedQueries ( @RequestBody UserSavedQueriesRequestDTO req ) {
         UserSavedQueriesResponseDTO response = null;
 
         try {
-            if (req != null && req.validate()) {
+            if ( req != null && req.validate() ) {
                 response = new UserSavedQueriesResponseDTO();
-                List<UserSavedQueryDTO> savedQueries = supplierMasterService.getUserSavedQueries(req.getLoginId());
-                response.setSavedQueries(savedQueries);
+                List<UserSavedQueryDTO> savedQueries = supplierMasterService.getUserSavedQueries( req.getLoginId() );
+                response.setSavedQueries( savedQueries );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             response = new UserSavedQueriesResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
 
-    @RequestMapping(value = "/sm/deleteUserSavedQuery", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/deleteUserSavedQuery", method = RequestMethod.PUT )
     public @ResponseBody
-    BaseDTO deleteUserSavedQuery(@RequestBody UserSavedQueryDTO req) {
+    BaseDTO deleteUserSavedQuery ( @RequestBody UserSavedQueryDTO req ) {
         BaseDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                supplierMasterService.deleteUserSavedQuery(req);
+            if ( req != null && req.validate() ) {
+                supplierMasterService.deleteUserSavedQuery( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new BaseDTO();
-            result.setMessage(e.getMessage());
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/addGDmVendorRel", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/addGDmVendorRel", method = RequestMethod.PUT )
     public @ResponseBody
-    DMRepositoryResultDTO addGDmVendorRel(@RequestBody DmDocumentSaveRequestDTO req) {
+    DMRepositoryResultDTO addGDmVendorRel ( @RequestBody DmDocumentSaveRequestDTO req ) {
         DMRepositoryResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.addGDmVendorRel(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.addGDmVendorRel( req );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new DMRepositoryResultDTO();
-            result.setMessage(e.getMessage());
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/deleteGDmVendorRel", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/deleteGDmVendorRel", method = RequestMethod.PUT )
     public @ResponseBody
-    GDmVendorRelResultDTO deleteGDmVendorRel(@RequestBody DmDocumentSaveRequestDTO req) {
+    GDmVendorRelResultDTO deleteGDmVendorRel ( @RequestBody DmDocumentSaveRequestDTO req ) {
         GDmVendorRelResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                boolean success = supplierMasterService.deleteGDmVendorRel(req);
+            if ( req != null && req.validate() ) {
+                boolean success = supplierMasterService.deleteGDmVendorRel( req );
                 result = new GDmVendorRelResultDTO();
-                result.setSuccess(success);
+                result.setSuccess( success );
             }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
             result = new GDmVendorRelResultDTO();
-            result.setMessage(e.getMessage());
-            result.setSuccess(Boolean.FALSE);
+            result.setMessage( e.getMessage() );
+            result.setSuccess( Boolean.FALSE );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/getGVendor", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/getGVendor", method = RequestMethod.PUT )
     public @ResponseBody
-    GVendorResultDTO getGVendor(@RequestBody GVendorRequestDTO req) {
+    GVendorResultDTO getGVendor ( @RequestBody GVendorRequestDTO req ) {
         GVendorResultDTO result = null;
         try {
-            if (req != null && req.validate()) {
-                result = supplierMasterService.getGVendor(req);
+            if ( req != null && req.validate() ) {
+                result = supplierMasterService.getGVendor( req );
             }
-        } catch (Exception e) {
+        } catch ( Exception e ) {
             result = new GVendorResultDTO();
-            logger.error(e.getMessage(), e);
-            result.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            result.setMessage( e.getMessage() );
         }
         return result;
     }
 
-    @RequestMapping(value = "/sm/validatePart", method = RequestMethod.PUT)
+    @RequestMapping( value = "/sm/validatePart", method = RequestMethod.PUT )
     public @ResponseBody
-    ResultAndMessage validatePartAndMfgPart(@RequestBody PartValidateRequestDTO req) {
+    ResultAndMessage validatePartAndMfgPart ( @RequestBody PartValidateRequestDTO req ) {
         ResultAndMessage response = null;
         try {
-            if (req != null && req.validate()) {
-                response = validationService.validatePartAndMfgPart(req.getPartNumber(), req.getMfgPartNumber(), req.getBusinessUnit());
-            }          
-        } catch (Exception e) {
+            if ( req != null && req.validate() ) {
+                response = validationService.validatePartAndMfgPart( req.getPartNumber(), req.getMfgPartNumber(), req.getBusinessUnit() );
+            }
+        } catch ( Exception e ) {
             response = new ResultAndMessage();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
         }
         return response;
     }
