@@ -1583,6 +1583,7 @@ public class TraceableConfigurationListService {
                 requestDTO.getWorkOrder(),
                 requestDTO.getUlReceiverNumber(),
                 requestDTO.getUlTraceCode(),
+                requestDTO.getUlOperation(),
                 businessUnits);
 
         for (SnUpperLevelDTO snUpperLevelDto : snUpperLevelDtos) {

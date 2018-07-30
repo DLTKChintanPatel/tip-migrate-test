@@ -1,3 +1,4 @@
+// LINT_TAG FED4E50879CACC279DC306DBE395A40BFD983419481F54E80984BF45DD3CC698
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class TcFilterRequestDTO {
     private String workOrder;
     private String ulReceiverNumber;
     private String ulTraceCode;
+    private String ulOperation;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -80,6 +82,14 @@ public class TcFilterRequestDTO {
 
     public void setUlTraceCode(String ulTraceCode) {
         this.ulTraceCode = ulTraceCode;
+    }
+
+    public String getUlOperation() {
+        return ulOperation;
+    }
+
+    public void setUlOperation(String ulOperation) {
+        this.ulOperation = ulOperation;
     }
     
     public boolean validate() throws Exception {
