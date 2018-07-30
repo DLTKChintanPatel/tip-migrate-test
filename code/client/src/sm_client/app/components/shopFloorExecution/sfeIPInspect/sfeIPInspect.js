@@ -1,3 +1,4 @@
+// LINT_TAG A98401F2B3B3BA97527DF00EA8689D12B9B1286C49BEC16F644FCAD3C105FB83
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -24,7 +25,6 @@ import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
 import sfeIpInspectIdent from './sfeIpInspectIdent/sfeIpInspectIdent';
 import sfeIpInspectInspect from './sfeIpInspectInspect/sfeIpInspectInspect';
 import sfeIpInspectResult from './sfeIpInspectResult/sfeIpInspectResult';
-import sfeIpCommonCriteria from './sfeIpCommonCriteria/sfeIpCommonCriteria';
 
 import ipInspectDomain from '../../ipInspect/ipInspect.domain';
 import ipInspectService from '../../ipInspect/ipInspect.svc';
@@ -55,8 +55,7 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,
     sfeIpInspectIdent.name,
-    sfeIpInspectList.name,
-    sfeIpCommonCriteria.name
+    sfeIpInspectList.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

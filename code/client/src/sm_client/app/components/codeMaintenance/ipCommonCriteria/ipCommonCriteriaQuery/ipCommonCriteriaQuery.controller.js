@@ -4,13 +4,10 @@ import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 
 class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaService, dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout ) {
-        
-        super( 'ipCommonCriteriaQuery', dataService, $state, ipcommoncriteriadomain, ipinspectdomain, shopfloorexecutiondomain, ipCommonCriteriaService, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'ipCommonCriteriaQuery', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
 
         this.ipcommoncriteriadomain = ipcommoncriteriadomain;
-        this.ipdomain = ipinspectdomain;
-        this.sfedomain = shopfloorexecutiondomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
@@ -33,6 +30,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             dateCompleted: null,
             completedBy: ""
         };
+        this.critStatusArray = ["", "N", "W", "A"];
    }
 
     activate () {
@@ -70,11 +68,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
                 this.ipcommoncriteriadomain.criteriaGridData = data.commonCriteriaList;
                 this.ipcommoncriteriadomain.newQueryExecuted = true;
                 this.ipcommoncriteriadomain.modifiedCritRecord = null;
-                if(this.ipcommoncriteriadomain.locus === 'SFE') {
-                    this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriterialist');
-                } else {
-                    this.$state.go('app.ipinspect.ipcommoncriteria.ipcommoncriterialist');
-                }
+                this.$state.go('app.ipcommoncriteria.ipcommoncriterialist');
             }
         });
     }

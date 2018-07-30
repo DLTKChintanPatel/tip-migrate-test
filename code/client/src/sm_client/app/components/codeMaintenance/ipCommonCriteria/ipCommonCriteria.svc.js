@@ -14,12 +14,12 @@ class ipCommonCriteriaService {
         return this.dataService.queryIpCommonCriteria(params).then(data => data.data);
     }
 
-    saveIpCommonCriterion(params) {
-        return this.dataService.saveIpCommonCriterion(params).then(data => data.data);
+    saveIpCommonCriteria(params) {
+        return this.dataService.saveIpCommonCriteria(params).then(data => data.data);
     }
 
-    deleteIpCommonCriterion(params) {
-        return this.dataService.deleteIpCommonCriterion(params).then(data => data.data);
+    deleteIpCommonCriteria(params) {
+        return this.dataService.deleteIpCommonCriteria(params).then(data => data.data);
     }
 
     static factory(dataService) {

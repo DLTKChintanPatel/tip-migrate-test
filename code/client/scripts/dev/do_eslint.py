@@ -61,24 +61,23 @@ import random
 ESLINT_PATH = '.\\node_modules\\.bin\\eslint.cmd'
 ESLINTRC_PATH = '.\\.eslintrc.json'
 
-changeRegex = re.compile(r'^.M\ (.*\.js)$')
+changeRegex = re.compile(r'^(?:.M|A.|M.)\ (.*\.js)$')
 
 def getChangedFiles():
     paths = []
     readPipe, writePipe = os.pipe()
     readFile = os.fdopen(readPipe, 'r')
     writeFile = os.fdopen(writePipe, 'w')
-    exitCode = subprocess.call(['git', 'status', '--porcelain'],
-                               stdin=None, stdout=writeFile, stderr=sys.stderr)
-    writeFile.close()
-    if exitCode == 0:
-        for line in readFile.readlines():
-            match = changeRegex.match(line)
-            if match != None:
-                paths.append(os.path.normpath(match.group(1)))
-    else:
+    process = subprocess.Popen(['git', 'status', '--porcelain'],
+                               stdin=None, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    for line in process.stdout.readlines():
+        match = changeRegex.match(line)
+        if match != None:
+            paths.append(os.path.normpath(match.group(1)))
+    exitCode = process.wait()
+    sys.stderr.write(process.stderr.read())
+    if exitCode != 0:
         sys.stderr.write('git status failed!\n')
-    readFile.close()
     return paths
 
 def findFiles(initPaths, force):
@@ -104,12 +103,15 @@ def findFiles(initPaths, force):
         os.path.walk(path, visit, None)
     return paths
 
-def lintFiles(paths):
+def lintFiles(paths, fix):
     passPaths = []
     failPaths = []
     for path in paths:
         sys.stdout.write('Linting %s...\n' % path)
-        args = [ESLINT_PATH, '-c', ESLINTRC_PATH, path]
+        if not fix:
+            args = [ESLINT_PATH, '-c', ESLINTRC_PATH, path]
+        else:
+            args = [ESLINT_PATH, '--fix', '-c', ESLINTRC_PATH, path]
         exitCode = subprocess.call(args, stdin=None, stdout=sys.stdout,
                                    stderr=sys.stderr, shell=False)
         if exitCode == 0:
@@ -144,14 +146,23 @@ def tagFile(path):
 
 def main():
     force = False
+    fix = False
     args = sys.argv[1:]
-    if len(args) > 0:
-        if args[0] == '-f' or args[0] == '--force':
-            force = True
-            args = args[1:]
+    while len(args) > 0:
+        if len(args[0]) > 0:
+            if args[0] == '-f' or args[0] == '--force':
+                force = True
+                args = args[1:]
+            elif args[0] == '--fix':
+                fix = True
+                args = args[1:]
+            else:
+                break
+        else:
+            break
     if len(args) == 0:
         args = ['.']
-    passPaths, failPaths = lintFiles(findFiles(args, force))
+    passPaths, failPaths = lintFiles(findFiles(args, force), fix)
     for path in passPaths:
         tagFile(path)
     if len(passPaths) > 0:
