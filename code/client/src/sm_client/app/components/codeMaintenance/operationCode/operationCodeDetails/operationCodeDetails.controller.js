@@ -231,6 +231,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             } else {
                 if ( this.isDataModified ) {
                     this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
+                    this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
                     let params = {
                         "isOperationCodeDetailUpdated":   true,
                         "isOpCodeToSkillLevelRelUpdated": false,

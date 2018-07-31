@@ -70,6 +70,7 @@ class mdRoutingRouteController extends mdRoutingController {
     }
 
     saveRecord(){
+        this.routeCode.routeCode = this.routeCode.routeCode.toUpperCase();
         let params = {
             businessUnit: this.userData.businessUnit,
             isNew: this.domain.newRecord,
