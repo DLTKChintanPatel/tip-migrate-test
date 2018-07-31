@@ -1358,7 +1358,7 @@ let megaMenu = {
             },
               "ifCondation": true,
               "name": "Commodity to Common Relation",
-              "url": "app.auditadministration.amcommodityquery"
+              "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
               },
               {
               "isHide": function ( ) {
