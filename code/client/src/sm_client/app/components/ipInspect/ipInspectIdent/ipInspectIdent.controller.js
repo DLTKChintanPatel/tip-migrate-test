@@ -1167,29 +1167,7 @@ class IpInspectIdentController extends IpInspectController {
     inpspectionIdentProcessCodeModal () {
         angular.element( '#inspectionIdentProcessCodeModal' ).modal( 'show' );
         this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
-        if ( this.inspectionProcessCodeGridData && this.inspectionProcessCodeGridData.length == 0 ) {
-            let ipType = this.getIPType( this.newRec.typeCode );
-            let params = {
-                "partNumber":    this.domain.woInfo.partNumber,
-                "operationCode": this.domain.step.operationCode,
-                "businessUnit":  this.userData.businessUnit
-            };
-            this.dataService.getAutoFillingInspectionProcessCodes( params ).then( data =>{
-                if ( data.data.message ) {
-                    this.setIpInspectMessage( data.data.message );
-                    angular.element( "#ipInspectWarn" ).modal( "show" );
-                } else {
-                    if ( data.data.processCodeList ) {
-                        this.inspectionProcessCodeGridData = data.data.processCodeList;
-                        for ( let i = 0;i < this.inspectionProcessCodeGridData.length;i++ ) {
-                            this.inspectionProcessCodeGridData[i].ipsn = 0;
-                            this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
-                            this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
-                        }
-                    }
-                }
-            } );
-        }
+        
     }
 }
 
