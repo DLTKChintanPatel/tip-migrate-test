@@ -128,6 +128,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             this.instructionImage = null;
             this.memoText = null;
+            $( "#instructionsMemo" ).html( "" );
+            this.instructionAttachSettings.attachmentGrp = 0;
         }
 
         if ( this.instructionImage == null ) {

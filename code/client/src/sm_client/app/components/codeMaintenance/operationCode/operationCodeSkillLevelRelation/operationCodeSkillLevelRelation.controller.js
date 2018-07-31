@@ -183,6 +183,7 @@ class OperationCodeSkillLevelController extends OperationCodeController {
 
     saveData(){
         if(this.isDataModified){
+            this.domain.currentSelectedOperationRecord.operationCode = this.domain.currentSelectedOperationRecord.operationCode.toUpperCase();
             let params ={
                 isOperationCodeDetailUpdated : false,
                 isOpCodeToSkillLevelRelUpdated: true,

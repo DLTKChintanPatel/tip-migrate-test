@@ -1413,80 +1413,80 @@ class AppController extends ComponentController {
                             {
                                 "name": "General",
 
-                                "li": [
-                                    {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        "Commodity to Common Relation",
-                                        "url":         "app.auditadministration.amcommodityquery"
-                                    },
-                                    {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'IPfrmIpCommCrit121' ) || this.vari[0].ENVIRONMENT === 'PROD' );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.COMMON_CRITERIA,
-                                        "url":         "app.ipcommoncriteria.ipcommoncriteriaquery"
-                                    },
-                                    {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpFirstReceipt121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.vari[0].ENVIRONMENT != 'PROD' );
-                                        },
-                                        "name": lang.FAI_INSPECT,
-                                        "url":  "app.fai.faiquery"
-                                    },
-                                    {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N' ) );
-                                        },
-                                        "name": lang.OPERATION_COMMON_RELATION,
-                                        "url":  "app.operationtocommonrelation.operationtocommonquery"
-                                    },
-                                    {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N' ) );
-                                        },
-                                        "name": lang.PART_GROUP_TO_COMMON_RELATION,
-                                        "url":  "app.partgrouptocommonrelation.partgrouptocommonquery"
-                                    },
-                                    {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmProcToCrit389 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        "Process to Common Relation",
-                                        "url":         "app.auditadministration.amprocessquery"
-                                    },
-                                    {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCriteria121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SPECIFIC_CRITERIA,
-                                        "url":         "app.specificcriteria.specificcriteriaquery"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "menuName": lang.SET_UP
-                    }
-                ]
-            }
-        };
+"li": [
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": "Commodity to Common Relation",
+              "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userCanViewPage('IPfrmIpCommCrit121') || this.vari[0].ENVIRONMENT === 'PROD');
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.COMMON_CRITERIA,
+              "url": "app.ipcommoncriteria.ipcommoncriteriaquery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpFirstReceipt121);
+                return ngHideValue;
+            },
+              "ifCondation": function () {
+                return (this.vari[0].ENVIRONMENT != 'PROD');
+            },
+              "name": lang.FAI_INSPECT,
+              "url": "app.fai.faiquery"
+              },
+              {
+              "isHide": false,
+              "ifCondation": function () {
+                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N'));
+            },
+              "name": lang.OPERATION_COMMON_RELATION,
+              "url": "app.operationtocommonrelation.operationtocommonquery"
+              },
+              {
+              "isHide": false,
+              "ifCondation": function () {
+                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N'));
+            },
+              "name": lang.PART_GROUP_TO_COMMON_RELATION,
+              "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.AMfrmAmProcToCrit389);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": "Process to Common Relation",
+              "url": "app.auditadministration.amprocessquery"
+              },
+              {
+              "isHide": function ( ) {
+                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCriteria121);
+                return ngHideValue;
+            },
+              "ifCondation": true,
+              "name": lang.SPECIFIC_CRITERIA,
+              "url": "app.specificcriteria.specificcriteriaquery"
+              }             
+            ]
+          }
+        ]
+      },      
+      { 
+      "menuName": lang.SET_UP
+      }
+    ]
+  }
+};
         return megaMenu;
     }
 

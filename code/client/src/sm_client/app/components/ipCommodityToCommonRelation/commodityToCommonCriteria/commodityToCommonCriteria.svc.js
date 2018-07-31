@@ -26,13 +26,18 @@ class OperationToCommonCriteriaService {
         return this.dataService.deleteIpCommToCommonCriteria( params ).then( result => result.data );
     }
 
-    getCriteriaGridColumns ( lang ) {
+    getCriteriaGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment":    'center',
                 "dataField":    'critCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
+                // cellTemplate: (container, options) => {
+                //     container.append(`${options.data.critCode} `);
+                //     // container.append($compile(`<input type="text" ng-model="options.data.critCode">`)($scope))
+                //     container.append($compile(`<i class="glyphicon glyphicon-search" ng-click="vm.openCommonCriteriaForm(true)"></i>`)($scope));
+                // }
             },
             {
                 "alignment":    'center',
