@@ -763,6 +763,10 @@ input[type="button"].btn-block {
     padding-right: 20px!important;
 }
 
+.left-menu-icon img{
+  width: 24px;
+}
+
 a {
     text-shadow: none;
     color: $anchore-color;
@@ -1460,6 +1464,7 @@ $screen-md-min: 992px !default;
 .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover {
   /* Default sidebar menu */
   /* light sidebar menu */ }
+
   .page-sidebar.navbar-collapse,
   .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover.navbar-collapse {
     padding: 0;
@@ -1806,9 +1811,6 @@ $screen-md-min: 992px !default;
     .page-sidebar .sidebar-search.sidebar-search-bordered .input-group .input-group-btn .btn,
     .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .sidebar-search.sidebar-search-bordered .input-group .input-group-btn .btn {
       margin-right: 6px; }
-    .page-sidebar-fixed .page-sidebar .page-sidebar-menu > li > a .icon-img img{
-        width: 24px;
-      }
 
 @media (min-width: 992px) {
   /* 992px */

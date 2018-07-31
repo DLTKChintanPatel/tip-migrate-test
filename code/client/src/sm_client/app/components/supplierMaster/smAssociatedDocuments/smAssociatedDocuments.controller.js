@@ -1,3 +1,4 @@
+// LINT_TAG 2E4A878D071EE0111B3E6355602034A426366C9E966C14CD5A2D29F03E841514
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
