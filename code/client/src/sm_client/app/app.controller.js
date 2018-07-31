@@ -1,4 +1,4 @@
-// LINT_TAG 1274D39A3E674E98C99918CAC07961C773E752C5E7780160EAF971474E41F99
+// LINT_TAG D7A02A96D85C6C0BBB2AB92FFE0BF4A43BCC7B8ED38924D0B633A202B1E8CB58
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6,7 +6,7 @@ import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
 import lodash from 'lodash';
-
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 
 class AppController extends ComponentController {
@@ -27,11 +27,54 @@ class AppController extends ComponentController {
         var self = this;
         this.megaMenuItem = {};
         this.recursiveSelectionEnabled = false;
-        this.selectedRowKeys = [];
-        this.$scope.$watch( "recursiveSelectionEnabled", function ( value ) {
-            self.selectedRowKeys = [];
-        } );
         this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.menu = [
+            { "value": "AC", "name": "AC" },
+            { "value": "AM", "name": "AM" },
+            { "value": "CA", "name": "CA" },
+            { "value": "CH", "name": "CH" },
+            { "value": "DM", "name": "DM" },
+            { "value": "GT", "name": "GT" },
+            { "value": "IP", "name": "IP" },
+            { "value": "NC", "name": "NC" },
+            { "value": "SN", "name": "SN" },
+            { "value": "SPC", "name": "SPC" },
+            { "value": "SPR", "name": "SPR" },
+            { "value": "SM", "name": "SM" },
+            { "value": "TM", "name": "TM" }
+        ];
+        this.favorite = {};
+        this.selectedFavoriteMenu = [];
+
+        this.$scope.$watch( 'selectedMenu', function () {
+            console.log( $scope.selectedMenu );
+            switch ( $scope.selectedMenu.value ) {
+                case 'AC': {
+                    self.dmTreeGridList = self.favorite.acMenu;
+                    break;
+                } case 'AM': {
+                    self.dmTreeGridList = self.favorite.amMenu;
+                    break;
+                } case 'CA': {
+                    self.dmTreeGridList = self.favorite.caMenu;
+                    break;
+                } case 'CH': {
+                    self.dmTreeGridList = self.favorite.hcMenu;
+                    break;
+                } case 'DM': {
+                    self.dmTreeGridList = self.favorite.dmMenu;
+                    break;
+                } case 'GT': {
+                    self.dmTreeGridList = self.favorite.gtMenu;
+                    break;
+                }
+                default: {
+                    self.dmTreeGridList = self.favorite.acMenu;
+                }
+            }
+            self.userCanEditFavorites = true;
+            self.treeListOptions = self.getTreeListGridConfig();
+        } );
 
         this.isManageFavorites = false;
         this.iFavorites = true;
@@ -948,50 +991,39 @@ class AppController extends ComponentController {
         angular.element( '#businessUnitInfo' ).modal( 'show' );
     }
 
-    manageFavorites () {
-        this.dmTreeGridList = [ {
-            "keyId":          1,
-            "Task_Subject":   "Plans 2015",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 0
-        }, {
-            "keyId":          2,
-            "Task_Subject":   "Health Insurance",
-            "Task_Status":    "In Progress",
-            "Task_Parent_ID": 0
-        }, {
-            "keyId":          3,
-            "Task_Subject":   "New Brochures",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 1
-        }, {
-            "keyId":          4,
-            "Task_Subject":   "New Brochures",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 1
-        } ];
+    selectedFevMenu () {
+        console.log( "selected key" );
+        console.log( this.favorite );
 
-        this.recursiveOptions = {
-            "text":           "Recursive Selection",
-            "bindingOptions": {
-                "value": "recursiveSelectionEnabled"
+        this.manageEachModuleFavorite( this.favorite.acMenu );
+        this.manageEachModuleFavorite( this.favorite.amMenu );
+        this.manageEachModuleFavorite( this.favorite.caMenu );
+        this.manageEachModuleFavorite( this.favorite.chMenu );
+        this.manageEachModuleFavorite( this.favorite.dmMenu );
+        this.manageEachModuleFavorite( this.favorite.gtMenu );
+        console.log( this.selectedFavoriteMenu );
+    }
+
+    manageEachModuleFavorite ( module ) {
+        let index = this.selectedFavoriteMenu.length;
+        for ( let i = 0;i < module.length;i++ ) {
+            if ( module[i].markedFavorite == true ) {
+                this.selectedFavoriteMenu[index] = module[i];
+                index = index + 1;
             }
-        };
-        this.treeListOptions = this.getTreeListGridConfig();
-        angular.element( '#selectfavoritesModal' ).modal( 'show' );
+        }
     }
 
     getTreeListGridConfig () {
         let gridConfig = new TreeListController().getGridDefaultConfig();
-        gridConfig.columns = this.getIndentureGridColumns( this.vari[0] );
-        gridConfig.height = 500;
+        gridConfig.columns = this.getFavoriteGridColumns( this.vari[0] );
+        gridConfig.height = 400;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.treelistcanedit',
         };
-
-        gridConfig.selection = {
-            "mode": "multiple"
+        gridConfig.editing = {
+            "mode": 'cell'
         };
         gridConfig.columnChooser = {
             "enabled": false
@@ -1001,10 +1033,18 @@ class AppController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.keyExpr = "keyId";
-        gridConfig.parentIdExpr = "Task_Parent_ID";
+        gridConfig.parentIdExpr = "parentID";
         gridConfig.showRowLines = true;
+
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+        };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            $log.info( e.currentSelectedRowKeys );
+            $log.info( e.currentDeselectedRowKeys );
+            $log.info( e.selectedRowKeys );
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -1013,15 +1053,225 @@ class AppController extends ComponentController {
         return gridConfig;
     }
 
-    getIndentureGridColumns ( lang ) {
+    getFavoriteGridColumns ( lang ) {
         let columns = [
             {
-                "dataField": "Task_Subject",
-                "caption":   "MenuItem",
-                "alignment": "center"
+                "dataField":    "menuHeading",
+                "caption":      "MenuItem",
+                "alignment":    "center",
+                "allowEditing": false
+            },
+            {
+                "dataField":          "markedFavorite",
+                "caption":            "Favorite",
+                "alignment":          "center",
+                "allowEditing":       true,
+                "dataType":           "boolean",
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.markedFavorite == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? true : false );
+                    this.defaultSetCellValue( rowData, newValue );
+                },
             }
         ];
         return columns;
+    }
+    manageFavorites () {
+        // call api to get favorites menu
+        // if favorites is not nul use serve favorites else set default favorites
+
+        this.favorite.acMenu = this.getACMenu();
+        this.favorite.amMenu = this.getAMMenu();
+        this.favorite.caMenu = this.getCAMenu();
+        this.favorite.chMenu = this.getCHMenu();
+        this.favorite.dmMenu = this.getDMMenu();
+        this.favorite.gtMenu = this.getGTMenu();
+
+        angular.element( '#selectfavoritesModal' ).modal( 'show' );
+    }
+
+    getGTMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getDMMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Document Management",
+            "markedFavorite": false,
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Code Maintenance",
+            "markedFavorite": false,
+            "parentID":       4
+        }, {
+            "keyId":          6,
+            "menuHeading":    "Task Code",
+            "markedFavorite": false,
+            "url":            "#",
+            "parentID":       5
+        }, {
+            "keyId":          7,
+            "menuHeading":    "General",
+            "markedFavorite": false,
+            "parentID":       4
+        }, {
+            "keyId":          8,
+            "menuHeading":    "Task Plan Template",
+            "markedFavorite": false,
+            "url":            "#",
+            "parentID":       7
+        }, {
+            "keyId":          9,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getCHMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getCAMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Corrective Action",
+            "markedFavorite": false,
+            "url":            "app.correctiveaction.calist",
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+    getAMMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Audit Management",
+            "markedFavorite": false,
+            "url":            "app.auditprocess.auditlist",
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+    getACMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
     }
 
     megaMenu ( menuName ) {
@@ -1416,12 +1666,12 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389 );
+                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121 );
                                             return ngHideValue;
                                         },
                                         "ifCondation": true,
                                         "name":        "Commodity to Common Relation",
-                                        "url":         "app.auditadministration.amcommodityquery"
+                                        "url":         "app.ipcommoditytocommonrelation.commoditytocommonquery"
                                     },
                                     {
                                         "isHide": function () {
@@ -1992,14 +2242,14 @@ class AppController extends ComponentController {
                                         "isHide":      false,
                                         "ifCondation": true,
                                         "name":        "Routing",
-                                        "url":         "app.shopfloorexecution"
+                                        "url":         "app.masterdata.mdrouting.mdroutingquery"
                                     },
 
                                     {
                                         "isHide":      false,
                                         "ifCondation": true,
                                         "name":        "Work Order",
-                                        "url":         "app.shopfloorexecution"
+                                        "url":         "app.masterdata.mdworkorder.woquery"
                                     }
                                 ]
                             }

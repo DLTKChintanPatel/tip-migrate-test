@@ -1,4 +1,4 @@
-// LINT_TAG 69A61EB26C19D31C6EB66440C09F20D23BEF26B2DCD5A3B346D472C2D0033F4C
+// LINT_TAG 351C2A3D6FA6037846E815C63D6056742048D858C5A192E24E621D5CB7A8F35D
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -128,6 +128,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             this.instructionImage = null;
             this.memoText = null;
+            $( "#instructionsMemo" ).html( "" );
+            this.instructionAttachSettings.attachmentGrp = 0;
         }
 
         if ( this.instructionImage == null ) {
@@ -146,7 +148,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             angular.element( "#sfeImageDiv" ).toggle();
             if ( angular.element( "#sfeImageDiv" ).is( ":visible" ) ) {
                 angular.element( "#instructionsMemo" ).css( 'height', '150px' );
-            }else {
+            } else {
                 angular.element( "#instructionsMemo" ).css( 'height', '600px' );
             }
         } else {

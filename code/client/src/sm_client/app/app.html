@@ -526,13 +526,13 @@
                             <span class="title">{{vm.vari[0].PROCESS_TO_COMMON_RELATION}}</span>
                         </a>
                     </li>
-                    <!-- part group to common relation-->
-                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpCommodityToCriteria121)">
+                    <!-- IP Commodity to common relation-->
+                    <!-- <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.menuAccessMap.IPfrmIpCommodityToCriteria121)">
                         <a ui-sref="app.ipcommoditytocommonrelation.commoditytocommonquery">
                             <i class="glyphicon glyphicon-check"></i>
                             <span class="title">{{vm.vari[0].COMMODITY_TO_COMMON_RELATION}}</span>
                         </a>
-                    </li>
+                    </li> -->
 
 
                 </ul>
@@ -561,7 +561,6 @@
     </div>
 </div>
 
-
 <!-- Manage Favorites model -->
 
 <div class="modal" id="favoritesMenu" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
@@ -575,7 +574,12 @@
                     <div class="row" >
                         <div class="col-md-12" style="min-height: 400px;">
                                     <a  ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; Manage Favorites &gt; </a>
-                                
+                                 
+                                <ul>                               
+                                <li ng-repeat="fm in vm.selectedFavoriteMenu">
+                                    <a ui-sref="{{fm.url}}" data-dismiss="modal" class="nav-link nav-toggle"> {{fm.menuHeading}} </a>
+                                </li>
+                            </ul>
                         </div>                        
                     </div>
                 </div>
@@ -587,8 +591,6 @@
     </div>
 </div>
 
-
-
 <!-- Select Favorites Modal -->
 <div class="modal" id="selectfavoritesModal" tabindex="-1" role="dialog" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -596,23 +598,24 @@
             <div class="modal-header">
                 <h5 class="modal-title">Favorites</h5>
             </div>
-            <div class="modal-body">
-                
+            <div class="modal-body">                
                     <div class="row" >
                         <div class="col-md-12" style="min-height: 400px;">
-                                                     
+                            <label>Module Filter</label>                        
 
-                            <tiptreelist 
+                 <select ng-model="selectedMenu" ng-options="x.value for x in vm.menu"></select>                 
+            <tiptreelist 
              treelistcontainer="vm.treeViewListGridContainer"
              treelistconfig="vm.treeListOptions"
              results="vm.dmTreeGridList"
+             treelistcanedit="vm.userCanEditFavorites"
              ></tiptreelist>
 
                         </div>                        
                     </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.validateUserPassword()"> Save</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.selectedFevMenu()"> Save</button>
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>                
             </div>
         </div>

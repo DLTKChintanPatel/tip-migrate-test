@@ -143,3 +143,24 @@
         </div>
     </div>
 </div>
+
+<!-- Process Code -->
+<div class="modal" id="inspectionIdentProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].INSPECTION_PROCESS_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.inspectionIdentProcessCodeGridContainer" gridconfig="vm.inspectionIdentProcessCodeGridConfig" results="vm.inspectionIdentProcessCodeGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

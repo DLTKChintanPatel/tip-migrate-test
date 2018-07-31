@@ -1,3 +1,4 @@
+// LINT_TAG EBF353EC49550CA6B4D8FE2467A1B02A8C7DF1430F0CA8C9B9BE0786561AE533
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1162,6 +1163,11 @@ class IpInspectIdentController extends IpInspectController {
 
     valChanged () {
         this.domain.setFlagChange( true );
+    }
+
+    inpspectionIdentProcessCodeModal () {
+        angular.element( '#inspectionIdentProcessCodeModal' ).modal( 'show' );
+        this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
     }
 }
 
