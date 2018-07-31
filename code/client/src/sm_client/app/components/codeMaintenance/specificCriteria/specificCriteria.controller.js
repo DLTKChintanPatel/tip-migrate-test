@@ -175,7 +175,7 @@ class SpecificCriteriaController extends ComponentController {
         }
     }
 
-    cencelEdit () {
+    cancelEdit () {
         this.domain.modifiedCritRecord = null;
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = false;
