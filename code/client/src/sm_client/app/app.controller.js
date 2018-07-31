@@ -1992,14 +1992,14 @@ class AppController extends ComponentController {
                                         "isHide":      false,
                                         "ifCondation": true,
                                         "name":        "Routing",
-                                        "url":         "app.shopfloorexecution"
+                                        "url":         "app.masterdata.mdrouting.mdroutingquery"
                                     },
 
                                     {
                                         "isHide":      false,
                                         "ifCondation": true,
                                         "name":        "Work Order",
-                                        "url":         "app.shopfloorexecution"
+                                        "url":         "app.masterdata.mdworkorder.woquery"
                                     }
                                 ]
                             }
