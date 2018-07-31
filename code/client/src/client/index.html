@@ -26,20 +26,20 @@
 	}
 </style>
 <script>
-         var ipInspectionPostMessage = {
-        loginID: "pre",
-        businessUnit: "ERP",
-        orderNum: "6.15.18.4",
-		partNum: "UWA13357-001",
-        operation: "T/I",
-        stepOrder: "45",
+    var ipInspectionPostMessage = {
+        loginID: "ajg",
+        businessUnit: "ORA",
+        orderNum: "280415",
+		partNum: "F22222",
+        operation: "ASSY",
+        stepOrder: "30",
         subStepOrder: "1",
-       serials: ["SN00342"],
-        ipType: "DEFAULT",
+       serials: ['F-000011'],
+        ipType: "GE_DEFAULT",
         lotQty: "1",
-        location: null,
-        factory: "FAC1",
-        workCenter: null,
+        location: "",
+        factory: "",
+        workCenter: "",
         drawingRev: null,
         releaseNum: null,
         warehouse: null,
@@ -51,13 +51,13 @@
 
     var nonconformancePostMessage = {
         atRework: "N",
-        businessUnit: "ERP",	
-        operation: "T/I",
-        orderNum:    "6.15.18.4",
-        stepOrder: "45",
+        businessUnit: "ORA",	
+        operation: "ASSY",
+        orderNum: "280415",
+        stepOrder: "30",
         subStepOrder: "1",
-        serials:  ["SN00342"],
-        lotQty: "1",
+        serials:  ['01','02','03','04','05'],
+        lotQty: "5",
         buyer: null,
         commodity: null,
         contract: null,
@@ -66,10 +66,10 @@
         drawingRev: null,
         factory: "FAC1",
         inspectionQty: null,
-        location: null,
-        loginID: "pre",
+        location: "",
+        loginID: "ajg",
         ncQty: null,
-        ncType: 'AX',
+        ncType: 'GE',
         partCost: null,
         partNum: null,
         partRev: null,
@@ -79,26 +79,26 @@
         project: null,
         summary: null,
         supplierPart: null,
-        workCenter: null,
+        workCenter: "WC100",
     };
 
     var tcPostMessage = {
         businessUnit: "ERP",
-        orderNum:    "6.15.18.4",
+        orderNum: "7.27.18.5",
         loginID: "pre",
-        serials:  ["SN00342"],
+        serials:  ['SN00403'],
     };
 
 
 var woPostMessage = {
-        loginID: "pre",
-		businessUnit: "ERP",
-      	orderNum:    "6.15.18.4",
-        serials:  ["SN00342"],
-		operation: "T/I",
-      	stepOrder: "45",
+        loginID: "ajg",
+		businessUnit: "ORA",
+      	orderNum: "280415",
+        serials:  ['F-000011'],
+		operation: "ASSY",
+      	stepOrder: "30",
       	subStepOrder: "1",
-        ipType: "DEFAULT",
+        ipType: "GE_DEFAULT",
 	};
 	
     //listener for postmessage
