@@ -190,7 +190,8 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setJobdate( (Date) item[7] );
             dto.setProject( (String) item[8] );
             dto.setContract( (String) item[9] );
-            dto.setOrderQty( (BigDecimal) item[10] );
+            //dto.setOrderQty( (BigDecimal) item[10] );
+            dto.setOrderQty((item[10] != null) ? new BigDecimal(((Number)item[10]).toString()) : BigDecimal.ZERO);
             dto.setSchCompleteDate( (Date) item[11] );
             dto.setPlanner( (String) item[12] );
             dto.setSubjobNum( (String) item[13] );
@@ -756,7 +757,8 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setSubjobNum( (String) item[3] );
             dto.setJobdate( (Date) item[4] );
             dto.setProject( (String) item[5] );
-            dto.setOrderQty( (BigDecimal) item[6] );
+            //dto.setOrderQty( (BigDecimal) item[6] );
+            dto.setOrderQty((item[6] != null) ? new BigDecimal(((Number)item[6]).toString()) : BigDecimal.ZERO);
             dto.setPartRevision( (String) item[7] );
             dto.setPlanner( (String) item[8] );
             dto.setSchCompleteDate( (Date) item[9] );
