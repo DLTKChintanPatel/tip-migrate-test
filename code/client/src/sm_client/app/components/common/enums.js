@@ -104,6 +104,8 @@ class Enums {
         this.SFE_OPERATION_MIN_GENERIC_NAME = 'sfeOperationMinimizedView';
         this.SFE_INTCUSTDATA_GENERIC_NAME = 'sfeinternalcustdatalist';
         this.SFE_INTCUSTDATA_GRID_CONTAINER = 'sfeinternalcustomergrid';
+        this.SFE_TRANSACTIONS_GENERIC_NAME = 'sfetransactions';
+        this.SFE_TRANSACTIONS_GRID_CONTAINER = 'transGridContainer';
 
         // MRU
         this.MRUWORKORDER = "workorder";

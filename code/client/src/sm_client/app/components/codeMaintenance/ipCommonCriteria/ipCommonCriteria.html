@@ -57,26 +57,26 @@
 <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="ipTypes" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="iptype" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriteriaquery"
+                <a id="iptype" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.ipcommoncriteria.ipcommoncriteriaquery"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].QUERY}}
                     </a>
             </li>
             <li id="ipListing" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriterialist"
+                <a id="iplist" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.ipcommoncriteria.ipcommoncriterialist"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].LIST}}
                     </a>
             </li>
             <li id="ipIdentification" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="ipIdent" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriteriadetail"
+                <a id="ipIdent" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.ipcommoncriteria.ipcommoncriteriadetail"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].COMMON_CRITERIA}}
                     </a>
             </li>
             <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:18em">
-                <a id="ipInspect" ng-attr-title="{{vm.vari[0].REVIEWER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipcommoncriteria.sfeipcommoncriteriareview"
-                    aria-controls="tab_disposition" role="tab">
+                <a id="ipInspect" ng-attr-title="{{vm.vari[0].REVIEW_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.ipcommoncriteria.ipcommoncriteriareview"
+                    aria-controls="tab_disposition" role="tab" ng-disabled="!vm.isReviewEnabled()">
                         {{vm.vari[0].REVIEW_APPROVAL}}
                     </a>
             </li>
@@ -86,30 +86,29 @@
 <ui-view></ui-view>
 </div>
 
-<!-- General warning model -->
-<div class="modal" id="ipCommonCriteriaWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal fade" id="ipCommonCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{vm.ipCommonCriteriaWarningMessage}}
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;" ng-click="vm.clickWarningOk()">{{vm.vari[0].OK }}</div></button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Yes/No Warning Model -->
-<div class="modal2" id="ipCommonCriteriaWarningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vm.vari[0].YES}}</div></button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="ipCommonCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
             </div>
         </div>
     </div>

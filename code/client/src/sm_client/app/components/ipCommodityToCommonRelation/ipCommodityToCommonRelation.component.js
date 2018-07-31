@@ -1,7 +1,7 @@
 'use strict';
 
 import template from './ipCommodityToCommonRelation.html!text';
-import controller from './ipCommodityToCommonRelation.controller';
+import controller from './ipCommodityToCommonRelationState.controller';
 
 let ipCommodityToCommonRelationComponent = function(){
 	return {
