@@ -2049,58 +2049,59 @@ public class InspectionDAO extends BaseDAO {
     
     public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCrit(IpSpecificCriteriaRequestDTO request, boolean useHistory){
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT * \n");
+        sql.append(" SELECT * \n");
         if(useHistory){
-            sql.append( "FROM IP_CRITERIA_HIST WHERE CRIT_CODE <> 'DFLT' AND \n" );
+            sql.append( " FROM IP_CRITERIA_HIST WHERE CRIT_CODE <> 'DFLT' \n" );
         }
         else{
-            sql.append( "FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT' AND \n" );
+            sql.append( " FROM IP_CRITERIA WHERE CRIT_CODE <> 'DFLT' \n" );
         }
         
 
-        sql.append(" ((CRIT_CODE = :critCode))  AND");
+        sql.append(" AND  ((CRIT_CODE = :critCode))  AND ");
 
   
 
-        if(!isNullorEmpty(request.getOperationCode())){
-            sql.append(" ((OPERATION_CODE = :operationCode) or");
+        if(!isNullorEmpty(request.getOperationCode())) {
+            sql.append(" ((OPERATION_CODE = :operationCode) or ");
         }
         else{
-            sql.append("( ");
+            sql.append(" ( ");
         }
-        sql.append(" (OPERATION_CODE is null) or (OPERATION_CODE = '')) AND");
+        
+        sql.append(" (OPERATION_CODE is null) or (OPERATION_CODE = '')) AND ");
 
         if(!isNullorEmpty(request.getPartNumber())){
             sql.append(" ((PART_NUMBER = :partNumber) or ");
         }
         else{
-            sql.append("( ");
+            sql.append(" ( ");
         }
-        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '')) AND");
+        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '')) AND ");
 
         if(!isNullorEmpty(request.getProcessCode())){
             sql.append(" ( (PROCESS_CODE = :processCode) or ");
         }
         else{
-            sql.append("( ");
+            sql.append(" ( ");
         }
-        sql.append(" (PROCESS_CODE is null)  or  (PROCESS_CODE = '')) AND");
+        sql.append(" (PROCESS_CODE is null)  or  (PROCESS_CODE = '')) AND ");
 
         if(!isNullorEmpty(request.getPartRevision())){
             sql.append(" ((PART_REVISION = :partRevision) or ");
         }
         else{
-            sql.append("( ");
+            sql.append(" ( ");
         }
-        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND");
+        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND ");
         
         if(!isNullorEmpty(request.getCustomer())){
             sql.append(" ((CUSTOMER_NUMBER = :customerNumber) or ");
         }
         else{
-            sql.append("( ");
+            sql.append(" ( ");
         }
-        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '')) AND");
+        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '')) AND ");
         
         if(request.getStepOrder() != null){
             sql.append(" ((STEP_ORDER = :stepOrder) or ");
@@ -2108,7 +2109,7 @@ public class InspectionDAO extends BaseDAO {
         else{
             sql.append("( ");
         }
-        sql.append(" (STEP_ORDER is null)  or  (STEP_ORDER = '')) AND");
+        sql.append(" (STEP_ORDER is null)  or  (STEP_ORDER = 0)) AND");
         
         if(request.getStepOrderSub()!= null){
             sql.append(" ((STEP_ORDER_SUB = :stepOrderSub) or ");
@@ -2116,7 +2117,7 @@ public class InspectionDAO extends BaseDAO {
         else{
             sql.append("( ");
         }
-        sql.append(" (STEP_ORDER_SUB is null)  or  (STEP_ORDER_SUB = '')) AND");
+        sql.append(" (STEP_ORDER_SUB is null)  or  (STEP_ORDER_SUB = 0)) AND");
         
         
         sql.append("  BUSINESS_UNIT = :businessUnit  \n");
