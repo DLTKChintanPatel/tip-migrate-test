@@ -17,6 +17,7 @@ let treeListComponent = function(){
 			treelistconfig: '=',
 			results: '=',
 			treelistcolumns: '=',
+			treelistcanedit: '=',
 			lang: '=',
 			pagescope: '='
 		},
