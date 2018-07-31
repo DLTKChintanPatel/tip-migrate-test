@@ -379,7 +379,7 @@ public class OperationDAO extends BaseDAO {
             else{
                 session.update(operationRecord);
             }
-            session.save(extensionProperties);
+            session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             tx.commit(); 
             session.close(); 

@@ -64,8 +64,11 @@ import subprocess
 import re
 import random
 
+script = os.path.dirname(sys.argv[0])
+fscript = os.path.abspath(script)
+
 PMD_PATH = 'C:\\pmd-bin-6.3.0\\bin\\pmd.bat'
-PMD_RULESET = 'rulesets/java/basic.xml,rulesets/java/imports.xml,rulesets/java/unusedcode.xml'
+PMD_RULESET = fscript + '\\tiprules.xml'
 
 changeRegex = re.compile(r'^(?:.M|A.|M.|\?\?)\ (.*\.java|.*/)$')
 

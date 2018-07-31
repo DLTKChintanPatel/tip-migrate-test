@@ -2751,6 +2751,9 @@ WO_BOM = Work Order BOM
 CURR_ROUTING_HEADER_REV = Current Routing Header Revision
 AUDIT_TRAIL_ROUTING_HEADER_REV = Audit Trail Routing Header Revision
 STEP_ORDER_NOTES = Step Order Notes
+RECEIVER_REQUIRED = Please enter a valid Receiver Number before continuing
+PO_SET_VALID_REQUIRED = Please enter a valid PO Number / Release Number / PO Line Number combination before continuing
+
 SUBMIT_DOC = Submit Document(s)
 DOC_SUBMITTAL = Document Submittal
 SELECT_FILES = Select Files
