@@ -1,4 +1,4 @@
-// LINT_TAG 3D2BC890C8E02FB8FF427BB8EEB25C2CB5EAB8AD91A3BA961E269F06F65A24CF
+// LINT_TAG D8791626006D2CDC26D4E23C200E77F0A12337F3E1EC82ECD070EC3834CA1497
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.IpCommCrit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -16,17 +15,17 @@ import java.util.List;
  */
 public class SaveIpCommonCriteriaRequestDTO extends BaseDTO {
 
-    private IpCommCrit critRecord;
+    private IpCommCritWithText critRecord;
     private String businessUnit;
     private boolean isCreating;
     private boolean isUpdating;
     private List<String> userAcceptedWarnings;
 
-    public IpCommCrit getCritRecord () {
+    public IpCommCritWithText getCritRecord () {
         return critRecord;
     }
 
-    public void setCritRecord ( IpCommCrit critRecord ) {
+    public void setCritRecord ( IpCommCritWithText critRecord ) {
         this.critRecord = critRecord;
     }
 
