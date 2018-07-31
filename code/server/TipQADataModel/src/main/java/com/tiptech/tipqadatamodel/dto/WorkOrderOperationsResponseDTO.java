@@ -1,3 +1,4 @@
+// LINT_TAG 3EACBED79AC6C6D3B7B43F81D470843AB9F33EDFE7C69A0BFBA242049359486A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,7 +120,6 @@ public class WorkOrderOperationsResponseDTO {
         this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
         this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
         this.operationDesc = (String) element[40];
-        //this.workOrderQty = ( element[41] != null ) ? (BigDecimal) element[41] : BigDecimal.ZERO;
         this.workOrderQty = (element[41] != null) ? new BigDecimal(((Number)element[41]).toString()) : BigDecimal.ZERO;
         this.ipCompletedQty = ( element[42] != null ) ? (BigDecimal) element[42] : BigDecimal.ZERO;
         this.prevFailedCount = ( element[43] != null ) ? new BigDecimal( ( (Number) element[43] ).toString() ) : BigDecimal.ZERO;
@@ -521,13 +521,12 @@ public class WorkOrderOperationsResponseDTO {
         this.ncClosedFlagCount = ncClosedFlagCount;
     }
 
-    public String getReqSfeWitness() {
+    public String getReqSfeWitness () {
         return reqSfeWitness;
     }
 
-    public void setReqSfeWitness(String reqSfeWitness) {
+    public void setReqSfeWitness ( String reqSfeWitness ) {
         this.reqSfeWitness = reqSfeWitness;
     }
-    
-    
+
 }
