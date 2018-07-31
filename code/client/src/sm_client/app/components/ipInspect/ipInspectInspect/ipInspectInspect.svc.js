@@ -448,6 +448,7 @@ class ipInspectInspectService {
                 "alignment":    "center",
                 "dataField":    'passQty',
                 "caption":      lang.PASS_QUANTITY,
+                "allowEditing": ipRec.isSerialized == 'T' ? true : false,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.passQty;
                     if ( options.data.passQty > 0 ) {
@@ -458,6 +459,7 @@ class ipInspectInspectService {
             {
                 "alignment":    "center",
                 "dataField":    'failQty',
+                "allowEditing": ipRec.isSerialized == 'T' ? true : false,
                 "caption":      lang.FAIL_QUANTITY,
                 "cellTemplate": function ( container, options ) {
                     container[0].innerText = options.data.failQty;
