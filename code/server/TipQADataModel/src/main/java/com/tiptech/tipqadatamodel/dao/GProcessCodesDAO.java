@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.AmAuditToProc;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
@@ -243,6 +244,15 @@ public class GProcessCodesDAO {
         query.setParameterList( "businessUnitList", businessUnitList );
         
         response = query.list();
+        return response;
+    }
+    
+    public List<IpRecordToProc> getIpRecordToProcessCode(Long ipsn){
+        List<IpRecordToProc> response = null;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecordToProc.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        response = cr.list(); 
         return response;
     }
     
