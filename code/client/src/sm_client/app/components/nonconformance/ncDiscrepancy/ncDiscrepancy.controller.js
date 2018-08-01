@@ -764,7 +764,8 @@ class ncDiscrepancyController extends NonconformanceController {
         // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
         // however a line qty is ALWAYS required
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
-        this.setElementState( "lineQty", !this.isNcNonTraceable, "O", "F" );
+        let lineQtyReadOnly = this.isNcNonTraceable == false ? "T" : "F";
+        this.setElementState( "lineQty", lineQtyReadOnly, "O", "F" );
         this.lookUpUIElementById.lineQty.isRequired = true;
 
         let validate = "O";
