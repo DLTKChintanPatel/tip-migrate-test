@@ -1,4 +1,4 @@
-// LINT_TAG DD9F87D3BE367562512A99A37B0298F05F5A900E0E159613FDB1464071D70FAA
+// LINT_TAG 168364D44B4434AACB7A9163B455D6FA07054E36403F84B39B8EE00F9A18F61
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -833,6 +833,9 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         List<IpCommCrit> response = cr.list();
+        for(IpCommCrit entry : response) {
+            entry.setIsReviewTextRevised("F");
+        }
         return response;
     }
     
@@ -905,6 +908,9 @@ public class CriteriaDAO extends BaseDAO{
             cr.add(Restrictions.eq("requireRevision", "T"));
         }
         List<IpCommCrit> response = cr.list();
+        for(IpCommCrit entry : response) {
+            entry.setIsReviewTextRevised("F");
+        }
         return response;
     }
     
@@ -1481,7 +1487,6 @@ public class CriteriaDAO extends BaseDAO{
     
     //sets extension table rStatus to "I"
     public boolean deleteIpCommodityToCommonCriteria(IpCommodityToCommonCritRequestDTO request) throws Exception {
-        IpCommToCrit ipCommToCrit = new IpCommToCrit();
         IpCommToCritExt ipCommToCritExt = new IpCommToCritExt();
        
         Transaction tx = null;
