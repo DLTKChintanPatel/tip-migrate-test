@@ -181,6 +181,9 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        gridConfig.filterRow = {
+            "visible": 'true'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
