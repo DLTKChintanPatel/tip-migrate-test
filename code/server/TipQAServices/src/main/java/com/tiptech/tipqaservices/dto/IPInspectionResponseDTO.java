@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
@@ -40,6 +41,9 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private List<String> userAcceptedWarnings;
     private ipDuplicateDTO duplicateWarning;
     private boolean isFromSfe;
+    
+    //added for for grid of processCode's
+    private List<GProcessCodes> processCodeRel;
 
     // used if we shouldn't repeat faiComplete items
     private Long faiIpsn;
@@ -50,6 +54,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
         processCodeList = new ArrayList<>();
         specificCriteriaDTOList = new ArrayList<>();
         userAcceptedWarnings = new ArrayList<>();
+    }
+
+    public List<GProcessCodes> getProcessCodeRel() {
+        return processCodeRel;
+    }
+
+    public void setProcessCodeRel(List<GProcessCodes> processCodeRel) {
+        this.processCodeRel = processCodeRel;
     }
 
     public boolean isIsFromSfe() {

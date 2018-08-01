@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
@@ -378,11 +379,25 @@ public class InspectionService {
                         userInfo.getBusinessUnit() );
         response.setgSkillsToEmpList( gSkillsToEmpList );
         
+        //get relation of process codes
+        List<IpRecordToProc> recordToProcess = gProcessCodesDAO.getIpRecordToProcessCode(ipRec.getIpsn());
+        List<GProcessCodes> recordProcessCodes = new ArrayList<>();
+        
+        //needed for defect code?!?
+        List<String> processCodeStringList = new ArrayList<>();
+        for(IpRecordToProc procRec : recordToProcess){
+            recordProcessCodes.add(gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false));
+            
+            //needed for defect code?!?
+            processCodeStringList.add(procRec.getProcessCode());
+        }
+        response.setProcessCodeRel(recordProcessCodes);
+
         List<GDefectCodes> gDefectCodeList
                 = inspectionDAO.getDefectCodeList( businessUnits,
                         ipTypeDBObj.getUseProcessToDefect(),
                         ipTypeDBObj.getUseDefectLocRel(),
-                        response.getProcessCodeList() );  //mob 10/4/2016 #33271
+                        processCodeStringList );  //mob 10/4/2016 #33271
 
         List<DefectCodeSubsetDTO> defectCodeSubsetDTOList = new ArrayList();
         for ( GDefectCodes dto : gDefectCodeList ) {
