@@ -1,4 +1,5 @@
-// LINT_TAG 369254A52A085ED116D70B36F3687FAF1E912479D5BF94E0DA34B68D34D73FD4
+// LINT_TAG 7FAB8F162887B4D939350D8353CD7FEC600EEE722C04C90807F2BCD0F5E3E26C
+﻿// LINT_TAG 369254A52A085ED116D70B36F3687FAF1E912479D5BF94E0DA34B68D34D73FD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3103,7 +3104,7 @@ class DataService {
     getIpCommToCommonCriteria ( params ) {
         return this.doPut( 'getIpCommodityToCommonCriteria', params );
     }
-    
+
     getIpCommodityToCommonCriteriaList ( params ) {
         return this.doPut( 'getIpCommodityToCommonCriteriaList', params );
     }
@@ -3147,7 +3148,7 @@ class DataService {
         return this.doPut( 'getIpProcessToCommonCriteria', params );
     }
 
-    saveOrUpdateIpProcessToCommonCriteria  ( params ) {
+    saveOrUpdateIpProcessToCommonCriteria ( params ) {
         return this.doPut( 'createOrUpdateIpProcessToCommonCriteria', params );
     }
 
@@ -3243,7 +3244,6 @@ class DataService {
         return this.doPut( 'deletespecificinstructiondata', params );
     }
 
-    
     saveUserFavorites ( params ) {
         return this.doPut( 'web/setUserFavorites', params );
     }

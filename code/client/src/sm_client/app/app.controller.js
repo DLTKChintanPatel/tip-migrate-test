@@ -1,4 +1,4 @@
-// LINT_TAG D7A02A96D85C6C0BBB2AB92FFE0BF4A43BCC7B8ED38924D0B633A202B1E8CB58
+// LINT_TAG EF7241ECA70DFCFC41EA78429B0C6B7DBF2642BA2555062E3269548C7EB6875B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1811,7 +1811,7 @@ updateSelectedFavoriteMenu () {
                                             return ( this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
                                         },
                                         "name": lang.SERIALNUM_ASSIGNMENT,
-                                        "url":  "app.shopfloorexecution.sfeserialassign"
+                                        "url":  "serialassign"
                                     },
                                     {
                                         "isHide": function () {
@@ -1985,7 +1985,7 @@ updateSelectedFavoriteMenu () {
                                         },
                                         "ifCondation": true,
                                         "name":        lang.SERIALNUM_ASSIGNMENT,
-                                        "url":         "app.shopfloorexecution.sfeserialassign"
+                                        "url":         "serialassign"
                                     }
                                 ]
                             }
