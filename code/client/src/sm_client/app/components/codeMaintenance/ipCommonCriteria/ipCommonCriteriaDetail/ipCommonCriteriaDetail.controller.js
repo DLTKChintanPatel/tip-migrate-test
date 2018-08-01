@@ -1,4 +1,4 @@
-// LINT_TAG 9DBFFA3E41C105BB0C6DC64852F884C8D8B0961B68A8FB406E4BF2F71F7EF2EE
+// LINT_TAG F014CFF189A12B3B14749440A8305C76D325DDE8781B907F4CEB80AD8DB9E603
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -941,7 +941,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.ipcommoncriteriadomain.modifiedCritRecord ) ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
+                    angular.element( '#ipCommonCriteriaDetailWarningModal' ).modal( 'show' );
                 } else {
                     this.updateDomainCritObjectOnTabChange();
                 }
