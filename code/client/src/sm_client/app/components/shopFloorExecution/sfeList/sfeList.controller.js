@@ -1,4 +1,4 @@
-// LINT_TAG C162C246DA277E9FBD4CCB1D5AB098748287A12C912CECB92925686B9583B0F1
+// LINT_TAG 94047F73E07C4F6A1A58CC51287C5A61D1E20C7D7E4C03776FB7C215B30D38E9
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -260,7 +260,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'sfeList.onRowClick', e );
 
-            if ( e.key && e.rowType != 'group' ){
+            if ( e.key && e.rowType != 'group' ) {
                 let rowData = e.key;
                 let promise1 = super.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
                 promise1.then( result => {
