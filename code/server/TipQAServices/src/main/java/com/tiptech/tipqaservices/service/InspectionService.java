@@ -1,4 +1,4 @@
-// LINT_TAG C9C5735E9B2B8D3E4BB64BE3E2953EA5042C234AE6728821DC443B7D07B41345
+// LINT_TAG 3A0A86074F29A1A31C53169F4BB7056729BC73AC82105649C368109CBBA40777
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -41,6 +41,7 @@ import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
@@ -129,6 +130,7 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.IpSetupDTO;
@@ -378,11 +380,25 @@ public class InspectionService {
                         userInfo.getBusinessUnit() );
         response.setgSkillsToEmpList( gSkillsToEmpList );
         
+        //get relation of process codes
+        List<IpRecordToProc> recordToProcess = gProcessCodesDAO.getIpRecordToProcessCode(ipRec.getIpsn());
+        List<GProcessCodes> recordProcessCodes = new ArrayList<>();
+        
+        //needed for defect code?!?
+        List<String> processCodeStringList = new ArrayList<>();
+        for(IpRecordToProc procRec : recordToProcess){
+            recordProcessCodes.add(gProcessCodesDAO.getProcessCode(procRec.getProcessCode(), businessUnits, EnumTypes.MODULE_NAME.IP, false));
+            
+            //needed for defect code?!?
+            processCodeStringList.add(procRec.getProcessCode());
+        }
+        response.setProcessCodeRel(recordProcessCodes);
+
         List<GDefectCodes> gDefectCodeList
                 = inspectionDAO.getDefectCodeList( businessUnits,
                         ipTypeDBObj.getUseProcessToDefect(),
                         ipTypeDBObj.getUseDefectLocRel(),
-                        response.getProcessCodeList() );  //mob 10/4/2016 #33271
+                        processCodeStringList );  //mob 10/4/2016 #33271
 
         List<DefectCodeSubsetDTO> defectCodeSubsetDTOList = new ArrayList();
         for ( GDefectCodes dto : gDefectCodeList ) {
@@ -3667,7 +3683,7 @@ public class InspectionService {
     
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        IpCommCrit requestData = request.getCritRecord();
+        IpCommCritWithText requestData = request.getCritRecord();
         IpCommCrit ipCommonCriteria = null;
         long ipCommCritPk = 0;
         if(request.isIsUpdating()){
@@ -3724,10 +3740,29 @@ public class InspectionService {
         
         if(ipCommonCriteria != null && isNullorEmpty(request.getMessage())){
             // TODO: Validate the data based on requirements
-            org.springframework.beans.BeanUtils.copyProperties(requestData, ipCommonCriteria, PropertyHelper.getNullPropertyNames(request));
+            IpCommCrit requestIpCommonCriteria = requestData.convertToIpCommCrit();
+            org.springframework.beans.BeanUtils.copyProperties(requestIpCommonCriteria, ipCommonCriteria, PropertyHelper.getNullPropertyNames(request));
             
             if(ipCommCritPk != 0){
                 ipCommonCriteria.setIpCommCritPk(ipCommCritPk);
+            }
+            
+            if(!isNull(requestData.getIsInstTextRevised()) && requestData.getIsInstTextRevised().equals("T")){
+                long instMtsn = this.saveMemoText(requestData.getInstText(), requestData.getBusinessUnit(), requestData.getInstMtsn());
+                ipCommonCriteria.setInstMtsn(instMtsn);
+            }
+            
+            if(!isNull(requestData.getIsReviewTextRevised()) && requestData.getIsReviewTextRevised().equals("T")){
+                long reviewMtsn = this.saveMemoText(requestData.getReviewText(), requestData.getBusinessUnit(), requestData.getReviewCommentsMtsn());
+                ipCommonCriteria.setReviewCommentsMtsn(reviewMtsn);
+            }
+            
+            if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
+                ipCommonCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
+            }
+
+            if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
+                ipCommonCriteria.setDateApproved(dateUtils.getCurrentDBDate());
             }
             
             ipCommonCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -3746,7 +3781,12 @@ public class InspectionService {
 //                            ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised())) ||
 //                            ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
             
-            request.setCritRecord(ipCommonCriteria);
+            org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
+            requestData.setIsInstTextRevised("F");
+            requestData.setIsReviewTextRevised("F");
+            requestData.setIsCompletedByModified("F");
+            requestData.setIsApprovedByModified("F");
+            request.setCritRecord(requestData);
         }
         
         return request;   
