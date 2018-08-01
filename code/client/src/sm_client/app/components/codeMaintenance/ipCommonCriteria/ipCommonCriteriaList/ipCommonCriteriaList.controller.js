@@ -1,4 +1,4 @@
-// LINT_TAG E8D2BBF35E68D091F65B8699FCFA06BF5C99B78F38ABBE2D6808A7B08043A35F
+// LINT_TAG 870CD1E4B7F898C8B066D7BA2E0B799856A7616DFBC0C3EB1E040352A91EB97B
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -30,6 +30,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.deleteDisable = true;
         this.ipcommoncriteriadomain.createNewDisable = true;
         this.ipcommoncriteriadomain.saveDataDisable = true;
+        this.updateButtons();
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ipCommonCriteriaList tip:logout" );
@@ -62,7 +63,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     loadListData () {
-        this.ipCommonCriteriaList = this.ipcommoncriteriadomain.criteriaGridData ? this.ipcommoncriteriadomain.criteriaGridData: [];
+        this.ipCommonCriteriaList = this.ipcommoncriteriadomain.criteriaGridData ? this.ipcommoncriteriadomain.criteriaGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.ipCommonCriteriaList );
 
         this.mapSource = new DevExpress.data.DataSource( {

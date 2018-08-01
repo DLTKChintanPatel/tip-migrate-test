@@ -1,4 +1,4 @@
-// LINT_TAG DCD92A4A2F857251CA68EEBBC2B581860F76DBD1419FB11476A6E20266066F08
+// LINT_TAG AF2D468FCF283D405420036CDADE1F43D0859BB9FBE06D4EE1E6646C7FFF0D0F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -49,8 +49,17 @@ class IpCommonCriteriaController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = false;
         this.domain.createNewDisable = false;
+        this.updateButtons();
         this.updateHeaderInfo( record );
+        this.updateTextRevision();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
+
+    updateTextRevision () {
+        if ( this.domain.selectedListRow ) {
+            this.domain.selectedListRow.isReviewTextRevised = 'F';
+            this.domain.selectedListRow.isInstTextRevised = 'F';
+        }
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -159,11 +168,10 @@ class IpCommonCriteriaController extends ComponentController {
                     this.domain.selectedListRow = null;
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
-                    this.$state.go('app.ipcommoncriteria.ipcommoncriterialist');
+                    console.log( "GOING TO LIST!" );
+                    this.$state.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
                 }
             } );
-        } else {
-            this.cancelNewRecord();
         }
     }
 
@@ -173,6 +181,8 @@ class IpCommonCriteriaController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
+        this.updateButtons();
+        this.updateTextRevision();
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
@@ -190,12 +200,6 @@ class IpCommonCriteriaController extends ComponentController {
     //         "engineering":     this.domain.ipSetup && this.domain.ipSetup.dfltEngineering === 'T' ? 'T' : 'F'
     //     };
     // }
-
-    cancelNewRecord () {
-        this.domain.selectedListRow = null;
-        this.domain.editingRecord = false;
-        this.domain.newRecord = false;
-    }
 
     copyCommonCriterion ( commonCriterion ) {
         let newCommonCriterion = {};
@@ -279,8 +283,13 @@ class IpCommonCriteriaController extends ComponentController {
             } else {
                 // this.domain.modifiedCritRecord = null;
                 if ( params.isUpdating ) {
+                    let index = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                    if ( index != -1 ) {
+                        this.domain.criteriaGridData[index] = data.critRecord;
+                    }
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
                 } else {
+                    this.domain.criteriaGridData.push( data.critRecord );
                     this.domain.currentGridResults.push( data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }
@@ -435,8 +444,11 @@ class IpCommonCriteriaController extends ComponentController {
         }
     }
 
-    checkSaveDataFlag () {
-        return this.domain.saveDataDisable;
+    updateButtons () {
+        $( '#createNewCritButton' ).prop( 'disabled', this.domain.createNewDisable );
+        $( '#deleteRecordButton' ).prop( 'disabled', this.domain.deleteDisable );
+        $( '#saveRecordButton' ).prop( 'disabled', this.domain.saveDataDisable );
+        $( '#cancelRecordChangesButton' ).prop( 'disabled', this.domain.saveDataDisable );
     }
 }
 
