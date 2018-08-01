@@ -1,4 +1,4 @@
-// LINT_TAG AB5DB8E9A9D8A371FA1029666F23A3F4C8A606772C573F31EDA84976AB305569
+// LINT_TAG 35FCE84C37D3490A636B35330A3B8FDE858FF87A160974A876752D91DDF1D009
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
-    constructor ( ipCommonCriteriaReviewService, dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'ipCommonCriteriaReview', dataService, ipcommoncriteriadomain, ipCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( ipCommonCriteriaReviewService, dataService, $state, ipcommoncriteriadomain, $stateParams, $q, $scope, $location, $timeout ) {
+        super( 'ipCommonCriteriaReview', dataService, ipcommoncriteriadomain, ipCommonCriteriaReviewService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -33,7 +33,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         } );
 
         $scope.$on( 'UPDATE_DOMAIN_OBJ', function ( event, arg ) {
-            self.updateDomainCritObject();
+            self.updateDomainCritObjectOnTabChange();
         } );
 
         $scope.$on( 'LANGUAGE_READY', function () {
@@ -66,10 +66,9 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
-            console.log( `this.critRecord.isReviewTextRevised: ${JSON.stringify( this.critRecord.isReviewTextRevised )}` );
             // this.dateApproved = this.frmtDateToDate(this.critRecord.dateApproved);
             // this.dateCompleted = this.frmtDateToDate(this.critRecord.dateCompleted);
-            if ( !this.critRecord.isReviewTextRevised || this.critRecord.isReviewTextRevised == 'F' ) {
+            if ( this.critRecord.isReviewTextRevised == 'F' ) {
                 this.loadReviewCommentMemoText();
             } else {
                 $( "#reviewApprovalComments" ).html( this.critRecord.reviewText );
@@ -85,24 +84,20 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.isScreenReadOnly = false;
         this.ipcommoncriteriadomain.createNewDisable = true;
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType == "V" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             $( '#reviewApprovalComments' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.ipcommoncriteriadomain.deleteDisable = true;
-            if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType == "V" ) {
+            if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" ) {
                 this.ipcommoncriteriadomain.createNewDisable = true;
             }
         }
-        this.updateButtons();
     }
 
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
-            this.ipcommoncriteriadomain.saveDataDisable = false;
-            this.ipcommoncriteriadomain.createNewDisable = true;
-            this.ipcommoncriteriadomain.deleteDisable = true;
-            this.updateButtons();
+            this.dataChangedParentClass();
         }
     }
 
@@ -114,8 +109,6 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
             "mtsn":         this.critRecord.reviewCommentsMtsn,
             "businessUnit": this.critRecord.businessUnit
         };
-
-        console.log( `reviewCommentsMtsn: ${this.critRecord.reviewCommentsMtsn}` );
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.ipCommonCriteriaReviewService.getMemoText( memoTextReqDto )
@@ -139,7 +132,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         return deferred.promise;
     }
 
-    updateDomainCritObject () {
+    updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
@@ -152,9 +145,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
 
     readyForApproval () {
         if ( !this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp() ) {
-            this.critRecord.dateCompleted = this.dateToFrmtDate( new Date() );
             this.critRecord.completedBy = this.userData.loginId;
-            this.critRecord.critStatus = 'W';
             this.critRecord.isCompletedByModified = "T";
             this.isDataModified = true;
             this.saveRecord();
@@ -163,9 +154,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
 
     markAsApproved () {
         if ( !this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp() ) {
-            this.critRecord.dateApproved = this.dateToFrmtDate( new Date() );
             this.critRecord.approvedBy = this.userData.loginId;
-            this.critRecord.critStatus = 'A';
             this.critRecord.isApprovedByModified = "T";
             this.isDataModified = true;
             this.saveRecord();
@@ -175,7 +164,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
     isLoginIdSameAsRevisedBy () {
         if ( this.ipcommoncriteriadomain.ipSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId ) {
             this.warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
-            angular.element( '#ipCommonCriteriaReviewWarningModal' ).modal( 'show' );
+            angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
             return true;
         }
         return false;
@@ -185,7 +174,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         if ( this.ipcommoncriteriadomain.ipSetup.approvalGroup && ( this.userData.approvalGroups.IP.indexOf( this.ipcommoncriteriadomain.ipSetup.approvalGroup ) == -1 ) ) {
             this.warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
             this.warningMessage = this.warningMessage.replace( "%1%", this.ipcommoncriteriadomain.ipSetup.approvalGroup );
-            angular.element( '#ipCommonCriteriaReviewWarningModal' ).modal( 'show' );
+            angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
             return true;
         }
         return false;
@@ -198,13 +187,12 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( ( super.getGoingToState().includes( "app.ipcommoncriteria.ipcommoncriterialist" ) || super.getGoingToState().includes( "app.ipcommoncriteria.ipcommoncriteriaquery" ) )
-                        && this.isDataModified ) {
+                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.ipcommoncriteriadomain.modifiedCritRecord ) ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#ipCommonCriteriaReviewWarningModal' ).modal( 'show' );
+                    angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
                 } else {
-                    this.updateDomainCritObject();
+                    this.updateDomainCritObjectOnTabChange();
                 }
                 doLogout = false;
 
