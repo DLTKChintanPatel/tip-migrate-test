@@ -1,4 +1,4 @@
-// LINT_TAG 1274D39A3E674E98C99918CAC07961C773E752C5E7780160EAF971474E41F99
+// LINT_TAG E068AA09254AA4618BDBF7A17772D62EF5116D18725DBAC63BCC14C484B997F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1120,7 +1120,7 @@ class AppController extends ComponentController {
                                             return ( this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
                                         },
                                         "name": lang.SERIALNUM_ASSIGNMENT,
-                                        "url":  "app.shopfloorexecution.sfeserialassign"
+                                        "url":  "serialassign"
                                     },
                                     {
                                         "isHide": function () {
@@ -1294,7 +1294,7 @@ class AppController extends ComponentController {
                                         },
                                         "ifCondation": true,
                                         "name":        lang.SERIALNUM_ASSIGNMENT,
-                                        "url":         "app.shopfloorexecution.sfeserialassign"
+                                        "url":         "serialassign"
                                     }
                                 ]
                             }
