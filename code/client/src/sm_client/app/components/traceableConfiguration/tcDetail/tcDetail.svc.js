@@ -1,4 +1,4 @@
-// LINT_TAG 25FD5A75E880397484E1199203419B01F6C70485C803F5750FFA36D3C7262D5A
+// LINT_TAG 832BA6946F52E77FD0A4579B3BA38133E4E723CC2CEB71D7A9252DD8BAC00DB6
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1733,7 +1733,7 @@ class tcDetailService {
         return true;
     }
 
-    rowUpdating ( e, thisScope ) {
+    rowUpdating ( e, thisScope, columns ) {
         $log.info( 'rowUpdating:e', e );
         // this.stopNav = true;
         // if((e.oldData.softwareRequired == "F" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "") || (!e.oldData.softwareCscName && !e.newData.softwareCscName) || (e.oldData.softwareCscName && e.oldData.softwareCscName == "") ))){
@@ -1743,8 +1743,8 @@ class tcDetailService {
         //     getGridInstance(tcLowerLevelGridContainer ).selectRows([e.oldData], false);
         //     return
         // }
+
         if ( e.newData.llSerialNumber || e.newData.llSerialNumber === "" && e.oldData.llSerialNumber !== "" ) {
-            e.newData.llSerialNumber = angular.uppercase( e.newData.llSerialNumber );
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
                 e.oldData.validateSerialNumber = true;
@@ -1752,7 +1752,6 @@ class tcDetailService {
             }
         }
         if ( e.newData.heatCode || e.newData.heatCode === "" && e.oldData.heatCode !== "" ) {
-            e.newData.heatCode = angular.uppercase( e.newData.heatCode );
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
                 e.oldData.validateHeatCode = true;
@@ -1760,7 +1759,6 @@ class tcDetailService {
             }
         }
         if ( e.newData.lotCode || e.newData.lotCode === "" && e.oldData.lotCode !== "" ) {
-            e.newData.lotCode = angular.uppercase( e.newData.lotCode );
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
                 e.oldData.validateLotCode = true;
@@ -1768,7 +1766,6 @@ class tcDetailService {
             }
         }
         if ( e.newData.traceCode || e.newData.traceCode === "" && e.oldData.traceCode !== "" ) {
-            e.newData.traceCode = angular.uppercase( e.newData.traceCode );
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
                 e.oldData.validateTraceCode = true;
@@ -1776,7 +1773,6 @@ class tcDetailService {
             }
         }
         if ( e.newData.dateCode || e.newData.dateCode === "" && e.oldData.dateCode !== "" ) {
-            e.newData.dateCode = angular.uppercase( e.newData.dateCode );
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
                 e.oldData.validateDateCode = true;
@@ -1784,7 +1780,6 @@ class tcDetailService {
             }
         }
         if ( e.newData.workOrder || e.newData.workOrder === "" && e.oldData.workOrder !== "" ) {
-            e.newData.workOrder = angular.uppercase( e.newData.workOrder );
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
                 e.oldData.validateWorkOrder = true;
@@ -1792,47 +1787,6 @@ class tcDetailService {
             }
         }
         if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
-            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
-            if ( !e.oldData.isInserted ) {
-                e.oldData.isModified = true;
-                e.oldData.validateReceiverNumber = true;
-                thisScope.skipLowerLevelValidation = false;
-            }
-        }
-        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
-            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
-            if ( !e.oldData.isInserted ) {
-                e.oldData.isModified = true;
-                e.oldData.validateReceiverNumber = true;
-                thisScope.skipLowerLevelValidation = false;
-            }
-        }
-        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
-            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
-            if ( !e.oldData.isInserted ) {
-                e.oldData.isModified = true;
-                e.oldData.validateReceiverNumber = true;
-                thisScope.skipLowerLevelValidation = false;
-            }
-        }
-        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
-            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
-            if ( !e.oldData.isInserted ) {
-                e.oldData.isModified = true;
-                e.oldData.validateReceiverNumber = true;
-                thisScope.skipLowerLevelValidation = false;
-            }
-        }
-        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
-            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
-            if ( !e.oldData.isInserted ) {
-                e.oldData.isModified = true;
-                e.oldData.validateReceiverNumber = true;
-                thisScope.skipLowerLevelValidation = false;
-            }
-        }
-        if ( e.newData.receiverNumber || e.newData.receiverNumber === "" && e.oldData.receiverNumber !== "" ) {
-            e.newData.receiverNumber = angular.uppercase( e.newData.receiverNumber );
             if ( !e.oldData.isInserted ) {
                 e.oldData.isModified = true;
                 e.oldData.validateReceiverNumber = true;
