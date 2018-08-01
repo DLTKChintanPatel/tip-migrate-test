@@ -1,3 +1,4 @@
+// LINT_TAG 39083638CFFB4F1290E7A1F8ACCADA5E022593AEF492D7A0E0CA3257A45EABFC
 'use strict';
 import $log from 'hlog';
 
@@ -26,13 +27,18 @@ class OperationToCommonCriteriaService {
         return this.dataService.deleteIpCommToCommonCriteria( params ).then( result => result.data );
     }
 
-    getCriteriaGridColumns ( lang ) {
+    getCriteriaGridColumns ( lang, $scope, $compile ) {
         let columns = [
             {
                 "alignment":    'center',
                 "dataField":    'critCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
+                // cellTemplate: (container, options) => {
+                //     container.append(`${options.data.critCode} `);
+                //     // container.append($compile(`<input type="text" ng-model="options.data.critCode">`)($scope))
+                //     container.append($compile(`<i class="glyphicon glyphicon-search" ng-click="vm.openCommonCriteriaForm(true)"></i>`)($scope));
+                // }
             },
             {
                 "alignment":    'center',
@@ -42,10 +48,10 @@ class OperationToCommonCriteriaService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'critCodeOrder',
+                "alignment":    'center',
+                "dataField":    'critCodeOrder',
                 "allowEditing": true,
-                "caption":   lang.DISPLAY_ORDER
+                "caption":      lang.DISPLAY_ORDER
             },
             {
                 "alignment":    'center',

@@ -1,3 +1,4 @@
+// LINT_TAG EBF353EC49550CA6B4D8FE2467A1B02A8C7DF1430F0CA8C9B9BE0786561AE533
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -13,6 +14,8 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import GridController from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
 
 class IpInspectIdentController extends IpInspectController {
     constructor ( ipInspectIdentService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -24,6 +27,9 @@ class IpInspectIdentController extends IpInspectController {
         $log.info( "ipInspectController-state: ", $state );
 
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
+
+        this.inspectionIdentProcessCodeGridContainer = "inspectionIdentProcessCodeGridContainer";
+        this.inspectionIdentProcessCodeGridData = [];
 
         this.activate();
 
@@ -1162,6 +1168,145 @@ class IpInspectIdentController extends IpInspectController {
 
     valChanged () {
         this.domain.setFlagChange( true );
+    }
+
+    inpspectionIdentProcessCodeModal () {
+        angular.element( '#inspectionIdentProcessCodeModal' ).modal( 'show' );
+        this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
+        if(this.domain.inspectDetails && this.domain.inspectDetails.processCodeRel){
+            this.inspectionIdentProcessCodeGridData = this.domain.inspectDetails.processCodeRel;
+        }else{
+            this.inspectionIdentProcessCodeGridData = [];
+        }
+    }
+
+    getInspectionIdentProcessCodeConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.vari[0] );
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.height = 400;
+        gridConfig.scrolling = {
+            "mode": 'virtual',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowRemoved = ( e ) => {
+            $log.info( 'onRowRemoved', e );
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+
+        return gridConfig;
+    }
+
+    getInspectionIdentProcessCodeColumns ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": "processCode",
+                "caption":   lang.PROCESS_CODE,
+            },
+            {
+                "alignment": "center",
+                "dataField": "processDesc",
+                "caption":   lang.DESCRIPTION,
+            },
+            {
+                "alignment": "center",
+                "dataField": "processSpec",
+                "caption":   lang.SPECIFICATION,
+            },
+            {
+                "alignment": "center",
+                "dataField": "customerApproval",
+                "caption":   lang.CUSTOMER_APPROVAL_VARIFICATION,
+            },
+            {
+                "alignment": "center",
+                "dataField": "specialProcess",
+                "caption":   lang.SPECIAL_PROCESS_SUPPLIER_CODE,
+            },
+            {
+                "alignment": "center",
+                "dataField": "whoModified",
+                "caption":   lang.REVISED_BY,
+            },
+            {
+                "alignment": "center",
+                "dataField": "dateModified",
+                "caption":   lang.DATE_REVISED,
+            }
+        ];
+    }
+
+    inpspectionIdentSerialModal () {
+        angular.element( '#inspectionIdentSerialModal' ).modal( 'show' );
+        this.inspectionIdentSerialGridConfig = this.getInspectionIdentSerialConfig();
+        if(this.domain.inspectDetails && this.domain.inspectDetails.serialList){
+            this.inspectionIdentSerialGridData = this.domain.inspectDetails.serialList;
+        }else{
+            this.inspectionIdentSerialGridData = [];
+        }
+    }
+
+    getInspectionIdentSerialConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getInspectionIdentSerialColumns( this.vari[0] );
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.height = 400;
+        gridConfig.scrolling = {
+            "mode": 'virtual',
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowRemoved = ( e ) => {
+            $log.info( 'onRowRemoved', e );
+        };
+
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+
+        return gridConfig;
+    }
+
+    getInspectionIdentSerialColumns ( lang ) {
+        return [
+            {
+                "alignment": "center",
+                "dataField": "serialNum",
+                "caption":   lang.SERIAL_NUMBER,
+            },
+            {
+                "alignment": "center",
+                "dataField": "partNumber",
+                "caption":   lang.PART_NUMBER,
+            },
+            {
+                "alignment": "center",
+                "dataField": "mrpStatus",
+                "caption":   lang.MRP_STATUS,
+            },
+            {
+                "alignment": "center",
+                "dataField": "businessUnit",
+                "caption":   lang.BUSINESS_UNIT,
+            },
+        ];
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 751C825E131AAB75B8911D0E660FFC48BD572B6CA3F76D91C7C5B1C54D9D3D57
+// LINT_TAG FDD0F4DEF580E45BDFD0E8387F4FEED63C5604834272A4525732EADA60028021
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,7 +11,7 @@ import { openCustomerFindForm } from '../../common/customerFindForm/customerFind
 // import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class SpecificCriteriaController extends ComponentController {
-    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor ( name, dataService, specificcriteriadomain, specificcriteriaservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = specificcriteriadomain;
         this.Scope = $scope.vm;
@@ -175,7 +175,7 @@ class SpecificCriteriaController extends ComponentController {
         }
     }
 
-    cencelEdit () {
+    cancelEdit () {
         this.domain.modifiedCritRecord = null;
         this.domain.saveDataDisable = true;
         this.domain.createNewDisable = false;
@@ -279,7 +279,7 @@ class SpecificCriteriaController extends ComponentController {
                 } else {
                     this.domain.currentGridResults.push( data.data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                    this.domain.criteriaGridData.push(data.data.critRecord);
+                    this.domain.criteriaGridData.push( data.data.critRecord );
                 }
                 this.setRecord( data.data.critRecord, this.Scope );
             }
@@ -439,10 +439,10 @@ class SpecificCriteriaController extends ComponentController {
 
     checkIfHeaderValuesEmpty () {
         $log.info( "checkIfHeaderValuesEmpty" );
-        if ( !this.domain.headerData || (this.isEmptyOrNull( this.domain.headerData.partNumber ) &&  this.isEmptyOrNull( this.domain.headerData.operationCode )
-        &&  this.isEmptyOrNull( this.domain.headerData.customerNumber ) &&  this.isEmptyOrNull( this.domain.headerData.partRevision ) && 
-            this.isEmptyOrNull( this.domain.headerData.processCode ) && this.isEmptyOrNull( this.domain.headerData.stepOrder ) && 
-            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) )) {
+        if ( !this.domain.headerData || ( this.isEmptyOrNull( this.domain.headerData.partNumber ) && this.isEmptyOrNull( this.domain.headerData.operationCode )
+        && this.isEmptyOrNull( this.domain.headerData.customerNumber ) && this.isEmptyOrNull( this.domain.headerData.partRevision ) &&
+            this.isEmptyOrNull( this.domain.headerData.processCode ) && this.isEmptyOrNull( this.domain.headerData.stepOrder ) &&
+            this.isEmptyOrNull( this.domain.headerData.stepOrderSub ) ) ) {
             return true;
         }
         return false;
@@ -454,27 +454,26 @@ class SpecificCriteriaController extends ComponentController {
         }
     }
 
-    dataChangedParentClass(){
-        this.domain.saveDataDisable = false
-        this.domain.createNewDisable = true
-        this.domain.deleteDisable = true
+    dataChangedParentClass () {
+        this.domain.saveDataDisable = false;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
     }
 
-    checkGoingToStateToSaveModifiedData(){
+    checkGoingToStateToSaveModifiedData () {
         let goingToState = super.getGoingToState();
-        if(goingToState == "app.specificcriteria.specificcriteriadetail"
+        if ( goingToState == "app.specificcriteria.specificcriteriadetail"
             || goingToState == "app.specificcriteria.specificcriteriareview"
             || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail"
-            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritreview"){
-            return false
+            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritreview" ) {
+            return false;
         }
-        return true
+        return true;
     }
 
-    checkSaveDataFlag(){
-        return this.domain.saveDataDisable
+    checkSaveDataFlag () {
+        return this.domain.saveDataDisable;
     }
-    
 }
 
 export default SpecificCriteriaController;

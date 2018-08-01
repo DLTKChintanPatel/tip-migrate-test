@@ -1,4 +1,4 @@
-// LINT_TAG 922496C7ABB0F8FAC5B2B78598809D09A4E0F7BA94C1CA5DFC595496D441B2C7
+// LINT_TAG AB5DB8E9A9D8A371FA1029666F23A3F4C8A606772C573F31EDA84976AB305569
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -66,9 +66,10 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
+            console.log( `this.critRecord.isReviewTextRevised: ${JSON.stringify( this.critRecord.isReviewTextRevised )}` );
             // this.dateApproved = this.frmtDateToDate(this.critRecord.dateApproved);
             // this.dateCompleted = this.frmtDateToDate(this.critRecord.dateCompleted);
-            if ( this.critRecord.isReviewTextRevised == 'F' ) {
+            if ( !this.critRecord.isReviewTextRevised || this.critRecord.isReviewTextRevised == 'F' ) {
                 this.loadReviewCommentMemoText();
             } else {
                 $( "#reviewApprovalComments" ).html( this.critRecord.reviewText );
@@ -92,6 +93,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
                 this.ipcommoncriteriadomain.createNewDisable = true;
             }
         }
+        this.updateButtons();
     }
 
     dataChanged () {
@@ -100,6 +102,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.saveDataDisable = false;
             this.ipcommoncriteriadomain.createNewDisable = true;
             this.ipcommoncriteriadomain.deleteDisable = true;
+            this.updateButtons();
         }
     }
 
@@ -111,6 +114,8 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
             "mtsn":         this.critRecord.reviewCommentsMtsn,
             "businessUnit": this.critRecord.businessUnit
         };
+
+        console.log( `reviewCommentsMtsn: ${this.critRecord.reviewCommentsMtsn}` );
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.ipCommonCriteriaReviewService.getMemoText( memoTextReqDto )
