@@ -1,3 +1,4 @@
+// LINT_TAG 9A77818CBDEC27002EC4DD1036A05ED6790F62AC8619A93E43A50EF1472DD14A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -23,7 +24,6 @@ import sfeNonconformance from './sfeNonconformance/sfeNonconformance';
 import sfeIpInspect from './sfeIpInspect/sfeIpInspect';
 import sfeOrderStatus from './sfeOrderStatus/sfeOrderStatus';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
-import sfeSerialAssign from './sfeSerialAssign/sfeSerialAssign';
 import sfeTraceableConfiguration from './sfeTraceableConfiguration/sfeTraceableConfiguration';
 import sfeWorkInstruction from './sfeWorkInstruction/sfeWorkInstruction';
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
@@ -44,7 +44,6 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     itemMasterControlForm.name,
     sfeNonconformance.name,
     sfeTransactions.name,
-    sfeSerialAssign.name,
     sfeIpInspect.name,
     sfeOrderStatus.name,
     sfeTraceableConfiguration.name,

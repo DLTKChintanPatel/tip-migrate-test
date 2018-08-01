@@ -1,3 +1,4 @@
+// LINT_TAG FC423F2CB3E5F3D5F4FF2705B0382419337D284080B31F8A2D525909FD3F47F3
 'use strict';
 
 class Enums {
@@ -92,8 +93,9 @@ class Enums {
 
         this.SFE_OPERATIONS_LIST_GENERIC_NAME = "shopfloorexecutionoperationslist";
 
-        this.SFE_SNASSIGN_GENERIC_NAME = "sfeserialassignlist";
-        this.SFE_SNASSIGN_GRID_CONTAINER = "sfeserialassigngrid";
+        this.SNASSIGN_GENERIC_NAME = "serialassignlist";
+        this.SNASSIGN_GRID_CONTAINER = "serialassigngrid";
+
         this.SFE_SNONLY_GENERIC_NAME = "sfeserialonlylist";
         this.SFE_SNONLY_GRID_CONTAINER = "sfeserialonlygrid";
         this.SFE_SNREASSIGN_GENERIC_NAME = "sfeserialreassignlist";
@@ -216,7 +218,7 @@ class Enums {
 
         //Commodity to Common Relation
         this.IP_COMMODITY_LIST_GRID_CONTAINER = "ipCommodityListGridContainer";
-        this.IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName"
+        this.IP_COMMODITY_LIST_GENERIC_NAME = "ipCommodityListGenericName";
         this.IP_COMMODITY_TO_COMMON_CRIT_GRID_CONTAINER = "ipCommodityToCommonCriteriaGridContainer";
         this.IP_COMMODITY_TO_COMMON_CRIT_GRID_GENERIC_NAME = "ipCommodityToCommonCriteriaGenericName";
 

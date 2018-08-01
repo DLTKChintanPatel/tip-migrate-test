@@ -9,9 +9,9 @@
       "dev": true
     },
     "@types/node": {
-      "version": "6.0.114",
+      "version": "6.0.113",
       "from": "@types/node@>=6.0.46 <7.0.0",
-      "resolved": "https://registry.npmjs.org/@types/node/-/node-6.0.114.tgz",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-6.0.113.tgz",
       "dev": true
     },
     "@types/q": {
@@ -21,9 +21,9 @@
       "dev": true
     },
     "@types/selenium-webdriver": {
-      "version": "3.0.10",
-      "from": "@types/selenium-webdriver@>=3.0.0 <4.0.0",
-      "resolved": "https://registry.npmjs.org/@types/selenium-webdriver/-/selenium-webdriver-3.0.10.tgz",
+      "version": "2.53.43",
+      "from": "@types/selenium-webdriver@>=2.53.39 <2.54.0",
+      "resolved": "https://registry.npmjs.org/@types/selenium-webdriver/-/selenium-webdriver-2.53.43.tgz",
       "dev": true
     },
     "abbrev": {
@@ -58,9 +58,9 @@
       }
     },
     "acorn": {
-      "version": "5.7.1",
+      "version": "5.5.3",
       "from": "acorn@>=5.5.0 <6.0.0",
-      "resolved": "https://registry.npmjs.org/acorn/-/acorn-5.7.1.tgz",
+      "resolved": "https://registry.npmjs.org/acorn/-/acorn-5.5.3.tgz",
       "dev": true
     },
     "acorn-jsx": {
@@ -78,9 +78,9 @@
       }
     },
     "adm-zip": {
-      "version": "0.4.11",
-      "from": "adm-zip@>=0.4.9 <0.5.0",
-      "resolved": "https://registry.npmjs.org/adm-zip/-/adm-zip-0.4.11.tgz",
+      "version": "0.4.4",
+      "from": "adm-zip@0.4.4",
+      "resolved": "https://registry.npmjs.org/adm-zip/-/adm-zip-0.4.4.tgz",
       "dev": true
     },
     "after": {
@@ -90,9 +90,9 @@
       "dev": true
     },
     "agent-base": {
-      "version": "4.2.1",
+      "version": "4.2.0",
       "from": "agent-base@>=4.1.0 <5.0.0",
-      "resolved": "https://registry.npmjs.org/agent-base/-/agent-base-4.2.1.tgz",
+      "resolved": "https://registry.npmjs.org/agent-base/-/agent-base-4.2.0.tgz",
       "dev": true
     },
     "ajv": {
@@ -124,6 +124,21 @@
       "from": "amdefine@>=0.0.4",
       "resolved": "https://registry.npmjs.org/amdefine/-/amdefine-1.0.1.tgz",
       "dev": true
+    },
+    "angular": {
+      "version": "1.7.0",
+      "from": "angular@>=1.0.0 <2.0.0",
+      "resolved": "https://registry.npmjs.org/angular/-/angular-1.7.0.tgz"
+    },
+    "angular-ui-sortable": {
+      "version": "0.17.2",
+      "from": "angular-ui-sortable@>=0.17.1 <0.18.0",
+      "resolved": "https://registry.npmjs.org/angular-ui-sortable/-/angular-ui-sortable-0.17.2.tgz"
+    },
+    "angularjs-dropdown-multiselect": {
+      "version": "2.0.0-beta.10",
+      "from": "angularjs-dropdown-multiselect@>=2.0.0-beta.9 <3.0.0",
+      "resolved": "https://registry.npmjs.org/angularjs-dropdown-multiselect/-/angularjs-dropdown-multiselect-2.0.0-beta.10.tgz"
     },
     "ansi-align": {
       "version": "2.0.0",
@@ -242,9 +257,9 @@
       "dev": true
     },
     "are-we-there-yet": {
-      "version": "1.1.5",
+      "version": "1.1.4",
       "from": "are-we-there-yet@>=1.1.2 <1.2.0",
-      "resolved": "https://registry.npmjs.org/are-we-there-yet/-/are-we-there-yet-1.1.5.tgz",
+      "resolved": "https://registry.npmjs.org/are-we-there-yet/-/are-we-there-yet-1.1.4.tgz",
       "dev": true
     },
     "argh": {
@@ -686,9 +701,9 @@
           "dev": true
         },
         "core-js": {
-          "version": "2.5.7",
+          "version": "2.5.6",
           "from": "core-js@>=2.5.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/core-js/-/core-js-2.5.7.tgz",
+          "resolved": "https://registry.npmjs.org/core-js/-/core-js-2.5.6.tgz",
           "dev": true
         },
         "home-or-tmp": {
@@ -724,9 +739,9 @@
       "dev": true,
       "dependencies": {
         "core-js": {
-          "version": "2.5.7",
+          "version": "2.5.6",
           "from": "core-js@>=2.4.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/core-js/-/core-js-2.5.7.tgz",
+          "resolved": "https://registry.npmjs.org/core-js/-/core-js-2.5.6.tgz",
           "dev": true
         }
       }
@@ -877,15 +892,15 @@
       "resolved": "https://registry.npmjs.org/basic-auth/-/basic-auth-2.0.0.tgz"
     },
     "batch": {
-      "version": "0.6.1",
-      "from": "batch@0.6.1",
-      "resolved": "https://registry.npmjs.org/batch/-/batch-0.6.1.tgz",
+      "version": "0.5.3",
+      "from": "batch@0.5.3",
+      "resolved": "https://registry.npmjs.org/batch/-/batch-0.5.3.tgz",
       "dev": true
     },
     "bcrypt-pbkdf": {
-      "version": "1.0.2",
+      "version": "1.0.1",
       "from": "bcrypt-pbkdf@>=1.0.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/bcrypt-pbkdf/-/bcrypt-pbkdf-1.0.2.tgz",
+      "resolved": "https://registry.npmjs.org/bcrypt-pbkdf/-/bcrypt-pbkdf-1.0.1.tgz",
       "dev": true,
       "optional": true
     },
@@ -1073,9 +1088,9 @@
       "dev": true
     },
     "browser-sync": {
-      "version": "2.24.6",
+      "version": "2.24.4",
       "from": "browser-sync@>=2.10.1 <3.0.0",
-      "resolved": "https://registry.npmjs.org/browser-sync/-/browser-sync-2.24.6.tgz",
+      "resolved": "https://registry.npmjs.org/browser-sync/-/browser-sync-2.24.4.tgz",
       "dev": true,
       "dependencies": {
         "qs": {
@@ -1104,12 +1119,6 @@
       "resolved": "https://registry.npmjs.org/browserslist/-/browserslist-1.7.7.tgz",
       "dev": true
     },
-    "browserstack": {
-      "version": "1.5.1",
-      "from": "browserstack@>=1.5.1 <2.0.0",
-      "resolved": "https://registry.npmjs.org/browserstack/-/browserstack-1.5.1.tgz",
-      "dev": true
-    },
     "bs-recipes": {
       "version": "1.3.4",
       "from": "bs-recipes@1.3.4",
@@ -1117,15 +1126,15 @@
       "dev": true
     },
     "buffer-alloc": {
-      "version": "1.2.0",
+      "version": "1.1.0",
       "from": "buffer-alloc@>=1.1.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/buffer-alloc/-/buffer-alloc-1.2.0.tgz",
+      "resolved": "https://registry.npmjs.org/buffer-alloc/-/buffer-alloc-1.1.0.tgz",
       "dev": true
     },
     "buffer-alloc-unsafe": {
-      "version": "1.1.0",
-      "from": "buffer-alloc-unsafe@>=1.1.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/buffer-alloc-unsafe/-/buffer-alloc-unsafe-1.1.0.tgz",
+      "version": "0.1.1",
+      "from": "buffer-alloc-unsafe@>=0.1.0 <0.2.0",
+      "resolved": "https://registry.npmjs.org/buffer-alloc-unsafe/-/buffer-alloc-unsafe-0.1.1.tgz",
       "dev": true
     },
     "buffer-crc32": {
@@ -1141,15 +1150,15 @@
       "dev": true
     },
     "buffer-fill": {
-      "version": "1.0.0",
-      "from": "buffer-fill@>=1.0.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/buffer-fill/-/buffer-fill-1.0.0.tgz",
+      "version": "0.1.1",
+      "from": "buffer-fill@>=0.1.0 <0.2.0",
+      "resolved": "https://registry.npmjs.org/buffer-fill/-/buffer-fill-0.1.1.tgz",
       "dev": true
     },
     "buffer-from": {
-      "version": "1.1.0",
+      "version": "1.0.0",
       "from": "buffer-from@>=1.0.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.0.tgz",
+      "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.0.0.tgz",
       "dev": true
     },
     "buffer-peek-stream": {
@@ -1242,9 +1251,9 @@
       }
     },
     "caniuse-db": {
-      "version": "1.0.30000872",
+      "version": "1.0.30000844",
       "from": "caniuse-db@>=1.0.30000634 <2.0.0",
-      "resolved": "https://registry.npmjs.org/caniuse-db/-/caniuse-db-1.0.30000872.tgz",
+      "resolved": "https://registry.npmjs.org/caniuse-db/-/caniuse-db-1.0.30000844.tgz",
       "dev": true
     },
     "capture-stack-trace": {
@@ -1650,15 +1659,15 @@
       }
     },
     "color-convert": {
-      "version": "1.9.2",
+      "version": "1.9.1",
       "from": "color-convert@>=1.9.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/color-convert/-/color-convert-1.9.2.tgz",
+      "resolved": "https://registry.npmjs.org/color-convert/-/color-convert-1.9.1.tgz",
       "dev": true
     },
     "color-name": {
-      "version": "1.1.1",
-      "from": "color-name@1.1.1",
-      "resolved": "https://registry.npmjs.org/color-name/-/color-name-1.1.1.tgz",
+      "version": "1.1.3",
+      "from": "color-name@>=1.1.1 <2.0.0",
+      "resolved": "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz",
       "dev": true
     },
     "color-string": {
@@ -1698,9 +1707,9 @@
       "dev": true
     },
     "commander": {
-      "version": "2.16.0",
+      "version": "2.15.1",
       "from": "commander@>=2.2.0 <3.0.0",
-      "resolved": "https://registry.npmjs.org/commander/-/commander-2.16.0.tgz",
+      "resolved": "https://registry.npmjs.org/commander/-/commander-2.15.1.tgz",
       "dev": true
     },
     "comment-parser": {
@@ -1786,21 +1795,39 @@
       "dev": true
     },
     "connect": {
-      "version": "3.6.6",
-      "from": "connect@3.6.6",
-      "resolved": "https://registry.npmjs.org/connect/-/connect-3.6.6.tgz",
+      "version": "3.5.0",
+      "from": "connect@3.5.0",
+      "resolved": "https://registry.npmjs.org/connect/-/connect-3.5.0.tgz",
       "dev": true,
       "dependencies": {
+        "debug": {
+          "version": "2.2.0",
+          "from": "debug@>=2.2.0 <2.3.0",
+          "resolved": "https://registry.npmjs.org/debug/-/debug-2.2.0.tgz",
+          "dev": true
+        },
         "finalhandler": {
-          "version": "1.1.0",
-          "from": "finalhandler@1.1.0",
-          "resolved": "https://registry.npmjs.org/finalhandler/-/finalhandler-1.1.0.tgz",
+          "version": "0.5.0",
+          "from": "finalhandler@0.5.0",
+          "resolved": "https://registry.npmjs.org/finalhandler/-/finalhandler-0.5.0.tgz",
+          "dev": true
+        },
+        "ms": {
+          "version": "0.7.1",
+          "from": "ms@0.7.1",
+          "resolved": "https://registry.npmjs.org/ms/-/ms-0.7.1.tgz",
           "dev": true
         },
         "statuses": {
           "version": "1.3.1",
-          "from": "statuses@>=1.3.1 <1.4.0",
+          "from": "statuses@>=1.3.0 <1.4.0",
           "resolved": "https://registry.npmjs.org/statuses/-/statuses-1.3.1.tgz",
+          "dev": true
+        },
+        "utils-merge": {
+          "version": "1.0.0",
+          "from": "utils-merge@1.0.0",
+          "resolved": "https://registry.npmjs.org/utils-merge/-/utils-merge-1.0.0.tgz",
           "dev": true
         }
       }
@@ -2283,9 +2310,9 @@
       "dev": true
     },
     "deep-extend": {
-      "version": "0.6.0",
-      "from": "deep-extend@>=0.6.0 <0.7.0",
-      "resolved": "https://registry.npmjs.org/deep-extend/-/deep-extend-0.6.0.tgz",
+      "version": "0.5.1",
+      "from": "deep-extend@>=0.5.1 <0.6.0",
+      "resolved": "https://registry.npmjs.org/deep-extend/-/deep-extend-0.5.1.tgz",
       "dev": true
     },
     "deep-is": {
@@ -2307,9 +2334,9 @@
       "dev": true,
       "dependencies": {
         "object-keys": {
-          "version": "1.0.12",
+          "version": "1.0.11",
           "from": "object-keys@>=1.0.8 <2.0.0",
-          "resolved": "https://registry.npmjs.org/object-keys/-/object-keys-1.0.12.tgz",
+          "resolved": "https://registry.npmjs.org/object-keys/-/object-keys-1.0.11.tgz",
           "dev": true
         }
       }
@@ -2741,9 +2768,9 @@
       "dev": true
     },
     "ecc-jsbn": {
-      "version": "0.1.2",
+      "version": "0.1.1",
       "from": "ecc-jsbn@>=0.1.1 <0.2.0",
-      "resolved": "https://registry.npmjs.org/ecc-jsbn/-/ecc-jsbn-0.1.2.tgz",
+      "resolved": "https://registry.npmjs.org/ecc-jsbn/-/ecc-jsbn-0.1.1.tgz",
       "dev": true,
       "optional": true
     },
@@ -2753,9 +2780,9 @@
       "resolved": "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz"
     },
     "electron-to-chromium": {
-      "version": "1.3.52",
+      "version": "1.3.47",
       "from": "electron-to-chromium@>=1.2.7 <2.0.0",
-      "resolved": "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.3.52.tgz",
+      "resolved": "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.3.47.tgz",
       "dev": true
     },
     "emits": {
@@ -2790,9 +2817,9 @@
       }
     },
     "engine.io": {
-      "version": "3.2.0",
-      "from": "engine.io@>=3.2.0 <3.3.0",
-      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-3.2.0.tgz",
+      "version": "3.1.5",
+      "from": "engine.io@>=3.1.0 <3.2.0",
+      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-3.1.5.tgz",
       "dev": true,
       "dependencies": {
         "debug": {
@@ -2855,15 +2882,15 @@
       "optional": true
     },
     "error-ex": {
-      "version": "1.3.2",
+      "version": "1.3.1",
       "from": "error-ex@>=1.2.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/error-ex/-/error-ex-1.3.2.tgz",
+      "resolved": "https://registry.npmjs.org/error-ex/-/error-ex-1.3.1.tgz",
       "dev": true
     },
     "es5-ext": {
-      "version": "0.10.45",
+      "version": "0.10.42",
       "from": "es5-ext@>=0.10.14 <0.11.0",
-      "resolved": "https://registry.npmjs.org/es5-ext/-/es5-ext-0.10.45.tgz",
+      "resolved": "https://registry.npmjs.org/es5-ext/-/es5-ext-0.10.42.tgz",
       "dev": true
     },
     "es6-iterator": {
@@ -3063,9 +3090,9 @@
       "dev": true
     },
     "eslint-scope": {
-      "version": "3.7.3",
+      "version": "3.7.1",
       "from": "eslint-scope@>=3.7.1 <4.0.0",
-      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-3.7.3.tgz",
+      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-3.7.1.tgz",
       "dev": true
     },
     "eslint-visitor-keys": {
@@ -3087,9 +3114,9 @@
       "dev": true
     },
     "esprima": {
-      "version": "4.0.1",
+      "version": "4.0.0",
       "from": "esprima@>=4.0.0 <5.0.0",
-      "resolved": "https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz",
+      "resolved": "https://registry.npmjs.org/esprima/-/esprima-4.0.0.tgz",
       "dev": true
     },
     "esquery": {
@@ -3299,9 +3326,9 @@
       }
     },
     "extend": {
-      "version": "3.0.2",
+      "version": "3.0.1",
       "from": "extend@>=3.0.0 <4.0.0",
-      "resolved": "https://registry.npmjs.org/extend/-/extend-3.0.2.tgz",
+      "resolved": "https://registry.npmjs.org/extend/-/extend-3.0.1.tgz",
       "dev": true
     },
     "extend-shallow": {
@@ -3346,12 +3373,6 @@
           "version": "0.7.4",
           "from": "debug@0.7.4",
           "resolved": "https://registry.npmjs.org/debug/-/debug-0.7.4.tgz",
-          "dev": true
-        },
-        "fd-slicer": {
-          "version": "1.0.1",
-          "from": "fd-slicer@>=1.0.1 <1.1.0",
-          "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.0.1.tgz",
           "dev": true
         },
         "isarray": {
@@ -3435,9 +3456,9 @@
       "dev": true
     },
     "fd-slicer": {
-      "version": "1.1.0",
-      "from": "fd-slicer@>=1.1.0 <1.2.0",
-      "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz",
+      "version": "1.0.1",
+      "from": "fd-slicer@>=1.0.1 <1.1.0",
+      "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.0.1.tgz",
       "dev": true
     },
     "figures": {
@@ -3740,9 +3761,9 @@
       "dev": true
     },
     "follow-redirects": {
-      "version": "1.5.1",
+      "version": "1.5.0",
       "from": "follow-redirects@>=1.2.5 <2.0.0",
-      "resolved": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.5.1.tgz",
+      "resolved": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.5.0.tgz",
       "dev": true,
       "dependencies": {
         "debug": {
@@ -3908,9 +3929,9 @@
       "dev": true
     },
     "get-caller-file": {
-      "version": "1.0.3",
+      "version": "1.0.2",
       "from": "get-caller-file@>=1.0.1 <2.0.0",
-      "resolved": "https://registry.npmjs.org/get-caller-file/-/get-caller-file-1.0.3.tgz",
+      "resolved": "https://registry.npmjs.org/get-caller-file/-/get-caller-file-1.0.2.tgz",
       "dev": true
     },
     "get-proxy": {
@@ -4043,9 +4064,9 @@
       "dev": true
     },
     "globals": {
-      "version": "11.7.0",
+      "version": "11.5.0",
       "from": "globals@>=11.0.1 <12.0.0",
-      "resolved": "https://registry.npmjs.org/globals/-/globals-11.7.0.tgz",
+      "resolved": "https://registry.npmjs.org/globals/-/globals-11.5.0.tgz",
       "dev": true
     },
     "globby": {
@@ -4321,9 +4342,9 @@
           "dev": true
         },
         "vinyl": {
-          "version": "2.2.0",
+          "version": "2.1.0",
           "from": "vinyl@>=2.0.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/vinyl/-/vinyl-2.2.0.tgz",
+          "resolved": "https://registry.npmjs.org/vinyl/-/vinyl-2.1.0.tgz",
           "dev": true
         }
       }
@@ -4797,9 +4818,9 @@
       }
     },
     "gulp-rename": {
-      "version": "1.4.0",
+      "version": "1.2.3",
       "from": "gulp-rename@>=1.2.2 <2.0.0",
-      "resolved": "https://registry.npmjs.org/gulp-rename/-/gulp-rename-1.4.0.tgz",
+      "resolved": "https://registry.npmjs.org/gulp-rename/-/gulp-rename-1.2.3.tgz",
       "dev": true
     },
     "gulp-rev": {
@@ -4855,9 +4876,9 @@
       }
     },
     "gulp-task-listing": {
-      "version": "1.1.0",
+      "version": "1.0.1",
       "from": "gulp-task-listing@>=1.0.1 <2.0.0",
-      "resolved": "https://registry.npmjs.org/gulp-task-listing/-/gulp-task-listing-1.1.0.tgz",
+      "resolved": "https://registry.npmjs.org/gulp-task-listing/-/gulp-task-listing-1.0.1.tgz",
       "dev": true
     },
     "gulp-template": {
@@ -5013,9 +5034,9 @@
           "dev": true
         },
         "vinyl": {
-          "version": "2.2.0",
+          "version": "2.1.0",
           "from": "vinyl@>=2.0.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/vinyl/-/vinyl-2.2.0.tgz",
+          "resolved": "https://registry.npmjs.org/vinyl/-/vinyl-2.1.0.tgz",
           "dev": true
         },
         "vinyl-fs": {
@@ -5213,9 +5234,9 @@
       "dev": true
     },
     "hosted-git-info": {
-      "version": "2.7.1",
+      "version": "2.6.0",
       "from": "hosted-git-info@>=2.1.4 <3.0.0",
-      "resolved": "https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-2.7.1.tgz",
+      "resolved": "https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-2.6.0.tgz",
       "dev": true
     },
     "htmlparser2": {
@@ -5287,9 +5308,9 @@
       "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.4.23.tgz"
     },
     "ignore": {
-      "version": "3.3.10",
+      "version": "3.3.8",
       "from": "ignore@>=3.3.3 <4.0.0",
-      "resolved": "https://registry.npmjs.org/ignore/-/ignore-3.3.10.tgz",
+      "resolved": "https://registry.npmjs.org/ignore/-/ignore-3.3.8.tgz",
       "dev": true
     },
     "ignore-by-default": {
@@ -5640,9 +5661,9 @@
       "optional": true
     },
     "ipaddr.js": {
-      "version": "1.8.0",
-      "from": "ipaddr.js@1.8.0",
-      "resolved": "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.8.0.tgz"
+      "version": "1.6.0",
+      "from": "ipaddr.js@1.6.0",
+      "resolved": "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.6.0.tgz"
     },
     "irregular-plurals": {
       "version": "1.4.0",
@@ -5845,6 +5866,20 @@
       "from": "is-obj@>=1.0.0 <2.0.0",
       "resolved": "https://registry.npmjs.org/is-obj/-/is-obj-1.0.1.tgz",
       "dev": true
+    },
+    "is-odd": {
+      "version": "2.0.0",
+      "from": "is-odd@>=2.0.0 <3.0.0",
+      "resolved": "https://registry.npmjs.org/is-odd/-/is-odd-2.0.0.tgz",
+      "dev": true,
+      "dependencies": {
+        "is-number": {
+          "version": "4.0.0",
+          "from": "is-number@>=4.0.0 <5.0.0",
+          "resolved": "https://registry.npmjs.org/is-number/-/is-number-4.0.0.tgz",
+          "dev": true
+        }
+      }
     },
     "is-path-cwd": {
       "version": "1.0.0",
@@ -6128,7 +6163,7 @@
       "dependencies": {
         "glob": {
           "version": "7.1.2",
-          "from": "glob@>=7.0.6 <8.0.0",
+          "from": "glob@^7.0.6",
           "resolved": "https://registry.npmjs.org/glob/-/glob-7.1.2.tgz",
           "dev": true
         }
@@ -6181,10 +6216,15 @@
       "from": "jquery-slimscroll@>=1.3.8 <2.0.0",
       "resolved": "https://registry.npmjs.org/jquery-slimscroll/-/jquery-slimscroll-1.3.8.tgz"
     },
+    "jquery-ui-dist": {
+      "version": "1.12.1",
+      "from": "jquery-ui-dist@>=1.12.1 <2.0.0",
+      "resolved": "https://registry.npmjs.org/jquery-ui-dist/-/jquery-ui-dist-1.12.1.tgz"
+    },
     "js-base64": {
-      "version": "2.4.8",
+      "version": "2.4.5",
       "from": "js-base64@>=2.1.9 <3.0.0",
-      "resolved": "https://registry.npmjs.org/js-base64/-/js-base64-2.4.8.tgz",
+      "resolved": "https://registry.npmjs.org/js-base64/-/js-base64-2.4.5.tgz",
       "dev": true
     },
     "js-string-escape": {
@@ -6200,9 +6240,9 @@
       "dev": true
     },
     "js-yaml": {
-      "version": "3.12.0",
+      "version": "3.11.0",
       "from": "js-yaml@>=3.9.1 <4.0.0",
-      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-3.12.0.tgz",
+      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-3.11.0.tgz",
       "dev": true
     },
     "jsbn": {
@@ -6281,58 +6321,16 @@
       "dev": true
     },
     "jshint": {
-      "version": "2.9.6",
+      "version": "2.9.5",
       "from": "jshint@>=2.9.2 <2.10.0",
-      "resolved": "https://registry.npmjs.org/jshint/-/jshint-2.9.6.tgz",
+      "resolved": "https://registry.npmjs.org/jshint/-/jshint-2.9.5.tgz",
       "dev": true,
       "dependencies": {
-        "extract-zip": {
-          "version": "1.6.7",
-          "from": "extract-zip@>=1.6.5 <2.0.0",
-          "resolved": "https://registry.npmjs.org/extract-zip/-/extract-zip-1.6.7.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "fd-slicer": {
-          "version": "1.0.1",
-          "from": "fd-slicer@>=1.0.1 <1.1.0",
-          "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.0.1.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "fs-extra": {
-          "version": "1.0.0",
-          "from": "fs-extra@>=1.0.0 <2.0.0",
-          "resolved": "https://registry.npmjs.org/fs-extra/-/fs-extra-1.0.0.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "jsonfile": {
-          "version": "2.4.0",
-          "from": "jsonfile@>=2.1.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/jsonfile/-/jsonfile-2.4.0.tgz",
-          "dev": true,
-          "optional": true
-        },
         "lodash": {
-          "version": "4.17.10",
-          "from": "lodash@>=4.17.10 <4.18.0",
-          "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.17.10.tgz",
+          "version": "3.7.0",
+          "from": "lodash@>=3.7.0 <3.8.0",
+          "resolved": "https://registry.npmjs.org/lodash/-/lodash-3.7.0.tgz",
           "dev": true
-        },
-        "phantomjs-prebuilt": {
-          "version": "2.1.16",
-          "from": "phantomjs-prebuilt@>=2.1.7 <2.2.0",
-          "resolved": "https://registry.npmjs.org/phantomjs-prebuilt/-/phantomjs-prebuilt-2.1.16.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "progress": {
-          "version": "1.1.8",
-          "from": "progress@>=1.1.8 <2.0.0",
-          "resolved": "https://registry.npmjs.org/progress/-/progress-1.1.8.tgz",
-          "dev": true,
-          "optional": true
         },
         "shelljs": {
           "version": "0.3.0",
@@ -6345,13 +6343,6 @@
           "from": "strip-json-comments@>=1.0.0 <1.1.0",
           "resolved": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-1.0.4.tgz",
           "dev": true
-        },
-        "yauzl": {
-          "version": "2.4.1",
-          "from": "yauzl@2.4.1",
-          "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.4.1.tgz",
-          "dev": true,
-          "optional": true
         }
       }
     },
@@ -6717,12 +6708,6 @@
           "resolved": "https://registry.npmjs.org/arraybuffer.slice/-/arraybuffer.slice-0.0.6.tgz",
           "dev": true
         },
-        "batch": {
-          "version": "0.5.3",
-          "from": "batch@>=0.5.3 <0.6.0",
-          "resolved": "https://registry.npmjs.org/batch/-/batch-0.5.3.tgz",
-          "dev": true
-        },
         "bluebird": {
           "version": "2.11.0",
           "from": "bluebird@>=2.9.27 <3.0.0",
@@ -6736,9 +6721,9 @@
           "dev": true
         },
         "core-js": {
-          "version": "2.5.7",
+          "version": "2.5.6",
           "from": "core-js@>=2.1.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/core-js/-/core-js-2.5.7.tgz",
+          "resolved": "https://registry.npmjs.org/core-js/-/core-js-2.5.6.tgz",
           "dev": true
         },
         "debug": {
@@ -7108,9 +7093,9 @@
           "optional": true
         },
         "uuid": {
-          "version": "3.3.2",
+          "version": "3.2.1",
           "from": "uuid@>=3.0.0 <4.0.0",
-          "resolved": "https://registry.npmjs.org/uuid/-/uuid-3.3.2.tgz",
+          "resolved": "https://registry.npmjs.org/uuid/-/uuid-3.2.1.tgz",
           "dev": true,
           "optional": true
         }
@@ -7340,12 +7325,6 @@
       "resolved": "https://registry.npmjs.org/lodash.clonedeep/-/lodash.clonedeep-3.0.2.tgz",
       "dev": true
     },
-    "lodash.debounce": {
-      "version": "4.0.8",
-      "from": "lodash.debounce@>=4.0.8 <5.0.0",
-      "resolved": "https://registry.npmjs.org/lodash.debounce/-/lodash.debounce-4.0.8.tgz",
-      "dev": true
-    },
     "lodash.defaults": {
       "version": "4.2.0",
       "from": "lodash.defaults@>=4.0.1 <5.0.0",
@@ -7533,9 +7512,9 @@
       "dev": true
     },
     "loose-envify": {
-      "version": "1.4.0",
+      "version": "1.3.1",
       "from": "loose-envify@>=1.0.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz",
+      "resolved": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.3.1.tgz",
       "dev": true
     },
     "loud-rejection": {
@@ -7728,14 +7707,14 @@
       "resolved": "https://registry.npmjs.org/mime/-/mime-1.4.1.tgz"
     },
     "mime-db": {
-      "version": "1.35.0",
-      "from": "mime-db@>=1.35.0 <1.36.0",
-      "resolved": "https://registry.npmjs.org/mime-db/-/mime-db-1.35.0.tgz"
+      "version": "1.33.0",
+      "from": "mime-db@>=1.33.0 <1.34.0",
+      "resolved": "https://registry.npmjs.org/mime-db/-/mime-db-1.33.0.tgz"
     },
     "mime-types": {
-      "version": "2.1.19",
+      "version": "2.1.18",
       "from": "mime-types@>=2.1.18 <2.2.0",
-      "resolved": "https://registry.npmjs.org/mime-types/-/mime-types-2.1.19.tgz"
+      "resolved": "https://registry.npmjs.org/mime-types/-/mime-types-2.1.18.tgz"
     },
     "mimic-fn": {
       "version": "1.2.0",
@@ -7912,9 +7891,9 @@
       "dev": true
     },
     "nanomatch": {
-      "version": "1.2.13",
+      "version": "1.2.9",
       "from": "nanomatch@>=1.2.9 <2.0.0",
-      "resolved": "https://registry.npmjs.org/nanomatch/-/nanomatch-1.2.13.tgz",
+      "resolved": "https://registry.npmjs.org/nanomatch/-/nanomatch-1.2.9.tgz",
       "dev": true,
       "dependencies": {
         "arr-diff": {
@@ -7938,9 +7917,9 @@
       }
     },
     "natives": {
-      "version": "1.1.4",
+      "version": "1.1.3",
       "from": "natives@>=1.1.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/natives/-/natives-1.1.4.tgz",
+      "resolved": "https://registry.npmjs.org/natives/-/natives-1.1.3.tgz",
       "dev": true
     },
     "natural-compare": {
@@ -7999,57 +7978,15 @@
       "dev": true
     },
     "node-gyp": {
-      "version": "3.7.0",
+      "version": "3.6.2",
       "from": "node-gyp@>=3.3.1 <4.0.0",
-      "resolved": "https://registry.npmjs.org/node-gyp/-/node-gyp-3.7.0.tgz",
+      "resolved": "https://registry.npmjs.org/node-gyp/-/node-gyp-3.6.2.tgz",
       "dev": true,
       "dependencies": {
-        "ajv": {
-          "version": "4.11.8",
-          "from": "ajv@>=4.9.1 <5.0.0",
-          "resolved": "https://registry.npmjs.org/ajv/-/ajv-4.11.8.tgz",
-          "dev": true
-        },
-        "assert-plus": {
-          "version": "0.2.0",
-          "from": "assert-plus@>=0.2.0 <0.3.0",
-          "resolved": "https://registry.npmjs.org/assert-plus/-/assert-plus-0.2.0.tgz",
-          "dev": true
-        },
-        "aws-sign2": {
-          "version": "0.6.0",
-          "from": "aws-sign2@>=0.6.0 <0.7.0",
-          "resolved": "https://registry.npmjs.org/aws-sign2/-/aws-sign2-0.6.0.tgz",
-          "dev": true
-        },
-        "form-data": {
-          "version": "2.1.4",
-          "from": "form-data@>=2.1.1 <2.2.0",
-          "resolved": "https://registry.npmjs.org/form-data/-/form-data-2.1.4.tgz",
-          "dev": true
-        },
         "glob": {
           "version": "7.1.2",
           "from": "glob@>=7.0.3 <8.0.0",
           "resolved": "https://registry.npmjs.org/glob/-/glob-7.1.2.tgz",
-          "dev": true
-        },
-        "har-schema": {
-          "version": "1.0.5",
-          "from": "har-schema@>=1.0.5 <2.0.0",
-          "resolved": "https://registry.npmjs.org/har-schema/-/har-schema-1.0.5.tgz",
-          "dev": true
-        },
-        "har-validator": {
-          "version": "4.2.1",
-          "from": "har-validator@>=4.2.1 <4.3.0",
-          "resolved": "https://registry.npmjs.org/har-validator/-/har-validator-4.2.1.tgz",
-          "dev": true
-        },
-        "http-signature": {
-          "version": "1.1.1",
-          "from": "http-signature@>=1.1.0 <1.2.0",
-          "resolved": "https://registry.npmjs.org/http-signature/-/http-signature-1.1.1.tgz",
           "dev": true
         },
         "nopt": {
@@ -8058,40 +7995,10 @@
           "resolved": "https://registry.npmjs.org/nopt/-/nopt-3.0.6.tgz",
           "dev": true
         },
-        "performance-now": {
-          "version": "0.2.0",
-          "from": "performance-now@>=0.2.0 <0.3.0",
-          "resolved": "https://registry.npmjs.org/performance-now/-/performance-now-0.2.0.tgz",
-          "dev": true
-        },
-        "qs": {
-          "version": "6.4.0",
-          "from": "qs@>=6.4.0 <6.5.0",
-          "resolved": "https://registry.npmjs.org/qs/-/qs-6.4.0.tgz",
-          "dev": true
-        },
-        "request": {
-          "version": "2.81.0",
-          "from": "request@>=2.9.0 <2.82.0",
-          "resolved": "https://registry.npmjs.org/request/-/request-2.81.0.tgz",
-          "dev": true
-        },
         "semver": {
           "version": "5.3.0",
           "from": "semver@>=5.3.0 <5.4.0",
           "resolved": "https://registry.npmjs.org/semver/-/semver-5.3.0.tgz",
-          "dev": true
-        },
-        "tunnel-agent": {
-          "version": "0.6.0",
-          "from": "tunnel-agent@>=0.6.0 <0.7.0",
-          "resolved": "https://registry.npmjs.org/tunnel-agent/-/tunnel-agent-0.6.0.tgz",
-          "dev": true
-        },
-        "uuid": {
-          "version": "3.3.2",
-          "from": "uuid@>=3.0.0 <4.0.0",
-          "resolved": "https://registry.npmjs.org/uuid/-/uuid-3.3.2.tgz",
           "dev": true
         }
       }
@@ -8123,9 +8030,9 @@
           "dev": true
         },
         "gaze": {
-          "version": "1.1.3",
+          "version": "1.1.2",
           "from": "gaze@>=1.0.0 <2.0.0",
-          "resolved": "https://registry.npmjs.org/gaze/-/gaze-1.1.3.tgz",
+          "resolved": "https://registry.npmjs.org/gaze/-/gaze-1.1.2.tgz",
           "dev": true
         },
         "glob": {
@@ -8135,14 +8042,14 @@
           "dev": true
         },
         "globule": {
-          "version": "1.2.1",
+          "version": "1.2.0",
           "from": "globule@>=1.0.0 <2.0.0",
-          "resolved": "https://registry.npmjs.org/globule/-/globule-1.2.1.tgz",
+          "resolved": "https://registry.npmjs.org/globule/-/globule-1.2.0.tgz",
           "dev": true
         },
         "lodash": {
           "version": "4.17.10",
-          "from": "lodash@>=4.17.10 <4.18.0",
+          "from": "lodash@>=4.17.4 <4.18.0",
           "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.17.10.tgz",
           "dev": true
         },
@@ -8167,9 +8074,9 @@
       "dev": true
     },
     "nodemon": {
-      "version": "1.18.3",
+      "version": "1.17.4",
       "from": "nodemon@>=1.10.2 <2.0.0",
-      "resolved": "https://registry.npmjs.org/nodemon/-/nodemon-1.18.3.tgz",
+      "resolved": "https://registry.npmjs.org/nodemon/-/nodemon-1.17.4.tgz",
       "dev": true,
       "dependencies": {
         "anymatch": {
@@ -8205,9 +8112,9 @@
           }
         },
         "chokidar": {
-          "version": "2.0.4",
+          "version": "2.0.3",
           "from": "chokidar@>=2.0.2 <3.0.0",
-          "resolved": "https://registry.npmjs.org/chokidar/-/chokidar-2.0.4.tgz",
+          "resolved": "https://registry.npmjs.org/chokidar/-/chokidar-2.0.3.tgz",
           "dev": true
         },
         "debug": {
@@ -8551,9 +8458,9 @@
       "dev": true,
       "dependencies": {
         "object-keys": {
-          "version": "1.0.12",
+          "version": "1.0.11",
           "from": "object-keys@>=1.0.11 <2.0.0",
-          "resolved": "https://registry.npmjs.org/object-keys/-/object-keys-1.0.12.tgz",
+          "resolved": "https://registry.npmjs.org/object-keys/-/object-keys-1.0.11.tgz",
           "dev": true
         }
       }
@@ -8847,15 +8754,7 @@
       "version": "0.12.7",
       "from": "path@>=0.12.7 <0.13.0",
       "resolved": "https://registry.npmjs.org/path/-/path-0.12.7.tgz",
-      "dev": true,
-      "dependencies": {
-        "util": {
-          "version": "0.10.4",
-          "from": "util@>=0.10.3 <0.11.0",
-          "resolved": "https://registry.npmjs.org/util/-/util-0.10.4.tgz",
-          "dev": true
-        }
-      }
+      "dev": true
     },
     "path-dirname": {
       "version": "1.0.2",
@@ -8939,92 +8838,6 @@
       "from": "performance-now@>=2.1.0 <3.0.0",
       "resolved": "https://registry.npmjs.org/performance-now/-/performance-now-2.1.0.tgz",
       "dev": true
-    },
-    "phantom": {
-      "version": "4.0.12",
-      "from": "phantom@>=4.0.1 <4.1.0",
-      "resolved": "https://registry.npmjs.org/phantom/-/phantom-4.0.12.tgz",
-      "dev": true,
-      "optional": true,
-      "dependencies": {
-        "async": {
-          "version": "1.0.0",
-          "from": "async@>=1.0.0 <1.1.0",
-          "resolved": "https://registry.npmjs.org/async/-/async-1.0.0.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "colors": {
-          "version": "1.0.3",
-          "from": "colors@>=1.0.0 <1.1.0",
-          "resolved": "https://registry.npmjs.org/colors/-/colors-1.0.3.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "extract-zip": {
-          "version": "1.6.7",
-          "from": "extract-zip@>=1.6.5 <2.0.0",
-          "resolved": "https://registry.npmjs.org/extract-zip/-/extract-zip-1.6.7.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "fd-slicer": {
-          "version": "1.0.1",
-          "from": "fd-slicer@>=1.0.1 <1.1.0",
-          "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.0.1.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "fs-extra": {
-          "version": "1.0.0",
-          "from": "fs-extra@>=1.0.0 <2.0.0",
-          "resolved": "https://registry.npmjs.org/fs-extra/-/fs-extra-1.0.0.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "jsonfile": {
-          "version": "2.4.0",
-          "from": "jsonfile@>=2.1.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/jsonfile/-/jsonfile-2.4.0.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "phantomjs-prebuilt": {
-          "version": "2.1.16",
-          "from": "phantomjs-prebuilt@^2.1.16",
-          "resolved": "https://registry.npmjs.org/phantomjs-prebuilt/-/phantomjs-prebuilt-2.1.16.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "progress": {
-          "version": "1.1.8",
-          "from": "progress@>=1.1.8 <2.0.0",
-          "resolved": "https://registry.npmjs.org/progress/-/progress-1.1.8.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "split": {
-          "version": "1.0.1",
-          "from": "split@>=1.0.1 <2.0.0",
-          "resolved": "https://registry.npmjs.org/split/-/split-1.0.1.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "winston": {
-          "version": "2.4.3",
-          "from": "winston@>=2.4.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/winston/-/winston-2.4.3.tgz",
-          "dev": true,
-          "optional": true
-        },
-        "yauzl": {
-          "version": "2.4.1",
-          "from": "yauzl@2.4.1",
-          "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.4.1.tgz",
-          "dev": true,
-          "optional": true
-        }
-      }
     },
     "phantomjs": {
       "version": "1.9.20",
@@ -9554,11 +9367,17 @@
       "dev": true
     },
     "protractor": {
-      "version": "5.4.0",
+      "version": "5.3.2",
       "from": "protractor@>=5.3.2 <6.0.0",
-      "resolved": "https://registry.npmjs.org/protractor/-/protractor-5.4.0.tgz",
+      "resolved": "https://registry.npmjs.org/protractor/-/protractor-5.3.2.tgz",
       "dev": true,
       "dependencies": {
+        "adm-zip": {
+          "version": "0.4.11",
+          "from": "adm-zip@>=0.4.7 <0.5.0",
+          "resolved": "https://registry.npmjs.org/adm-zip/-/adm-zip-0.4.11.tgz",
+          "dev": true
+        },
         "glob": {
           "version": "7.1.2",
           "from": "glob@>=7.0.3 <8.0.0",
@@ -9578,17 +9397,17 @@
           "dev": true
         },
         "webdriver-manager": {
-          "version": "12.1.0",
+          "version": "12.0.6",
           "from": "webdriver-manager@>=12.0.6 <13.0.0",
-          "resolved": "https://registry.npmjs.org/webdriver-manager/-/webdriver-manager-12.1.0.tgz",
+          "resolved": "https://registry.npmjs.org/webdriver-manager/-/webdriver-manager-12.0.6.tgz",
           "dev": true
         }
       }
     },
     "protractor-beautiful-reporter": {
-      "version": "1.2.3",
+      "version": "1.2.1",
       "from": "protractor-beautiful-reporter@>=1.2.1 <2.0.0",
-      "resolved": "https://registry.npmjs.org/protractor-beautiful-reporter/-/protractor-beautiful-reporter-1.2.3.tgz",
+      "resolved": "https://registry.npmjs.org/protractor-beautiful-reporter/-/protractor-beautiful-reporter-1.2.1.tgz",
       "dev": true,
       "dependencies": {
         "mkdirp": {
@@ -9600,9 +9419,9 @@
       }
     },
     "proxy-addr": {
-      "version": "2.0.4",
+      "version": "2.0.3",
       "from": "proxy-addr@>=2.0.3 <2.1.0",
-      "resolved": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.4.tgz"
+      "resolved": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.3.tgz"
     },
     "prr": {
       "version": "1.0.1",
@@ -9697,9 +9516,9 @@
       "resolved": "https://registry.npmjs.org/raw-body/-/raw-body-2.3.3.tgz"
     },
     "rc": {
-      "version": "1.2.8",
+      "version": "1.2.7",
       "from": "rc@>=1.1.2 <2.0.0",
-      "resolved": "https://registry.npmjs.org/rc/-/rc-1.2.8.tgz",
+      "resolved": "https://registry.npmjs.org/rc/-/rc-1.2.7.tgz",
       "dev": true
     },
     "read": {
@@ -9943,9 +9762,9 @@
           "dev": true
         },
         "uuid": {
-          "version": "3.3.2",
+          "version": "3.2.1",
           "from": "uuid@>=3.1.0 <4.0.0",
-          "resolved": "https://registry.npmjs.org/uuid/-/uuid-3.3.2.tgz",
+          "resolved": "https://registry.npmjs.org/uuid/-/uuid-3.2.1.tgz",
           "dev": true
         }
       }
@@ -9987,9 +9806,9 @@
       "dev": true
     },
     "resolve": {
-      "version": "1.8.1",
+      "version": "1.7.1",
       "from": "resolve@>=1.1.7 <2.0.0",
-      "resolved": "https://registry.npmjs.org/resolve/-/resolve-1.8.1.tgz",
+      "resolved": "https://registry.npmjs.org/resolve/-/resolve-1.7.1.tgz",
       "dev": true
     },
     "resolve-dir": {
@@ -10319,10 +10138,36 @@
       }
     },
     "serve-index": {
-      "version": "1.9.1",
-      "from": "serve-index@1.9.1",
-      "resolved": "https://registry.npmjs.org/serve-index/-/serve-index-1.9.1.tgz",
-      "dev": true
+      "version": "1.8.0",
+      "from": "serve-index@1.8.0",
+      "resolved": "https://registry.npmjs.org/serve-index/-/serve-index-1.8.0.tgz",
+      "dev": true,
+      "dependencies": {
+        "debug": {
+          "version": "2.2.0",
+          "from": "debug@>=2.2.0 <2.3.0",
+          "resolved": "https://registry.npmjs.org/debug/-/debug-2.2.0.tgz",
+          "dev": true
+        },
+        "http-errors": {
+          "version": "1.5.1",
+          "from": "http-errors@>=1.5.0 <1.6.0",
+          "resolved": "https://registry.npmjs.org/http-errors/-/http-errors-1.5.1.tgz",
+          "dev": true
+        },
+        "ms": {
+          "version": "0.7.1",
+          "from": "ms@0.7.1",
+          "resolved": "https://registry.npmjs.org/ms/-/ms-0.7.1.tgz",
+          "dev": true
+        },
+        "setprototypeof": {
+          "version": "1.0.2",
+          "from": "setprototypeof@1.0.2",
+          "resolved": "https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.0.2.tgz",
+          "dev": true
+        }
+      }
     },
     "serve-static": {
       "version": "1.13.2",
@@ -10523,36 +10368,10 @@
       "dev": true
     },
     "socket.io": {
-      "version": "2.1.1",
-      "from": "socket.io@2.1.1",
-      "resolved": "https://registry.npmjs.org/socket.io/-/socket.io-2.1.1.tgz",
-      "dev": true,
-      "dependencies": {
-        "debug": {
-          "version": "3.1.0",
-          "from": "debug@>=3.1.0 <3.2.0",
-          "resolved": "https://registry.npmjs.org/debug/-/debug-3.1.0.tgz",
-          "dev": true
-        },
-        "engine.io-client": {
-          "version": "3.2.1",
-          "from": "engine.io-client@>=3.2.0 <3.3.0",
-          "resolved": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-3.2.1.tgz",
-          "dev": true
-        },
-        "socket.io-client": {
-          "version": "2.1.1",
-          "from": "socket.io-client@2.1.1",
-          "resolved": "https://registry.npmjs.org/socket.io-client/-/socket.io-client-2.1.1.tgz",
-          "dev": true
-        },
-        "socket.io-parser": {
-          "version": "3.2.0",
-          "from": "socket.io-parser@>=3.2.0 <3.3.0",
-          "resolved": "https://registry.npmjs.org/socket.io-parser/-/socket.io-parser-3.2.0.tgz",
-          "dev": true
-        }
-      }
+      "version": "2.0.4",
+      "from": "socket.io@2.0.4",
+      "resolved": "https://registry.npmjs.org/socket.io/-/socket.io-2.0.4.tgz",
+      "dev": true
     },
     "socket.io-adapter": {
       "version": "1.1.1",
@@ -10674,9 +10493,9 @@
       "optional": true
     },
     "sshpk": {
-      "version": "1.14.2",
+      "version": "1.14.1",
       "from": "sshpk@>=1.7.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/sshpk/-/sshpk-1.14.2.tgz",
+      "resolved": "https://registry.npmjs.org/sshpk/-/sshpk-1.14.1.tgz",
       "dev": true
     },
     "stable": {
@@ -11441,12 +11260,6 @@
       "resolved": "https://registry.npmjs.org/underscore/-/underscore-1.6.0.tgz",
       "dev": true
     },
-    "unicode-5.2.0": {
-      "version": "0.7.5",
-      "from": "unicode-5.2.0@>=0.7.5 <0.8.0",
-      "resolved": "https://registry.npmjs.org/unicode-5.2.0/-/unicode-5.2.0-0.7.5.tgz",
-      "dev": true
-    },
     "union-value": {
       "version": "1.0.0",
       "from": "union-value@>=1.0.0 <2.0.0",
@@ -11480,9 +11293,9 @@
       "dev": true
     },
     "universalify": {
-      "version": "0.1.2",
+      "version": "0.1.1",
       "from": "universalify@>=0.1.0 <0.2.0",
-      "resolved": "https://registry.npmjs.org/universalify/-/universalify-0.1.2.tgz",
+      "resolved": "https://registry.npmjs.org/universalify/-/universalify-0.1.1.tgz",
       "dev": true
     },
     "unpipe": {
@@ -11544,7 +11357,7 @@
     },
     "upath": {
       "version": "1.1.0",
-      "from": "upath@>=1.0.5 <2.0.0",
+      "from": "upath@>=1.0.0 <2.0.0",
       "resolved": "https://registry.npmjs.org/upath/-/upath-1.1.0.tgz",
       "dev": true
     },
@@ -11594,10 +11407,18 @@
       "optional": true
     },
     "use": {
-      "version": "3.1.1",
+      "version": "3.1.0",
       "from": "use@>=3.1.0 <4.0.0",
-      "resolved": "https://registry.npmjs.org/use/-/use-3.1.1.tgz",
-      "dev": true
+      "resolved": "https://registry.npmjs.org/use/-/use-3.1.0.tgz",
+      "dev": true,
+      "dependencies": {
+        "kind-of": {
+          "version": "6.0.2",
+          "from": "kind-of@>=6.0.2 <7.0.0",
+          "resolved": "https://registry.npmjs.org/kind-of/-/kind-of-6.0.2.tgz",
+          "dev": true
+        }
+      }
     },
     "user-home": {
       "version": "1.1.1",
@@ -11618,10 +11439,18 @@
       "dev": true
     },
     "util": {
-      "version": "0.11.0",
+      "version": "0.10.3",
       "from": "util@>=0.10.3 <1.0.0",
-      "resolved": "https://registry.npmjs.org/util/-/util-0.11.0.tgz",
-      "dev": true
+      "resolved": "https://registry.npmjs.org/util/-/util-0.10.3.tgz",
+      "dev": true,
+      "dependencies": {
+        "inherits": {
+          "version": "2.0.1",
+          "from": "inherits@2.0.1",
+          "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.1.tgz",
+          "dev": true
+        }
+      }
     },
     "util-deprecate": {
       "version": "1.0.2",
@@ -11653,6 +11482,13 @@
       "from": "uuid@>=2.0.1 <3.0.0",
       "resolved": "https://registry.npmjs.org/uuid/-/uuid-2.0.3.tgz",
       "dev": true
+    },
+    "uws": {
+      "version": "9.14.0",
+      "from": "uws@>=9.14.0 <9.15.0",
+      "resolved": "https://registry.npmjs.org/uws/-/uws-9.14.0.tgz",
+      "dev": true,
+      "optional": true
     },
     "v8flags": {
       "version": "2.1.1",
@@ -11834,9 +11670,9 @@
           "dev": true
         },
         "vinyl": {
-          "version": "2.2.0",
+          "version": "2.1.0",
           "from": "vinyl@>=2.0.0 <3.0.0",
-          "resolved": "https://registry.npmjs.org/vinyl/-/vinyl-2.2.0.tgz",
+          "resolved": "https://registry.npmjs.org/vinyl/-/vinyl-2.1.0.tgz",
           "dev": true
         }
       }
@@ -11886,10 +11722,48 @@
       "dev": true
     },
     "webdriver-js-extender": {
-      "version": "2.0.0",
-      "from": "webdriver-js-extender@2.0.0",
-      "resolved": "https://registry.npmjs.org/webdriver-js-extender/-/webdriver-js-extender-2.0.0.tgz",
-      "dev": true
+      "version": "1.0.0",
+      "from": "webdriver-js-extender@>=1.0.0 <2.0.0",
+      "resolved": "https://registry.npmjs.org/webdriver-js-extender/-/webdriver-js-extender-1.0.0.tgz",
+      "dev": true,
+      "dependencies": {
+        "sax": {
+          "version": "0.6.1",
+          "from": "sax@>=0.6.0 <0.7.0",
+          "resolved": "https://registry.npmjs.org/sax/-/sax-0.6.1.tgz",
+          "dev": true
+        },
+        "selenium-webdriver": {
+          "version": "2.53.3",
+          "from": "selenium-webdriver@>=2.53.2 <3.0.0",
+          "resolved": "https://registry.npmjs.org/selenium-webdriver/-/selenium-webdriver-2.53.3.tgz",
+          "dev": true
+        },
+        "tmp": {
+          "version": "0.0.24",
+          "from": "tmp@0.0.24",
+          "resolved": "https://registry.npmjs.org/tmp/-/tmp-0.0.24.tgz",
+          "dev": true
+        },
+        "ultron": {
+          "version": "1.0.2",
+          "from": "ultron@>=1.0.0 <1.1.0",
+          "resolved": "https://registry.npmjs.org/ultron/-/ultron-1.0.2.tgz",
+          "dev": true
+        },
+        "ws": {
+          "version": "1.1.5",
+          "from": "ws@>=1.0.1 <2.0.0",
+          "resolved": "https://registry.npmjs.org/ws/-/ws-1.1.5.tgz",
+          "dev": true
+        },
+        "xml2js": {
+          "version": "0.4.4",
+          "from": "xml2js@0.4.4",
+          "resolved": "https://registry.npmjs.org/xml2js/-/xml2js-0.4.4.tgz",
+          "dev": true
+        }
+      }
     },
     "when": {
       "version": "3.7.8",
@@ -11905,9 +11779,9 @@
       "optional": true
     },
     "which": {
-      "version": "1.3.1",
+      "version": "1.3.0",
       "from": "which@>=1.2.9 <2.0.0",
-      "resolved": "https://registry.npmjs.org/which/-/which-1.3.1.tgz",
+      "resolved": "https://registry.npmjs.org/which/-/which-1.3.0.tgz",
       "dev": true
     },
     "which-module": {
@@ -11917,9 +11791,9 @@
       "dev": true
     },
     "wide-align": {
-      "version": "1.1.3",
+      "version": "1.1.2",
       "from": "wide-align@>=1.1.0 <2.0.0",
-      "resolved": "https://registry.npmjs.org/wide-align/-/wide-align-1.1.3.tgz",
+      "resolved": "https://registry.npmjs.org/wide-align/-/wide-align-1.1.2.tgz",
       "dev": true
     },
     "widest-line": {
@@ -12151,9 +12025,9 @@
       "dev": true
     },
     "yauzl": {
-      "version": "2.10.0",
+      "version": "2.9.1",
       "from": "yauzl@>=2.2.1 <3.0.0",
-      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
+      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.9.1.tgz",
       "dev": true
     },
     "yeast": {
