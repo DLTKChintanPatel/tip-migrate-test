@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentResultDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -286,9 +287,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " WHERE     security_group IN \n" );
         sql.append( " (SELECT security_group \n" );
         sql.append( " FROM ac_id_secgrp_rel \n" );
-        sql.append( " WHERE     loginid = :loginid \n" );
+        sql.append( " WHERE loginid = :loginid \n" );
         sql.append( " AND business_unit = d.business_unit) \n" );
-        sql.append( " AND business_unit = d.business_unit \n" );
         sql.append( " AND deny_view_edit = 'T') \n" );
         sql.append( " AND ( (d.dm_status <> 'VD')) \n" );
         if ( "F".equals( dmPwAdmin.getAlwSupersededDocPrint() ) || ( "F".equals( req.getIsdocSuperseded() ) && "T".equals( dmPwAdmin.getAlwSupersededDocPrint() ) ) ) {
@@ -365,7 +365,11 @@ public class DMDocumentDAO extends BaseDAO {
         if ( !StringHelper.isNullorEmpty( req.getProject() ) ) {
             sql.append( " AND ( (D.PROJECT = :project) \n" );
         }
-        sql.append( " AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n" );
+         if ( ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ) {
+            sql.append( " AND ( (   SUBSTR (d.project, 1, 10) NOT IN \n" );
+         } else {
+             sql.append( " AND ( (   SUBSTRING(d.project, 1, 10) NOT IN \n" );//SQL Server database
+         }
         sql.append( " (SELECT project \n" );
         sql.append( " FROM G_PROJECT_ID_REL \n" );
         sql.append( " WHERE (loginid = :loginid) AND (business_unit = :businessUnit)) \n" );
