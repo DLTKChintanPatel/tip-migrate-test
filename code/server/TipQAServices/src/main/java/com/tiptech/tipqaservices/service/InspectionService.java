@@ -1,4 +1,4 @@
-// LINT_TAG DB57D1B1B1BC5FFB43E16235F43060E1E2C0F8D40E9677C6050BBED2531E6B4B
+// LINT_TAG 3A0A86074F29A1A31C53169F4BB7056729BC73AC82105649C368109CBBA40777
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3742,6 +3742,14 @@ public class InspectionService {
                 ipCommonCriteria.setReviewCommentsMtsn(reviewMtsn);
             }
             
+            if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
+                ipCommonCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
+            }
+
+            if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
+                ipCommonCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+            }
+            
             ipCommonCriteria.setCritDate(dateUtils.getCurrentDBDate());
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
             if(request.isIsCreating()){
@@ -3759,6 +3767,10 @@ public class InspectionService {
 //                            ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
             
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
+            requestData.setIsInstTextRevised("F");
+            requestData.setIsReviewTextRevised("F");
+            requestData.setIsCompletedByModified("F");
+            requestData.setIsApprovedByModified("F");
             request.setCritRecord(requestData);
         }
         

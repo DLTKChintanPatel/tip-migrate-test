@@ -1,4 +1,4 @@
-// LINT_TAG 878EB767DBF1B19AE74E7E04A1636BF5260308EBCBE4686E98FF82922BFF4A26
+// LINT_TAG 7DA2A5B5DA6549A0642211D7E411BC6956224455FA25364C612F119D9EBD7681
 package com.tiptech.tipqaservices.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -80,6 +80,8 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     private String instText;
     private String isInstTextRevised;
     private String reviewText;
+    private String isCompletedByModified;
+    private String isApprovedByModified;
     
     public IpCommCritWithText() {
         super();
@@ -646,10 +648,26 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     public void setReviewText(String reviewText) {
         this.reviewText = reviewText;
     }
+
+    public String getIsCompletedByModified() {
+        return isCompletedByModified;
+    }
+
+    public void setIsCompletedByModified(String isCompletedByModified) {
+        this.isCompletedByModified = isCompletedByModified;
+    }
+
+    public String getIsApprovedByModified() {
+        return isApprovedByModified;
+    }
+
+    public void setIsApprovedByModified(String isApprovedByModified) {
+        this.isApprovedByModified = isApprovedByModified;
+    }
     
     public IpCommCrit convertToIpCommCrit() {
         IpCommCrit copy = new IpCommCrit();
-        String[] doNotCopy = {"instText", "isInstTextRevised", "reviewText"};
+        String[] doNotCopy = {"instText", "isInstTextRevised", "reviewText", "isCompletedByModified", "isApprovedByModified"};
         PropertyHelper.copyProperties(this, copy, doNotCopy);
         return copy;
     }
