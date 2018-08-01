@@ -1,3 +1,4 @@
+// LINT_TAG B6EB5BCFCFF372544C264BC296A4578A6A40DECD858DA199CA2DD64E94316BF7
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -11,11 +12,20 @@ import Grid from './components/grid/grid';
 import domain from './components/transfer/transfer.domain';
 import OperationFindForm from './components/common/operationFindForm/operationFindForm';
 
-let appModule = angular.module('app', [
-	'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform',
-	Common.name,
-	Components.name
-]).factory('domain', domain.factory)
+function ConfigureHttpProvider ( $httpProvider ) {
+    $log.info( 'Configuring httpProvider' );
+    $httpProvider.defaults.useXDomain = true;
+    $httpProvider.defaults.withCredentials = true;
+    delete $httpProvider.defaults.headers.common['X-Requested-With'];
+    $httpProvider.defaults.headers.common.Accept = 'application/json';
+    $httpProvider.defaults.headers.common['Content-Type'] = 'application/json';
+}
+
+let appModule = angular.module( 'app', [
+    'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform',
+    Common.name,
+    Components.name
+] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/wolist
 //     $urlRouterProvider.when('/', '/app/wolist');
@@ -56,8 +66,8 @@ let appModule = angular.module('app', [
         /**
 		 * For GE, remove the base URL and leave it blank
 		 */
-        restServiceProvider.setBaseUrl('http://localhost:8080');
-        restServiceProvider.setApiPath('/TipQAWeb/');
+        restServiceProvider.setBaseUrl( 'http://localhost:8080' );
+        restServiceProvider.setApiPath( '/TipQAWeb/' );
     } )
     .config( [ '$httpProvider', ConfigureHttpProvider ] )
     .directive( 'app', AppComponent )
@@ -111,14 +121,5 @@ let appModule = angular.module('app', [
         //     $templateCache.removeAll();
         // });
     } );
-
-function ConfigureHttpProvider ( $httpProvider ) {
-    $log.info( 'Configuring httpProvider' );
-    $httpProvider.defaults.useXDomain = true;
-    $httpProvider.defaults.withCredentials = true;
-    delete $httpProvider.defaults.headers.common['X-Requested-With'];
-    $httpProvider.defaults.headers.common.Accept = 'application/json';
-    $httpProvider.defaults.headers.common['Content-Type'] = 'application/json';
-}
 
 export default appModule;
