@@ -1,4 +1,4 @@
-// LINT_TAG 25B7DB26C2011E1AAC4D617FD68E3203886A7702402A7B7AEFFFAD182D6DFA4
+// LINT_TAG 898954347249A9AE020C8F0D7BC86D2F10262645A1C308F513FAF98AE9A63402
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -164,7 +164,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
     isLoginIdSameAsRevisedBy () {
         if ( this.ipcommoncriteriadomain.ipSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId ) {
             this.warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
-            angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
+            angular.element( '#ipCommonCriteriaReviewWarningModal' ).modal( 'show' );
             return true;
         }
         return false;
@@ -174,7 +174,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         if ( this.ipcommoncriteriadomain.ipSetup.approvalGroup && ( this.userData.approvalGroups.IP.indexOf( this.ipcommoncriteriadomain.ipSetup.approvalGroup ) == -1 ) ) {
             this.warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
             this.warningMessage = this.warningMessage.replace( "%1%", this.ipcommoncriteriadomain.ipSetup.approvalGroup );
-            angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
+            angular.element( '#ipCommonCriteriaReviewWarningModal' ).modal( 'show' );
             return true;
         }
         return false;
@@ -190,7 +190,7 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
                 if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.ipcommoncriteriadomain.modifiedCritRecord ) ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#specCriteriaReviewWarningModal' ).modal( 'show' );
+                    angular.element( '#ipCommonCriteriaReviewWarningModal' ).modal( 'show' );
                 } else {
                     this.updateDomainCritObjectOnTabChange();
                 }
