@@ -7,7 +7,7 @@ var list = requirePO('SupplierCategory/List');
 var comments = requirePO('SupplierCategory/Comments');
 var general = requirePO('SupplierCategory/General');
 var nonconformance = requirePO('SupplierCategory/Nonconformance');
-var em = requirePO('Modals/ErrorModal');
+var em = requirePO('Modals/Error');
 
 try {
     var data = require(datapath + dataSet + '.module');

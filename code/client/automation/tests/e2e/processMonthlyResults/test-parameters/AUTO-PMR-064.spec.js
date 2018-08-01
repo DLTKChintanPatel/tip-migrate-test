@@ -31,6 +31,11 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             test.supplierCategory = result[num]['CATEGORY'];
             console.log('Randomly Chosen Category: ' + JSON.stringify(test.supplierCategory));
             // console.log('Input used: ' + JSON.stringify(result[num]));
+
+            var vendorQuery = 'select unique g.sr_category as "CATEGORY" from g_vendor g where g.v_number = \'' + test.input.supplierId + '\' and g.BUSINESS_UNIT = \'' + businessUnit + '\'';
+            sql.query(vendorQuery).then(function(vResults) {
+                test.supplierCategory = vResults[0]['CATEGORY'];
+            });
         });
 
         test.numRows = chance.integer({

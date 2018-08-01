@@ -1,7 +1,7 @@
 'use strict';
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var sql = requireHelper('SQLTools');
-var em = requirePO('Modals/ErrorModal');
+var em = requirePO('Modals/Error');
 var Chance = require('chance');
 var test = this;
 test.id = 'AUTO-PMR-004';

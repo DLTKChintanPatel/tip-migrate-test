@@ -1,7 +1,7 @@
 'use strict';
 var TipGrid = requirePO('TipGrid');
 var sql = requireHelper('SQLTools');
-var em = requirePO('Modals/ErrorModal');
+var em = requirePO('Modals/Error');
 var Chance = require('chance');
 var supplierCategory = requirePO('SupplierCategory');
 var list = requirePO('SupplierCategory/List');

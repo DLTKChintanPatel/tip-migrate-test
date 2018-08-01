@@ -1,6 +1,6 @@
 'use strict';
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
-var em = requirePO('Modals/ErrorModal');
+var em = requirePO('Modals/Error');
 var test = this;
 test.id = 'AUTO-PMR-003';
 test.requirements = 'No Matching Requirements';

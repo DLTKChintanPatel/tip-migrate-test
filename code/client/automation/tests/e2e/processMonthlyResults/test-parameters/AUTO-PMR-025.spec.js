@@ -2,7 +2,7 @@
 var TipGrid = requirePO('TipGrid');
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
-var em = requirePO('Modals/ErrorModal');
+var em = requirePO('Modals/Error');
 var sql = requireHelper('SQLTools');
 var Chance = require('chance');
 // var dataSet = require('./AUTO-PMR-025.data');

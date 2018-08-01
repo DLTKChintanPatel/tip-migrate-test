@@ -1,7 +1,7 @@
 'use strict';
 var TipGrid = requirePO('TipGrid');
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
-var em = requirePO('Modals/ErrorModal');
+var em = requirePO('Modals/Error');
 var t = requireHelper('CommonTests');
 var sql = requireHelper('SQLTools');
 var Chance = require('chance');

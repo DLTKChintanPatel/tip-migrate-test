@@ -83,7 +83,11 @@ var ProcessMonthlyResults = function () {
 
     self.enterYear = function(year) {
         self.yearField.click().clear().sendKeys(year);
-    }
+    };
+
+    self.enterDistributionGroup = function(distributionGroup) {
+        self.distributionGroupField.click().clear().sendKeys(distributionGroup);
+    };
 
     self.calculate = function() {
         browser.wait(self.calculateButton.isDisplayed(), 10000).then(function() {
@@ -95,7 +99,7 @@ var ProcessMonthlyResults = function () {
         self.enterSupplier(input.processBy,input.supplierId);
         if(input.partNumber) { self.enterPartNumber(input.partNumber); }
         else if(input.commodityCode) { self.enterCommodityCode(input.commodityCode); }
-
+        if(input.distributionGroup) { self.enterDistributionGroup(input.distributionGroup); }
         self.enterMonth(input.month);
         self.enterYear(input.year);
     };
