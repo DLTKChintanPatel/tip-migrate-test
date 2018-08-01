@@ -1,10 +1,11 @@
+// LINT_TAG 51E45D45631E173719F1385A61A96F6BBD0DD5B0F1EC41B5A4AA398D75F7AD57
 'use strict';
 import $log from 'hlog';
 
-class sfeSerialAssignService {
+class serialAssignService {
     constructor ( dataService ) {
         this.dataService = dataService;
-        $log.info( "sfeSerialAssignService" );
+        $log.info( "serialAssignService" );
     }
 
     //
@@ -249,9 +250,10 @@ class sfeSerialAssignService {
     }
 
     static factory ( dataService ) {
-        return new sfeSerialAssignService( dataService );
+        return new serialAssignService( dataService );
     }
 }
 
-sfeSerialAssignService.factory.$inject = [ 'dataService' ];
-export default sfeSerialAssignService;
+serialAssignService.factory.$inject = [ 'dataService' ];
+
+export default serialAssignService;
