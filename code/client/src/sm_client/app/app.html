@@ -578,7 +578,7 @@
                                  ui-sref="{{fm.url}}" data-dismiss="modal" -->
                                 <ul>                               
                                 <li ng-repeat="fm in vm.selectedFavoriteMenu">
-                                    <a ui-sref="fm.url" class="nav-link nav-toggle"> {{fm.menuHeading}} </a>
+                                    <a ui-sref="{{fm.url}}" data-dismiss="modal" class="nav-link nav-toggle"> {{fm.menuHeading}} </a>
                                 </li>
                             </ul>
                         </div>                        
