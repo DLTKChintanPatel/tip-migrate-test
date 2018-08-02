@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
@@ -709,11 +710,16 @@ public class InspectionService {
         if ( reqRec.getHostOrganization() == null ) {
             reqRec.setHostOrganization( gWorkOrders.getHostOrganization() );
         }
-        
+
         List<SerialDTO> list = req.getSerialList();
         
         for ( int i = 0; i < list.size(); i++ ) {
             SerialDTO t = list.get( i );
+            
+            //set gSerial defaults
+            GSerialAssign gserialAssignRec = gSerialAssignDAO.getGSerialAssignRecord(t.getSerialNum(), reqRec.getPartNumber(), reqRec.getBusinessUnit());
+            BeanUtils.copyProperties( t, gserialAssignRec );
+            
             t.setBusinessUnit( reqRec.getBusinessUnit() );
             if ( t.getQuantity() == null || t.getQuantity() == BigDecimal.ZERO ) {
                 t.setQuantity( BigDecimal.ONE );

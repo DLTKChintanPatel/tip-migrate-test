@@ -5,6 +5,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -17,6 +21,8 @@ public class SnTransactionsDTO {
      private String serialnum;
      private String partNumber;
      private String operation;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date opdatetime;
      private String operator;
      private String defectnum;
@@ -37,6 +43,8 @@ public class SnTransactionsDTO {
      private Long essSetPosition;
      private Long essOccuranceNum;
      private Long essSessionSn;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date essTestdate;
      private String dpmCounted;
      private long attachmentGrp;
@@ -50,12 +58,18 @@ public class SnTransactionsDTO {
      private String ncLetter;
      private Long lineQty;
      private String workCenter;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private String dateCode;
      private String accepted;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Long dateCodeQuantity;
      private String lotCode;
      private long revision;
      private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String isTextRevised;
      private String isAttachmentRevised;
@@ -70,6 +84,8 @@ public class SnTransactionsDTO {
      private String fromHost;
      private String hostMrpType;
      private String hostOrganization;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String traceCode;
      private Long nextOperationStepOrder;
@@ -81,6 +97,8 @@ public class SnTransactionsDTO {
      private Long nextOperationStepOrderSub;
      private String reworkStep;
      private String uidConfirmed;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateUidConfirmed;
      private String whoUidConfirmed;
      private String opControlInspection;
@@ -94,7 +112,11 @@ public class SnTransactionsDTO {
      private String templateRouteCodeUsed;
      private long templateRouteRevUsed;
      private String planner;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date jobDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date schCompleteDate;
      private String workOrderStatus;
      private String itemType;

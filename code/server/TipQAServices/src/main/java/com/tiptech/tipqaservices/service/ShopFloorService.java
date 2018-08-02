@@ -1119,12 +1119,19 @@ public class ShopFloorService {
         boolean success = workOrderDAO.updateMfgQtyForWOCompletion(request.getWorkOrderOperationStep());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         WorkOrderOperationsListResponseDTO operationList = workOrderDAO.getWorkOrderOperationsList(request.getWorkOrderOperationStep().getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, request.getWorkOrderOperationStep().getRouteRev(), false);
-
         boolean allOperationsComplete = true;
         for(WorkOrderOperationsResponseDTO operation : operationList.getWorkOrderOperationsList()){
             if(!operation.getOperationStatus().equals("C")){
                 allOperationsComplete = false;
-                break;
+                //break;
+            }
+            if(operation.getStepOrder() == request.getCurrentWoOperationStep().getStepOrder()){
+                //if(operation.getQtyMfg() == operation.getWorkOrderQty()){
+                if(operation.getQtyMfg().compareTo(operation.getWorkOrderQty()) == 0){
+                    response.setIsStepComplete(true);
+                }else{
+                    response.setIsStepComplete(false);
+                }
             }
         }
         if(allOperationsComplete){
