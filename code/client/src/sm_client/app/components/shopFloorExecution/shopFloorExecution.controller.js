@@ -2028,8 +2028,8 @@ class ShopFloorExecutionController extends ComponentController {
     showSideBar () {
         $( 'body' ).addClass( "page-sidebar-closed" );
         $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
-        document.getElementById( "operationQuickView" ).style.width = "250px";
-        document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
+        document.getElementById( "operationQuickView" ).style.width = "";
+        //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
         dataGrid.refresh();

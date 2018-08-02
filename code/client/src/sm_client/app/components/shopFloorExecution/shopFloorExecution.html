@@ -1,249 +1,257 @@
-<div id="operationQuickView" style="margin-left:-10px;height:100%;width: 0;position: fixed;z-index: 1;overflow-x: hidden;transition: 0.5s;">
-    <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
-        <tipgrid
-            gridcontainer="vm.sfeOperationQuickGridContainer"
-            gridconfig="vm.sfeOperationQuickGridConfig"
-            results="vm.sfeOperationQuickGridData"
-            gridcanedit="vm.sfeOperationQuickgridCanEdit"
-            stategenericname="vm.sfeOperationQuickListGenericName"
-            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeOperationQuickGridContainer]"
-            lang="vm.vari[0]"
-            securitygroups= "vm.securityGroups"
-            savestate="vm.saveGridConfigOkClick"
-            deletestate="vm.onGridConfigDeleteClick"
-            pagescope="vm">
-        </tipgrid>
-    </div>
-</div>
-
 <div id="shopFloorUi" style="margin: 0px; transition: 0.5s;">
-<div id="shopFloorUiTop" ng-hide="!vm.domain.showSfeHeader">
-<div class="header-contents row white-bk" style="margin: 0px;">
-    <div class="col-sm-12">
-        <div class="row">
-            <div ng-if="!vm.woIsActive">
-                <div class="col-sm-4" style="background-color:red">
-                    <label>{{vm.vari[0].WORK_ORDER}} :</label>
-                    <span>{{vm.woNumber}}</span>
+                <div id="shopFloorUiTop" ng-hide="!vm.domain.showSfeHeader">
+                <div class="header-contents row white-bk" style="margin: 0px;">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div ng-if="!vm.woIsActive">
+                                <div class="col-sm-4" style="background-color:red">
+                                    <label>{{vm.vari[0].WORK_ORDER}} :</label>
+                                    <span>{{vm.woNumber}}</span>
+                                </div>
+                            </div>
+                            <div ng-if="vm.woIsActive">
+                                <div class="col-sm-4">
+                                    <label>{{vm.vari[0].WORK_ORDER}} :</label>
+                                    <span>{{vm.woNumber}}</span>
+                                </div>
+                            </div>
+                
+                            <div class="col-sm-4">
+                                <label>{{vm.vari[0].ORDER_QUANTITY }} :</label>
+                                <span>{{vm.orderQty}}</span>
+                                <div class="hidden-xs" style="display: inline-block;">
+                                    <a class="open-detail" data-toggle="collapse" data-target=".header-menu">
+                                        <i class="glyphicon glyphicon-th-list"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 pull-right">
+                                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
+                                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                                </button>
+                                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                                </button>
+                                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                                </button>
+                                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
+                                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3" ng-class="{'tip-red-background': vm.partIsOnHold}">
+                                <label>{{vm.vari[0].PART_NUMBER}} :</label>
+                                <span ng-if="vm.partIsOnHold">{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
+                                <span ng-if="!vm.partIsOnHold">{{vm.partNumber}}</span>
+                            </div>
+                
+                            <div class="col-sm-3">
+                                <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
+                                    <i class="fa fa-ellipsis-v noMargin"></i>
+                                </button>
+                <!--            <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
+                                    <i class="fa fa-ellipsis-v noMargin"></i>
+                                </button> -->
+                            </div>
+                
+                            <div class="col-sm-6">
+                                <div class="row">
+                                    <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
+                                        <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
+                                    </div>
+                                    <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
+                                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
+                                        <datalist id="mruList">
+                                                <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
+                                        </datalist>
+                                    </div>
+                                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px;margin-right: -10px">
+                                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].QUERY}}" ng-click="vm.openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
+                                    </div>
+                                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
+                                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].CLEAR_SCREEN}}" ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></span></button>
+                                    </div>
+                                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
+                                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div ng-if="vm.woIsActive">
-                <div class="col-sm-4">
-                    <label>{{vm.vari[0].WORK_ORDER}} :</label>
-                    <span>{{vm.woNumber}}</span>
+                <div class="header-menu detail-wrapper collapse">
+                    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
+                        <label>{{vm.vari[0].WO_NOTES}}:</label>
+                        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
+                    </p>
+                    <p>{{vm.vari[0].WO_NUMBER}}:
+                        <span class="blue-text">{{vm.woNumber}}</span>
+                    </p>
+                    <p>{{vm.vari[0].WO_STATUS}}:
+                        <span class="blue-text">{{vm.woStatus}}</span>
+                    </p>
+                    <p>{{vm.vari[0].PART_NUMBER}}:
+                        <span class="blue-text">{{vm.partNumber}}</span>
+                    </p>
+                    <p>{{vm.vari[0].PART_NUM_DESC}}:
+                        <span class="blue-text">{{vm.partNumberDesc}}</span>
+                    </p>
+                    <p>{{vm.vari[0].PART_REVISION}}:
+                        <span class="blue-text">{{vm.partRevision}}</span>
+                    </p>
+                    <p>{{vm.vari[0].ORDER_QUANTITY}}:
+                        <span class="blue-text">{{vm.orderQty}}</span>
+                    </p>
+                    <p>{{vm.vari[0].ROUTE_REVISION}}:
+                        <span class="blue-text">{{vm.routeRevision}}</span>
+                    </p>
+                    <p>{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}:
+                        <span class="blue-text">{{vm.dateInSystem}}</span>
+                    </p>
+                    <p>{{vm.vari[0].DATE_RELEASED}}:
+                        <span class="blue-text">{{vm.dateReleased}}</span>
+                    </p>
+                    <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}:
+                        <span class="blue-text">{{vm.dateCompletionScheduled}}</span>
+                    </p>
+                
                 </div>
-            </div>
-
-            <div class="col-sm-4">
-                <label>{{vm.vari[0].ORDER_QUANTITY }} :</label>
-                <span>{{vm.orderQty}}</span>
-                <div class="hidden-xs" style="display: inline-block;">
-                    <a class="open-detail" data-toggle="collapse" data-target=".header-menu">
-                        <i class="glyphicon glyphicon-th-list"></i>
-                    </a>
+                <div class="mru-menu detail-wrapper collapse">
+                    <p>MRU Menu</p>
                 </div>
-            </div>
-            <div class="col-sm-4 pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
+                <div class="find-menu detail-wrapper collapse">
+                    <p>Find Screen</p>
+                </div>
+                <div class="Header-drawable-wrapper">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li id="sfeListing" role="presentation" ui-sref-active="active" style="max-width:6em">
+                            <a id="sfe_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfelist"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].LISTING}}
+                                </a>
+                        </li>
+                        <li id="sfeOperations" role="presentation" ui-sref-active="active" style="max-width:12em">
+                            <a id="operations" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperations"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].SFE_OPERATIONS}}
+                                </a>
+                        </li>
+                        <li id="sfeInstructions" role="presentation" ui-sref-active="active" style="max-width:12em">
+                            <a id="instructions" ng-attr-title="{{vm.vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeinstructions"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].SFE_INSTRUCTIONS}}
+                                </a>
+                        </li>
+                        <!-- <li id="sfeOpretationNotes" role="presentation" ui-sref-active="active" style="max-width:19em">
+                            <a id="operationNotes" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperationnotes"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].SFE_OPERATION_NOTES}}
+                                </a>
+                        </li> -->
+                        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
+                            <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].SFE_TEST_INSPECTION}}
+                                </a>
+                        </li>
+                        <li id="sfeIPInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.domain.userHasSkill && vm.sfeIPAccess">
+                            <a id="ipInspect" ng-attr-title="{{vm.vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].SFE_IP_INSPECTION}}
+                                </a>
+                        </li>
+                        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' && vm.domain.userHasSkill && vm.sfeNCAccess">
+                            <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].NONCONFORMANCE}}
+                                </a>
+                        </li>
+                        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userHasSkill">
+                            <a id="sfe_transactions" ng-attr-title="{{vm.vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetransactions"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].TRANSACTIONS}}
+                                </a>
+                        </li>
+                        <li id="sfeOrderStatus" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined">
+                            <a id="orderStatus" ng-attr-title="{{vm.vari[0].ORDER_STATUS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeorderstatus"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].ORDER_STATUS}}
+                                </a>
+                        </li>
+                        <li id="sfeTraceableConfig" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined && vm.snTcAccess">
+                            <a id="traceableConfig" ng-attr-title="{{vm.vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist"
+                                aria-controls="tab_disposition" role="tab">
+                                    {{vm.vari[0].CONFIGURATION}}
+                            </a>
+                        </li>
+                
+                    </ul>
+                </div>
+                </div>
+                <div class="row margin-btn-rows" style="margin-left: -15px;margin-right: -15px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
+                    <!-- <div class="col-md-1 col-sm-1">
+                    </div> -->
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+                
+                        <i class="tasks"></i>
+                        <button style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
+                        <!-- for witness, remove operationStatus== 'S' if not needed-->
+                        <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus !='S'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+                        <div class="pull-right" style="display: -webkit-inline-box">
+                            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
+                            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+                            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
+                            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
+                            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
+                        </div>            
+                    </div>
+                </div>
+                <!-- <div class="example-6 white-bk">
+                    <div id="oprationGridView1" class="split split-vertical">
+                        pane1
+                    </div>
+                    <div id="oprationGridView" class="split split-horizontal">
+                        pane2
+                    </div>
+                </div> -->
+</div>
+<bg-splitter orientation="horizontal">
+    <bg-pane min-size="100">
+        <div id="operationQuickView" style="margin-left:-10px;height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+            <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
+                <tipgrid
+                    gridcontainer="vm.sfeOperationQuickGridContainer"
+                    gridconfig="vm.sfeOperationQuickGridConfig"
+                    results="vm.sfeOperationQuickGridData"
+                    gridcanedit="vm.sfeOperationQuickgridCanEdit"
+                    stategenericname="vm.sfeOperationQuickListGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.sfeOperationQuickGridContainer]"
+                    lang="vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    savestate="vm.saveGridConfigOkClick"
+                    deletestate="vm.onGridConfigDeleteClick"
+                    pagescope="vm">
+                </tipgrid>
             </div>
         </div>
-        <div class="row">
-            <div class="col-sm-3" ng-class="{'tip-red-background': vm.partIsOnHold}">
-                <label>{{vm.vari[0].PART_NUMBER}} :</label>
-                <span ng-if="vm.partIsOnHold">{{vm.partNumber}} : {{vm.vari[0].PART_ON_HOLD}}</span>
-                <span ng-if="!vm.partIsOnHold">{{vm.partNumber}}</span>
-            </div>
-
-            <div class="col-sm-3">
-                <button class="btn" title="Hold" ng-hide="!vm.partIsOnHold" ng-click="vm.viewItemMasterControl()">
-                    <i class="fa fa-ellipsis-v noMargin"></i>
-                </button>
-<!--            <button class="btn" title="Hold" ng-Hide="!vm.partIsOnHold" ng-click="vm.checkItemMasterControl()">
-                    <i class="fa fa-ellipsis-v noMargin"></i>
-                </button> -->
-            </div>
-
-            <div class="col-sm-6">
-                <div class="row">
-                    <div class="col-xs-4 col-sm-4 col-lg-4 col-md-4" style="margin-left: 0;margin-right: -18px">
-                        <select ng-model="vm.domain.QEChoice" class="form-control" ng-change="vm.changeQEChoice()" ng-options="temp.id as temp.name for temp in vm.domain.QEChoices" style="margin:0 -10pm"></select>
-                    </div>
-                    <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                        <input id="qeInput" type="text" ng-model="vm.QEValue" class="form-control" list="mruList" style="text-transform:uppercase" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()" autofocus/>
-                        <datalist id="mruList">
-                                <option ng-repeat="mruData in vm.mruValues" value="{{mruData}}"></option>
-                        </datalist>
-                    </div>
-                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px;margin-right: -10px">
-                        <button ng-if="vm.allowQEFind" class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].QUERY}}" ng-click="vm.openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
-                    </div>
-                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
-                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].CLEAR_SCREEN}}" ng-click="vm.clearQEValue()"> <span class="fa fa-eraser"></span></button>
-                    </div>
-                    <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -10px">
-                        <button class="btn btn-md btn-default " ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.qeQueryBegin()"> <span class="fa fa-refresh"></span></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="header-menu detail-wrapper collapse">
-    <p ng-if="vm.sfePwadmin.allowViewWorkOrderNotes == 'T'">
-        <label>{{vm.vari[0].WO_NOTES}}:</label>
-        <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.woNotes"></textarea>
-    </p>
-    <p>{{vm.vari[0].WO_NUMBER}}:
-        <span class="blue-text">{{vm.woNumber}}</span>
-    </p>
-    <p>{{vm.vari[0].WO_STATUS}}:
-        <span class="blue-text">{{vm.woStatus}}</span>
-    </p>
-    <p>{{vm.vari[0].PART_NUMBER}}:
-        <span class="blue-text">{{vm.partNumber}}</span>
-    </p>
-    <p>{{vm.vari[0].PART_NUM_DESC}}:
-        <span class="blue-text">{{vm.partNumberDesc}}</span>
-    </p>
-    <p>{{vm.vari[0].PART_REVISION}}:
-        <span class="blue-text">{{vm.partRevision}}</span>
-    </p>
-    <p>{{vm.vari[0].ORDER_QUANTITY}}:
-        <span class="blue-text">{{vm.orderQty}}</span>
-    </p>
-    <p>{{vm.vari[0].ROUTE_REVISION}}:
-        <span class="blue-text">{{vm.routeRevision}}</span>
-    </p>
-    <p>{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}:
-        <span class="blue-text">{{vm.dateInSystem}}</span>
-    </p>
-    <p>{{vm.vari[0].DATE_RELEASED}}:
-        <span class="blue-text">{{vm.dateReleased}}</span>
-    </p>
-    <p>{{vm.vari[0].DATE_COMPLETE_SCHED}}:
-        <span class="blue-text">{{vm.dateCompletionScheduled}}</span>
-    </p>
-
-</div>
-<div class="mru-menu detail-wrapper collapse">
-    <p>MRU Menu</p>
-</div>
-<div class="find-menu detail-wrapper collapse">
-    <p>Find Screen</p>
-</div>
-<div class="Header-drawable-wrapper">
-    <ul class="nav nav-tabs" role="tablist">
-        <li id="sfeListing" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="sfe_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfelist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].LISTING}}
-                </a>
-        </li>
-        <li id="sfeOperations" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="operations" ng-attr-title="{{vm.vari[0].SFE_OPERATIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperations"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SFE_OPERATIONS}}
-                </a>
-        </li>
-        <li id="sfeInstructions" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="instructions" ng-attr-title="{{vm.vari[0].SFE_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeinstructions"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SFE_INSTRUCTIONS}}
-                </a>
-        </li>
-        <!-- <li id="sfeOpretationNotes" role="presentation" ui-sref-active="active" style="max-width:19em">
-            <a id="operationNotes" ng-attr-title="{{vm.vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeoperationnotes"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SFE_OPERATION_NOTES}}
-                </a>
-        </li> -->
-        <li id="sfeTestInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'S' && vm.domain.userHasSkill && vm.sfeTestAccess">
-            <a id="testInspect" ng-attr-title="{{vm.vari[0].SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetestinspect.sfetestinspectlist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SFE_TEST_INSPECTION}}
-                </a>
-        </li>
-        <li id="sfeIPInspect" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'I' && vm.domain.userHasSkill && vm.sfeIPAccess">
-            <a id="ipInspect" ng-attr-title="{{vm.vari[0].SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeipinspect.sfeipinspectlist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].SFE_IP_INSPECTION}}
-                </a>
-        </li>
-        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' && vm.domain.userHasSkill && vm.sfeNCAccess">
-            <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].NONCONFORMANCE}}
-                </a>
-        </li>
-        <li id="sfetransactions" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.userHasSkill">
-            <a id="sfe_transactions" ng-attr-title="{{vm.vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetransactions"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].TRANSACTIONS}}
-                </a>
-        </li>
-        <li id="sfeOrderStatus" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined">
-            <a id="orderStatus" ng-attr-title="{{vm.vari[0].ORDER_STATUS}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfeorderstatus"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].ORDER_STATUS}}
-                </a>
-        </li>
-        <li id="sfeTraceableConfig" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord != undefined && vm.domain.currentOperationInfo.woOperationStepRecord.workOrder != undefined && vm.snTcAccess">
-            <a id="traceableConfig" ng-attr-title="{{vm.vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist"
-                aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CONFIGURATION}}
-            </a>
-        </li>
-
-    </ul>
-</div>
-</div>
-<div class="row margin-btn-rows" style="margin-left: -15px;margin-right: -15px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
-    <!-- <div class="col-md-1 col-sm-1">
-    </div> -->
-    <div class="col-md-12 col-sm-12 col-xs-12">
-            <button class="btn btn-md btn-sm btn-primary" ng-click="vm.sideBar()" ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfeoperations' || vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-hide=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
-
-        <i class="tasks"></i>
-        <button style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="First" ng-click="vm.moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowPrevOp()" title="Previous" ng-click="vm.movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Next" ng-click="vm.moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-default" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.completionDisabled" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
-        <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus !='S'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
-        <div class="pull-right" style="display: -webkit-inline-box">
-            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
-            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
-            <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
-        </div>            
-    </div>
-</div>
+    </bg-pane>
+    <bg-pane min-size="150">
     <ui-view></ui-view>
-    <!-- <div class="example-6 white-bk">
-        <div id="oprationGridView1" class="split split-vertical">
-            pane1
-        </div>
-        <div id="oprationGridView" class="split split-horizontal">
-            pane2
-        </div>
-    </div> -->
-</div>
+    </bg-pane>
+</bg-splitter>
+
+
+
 
 <tipitemmastercontrolform lang="vm.vari[0]" pagescope="vm"></tipitemmastercontrolform>
 
