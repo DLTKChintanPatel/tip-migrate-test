@@ -101,6 +101,9 @@ public class NcTypeDAO extends BaseDAO {
             Criteria cr = session.createCriteria(NcType.class);
             cr.add(Restrictions.in("typeCode", ncTypesToCreate));
             cr.add(Restrictions.in("businessUnit", businessUnitList));
+            if (modLinkFrom == null) {
+                modLinkFrom = "";
+            }
             switch (modLinkFrom) {
                 case "NC": 
                     cr.add(Restrictions.eq("appliesToNc", "T"));
@@ -116,6 +119,9 @@ public class NcTypeDAO extends BaseDAO {
                     break;
                 case "SN": 
                     cr.add(Restrictions.eq("appliesToSn", "T"));
+                    break;
+                default:
+                    logger.log(Level.DEBUG, "Mod link from value is empty.");
                     break;
             }
             

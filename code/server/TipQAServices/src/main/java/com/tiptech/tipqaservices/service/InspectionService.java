@@ -1,4 +1,4 @@
-// LINT_TAG DB57D1B1B1BC5FFB43E16235F43060E1E2C0F8D40E9677C6050BBED2531E6B4B
+// LINT_TAG A02BC36FBC24254ED1EB4C954E1719F81D0CC925B1736FDE2F57096C5D32FDF2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3756,11 +3756,25 @@ public class InspectionService {
             if(!isNull(requestData.getIsInstTextRevised()) && requestData.getIsInstTextRevised().equals("T")){
                 long instMtsn = this.saveMemoText(requestData.getInstText(), requestData.getBusinessUnit(), requestData.getInstMtsn());
                 ipCommonCriteria.setInstMtsn(instMtsn);
+                requestData.setIsInstTextRevised("F");
             }
             
             if(!isNull(requestData.getIsReviewTextRevised()) && requestData.getIsReviewTextRevised().equals("T")){
                 long reviewMtsn = this.saveMemoText(requestData.getReviewText(), requestData.getBusinessUnit(), requestData.getReviewCommentsMtsn());
                 ipCommonCriteria.setReviewCommentsMtsn(reviewMtsn);
+                requestData.setIsReviewTextRevised("F");
+            }
+            
+            if(!isNull(requestData.getIsCompletedByModified()) && requestData.getIsCompletedByModified().equals("T")) {
+                ipCommonCriteria.setDateCompleted(dateUtils.getCurrentDBDate());
+                ipCommonCriteria.setCritStatus("W");                
+                requestData.setIsCompletedByModified("F");
+            }
+
+            if(!isNull(requestData.getIsApprovedByModified()) && requestData.getIsApprovedByModified().equals("T")) {
+                ipCommonCriteria.setDateApproved(dateUtils.getCurrentDBDate());
+                ipCommonCriteria.setCritStatus("A");                
+                requestData.setIsApprovedByModified("F");
             }
             
             ipCommonCriteria.setCritDate(dateUtils.getCurrentDBDate());
@@ -3780,6 +3794,7 @@ public class InspectionService {
 //                            ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
             
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
+            
             request.setCritRecord(requestData);
         }
         
