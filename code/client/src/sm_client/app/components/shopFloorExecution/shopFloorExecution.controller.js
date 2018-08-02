@@ -749,7 +749,6 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.domain.setSfePwadmin( data.data.sfePwAdmin );
                         this.sfePwadmin = data.data.sfePwAdmin;
-                        this.sfeNCAccess = this.sfePwAdmin.allowViewNonconformTab === 'T';
                         if ( this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T" ) {
                             this.completionsVisible = true;
                         }
