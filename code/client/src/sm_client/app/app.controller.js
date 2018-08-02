@@ -1,4 +1,4 @@
-// LINT_TAG 1274D39A3E674E98C99918CAC07961C773E752C5E7780160EAF971474E41F99
+// LINT_TAG EF7241ECA70DFCFC41EA78429B0C6B7DBF2642BA2555062E3269548C7EB6875B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6,7 +6,7 @@ import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
 import lodash from 'lodash';
-
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 
 class AppController extends ComponentController {
@@ -27,15 +27,88 @@ class AppController extends ComponentController {
         var self = this;
         this.megaMenuItem = {};
         this.recursiveSelectionEnabled = false;
-        this.selectedRowKeys = [];
-        this.$scope.$watch( "recursiveSelectionEnabled", function ( value ) {
-            self.selectedRowKeys = [];
-        } );
         this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.menu = [
+            { "value": "AC", "name": "AC" },
+            { "value": "AM", "name": "AM" },
+            { "value": "CA", "name": "CA" },
+            { "value": "CH", "name": "CH" },
+            { "value": "DM", "name": "DM" },
+            { "value": "GT", "name": "GT" },
+            { "value": "IP", "name": "IP" },
+            { "value": "NC", "name": "NC" },
+            { "value": "SN", "name": "SN" },
+            { "value": "SPC", "name": "SPC" },
+            { "value": "SPR", "name": "SPR" },
+            { "value": "SM", "name": "SM" },
+            { "value": "TM", "name": "TM" }
+        ];
+        this.favorite = {};
+        this.selectedFavoriteMenu = [];
+
+        this.$scope.$watch( 'selectedMenu', function () {
+            console.log( $scope.selectedMenu );
+            switch ( $scope.selectedMenu.value ) {
+                case 'AC': {
+                    self.dmTreeGridList = self.favorite.acMenu;
+                    break;
+                } case 'AM': {
+                    self.dmTreeGridList = self.favorite.amMenu;
+                    break;
+                } case 'CA': {
+                    self.dmTreeGridList = self.favorite.caMenu;
+                    break;
+                } case 'CH': {
+                    self.dmTreeGridList = self.favorite.chMenu;
+                    break;
+                } case 'DM': {
+                    self.dmTreeGridList = self.favorite.dmMenu;
+                    break;
+                } case 'GT': {
+                    self.dmTreeGridList = self.favorite.gtMenu;
+                    break;
+                }
+                case 'IP': {
+                    self.dmTreeGridList = self.favorite.ipMenu;
+                    break;
+                }
+                case 'NC': {
+                    self.dmTreeGridList = self.favorite.ncMenu;
+                    break;
+                }
+                case 'SN': {
+                    self.dmTreeGridList = self.favorite.snMenu;
+                    break;
+                }
+                case 'SPC': {
+                    self.dmTreeGridList = self.favorite.spcMenu;
+                    break;
+                }
+                case 'SPR': {
+                    //SPR – Software Problem Reporting
+                    //self.dmTreeGridList = self.favorite.sprMenu;
+                   // break;
+                }
+                case 'SM': {
+                    self.dmTreeGridList = self.favorite.smMenu;
+                    break;
+                }
+                case 'TM': {
+                    self.dmTreeGridList = self.favorite.tmMenu;
+                    break;
+                }
+                default: {
+                    self.dmTreeGridList = self.favorite.acMenu;
+                }
+            }
+            self.userCanEditFavorites = true;
+            self.treeListOptions = self.getTreeListGridConfig();
+        } );
 
         this.isManageFavorites = false;
-        this.iFavorites = true;
-        this.isMegaMenu = true;
+        this.isFavorite = false;
+        this.isMegaMenu = false;
+        this.isSelectFavoriteModalOpen = false;
 
         this.tipQaVersion = "";
         this.userService = userService;
@@ -948,50 +1021,61 @@ class AppController extends ComponentController {
         angular.element( '#businessUnitInfo' ).modal( 'show' );
     }
 
-    manageFavorites () {
-        this.dmTreeGridList = [ {
-            "keyId":          1,
-            "Task_Subject":   "Plans 2015",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 0
-        }, {
-            "keyId":          2,
-            "Task_Subject":   "Health Insurance",
-            "Task_Status":    "In Progress",
-            "Task_Parent_ID": 0
-        }, {
-            "keyId":          3,
-            "Task_Subject":   "New Brochures",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 1
-        }, {
-            "keyId":          4,
-            "Task_Subject":   "New Brochures",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 1
-        } ];
+updateSelectedFavoriteMenu () {
+        this.selectedFavoriteMenu=[];        
+        this.isSelectFavoriteModalOpen = false; 
+        this.setToSelectedFavoriteMenu( this.favorite.acMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.amMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.caMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.chMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.dmMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.gtMenu );
 
-        this.recursiveOptions = {
-            "text":           "Recursive Selection",
-            "bindingOptions": {
-                "value": "recursiveSelectionEnabled"
+        this.setToSelectedFavoriteMenu( this.favorite.ipMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.ncMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.smMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.snMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.spcMenu );
+        this.setToSelectedFavoriteMenu( this.favorite.tmMenu );
+
+        console.log( this.selectedFavoriteMenu );
+
+        // save on server
+        let loginId = this.dataService.getUser().getUserData().loginId;
+        let ldata= angular.toJson( this.favorite );
+        let params = {
+                    "loginId": loginId,
+                    "lData": ldata
+                };
+        this.dataService.saveUserFavorites(params).then( result =>{
+            console.log("result",result);
+        });
+    }
+
+    cancelSelectedFavoriteMenu(){
+        this.isSelectFavoriteModalOpen = false; 
+    }
+
+    setToSelectedFavoriteMenu ( module ) {
+        let index = this.selectedFavoriteMenu.length;
+        for ( let i = 0;i < module.length;i++ ) {
+            if ( module[i].markedFavorite == true ) {
+                this.selectedFavoriteMenu[index] = module[i];
+                index = index + 1;
             }
-        };
-        this.treeListOptions = this.getTreeListGridConfig();
-        angular.element( '#selectfavoritesModal' ).modal( 'show' );
+        }
     }
 
     getTreeListGridConfig () {
         let gridConfig = new TreeListController().getGridDefaultConfig();
-        gridConfig.columns = this.getIndentureGridColumns( this.vari[0] );
-        gridConfig.height = 500;
+        gridConfig.columns = this.getFavoriteGridColumns( this.vari[0] );
+        gridConfig.height = 400;
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.treelistcanedit',
         };
-
-        gridConfig.selection = {
-            "mode": "multiple"
+        gridConfig.editing = {
+            "mode": 'cell'
         };
         gridConfig.columnChooser = {
             "enabled": false
@@ -1001,8 +1085,13 @@ class AppController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.keyExpr = "keyId";
-        gridConfig.parentIdExpr = "Task_Parent_ID";
+        gridConfig.parentIdExpr = "parentID";
         gridConfig.showRowLines = true;
+
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+        };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
         };
@@ -1013,18 +1102,605 @@ class AppController extends ComponentController {
         return gridConfig;
     }
 
-    getIndentureGridColumns ( lang ) {
+    getFavoriteGridColumns ( lang ) {
         let columns = [
             {
-                "dataField": "Task_Subject",
-                "caption":   "MenuItem",
-                "alignment": "center"
+                "dataField":    "menuHeading",
+                "caption":      "MenuItem",
+                "alignment":    "center",
+                "allowEditing": false
+            },
+            {
+                "dataField":          "markedFavorite",
+                "caption":            "Favorite",
+                "alignment":          "center",
+                "allowEditing":       true,
+                "dataType":           "boolean",
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.markedFavorite == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    var newValue = ( value == true ? true : false );
+                    this.defaultSetCellValue( rowData, newValue );
+                },
             }
         ];
         return columns;
     }
+    manageFavorites () { 
+        this.isSelectFavoriteModalOpen = true;       
+        angular.element( '#selectFavoriteModal' ).modal( 'show' );
+    }
+
+    getUserFavorites(){
+        // call api to get favorites menu
+        // if favorites is not nul use serve favorites else set default favorites
+
+        let loginId = this.dataService.getUser().getUserData().loginId;
+        let params = {
+                "loginId": loginId
+            };
+
+        this.dataService.getUserFavorites(params).then( result =>{
+            console.log("getUserFavorites",result);
+            if(result.data.ldata){
+                let ldata = angular.fromJson(result.data.ldata);
+                this.selectedFavoriteMenu = [];
+                this.getDefaultFavoriteMenu();
+                this.setSelectedFavoriteMenu(ldata.acMenu, this.favorite.acMenu);
+                this.setSelectedFavoriteMenu(ldata.amMenu, this.favorite.amMenu);
+                this.setSelectedFavoriteMenu(ldata.caMenu, this.favorite.caMenu);
+                this.setSelectedFavoriteMenu(ldata.chMenu, this.favorite.chMenu);
+                this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
+                this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
+
+                this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
+                this.setSelectedFavoriteMenu(ldata.ncMenu, this.favorite.ncMenu);
+                this.setSelectedFavoriteMenu(ldata.smMenu, this.favorite.smMenu);
+                this.setSelectedFavoriteMenu(ldata.snMenu, this.favorite.snMenu);
+                this.setSelectedFavoriteMenu(ldata.spcMenu, this.favorite.spcMenu);
+                this.setSelectedFavoriteMenu(ldata.tmMenu, this.favorite.tmMenu);                
+            }else{
+                this.getDefaultFavoriteMenu();
+            }
+        });
+    }
+
+    setSelectedFavoriteMenu( selectedMenu, defaultMenu ){
+        /*console.log('selectedMenu',selectedMenu);
+        console.log('defaultMenu',defaultMenu);*/
+        if(selectedMenu){
+            for (var i = 0; i<defaultMenu.length; i++) {
+                for (var j = 0; j<selectedMenu.length; j++) {                
+                    if((defaultMenu[i].keyId == selectedMenu[j].keyId)&&(selectedMenu[j].markedFavorite == true)){
+                        defaultMenu[i].markedFavorite = true;
+                        this.selectedFavoriteMenu[this.selectedFavoriteMenu.length] = defaultMenu[i];
+                    }
+                }
+            }
+        }
+    }
+
+    getDefaultFavoriteMenu(){
+        this.favorite.acMenu = this.getACMenu();
+        this.favorite.amMenu = this.getAMMenu();
+        this.favorite.caMenu = this.getCAMenu();
+        this.favorite.chMenu = this.getCHMenu();
+        this.favorite.dmMenu = this.getDMMenu();
+        this.favorite.gtMenu = this.getGTMenu();
+        this.favorite.ipMenu = this.getIPMenu();
+        this.favorite.ncMenu = this.getNCMenu();
+        this.favorite.smMenu = this.getSMMenu();
+        this.favorite.snMenu = this.getSNMenu();
+        this.favorite.spcMenu = this.getSPCMenu();
+        this.favorite.tmMenu = this.getTMMenu();
+    }
+    
+    getTMMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getSPCMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getSNMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Serial Number Assignment",
+            "markedFavorite": false,
+            "url":            "app.shopfloorexecution.sfeserialassign",
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Code Maintenance",
+            "markedFavorite": false,
+            "parentID":       4
+        },{
+            "keyId":          5,
+            "menuHeading":    "Specific Instructions",
+            "markedFavorite": false,
+            "url":            "app.codemaintenance.specificinstruction.specificinstructionquery",
+            "parentID":       5
+        }, {
+            "keyId":          6,
+            "menuHeading":    "General",
+            "markedFavorite": false,
+            "parentID":       4
+        }, {
+            "keyId":          7,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          8,
+            "menuHeading":    "Supplier Category",
+            "markedFavorite": false,
+            "url":            "app.suppliercategory",
+            "parentID":       7
+        }, {
+            "keyId":          9,
+            "menuHeading":    "Supplier Letter Type",
+            "markedFavorite": false,
+            "url":            "app.suppliermanagement.suppliercommadmin.letterlist",
+            "parentID":       7
+        } ];
+    }
+
+    getSMMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Bid Calculator",
+            "markedFavorite": false,
+            "url":            "app.suppliermanagement.bidcalculator",
+            "parentID":       1
+        },{
+            "keyId":          3,
+            "menuHeading":    "Letter Distribution",
+            "markedFavorite": false,
+            "url":            "app.suppliermanagement.letterdistribution",
+            "parentID":       1
+        },{
+            "keyId":          4,
+            "menuHeading":    "Process Monthly Results",
+            "markedFavorite": false,
+            "url":            "app.processmonthlyresults.receivingdelivery",
+            "parentID":       1
+        },{
+            "keyId":          5,
+            "menuHeading":    "Supplier Master",
+            "markedFavorite": false,
+            "url":            "app.suppliermaster.supplierquery",
+            "parentID":       1
+        },{
+            "keyId":          6,
+            "menuHeading":    "Supplier Recovery",
+            "markedFavorite": false,
+            "url":            "app.suppliermanagement.supplierrecovery",
+            "parentID":       1
+        },{
+            "keyId":          7,
+            "menuHeading":    "View Monthly Results",
+            "markedFavorite": false,
+            "url":            "app.suppliermanagement.viewmonthlyresults.suppliergridview",
+            "parentID":       1
+        },{
+            "keyId":          8,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       1
+        }, {
+            "keyId":          9,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          10,
+            "menuHeading":    "Code Maintenance",
+            "markedFavorite": false,
+            "parentID":       9
+        },{
+            "keyId":          11,
+            "menuHeading":    "Capability Code",
+            "markedFavorite": false,
+            "url":            "app.codemaintenance.capabilitycode",
+            "parentID":       10
+        }, {
+            "keyId":          12,
+            "menuHeading":    "Qualitative Indicator",
+            "markedFavorite": false,
+            "url":            "app.codemaintenance.qualitativeindicator",
+            "parentID":       10
+        },{
+            "keyId":          13,
+            "menuHeading":    "Supplier Type",
+            "markedFavorite": false,
+            "url":            "app.codemaintenance.suppliertype",
+            "parentID":       10
+        },{
+            "keyId":          14,
+            "menuHeading":    "Supplier Status",
+            "markedFavorite": false,
+            "url":            "app.codemaintenance.supplierstatus",
+            "parentID":       10
+        },{
+            "keyId":          15,
+            "menuHeading":    "Survey Approval Class",
+            "markedFavorite": false,
+            "url":            "app.codemaintenance.surveyapproval",
+            "parentID":       10
+        },{
+            "keyId":          16,
+            "menuHeading":    "General",
+            "markedFavorite": false,
+            "parentID":       9
+        },{
+            "keyId":          17,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          18,
+            "menuHeading":    "Supplier Category",
+            "markedFavorite": false,
+            "url":            "app.suppliercategory",
+            "parentID":       17
+        }, {
+            "keyId":          19,
+            "menuHeading":    "Supplier Letter Type",
+            "markedFavorite": false,
+            "url":            "app.suppliermanagement.suppliercommadmin.letterlist",
+            "parentID":       17
+        } ];
+    }
+
+    getNCMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Nonconformance",
+            "markedFavorite": false,
+            "url":            "app.nonconformance.nclist",
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getIPMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Code Maintenance",
+            "markedFavorite": false,
+            "parentID":       3
+        }, {
+            "keyId":          5,
+            "menuHeading":    "General",
+            "markedFavorite": false,
+            "parentID":       3
+        }, {
+            "keyId":          6,
+            "menuHeading":    "Commodity to Common Relation",
+            "markedFavorite": false,
+            "url":            "app.ipcommoditytocommonrelation.commoditytocommonquery",
+            "parentID":       5
+        }, {
+            "keyId":          7,
+            "menuHeading":    "Common Criteria",
+            "markedFavorite": false,
+            "url":            "app.ipcommoncriteria.ipcommoncriteriaquery",
+            "parentID":       5
+        }, {
+            "keyId":          8,
+            "menuHeading":    "First Article Inspection",
+            "markedFavorite": false,
+            "url":            "app.fai.faiquery",
+            "parentID":       5
+        }, {
+            "keyId":          9,
+            "menuHeading":    "IP Operation to Common Relation",
+            "markedFavorite": false,
+            "url":            "app.operationtocommonrelation.operationtocommonquery",
+            "parentID":       5
+        }, {
+            "keyId":          10,
+            "menuHeading":    "Part Group to Common Relation",
+            "markedFavorite": false,
+            "url":            "app.partgrouptocommonrelation.partgrouptocommonquery",
+            "parentID":       5
+        }, {
+            "keyId":          11,
+            "menuHeading":    "Process to Common Relation",
+            "markedFavorite": false,
+            "url":            "app.auditadministration.amprocessquery",
+            "parentID":       5
+        }, {
+            "keyId":          12,
+            "menuHeading":    "Specific Criteria",
+            "markedFavorite": false,
+            "url":            "app.specificcriteria.specificcriteriaquery",
+            "parentID":       5
+        } ];
+    }
+
+    getGTMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getDMMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Document Management",
+            "markedFavorite": false,
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Code Maintenance",
+            "markedFavorite": false,
+            "parentID":       4
+        }, {
+            "keyId":          6,
+            "menuHeading":    "Task Code",
+            "markedFavorite": false,
+            "url":            "#",
+            "parentID":       5
+        }, {
+            "keyId":          7,
+            "menuHeading":    "General",
+            "markedFavorite": false,
+            "parentID":       4
+        }, {
+            "keyId":          8,
+            "menuHeading":    "Task Plan Template",
+            "markedFavorite": false,
+            "url":            "#",
+            "parentID":       7
+        }, {
+            "keyId":          9,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getCHMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+
+    getCAMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Corrective Action",
+            "markedFavorite": false,
+            "url":            "app.correctiveaction.calist",
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+    getAMMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Audit Management",
+            "markedFavorite": false,
+            "url":            "app.auditprocess.auditlist",
+            "parentID":       1
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          5,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
+    getACMenu () {
+        return [ {
+            "keyId":          1,
+            "menuHeading":    "Process",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          2,
+            "menuHeading":    "Reports",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          3,
+            "menuHeading":    "Administration",
+            "markedFavorite": false,
+            "parentID":       0
+        }, {
+            "keyId":          4,
+            "menuHeading":    "Setup",
+            "markedFavorite": false,
+            "parentID":       0
+        } ];
+    }
 
     megaMenu ( menuName ) {
+
+        this.isMegaMenu = true;
+        this.isFavorite = false;
         switch ( menuName ) {
             case 'MASTER_DATA': {
                 this.megaMenuItem = this.getMasterDataManagement( this.vari[0] );
@@ -1091,14 +1767,29 @@ class AppController extends ComponentController {
                 this.megaMenuItem = this.getShopFloorExecution( this.vari[0], this.userData, this.enums );
                 break;
             }
+            case 'Favorites': {
+                this.getUserFavorites();
+                $log.info( "selectedFavoriteMenu: ",this.selectedFavoriteMenu ); 
+                this.isMegaMenu = false;
+                this.isFavorite=true;
+                break;
+            }
             default:
                 this.megaMenuName = {};
         }
-        if ( menuName == "Favorites" ) {
-            angular.element( '#favoritesMenu' ).modal( 'show' );
-        } else if ( this.isMegaMenu == true ) {
-            angular.element( '#megaMenu' ).modal( 'show' );
-        }
+
+                if (this.isFavorite) {
+                    angular.element( '#favoritesMenu' ).modal( 'show' );
+                    angular.element( '#megaMenu' ).modal( 'hide' );
+
+                    if( this.isSelectFavoriteModalOpen == true){       
+                        angular.element( '#selectFavoriteModal' ).modal( 'show' );
+                    }
+                }else{
+                    angular.element( '#megaMenu' ).modal( 'show' );
+                    angular.element( '#favoritesMenu' ).modal( 'hide' );
+                    angular.element( '#selectFavoriteModal' ).modal( 'hide' );
+                }
     }
 
     getShopFloorExecution ( lang, userData, enums ) {
@@ -1120,7 +1811,7 @@ class AppController extends ComponentController {
                                             return ( this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
                                         },
                                         "name": lang.SERIALNUM_ASSIGNMENT,
-                                        "url":  "app.shopfloorexecution.sfeserialassign"
+                                        "url":  "serialassign"
                                     },
                                     {
                                         "isHide": function () {
@@ -1294,7 +1985,7 @@ class AppController extends ComponentController {
                                         },
                                         "ifCondation": true,
                                         "name":        lang.SERIALNUM_ASSIGNMENT,
-                                        "url":         "app.shopfloorexecution.sfeserialassign"
+                                        "url":         "serialassign"
                                     }
                                 ]
                             }
@@ -1413,80 +2104,80 @@ class AppController extends ComponentController {
                             {
                                 "name": "General",
 
-"li": [
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121);
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": "Commodity to Common Relation",
-              "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userCanViewPage('IPfrmIpCommCrit121') || this.vari[0].ENVIRONMENT === 'PROD');
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": lang.COMMON_CRITERIA,
-              "url": "app.ipcommoncriteria.ipcommoncriteriaquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpFirstReceipt121);
-                return ngHideValue;
-            },
-              "ifCondation": function () {
-                return (this.vari[0].ENVIRONMENT != 'PROD');
-            },
-              "name": lang.FAI_INSPECT,
-              "url": "app.fai.faiquery"
-              },
-              {
-              "isHide": false,
-              "ifCondation": function () {
-                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N'));
-            },
-              "name": lang.OPERATION_COMMON_RELATION,
-              "url": "app.operationtocommonrelation.operationtocommonquery"
-              },
-              {
-              "isHide": false,
-              "ifCondation": function () {
-                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N'));
-            },
-              "name": lang.PART_GROUP_TO_COMMON_RELATION,
-              "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.AMfrmAmProcToCrit389);
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": "Process to Common Relation",
-              "url": "app.auditadministration.amprocessquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCriteria121);
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": lang.SPECIFIC_CRITERIA,
-              "url": "app.specificcriteria.specificcriteriaquery"
-              }             
-            ]
-          }
-        ]
-      },      
-      { 
-      "menuName": lang.SET_UP
-      }
-    ]
-  }
-};
+                                "li": [
+                                    {
+                                        "isHide": function () {
+                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121 );
+                                            return ngHideValue;
+                                        },
+                                        "ifCondation": true,
+                                        "name":        "Commodity to Common Relation",
+                                        "url":         "app.ipcommoditytocommonrelation.commoditytocommonquery"
+                                    },
+                                    {
+                                        "isHide": function () {
+                                            let ngHideValue = ( !this.userCanViewPage( 'IPfrmIpCommCrit121' ) || this.vari[0].ENVIRONMENT === 'PROD' );
+                                            return ngHideValue;
+                                        },
+                                        "ifCondation": true,
+                                        "name":        lang.COMMON_CRITERIA,
+                                        "url":         "app.ipcommoncriteria.ipcommoncriteriaquery"
+                                    },
+                                    {
+                                        "isHide": function () {
+                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpFirstReceipt121 );
+                                            return ngHideValue;
+                                        },
+                                        "ifCondation": function () {
+                                            return ( this.vari[0].ENVIRONMENT != 'PROD' );
+                                        },
+                                        "name": lang.FAI_INSPECT,
+                                        "url":  "app.fai.faiquery"
+                                    },
+                                    {
+                                        "isHide":      false,
+                                        "ifCondation": function () {
+                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N' ) );
+                                        },
+                                        "name": lang.OPERATION_COMMON_RELATION,
+                                        "url":  "app.operationtocommonrelation.operationtocommonquery"
+                                    },
+                                    {
+                                        "isHide":      false,
+                                        "ifCondation": function () {
+                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N' ) );
+                                        },
+                                        "name": lang.PART_GROUP_TO_COMMON_RELATION,
+                                        "url":  "app.partgrouptocommonrelation.partgrouptocommonquery"
+                                    },
+                                    {
+                                        "isHide": function () {
+                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmProcToCrit389 );
+                                            return ngHideValue;
+                                        },
+                                        "ifCondation": true,
+                                        "name":        "Process to Common Relation",
+                                        "url":         "app.auditadministration.amprocessquery"
+                                    },
+                                    {
+                                        "isHide": function () {
+                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCriteria121 );
+                                            return ngHideValue;
+                                        },
+                                        "ifCondation": true,
+                                        "name":        lang.SPECIFIC_CRITERIA,
+                                        "url":         "app.specificcriteria.specificcriteriaquery"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": lang.SET_UP
+                    }
+                ]
+            }
+        };
         return megaMenu;
     }
 
@@ -1992,14 +2683,14 @@ class AppController extends ComponentController {
                                         "isHide":      false,
                                         "ifCondation": true,
                                         "name":        "Routing",
-                                        "url":         "app.shopfloorexecution"
+                                        "url":         "app.masterdata.mdrouting.mdroutingquery"
                                     },
 
                                     {
                                         "isHide":      false,
                                         "ifCondation": true,
                                         "name":        "Work Order",
-                                        "url":         "app.shopfloorexecution"
+                                        "url":         "app.masterdata.mdworkorder.woquery"
                                     }
                                 ]
                             }

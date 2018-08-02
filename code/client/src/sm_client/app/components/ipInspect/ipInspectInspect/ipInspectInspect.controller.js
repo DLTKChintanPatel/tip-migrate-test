@@ -310,6 +310,13 @@ class IpInspectInspectController extends IpInspectController {
                     if ( e.row.data.measurementType === 'A' ) {
                         e.cancel = true;
                     }
+                    if( e.row.data.measure < e.row.data.specMin || e.row.data.measure > e.row.data.specMax ){
+                        e.row.data.failQty = 1;
+                        e.row.data.passQty = 0;
+                    }else{
+                        e.row.data.passQty = 1;
+                        e.row.data.failQty = 0;
+                    }
                     e.row.data.measure = args.value;
                     self.setHasChanged();
                     self.domain.setFlagChange( true );
@@ -326,6 +333,13 @@ class IpInspectInspectController extends IpInspectController {
                     if ( args.value != args.previousValue ) {
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
+                    }
+                    if ( args.value == "PASS") {
+                        e.row.data.passQty = 1;
+                        e.row.data.failQty = 0;
+                    }else {
+                        e.row.data.failQty = 1;
+                        e.row.data.passQty = 0;
                     }
                 };
             }

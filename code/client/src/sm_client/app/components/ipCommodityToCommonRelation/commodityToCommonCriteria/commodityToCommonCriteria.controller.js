@@ -1,3 +1,4 @@
+// LINT_TAG BCE447977A8ACD8C9928C23486D6349E1D6C89565CA8E19BD4C2AF063B363320
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -58,7 +59,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     loadIpCommodityCommonCriteriaList () {
         if ( this.domain.currentSelectedCommodityRecord ) {
             let params = {
-                "commRefNum":    this.domain.currentSelectedCommodityRecord.commRefNum,
+                "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
                 "businessUnit": this.domain.currentSelectedCommodityRecord.businessUnit,
             };
             this.commodityToCommonCriteriaService.getIpCommodityToCommonCriteriaList( params ).then( data =>{
@@ -69,9 +70,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     if ( data.ipCommodityToCommonCriteriaList ) {
                         this.ipCommodityToCommonCriteriaGridData = data.ipCommodityToCommonCriteriaList;
                     } else {
-                        this.ipCommodityToCommonCriteriaGridData = []
+                        this.ipCommodityToCommonCriteriaGridData = [];
                     }
-                    this.originalIpCommodityToCommonCriteriaGridData = angular.copy(this.ipCommodityToCommonCriteriaGridData);
+                    this.originalIpCommodityToCommonCriteriaGridData = angular.copy( this.ipCommodityToCommonCriteriaGridData );
                 }
             } );
         }
@@ -79,7 +80,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
 
     commodityToCommonCriteriaSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.commodityToCommonCriteriaService.getCriteriaGridColumns( this.vari[0], this.$scope, this.$compile);
+        gridConfig.columns = this.commodityToCommonCriteriaService.getCriteriaGridColumns( this.vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editable = false;
@@ -156,13 +157,14 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             if ( e.column.dataField === 'critCode' && !e.row.inserted ) {
                 // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
             }
+
+            // }
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
-            if(e.data.critCode){
+            if ( e.data.critCode ) {
                 e.data.critCode = e.data.critCode.toUpperCase();
             }
-            
 
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
@@ -186,13 +188,13 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
 
     saveRow ( row, defer, e ) {
         let params = {
-            "ipCommToCritPk": row.ipCommToCritPk ?  row.ipCommToCritPk : 0,
-            "commRefNum": this.domain.currentSelectedCommodityRecord.commRefNum,
+            "ipCommToCritPk": row.ipCommToCritPk ? row.ipCommToCritPk : 0,
+            "commRefNum":     this.domain.currentSelectedCommodityRecord.commRefNum,
             "operationCode":  row.operationCode,
-            "critCode":  row.critCode,
-            "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
-            "businessUnit":  row.businessUnit,
-            "loginId":       this.userData.loginId
+            "critCode":       row.critCode,
+            "critCodeOrder":  row.critCodeOrder ? row.critCodeOrder : null,
+            "businessUnit":   row.businessUnit,
+            "loginId":        this.userData.loginId
         };
         this.commodityToCommonCriteriaService.saveOrUpdateIpCommToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
@@ -211,7 +213,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     this.warningMessage = data.message;
                 }
                 defer.reject( true );
-                angular.element("#commodityToCommonRelWarningModal").modal("show")
+                angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
             } else {
                 defer.resolve(false);
                 this.loadIpCommodityCommonCriteriaList();
@@ -221,11 +223,11 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     }
 
     insertRow ( row, defer, e ) {
-        if(row && row.critCode){
+        if ( row && row.critCode ) {
             let params = {
-                "commRefNum": this.domain.currentSelectedCommodityRecord.commRefNum,
-                "operationCode": row.operationCode? row.operationCode.toUpperCase():"",
-                "critCode":  row.critCode? row.critCode.toUpperCase() : "",
+                "commRefNum":    this.domain.currentSelectedCommodityRecord.commRefNum,
+                "operationCode": row.operationCode ? row.operationCode.toUpperCase() : "",
+                "critCode":      row.critCode ? row.critCode.toUpperCase() : "",
                 "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
                 "businessUnit":  this.userData.businessUnit,
                 "loginId":       this.userData.loginId,
@@ -249,7 +251,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         this.warningMessage = data.message;
                     }
                     defer.reject( this.warningMessage );
-                    angular.element("#commodityToCommonRelWarningModal").modal("show")
+                    angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
                 } else {
                     defer.resolve();
                     this.loadIpCommodityCommonCriteriaList();
@@ -272,39 +274,36 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             //         } );
                 }
             } );
-        }
-        else{
+        } else {
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-            angular.element("#commodityToCommonRelWarningModal").modal("show")
+            angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
             defer.reject( this.warningMessage );
         }
     }
 
     deleteRow ( row, defer, e) {
-        if(row){
+        if ( row ) {
             let params = {
-                "commRefNum": this.domain.currentSelectedCommodityRecord.commRefNum,
-                "critCode":  row.critCode,
-                "businessUnit":  row.businessUnit,
-                "loginId":       this.userData.loginId
+                "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
+                "critCode":     row.critCode,
+                "businessUnit": row.businessUnit,
+                "loginId":      this.userData.loginId
             };
             this.commodityToCommonCriteriaService.deleteIpCommToCommonCriteria( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element("#commodityToCommonRelWarningModal").modal("show")
+                    angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
                     defer.reject( this.warningMessage );
-                    
+
                     e.cancel();
                 } else {
                     defer.resolve();
                 }
             } );
-        }
-        else{
+        } else {
             defer.reject();
             e.cancel();
         }
-
     }
 
     saveCriteria () {
@@ -317,35 +316,32 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.gridClean = true;
     }
 
-    openCommonCriteriaForm (isSingleSelection) {
+    openCommonCriteriaForm ( isSingleSelection ) {
         angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        if(isSingleSelection){
+        if ( isSingleSelection ) {
             this.fromGrid = true;
             openCommonCriteriaFindForm( this, "IP", false );
-        }
-        else{
+        } else {
             openCommonCriteriaFindForm( this, "IP", true );
         }
-        
     }
 
     commonCriteriaFindFormGridClickOK ( data ) {
         angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
-        if(data){
-            if(this.fromGrid){
+        if ( data ) {
+            if ( this.fromGrid ) {
                 this.fromGrid = false;
                 let defer = $.Deferred();
                 let row = {}
                 row.critCode = data[0].critCode
                 this.insertRow(row, defer, null);
-            }
-            else{
-                this.insertMutipleRecords(data);
+            } else {
+                this.insertMutipleRecords( data );
             }
         }
     }
 
-    insertMutipleRecords(data){
+    insertMutipleRecords ( data ) {
         let params = {
             "ipCommToCritList": []
         };
@@ -360,10 +356,10 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             }
             if ( !exists ) {
                 var opToCrit = {
-                    "commRefNum": this.domain.currentSelectedCommodityRecord.commRefNum,
-                    "critCode":  data[i].critCode,
-                    "businessUnit":  data[i].businessUnit,
-                    "loginId":       this.userData.loginId
+                    "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
+                    "critCode":     data[i].critCode,
+                    "businessUnit": data[i].businessUnit,
+                    "loginId":      this.userData.loginId
                 };
                 params.ipCommToCritList.push( opToCrit );
             }
@@ -376,17 +372,15 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
                 } else if ( data2.message == "INVALID_OPERATION" ) {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                } else {
+                    this.warningMessage = data2.message;
                 }
-                else{
-                    this.warningMessage = data2.message
-                }
-                angular.element("#commodityToCommonRelWarningModal").modal("show")
-            }else {
+                angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
+            } else {
                 this.loadIpCommodityCommonCriteriaList();
                 getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
             }
         } );
-
     }
 }
 

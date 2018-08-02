@@ -2,7 +2,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
-            <input type="text" id="critCode" ng-disabled="!vm.ipcommoncriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            <input type="text" id="critCode" ng-disabled="true" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
@@ -37,10 +37,10 @@
         </div>
     </div>
     <div class="row margin-btn-rows">   
-        <div class="col-md-3">
+        <!--<div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
             <input type="text" ng-model="vm.critRecord.displayOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
-        </div>
+        </div>-->
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION }}</label>
             <select class="form-control" ng-model="vm.critRecord.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly">
@@ -51,16 +51,16 @@
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
             <input type="text" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
-        <div class="col-md-3">
+        <!--<div class="col-md-3">
             <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
             <input type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
-        </div>
+        </div>-->
     </div>
     <div class="row margin-btn-rows">   
-        <div class="col-md-3">
+        <!--<div class="col-md-3">
             <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE}}">{{vm.vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
             <input type="number" ng-model="vm.critRecord.forceCompReplacementCount" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
-        </div>
+        </div>-->
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
             <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly />
@@ -144,7 +144,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                        <input type="number" ng-model="vm.critRecord.percentageQty" ng-disabled="vm.isScreenReadOnly || vm.percentageQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
+                        <input type="number" ng-model="vm.critRecord.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -305,7 +305,7 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                        <input type="number" ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
+                        <input type="number" ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>                      
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -357,7 +357,7 @@
                             <div class="col-sm-6">
                                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
                                 <select class="form-control" ng-model="vm.critRecord.gdtPrimary" ng-disabled="vm.isScreenReadOnly || vm.critRecord.measurementReq != 'T'">
-                                    <option ng-repeat="select in vm.gdtPrimaryList"value="{{select}}">{{select}}</option>
+                                    <option ng-repeat="select in vm.gdtPrimaryList" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                             <div class="col-sm-6">
@@ -382,6 +382,7 @@
             </div>
         </div>
     </div>
+    <!--
     <div class="tipitem margin-betn-divs">
         <label class="section-font-size-header">{{ vm.vari[0].INSPECTION_FREQUENCY }}</label>
         <div class="row margin-btn-rows">
@@ -442,6 +443,7 @@
             </div>
         </div>
     </div>
+    -->
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">

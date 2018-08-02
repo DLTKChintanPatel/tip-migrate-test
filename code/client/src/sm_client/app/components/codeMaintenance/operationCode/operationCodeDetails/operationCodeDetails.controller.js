@@ -1,3 +1,4 @@
+// LINT_TAG 6A4ADCCF1C160F9368B4635EADA29CEA951899A25505E88CB10493E7D61634AF
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -63,7 +64,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
         };
-        this.reqSfeWitnessList =['N','M','P'];
+        this.reqSfeWitnessList = [ 'N', 'M', 'P' ];
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = angular.copy( this.operationRecord );
@@ -139,7 +140,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.reworkStep = "F";
         this.operationRecord.isAttachmentGrpTemplateRevised = "F";
         this.operationRecord.useForFaiProcessing = "T";
-        this.operationRecord.reqSfeWitness ="N";
+        this.operationRecord.reqSfeWitness = "N";
 
         this.dateModified = "";
 
@@ -207,7 +208,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.saveDataDisable = false;
     }
     operationMethodChanged () {
-        if(this.operationRecord.launchExternalType != 'N'){
+        if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
         }
     }
@@ -231,6 +232,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             } else {
                 if ( this.isDataModified ) {
                     this.operationRecord.reqSfeWitness = this.operationRecord.reqSfeWitness ? this.operationRecord.reqSfeWitness : "N";
+                    this.operationRecord.operationCode = this.operationRecord.operationCode.toUpperCase();
                     let params = {
                         "isOperationCodeDetailUpdated":   true,
                         "isOpCodeToSkillLevelRelUpdated": false,
@@ -560,9 +562,9 @@ class OperationCodeDetailsController extends OperationCodeController {
             angular.element( "#operationCodeNoChangesWarningModal" ).modal( "hide" );
             angular.element( "#updateOperationCodeModal" ).modal( "show" );
         } else if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
-            setTimeout(function(){ 
+            setTimeout( function () {
                 $( "#operationCodeField" ).focus();
-            }, 250);
+            }, 250 );
         }
     }
 

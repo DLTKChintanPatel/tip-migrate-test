@@ -24,13 +24,13 @@
         </div>
         <div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.serialNum()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.inspectDetails.ipRec.isSerialized == 'T'" ng-click="vm.inpspectionIdentSerialModal()">{{vm.vari[0].SERIAL_NUMBERS}}</button>
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.traceability()">{{vm.vari[0].TRACEABILITY}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.processCodes()">{{vm.vari[0].PROCESS_CODES}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.inpspectionIdentProcessCodeModal()">{{vm.vari[0].PROCESS_CODES}}</button>
             </div>
         </div>
         <div id="ipInspectIdentParentId" class="white-bk">
@@ -139,6 +139,48 @@
                     </div>
                     </br>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process Code -->
+<div class="modal" id="inspectionIdentProcessCodeModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].INSPECTION_PROCESS_CODE}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.inspectionIdentProcessCodeGridContainer" gridconfig="vm.inspectionIdentProcessCodeGridConfig" results="vm.inspectionIdentProcessCodeGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Serial -->
+<div class="modal" id="inspectionIdentSerialModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].SERIAL_NUMBERS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.inspectionIdentSerialGridContainer" gridconfig="vm.inspectionIdentSerialGridConfig" results="vm.inspectionIdentSerialGridData"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" >{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

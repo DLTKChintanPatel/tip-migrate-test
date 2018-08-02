@@ -1,4 +1,4 @@
-// LINT_TAG A233DE2C35A3FC9C0DC097EB6A0776A94680CED526E3134FDB651443DAE0022F
+// LINT_TAG 9479C8B45476A854834E66B447B557955C47C4C70275D6AFC72A2271B1D32DDD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -750,16 +750,24 @@ class TcDetailController extends TraceableConfigurationController {
             $log.info( 'onRowUpdating', e );
             if ( this.newData && this.newData.rowId && this.newData.data && angular.equals( this.newData.rowId, e.oldData.id ) && angular.equals( this.newData.data, e.newData ) ) {
                 e.cancel = true;
-            }
-            // else {
-            //     this.removeRowConfirm(e.key);
-            // }
-            else if ( !angular.equals( e.oldData, this.currentLowerRecord ) ) {
-                if ( this.tcDetailService.needValidations( e, this.snSetupObj ) ) {
-                    this.newData.data = angular.copy( e.newData );
-                    this.newData.rowId = angular.copy( e.oldData.id );
-                    // thisScope.e = e;
-                    this.tcDetailService.rowUpdating( e, this );
+            } else {
+                //this.removeRowConfirm(e.key);
+
+                for (let column of gridConfig.columns) {
+                    if (column.allowEditing && (!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
+                        if (e.newData[column.dataField]) {
+                            e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
+                        }
+                    }
+                }
+
+                if (!angular.equals(e.oldData, this.currentLowerRecord)) {
+                    if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
+                        this.newData.data = angular.copy(e.newData);
+                        this.newData.rowId = angular.copy(e.oldData.id);
+                        // thisScope.e = e;
+                        this.tcDetailService.rowUpdating(e, this);
+                    }
                 }
             }
             // if ( e.newData.llPartNumber ) {
