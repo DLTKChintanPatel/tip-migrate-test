@@ -1002,14 +1002,29 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("ON     (G_WORK_ORDERS.WORK_ORDER = SFE_PRIORITY.WORK_ORDER) \n ");
         sb.append("AND (SFE_PRIORITY.BUSINESS_UNIT IN \n ");
         sb.append("(G_WORK_ORDERS.BUSINESS_UNIT , 'MBU')) \n ");
-        sb.append("WHERE (G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus) \n ");
-        sb.append("AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) \n ");
-        sb.append("AND G_WORK_ORDERS.R_STATUS = :rStatus \n ");
-        if ( StringUtils.isNotEmpty( req.getWorkOrder() ) ) {
+        sb.append("WHERE \n ");
+        sb.append(" (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) \n ");
+        
+        if(!StringHelper.isNullorEmpty(req.getWorkOrderStatus())){
+            sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus) \n ");
+        }
+        if(!StringHelper.isNullorEmpty(req.getRStatus())){
+            sb.append("AND G_WORK_ORDERS.R_STATUS = :rStatus \n ");
+        }
+        if (!StringHelper.isNullorEmpty( req.getWorkOrder() ) ) {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n ");
         }
-        if ( StringUtils.isNotEmpty( req.getWorkOrderStatus() ) ) {
+        if ( !StringHelper.isNullorEmpty( req.getWorkOrderStatus() ) ) {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getWorkOrderType() ) ) {
+            sb.append("AND G_WORK_ORDERS.WORK_ORDER_TYPE = :workOrderType \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
+            sb.append("AND G_WORK_ORDERS.PART_NUMBER = :partNumber \n ");
+        }
+        if ( !StringHelper.isNullorEmpty( req.getPartRevision() ) ) {
+            sb.append("AND G_WORK_ORDERS.PART_REVISION = :partRevision \n ");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
@@ -1022,16 +1037,24 @@ public class WorkOrderDAO extends BaseDAO {
         //Add parameters in:
         query.setParameterList("businessUnitList", buList);
         //query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameter("workOrderStatus", req.getWorkOrderStatus());
-        query.setParameter("rStatus", req.getRStatus());
-        if (StringUtils.isNotEmpty(req.getWorkOrder())) {
-            query.setParameter("workOrder", req.getWorkOrder());
-        }
-        if (StringUtils.isNotEmpty(req.getWorkOrderStatus())) {
+        if(!StringHelper.isNullorEmpty(req.getWorkOrderStatus())){
             query.setParameter("workOrderStatus", req.getWorkOrderStatus());
         }
-        
-
+        if(!StringHelper.isNullorEmpty(req.getRStatus())){
+            query.setParameter("rStatus", req.getRStatus());
+        }
+        if (!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+            query.setParameter("workOrder", req.getWorkOrder());
+        }
+        if (!StringHelper.isNullorEmpty(req.getWorkOrderType())) {
+            query.setParameter("workOrderType", req.getWorkOrderType());
+        }
+        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        if (!StringHelper.isNullorEmpty(req.getPartRevision())) {
+            query.setParameter("partRevision", req.getPartRevision());
+        }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
         List<WorkOrderQueryResult> response = new ArrayList<>();

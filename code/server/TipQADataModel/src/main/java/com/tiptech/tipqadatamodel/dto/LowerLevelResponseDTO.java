@@ -1,3 +1,4 @@
+// LINT_TAG 698E73B7A1216DEE266103BDB2D315ADCD2EB99409748B6F2260E999BDD2D2DC
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -37,8 +38,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String traceByHeatCode;
     private String traceByTraceCode;
     private String uidConfirmed;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date dateConfirmed;
     private String whoConfirmed;
     private String storedUid;
@@ -48,15 +49,15 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private Long llComponentLnNumber;
     private String llComponentType;
     private String llMakeBuy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date llEffectStartDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date llEffectEndDate;
     private String llComponentRelease;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize( using = JsonDateSerializer.class )
+    @JsonDeserialize( using = JsonDateDeserializer.class )
     private Date llComponentReleaseDate;
     private String llComponentBomConfigId;
     private String traceByUid;
@@ -92,7 +93,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String llPartPlanner;
     private String phantomNextAssembly;
     private String ecpNumber;
-    
+
     // from sn_trans_curr
     private String operationCode;
     private Long stepOrder;
@@ -103,32 +104,32 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private BigDecimal totalQuantity;
     private String partCriticality;
     private String externallyManaged;
-    
+
     // pick lists
     private List<String> serialNumList;
     private List<String> lotCodeList;
     private List<String> dateCodeList;
     private List<String> heatCodeList;
-    
-    // flags    
+
+    // flags
     private boolean isDeleted;
     private boolean isModified;
     private boolean isInserted;
-    
-    public LowerLevelResponseDTO(Object[] queryResult) {
-        this.llUlsn = queryResult[0]!=null ? ((BigDecimal) queryResult[0]).longValue() : 0L;
+
+    public LowerLevelResponseDTO ( Object[] queryResult ) {
+        this.llUlsn = queryResult[0] != null ? ( (BigDecimal) queryResult[0] ).longValue() : 0L;
         this.llSerialNumber = (String) queryResult[1];
         this.llPartNumber = (String) queryResult[2];
         this.llCustCode = (String) queryResult[3];
-        this.llsn = queryResult[4]!=null ?((BigDecimal)queryResult[4]).longValue() : 0L;
+        this.llsn = queryResult[4] != null ? ( (BigDecimal) queryResult[4] ).longValue() : 0L;
         this.llPartRevision = (String) queryResult[5];
         this.ulRev = (BigDecimal) queryResult[6];
-        this.risn = queryResult[7]!=null ?((BigDecimal)queryResult[7]).longValue() : 0L;
-        this.llCustMtsn = queryResult[8]!=null ?((BigDecimal)queryResult[8]).longValue() : 0L;
+        this.risn = queryResult[7] != null ? ( (BigDecimal) queryResult[7] ).longValue() : 0L;
+        this.llCustMtsn = queryResult[8] != null ? ( (BigDecimal) queryResult[8] ).longValue() : 0L;
         this.llRefDesignator = (String) queryResult[9];
         this.businessUnit = (String) queryResult[10];
-        this.llOrder = queryResult[11]!=null ?((BigDecimal)queryResult[11]).longValue() : 0L;
-        this.attachmentGrp = queryResult[12]!=null ?((BigDecimal)queryResult[12]).longValue() : 0L;
+        this.llOrder = queryResult[11] != null ? ( (BigDecimal) queryResult[11] ).longValue() : 0L;
+        this.attachmentGrp = queryResult[12] != null ? ( (BigDecimal) queryResult[12] ).longValue() : 0L;
         this.lotCode = (String) queryResult[13];
         this.dateCode = (String) queryResult[14];
         this.receiverNumber = (String) queryResult[15];
@@ -144,10 +145,10 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.dateConfirmed = (Date) queryResult[25];
         this.whoConfirmed = (String) queryResult[26];
         this.storedUid = (String) queryResult[27];
-        this.llQuantity = (BigDecimal) queryResult[28];
+        this.llQuantity = queryResult[28] != null ? new BigDecimal( ( (Number) queryResult[28] ).toString() ) : null;
         this.llQtyType = (String) queryResult[29];
         this.llComponentFindNumber = (String) queryResult[30];
-        this.llComponentLnNumber = queryResult[31]!=null ?((BigDecimal)queryResult[31]).longValue() : 0L;
+        this.llComponentLnNumber = queryResult[31] != null ? ( (BigDecimal) queryResult[31] ).longValue() : 0L;
         this.llComponentType = (String) queryResult[32];
         this.llMakeBuy = (String) queryResult[33];
         this.llEffectStartDate = (Date) queryResult[34];
@@ -163,7 +164,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.llDesignRevision = (String) queryResult[44];
         this.allowRevDifference = (String) queryResult[45];
         this.traceByShelfLife = (String) queryResult[46];
-        this.lifeCycleDuration = queryResult[47]!=null ?((BigDecimal)queryResult[47]).longValue() : 0L;
+        this.lifeCycleDuration = queryResult[47] != null ? ( (BigDecimal) queryResult[47] ).longValue() : 0L;
         this.timeControlledItem = (String) queryResult[48];
         this.softwareRequired = (String) queryResult[49];
         this.itemType = (String) queryResult[50];
@@ -173,8 +174,8 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.removedLlSerialNumber = (String) queryResult[54];
         this.buildComment = (String) queryResult[55];
         this.lineReplaceableUnit = (String) queryResult[56];
-        this.componentId = queryResult[57]!=null ?((BigDecimal)queryResult[57]).longValue() : 0L;
-        this.componentRev = queryResult[58]!=null ?((BigDecimal)queryResult[58]).longValue() : 0L;
+        this.componentId = queryResult[57] != null ? ( (BigDecimal) queryResult[57] ).longValue() : 0L;
+        this.componentRev = queryResult[58] != null ? ( (BigDecimal) queryResult[58] ).longValue() : 0L;
         this.whoModified = (String) queryResult[59];
         this.dateModified = (Date) queryResult[60];
         this.qaConfirmed = (String) queryResult[61];
@@ -183,637 +184,637 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.drawingRev = (String) queryResult[64];
         this.drawingNumber = (String) queryResult[65];
         this.supplier = (String) queryResult[66];
-        this.faiNumber = queryResult[67]!=null ?((BigDecimal)queryResult[67]).longValue() : 0L;
+        this.faiNumber = queryResult[67] != null ? ( (BigDecimal) queryResult[67] ).longValue() : 0L;
         this.customerReportable = (String) queryResult[68];
         this.llPartPlanner = (String) queryResult[69];
         this.phantomNextAssembly = (String) queryResult[70];
         this.ecpNumber = (String) queryResult[71];
-        this.snLowerLevelPk = queryResult[72]!=null ?((BigDecimal)queryResult[72]).longValue() : 0L;
+        this.snLowerLevelPk = queryResult[72] != null ? ( (BigDecimal) queryResult[72] ).longValue() : 0L;
         this.partDesc = (String) queryResult[73];
-        this.totalQuantity = (BigDecimal)queryResult[74];
-        this.partCriticality = (String)queryResult[75];
-        this.externallyManaged = (String)queryResult[76];
-        this.operationCode = (String)queryResult[77];
-        this.stepOrder = queryResult[78]!=null ?((BigDecimal)queryResult[78]).longValue() : null;
-        this.stepOrderSub = queryResult[79]!=null ?((BigDecimal)queryResult[79]).longValue() : null;
+        this.totalQuantity = queryResult[74] != null ? new BigDecimal( ( (Number) queryResult[74] ).toString() ) : null;
+        this.partCriticality = (String) queryResult[75];
+        this.externallyManaged = (String) queryResult[76];
+        this.operationCode = (String) queryResult[77];
+        this.stepOrder = queryResult[78] != null ? ( (BigDecimal) queryResult[78] ).longValue() : null;
+        this.stepOrderSub = queryResult[79] != null ? ( (BigDecimal) queryResult[79] ).longValue() : null;
         this.isDeleted = false;
         this.isModified = false;
         this.isInserted = false;
     }
 
-    public long getSnLowerLevelPk() {
+    public long getSnLowerLevelPk () {
         return snLowerLevelPk;
     }
 
-    public void setSnLowerLevelPk(long snLowerLevelPk) {
+    public void setSnLowerLevelPk ( long snLowerLevelPk ) {
         this.snLowerLevelPk = snLowerLevelPk;
     }
 
-    public long getLlUlsn() {
+    public long getLlUlsn () {
         return llUlsn;
     }
 
-    public void setLlUlsn(long llUlsn) {
+    public void setLlUlsn ( long llUlsn ) {
         this.llUlsn = llUlsn;
     }
 
-    public String getLlSerialNumber() {
+    public String getLlSerialNumber () {
         return llSerialNumber;
     }
 
-    public void setLlSerialNumber(String llSerialNumber) {
+    public void setLlSerialNumber ( String llSerialNumber ) {
         this.llSerialNumber = llSerialNumber;
     }
 
-    public String getLlPartNumber() {
+    public String getLlPartNumber () {
         return llPartNumber;
     }
 
-    public void setLlPartNumber(String llPartNumber) {
+    public void setLlPartNumber ( String llPartNumber ) {
         this.llPartNumber = llPartNumber;
     }
 
-    public String getLlCustCode() {
+    public String getLlCustCode () {
         return llCustCode;
     }
 
-    public void setLlCustCode(String llCustCode) {
+    public void setLlCustCode ( String llCustCode ) {
         this.llCustCode = llCustCode;
     }
 
-    public long getLlsn() {
+    public long getLlsn () {
         return llsn;
     }
 
-    public void setLlsn(long llsn) {
+    public void setLlsn ( long llsn ) {
         this.llsn = llsn;
     }
 
-    public String getLlPartRevision() {
+    public String getLlPartRevision () {
         return llPartRevision;
     }
 
-    public void setLlPartRevision(String llPartRevision) {
+    public void setLlPartRevision ( String llPartRevision ) {
         this.llPartRevision = llPartRevision;
     }
 
-    public BigDecimal getUlRev() {
+    public BigDecimal getUlRev () {
         return ulRev;
     }
 
-    public void setUlRev(BigDecimal ulRev) {
+    public void setUlRev ( BigDecimal ulRev ) {
         this.ulRev = ulRev;
     }
 
-    public Long getRisn() {
+    public Long getRisn () {
         return risn;
     }
 
-    public void setRisn(Long risn) {
+    public void setRisn ( Long risn ) {
         this.risn = risn;
     }
 
-    public Long getLlCustMtsn() {
+    public Long getLlCustMtsn () {
         return llCustMtsn;
     }
 
-    public void setLlCustMtsn(Long llCustMtsn) {
+    public void setLlCustMtsn ( Long llCustMtsn ) {
         this.llCustMtsn = llCustMtsn;
     }
 
-    public String getLlRefDesignator() {
+    public String getLlRefDesignator () {
         return llRefDesignator;
     }
 
-    public void setLlRefDesignator(String llRefDesignator) {
+    public void setLlRefDesignator ( String llRefDesignator ) {
         this.llRefDesignator = llRefDesignator;
     }
 
-    public String getBusinessUnit() {
+    public String getBusinessUnit () {
         return businessUnit;
     }
 
-    public void setBusinessUnit(String businessUnit) {
+    public void setBusinessUnit ( String businessUnit ) {
         this.businessUnit = businessUnit;
     }
 
-    public long getLlOrder() {
+    public long getLlOrder () {
         return llOrder;
     }
 
-    public void setLlOrder(long llOrder) {
+    public void setLlOrder ( long llOrder ) {
         this.llOrder = llOrder;
     }
 
-    public long getAttachmentGrp() {
+    public long getAttachmentGrp () {
         return attachmentGrp;
     }
 
-    public void setAttachmentGrp(long attachmentGrp) {
+    public void setAttachmentGrp ( long attachmentGrp ) {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public String getLotCode() {
+    public String getLotCode () {
         return lotCode;
     }
 
-    public void setLotCode(String lotCode) {
+    public void setLotCode ( String lotCode ) {
         this.lotCode = lotCode;
     }
 
-    public String getDateCode() {
+    public String getDateCode () {
         return dateCode;
     }
 
-    public void setDateCode(String dateCode) {
+    public void setDateCode ( String dateCode ) {
         this.dateCode = dateCode;
     }
 
-    public String getReceiverNumber() {
+    public String getReceiverNumber () {
         return receiverNumber;
     }
 
-    public void setReceiverNumber(String receiverNumber) {
+    public void setReceiverNumber ( String receiverNumber ) {
         this.receiverNumber = receiverNumber;
     }
 
-    public String getTraceBySerialNumber() {
+    public String getTraceBySerialNumber () {
         return traceBySerialNumber;
     }
 
-    public void setTraceBySerialNumber(String traceBySerialNumber) {
+    public void setTraceBySerialNumber ( String traceBySerialNumber ) {
         this.traceBySerialNumber = traceBySerialNumber;
     }
 
-    public String getTraceByLotCode() {
+    public String getTraceByLotCode () {
         return traceByLotCode;
     }
 
-    public void setTraceByLotCode(String traceByLotCode) {
+    public void setTraceByLotCode ( String traceByLotCode ) {
         this.traceByLotCode = traceByLotCode;
     }
 
-    public String getTraceByDateCode() {
+    public String getTraceByDateCode () {
         return traceByDateCode;
     }
 
-    public void setTraceByDateCode(String traceByDateCode) {
+    public void setTraceByDateCode ( String traceByDateCode ) {
         this.traceByDateCode = traceByDateCode;
     }
 
-    public String getTraceByReceiverNumber() {
+    public String getTraceByReceiverNumber () {
         return traceByReceiverNumber;
     }
 
-    public void setTraceByReceiverNumber(String traceByReceiverNumber) {
+    public void setTraceByReceiverNumber ( String traceByReceiverNumber ) {
         this.traceByReceiverNumber = traceByReceiverNumber;
     }
 
-    public String getHeatCode() {
+    public String getHeatCode () {
         return heatCode;
     }
 
-    public void setHeatCode(String heatCode) {
+    public void setHeatCode ( String heatCode ) {
         this.heatCode = heatCode;
     }
 
-    public String getTraceCode() {
+    public String getTraceCode () {
         return traceCode;
     }
 
-    public void setTraceCode(String traceCode) {
+    public void setTraceCode ( String traceCode ) {
         this.traceCode = traceCode;
     }
 
-    public String getTraceByHeatCode() {
+    public String getTraceByHeatCode () {
         return traceByHeatCode;
     }
 
-    public void setTraceByHeatCode(String traceByHeatCode) {
+    public void setTraceByHeatCode ( String traceByHeatCode ) {
         this.traceByHeatCode = traceByHeatCode;
     }
 
-    public String getTraceByTraceCode() {
+    public String getTraceByTraceCode () {
         return traceByTraceCode;
     }
 
-    public void setTraceByTraceCode(String traceByTraceCode) {
+    public void setTraceByTraceCode ( String traceByTraceCode ) {
         this.traceByTraceCode = traceByTraceCode;
     }
 
-    public String getUidConfirmed() {
+    public String getUidConfirmed () {
         return uidConfirmed;
     }
 
-    public void setUidConfirmed(String uidConfirmed) {
+    public void setUidConfirmed ( String uidConfirmed ) {
         this.uidConfirmed = uidConfirmed;
     }
 
-    public Date getDateConfirmed() {
+    public Date getDateConfirmed () {
         return dateConfirmed;
     }
 
-    public void setDateConfirmed(Date dateConfirmed) {
+    public void setDateConfirmed ( Date dateConfirmed ) {
         this.dateConfirmed = dateConfirmed;
     }
 
-    public String getWhoConfirmed() {
+    public String getWhoConfirmed () {
         return whoConfirmed;
     }
 
-    public void setWhoConfirmed(String whoConfirmed) {
+    public void setWhoConfirmed ( String whoConfirmed ) {
         this.whoConfirmed = whoConfirmed;
     }
 
-    public String getStoredUid() {
+    public String getStoredUid () {
         return storedUid;
     }
 
-    public void setStoredUid(String storedUid) {
+    public void setStoredUid ( String storedUid ) {
         this.storedUid = storedUid;
     }
 
-    public BigDecimal getLlQuantity() {
+    public BigDecimal getLlQuantity () {
         return llQuantity;
     }
 
-    public void setLlQuantity(BigDecimal llQuantity) {
+    public void setLlQuantity ( BigDecimal llQuantity ) {
         this.llQuantity = llQuantity;
     }
 
-    public String getLlQtyType() {
+    public String getLlQtyType () {
         return llQtyType;
     }
 
-    public void setLlQtyType(String llQtyType) {
+    public void setLlQtyType ( String llQtyType ) {
         this.llQtyType = llQtyType;
     }
 
-    public String getLlComponentFindNumber() {
+    public String getLlComponentFindNumber () {
         return llComponentFindNumber;
     }
 
-    public void setLlComponentFindNumber(String llComponentFindNumber) {
+    public void setLlComponentFindNumber ( String llComponentFindNumber ) {
         this.llComponentFindNumber = llComponentFindNumber;
     }
 
-    public Long getLlComponentLnNumber() {
+    public Long getLlComponentLnNumber () {
         return llComponentLnNumber;
     }
 
-    public void setLlComponentLnNumber(Long llComponentLnNumber) {
+    public void setLlComponentLnNumber ( Long llComponentLnNumber ) {
         this.llComponentLnNumber = llComponentLnNumber;
     }
 
-    public String getLlComponentType() {
+    public String getLlComponentType () {
         return llComponentType;
     }
 
-    public void setLlComponentType(String llComponentType) {
+    public void setLlComponentType ( String llComponentType ) {
         this.llComponentType = llComponentType;
     }
 
-    public String getLlMakeBuy() {
+    public String getLlMakeBuy () {
         return llMakeBuy;
     }
 
-    public void setLlMakeBuy(String llMakeBuy) {
+    public void setLlMakeBuy ( String llMakeBuy ) {
         this.llMakeBuy = llMakeBuy;
     }
 
-    public Date getLlEffectStartDate() {
+    public Date getLlEffectStartDate () {
         return llEffectStartDate;
     }
 
-    public void setLlEffectStartDate(Date llEffectStartDate) {
+    public void setLlEffectStartDate ( Date llEffectStartDate ) {
         this.llEffectStartDate = llEffectStartDate;
     }
 
-    public Date getLlEffectEndDate() {
+    public Date getLlEffectEndDate () {
         return llEffectEndDate;
     }
 
-    public void setLlEffectEndDate(Date llEffectEndDate) {
+    public void setLlEffectEndDate ( Date llEffectEndDate ) {
         this.llEffectEndDate = llEffectEndDate;
     }
 
-    public String getLlComponentRelease() {
+    public String getLlComponentRelease () {
         return llComponentRelease;
     }
 
-    public void setLlComponentRelease(String llComponentRelease) {
+    public void setLlComponentRelease ( String llComponentRelease ) {
         this.llComponentRelease = llComponentRelease;
     }
 
-    public Date getLlComponentReleaseDate() {
+    public Date getLlComponentReleaseDate () {
         return llComponentReleaseDate;
     }
 
-    public void setLlComponentReleaseDate(Date llComponentReleaseDate) {
+    public void setLlComponentReleaseDate ( Date llComponentReleaseDate ) {
         this.llComponentReleaseDate = llComponentReleaseDate;
     }
 
-    public String getLlComponentBomConfigId() {
+    public String getLlComponentBomConfigId () {
         return llComponentBomConfigId;
     }
 
-    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+    public void setLlComponentBomConfigId ( String llComponentBomConfigId ) {
         this.llComponentBomConfigId = llComponentBomConfigId;
     }
 
-    public String getTraceByUid() {
+    public String getTraceByUid () {
         return traceByUid;
     }
 
-    public void setTraceByUid(String traceByUid) {
+    public void setTraceByUid ( String traceByUid ) {
         this.traceByUid = traceByUid;
     }
 
-    public String getRawUid() {
+    public String getRawUid () {
         return rawUid;
     }
 
-    public void setRawUid(String rawUid) {
+    public void setRawUid ( String rawUid ) {
         this.rawUid = rawUid;
     }
 
-    public String getConcatenatedUid() {
+    public String getConcatenatedUid () {
         return concatenatedUid;
     }
 
-    public void setConcatenatedUid(String concatenatedUid) {
+    public void setConcatenatedUid ( String concatenatedUid ) {
         this.concatenatedUid = concatenatedUid;
     }
 
-    public String getTraceByWorkOrder() {
+    public String getTraceByWorkOrder () {
         return traceByWorkOrder;
     }
 
-    public void setTraceByWorkOrder(String traceByWorkOrder) {
+    public void setTraceByWorkOrder ( String traceByWorkOrder ) {
         this.traceByWorkOrder = traceByWorkOrder;
     }
 
-    public String getWorkOrder() {
+    public String getWorkOrder () {
         return workOrder;
     }
 
-    public void setWorkOrder(String workOrder) {
+    public void setWorkOrder ( String workOrder ) {
         this.workOrder = workOrder;
     }
 
-    public String getLlDesignRevision() {
+    public String getLlDesignRevision () {
         return llDesignRevision;
     }
 
-    public void setLlDesignRevision(String llDesignRevision) {
+    public void setLlDesignRevision ( String llDesignRevision ) {
         this.llDesignRevision = llDesignRevision;
     }
 
-    public String getAllowRevDifference() {
+    public String getAllowRevDifference () {
         return allowRevDifference;
     }
 
-    public void setAllowRevDifference(String allowRevDifference) {
+    public void setAllowRevDifference ( String allowRevDifference ) {
         this.allowRevDifference = allowRevDifference;
     }
 
-    public String getTraceByShelfLife() {
+    public String getTraceByShelfLife () {
         return traceByShelfLife;
     }
 
-    public void setTraceByShelfLife(String traceByShelfLife) {
+    public void setTraceByShelfLife ( String traceByShelfLife ) {
         this.traceByShelfLife = traceByShelfLife;
     }
 
-    public Long getLifeCycleDuration() {
+    public Long getLifeCycleDuration () {
         return lifeCycleDuration;
     }
 
-    public void setLifeCycleDuration(Long lifeCycleDuration) {
+    public void setLifeCycleDuration ( Long lifeCycleDuration ) {
         this.lifeCycleDuration = lifeCycleDuration;
     }
 
-    public String getTimeControlledItem() {
+    public String getTimeControlledItem () {
         return timeControlledItem;
     }
 
-    public void setTimeControlledItem(String timeControlledItem) {
+    public void setTimeControlledItem ( String timeControlledItem ) {
         this.timeControlledItem = timeControlledItem;
     }
 
-    public String getSoftwareRequired() {
+    public String getSoftwareRequired () {
         return softwareRequired;
     }
 
-    public void setSoftwareRequired(String softwareRequired) {
+    public void setSoftwareRequired ( String softwareRequired ) {
         this.softwareRequired = softwareRequired;
     }
 
-    public String getItemType() {
+    public String getItemType () {
         return itemType;
     }
 
-    public void setItemType(String itemType) {
+    public void setItemType ( String itemType ) {
         this.itemType = itemType;
     }
 
-    public String getSoftwareType() {
+    public String getSoftwareType () {
         return softwareType;
     }
 
-    public void setSoftwareType(String softwareType) {
+    public void setSoftwareType ( String softwareType ) {
         this.softwareType = softwareType;
     }
 
-    public String getSoftwareCscName() {
+    public String getSoftwareCscName () {
         return softwareCscName;
     }
 
-    public void setSoftwareCscName(String softwareCscName) {
+    public void setSoftwareCscName ( String softwareCscName ) {
         this.softwareCscName = softwareCscName;
     }
 
-    public String getSoftwareVersion() {
+    public String getSoftwareVersion () {
         return softwareVersion;
     }
 
-    public void setSoftwareVersion(String softwareVersion) {
+    public void setSoftwareVersion ( String softwareVersion ) {
         this.softwareVersion = softwareVersion;
     }
 
-    public String getRemovedLlSerialNumber() {
+    public String getRemovedLlSerialNumber () {
         return removedLlSerialNumber;
     }
 
-    public void setRemovedLlSerialNumber(String removedLlSerialNumber) {
+    public void setRemovedLlSerialNumber ( String removedLlSerialNumber ) {
         this.removedLlSerialNumber = removedLlSerialNumber;
     }
 
-    public String getBuildComment() {
+    public String getBuildComment () {
         return buildComment;
     }
 
-    public void setBuildComment(String buildComment) {
+    public void setBuildComment ( String buildComment ) {
         this.buildComment = buildComment;
     }
 
-    public String getLineReplaceableUnit() {
+    public String getLineReplaceableUnit () {
         return lineReplaceableUnit;
     }
 
-    public void setLineReplaceableUnit(String lineReplaceableUnit) {
+    public void setLineReplaceableUnit ( String lineReplaceableUnit ) {
         this.lineReplaceableUnit = lineReplaceableUnit;
     }
 
-    public long getComponentId() {
+    public long getComponentId () {
         return componentId;
     }
 
-    public void setComponentId(long componentId) {
+    public void setComponentId ( long componentId ) {
         this.componentId = componentId;
     }
 
-    public long getComponentRev() {
+    public long getComponentRev () {
         return componentRev;
     }
 
-    public void setComponentRev(long componentRev) {
+    public void setComponentRev ( long componentRev ) {
         this.componentRev = componentRev;
     }
 
-    public String getWhoModified() {
+    public String getWhoModified () {
         return whoModified;
     }
 
-    public void setWhoModified(String whoModified) {
+    public void setWhoModified ( String whoModified ) {
         this.whoModified = whoModified;
     }
 
-    public Date getDateModified() {
+    public Date getDateModified () {
         return dateModified;
     }
 
-    public void setDateModified(Date dateModified) {
+    public void setDateModified ( Date dateModified ) {
         this.dateModified = dateModified;
     }
 
-    public String getQaConfirmed() {
+    public String getQaConfirmed () {
         return qaConfirmed;
     }
 
-    public void setQaConfirmed(String qaConfirmed) {
+    public void setQaConfirmed ( String qaConfirmed ) {
         this.qaConfirmed = qaConfirmed;
     }
 
-    public Date getDateQaConfirmed() {
+    public Date getDateQaConfirmed () {
         return dateQaConfirmed;
     }
 
-    public void setDateQaConfirmed(Date dateQaConfirmed) {
+    public void setDateQaConfirmed ( Date dateQaConfirmed ) {
         this.dateQaConfirmed = dateQaConfirmed;
     }
 
-    public String getWhoQaConfirmed() {
+    public String getWhoQaConfirmed () {
         return whoQaConfirmed;
     }
 
-    public void setWhoQaConfirmed(String whoQaConfirmed) {
+    public void setWhoQaConfirmed ( String whoQaConfirmed ) {
         this.whoQaConfirmed = whoQaConfirmed;
     }
 
-    public String getDrawingRev() {
+    public String getDrawingRev () {
         return drawingRev;
     }
 
-    public void setDrawingRev(String drawingRev) {
+    public void setDrawingRev ( String drawingRev ) {
         this.drawingRev = drawingRev;
     }
 
-    public String getDrawingNumber() {
+    public String getDrawingNumber () {
         return drawingNumber;
     }
 
-    public void setDrawingNumber(String drawingNumber) {
+    public void setDrawingNumber ( String drawingNumber ) {
         this.drawingNumber = drawingNumber;
     }
 
-    public String getSupplier() {
+    public String getSupplier () {
         return supplier;
     }
 
-    public void setSupplier(String supplier) {
+    public void setSupplier ( String supplier ) {
         this.supplier = supplier;
     }
 
-    public Long getFaiNumber() {
+    public Long getFaiNumber () {
         return faiNumber;
     }
 
-    public void setFaiNumber(Long faiNumber) {
+    public void setFaiNumber ( Long faiNumber ) {
         this.faiNumber = faiNumber;
     }
 
-    public String getCustomerReportable() {
+    public String getCustomerReportable () {
         return customerReportable;
     }
 
-    public void setCustomerReportable(String customerReportable) {
+    public void setCustomerReportable ( String customerReportable ) {
         this.customerReportable = customerReportable;
     }
 
-    public String getLlPartPlanner() {
+    public String getLlPartPlanner () {
         return llPartPlanner;
     }
 
-    public void setLlPartPlanner(String llPartPlanner) {
+    public void setLlPartPlanner ( String llPartPlanner ) {
         this.llPartPlanner = llPartPlanner;
     }
 
-    public String getPhantomNextAssembly() {
+    public String getPhantomNextAssembly () {
         return phantomNextAssembly;
     }
 
-    public void setPhantomNextAssembly(String phantomNextAssembly) {
+    public void setPhantomNextAssembly ( String phantomNextAssembly ) {
         this.phantomNextAssembly = phantomNextAssembly;
     }
 
-    public String getEcpNumber() {
+    public String getEcpNumber () {
         return ecpNumber;
     }
 
-    public void setEcpNumber(String ecpNumber) {
+    public void setEcpNumber ( String ecpNumber ) {
         this.ecpNumber = ecpNumber;
     }
 
-    public String getPartDesc() {
+    public String getPartDesc () {
         return partDesc;
     }
 
-    public void setPartDesc(String partDesc) {
+    public void setPartDesc ( String partDesc ) {
         this.partDesc = partDesc;
     }
 
-    public BigDecimal getTotalQuantity() {
+    public BigDecimal getTotalQuantity () {
         return totalQuantity;
     }
 
-    public void setTotalQuantity(BigDecimal totalQuantity) {
+    public void setTotalQuantity ( BigDecimal totalQuantity ) {
         this.totalQuantity = totalQuantity;
     }
 
-    public String getPartCriticality() {
+    public String getPartCriticality () {
         return partCriticality;
     }
 
-    public void setPartCriticality(String partCriticality) {
+    public void setPartCriticality ( String partCriticality ) {
         this.partCriticality = partCriticality;
     }
 
-    public String getExternallyManaged() {
+    public String getExternallyManaged () {
         return externallyManaged;
     }
 
-    public void setExternallyManaged(String externallyManaged) {
+    public void setExternallyManaged ( String externallyManaged ) {
         this.externallyManaged = externallyManaged;
     }
 
@@ -828,7 +829,7 @@ public class LowerLevelResponseDTO extends BaseDTO {
     public Long getStepOrder () {
         return stepOrder;
     }
-    
+
     public void setStepOrder ( Long stepOrder ) {
         this.stepOrder = stepOrder;
     }
@@ -873,30 +874,28 @@ public class LowerLevelResponseDTO extends BaseDTO {
         this.heatCodeList = heatCodeList;
     }
 
-    public boolean isIsDeleted() {
+    public boolean isIsDeleted () {
         return isDeleted;
     }
 
-    public void setIsDeleted(boolean isDeleted) {
+    public void setIsDeleted ( boolean isDeleted ) {
         this.isDeleted = isDeleted;
     }
 
-    public boolean isIsModified() {
+    public boolean isIsModified () {
         return isModified;
     }
 
-    public void setIsModified(boolean isModified) {
+    public void setIsModified ( boolean isModified ) {
         this.isModified = isModified;
     }
 
-    public boolean isIsInserted() {
+    public boolean isIsInserted () {
         return isInserted;
     }
 
-    public void setIsInserted(boolean isInserted) {
+    public void setIsInserted ( boolean isInserted ) {
         this.isInserted = isInserted;
     }
-    
-    
-    
+
 }

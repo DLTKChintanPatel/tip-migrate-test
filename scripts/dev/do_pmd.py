@@ -64,27 +64,29 @@ import subprocess
 import re
 import random
 
-PMD_PATH = 'C:\\pmd-bin-6.3.0\\bin\\pmd.bat'
-PMD_RULESET = 'rulesets/java/basic.xml,rulesets/java/imports.xml,rulesets/java/unusedcode.xml'
+script = os.path.dirname(sys.argv[0])
+fscript = os.path.abspath(script)
 
-changeRegex = re.compile(r'^(?:.M|\?\?)\ (.*\.java|.*/)$')
+PMD_PATH = 'C:\\pmd-bin-6.3.0\\bin\\pmd.bat'
+PMD_RULESET = fscript + '\\tiprules.xml'
+
+changeRegex = re.compile(r'^(?:.M|A.|M.|\?\?)\ (.*\.java|.*/)$')
 
 def getChangedFiles():
     paths = []
     readPipe, writePipe = os.pipe()
     readFile = os.fdopen(readPipe, 'r')
     writeFile = os.fdopen(writePipe, 'w')
-    exitCode = subprocess.call(['git', 'status', '--porcelain'],
-                               stdin=None, stdout=writeFile, stderr=sys.stderr)
-    writeFile.close()
-    if exitCode == 0:
-        for line in readFile.readlines():
-            match = changeRegex.match(line)
-            if match != None:
-                paths.append(os.path.normpath(match.group(1)))
-    else:
+    process = subprocess.Popen(['git', 'status', '--porcelain'],
+                               stdin=None, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    for line in process.stdout.readlines():
+        match = changeRegex.match(line)
+        if match != None:
+            paths.append(os.path.normpath(match.group(1)))
+    exitCode = process.wait()
+    sys.stderr.write(process.stderr.read())
+    if exitCode != 0:
         sys.stderr.write('git status failed!\n')
-    readFile.close()
     return paths
 
 def checkChangedFiles(path, changedPaths):
