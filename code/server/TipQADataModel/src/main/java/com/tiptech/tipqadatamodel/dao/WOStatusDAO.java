@@ -221,14 +221,14 @@ public class WOStatusDAO extends BaseDAO {
         return response;
     }
 
-    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum, Boolean repairOrderView, String repairOrderNumber) {
+    public List<WOTCRecordsDTO> getWOTCRecords(String businessUnit, String masterBusinessUnit, String orderNum, String operation, String stepOrder, String subStepOrder, List<String> serials, String partNum, Boolean repairOrderView, String repairOrderNumber, boolean isSerialized) {
         List<WOTCRecordsDTO> response = new ArrayList();
-        Boolean isSerailized = (serials == null) ? false : true;
+//        Boolean isSerailized = (serials == null || serials.isEmpty()) ? false : true;
         if (businessUnit == null || ((!repairOrderView && orderNum == null) || (repairOrderView && repairOrderNumber == null))) {
             return response;//Malformed input.
         }
 
-        if (serials == null) {
+        if ((serials == null || serials.isEmpty()) && !isSerialized) {
             String workOrderAsLotCode = traceableConfigurationListDAO.checkWOasLotCode(businessUnit);
             if (workOrderAsLotCode.equals("F")) {
                 return response;
@@ -245,7 +245,7 @@ public class WOStatusDAO extends BaseDAO {
 //        }
         sql.append("FROM SN_UPPER_LEVEL \n");
         sql.append("WHERE (BUSINESS_UNIT = :businessUnit) \n");
-        if (isSerailized) {
+        if (isSerialized) {
             if (!repairOrderView) {
                 sql.append("AND (WORK_ORDER = :orderNum) \n");
             } else {
@@ -265,12 +265,12 @@ public class WOStatusDAO extends BaseDAO {
         if (!repairOrderView && partNum != null) {
             sql.append("AND (UL_PART_NUMBER = :partNum) \n");
         }
-        if (!repairOrderView && isSerailized) {
+        if (!repairOrderView && isSerialized) {
             sql.append("AND (UL_SERIAL_NUMBER in (:serials)) \n");
         }
         sql.append("AND (SN_UPPER_LEVEL.R_STATUS = 'A') \n");
 
-        if (isSerailized) {
+        if (isSerialized) {
             sql.append("ORDER BY UL_PART_NUMBER, UL_SERIAL_NUMBER \n");
         } else {
             sql.append("ORDER BY UL_PART_NUMBER, UL_LOT_CODE \n");
@@ -285,7 +285,7 @@ public class WOStatusDAO extends BaseDAO {
         } else {
             query.setParameter("repairNumber", repairOrderNumber);
         }
-        if (!repairOrderView && isSerailized) {
+        if (!repairOrderView && isSerialized) {
             query.setParameterList("serials", serials);
         }
         if (!repairOrderView && partNum != null) {
@@ -296,7 +296,7 @@ public class WOStatusDAO extends BaseDAO {
         WOTCRecordsDTO woTCRecordsDTO = null;
         for (Object[] record : queryResponse) {
             woTCRecordsDTO = new WOTCRecordsDTO();
-            woTCRecordsDTO.updateObject(record, isSerailized);
+            woTCRecordsDTO.updateObject(record, isSerialized);
             response.add(woTCRecordsDTO);
         }
         return response;
