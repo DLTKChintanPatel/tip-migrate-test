@@ -1,4 +1,4 @@
-// LINT_TAG 1FAD9B677C3119C5171623DE4D51D4B4F2D3E183967332307F8B17ED04921FE4
+// LINT_TAG DAEDBC4B98BE3CB5ECBEEE9AAABC66A1962B7A4C95F06D608F10BE76E48B64B3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -187,7 +187,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             },
             {
                 "id":             "loginId",
-                "elementType":    "input",
+                "elementType":    "mixedcaseinput",
                 "displayLabelID": "REVISED_BY",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -392,7 +392,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         }
-        else if(this.siState ==  "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
+        else if(this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult"){
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')
         }
     }

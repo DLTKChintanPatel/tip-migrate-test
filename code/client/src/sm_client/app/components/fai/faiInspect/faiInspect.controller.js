@@ -1,3 +1,4 @@
+// LINT_TAG 9CD944A88B248D8AFE7CE2D9BAD3B7DC711B5B352AB6B0D686951BC6E6494CD6
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -143,7 +144,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":             "whoModified",
-                "elementType":    "input",
+                "elementType":    "mixedcaseinput",
                 "displayLabelID": "REVISED_BY",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -265,7 +266,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":             "reviewedBy",
-                "elementType":    "input",
+                "elementType":    "mixedcaseinput",
                 "displayLabelID": "REVIEWED_BY",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -323,7 +324,7 @@ class FaiInspectController extends FaiController {
             },
             {
                 "id":                "completedBy",
-                "elementType":       "searchableinput",
+                "elementType":       "mixedcasesearchableinput",
                 "displayLabelID":    "COMPLETED_BY",
                 "isVisible":         true,
                 "isReadOnly":        this.userViewOnly,
@@ -682,6 +683,9 @@ class FaiInspectController extends FaiController {
     completeChanged () {
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         this.lookUpUIElementById.review.isDisabled = this.noReview;
+        if ( !this.domain.currentRecord.completedBy ) {
+            this.domain.currentRecord.completedBy = this.userData.loginId;
+        }
         this.valChanged();
     }
 
