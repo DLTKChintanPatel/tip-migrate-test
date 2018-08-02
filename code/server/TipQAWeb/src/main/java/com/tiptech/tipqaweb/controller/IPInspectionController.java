@@ -56,6 +56,7 @@ import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.IpToolUsageService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
@@ -607,6 +608,39 @@ public class IPInspectionController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "ipMaintenance/createMultipleIpCriteriaFromCopyWiz", method = RequestMethod.PUT)
+    public SaveMultipleIpSpecCritRequestDTO createMultipleIpCriteriaFromCopyWiz(@RequestBody SaveMultipleIpSpecCritRequestDTO request){
+        SaveMultipleIpSpecCritRequestDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = inspectionService.saveMultipleIpSpecCritViaCopyWiz(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveMultipleIpSpecCritRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ipMaintenance/validateIpSpecCritList", method = RequestMethod.PUT)
+    public SaveMultipleIpSpecCritRequestDTO validateIpSpecCritList(@RequestBody SaveMultipleIpSpecCritRequestDTO request){
+        SaveMultipleIpSpecCritRequestDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = inspectionService.validateIpSpecCritList(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new SaveMultipleIpSpecCritRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     
     @RequestMapping(value = "ipMaintenance/getIpCriteriaHistory", method = RequestMethod.PUT)
     public GetIpCriteriaHistAuditTrailResponseDTO getIpCriteriaHistory(@RequestBody IpCriteriaBaseRequestDTO request){

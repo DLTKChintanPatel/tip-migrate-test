@@ -139,6 +139,7 @@ import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveMultipleIpSpecCritRequestDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -3686,6 +3687,63 @@ public class InspectionService {
         
         return request;   
     }
+    
+    public SaveMultipleIpSpecCritRequestDTO saveMultipleIpSpecCritViaCopyWiz(SaveMultipleIpSpecCritRequestDTO request) throws Exception { 
+        SaveMultipleIpSpecCritRequestDTO response =  new SaveMultipleIpSpecCritRequestDTO();
+        List<IpCriteria> ipCritList = new ArrayList<>();
+        if(request.getIpCritList() != null && !(request.getIpCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
+            for(IpCriteria ipCritRecord: request.getIpCritList()){
+                ipCritRecord.setIpCriteriaPk(0);
+                ipCritRecord.setBusinessUnit(request.getBusinessUnit());
+                ipCritRecord.setCritRev(new Long(1));
+                inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true);
+                ipCritList.add(ipCritRecord);
+            }
+            response.setIpCritList(ipCritList);
+        }
+        return response;
+        
+    }
+    
+    public SaveMultipleIpSpecCritRequestDTO validateIpSpecCritList(SaveMultipleIpSpecCritRequestDTO request) throws Exception { 
+        SaveMultipleIpSpecCritRequestDTO response =  new SaveMultipleIpSpecCritRequestDTO();
+        List<IpCriteria> ipCritList = new ArrayList<>();
+        boolean duplicateFound = false;
+        if(request.getIpCritList() != null && !(request.getIpCritList().isEmpty()) && !isNullorEmpty(request.getBusinessUnit())){
+            for(IpCriteria ipCritRecord: request.getIpCritList()){
+                IpSpecificCriteriaRequestDTO critRequest = new IpSpecificCriteriaRequestDTO();
+                critRequest.setCritCode(ipCritRecord.getCritCode());
+                critRequest.setOperationCode(ipCritRecord.getOperationCode());
+                critRequest.setPartNumber(ipCritRecord.getPartNumber());
+                critRequest.setProcessCode(ipCritRecord.getProcessCode());
+                critRequest.setStepOrder(ipCritRecord.getStepOrder());
+                critRequest.setStepOrderSub(ipCritRecord.getStepOrderSub());
+                critRequest.setCustomer(ipCritRecord.getCustomerNumber());
+                critRequest.setPartRevision(ipCritRecord.getPartRevision());
+                critRequest.setBusinessUnit(ipCritRecord.getBusinessUnit());
+                GetIpCriteriaHistAuditTrailResponseDTO critList = inspectionDAO.getSpecificCrit(critRequest, true);
+                if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
+                    ipCritRecord.setError("T");
+                    duplicateFound = true;
+                }
+                else{
+                    ipCritRecord.setError("F");
+                }
+                ipCritList.add(ipCritRecord);
+            }
+            if(duplicateFound){
+                response.setMessage("IP_CRIT_EXIST");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+            response.setIpCritList(ipCritList);
+        }
+        return response;
+        
+    }
+    
+    
+    
+    
     
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());

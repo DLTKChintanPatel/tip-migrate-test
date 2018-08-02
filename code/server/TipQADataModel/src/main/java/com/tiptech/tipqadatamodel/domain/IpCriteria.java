@@ -109,6 +109,9 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private String reviewText;
      private String isApprovedByModified;
      private String isCompletedByModified;
+    
+     // Non DB field
+     private String error;
      
     public IpCriteria() {
         super();
@@ -892,6 +895,16 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     public void setIsCompletedByModified(String isCompletedByModified) {
         this.isCompletedByModified = isCompletedByModified;
     }
+
+    public String getError() {
+        return error;
+    }
+
+    public void setError(String error) {
+        this.error = error;
+    }
+    
+    
      
     
     @Override
