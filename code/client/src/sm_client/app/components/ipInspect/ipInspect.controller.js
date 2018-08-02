@@ -1,4 +1,4 @@
-// LINT_TAG 5182E3EA202D248340D5D55634C57C3C1F1366E107D0C965CB5AF60A6FD1A151
+// LINT_TAG BC43B9A8300FD9A7CE558DFA0BCCAA59F9DC47E9EFE6BE18D2EABEAF19E81A1B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -567,7 +567,7 @@ class IpInspectController extends ComponentController {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     this.isSerialized ? true : false,
+                "isReadOnly":     this.isSerialized(),
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -1595,17 +1595,17 @@ class IpInspectController extends ComponentController {
         if ( this.ipTraceGridData ) {
             for ( let i = 0; i < this.ipTraceGridData.length; i++ ) {
                 if ( this.dateCode ) {
-                    this.ipTraceGridData[i].dateCode = this.dateCode;
+                    this.ipTraceGridData[i].dateCode = this.dateCode.toUpperCase();
                 } else {
                     delete this.ipTraceGridData[i].dateCode;
                 }
                 if ( this.lotCode ) {
-                    this.ipTraceGridData[i].lotCode = this.lotCode;
+                    this.ipTraceGridData[i].lotCode = this.lotCode.toUpperCase();
                 } else {
                     delete this.ipTraceGridData[i].lotCode;
                 }
                 if ( this.heatCode ) {
-                    this.ipTraceGridData[i].heatCode = this.heatCode;
+                    this.ipTraceGridData[i].heatCode = this.heatCode.toUpperCase();
                 } else {
                     delete this.ipTraceGridData[i].heatCode;
                 }
@@ -1640,19 +1640,28 @@ class IpInspectController extends ComponentController {
                 "alignment":    "center",
                 "dataField":    "dateCode",
                 "caption":      lang.DATE_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "lotCode",
                 "caption":      lang.LOT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "heatCode",
                 "caption":      lang.HEAT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
@@ -1669,19 +1678,28 @@ class IpInspectController extends ComponentController {
                 "alignment":    "center",
                 "dataField":    "dateCode",
                 "caption":      lang.DATE_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "lotCode",
                 "caption":      lang.LOT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "heatCode",
                 "caption":      lang.HEAT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
@@ -1744,6 +1762,17 @@ class IpInspectController extends ComponentController {
     saveTraceable () {
         this.domain.ipDto.serialList = [];
         this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
+        this.domain.ipDto.serialList.forEach( function(elem) {
+            if ( elem.dateCode ) {
+                elem.dateCode = elem.dateCode.toUpperCase();
+            }
+            if ( elem.heatCode ) {
+                elem.heatCode = elem.heatCode.toUpperCase();
+            }
+            if ( elem.lotCode ) {
+                elem.lotCode = elem.lotCode.toUpperCase();
+            }
+        } );
         if ( this.isSerialized() ) {
             this.newRec.lotQty = this.domain.ipDto.serialList.length;
         }
