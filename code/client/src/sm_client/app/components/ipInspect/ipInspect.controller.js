@@ -567,7 +567,7 @@ class IpInspectController extends ComponentController {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     this.isSerialized ? true : false,
+                "isReadOnly":     this.isSerialized(),
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -1637,27 +1637,27 @@ class IpInspectController extends ComponentController {
                 "allowEditing": false
             },
             {
-                "alignment":     "center",
-                "dataField":     "dateCode",
-                "caption":       lang.DATE_CODE,
+                "alignment":    "center",
+                "dataField":    "dateCode",
+                "caption":      lang.DATE_CODE,
                 "allowEditing":  true,
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     "lotCode",
-                "caption":       lang.LOT_CODE,
+                "alignment":    "center",
+                "dataField":    "lotCode",
+                "caption":      lang.LOT_CODE,
                 "allowEditing":  true,
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     "heatCode",
-                "caption":       lang.HEAT_CODE,
+                "alignment":    "center",
+                "dataField":    "heatCode",
+                "caption":      lang.HEAT_CODE,
                 "allowEditing":  true,
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
@@ -1675,27 +1675,27 @@ class IpInspectController extends ComponentController {
     getNonSerialColumns ( lang ) {
         return [
             {
-                "alignment":     "center",
-                "dataField":     "dateCode",
-                "caption":       lang.DATE_CODE,
+                "alignment":    "center",
+                "dataField":    "dateCode",
+                "caption":      lang.DATE_CODE,
                 "allowEditing":  true,
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     "lotCode",
-                "caption":       lang.LOT_CODE,
+                "alignment":    "center",
+                "dataField":    "lotCode",
+                "caption":      lang.LOT_CODE,
                 "allowEditing":  true,
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
-                "alignment":     "center",
-                "dataField":     "heatCode",
-                "caption":       lang.HEAT_CODE,
+                "alignment":    "center",
+                "dataField":    "heatCode",
+                "caption":      lang.HEAT_CODE,
                 "allowEditing":  true,
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
