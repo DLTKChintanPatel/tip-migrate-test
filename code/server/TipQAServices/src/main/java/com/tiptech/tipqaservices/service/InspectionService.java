@@ -1,4 +1,4 @@
-// LINT_TAG A02BC36FBC24254ED1EB4C954E1719F81D0CC925B1736FDE2F57096C5D32FDF2
+// LINT_TAG 5FBBF77ED3B808D678377926B05B8FAA19E8B43F987B2CD12DEA17F8DBD7BF07
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
+import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -225,6 +226,9 @@ public class InspectionService {
     
     @Autowired
     private ValidationService validationService;
+    
+    @Autowired
+    private UtilDAO utilDAO;
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
@@ -3411,6 +3415,12 @@ public class InspectionService {
             req.setBusinessUnit( userInfo.getBusinessUnit() );
         }
         
+        if (!isNullorEmpty(req.getFaiComplete())
+                && "T".equals(req.getFaiComplete())
+                && req.getDateCompleted() == null) {
+            req.setDateCompleted(utilDAO.getDBCurrentDate());
+        }
+
         IpFirstReceipt rec = new IpFirstReceipt();
         PropertyHelper.copyProperties( req, rec );
         
@@ -3441,7 +3451,13 @@ public class InspectionService {
         List<String> warningsAccepted = new ArrayList<>();
         IpFirstReceipt rec = inspectionDAO.getIpFirstReceipt( req.getIpFirstReceiptPk() );
         FaiDTO response = new FaiDTO();
-        
+
+        if (!isNullorEmpty(req.getFaiComplete())
+                && "T".equals(req.getFaiComplete())
+                && req.getDateCompleted() == null) {
+            req.setDateCompleted(utilDAO.getDBCurrentDate());
+        }
+
         PropertyHelper.copyProperties( req, rec );
         
         // check for duplicate / required
