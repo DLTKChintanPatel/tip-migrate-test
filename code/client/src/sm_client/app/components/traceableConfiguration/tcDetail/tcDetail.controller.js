@@ -1,4 +1,4 @@
-// LINT_TAG 6FFFE01EC7FEC02ABBBAF97705D23912939F4E3BCF15FAC27FC4E6545A5B8900
+// LINT_TAG 9479C8B45476A854834E66B447B557955C47C4C70275D6AFC72A2271B1D32DDD
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -754,7 +754,7 @@ class TcDetailController extends TraceableConfigurationController {
                 //this.removeRowConfirm(e.key);
 
                 for (let column of gridConfig.columns) {
-                    if (column.allowEditing && (!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment') {
+                    if (column.allowEditing && (!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
                         if (e.newData[column.dataField]) {
                             e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
                         }
@@ -1332,6 +1332,7 @@ class TcDetailController extends TraceableConfigurationController {
                 angular.element( "#warningMessageTcDetail" ).modal( 'show' );
             } else {
                 this.snSetupObj = data.snSetup;
+                this.tcdomain.showTraceCodes = this.snSetupObj.activateTraceItemConfig == "T"
             }
         } );
     }
@@ -1975,6 +1976,46 @@ class TcDetailController extends TraceableConfigurationController {
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }
+
+    // Navigation
+    prevRecord () {
+        $log.info( 'prevRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 && this.tcdomain.currentRecordIndex > 0 ) {
+            this.tcdomain.currentRecordIndex--;
+            this.loadChangedTcRecord()
+        }
+    }
+
+    nextRecord () {
+        $log.info( 'nextRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 && this.tcdomain.currentRecordIndex < this.tcdomain.tcList.length - 1 ) {
+            this.tcdomain.currentRecordIndex++;
+            this.loadChangedTcRecord()
+        }
+    }
+
+    firstRecord () {
+        $log.info( 'firstRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 ) {
+            this.tcdomain.currentRecordIndex = 0;
+            this.loadChangedTcRecord()
+        }
+    }
+
+    lastRecord () {
+        $log.info( 'lastRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 ) {
+            this.tcdomain.currentRecordIndex = this.tcdomain.tcList.length - 1;
+            this.loadChangedTcRecord();
+        }
+    }
+
+    loadChangedTcRecord(){
+        this.tcdomain.tcSelectedRow = this.tcdomain.tcList[this.tcdomain.currentRecordIndex];
+        this.getTcLowerLevelList();
+    }
+
+
 }
 
 export default TcDetailController;
