@@ -281,6 +281,13 @@ class SpecificCriteriaController extends ComponentController {
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                     this.domain.criteriaGridData.push(data.data.critRecord);
                 }
+                // if ( params.isUpdating ) {
+                //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                // } else {
+                //     this.domain.criteriaGridData.push( data.data.critRecord );
+                //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                //     this.domain.criteriaGridData.push(data.data.critRecord);
+                // }
                 this.setRecord( data.data.critRecord, this.Scope );
             }
         } );

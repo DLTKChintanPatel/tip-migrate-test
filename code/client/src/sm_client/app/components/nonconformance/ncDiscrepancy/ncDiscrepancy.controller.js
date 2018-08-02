@@ -1530,6 +1530,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.ncData.nclines.push(this.ncLineItem);
         this.scope.letterHighest = this.ncLineItem.ncLetter;
+        this.getAllocatedBasedOnLetter();
         this.updateViews();
         this.creatingNc = false;
     }
@@ -2166,7 +2167,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData && this.ncData.serialized ) {
+        if ( this.serialAssignGridData && this.ncData.seralized ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;

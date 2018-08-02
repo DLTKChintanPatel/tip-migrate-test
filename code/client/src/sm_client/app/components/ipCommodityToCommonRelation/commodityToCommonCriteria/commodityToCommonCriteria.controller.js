@@ -29,7 +29,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         let self1 = this;
 
         $scope.$on( 'tip:logout', () => {
-            $log.info( "specificCriteriaDetail tip:logout" );
+            $log.info( "commodityToCommonCriteria tip:logout" );
             self1.removeOrAddListeners( false );
             var doLogout = self1.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
@@ -154,24 +154,8 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 return;
             }
             if ( e.column.dataField === 'critCode' && !e.row.inserted ) {
-                // e.cellElement.html(this.$compile(`<i class="glyphicon glyphicon-search" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(this.$scope));
                 // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
             }
-            // var fieldData = options.value,
-            // fieldHtml = "";
-            // if(fieldData && fieldData.value) {
-                // if(fieldData.diff) {
-                //     options.cellElement.addClass((fieldData.diff > 0) ? "inc" : "dec");
-                //     fieldHtml += "<div class='current-value'>" +
-                //         Globalize.formatCurrency(fieldData.value, "USD") +
-                //         "</div> <div class='diff'>" +
-                //         Math.abs(fieldData.diff).toFixed(2) +
-                //         "  </div>";
-                // } else {
-                //     fieldHtml = fieldData.value;
-                // }
-                
-            // }
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
@@ -193,7 +177,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 e.cancel = true;
             } else {
                 let defer = $.Deferred();
-                this.deleteRow( e.data, defer );
+                this.deleteRow( e.data, defer, e);
                 e.cancel = defer.promise();
             }
         };
@@ -213,32 +197,25 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.commodityToCommonCriteriaService.saveOrUpdateIpCommToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
             if ( data.message ) {
-                this.warningMessage = data.message;
-                defer.reject( this.warningMessage );
+                if ( data.message == "RELATION_EXIST" ) {
+                    this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    row.critCode = ""
+                } else if ( data.message == "INVALID_CRITERIA" ) {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                    row.critCode = ""
+                } else if ( data.message == "INVALID_OPERATION" ) {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                    row.operationCode = ""
+                }
+                else{
+                    this.warningMessage = data.message;
+                }
+                defer.reject( true );
                 angular.element("#commodityToCommonRelWarningModal").modal("show")
             } else {
-                let params2 = {
-                    "commRefNum": this.domain.currentSelectedCommodityRecord.commRefNum,
-                    "critCode":  row.critCode.toUpperCase(),
-                    "businessUnit":  this.userData.businessUnit
-                };
-                defer.resolve();
-                this.commodityToCommonCriteriaService.getIpCommToCommonCriteria( params2 ).then( data2 =>{
-                    $log.info( 'getIpCommToCommonCriteria:', data2 );
-                    let element = this.commodityToCommonCriteriaGridData.find( function ( item ) {
-                        return item.critCode == data2.critCode;
-                    } );
-
-                    element.critCode = data2.critCode;
-                    element.description = data2.description;
-                    element.critCodeOrder = data2.critCodeOrder;
-                    element.revisedBy = data2.revisedBy;
-                    element.dateRevised = data2.dateRevised;
-                    element.originatingBusinessUnit = data2.originatingBusinessUnit;
-                    element.businessUnit = data2.businessUnit;
-
-                    getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
-                } );
+                defer.resolve(false);
+                this.loadIpCommodityCommonCriteriaList();
+                getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
             }
         } );
     }
@@ -254,15 +231,19 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 "loginId":       this.userData.loginId,
                 "isNew":         true
             };
+            
             this.commodityToCommonCriteriaService.saveOrUpdateIpCommToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
-                    if ( data.messsage == "RELATION_EXIST" ) {
+                    if ( data.message == "RELATION_EXIST" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        row.critCode =""
                     } else if ( data.message == "INVALID_CRITERIA" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                        row.critCode =""
                     } else if ( data.message == "INVALID_OPERATION" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                        row.operationCode =""
                     }
                     else{
                         this.warningMessage = data.message;
@@ -270,28 +251,25 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     defer.reject( this.warningMessage );
                     angular.element("#commodityToCommonRelWarningModal").modal("show")
                 } else {
-                    let params2 = {
-                        "commRefNum": this.domain.currentSelectedCommodityRecord.commRefNum,
-                        "critCode":  row.critCode.toUpperCase(),
-                        "businessUnit":  this.userData.businessUnit
-                    };
                     defer.resolve();
-                    this.commodityToCommonCriteriaService.getIpCommToCommonCriteria( params2 ).then( data2 =>{
-                        $log.info( 'getting full row data' );
-                        let element = this.commodityToCommonCriteriaGridData.find( function ( item ) {
-                            return item.critCode == data2.critCode;
-                        } );
+                    this.loadIpCommodityCommonCriteriaList();
+                    getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
+            //         this.commodityToCommonCriteriaService.getIpCommToCommonCriteria( params2 ).then( data2 =>{
+            //             $log.info( 'getting full row data' );
+            //             let element = this.commodityToCommonCriteriaGridData.find( function ( item ) {
+            //                 return item.critCode == data2.critCode;
+            //             } );
 
-                        element.critCode = data2.critCode;
-                        element.description = data2.description;
-                        element.critCodeOrder = data2.critCodeOrder;
-                        element.revisedBy = data2.revisedBy;
-                        element.dateRevised = data2.dateRevised;
-                        element.originatingBusinessUnit = data2.originatingBusinessUnit;
-                        element.businessUnit = data2.businessUnit;
+            //             element.critCode = data2.critCode;
+            //             element.description = data2.description;
+            //             element.critCodeOrder = data2.critCodeOrder;
+            //             element.revisedBy = data2.revisedBy;
+            //             element.dateRevised = data2.dateRevised;
+            //             element.originatingBusinessUnit = data2.originatingBusinessUnit;
+            //             element.businessUnit = data2.businessUnit;
 
-                        getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
-                    } );
+            //             getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
+            //         } );
                 }
             } );
         }
@@ -302,7 +280,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         }
     }
 
-    deleteRow ( row, defer ) {
+    deleteRow ( row, defer, e) {
         if(row){
             let params = {
                 "commRefNum": this.domain.currentSelectedCommodityRecord.commRefNum,
@@ -356,10 +334,10 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         if(data){
             if(this.fromGrid){
                 this.fromGrid = false;
-                let key = gridGetSelectedRowKeys(this.ipCommodityToCommonCriteriaGridContainer);
-                if(key){
-                    key[0].critCode = data[0].critCode;
-                }
+                let defer = $.Deferred();
+                let row = {}
+                row.critCode = data[0].critCode
+                this.insertRow(row, defer, null);
             }
             else{
                 this.insertMutipleRecords(data);
@@ -392,7 +370,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         }
         this.commodityToCommonCriteriaService.saveMultipleIpCommToCommonCriteria( params ).then( data2 =>{
             if ( data2.message ) {
-                if ( data2.messsage == "RELATION_EXIST" ) {
+                if ( data2.message == "RELATION_EXIST" ) {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 } else if ( data2.message == "INVALID_CRITERIA" ) {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;

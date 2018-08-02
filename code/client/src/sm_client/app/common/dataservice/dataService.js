@@ -902,7 +902,7 @@ class DataService {
         return this.doPut( 'getWOStatus', request );
     }
 
-    getSpecificWOStatus ( workOrder, operationCode, stepOrder, subStepOrder ) {
+    getSpecificWOStatus ( workOrder, operationCode, stepOrder, subStepOrder, serials, partNum, isSerialized ) {
         const userData = this.getUser().getUserData();
         const request = {
             "businessUnit":       userData.businessUnit,
@@ -911,8 +911,9 @@ class DataService {
             "operation":          operationCode,
             "stepOrder":          stepOrder,
             "subStepOrder":       subStepOrder,
-            "serials":            userData.serials,
-            "partNum":            userData.partNum
+            "serials":            serials,
+            "partNum":            partNum,
+            "isSerialized":       isSerialized
         };
         return this.doPut( 'getWOStatus', request );
     }
