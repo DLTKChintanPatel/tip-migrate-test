@@ -1,3 +1,4 @@
+// LINT_TAG 3C5585795B272DDBDF86760221D63D5A1A2DCDC5065DBD295AD9BABFEE5B57D0
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -248,7 +249,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             },
             {
                 "id":                      "revisedBy",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,

@@ -1,4 +1,4 @@
-// LINT_TAG 62FF09FD343FBE4E899BC43399D0EC7341A2F13384EACDD99F6643F8511EC624
+// LINT_TAG 5467F95886F9037DEB532C38508CEA340E660817B21985A17489B18FAE559C35
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -287,7 +287,7 @@ class ncDispositionController extends NonconformanceController {
             },
             {
                 "id":             "loginId",
-                "elementType":    "input",
+                "elementType":    "mixedcaseinput",
                 "displayLabelID": "REVISED_BY",
                 "isVisible":      true,
                 "isReadOnly":     true,
@@ -671,7 +671,7 @@ class ncDispositionController extends NonconformanceController {
         let promise1 = this.preloadAllMemos();
         promise1.then(() => {
             if(!this.validateNclinesRequired()) {
-                deferred.reject("nclines not valid");;
+                deferred.reject("nclines not valid");
             }
             else {
                 deferred.resolve([]);
