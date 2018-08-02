@@ -190,19 +190,26 @@ class sfeOrderStatusService {
     getTraceableConfigurationColumns(lang){
         let columns = [
             {
-                alignment: 'left',
-                dataField: 'ipsn',
-                caption: lang.SERIAL_NUMBER
+                dataField: 'ulSerialNumber',
+                caption: lang.SERIAL_NUMBER,
             },
             {
-                alignment: 'left',
-                dataField: 'completed',
-                caption: lang.COMPLETED
+                dataField: 'isConfigComplete',
+                caption: lang.COMPLETED,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.isConfigComplete == 'T' || data.isConfigComplete == true)? true: false;
+                    return cellvalue;
+                },
             },
             {
-                alignment: 'left',
-                dataField: 'approved',
-                caption: lang.APPROVED
+                dataField: 'deviceApproved',
+                caption: lang.APPROVED,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.deviceApproved == 'T' || data.deviceApproved == true)? true: false;
+                    return cellvalue;
+                },
             }
             //{
             //    alignment: 'left',

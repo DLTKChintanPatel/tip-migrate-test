@@ -202,6 +202,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.specificcriteriadomain.deleteDisable = true
             if(this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V"){
                 this.specificcriteriadomain.createNewDisable = true
+                this.specificcriteriadomain.deleteDisable = true
             }
         }
         else if(this.specificcriteriadomain.modifiedCritRecord){
@@ -469,11 +470,14 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( this.critRecord.measurementType == "A" ) {
-            this.critRecord.preloadQtyType = "1";
-        } else if ( this.critRecord.measurementType == "V" ) {
-            this.critRecord.preloadQtyType = "M";
+        if(!this.dataLoading){
+            if ( this.critRecord.measurementType == "A" ) {
+                this.critRecord.preloadQtyType = "1";
+            } else if ( this.critRecord.measurementType == "V" ) {
+                this.critRecord.preloadQtyType = "M";
+            }
         }
+
     }
 
     requiredToolChanged () {

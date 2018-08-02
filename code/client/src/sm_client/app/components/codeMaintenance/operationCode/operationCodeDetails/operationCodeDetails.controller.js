@@ -547,6 +547,9 @@ class OperationCodeDetailsController extends OperationCodeController {
             angular.element( "#updateOperationCodeModal" ).modal( "hide" );
             angular.element( "#operationCodeNoChangesWarningModal" ).modal( "show" );
         }
+        else{
+            angular.element("#updateOperationCodeModal").modal("hide")
+        }
     }
 
     noChangesWarningModalClickNo () {

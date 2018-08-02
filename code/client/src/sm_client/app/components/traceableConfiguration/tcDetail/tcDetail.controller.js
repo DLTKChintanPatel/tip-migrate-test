@@ -1332,6 +1332,7 @@ class TcDetailController extends TraceableConfigurationController {
                 angular.element( "#warningMessageTcDetail" ).modal( 'show' );
             } else {
                 this.snSetupObj = data.snSetup;
+                this.tcdomain.showTraceCodes = this.snSetupObj.activateTraceItemConfig == "T"
             }
         } );
     }
@@ -1975,6 +1976,46 @@ class TcDetailController extends TraceableConfigurationController {
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }
+
+    // Navigation
+    prevRecord () {
+        $log.info( 'prevRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 && this.tcdomain.currentRecordIndex > 0 ) {
+            this.tcdomain.currentRecordIndex--;
+            this.loadChangedTcRecord()
+        }
+    }
+
+    nextRecord () {
+        $log.info( 'nextRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 && this.tcdomain.currentRecordIndex < this.tcdomain.tcList.length - 1 ) {
+            this.tcdomain.currentRecordIndex++;
+            this.loadChangedTcRecord()
+        }
+    }
+
+    firstRecord () {
+        $log.info( 'firstRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 ) {
+            this.tcdomain.currentRecordIndex = 0;
+            this.loadChangedTcRecord()
+        }
+    }
+
+    lastRecord () {
+        $log.info( 'lastRecord' );
+        if ( this.tcdomain.tcList && this.tcdomain.tcList.length > 1 ) {
+            this.tcdomain.currentRecordIndex = this.tcdomain.tcList.length - 1;
+            this.loadChangedTcRecord();
+        }
+    }
+
+    loadChangedTcRecord(){
+        this.tcdomain.tcSelectedRow = this.tcdomain.tcList[this.tcdomain.currentRecordIndex];
+        this.getTcLowerLevelList();
+    }
+
+
 }
 
 export default TcDetailController;
