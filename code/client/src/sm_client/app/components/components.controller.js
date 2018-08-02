@@ -1,3 +1,4 @@
+// LINT_TAG FEA490288466C2079ECA85A701CCE263BCB5679CDF75A4C3FC2059C834A42D0F
 /**
  * Base controller class
  */
@@ -46,7 +47,7 @@ class ComponentController {
         } );
 
         //sets warning message
-        $scope.$on( 'SET_WARNING_MESS', function(event,data){
+        $scope.$on( 'SET_WARNING_MESS', function ( event, data ) {
             self.warningMessage = data;
         } );
 

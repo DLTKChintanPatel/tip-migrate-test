@@ -1,4 +1,4 @@
-// LINT_TAG BA6A6D63855682BEEC79453C62CD06D228CE91213A774D6149D93EF77039BEE9
+// LINT_TAG D301D736D65A244365ED45EF6F04C16BAB7EE2271C07DC76DE33E1D49FD87C82
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1814,7 +1814,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
-        this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
+        this.isSerialized = ( this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0 ) ? true : false;
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( !this.recordIsViewOnly, this.isSerialized );
     }
 
@@ -1981,7 +1981,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
             this.dataService.sfeDeleteTool( params ).then( result => {
                 this.startOperationIfNotStarted();
-            }); //Delete from database.
+            } ); //Delete from database.
             shopToolsGridData.splice( index, 1 ); //Delete tool from tool storage array.
         }
     }
@@ -3386,7 +3386,7 @@ class ShopFloorExecutionController extends ComponentController {
         if ( this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W' ) {
             this.shopFloorExecutionService.startWorkOrderOperation ( this.getWorkOrderStep() ).then( data => {
                 this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
-            });
+            } );
         }
     }
 }
