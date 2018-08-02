@@ -15,6 +15,7 @@ public class WOStatusRequestDTO extends BaseDTO{
     private List<String> serials;
     private String partNum;
     private Boolean repairOrderView;
+    private boolean isSerialized;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -87,6 +88,16 @@ public class WOStatusRequestDTO extends BaseDTO{
     public void setRepairOrderView(Boolean repairOrderView) {
         this.repairOrderView = repairOrderView;
     }
+
+    public boolean isIsSerialized() {
+        return isSerialized;
+    }
+
+    public void setIsSerialized(boolean isSerialized) {
+        this.isSerialized = isSerialized;
+    }
+    
+    
     
     @Override
     public boolean validate() throws Exception {
