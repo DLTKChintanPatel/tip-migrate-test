@@ -34,6 +34,11 @@ class SpecificCriteriaController extends ComponentController {
         };
 
         this.getIpSetup();
+        this.gridCanEdit = false
+        this.specCritWizList = []
+        this.specCritWizListGridContainer = this.enums.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER
+        this.specCritWizListGridConfig = this.enums.SPEC_CRIT_WIZ_LIST_GRID_CONFIG
+        this.specCritWizListGenericName = this.enums.SPEC_CRIT_WIZ_LIST_GENERIC_NAME
     }
 
     getIpSetup () {
@@ -481,6 +486,453 @@ class SpecificCriteriaController extends ComponentController {
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
     }
+
+    // Copy Wizard 
+    openCopyWizard(){
+        angular.element("#copyWizardModal").modal("show");
+        this.copyWizQuery = {}
+        this.specCritWizList = []
+        this.newHeaderObj = {}
+        this.selectedCritCopyFromList = []
+        this.specCritWizListGridConfig = {}
+    }
+
+    queryCriteria(){
+        let params ={
+            operationCode: this.copyWizQuery.operationCode ? this.copyWizQuery.operationCode.toUpperCase() : "",
+            stepOrderSub: this.copyWizQuery.stepOrderSub,
+            partNumber: this.copyWizQuery.partNumber ? this.copyWizQuery.partNumber.toUpperCase() : "",
+            stepOrder: this.copyWizQuery.stepOrder,
+            processCode: this.copyWizQuery.processCode ? this.copyWizQuery.processCode.toUpperCase(): "",
+            partRevision: this.copyWizQuery.partRevision ? this.copyWizQuery.partRevision.toUpperCase(): "",
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getSpecificCriteriaList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message;
+                angular.element("#specCriteriaParentWarningModal").modal("show")
+            }
+            else{
+                this.specCritWizList = data.data.ipCriteriaList?  data.data.ipCriteriaList : [];
+                this.specCritWizListGridConfig = {}
+                this.specCritWizListGridConfig = this.getSpecCritWizListGridConfig()
+                angular("#critQueryResultTab").trigger('click');
+            }
+        })
+    }
+
+    getSpecCritWizListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.paging = {
+            "enabled": false
+        };
+        gridConfig.scrolling = {
+            "mode": "virtual"
+        };
+        gridConfig.selection = {
+            "mode":  'multiple',
+            "showCheckBoxesMode": 'none'
+        };
+        gridConfig.height = 300;
+        gridConfig.bindingOptions = {
+            'dataSource':            'vm.results',
+            'editing.allowUpdating': false,
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            // self.domain.clear();
+            this.selectedCritCopyFromList = e.currentSelectedRowKeys
+        };
+        gridConfig.onRowClick = ( e ) => {
+
+        };
+        gridConfig.onRowRemoving = ( e ) => {
+            $log.info( 'onRowRemoving', e );
+        };
+        gridConfig.onInitNewRow = ( e ) => {
+            $log.info( 'onInitNewRow', e );
+        };
+        gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaListGridContainer, self.specificCriteriaListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.specificCriteriaListGridContainer, self.specificCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            //Add pivot grid button
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+        };
+        return gridConfig;
+    }
+
+    openCopyCritResult(){
+        if(!this.validateNewHeaderEntry()){
+            this.warningMessage = this.vari[0].AT_LEAST_ONE_SPEC_CRIT_HEADER_VALUE_NEEDS_TO_BE_PROVIDED;
+            angular.element("#specCriteriaParentWarningModal").modal("show")
+        }
+        else{
+            angular.element("#copyCriteriaResult").trigger('click')
+            this.validateNewCritEntries();
+        }
+    }
+
+    validateNewHeaderEntry(){
+        if ( !this.domain.newHeaderObj || ( this.isEmptyOrNull( this.newHeaderObj.partNumber ) && this.isEmptyOrNull( this.newHeaderObj.operationCode )
+            && this.isEmptyOrNull( this.newHeaderObj.partRevision ) &&
+            this.isEmptyOrNull( this.newHeaderObj.processCode ) && this.isEmptyOrNull( this.newHeaderObj.stepOrder ) &&
+            this.isEmptyOrNull( this.newHeaderObj.stepOrderSub ) ) ) {
+            return false;
+        }
+        return true;
+    }
+
+    validateNewCritEntries(){
+        this.mergeNewHeaderWithSelectedCritRows();
+        let params={
+            ipCritList: this.selectedCritCopyFromList,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.validateIpSpecCritList(params).then(data =>{
+            if(data.data.message && data.data.message != "IP_CRIT_EXIST"){
+                this.warningMessage = data.data.message
+                angular.element("#specCriteriaParentWarningModal").modal("show")
+            }
+            else if(data.data.message == "IP_CRIT_EXIST"){
+                this.showError = true;
+            }
+            //load crit grid
+        })
+
+        
+    }
+
+    mergeNewHeaderWithSelectedCritRows(){
+        if(this.selectedCritCopyFromList){
+            for(let i = 0;i<this.selectedCritCopyFromList.length;i++){
+                this.selectedCritCopyFromList[i].partNumber = this.newHeaderObj.partNumber ? this.newHeaderObj.partNumber :this.selectedCritCopyFromList[i].partNumber;
+                this.selectedCritCopyFromList[i].operationCode = this.newHeaderObj.operationCode ? this.newHeaderObj.operationCode: this.selectedCritCopyFromList[i].operationCode;
+                this.selectedCritCopyFromList[i].partRevision = this.newHeaderObj.partRevision? this.newHeaderObj.partRevision: this.selectedCritCopyFromList[i].partRevision
+                this.selectedCritCopyFromList[i].stepOrder = this.newHeaderObj.stepOrder? this.newHeaderObj.stepOrder: this.selectedCritCopyFromList[i].stepOrder
+                this.selectedCritCopyFromList[i].stepOrderSub = this.newHeaderObj.stepOrderSub? this.newHeaderObj.stepOrderSub: this.selectedCritCopyFromList[i].stepOrderSub
+                this.selectedCritCopyFromList[i].processCode = this.newHeaderObj.processCode? this.newHeaderObj.processCode: this.selectedCritCopyFromList[i].processCode 
+            }
+        }
+    }
+
+    getListGridColumns(lang){
+        let columns = [
+           {
+               alignment: 'center',
+               dataField: 'operationCode',
+               caption: lang.OPERATION_CODE
+           },
+           {
+               alignment: 'center',
+               dataField: 'skillLevel',
+               caption: lang.SKILL_LEVEL
+           },
+           {
+               alignment: 'center',
+               dataField: 'referenceLocation',
+               caption: lang.REFERENCE_LOCATION
+           },
+           {
+               alignment: 'center',
+               dataField: 'completedBy',
+               caption: lang.COMPLETED_BY
+           },
+           {
+               alignment: 'center',
+               dataField: 'dateApproved',
+               dataType: "date",
+               caption: lang.DATE_APPROVED
+           },
+           {
+               alignment: 'center',
+               dataField: 'critRev',
+               caption: lang.CRITERIA_REVISION
+           },
+           {
+               alignment: 'center',
+               dataField: 'dateCompleted',
+               dataType: "date",
+               caption: lang.DATE_COMPLETED
+           },
+           {            
+               alignment: 'center',
+               dataField: 'stepOrder',
+               caption: lang.STEP_ORDER
+           },
+           {
+               alignment: 'center',
+               dataField: 'approvedBy',
+               caption: lang.APPROVED_BY
+           },
+           {
+               alignment: 'center',
+               dataField: 'defectLocation',
+               caption: lang.DEFECT_LOCATION
+           },
+           {
+               alignment: 'center',
+               dataField: 'processCode',
+               caption: lang.PROCESS_CODE
+           },
+           {
+               alignment: 'center',
+               dataField: 'customer',
+               caption: lang.CUSTOMER
+           },
+           {
+               alignment: 'center',
+               dataField: 'partRevision',
+               caption: lang.PART_REVISION
+           },
+           {
+               alignment: 'center',
+               dataField: 'stepOrderSub',
+               caption: lang.SUB_STEP_ORDER,
+               visible: false,
+           },
+           {
+               alignment: 'center',
+               dataField: 'partNumber',
+               caption: lang.PART_NUMBER,
+               visible: false,
+           },
+           {
+               alignment: 'center',
+               dataField: 'critCode',
+               caption: lang.CRITERIA_CODE,
+               visible: false,
+           },
+           {
+               alignment: 'center',
+               dataField: 'critDesc',
+               caption: lang.CRITERIA_DESC,
+               visible: false,
+           },
+           {
+               alignment: 'center',
+               dataField: 'aql',
+               caption: lang.AQL,
+               visible: false,
+           },
+           {
+               alignment: 'center',
+               dataField: 'measurementReq',
+               caption: lang.MEASUREMENT_REQURED,
+               visible: false,
+           },
+           {
+               alignment: 'center',
+               dataField: 'critDate',
+               caption: lang.DATE_REVISED,
+               visible: false,
+           },
+           {            
+               alignment: 'center',
+               dataField: 'whoModified',
+               caption: lang.REVISED_BY
+           },
+           {            
+               alignment: 'center',
+               dataField: 'minimumDecimalPrecision',
+               caption: lang.MINIMUM_DECIMAL_PRECISION
+           },
+           {            
+               alignment: 'center',
+               dataField: 'specMin',
+               caption: lang.MINIMUM
+           },
+           {            
+               alignment: 'center',
+               dataField: 'specMax',
+               caption: lang.MAXIMUM
+           },
+           {            
+               alignment: 'center',
+               dataField: 'target',
+               caption: lang.TARGET
+           },
+           {            
+               alignment: 'center',
+               dataField: 'negativeTolerance',
+               caption: lang.NEGATIVE_TOLERANCE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'positiveTolerance',
+               caption: lang.POSITIVE_TOLERANCE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'bileteralTolerance',
+               caption: lang.BILETERAL_TOLERANCE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'firstarticle',
+               caption: lang.FIRST_ARTICLE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'lotByLot',
+               caption: lang.STANDARD_LOT
+           },
+           {            
+               alignment: 'center',
+               dataField: 'rework',
+               caption: lang.REWORK
+           },
+           {            
+               alignment: 'center',
+               dataField: 'engineering',
+               caption: lang.ENGINEERING
+           },
+           {            
+               alignment: 'center',
+               dataField: 'classification',
+               caption: lang.CLASSIFICATION_CODE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'inspectionLevel',
+               caption: lang.INSPECTION_LEVEL
+           },
+           {            
+               alignment: 'center',
+               dataField: 'displayOrder',
+               caption: lang.DISPLAY_ORDER
+           },
+           {            
+                alignment: 'center',
+                dataField: 'critSn',
+                caption: lang.SEQUENCE_NUMBER
+            },
+           {            
+               alignment: 'center',
+               dataField: 'spcCritSn',
+               caption: lang.SPC_CRITERIA_SN
+           },
+           {            
+               alignment: 'center',
+               dataField: 'periodType',
+               caption: lang.SCHEDULE_TYPE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'frequencyType',
+               caption: lang.FREQUENCY_TYPE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'frequency',
+               caption: lang.FREQUENCY
+           },
+           {            
+               alignment: 'center',
+               dataField: 'quantityType',
+               caption: lang.PEICES_AND_LOTS
+           },
+           {            
+               alignment: 'center',
+               dataField: 'quantity',
+               caption: lang.QUANTITY
+           },
+           {            
+               alignment: 'center',
+               dataField: 'dateExpires',
+               dataType: "date",
+               caption: lang.DATE_EXPIRES
+           },
+           {            
+               alignment: 'center',
+               dataField: 'accountability',
+               caption: lang.ACCOUNTABILITY_TYPE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'critStatus',
+               caption: lang.CRITERIA_STATUS
+           },
+           {            
+               alignment: 'center',
+               dataField: 'numberRowsPerPiece',
+               caption: lang.NUMBER_OF_ROWS_PER_PIECE
+           },
+           {            
+               alignment: 'center',
+               dataField: 'gdtPrimary',
+               caption: lang.GDT
+           },
+           {            
+               alignment: 'center',
+               dataField: 'gdtDescription',
+               caption: lang.GDT_DESC
+           },
+           {            
+               alignment: 'center',
+               dataField: 'toolNumbersRequired',
+               caption: lang.REQUIRE_TOOL_NUMBER_ENTRY
+           },
+           {            
+               alignment: 'center',
+               dataField: 'minimumNumberToolsRequired',
+               caption: lang.MINIMUM_NUM_OF_TOOL_REQUIRED
+           },
+           {            
+               alignment: 'center',
+               dataField: 'componentPartNumber',
+               caption: lang.COMPONENT_PART_NUMBER
+           },
+           {            
+               alignment: 'center',
+               dataField: 'requireRevision',
+               caption: lang.REVISION_REQUIRED
+           },
+           {            
+                alignment: 'center',
+                dataField: 'isReviewTextRevised',
+                caption: lang.REVISION_APPR_COMMENT_REVISED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'forceCompReplacementCount',
+                caption: lang.FORCE_COMPONENT_REPLACEMENT_VALUE
+            },
+            {            
+                alignment: 'center',
+                dataField: 'prvntIfPriorCritIncmp',
+                caption: lang.PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP
+            },
+            {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'requireRevision',
+            //     caption: lang.CUSTOMER_NC_NUMBER
+            // },
+            // {            
+            //     alignment: 'center',
+            //     dataField: 'requireRevision',
+            //     caption: lang.CUSTOMER_NC_NUMBER
+            // },
+       ];
+       return columns;
+   }
 }
 
 export default SpecificCriteriaController;
