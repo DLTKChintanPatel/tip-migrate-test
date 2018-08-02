@@ -2778,3 +2778,4 @@ PLEASE_ENTER_VALID_OPERATION = Please enter a valid Operation Code.
 PROCESS_LIST = Process List
 PROCESS_TO_COMMON_RELATION = Process To Common Relation
 COPY_WIZARD = Copy Wizard
+VALUE = Value
