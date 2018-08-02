@@ -128,8 +128,8 @@
                     <span>{{vm.traceabilityTitle}}</span>
                 </div>
                 <div class="row">
-                    <div class="col-sm-8" ng-if="!vm.isSerialized();"></div>
-                    <div class="col-sm-8" ng-if="vm.isSerialized();">
+                    <div class="col-sm-8" ng-if="!vm.isSerialized()"></div>
+                    <div class="col-sm-8" ng-if="vm.isSerialized()">
                         <div class="col-sm-3">
                             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.defaultTraceable()">{{vm.vari[0].DEFAULT_ALL}}</button>
                         </div>
@@ -164,10 +164,10 @@
                         <div class="pull-right">
                             <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveTraceable()">{{vm.vari[0].OK}}</button>
                             <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTraceRow()" ng-if="!vm.isSerialized();">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-click="vm.addTraceRow()" ng-if="!vm.isSerialized()">
                                 <i class="glyphicon glyphicon-plus noMargin"></i>
                             </button>
-                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.removeTraceRow()">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-click="vm.removeTraceRow()" ng-if="!vm.isSerialized()">
                                 <i class="glyphicon glyphicon-minus noMargin"></i>
                             </button>
                         </div>
