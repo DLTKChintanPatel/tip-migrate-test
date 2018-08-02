@@ -1,4 +1,4 @@
-// LINT_TAG 5182E3EA202D248340D5D55634C57C3C1F1366E107D0C965CB5AF60A6FD1A151
+// LINT_TAG 5236F36BAC769BC2D2809926CACAB341B3E6D25B47582B1F33C7028D8A0732A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -567,7 +567,7 @@ class IpInspectController extends ComponentController {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     this.isSerialized ? true : false,
+                "isReadOnly":     this.isSerialized(),
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
