@@ -59,7 +59,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.sfeViewOnly = ( this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
         this.sfeIPAccess = this.userCanViewPage( this.userData.menuAccessMap.IPfrmIpInspect4 );
-        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 ) && this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
+        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 );
         this.sfeTestAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
         this.snTcAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnConfiguration20 );
 
@@ -735,24 +735,28 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SFE PwAdmin Data
     getPwadmin () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getSFEPwAdmin( params )
-            .then( data => {
-                $log.info( 'get sfepwadmin: ', data.data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#warningModalParent" ).modal( "show" );
-                } else {
-                    this.domain.setSfePwadmin( data.data.sfePwAdmin );
-                    this.sfePwadmin = data.data.sfePwAdmin;
-                    if ( this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T" ) {
-                        this.completionsVisible = true;
+        if(!this.sfePwadmin){
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSFEPwAdmin( params )
+                .then( data => {
+                    $log.info( 'get sfepwadmin: ', data.data );
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        angular.element( "#warningModalParent" ).modal( "show" );
+                    } else {
+                        this.domain.setSfePwadmin( data.data.sfePwAdmin );
+                        this.sfePwadmin = data.data.sfePwAdmin;
+                        this.sfeNCAccess = this.sfePwAdmin.allowViewNonconformTab === 'T';
+                        if ( this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T" ) {
+                            this.completionsVisible = true;
+                        }
                     }
-                }
-            } );
+                } );
+        }
+        
     }
 
     refreshCurrentData () {
