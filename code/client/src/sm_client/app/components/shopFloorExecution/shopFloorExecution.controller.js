@@ -2424,6 +2424,9 @@ class ShopFloorExecutionController extends ComponentController {
 
             } else {
                 this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
+                if ( this.clockOnActive && data.data.isStepComplete == true ) {
+                    this.clockOff();
+                }
             }
         } );
     }
