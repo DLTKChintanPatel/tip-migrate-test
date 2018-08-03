@@ -105,6 +105,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
+            
             if ( e.data.businessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
@@ -142,7 +143,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 return;
             }
             if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                // e.component.columnOption( "statusCode", "cssClass", 'readonly' );
+                e.component.columnOption("criteriaCode", "allowEditing", false);
             }
         };
         gridConfig.onRowInserting = ( e ) => {

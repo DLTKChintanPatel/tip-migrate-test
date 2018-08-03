@@ -156,6 +156,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             }
             if ( e.column.dataField === 'critCode' && !e.row.inserted ) {
                 // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                // e.component.columnOption("criteriaCode", "allowEditing", false);
             }
 
             // }

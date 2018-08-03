@@ -135,7 +135,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 return;
             }
             if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                e.component.columnOption("criteriaCode", "allowEditing", false);
             }
         };
         gridConfig.onRowInserting = ( e ) => {

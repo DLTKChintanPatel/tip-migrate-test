@@ -132,12 +132,13 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 return;
             }
             if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
+                e.component.columnOption("criteriaCode", "allowEditing", false);
             }
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
-            e.data.criteriaCode = e.data.criteriaCode.toUpperCase();
+            e.data.criteriaCode = e.data.criteriaCode ? e.data.criteriaCode.toUpperCase() : null;
 
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
