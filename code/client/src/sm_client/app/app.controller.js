@@ -1756,7 +1756,7 @@ updateSelectedFavoriteMenu () {
                 break;
             }
             case 'RI': {
-                this.megaMenuItem = this.getReceivingInspection( this.vari[0], this.userData, this.enums );
+                this.megaMenuItem = this.getReceivingInspection( this.vari[0] );
                 break;
             }
             case 'SN': {
@@ -1980,7 +1980,7 @@ updateSelectedFavoriteMenu () {
         return megaMenu;
     }
 
-    getReceivingInspection ( lang, userData, enums ) {
+    getReceivingInspection ( lang ) {
         let megaMenu = {
             "megaMenu": {
                 "heading":  "Receiving Inspection",
@@ -1990,9 +1990,8 @@ updateSelectedFavoriteMenu () {
                         "ul":       [
                             {
                                 "li": [
-                                    {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                    {                                        
+                                        "isVisible": this.userCanViewPage( 'RIfrmRIInspect2' ), 
                                         "name":        "Receiving / Source Inspection",
                                         "url":         "app.sourceinspection.sourcelist"
                                     }
