@@ -1723,8 +1723,7 @@ updateSelectedFavoriteMenu () {
                 break;
             }
             case 'SM': {
-                this.megaMenuItem = this.getSupplierManagement( this.vari[0], this.userData, this.enums );
-                $log.info( "getSupplierManagement: ", this.megaMenuItem );
+                this.megaMenuItem = this.getSupplierManagement( this.vari[0]);
                 break;
             }
             case 'AC': {
@@ -2185,7 +2184,7 @@ updateSelectedFavoriteMenu () {
         return megaMenu;
     }
 
-    getSupplierManagement ( lang, userData, enums ) {
+    getSupplierManagement ( lang ) {
         let megaMenu = {
             "megaMenu": {
                 "heading":  "Supplier Management",
@@ -2196,67 +2195,32 @@ updateSelectedFavoriteMenu () {
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSRBidCalc3 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SRfrmSRBidCalc3' ),
                                         "name":        lang.BID_CALCULATOR,
                                         "url":         "app.suppliermanagement.bidcalculator"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SRfrmSRMonthlyLetter35' ),
                                         "name": lang.LETTER_DISTRIBUTION,
                                         "url":  "app.suppliermanagement.letterdistribution"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( ( !this.userData.menuAccessMap.PSfrmCalcRating3 && this.userData.restrictSupplier ) || ( !this.userData.menuAccessMap.SRfrmCalcRating3 ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function ( userData_, enums_ ) {
-                                            return ( this.userData_.moduleId != this.enums_.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SRfrmCalcRating3' ),
                                         "name": lang.PROCESS_MONTHLY_RESULTS,
                                         "url":  "app.processmonthlyresults.receivingdelivery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSupplier3 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SRfrmSupplier3' ),
                                         "name": lang.SM,
                                         "url":  "app.suppliermaster.supplierquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SRfrmSrSupplierRecovery3' ),
                                         "name": lang.SM_SUPPLIER_RECOVERY,
                                         "url":  "app.suppliermanagement.supplierrecovery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmViewMonthly3 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SRfrmViewMonthly3' ),
                                         "name": lang.VIEW_MONTHLY_RESULTS,
                                         "url":  "app.suppliermanagement.viewmonthlyresults.suppliergridview"
                                     }
@@ -2274,46 +2238,27 @@ updateSelectedFavoriteMenu () {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrPCodeStatus467 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible":   this.userCanViewPage( 'SRfrmSrPCodeStatus467' ),
                                         "name":        lang.CAPABILITY_CODE,
                                         "url":         "app.codemaintenance.capabilitycode"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible":   true,
                                         "name":        lang.QUALITATIVE_INDICATOR,
                                         "url":         "app.codemaintenance.qualitativeindicator"
                                     },
                                     {
-                                        "isHide": function () {
-                                            return true;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SM_SUPPLIER_TYPE,
+                                        "isVisible":   true,
+                                        "name":        lang.SUPPLIER_TYPE,
                                         "url":         "app.codemaintenance.suppliertype"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrStatus467 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible":   this.userCanViewPage( 'SRfrmSrStatus467' ),
                                         "name":        lang.SM_SUPPLIER_STATUS,
                                         "url":         "app.codemaintenance.supplierstatus"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmGApprClass467 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible":   this.userCanViewPage( 'SRfrmGApprClass467' ),
                                         "name":        lang.SURVEY_APPROVAL_CLASS,
                                         "url":         "app.codemaintenance.surveyapproval"
                                     }
@@ -2331,18 +2276,12 @@ updateSelectedFavoriteMenu () {
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrSetup468 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible":   this.userCanViewPage( 'SRfrmSrSetup468' ),
                                         "name":        lang.SUPPLIER_CATEGORY,
                                         "url":         "app.suppliercategory"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible":   true,
                                         "name":        lang.SUPPLIER_LETTER_TYPE,
                                         "url":         "app.suppliermanagement.suppliercommadmin.letterlist"
                                     }
@@ -2354,8 +2293,6 @@ updateSelectedFavoriteMenu () {
                 ]
             }
         };
-
-        $log.info( "megaMenu: ", megaMenu );
         return megaMenu;
     }
 
