@@ -1751,8 +1751,8 @@ updateSelectedFavoriteMenu () {
                 this.megaMenuItem = this.getDocumentManagement( this.vari[0] );
                 break;
             }
-            case 'IPI': {
-                this.megaMenuItem = this.getIn_ProcessInspection( this.vari[0] );
+            case 'IP': {
+                this.megaMenuItem = this.getInProcessInspection( this.vari[0] );
                 break;
             }
             case 'RI': {
@@ -2014,7 +2014,7 @@ updateSelectedFavoriteMenu () {
         return megaMenu;
     }
 
-    getIn_ProcessInspection ( lang ) {
+    getInProcessInspection ( lang ) {
         let megaMenu = {
             "megaMenu": {
                 "heading":  "In-Process Inspection",
@@ -2036,65 +2036,37 @@ updateSelectedFavoriteMenu () {
 
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'IPfrmIpCommodityToCriteria121' ),
                                         "name":        "Commodity to Common Relation",
                                         "url":         "app.ipcommoditytocommonrelation.commoditytocommonquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'IPfrmIpCommCrit121' ) || this.vari[0].ENVIRONMENT === 'PROD' );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'IPfrmIpCommCrit121' ),
                                         "name":        lang.COMMON_CRITERIA,
                                         "url":         "app.ipcommoncriteria.ipcommoncriteriaquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpFirstReceipt121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.vari[0].ENVIRONMENT != 'PROD' );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'IPfrmIpFirstReceipt121' ),
                                         "name": lang.FAI_INSPECT,
                                         "url":  "app.fai.faiquery"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'IPfrmIpOperationToCrit121' ),
                                         "name": lang.OPERATION_COMMON_RELATION,
                                         "url":  "app.operationtocommonrelation.operationtocommonquery"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'IPfrmIpPgrpToCrit121' ),
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url":  "app.partgrouptocommonrelation.partgrouptocommonquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmProcToCrit389 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'IPfrmIpProcessToCrit121' ),
                                         "name":        "Process to Common Relation",
                                         "url":         "app.auditadministration.amprocessquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCriteria121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'IPfrmIpCriteria121' ),
                                         "name":        lang.SPECIFIC_CRITERIA,
                                         "url":         "app.specificcriteria.specificcriteriaquery"
                                     }
