@@ -2094,8 +2094,7 @@ updateSelectedFavoriteMenu () {
                             {
                                 "li": [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible": true,
                                         "name":        "Document Management",
                                         "url":         "#"
                                     }
@@ -2113,8 +2112,7 @@ updateSelectedFavoriteMenu () {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible": true,
                                         "name":        "Task Code",
                                         "url":         "#"
                                     }
@@ -2124,8 +2122,7 @@ updateSelectedFavoriteMenu () {
                                 "name": "General",
                                 "li":   [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible": true,
                                         "name":        "Task Plan Template",
                                         "url":         "#"
                                     }
