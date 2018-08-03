@@ -1764,7 +1764,7 @@ updateSelectedFavoriteMenu () {
                 break;
             }
             case 'SFE': {
-                this.megaMenuItem = this.getShopFloorExecution( this.vari[0], this.userData, this.enums );
+                this.megaMenuItem = this.getShopFloorExecution( this.vari[0] );
                 break;
             }
             case 'Favorites': {
@@ -1792,7 +1792,8 @@ updateSelectedFavoriteMenu () {
                 }
     }
 
-    getShopFloorExecution ( lang, userData, enums ) {
+   
+    getShopFloorExecution ( lang) {
         let megaMenu = {
             "megaMenu": {
                 "heading":  "Shop Floor Execution",
@@ -1803,35 +1804,17 @@ updateSelectedFavoriteMenu () {
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SFEfrmGSerialAssignments822' ), 
                                         "name": lang.SERIALNUM_ASSIGNMENT,
                                         "url":  "serialassign"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'SFEfrmSfeProcess822' ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId == this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SFEfrmSfeProcess822' ), 
                                         "name": lang.SHOP_FLOOR,
                                         "url":  "app.shopfloorexecution.sfelist"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'SFEfrmSfeWorkInstructions822' ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SFEfrmSfeWorkInstructions822' ), 
                                         "name": lang.WORK_INSTRUCTION,
                                         "url":  "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery"
                                     }
@@ -1849,13 +1832,7 @@ updateSelectedFavoriteMenu () {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SFEfrmSnSpecInstruct828' ), 
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
                                         "url":  "app.codemaintenance.specificinstruction.specificinstructionquery"
                                     }
@@ -1865,65 +1842,37 @@ updateSelectedFavoriteMenu () {
                                 "name": "General",
                                 "li":   [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SFEfrmIpCommodityToCriteria827' ),
                                         "name":        "Commodity to Common Relation",
                                         "url":         "app.auditadministration.amcommodityquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'IPfrmIpCommCrit121' ) || this.vari[0].ENVIRONMENT === 'PROD' );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SFEfrmIpCommCrit827' ),
                                         "name":        lang.COMMON_CRITERIA,
                                         "url":         "app.ipcommoncriteria.ipcommoncriteriaquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpFirstReceipt121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.vari[0].ENVIRONMENT != 'PROD' );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SFEfrmIpFirstReceipt827' ),
                                         "name": lang.FAI_INSPECT,
                                         "url":  "app.fai.faiquery"
                                     },
-                                    {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N' ) );
-                                        },
+                                    {                                        
+                                        "isVisible": this.userCanViewPage( 'SFEfrmIpOperationToCrit827' ),
                                         "name": lang.OPERATION_COMMON_RELATION,
                                         "url":  "app.operationtocommonrelation.operationtocommonquery"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SFEfrmIpPgrpToCrit827' ),
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
                                         "url":  "app.partgrouptocommonrelation.partgrouptocommonquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmProcToCrit389 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SFEfrmIpProcessToCrit827' ),
                                         "name":        "Process to Common Relation",
                                         "url":         "app.auditadministration.amprocessquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCriteria121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SFEfrmIpCriteria827' ),
                                         "name":        lang.SPECIFIC_CRITERIA,
                                         "url":         "app.specificcriteria.specificcriteriaquery"
                                     }
@@ -1937,23 +1886,17 @@ updateSelectedFavoriteMenu () {
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SFEfrmGOperation828 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SFEfrmGOperation828' ),
                                         "name":        lang.OPERATION_CODE,
                                         "url":         "app.operationcode.operationcodequery"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SFEfrmGRouting827' ),
                                         "name":        "Routing",
                                         "url":         "#"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SFEfrmGWorkOrders822' ),
                                         "name":        "Work Order",
                                         "url":         "#"
                                     }
@@ -1967,6 +1910,7 @@ updateSelectedFavoriteMenu () {
         };
         return megaMenu;
     }
+
 
     getConfigurationManagement ( lang ) {
         let megaMenu = {

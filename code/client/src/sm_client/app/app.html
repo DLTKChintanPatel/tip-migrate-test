@@ -636,7 +636,7 @@
                             
                             <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
                                 <label ng-if="ul.name">{{ul.name}}</label>
-                                <li ng-repeat="li in ul.li" ng-if="li.ifCondation">
+                                <li ng-repeat="li in ul.li" ng-if="li.isVisible">
                                     <a ui-sref="{{li.url}}" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                 </li>
                             </ul>
