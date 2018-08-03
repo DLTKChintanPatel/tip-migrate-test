@@ -1759,7 +1759,7 @@ updateSelectedFavoriteMenu () {
                 this.megaMenuItem = this.getReceivingInspection( this.vari[0], this.userData, this.enums );
                 break;
             }
-            case 'CM': {
+            case 'SN': {
                 this.megaMenuItem = this.getConfigurationManagement( this.vari[0] );
                 break;
             }
@@ -1912,7 +1912,8 @@ updateSelectedFavoriteMenu () {
     }
 
 
-    getConfigurationManagement ( lang ) {
+        getConfigurationManagement ( lang ) {
+        
         let megaMenu = {
             "megaMenu": {
                 "heading":  "Configuration Management",
@@ -1923,11 +1924,7 @@ updateSelectedFavoriteMenu () {
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = !this.userCanViewPage( 'SFEfrmGSerialAssignments822' );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SNfrmGSerialAssignments5' ),
                                         "name":        lang.SERIALNUM_ASSIGNMENT,
                                         "url":         "serialassign"
                                     }
@@ -1945,13 +1942,7 @@ updateSelectedFavoriteMenu () {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li":   [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || ( this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage( 'SNfrmSnSpecInstruct218' ),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
                                         "url":  "app.codemaintenance.specificinstruction.specificinstructionquery"
                                     }
@@ -1968,18 +1959,12 @@ updateSelectedFavoriteMenu () {
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrSetup468 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
+                                        "isVisible": this.userCanViewPage( 'SNfrmSnSetup482' ),
                                         "name":        lang.SUPPLIER_CATEGORY,
                                         "url":         "app.suppliercategory"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
+                                        "isVisible": true,
                                         "name":        lang.SUPPLIER_LETTER_TYPE,
                                         "url":         "app.suppliermanagement.suppliercommadmin.letterlist"
                                     }
@@ -1991,8 +1976,10 @@ updateSelectedFavoriteMenu () {
                 ]
             }
         };
+
         return megaMenu;
     }
+
     getReceivingInspection ( lang, userData, enums ) {
         let megaMenu = {
             "megaMenu": {
