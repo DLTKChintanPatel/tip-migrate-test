@@ -11,6 +11,7 @@ class TcListController extends TraceableConfigurationController {
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.domain.clear();
+        // this.tcdomain = traceableconfigurationdomain;
         this.tcListService = tcListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.tcListGridContainer = this.enums.TC_LIST_GRID_CONTAINER;
@@ -81,6 +82,7 @@ class TcListController extends TraceableConfigurationController {
                 this.domain.partNumberList = [];
                 this.domain.partList = [];
                 self.domain.tcSelectedRow = e.key;
+                this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
                 this.domain.partNumberList.push( e.key.ulPartNumber );
                 this.domain.partList.push({ partNo: e.key.ulPartNumber, ulsn: e.key.ulsn });
                 self.$state.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
@@ -107,6 +109,7 @@ class TcListController extends TraceableConfigurationController {
                         angular.element( '#warningMessageTcList' ).modal( 'show' );
                     } else {
                         this.traceableConfigList = data.tcList;
+                        this.domain.tcList = this.traceableConfigList
                     }
                 } );
         } else {

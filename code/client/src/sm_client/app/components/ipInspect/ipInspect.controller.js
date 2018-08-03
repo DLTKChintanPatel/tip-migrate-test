@@ -1,4 +1,4 @@
-// LINT_TAG BC43B9A8300FD9A7CE558DFA0BCCAA59F9DC47E9EFE6BE18D2EABEAF19E81A1B
+// LINT_TAG 382CAB88808857D1A8D43DA971A9BD00ED48E63E43EBD4E1299A47150D1DD22
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1610,6 +1610,9 @@ class IpInspectController extends ComponentController {
                     delete this.ipTraceGridData[i].heatCode;
                 }
             }
+            this.dateCode = null;
+            this.lotCode = null;
+            this.heatCode = null;
             $log.info( "defaultTraceable: ", this.ipTraceGridData );
             let dataGrid = getGridInstance( this.ipTraceGridContainer );
             dataGrid.refresh();

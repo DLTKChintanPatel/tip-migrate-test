@@ -1,4 +1,4 @@
-// LINT_TAG 77B40FA2335BC10961CFC797975F5F7B3634DD18D384BA4B79ADC085F3FCE1B5
+// LINT_TAG BAAD2814068C18199F77066F30693ACA77428F5F1FBB41B37349A6DED064626F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -423,7 +423,7 @@ class ncDiscrepancyController extends NonconformanceController {
             },
             {
                 "id":                      "loginid",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
@@ -1531,6 +1531,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.ncData.nclines.push( this.ncLineItem );
         this.scope.letterHighest = this.ncLineItem.ncLetter;
+        this.getAllocatedBasedOnLetter();
         this.updateViews();
         this.creatingNc = false;
     }
@@ -2167,7 +2168,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     updateQuantityBasedOnGrid () {
-        if ( this.serialAssignGridData && this.ncData.serialized ) {
+        if ( this.serialAssignGridData && this.ncData.seralized ) {
             let quantity = 0;
             for ( let i = 0; i < this.serialAssignGridData.length ; i++ ) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;

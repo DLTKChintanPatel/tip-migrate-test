@@ -1,3 +1,4 @@
+// LINT_TAG C8E4F4A02B947A225E4389BD35FDDE4C01542EC757A3D51355E81A844ED28747
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -621,7 +622,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 9,
-                elementType: "searchableinput",
+                elementType: "mixedcasesearchableinput",
                 displayLabelID: "ASSIGNED_TO",
                 isVisible: true,
                 isReadOnly: false,
@@ -723,7 +724,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 18,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "REVISED_BY",
                 isVisible: true,
                 isReadOnly: true,

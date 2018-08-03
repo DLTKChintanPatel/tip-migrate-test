@@ -538,6 +538,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.isNcViewOnly = false;
                         this.domain.setSelectedListRow( row );
                     }
+                    this.disableNcQtyFldIfSerialized();
 
                     if ( this.isNcUpdating ) {
                         this.updateViews();
@@ -1110,6 +1111,7 @@ class NcIdentificationController extends NonconformanceController {
         // Tool related fields use the same Validate rule
         this.setElementState( "ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F" );
         this.setElementState( "gtCommRefNum", "T", this.ncType.gageValidate, "F" );
+        this.disableNcQtyFldIfSerialized();
     }
 
     assignViewDataSources ( criticalView, quantityView, standardView, partView, adminDrawerView ) {
@@ -1912,6 +1914,7 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.isWorkflowEnabled = ( this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T" ) ? true : false;
         this.isWorkflowReadOnly = !( this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess );
+        
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -3689,6 +3692,12 @@ class NcIdentificationController extends NonconformanceController {
                 } );
             }
         } );
+    }
+
+    disableNcQtyFldIfSerialized(){
+        if(this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T"){
+            this.lookUpUIElementById["ncQtyNc"].isReadOnly =  true
+        }
     }
 }
 

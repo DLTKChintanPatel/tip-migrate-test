@@ -574,6 +574,7 @@ class SFEQueryPopupController extends ComponentController {
             dataSource: this.colsrc,
             dropdownselection: "columns",
             bindValue: "column" + this.bindCounter,
+            displayLabelID: "COLUMN_ELEMENT",
             width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
             ngChangeEventName: "onColumnChange"
         };
@@ -590,6 +591,7 @@ class SFEQueryPopupController extends ComponentController {
             dataSource: this.opsrc,
             dropdownselection: "",
             bindValue: "operation" + this.bindCounter,
+            displayLabelID: "OP_ELEMENT",
             width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
             ngChangeEventName: "onOperationChange"
         };
@@ -606,7 +608,7 @@ class SFEQueryPopupController extends ComponentController {
             dataSourceName: "valsrc",
             dataSource: this.valsrc,
             bindValue: "criteria" + this.bindCounter,
-            displayLabelID: "BLANK",
+            displayLabelID: "VALUE",
             width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
             ngClickEventName: "deleteCondition"
         };
