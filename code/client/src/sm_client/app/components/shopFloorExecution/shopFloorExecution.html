@@ -883,7 +883,7 @@
                             </div>
                         </div>
                     </div>
-                    <div ng-hide="vm.witnessAuthenticated">
+                    <div ng-if="vm.hasWitnessIframe" ng-hide="vm.witnessAuthenticated">
                         <iframe><p>remove this line for the real iframe</p>
                             <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                             <p>Your browser does not support iframes.</p>
