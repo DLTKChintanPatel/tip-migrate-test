@@ -328,7 +328,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     var processToCrit = {
                         "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                         "criteriaCode": data[i].critCode,
-                        "businessUnit": data[i].businessUnit,
+                        "businessUnit": this.userData.businessUnit,
                         "loginId":      this.userData.loginId
                     };
                     params.processToCritList.push( processToCrit );

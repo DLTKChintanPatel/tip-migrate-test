@@ -296,7 +296,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 var opToCrit = {
                     "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                     "criteriaCode":  data[i].critCode,
-                    "businessUnit":  data[i].businessUnit,
+                    "businessUnit":  this.userData.businessUnit,
                     "loginId":       this.userData.loginId
                 };
                 params.opToCritList.push( opToCrit );

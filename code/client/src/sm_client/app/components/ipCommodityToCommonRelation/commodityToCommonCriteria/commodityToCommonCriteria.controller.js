@@ -358,7 +358,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 var opToCrit = {
                     "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
                     "critCode":     data[i].critCode,
-                    "businessUnit": data[i].businessUnit,
+                    "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };
                 params.ipCommToCritList.push( opToCrit );

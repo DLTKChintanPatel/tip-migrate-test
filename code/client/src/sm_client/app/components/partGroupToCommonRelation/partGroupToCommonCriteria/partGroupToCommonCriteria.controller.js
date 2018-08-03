@@ -311,7 +311,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 var opToCrit = {
                     "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
                     "criteriaCode": data[i].critCode,
-                    "businessUnit": data[i].businessUnit,
+                    "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };
                 params.pgToCritList.push( opToCrit );
