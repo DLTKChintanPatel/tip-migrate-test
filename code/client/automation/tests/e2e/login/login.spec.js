@@ -1,11 +1,7 @@
-
-;
-
-
 describe('Login Page', function() {
 	beforeEach(function() {
 		browser.waitForAngularEnabled(false);
-		loginPage.goTo();
+		go.to(loginPage);
 	});
 
 	it('has a title', function() {

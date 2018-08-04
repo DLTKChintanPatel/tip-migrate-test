@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var ReportSetup = function () {
     var self = this;
-    self.name = "ReportSetup";
-    self.url = supplierMaster.reportSetupUrl;
-    self.scope = supplierMaster.scope.$('smreportsetup');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".ReportSetup";
+    self.link = self.parent.reportSetupTab;
+    self.url = self.parent.reportSetupUrl;
+    self.scope = self.parent.scope.$('smreportsetup');
 
     self.firstNameField = self.scope.$('input#vqualFirst');
     self.lastNameField = self.scope.$('input#vqualLast');

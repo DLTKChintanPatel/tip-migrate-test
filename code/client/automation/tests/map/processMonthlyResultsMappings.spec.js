@@ -18,7 +18,7 @@ describe('Process Monthly Results Page Mappings', function() {
 		browser.waitForAngularEnabled(false);
 		loginPage.fullLogin();
 		browser.wait(expect(topMenu.scope.isPresent()).toBe(true), 10000).then(function() {
-			sideMenu.processMonthlyResultsLink.click();
+			go.to(processMonthlyResults);
 		});
 	});
 
@@ -29,7 +29,7 @@ describe('Process Monthly Results Page Mappings', function() {
 		processMonthlyResults.enterYear('2018');
 		processMonthlyResults.calculateButton.click();
 		
-		processMonthlyResults.qualitativeTab.click();
+		go.to(qualitative);
 		since('Unable to locate qualitative scope element').expect(qualitative.scope.isPresent()).toBe(true);
 		since('Unable to locate effectiveRow element').expect(qualitative.effectiveRow.isPresent()).toBe(true);
 		since('Unable to locate stockImpactRow element').expect(qualitative.stockImpactRow.isPresent()).toBe(true);

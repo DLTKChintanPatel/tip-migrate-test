@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var Nonconformance = function () {
     var self = this;
-    self.name = "Nonconformance";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#nonconformance');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".Nonconformance";
+    self.link = self.parent.nonconformanceTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "nonconformance") and contains(@style, "display: block;")]'));
 
     //Disposition Scale Factors
     self.useNcDispositionScaleFactorsCheckbox = self.scope.$('input[ng-model="vm.useNcScales"]');

@@ -1,9 +1,10 @@
-var c = requireHelper('CommonTools');
+'use strict';
 
 var LoginPage = function () {
     var self = this;
     self.name = 'LoginPage';
     self.url = browser.params.baseUrl + 'login.html';
+    //TODO: This homeUrl is no longer the default home page, but it may be used in a test or two and need to be fixed:
     self.homeUrl = browser.params.baseUrl + browser.params.appUrl + 'wolist';
     self.usernameField = $('#loginid');
     self.passwordField = $('#pwd');
@@ -12,10 +13,6 @@ var LoginPage = function () {
     self.loginButtonText = 'Sign In';
     self.usernameFieldPlaceholder = 'Login Id';
     self.passwordFieldPlaceholder = 'Password';
-
-    self.goTo = function() {
-        browser.get(self.url);
-    };
 
     self.enterUsername = function(userId) {
         //Normally you would do .click().clear().sendKeys() but since the login page is non-Angular, and since we disable browser.waitForAngular()
@@ -33,20 +30,11 @@ var LoginPage = function () {
         // browser.waitForAngularEnabled(false);
 
         if(browser.getCurrentUrl() != (self.url)) {
-            self.goTo();
+            browser.get(self.url);
         }
         
-        if(user==null) {
-            self.enterUsername(browser.params.login.user);
-        } else {
-            self.enterUsername(user);
-        }
-
-        if(password==null) {
-            self.enterPassword(browser.params.login.password);
-        } else {
-            self.enterPassword(password);
-        }
+        user == null ? self.enterUsername(browser.params.login.user) : self.enterUsername(user);
+        password == null ? self.enterPassword(browser.params.login.password) : self.enterPassword(password);
 
         self.login();
     };
@@ -102,9 +90,6 @@ var LoginPage = function () {
         
         //Must have below line after checking for Angular for any further tests once you're logged in to work!
         browser.waitForAngularEnabled(true);
-        //You must use a browser.get() statement to truly enable waiting for angular after logging in.
-        //I built it in to the login function so that it will never be missed in any test.
-        // browser.get(self.homeUrl);
     };
 };
 module.exports = new LoginPage();

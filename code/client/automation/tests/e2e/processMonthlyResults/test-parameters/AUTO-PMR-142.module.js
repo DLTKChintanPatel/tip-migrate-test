@@ -29,10 +29,10 @@ module.exports = {
 		var oldAllowableDaysLate = 'not set';
         var newAllowableDaysLate = 'not set';
 
-		topMenu.select('supplierCategoryLink');
+		go.to(supplierCategory);
 		list.selectSupplierCategory(data.expected.supplier.category);
 
-		supplierCategory.poTab.click();
+		go.to(po);
         po.allowableDaysLateField.getAttribute('value').then(function(text) {
 			oldAllowableDaysLate = text;
 			// console.log('Set oldAllowableDaysLate to: ', oldAllowableDaysLate);
@@ -49,27 +49,27 @@ module.exports = {
                 po.allowableDaysLateField.click().clear().sendKeys(newAllowableDaysLate);
             }
         }).then(function() {
-			supplierCategory.commentsTab.click();
+			go.to(comments);
 			comments.saveButton.click();
 		}).then(function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
 			processMonthlyResults.calculateButton.click().then(function() {
-                processMonthlyResults.poDeliveryTab.click();
+                go.to(poDelivery);
                 expect(poDelivery.allowableDaysLateField.getAttribute('value')).not.toEqual(oldAllowableDaysLate);
                 expect(poDelivery.allowableDaysLateField.getAttribute('value')).toEqual(newAllowableDaysLate);
 			});
         });
     },
     reset: function() {
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.poTab.click(); 
+        go.to(po); 
         // console.log('Resetting po.allowableDaysLateField back to: ' + data.expected.supplierCategory.tabs.po.fields.allowableDaysLateField);
         po.allowableDaysLateField.click().clear().sendKeys(data.expected.supplierCategory.tabs.po.fields.allowableDaysLateField);
-        supplierCategory.commentsTab.click();
+        go.to(comments);
         comments.saveButton.click();
-        sideMenu.processMonthlyResultsLink.click();
+        go.to(processMonthlyResults);
     }
 }
 } catch(e) {

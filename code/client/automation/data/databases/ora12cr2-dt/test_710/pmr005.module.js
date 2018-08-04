@@ -53,7 +53,7 @@ module.exports = {
                       },
                       grids: {
                               receivingDeliveryGrid: [],
-                              daysEarlyLateGrid: [
+                              scaleFactorGrid: [
                                   {"Days (Early/Late)":"-1","Scale Factor":"2.1"},
                                   {"Days (Early/Late)":"1","Scale Factor":"1"},
                                   {"Days (Early/Late)":"2","Scale Factor":"1"},
@@ -11866,7 +11866,7 @@ module.exports = {
                                   }
                                   ]
                           ,
-                          daysEarlyLateGrid: [
+                          scaleFactorGrid: [
                                   {"Days (Early/Late)":"-20","Scale Factor":"2.1"},
                                   {"Days (Early/Late)":"-5","Scale Factor":"1.5"},
                                   {"Days (Early/Late)":"-1","Scale Factor":"1.2"},

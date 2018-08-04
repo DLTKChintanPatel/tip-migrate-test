@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var History = function () {
     var self = this;
-    self.name = "History";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#history');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".History";
+    self.link = self.parent.historyTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "history") and contains(@style, "display: block;")]'));
 
     self.historyGrid = self.scope.$('div#historyGridContainer');
     self.commentsField = self.scope.$('textarea[ng-model="vm.historyCommentsData"]');

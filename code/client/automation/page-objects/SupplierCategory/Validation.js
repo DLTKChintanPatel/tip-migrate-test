@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var Validation = function () {
     var self = this;
-    self.name = "Validation";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#validation');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".Validation";
+    self.link = self.parent.validationTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "validation") and contains(@style, "display: block;")]'));
 
     self.partNumberDropdown = self.scope.$('select[ng-model="vm.pnValidate"]');
     self.capabilityDropdown = self.scope.$('select[ng-model="vm.capabilityValidate"]');

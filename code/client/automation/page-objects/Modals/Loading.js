@@ -6,11 +6,7 @@ var LoadingModal = function() {
     self.isDoneLoading = function() {
         return new Promise(function(resolve,reject) {
             self.scope.getAttribute('class').then(function(classes) {
-                if(classes.includes('dx-state-invisible')) {
-                    resolve();
-                } else {
-                    reject();
-                }
+                classes.includes('dx-state-invisible') ? resolve() : reject();
             });
         });
     };

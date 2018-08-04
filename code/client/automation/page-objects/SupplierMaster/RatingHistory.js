@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var RatingHistory = function () {
     var self = this;
-    self.name = "RatingHistory";
-    self.url = supplierMaster.ratingHistoryUrl;
-    self.scope = supplierMaster.scope.$('div#SMRatingHistoryParentId');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".RatingHistory";
+    self.link = self.parent.ratingHistoryTab;
+    self.url = self.parent.ratingHistoryUrl;
+    self.scope = self.parent.scope.$('smratinghistory');
 
     self.ratingHistoryGrid = self.scope.$('div#smRatingHistoryGridContainer');
 };

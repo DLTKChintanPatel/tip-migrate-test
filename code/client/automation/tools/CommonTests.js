@@ -1,12 +1,20 @@
 //Common Tests is just that - A set of tests that will need to be run over and over again.
+'use strict';
 var CommonTests = function () {
     var self = this;
 
-    self.containsNumber = function (field) {
+    self.containsNumber = function (fieldToTest) {
         // var field = {
         //     name: 'Receiving Delivery Rating Field',
         //     elem: receivingDelivery.riDeliveryRatingField
         // };
+        let field = {
+            name: fieldToTest.name || 'Unknown Field',
+            elem: fieldToTest.elem || fieldToTest
+        };
+
+        // console.log("Field name: " + field.name);
+
         field.elem.getAttribute('value').then(function (value) {
             // console.log('Value of ' + field.name + ': ' + value);
             since('typeof parseFloat(' + field.name + ') did not return \'number\'').expect(typeof parseFloat(value)).toBe('number');

@@ -29,7 +29,7 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
 

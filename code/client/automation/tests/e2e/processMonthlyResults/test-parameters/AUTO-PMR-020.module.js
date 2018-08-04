@@ -28,16 +28,16 @@ try {
             this.reset();
         },
         setup: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.generalTab.click();
+            go.to(general);
             c.selectFromDropdown(general.monthsDropdown,'Active');
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
             
@@ -65,12 +65,12 @@ try {
             });
         },
         reset: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.generalTab.click();
+            go.to(general);
             c.selectFromDropdown(general.monthsDropdown,data.expected.supplierCategory.tabs.general.dropdowns.monthsDropdown);
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         }
     }

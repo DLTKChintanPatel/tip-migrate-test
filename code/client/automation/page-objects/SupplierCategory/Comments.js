@@ -2,9 +2,12 @@
 var supplierCategory = requirePO('SupplierCategory');
 var Comments = function () {
     var self = this;
-    self.name = "Comments";
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".Comments";
+    self.link = self.parent.commentsTab;
     self.url = '';
-    self.scope = supplierCategory.scope.$('div#comments');
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "comments") and contains(@style, "display: block;")]'));
+
 
     //Comments Tab
     self.commentsField = self.scope.$('textarea[ng-model="vm.comment"]');

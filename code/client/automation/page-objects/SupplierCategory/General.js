@@ -2,9 +2,11 @@
 var supplierCategory = requirePO('SupplierCategory');
 var General = function () {
     var self = this;
-    self.name = "General";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#general');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".General";
+    self.link = self.parent.generalTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "general") and contains(@style, "display: block;")]'));
+
 
     //Scale Factor
     self.srCategoryField = self.scope.$('input[ng-model="vm.srCategory"]'); //id=generalSrCategory

@@ -22,10 +22,10 @@ module.exports = {
     },
     testFunction: function() {
         //Read in original values; tried to put this in a setup() function, but ran into scope issues with the this.originalValues...
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         browser.wait(supplierCategory.scope.isPresent(), 5000);
 		list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.blendedRatingTab.click();
+        go.to(blendedRating);
         
         var originalValues = {
             'qualityQualitativeWeightField': '',
@@ -62,12 +62,12 @@ module.exports = {
 		blendedRating.qualityDpmoRatingWeightField.click().clear().sendKeys(dpmoRatingWeight);
 
 		expect(blendedRating.sumSection('quality')).toBe(expectedSum);
-		supplierCategory.commentsTab.click();
+		go.to(comments);
 		comments.saveButton.click().then(function() {
 			browser.wait(list.scope.isPresent(), 10000);
 			list.selectSupplierCategory(data.expected.supplier.category);
 			browser.wait(general.scope.isPresent(), 10000).then(function() {
-				supplierCategory.blendedRatingTab.click();
+				go.to(blendedRating);
 				expect(blendedRating.sumSection('quality')).toBe(100);
 				expect(blendedRating.qualityQualitativeWeightField.getAttribute('value')).toBe(qualitativeWeight.toString());
 				expect(blendedRating.qualityRiQualityRatingWeightField.getAttribute('value')).toBe(riQualityRatingWeight.toString());
@@ -82,7 +82,7 @@ module.exports = {
                 elem.click().clear().sendKeys(originalValues[field]);
             });
     
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         });
     }

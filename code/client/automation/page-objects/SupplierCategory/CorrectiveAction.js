@@ -2,9 +2,11 @@
 var supplierCategory = requirePO('SupplierCategory');
 var CorrectiveAction = function () {
     var self = this;
-    self.name = "CorrectiveAction";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#correctiveAction');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".CorrectiveAction";
+    self.link = self.parent.correctiveActionTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "correctiveAction") and contains(@style, "display: block;")]'));
+
 
     self.pointsPerCaGeneratedField = self.scope.$('input[ng-model="vm.caPoints"]');
     self.pointsPerLateResponseField = self.scope.$('input[ng-model="vm.caLatePoints"]');

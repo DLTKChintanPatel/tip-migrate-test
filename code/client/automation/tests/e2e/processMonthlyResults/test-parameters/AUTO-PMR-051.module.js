@@ -25,26 +25,26 @@ try {
         },
         setup: function() {
             //Go to Supplier Category and change months dropdown to "Active"
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.generalTab.click();
+            go.to(general);
 
             general.monthsDropdown.$('option:checked').getText().then(function(value) {
                 if(value.trim() != 'Active') {
                     general.monthsDropdown.click();
                     c.selectFromDropdown(general.monthsDropdown,'Active');
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
                     comments.saveButton.click();
                 }
             });
         },
         testFunction: function() {
             //Ensure that entering the data and clicking calculate will work
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.receivingDeliveryTab.click();
+            go.to(receivingDelivery);
             
             receivingDelivery.riDeliveryRatingField.getAttribute('value').then(function(value) {
                 var fieldStr = 'receivingDelivery.riDeliveryRatingField';
@@ -58,16 +58,16 @@ try {
         },
         reset: function() {
             //Reset the months dropdown for the Supplier Category, if necessary
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.generalTab.click();
+            go.to(general);
 
             general.monthsDropdown.$('option:checked').getText().then(function(value) {
                 if(value.trim() != data.expected.supplierCategory.tabs.general.dropdowns.monthsDropdown) {
                     general.monthsDropdown.click();
                     c.selectFromDropdown(general.monthsDropdown,data.expected.supplierCategory.tabs.general.dropdowns.monthsDropdown);
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
                     comments.saveButton.click();
                 }
             });

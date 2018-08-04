@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var CurrentRating = function () {
     var self = this;
-    self.name = "CurrentRating";
-    self.url = supplierMaster.currentRatingUrl;
-    self.scope = supplierMaster.scope.$('smcurrentrating');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".CurrentRating";
+    self.link = self.parent.currentRatingTab;
+    self.url = self.parent.currentRatingUrl;
+    self.scope = self.parent.scope.$('smcurrentrating');
 
     //Rating Last Calculated
     self.businessUnitField = self.scope.$('input#businessUnit');

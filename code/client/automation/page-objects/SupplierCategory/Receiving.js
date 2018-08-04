@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var Receiving = function () {
     var self = this;
-    self.name = "Receiving";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#receiving');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".Receiving";
+    self.link = self.parent.receivingTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "receiving") and contains(@style, "display: block;")]'));
 
     //Scale Factor
     self.rateMethodDropdown = self.scope.$('select[ng-model="vm.winOrScaleDel"]');

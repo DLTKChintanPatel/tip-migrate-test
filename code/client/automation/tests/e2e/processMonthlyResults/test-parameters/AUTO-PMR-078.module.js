@@ -27,10 +27,10 @@ try {
             var allowableDaysLate = 0;
             var originalRateMethod = '';
 
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
 
             // receiving.allowableDaysLateField.getAttribute('value').then(function(text) {
             //     allowableDaysLate = parseInt(text);
@@ -40,12 +40,12 @@ try {
                 originalRateMethod = text;
                 if(text.trim() != 'Window') {
                     receiving.changeRateMethod('Window');
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
                     comments.saveButton.click();
                 }
             });
 
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
 
@@ -73,12 +73,12 @@ try {
 
             //Reset Rate Method if necessary
             if(originalRateMethod.trim() != data.expected.supplierCategory.tabs.receiving.dropdowns.rateMethodDropdown) {
-                topMenu.select('supplierCategoryLink');
+                go.to(supplierCategory);
                 browser.wait(supplierCategory.scope.isPresent(), 5000);
                 list.selectSupplierCategory(data.expected.supplier.category);
-                supplierCategory.receivingTab.click();
+                go.to(receiving);
                 receiving.changeRateMethod(data.expected.supplierCategory.tabs.receiving.dropdowns.rateMethodDropdown);
-                supplierCategory.commentsTab.click();
+                go.to(comments);
                 comments.saveButton.click();
             }
         }

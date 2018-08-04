@@ -22,19 +22,19 @@ try {
             this.reset();
         },
         setup: function () {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
             receiving.dateScheduledCheckbox.click();
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
             topMenu.logOut();
             browser.waitForAngularEnabled(false);
             loginPage.fullLogin();
         },
         testFunction: function () {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
 
@@ -63,10 +63,10 @@ try {
             topMenu.logOut();
             browser.waitForAngularEnabled(false);
             loginPage.fullLogin();
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
             if (data.expected.supplierCategory.tabs.receiving.checkboxes.dateScheduledCheckbox == 'true') {
                 receiving.dateScheduledCheckbox.click();
             } else if (data.expected.supplierCategory.tabs.receiving.checkboxes.datePromisedCheckbox == 'true') {
@@ -75,7 +75,7 @@ try {
                 receiving.dateMrpNeededCheckbox.click();
             }
 
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         }
     }

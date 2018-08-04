@@ -19,10 +19,10 @@ module.exports = {
         // this.reset();
     },
     testFunction: function() {
-		topMenu.select('supplierCategoryLink');
+		go.to(supplierCategory);
         browser.wait(supplierCategory.scope.isPresent(), 5000);
 		list.selectSupplierCategory(data.expected.supplier.category);
-		supplierCategory.blendedRatingTab.click();
+		go.to(blendedRating);
 
 		var deliveryFieldsToSum = ['deliveryReceivingWeightField','deliveryPoLineWeightField'];
 		var qualityFieldsToSum = ['qualityQualitativeWeightField','qualityRiQualityRatingWeightField','qualityFinalNcRatingWeightField','qualityFinalCaRatingWeightField','qualityDpmoRatingWeightField'];
@@ -54,7 +54,7 @@ module.exports = {
 		});
     },
     reset: function() {
-        sideMenu.processMonthlyResultsLink.click();
+        go.to(processMonthlyResults);
         browser.wait(supplierCategory.unsavedChangesModal.isPresent(), 5000).then(function() {
             supplierCategory.unsavedChangesModalNoButton.click();
         }).then(function() {

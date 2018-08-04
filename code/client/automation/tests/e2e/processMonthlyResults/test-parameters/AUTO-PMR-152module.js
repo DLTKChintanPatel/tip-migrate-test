@@ -23,7 +23,7 @@ try {
         //  OutstandingQty = PODueQty - TotalReceivedQty
         //  Rating = ((PODueQty - OnTimeReceivedQty)/PODueQty) * 100
         testFunction: function () {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
 

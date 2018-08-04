@@ -1,12 +1,15 @@
+'use strict';
 var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var ReceivingDelivery = function () {
     var self = this;
-    self.name = 'ReceivingDelivery';
-    self.url = processMonthlyResults.receivingDeliveryUrl;
-    self.scope = processMonthlyResults.scope.$('receivingdelivery');
+    self.parent = processMonthlyResults;
+    self.name = self.parent.name + '.ReceivingDelivery';
+    self.link = self.parent.receivingDeliveryTab;
+    self.url = self.parent.receivingDeliveryUrl;
+    self.scope = self.parent.scope.$('receivingdelivery');
     self.receivingDeliveryGrid = self.scope.$('tipgrid[results="vm.domain.receivingDeliveryGridData"]');
-    self.daysEarlyLateGrid = self.scope.$('tipgrid[results="vm.domain.settings.srRiScales"]');
+    self.scaleFactorGrid = self.scope.$('tipgrid[results="vm.domain.settings.srRiScales"]');
 
     //Main section
     self.allowableDaysEarlyField = self.scope.$('input[ng-model="vm.domain.settings.earlyShipDays"]');

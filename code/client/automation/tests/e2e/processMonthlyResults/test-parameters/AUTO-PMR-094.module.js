@@ -35,25 +35,25 @@ try {
             this.reset();
         },
         setup: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
             receiving.changeRateMethod('Scale');
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         },
         testFunction: function () {
             var calculatedEarlyPieces = 0;
             var calculatedEarlyLots = 0;
 
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
 
             since('The Date Range calculation is showing as Window on the Receiving Delivery tab when it should be set to Scale.').expect(receivingDelivery.dateRangeScaleRadio.getAttribute('checked')).toBe('true');
 
-            var scaleGrid = new TipGrid(receivingDelivery.daysEarlyLateGrid);
+            var scaleGrid = new TipGrid(receivingDelivery.scaleFactorGrid);
             scaleGrid.mapGrid().then(function (scaleRows) {
                 since('The Scale Factor grid is empty.').expect(scaleRows.length>0).toBe(true);
                 var tipGrid = new TipGrid(receivingDelivery.receivingDeliveryGrid);
@@ -91,12 +91,12 @@ try {
             });
         },
         reset: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
             receiving.changeRateMethod(data.expected.supplierCategory.tabs.receiving.dropdowns.rateMethodDropdown);
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         }
     }

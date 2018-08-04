@@ -22,10 +22,10 @@ module.exports = {
     },
     testFunction: function() {
         //Read in original values; tried to put this in a setup() function, but ran into scope issues with the this.originalValues...
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         browser.wait(supplierCategory.scope.isPresent(), 5000);
 		list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.blendedRatingTab.click();
+        go.to(blendedRating);
         
         var originalValues = {
             'overallReceivingWeightField': '',
@@ -68,7 +68,7 @@ module.exports = {
 
 		expect(blendedRating.sumSection('overall')).toBe(expectedSum);
 
-		supplierCategory.commentsTab.click();
+		go.to(comments);
 		comments.saveButton.click().then(function() {
 			since('Error message did not display when total was not 100.').expect(em.scope.isPresent()).toBe(true);
 			expect(em.getError()).toBe(blendedRating.invalidOverallTotalMessage);
@@ -93,12 +93,12 @@ module.exports = {
             blendedRating.overallDpmoRatingWeightField.click().clear().sendKeys(dpmoRatingWeight);
     
             expect(blendedRating.sumSection('overall')).toBe(expectedSum);
-			supplierCategory.commentsTab.click();
+			go.to(comments);
 			comments.saveButton.click().then(function() {
 				browser.wait(list.scope.isPresent(), 10000);
 				list.selectSupplierCategory(data.expected.supplier.category);
 				browser.wait(general.scope.isPresent(), 10000).then(function() {
-					supplierCategory.blendedRatingTab.click();
+					go.to(blendedRating);
                     expect(blendedRating.sumSection('overall')).toBe(100);
                     expect(blendedRating.overallReceivingWeightField.getAttribute('value')).toBe(receivingWeight.toString());
 					expect(blendedRating.overallPoLineWeightField.getAttribute('value')).toBe(poWeight.toString());
@@ -116,7 +116,7 @@ module.exports = {
                 elem.click().clear().sendKeys(originalValues[field]);
             });
     
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         });
     }

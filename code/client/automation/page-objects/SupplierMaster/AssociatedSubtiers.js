@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var AssociatedSubtiers = function () {
     var self = this;
-    self.name = "AssociatedSubtiers";
-    self.url = supplierMaster.associatedSubtiersUrl;
-    self.scope = supplierMaster.scope.$('smassociatedsubtiers');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".AssociatedSubtiers";
+    self.link = associatedSubtiersTab;
+    self.url = self.parent.associatedSubtiersUrl;
+    self.scope = self.parent.scope.$('smassociatedsubtiers');
 
     self.addButton = self.scope.$('button[ng-click="vm.clickAdd()"]');
     self.removeButton = self.scope.$('button[ng-click="vm.clickDelete(false)"]');

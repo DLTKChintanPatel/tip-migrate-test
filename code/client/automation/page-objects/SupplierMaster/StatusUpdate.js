@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var StatusUpdate = function () {
     var self = this;
-    self.name = "StatusUpdate";
-    self.url = supplierMaster.statusUpdateUrl;
-    self.scope = supplierMaster.scope.$('smstatusupdate');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".StatusUpdate";
+    self.link = self.parent.statusUpdateTab;
+    self.url = self.parent.statusUpdateUrl;
+    self.scope = self.parent.scope.$('smstatusupdate');
 
     self.addButton = self.scope.$('button[ng-click="vm.clickAdd()"]');
 

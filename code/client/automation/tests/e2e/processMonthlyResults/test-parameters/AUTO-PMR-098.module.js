@@ -22,10 +22,10 @@ module.exports = {
     //calculate final Receiving Delivery Rating using following equation: 
     //((% On Time Pieces * Delivery Weighting of Pieces) + (% On Time Lots * Delivery Weighting of Lots)) / 100
     testFunction: function() {
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         browser.wait(supplierCategory.scope.isPresent(), 5000);
         list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.receivingTab.click();
+        go.to(receiving);
         var piecesWeight = 0;
         var lotsWeight = 0;
 
@@ -36,7 +36,7 @@ module.exports = {
             lotsWeight = parseInt(value);
         });
 
-        sideMenu.processMonthlyResultsLink.click();
+        go.to(processMonthlyResults);
         processMonthlyResults.enterData(data.input);
         processMonthlyResults.calculateButton.click();
 

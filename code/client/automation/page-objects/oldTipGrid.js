@@ -37,8 +37,7 @@ var TipGrid = function () {
             cell.$('input.dx-texteditor-input').click().clear().sendKeys(rowData[index]);
         });
         //This seems better than copy/pasting this method as "addRowCancel" or "addRowConfirm" with the only difference being the last line
-        if(confirm && confirm == true) { self.saveRowLink.click(); }
-        else { self.cancelRowLink.click(); }
+        (confirm && confirm == true) ? self.saveRowLink.click() : self.cancelRowLink.click();
     };
 
     self.deleteRow = function(tg, row, confirm) {
@@ -56,8 +55,7 @@ var TipGrid = function () {
         deleteRowLink.click();
 
         //After clicking the deleteRowLink:
-        if(confirm && confirm == true) { deleteConfirmButton.click(); }
-        else { deleteCancelButton.click(); }
+        (confirm && confirm == true) ? deleteConfirmButton.click() : deleteCancelButton.click();
     };
 
     self.old_mapHeaders = function (tg) {

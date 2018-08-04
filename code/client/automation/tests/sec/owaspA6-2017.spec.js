@@ -1,7 +1,4 @@
 //OWASP A6-2017 Security Misconfiguration Tests
-
-
-
 describe('OWASP-A6-2017 - Security Misconfiguration Tests', function() {
 	beforeEach(function() {
         browser.waitForAngularEnabled(false);

@@ -21,10 +21,10 @@ module.exports = {
         this.reset();
     },
     testFunction: function() {
-		topMenu.select('supplierCategoryLink');
+		go.to(supplierCategory);
 		browser.wait(supplierCategory.scope.isPresent(), 5000);
 		list.selectSupplierCategory(data.expected.supplier.category);
-		supplierCategory.receivingTab.click();
+		go.to(receiving);
 
 		var originalValues = {
 			'piecesQualityWeightField': '',
@@ -55,7 +55,7 @@ module.exports = {
 		});
     },
     reset: function() {
-        sideMenu.supplierMasterLink.click();
+        go.to(supplierMaster);
         browser.wait(supplierCategory.unsavedChangesModal.isPresent(), 5000).then(function() {
             supplierCategory.unsavedChangesModalNoButton.click();
         }).then(function() {

@@ -17,10 +17,10 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-			processMonthlyResults.poDeliveryTab.click();
+			go.to(poDelivery);
             since('The poDelivery.latePiecesField is not present.').expect(poDelivery.latePiecesField.isPresent()).toBe(true);
             since('The value of the poDelivery.latePiecesField field is falsy.').expect(poDelivery.latePiecesField.getAttribute('value')).toBeTruthy();
         }

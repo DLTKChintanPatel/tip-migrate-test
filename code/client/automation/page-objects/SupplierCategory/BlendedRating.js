@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var BlendedRating = function () {
     var self = this;
-    self.name = "BlendedRating";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#blendedRating');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".BlendedRating";
+    self.link = self.parent.blendedRatingTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "blendedRating") and contains(@style, "display: block;")]'));
 
     //Delivery Settings
     self.deliveryReceivingWeightField = self.scope.$('input[ng-model="vm.receivingDeliveryWeight"]');

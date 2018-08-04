@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var CommodityStatus = function () {
     var self = this;
-    self.name = "CommodityStatus";
-    self.url = supplierMaster.commodityStatusUrl;
-    self.scope = supplierMaster.scope.$('smcommodity');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".CommodityStatus";
+    self.link = self.parent.commodityStatusTab;
+    self.url = self.parent.commodityStatusUrl;
+    self.scope = self.parent.scope.$('smcommodity');
 
     self.addButton = self.scope.$('button[ng-click="vm.clickAdd()"]');
     self.removeButton = self.scope.$('button[ng-click="vm.clickDelete()"]');

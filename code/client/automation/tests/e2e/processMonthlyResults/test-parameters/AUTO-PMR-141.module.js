@@ -29,10 +29,10 @@ module.exports = {
 		var oldAllowableDaysEarly = 'not set';
         var newAllowableDaysEarly = 'not set';
 
-		topMenu.select('supplierCategoryLink');
+		go.to(supplierCategory);
 		list.selectSupplierCategory(data.expected.supplier.category);
 
-		supplierCategory.poTab.click();
+		go.to(po);
         po.allowableDaysEarlyField.getAttribute('value').then(function(text) {
 			oldAllowableDaysEarly = text;
 			// console.log('Set oldAllowableDaysEarly to: ', oldAllowableDaysEarly);
@@ -49,27 +49,27 @@ module.exports = {
                 po.allowableDaysEarlyField.click().clear().sendKeys(newAllowableDaysEarly);
             }
         }).then(function() {
-			supplierCategory.commentsTab.click();
+			go.to(comments);
 			comments.saveButton.click();
 		}).then(function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
 			processMonthlyResults.calculateButton.click().then(function() {
-                processMonthlyResults.poDeliveryTab.click();
+                go.to(poDelivery);
                 expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).not.toEqual(oldAllowableDaysEarly);
                 expect(poDelivery.allowableDaysEarlyField.getAttribute('value')).toEqual(newAllowableDaysEarly);
 			});
         });
     },
     reset: function() {
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.poTab.click(); 
+        go.to(po); 
         // console.log('Resetting po.allowableDaysEarlyField back to: ' + data.expected.supplierCategory.tabs.po.fields.allowableDaysEarlyField);
         po.allowableDaysEarlyField.click().clear().sendKeys(data.expected.supplierCategory.tabs.po.fields.allowableDaysEarlyField);
-        supplierCategory.commentsTab.click();
+        go.to(comments);
         comments.saveButton.click();
-        sideMenu.processMonthlyResultsLink.click();
+        go.to(processMonthlyResults);
     }
 }
 } catch(e) {

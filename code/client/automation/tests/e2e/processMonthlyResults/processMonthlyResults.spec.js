@@ -40,9 +40,9 @@ describe('Process Monthly Results', function() {
         console.log('dataUsed: ', dataUsed);       
 		browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
-        sideMenu.processMonthlyResultsLink.click();
+        go.to(processMonthlyResults);
         browser.wait(expect(browser.getCurrentUrl()).toEqual(receivingDelivery.url), 10000).then(function() {
-            processMonthlyResults.receivingDeliveryTab.click();
+            go.to(receivingDelivery);
         });
     }); */
 
@@ -50,11 +50,11 @@ describe('Process Monthly Results', function() {
         // browser.executeScript('window.scrollTo(0,0);');
         browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
-        var until = protractor.ExpectedConditions;
+        
         browser.wait(until.elementToBeClickable(sideMenu.processMonthlyResultsLink), 15000, 'Element taking too long to appear in the DOM');
-        // sideMenu.processMonthlyResultsLink.click();
+        // go.to(processMonthlyResults);
         // browser.wait(expect(browser.getCurrentUrl()).toEqual(receivingDelivery.url), 10000).then(function() {
-        //     processMonthlyResults.receivingDeliveryTab.click();
+        //     go.to(receivingDelivery);
         // });
     });
 
@@ -88,7 +88,7 @@ describe('Process Monthly Results', function() {
         if(test.requirements[0] != 'None') { protractorTestName = testId + ' - ' + test.requirements + ' - ' + test.title; }
         it(protractorTestName, function() {
             if(test.expected) {
-                sideMenu.processMonthlyResultsLink.click();
+                go.to(processMonthlyResults);
                 processMonthlyResults.enterData(test.input);
                 processMonthlyResults.calculateButton.click();
                 if(test.expected && test.expected.processMonthlyResults.tabs) {
@@ -167,7 +167,7 @@ describe('Process Monthly Results', function() {
                 it(protractorTestName, function() {
                 if(test.runTest) { test.runTest(); }
                 if(!processMonthlyResults.scope.isPresent()) {
-                    sideMenu.processMonthlyResultsLink.click();
+                    go.to(processMonthlyResults);
                     processMonthlyResults.enterData(data.input);
                     processMonthlyResults.calculateButton.click();
                 }

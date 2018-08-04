@@ -2,9 +2,11 @@ var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var ReceivingQuality = function () {
     var self = this;
-    self.name = 'ReceivingQuality';
-    self.url = processMonthlyResults.receivingQualityUrl;
-    self.scope = processMonthlyResults.scope.$('receivingquality');
+    self.parent = processMonthlyResults;
+    self.name = self.parent.name + ".ReceivingQuality";
+    self.link = self.parent.receivingQualityTab;
+    self.url = self.parent.receivingQualityUrl;
+    self.scope = self.parent.scope.$('receivingquality');
 
     self.receivingQualityGrid = self.scope.$('tipgrid[results="vm.domain.receivingQualityData"]');
     self.baseQualityRatingsCheckbox = self.scope.$('input#bqrDate');

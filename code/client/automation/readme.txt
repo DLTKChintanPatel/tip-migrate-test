@@ -7,7 +7,7 @@ Quick Start
 ----------------------------------------------------------------------------------------------
 - Install Protractor GLOBALLY:
 	npm install protractor -g
-- This automatically installs Selenium webdriver allowing you to start it "from" any directory (the directory you start selenium in does not matter)
+- This automatically installs Selenium webdriver allowing you to start it from any directory (the directory you start selenium in does not matter)
 - Run: 
 	webdriver-manager update
 	webdriver-manager start
@@ -123,7 +123,9 @@ params: {
 To change the baseUrl for example, for only one test run temporarily:
 	protractor conf.js --suite login --params.baseUrl 'http://new.url.here' --params.login.user 'other' --params.login.password 'other'
 
-
+To run only a single spec file instead of a whole test suite use the following:
+	protractor conf.js --specs path/to/spec/file.spec.js
+	protractor conf.js --specs tests/e2e/processMonthlyResults/test-parameters/AUTO-PMR-022.spec.js
 
 
 

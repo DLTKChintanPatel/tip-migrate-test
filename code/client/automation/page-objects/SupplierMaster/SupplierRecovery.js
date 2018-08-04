@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var SupplierRecovery = function () {
     var self = this;
-    self.name = "SupplierRecovery";
-    self.url = supplierMaster.supplierRecoveryUrl;
-    self.scope = supplierMaster.scope.$('smsupplierrecovery');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".SupplierRecovery";
+    self.link = self.parent.supplierRecoveryTab;
+    self.url = self.parent.supplierRecoveryUrl;
+    self.scope = self.parent.scope.$('smsupplierrecovery');
 
     self.goToFirstButton = self.scope.$('button[ng-click="vm.clickFirst()"]');
     self.goToPreviousButton = self.scope.$('button[ng-click="vm.clickPrevious()"]');

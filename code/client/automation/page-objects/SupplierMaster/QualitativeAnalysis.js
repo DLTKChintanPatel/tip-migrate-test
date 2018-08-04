@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var QualitativeAnalysis = function () {
     var self = this;
-    self.name = "QualitativeAnalysis";
-    self.url = supplierMaster.qualitativeAnalysisUrl;
-    self.scope = supplierMaster.scope.$('div#SMQAParentId');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".QualitativeAnalysis";
+    self.link = self.parent.qualitativeAnalysisTab;
+    self.url = self.parent.qualitativeAnalysisUrl;
+    self.scope = self.parent.scope.$('smqualitativeanalysis');
 
     self.qualitativeAnalysisGrid = self.scope.$('tipgrid[gridcontainer="vm.smQAContainer"]');
 

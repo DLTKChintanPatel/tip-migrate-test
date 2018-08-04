@@ -79,7 +79,7 @@ module.exports = {
                                     "Business Unit": "ORA"
                                 }
                             ],
-                            daysEarlyLateGrid: [
+                            scaleFactorGrid: [
                                 {"Days (Early/Late)":"-1","Scale Factor":"2.1"},
                                 {"Days (Early/Late)":"1","Scale Factor":"1"},
                                 {"Days (Early/Late)":"2","Scale Factor":"1"},

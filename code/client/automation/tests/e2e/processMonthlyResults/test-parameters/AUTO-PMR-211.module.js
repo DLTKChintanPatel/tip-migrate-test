@@ -20,10 +20,10 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.qualitativeTab.click();
+            go.to(qualitative);
             var originalValues = {
                 'effectiveWeightField': '',
                 'effectiveRankField': '',
@@ -47,11 +47,11 @@ try {
             // topMenu.logOut();
             // browser.waitForAngularEnabled(false);
             // loginPage.fullLogin();
-            sideMenu.supplierMasterLink.click();
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(supplierMaster);
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click().then(function() {
-                processMonthlyResults.qualitativeTab.click();
+                go.to(qualitative);
                 fieldsToCheck.forEach(function(field) {
                     var fieldStr = 'qualitative.' + field;
                     var elem = eval(fieldStr);

@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var PartCertification = function () {
     var self = this;
-    self.name = "CommodityStatus";
-    self.url = supplierMaster.partCertificationUrl;
-    self.scope = supplierMaster.scope.$('smpartcertification');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".CommodityStatus";
+    self.link = self.parent.partCertificationTab;
+    self.url = self.parent.partCertificationUrl;
+    self.scope = self.parent.scope.$('smpartcertification');
 
     self.addButton = self.scope.$('button[ng-click="vm.insertRow()"]');
     self.removeButton = self.scope.$('button[ng-click="vm.clickDelete()"]');

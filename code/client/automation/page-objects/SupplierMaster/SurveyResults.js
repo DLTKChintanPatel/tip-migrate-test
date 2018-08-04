@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var SurveyResults = function () {
     var self = this;
-    self.name = "SurveyResults";
-    self.url = supplierMaster.surveyResultsUrl;
-    self.scope = supplierMaster.scope.$('div#SMSurveyResultsParentId');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".SurveyResults";
+    self.link = self.parent.surveyResultsTab;
+    self.url = self.parent.surveyResultsUrl;
+    self.scope = self.parent.scope.$('smsurveyresults');
 
     self.dateLastSurveyedField = self.scope.$('input#surveyLast');
     self.dateSurveyDueField = self.scope.$('input#surveyNext');

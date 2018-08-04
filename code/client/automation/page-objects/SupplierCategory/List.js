@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var List = function () {
     var self = this;
-    self.name = "List";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#list');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".List";
+    self.link = self.parent.listTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "list") and contains(@style, "display: block;")]'));
 
     self.supplierCategoryGrid = self.scope.$('tipgrid[gridcontainer="vm.categoryListGridContainer"]');
 

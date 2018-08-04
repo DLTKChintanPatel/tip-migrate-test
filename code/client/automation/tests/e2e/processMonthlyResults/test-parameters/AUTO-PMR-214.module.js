@@ -23,10 +23,10 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.blendedRatingTab.click();
+            go.to(blendedRating);
 
             var supplierCategoryValues = {
                 'deliveryReceivingWeightField': '',
@@ -48,7 +48,7 @@ try {
                 });
             });
 
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click().then(function() {
                 tabStrs.forEach(function(tabStr) {

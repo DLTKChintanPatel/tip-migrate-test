@@ -21,16 +21,16 @@ try {
             this.reset();
         },
         setup: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
 
             receiving.rateMethodDropdown.$('option:checked').getText().then(function(value) {
                 if(value.trim() != 'Window') {
                     receiving.rateMethodDropdown.click();
                     c.selectFromDropdown(receiving.rateMethodDropdown,'Window');
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
                     comments.saveButton.click();
                 }
             });
@@ -39,10 +39,10 @@ try {
             loginPage.fullLogin();
         },
         testFunction: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
 
             var testStrA = '12';
             var testStrB = '6';
@@ -60,15 +60,15 @@ try {
                     newValue = testStrB;
                 }
             }).then(function() {
-                supplierCategory.commentsTab.click();
+                go.to(comments);
                 comments.saveButton.click();
                 topMenu.logOut();
                 browser.waitForAngularEnabled(false);
                 loginPage.fullLogin();
-                topMenu.select('supplierCategoryLink');
+                go.to(supplierCategory);
                 browser.wait(supplierCategory.scope.isPresent(), 5000);
                 list.selectSupplierCategory(data.expected.supplier.category);
-                supplierCategory.receivingTab.click();
+                go.to(receiving);
                 since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(receiving.allowableDaysEarlyField.getAttribute('value')).toBe(newValue);
                 since(fieldStr + ' should be \'#{expected}\', but it\'s \'#{actual}\'').expect(receiving.allowableDaysEarlyField.getAttribute('value')).not.toBe(originalValue);
             });
@@ -78,10 +78,10 @@ try {
             topMenu.logOut();
             browser.waitForAngularEnabled(false);
             loginPage.fullLogin();
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
             
             receiving.allowableDaysEarlyField.click().clear().sendKeys(data.expected.supplierCategory.tabs.receiving.fields.allowableDaysEarlyField);
 
@@ -92,7 +92,7 @@ try {
                 }
             });
 
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         }
     }

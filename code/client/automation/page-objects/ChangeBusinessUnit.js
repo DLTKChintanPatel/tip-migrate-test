@@ -1,6 +1,9 @@
 var ChangeBusinessUnitModal = function () {
     var self = this;
     self.name = 'ChangeBusinessUnitModal';
+    //TODO: Uncomment these in once new Settings Menu gets mapped:
+    //self.parent = settingsMenu;
+    //self.link = self.parent.changeBusinessUnitLink;
     self.url = null;
     self.scope = $('div#selectBU');
     self.header = self.scope.$('div.modal-header.text-center');

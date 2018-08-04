@@ -1,12 +1,9 @@
 //OWASP A2-2017 Broken Authentication Security Tests
-
-
-
 //TODO Break security tests up into smaller files, then create folders and/or suites categorizing them by OWASP Top Ten (if possible)
 describe('OWASP-A2-2017 - Broken Authentication Tests', function() {
 	beforeEach(function() {
         browser.waitForAngularEnabled(false);
-		loginPage.goTo();
+		go.to(loginPage);
 	});
 
     //TODO parameterize this:

@@ -19,11 +19,11 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             var sum = 0;
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            // processMonthlyResults.receivingDeliveryTab.click();
+            // go.to(receivingDelivery);
             receivingDelivery.receivedPiecesField.getAttribute('value').then(function(value) {
                 var tipGrid = new TipGrid(receivingDelivery.receivingDeliveryGrid);
                 tipGrid.mapColumns(["Lot Quantity"]).then(function(rows) {

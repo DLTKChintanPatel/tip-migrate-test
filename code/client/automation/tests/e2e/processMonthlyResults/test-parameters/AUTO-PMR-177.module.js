@@ -22,10 +22,10 @@ module.exports = {
         this.testFunction();
     },
     testFunction: function() {
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         browser.wait(supplierCategory.scope.isPresent(), 5000);
 		list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.nonconformanceTab.click();
+        go.to(nonconformance);
         
         var originalValues = {
             'piecesWeightField': '',
@@ -54,7 +54,7 @@ module.exports = {
 
 		expect(nonconformance.sumWeights()).toBe(expectedSum);
 
-		supplierCategory.commentsTab.click();
+		go.to(comments);
 		comments.saveButton.click().then(function() {
 			since('Error message did not display when total was not 100.').expect(em.scope.isPresent()).toBe(true);
 			expect(em.getError()).toBe(nonconformance.invalidWeightTotalMessage);
@@ -71,12 +71,12 @@ module.exports = {
     
             expect(nonconformance.sumWeights()).toBe(expectedSum);
 
-            supplierCategory.commentsTab.click();
+            go.to(comments);
 			comments.saveButton.click().then(function() {
 				browser.wait(list.scope.isPresent(), 10000);
 				list.selectSupplierCategory(data.expected.supplier.category);
 				browser.wait(general.scope.isPresent(), 10000).then(function() {
-					supplierCategory.nonconformanceTab.click();
+					go.to(nonconformance);
                     expect(nonconformance.sumWeights()).toBe(100);
                     //To differentiate this and 176, I am commenting out checking that the value entered in the pieces field is what the user typed.
                     // expect(nonconformance.piecesWeightField.getAttribute('value')).toBe(piecesWeight.toString());
@@ -91,7 +91,7 @@ module.exports = {
                 elem.click().clear().sendKeys(originalValues[field]);
             });
     
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         });
     }

@@ -24,26 +24,26 @@ try {
         },
         setup: function() {
             //Go to Supplier Category and change months dropdown to "Active"
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
 
             receiving.rateMethodDropdown.$('option:checked').getText().then(function(value) {
                 if(value.trim() != 'Scale') {
                     receiving.rateMethodDropdown.click();
                     c.selectFromDropdown(receiving.rateMethodDropdown,'Scale');
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
                     comments.saveButton.click();
                 }
             });
         },
         testFunction: function() {
             //Ensure that entering the data and clicking calculate will work
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.receivingDeliveryTab.click();
+            go.to(receivingDelivery);
             
             receivingDelivery.riDeliveryRatingField.getAttribute('value').then(function(value) {
                 var fieldStr = 'receivingDelivery.riDeliveryRatingField';
@@ -57,16 +57,16 @@ try {
         },
         reset: function() {
             //Reset the months dropdown for the Supplier Category, if necessary
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.receivingTab.click();
+            go.to(receiving);
 
                 receiving.rateMethodDropdown.$('option:checked').getText().then(function(value) {
                 if(value.trim() != data.expected.supplierCategory.tabs.receiving.dropdowns.rateMethodDropdown) {
                     receiving.rateMethodDropdown.click();
                     c.selectFromDropdown(receiving.rateMethodDropdown,data.expected.supplierCategory.tabs.receiving.dropdowns.rateMethodDropdown);
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
                     comments.saveButton.click();
                 }
             });

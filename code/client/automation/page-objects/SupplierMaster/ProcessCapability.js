@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var ProcessCapability = function () {
     var self = this;
-    self.name = "ProcessCapability";
-    self.url = supplierMaster.processCapabilityUrl;
-    self.scope = supplierMaster.scope.$('smprocesscapability');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".ProcessCapability";
+    self.link = self.parent.processCapabilityTab;
+    self.url = self.parent.processCapabilityUrl;
+    self.scope = self.parent.scope.$('smprocesscapability');
 
     self.addButton = self.scope.$('button[ng-click="vm.openProcessCodeSelectGrid()"]');
     self.removeButton = self.scope.$('button[ng-click="vm.clickDelete()"]');

@@ -2,9 +2,11 @@ var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var CorrectiveAction = function () {
     var self = this;
-    self.name = "CorrectiveAction";
-    self.url = processMonthlyResults.correctiveActionUrl;
-    self.scope = processMonthlyResults.scope.$('pmrcorrectiveaction');
+    self.parent = processMonthlyResults;
+    self.name = self.parent.name + ".CorrectiveAction";
+    self.link = self.parent.correctiveActionTab;
+    self.url = self.parent.correctiveActionUrl;
+    self.scope = self.parent.scope.$('pmrcorrectiveaction');
     self.correctiveActionGrid = self.scope.$('tipgrid[results="vm.domain.caTransactionsData"]');
 
     self.correctiveActionsField = self.scope.$('input[ng-model="vm.domain.caRate.demerit.qtyTotal"]');

@@ -18,10 +18,10 @@ try {
             this.testFunction();
         },
         testFunction: function () {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.nonconformanceTab.click();
+            go.to(nonconformance);
             var tipGrid = new TipGrid(nonconformance.nonconformanceGrid);
             tipGrid.mapGrid().then(function (rows) {
                 since('Nonconformance grid was empty; it should contain records. Need to find different data to run this test.').expect(rows.length>0).toBe(true);

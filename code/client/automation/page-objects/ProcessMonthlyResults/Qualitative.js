@@ -2,9 +2,11 @@ var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var Qualitative = function () {
     var self = this;
-    self.name = "Qualitative";
-    self.url = processMonthlyResults.qualitativeUrl;
-    self.scope = processMonthlyResults.scope.$('qualitative');
+    self.parent = processMonthlyResults;
+    self.name = self.parent.name + ".Qualitative";
+    self.link = self.parent.qualitativeTab;
+    self.url = self.parent.qualitativeUrl;
+    self.scope = self.parent.scope.$('qualitative');
     
     //This SHOULD select a div that contains a label element with the given inner text in the label, since that's all that differentiates the two rows on this screen. Got from:
     // self.administrationMenu = self.scope.$('ul.nav').$('ul.dropdown-menu-default').element(by.xpath('//li[contains(@class, "dropdown-submenu") and contains(.//a, "Administration")]'));

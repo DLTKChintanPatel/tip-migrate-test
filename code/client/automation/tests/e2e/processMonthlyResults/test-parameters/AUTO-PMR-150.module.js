@@ -18,10 +18,10 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.poDeliveryTab.click();
+            go.to(poDelivery);
             var tipGrid = new TipGrid(poDelivery.poDeliveryGrid);
 			tipGrid.mapColumns(["Quantity Late"]).then(function(result) {
 				var sum = 0;

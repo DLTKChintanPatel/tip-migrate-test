@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var Query = function () {
     var self = this;
-    self.name = "Query";
-    self.url = supplierMaster.queryUrl;
-    self.scope = supplierMaster.scope.$('supplierquery');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".Query";
+    self.link = self.parent.queryTab;
+    self.url = self.parent.queryUrl;
+    self.scope = self.parent.scope.$('supplierquery');
 
     self.supplierMasterGrid = self.scope.$('div#smListGridContainer');
     //Query Builder Header

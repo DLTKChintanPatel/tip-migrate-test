@@ -82,11 +82,7 @@ TipGrid.prototype.addRows = function (newRows, confirm) {
             });
         });
         //This seems better than copy/pasting this method as "addRowCancel" or "addRowConfirm" with the only difference being the last line
-        if (confirm && confirm == true) {
-            self.saveRowLink.click();
-        } else {
-            self.cancelRowLink.click();
-        }
+        (confirm && confirm == true) ? self.saveRowLink.click() : self.cancelRowLink.click();
     });
 };
 

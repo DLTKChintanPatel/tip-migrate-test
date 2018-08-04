@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var Qualitative = function () {
     var self = this;
-    self.name = "Qualitative";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#qualitative');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".Qualitative";
+    self.link = self.parent.qualitativeTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "qualitative") and contains(@style, "display: block;")]'));
 
     //Qualitative Analysis Setup
     self.qualitativeGrid = self.scope.$('div#qicWeightsGridContainer');

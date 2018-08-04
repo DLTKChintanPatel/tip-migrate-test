@@ -2,9 +2,10 @@
 var supplierCategory = requirePO('SupplierCategory');
 var PO = function () {
     var self = this;
-    self.name = "PO";
-    self.url = '';
-    self.scope = supplierCategory.scope.$('div#po');
+    self.parent = supplierCategory;
+    self.name = self.parent.name + ".PO";
+    self.link = self.parent.poTab;
+    self.scope = self.parent.scope.element(by.xpath('//div[contains(@id, "po") and contains(@style, "display: block;")]'));
 
     //Scale Factor
     self.rateMethodDropdown = self.scope.$('select[ng-model="vm.poRateMethod"]');

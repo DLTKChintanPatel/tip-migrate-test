@@ -54,7 +54,8 @@ exports.config = {
 		api: 'tests/e2e/login/api.spec.js',
 		sec: 'tests/sec/*.spec.js',
 		pmr: 'tests/e2e/processMonthlyResults/*.spec.js',
-		temp: 'tests/temp.spec.js'
+		temp: 'tests/temp.spec.js',
+		sperf: 'tests/SQM_WEB_RELEASES/WEB_RELEASE_I/SQM_SupplierPerformance_TestPlan/*/*.spec.js'
 	},
 	multiCapabilities: [
 		/*{browserName: 'firefox'},*/
@@ -62,8 +63,7 @@ exports.config = {
 		{browserName: 'internet explorer'}/*,
 		{browserName: 'safari'}*/
 	],
-	//I set the timeout below to 5 minutes because sometimes loading the main app for the first time can take a *very* long time.
-	// Also for the automation VMs so that they have enough time to build the app from the WAR file.
+	//I set the timeout below to 15 minutes because running these specs on VMs or through VPN can take a *really* long time.
 	allScriptsTimeout: (15*60*1000),
 	jasmineNodeOpts: {
 		stopSpecOnExpectationFailure: true,
@@ -71,6 +71,7 @@ exports.config = {
 		print: function() {}
 	},
 	onPrepare: function() {
+		global.until = protractor.ExpectedConditions;
 		global.since = require('jasmine2-custom-message');
 		global.using = require('jasmine-data-provider');
 
@@ -87,6 +88,7 @@ exports.config = {
 		global.loginPage = requirePO('LoginPage');
 		global.sideMenu = requirePO('SideMenu');
 		global.topMenu = requirePO('TopMenu');
+		global.go = requireHelper('Navigation');
 
 
 		browser.manage().window().maximize();

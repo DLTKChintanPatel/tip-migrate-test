@@ -1,10 +1,14 @@
 //General Tab of Supplier Master page
+'use strict';
 var supplierMaster = requirePO('SupplierMaster');
+
 var General = function () {
     var self = this;
-    self.name = "General";
-    self.url = supplierMaster.generalUrl;
-    self.scope = supplierMaster.scope.$('div#SMIdentificationParentId');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".General";
+    self.link = self.parent.generalTab;
+    self.url = self.parent.generalUrl;
+    self.scope = self.parent.scope.$('smgeneral');
 
     //General Tab
     self.supplierField = self.scope.$('input#supplier');

@@ -2,9 +2,11 @@ var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var OneMonth = function () {
     var self = this;
-    self.name = "OneMonth";
-    self.url = processMonthlyResults.oneMonthUrl;
-    self.scope = processMonthlyResults.scope.$('onemonth');
+    self.parent = processMonthlyResults;
+    self.name = self.parent.name + ".OneMonth";
+    self.link = self.parent.oneMonthTab;
+    self.url = self.parent.oneMonthUrl;
+    self.scope = self.parent.scope.$('onemonth');
 
     //Blended Rating
         //RI Quality Rating row

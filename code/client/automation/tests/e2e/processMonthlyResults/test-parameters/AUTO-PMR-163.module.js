@@ -17,10 +17,10 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-			processMonthlyResults.poDeliveryTab.click();
+			go.to(poDelivery);
             var fieldStr = 'poDelivery.poLineRatingField';
             since(fieldStr + ' does not exist.').expect(poDelivery.poLineRatingField.isPresent()).toBe(true);
             poDelivery.poLineRatingField.getAttribute('value').then(function(value) {

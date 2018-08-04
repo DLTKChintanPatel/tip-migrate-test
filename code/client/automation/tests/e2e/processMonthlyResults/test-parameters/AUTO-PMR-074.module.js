@@ -21,10 +21,10 @@ module.exports = {
         this.testFunction();
     },
     testFunction: function() {
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         browser.wait(supplierCategory.scope.isPresent(), 5000);
 		list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.receivingTab.click();
+        go.to(receiving);
         
         var originalValues = {
             'piecesQualityWeightField': '',
@@ -62,7 +62,7 @@ module.exports = {
 		expect(receiving.sumSection('quality')).toBe(expectedQualitySum);
 		expect(receiving.sumSection('delivery')).toBe(expectedDeliverySum);
 
-		supplierCategory.commentsTab.click();
+		go.to(comments);
 		comments.saveButton.click().then(function() {
 			since('Error message did not display when total was not 100.').expect(em.scope.isPresent()).toBe(true);
 			expect(em.getError()).toBe(receiving.invalidDeliveryTotalMessage);
@@ -86,12 +86,12 @@ module.exports = {
             expect(receiving.sumSection('quality')).toBe(expectedQualitySum);
             expect(receiving.sumSection('delivery')).toBe(expectedDeliverySum);
 
-            supplierCategory.commentsTab.click();
+            go.to(comments);
 			comments.saveButton.click().then(function() {
 				browser.wait(list.scope.isPresent(), 10000);
 				list.selectSupplierCategory(data.expected.supplier.category);
 				browser.wait(general.scope.isPresent(), 10000).then(function() {
-					supplierCategory.receivingTab.click();
+					go.to(receiving);
                     expect(receiving.sumSection('quality')).toBe(100);
                     expect(receiving.sumSection('delivery')).toBe(100);
                     expect(receiving.piecesQualityWeightField.getAttribute('value')).toBe(piecesQualityWeight.toString());
@@ -107,7 +107,7 @@ module.exports = {
                 elem.click().clear().sendKeys(originalValues[field]);
             });
     
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
         });
     }

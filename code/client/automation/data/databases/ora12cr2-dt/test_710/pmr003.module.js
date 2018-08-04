@@ -54,7 +54,7 @@ module.exports = {
                       grids: {
                         //Issues with converting exported data from Tip Legacy App; need to fix before I can add the grid here.
                         //   receivingDeliveryGrid: [],
-                          daysEarlyLateGrid: [
+                          scaleFactorGrid: [
                                   {"Days (Early/Late)":"-20","Scale Factor":"2"},
                                   {"Days (Early/Late)":"-10","Scale Factor":"1.5"},
                                   {"Days (Early/Late)":"-5","Scale Factor":"1.2"},
@@ -109,7 +109,7 @@ module.exports = {
                     //   },
                     //   grids: {
                     //       poDeliveryGrid: [],
-                    //       daysEarlyLateGrid: [
+                    //       scaleFactorGrid: [
                     //               {"Days (Early/Late)":"-20","Scale Factor":"2.1"},
                     //               {"Days (Early/Late)":"-5","Scale Factor":"1.5"},
                     //               {"Days (Early/Late)":"-1","Scale Factor":"1.2"},

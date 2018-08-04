@@ -24,26 +24,24 @@ try {
             this.reset();
         },
         setup: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.nonconformanceTab.click();
+            go.to(scNonconformance);
 
             scNonconformance.useNcDispositionScaleFactorsCheckbox.getAttribute('checked').then(function(checked) {
-                if (checked == 'true') {
-                    //Do nothing
-                } else {
+                if (checked != 'true') {
                     scNonconformance.useNcDispositionScaleFactorsCheckbox.click();
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
 		            comments.saveButton.click();
                 }
             });
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.nonconformanceTab.click();
+            go.to(nonconformance);
     
             var fieldStr = 'nonconformance.trueNcRatingField';
             nonconformance.trueNcRatingField.getAttribute('value').then(function(value) {
@@ -64,17 +62,15 @@ try {
             });
         },
         reset: function() {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             browser.wait(supplierCategory.scope.isPresent(), 5000);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.nonconformanceTab.click();
+            go.to(scNonconformance);
 
             scNonconformance.useNcDispositionScaleFactorsCheckbox.getAttribute('checked').then(function(checked) {
-                if (checked == data.expected.supplierCategory.tabs.nonconformance.checkboxes.useNcDispositionScaleFactorsCheckbox) {
-                    //Do nothing
-                } else {
+                if (checked != data.expected.supplierCategory.tabs.nonconformance.checkboxes.useNcDispositionScaleFactorsCheckbox) {
                     scNonconformance.useNcDispositionScaleFactorsCheckbox.click();
-                    supplierCategory.commentsTab.click();
+                    go.to(comments);
 		            comments.saveButton.click();
                 }
             });

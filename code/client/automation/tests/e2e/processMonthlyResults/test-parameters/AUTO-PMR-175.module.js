@@ -18,10 +18,10 @@ try {
             this.testFunction();
         },
         testFunction: function() {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.nonconformanceTab.click();
+            go.to(nonconformance);
             var fieldStr = 'nonconformance.lotsRatedField';
             since(fieldStr + ' does not exist.').expect(nonconformance.lotsRatedField.isPresent()).toBe(true);
             nonconformance.lotsRatedField.getAttribute('value').then(function(value) {

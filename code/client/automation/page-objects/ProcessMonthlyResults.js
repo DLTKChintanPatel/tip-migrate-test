@@ -1,6 +1,11 @@
+'use strict';
+var supplierManagement = requirePO('MegaMenu/Modals/SupplierManagement');
+
 var ProcessMonthlyResults = function () {
     var self = this;
     self.name = 'ProcessMonthlyResults';
+    self.parent = supplierManagement;
+    self.link = self.parent.processMonthlyResultsLink;
     self.title = browser.params.appTitle;
     self.url = browser.params.baseUrl + browser.params.appUrl + 'processmonthlyresults/';
     self.scope = $('processmonthlyresults');
@@ -49,12 +54,9 @@ var ProcessMonthlyResults = function () {
     self.twelveMonthTab = self.scope.$('a#twelveMonthTab');
     self.twelveMonthUrl = self.url+'twelvemonth';
 
-    self.goTo = function() {
-        browser.get(self.receivingDeliveryUrl);
-    };
-
     //This method needs to be fixed to account for the multiple selection options:
     self.enterSupplier = function(byRadioString,supplierId) {
+        //TODO: Rewrite below as ternary operators
         if(byRadioString == 'bySupplierRadio') {
             self.bySupplierRadio.click();
             self.supplierBySupplierField.click().clear().sendKeys(supplierId);

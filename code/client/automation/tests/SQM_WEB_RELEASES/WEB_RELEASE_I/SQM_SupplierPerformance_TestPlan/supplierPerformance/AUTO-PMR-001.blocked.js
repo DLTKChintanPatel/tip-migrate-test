@@ -1,0 +1,71 @@
+'use strict';
+var TipGrid = requirePO('TipGrid');
+var t = requireHelper('CommonTests');
+var processMonthlyResults = requirePO('ProcessMonthlyResults');
+var sql = requireHelper('SQLTools');
+var Chance = require('chance');
+var dataSet = require('./AUTO-PMR-001.data');
+var test = this;
+test.id = 'AUTO-PMR-001';
+test.requirements = 'No Matching Requirements';
+test.description = 'The Application shall evaluate Receiver records that contain the Supplier Number and Site Code if rating at the Site Code level.';
+
+describe(test.id + ' - ' + test.requirements + ' - ' + test.description, function () {
+    //TODO: Add function that will read BU from login API call and populate businessUnit variable that way
+    var businessUnit = browser.params.businessUnit;
+
+    beforeAll(function () {
+        browser.waitForAngularEnabled(false);
+        loginPage.fullLogin();
+
+        var chance = new Chance();
+        var recordQuery = 'SELECT RI_RECORD.SUPPLIER AS SUPPLIER,RI_RECORD.PART_NUMBER AS PART_NUMBER,RI_RECORD.DATE_REC AS DATE_REC FROM RI_RECORD INNER JOIN G_VENDOR ON RI_RECORD.SUPPLIER = G_VENDOR.V_NUMBER AND RI_RECORD.DATE_REC IS NOT NULL AND RI_RECORD.PART_NUMBER IS NOT NULL AND G_VENDOR.PARENT_V_NUMBER IS NULL AND G_VENDOR.BUSINESS_UNIT = \'' + businessUnit + '\' AND RI_RECORD.BUSINESS_UNIT = \'' + businessUnit + '\'';
+        sql.query(recordQuery).then(function (result) {
+            console.log('Size of returned results: ' + result.length);
+            var num = chance.integer({
+                min: 0,
+                max: result.length - 1
+            });
+            console.log('num: ', num);
+            test.input = {
+                processBy: 'byPartNumberRadio',
+                supplierId: result[num]['SUPPLIER'],
+                // supplierId: supplierId,
+                partNumber: result[num]['PART_NUMBER'],
+                month: ((result[num]['DATE_REC'].getMonth()) + 1),
+                year: (result[num]['DATE_REC'].getFullYear())
+            };
+            console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));
+            // console.log('Input used: ' + JSON.stringify(result[num]));
+        });
+        go.to(processMonthlyResults);
+    });
+
+
+    it('Can calculate ratings given a Supplier and Part Number as input', function () {
+        processMonthlyResults.enterData(test.input);
+        processMonthlyResults.calculateButton.click();
+    });
+
+    using(dataSet, function (tab) {
+        it('Uses the given Part Number for all results returned in the ' + tab.pageObj.name + ' grid', function () {
+            go.to(tab.pageObj);
+
+            var tipGrid = new TipGrid(tab.grid);
+
+            tipGrid.mapColumns(["Part Number"]).then(function (rows) {
+                if (rows.length > 0) {
+                    rows.forEach(function (row) {
+                        since('Rating calculation should only use part number \'#{expected}\' but it includes part number \'#{actual}\'').expect(row["Part Number"]).toBe(test.input.partNumber);
+                    });
+                }
+            });
+        });
+
+        using(tab.fields, function (field) {
+            it(field.name + '\'s value is a number', function () {
+                t.containsNumber(field);
+            });
+        });
+    });
+});

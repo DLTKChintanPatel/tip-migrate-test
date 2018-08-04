@@ -2,9 +2,11 @@ var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var Nonconformance = function () {
     var self = this;
-    self.name = "Nonconformance";
-    self.url = processMonthlyResults.nonconformanceUrl;
-    self.scope = processMonthlyResults.scope.$('pmrnonconformance');
+    self.parent = processMonthlyResults;
+    self.name = self.parent.name + ".Nonconformance";
+    self.link = self.parent.nonconformanceTab;
+    self.url = self.parent.nonconformanceUrl;
+    self.scope = self.parent.scope.$('pmrnonconformance');
     self.nonconformanceGrid = self.scope.$('tipgrid[results="vm.domain.ncLineRecordsData"]');
     self.scaleFactorGrid = self.scope.$('tipgrid[results="vm.domain.settings.srNcScales"]');
 

@@ -2,11 +2,13 @@ var processMonthlyResults = requirePO('ProcessMonthlyResults');
 
 var PODelivery = function () {
     var self = this;
-    self.name = "PODelivery";
-    self.url = processMonthlyResults.poDeliveryUrl;
-    self.scope = processMonthlyResults.scope.$('podelivery');
+    self.parent = processMonthlyResults;
+    self.name = self.parent.name + ".PODelivery";
+    self.link = self.parent.poDeliveryTab;
+    self.url = self.parent.poDeliveryUrl;
+    self.scope = self.parent.scope.$('podelivery');
     self.poDeliveryGrid = self.scope.$('tipgrid[results="vm.domain.poDeliveriesData"]');
-    self.daysEarlyLateGrid = self.scope.$('tipgrid[results="vm.domain.settings.srPoScales"]');
+    self.scaleFactorGrid = self.scope.$('tipgrid[results="vm.domain.settings.srPoScales"]');
 
     //Main section
     self.allowableDaysEarlyField = self.scope.$('input[ng-model="vm.domain.settings.poEarlyShipDays"]');

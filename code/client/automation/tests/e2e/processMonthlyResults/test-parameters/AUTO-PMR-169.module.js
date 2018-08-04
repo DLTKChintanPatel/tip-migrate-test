@@ -19,12 +19,12 @@ try {
             this.testFunction();
         },
         testFunction: function () {
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             var piecesSum = 0;
             var lotsSum = 0;
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.nonconformanceTab.click();
+            go.to(nonconformance);
             nonconformance.lotsRatedField.getAttribute('value').then(function (lotsRated) {
                 nonconformance.piecesRatedField.getAttribute('value').then(function (piecesRated) {
                     var tipGrid = new TipGrid(nonconformance.nonconformanceGrid);

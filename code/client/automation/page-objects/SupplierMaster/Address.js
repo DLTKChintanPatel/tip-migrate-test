@@ -2,9 +2,11 @@
 var supplierMaster = requirePO('SupplierMaster');
 var Address = function () {
     var self = this;
-    self.name = "Address";
-    self.url = supplierMaster.addressUrl;
-    self.scope = supplierMaster.scope.$('div#SMAddressParentId');
+    self.parent = supplierMaster;
+    self.name = self.parent.name + ".Address";
+    self.link = self.parent.addressTab;
+    self.url = self.parent.addressUrl;
+    self.scope = self.parent.scope.$('smaddress');
 
     //Address Tab
     self.siteCodeField = self.scope.$('input#siteCode');

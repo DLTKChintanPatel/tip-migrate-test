@@ -29,31 +29,31 @@ module.exports = {
         var checkboxes = ['dateScheduled','datePromised','dateMrpNeeded'];
         
         checkboxes.forEach(function(item) {
-            topMenu.select('supplierCategoryLink');
+            go.to(supplierCategory);
             list.selectSupplierCategory(data.expected.supplier.category);
-            supplierCategory.poTab.click();
+            go.to(po);
             var checkbox = eval('po.'+ item + 'Checkbox');
             checkbox.click();
-            supplierCategory.commentsTab.click();
+            go.to(comments);
             comments.saveButton.click();
-            sideMenu.processMonthlyResultsLink.click();
+            go.to(processMonthlyResults);
             processMonthlyResults.enterData(data.input);
             processMonthlyResults.calculateButton.click();
-            processMonthlyResults.poDeliveryTab.click();
+            go.to(poDelivery);
             var radio = eval('poDelivery.' + item + 'Radio');
             expect(radio.getAttribute('checked')).toEqual('true');
         });
     },
     reset: function() {
-        topMenu.select('supplierCategoryLink');
+        go.to(supplierCategory);
         list.selectSupplierCategory(data.expected.supplier.category);
-        supplierCategory.poTab.click(); 
+        go.to(po); 
         if(data.expected.supplierCategory.tabs.po.checkboxes.dateScheduledCheckbox == 'true') { po.dateScheduledCheckbox.click(); }
         else if(data.expected.supplierCategory.tabs.po.checkboxes.datePromisedCheckbox == 'true') { po.datePromisedCheckbox.click(); }
         else if(data.expected.supplierCategory.tabs.po.checkboxes.dateMrpNeededCheckbox == 'true') { po.dateMrpNeededCheckbox.click(); }
-        supplierCategory.commentsTab.click();
+        go.to(comments);
         comments.saveButton.click();
-        sideMenu.processMonthlyResultsLink.click();
+        go.to(processMonthlyResults);
     }
 }
 } catch(e) {
