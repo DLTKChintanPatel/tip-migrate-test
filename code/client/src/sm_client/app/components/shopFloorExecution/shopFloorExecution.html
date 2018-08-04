@@ -180,7 +180,7 @@
                     {{vm.vari[0].SFE_IP_INSPECTION}}
                 </a>
         </li>
-        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' && vm.domain.userHasSkill && vm.sfeNCAccess">
+        <li id="sfeNonconformance" role="presentation" ui-sref-active="active" style="max-width:19em" ng-if="vm.domain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' && vm.domain.userHasSkill && vm.sfeNCAccess && vm.sfePwadmin.allowViewNonconformTab === 'T'">
             <a id="sfe_nonconformance" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" ui-sref="app.shopfloorexecution.sfenonconformance.sfenclist"
                 aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].NONCONFORMANCE}}
@@ -208,7 +208,9 @@
     </ul>
 </div>
 </div>
-<div class="row margin-btn-rows" style="margin-left: -15px;margin-right: -15px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'">
+<!-- <div class="row margin-btn-rows" style="margin-left: -15px;margin-right: -15px" ng-hide="vm.domain.tab == 'IP' || vm.domain.tab =='NC'"> -->
+    <!-- Per Jim wants this header in ip and nc -->
+    <div class="row margin-btn-rows" style="margin-left: -15px;margin-right: -15px">
     <!-- <div class="col-md-1 col-sm-1">
     </div> -->
     <div class="col-md-12 col-sm-12 col-xs-12">
@@ -881,7 +883,7 @@
                             </div>
                         </div>
                     </div>
-                    <div ng-hide="vm.witnessAuthenticated">
+                    <div ng-if="vm.hasWitnessIframe" ng-hide="vm.witnessAuthenticated">
                         <iframe><p>remove this line for the real iframe</p>
                             <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                             <p>Your browser does not support iframes.</p>

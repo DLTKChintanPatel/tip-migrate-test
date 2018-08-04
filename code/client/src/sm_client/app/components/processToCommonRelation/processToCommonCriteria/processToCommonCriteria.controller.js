@@ -105,6 +105,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
+            
             if ( e.data.businessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
@@ -142,7 +143,8 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 return;
             }
             if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                // e.component.columnOption( "statusCode", "cssClass", 'readonly' );
+                e.component.columnOption("criteriaCode", "allowEditing", false);
             }
         };
         gridConfig.onRowInserting = ( e ) => {
@@ -328,7 +330,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                     var processToCrit = {
                         "processCode":  this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                         "criteriaCode": data[i].critCode,
-                        "businessUnit": data[i].businessUnit,
+                        "businessUnit": this.userData.businessUnit,
                         "loginId":      this.userData.loginId
                     };
                     params.processToCritList.push( processToCrit );

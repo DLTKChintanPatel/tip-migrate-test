@@ -1339,7 +1339,7 @@ $screen-md-min: 992px !default;
 	/* Page Header Fixed */
 	#stickySidebar {
       position: fixed;
-      z-index: 9999999 !important;
+      z-index: 1000 !important;
     }
 }
 
@@ -1860,7 +1860,7 @@ $screen-md-min: 992px !default;
         .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover {
           width: 256px !important;
           position: relative !important;
-          z-index: 10000;
+          z-index: 1000;
           display: block !important; }
           .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover > a {
             -webkit-border-radius: 0 4px 0 0;
@@ -1883,7 +1883,7 @@ $screen-md-min: 992px !default;
           .page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed > li:hover > .sub-menu {
             width: 210px;
             position: absolute;
-            z-index: 2000;
+            z-index: 1000;
             left: 46px;
             margin-top: 0;
             top: 100%;
@@ -2000,14 +2000,14 @@ $screen-md-min: 992px !default;
   .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover {
     width: 235px !important;
     display: block;
-    z-index: 10000; }
+    z-index: 1000; }
     .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu {
       width: 235px !important; }
       .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu .selected {
         display: none !important; }
   .page-sidebar-closed.page-sidebar-fixed.page-sidebar-reversed .page-sidebar:hover {
     width: 235px !important;
-    z-index: 10000;
+    z-index: 1000;
     margin-left: -235px !important; }
     .page-sidebar-closed.page-sidebar-fixed.page-sidebar-reversed .page-sidebar:hover .page-sidebar-menu {
       width: 235px !important; }
@@ -2017,7 +2017,7 @@ $screen-md-min: 992px !default;
   .page-sidebar-menu.page-sidebar-menu-hover-submenu li .sub-menu {
     display: none;
     width: 210px;
-    z-index: 2000;
+    z-index: 1000;
     position: absolute;
     -webkit-border-radius: 4px;
     -moz-border-radius: 4px;
@@ -2130,7 +2130,7 @@ $screen-md-min: 992px !default;
   .page-full-width .page-sidebar-menu {
     display: block; }
   .page-sidebar-mobile-offcanvas .page-sidebar-wrapper {
-    z-index: 10000;
+    z-index: 1000;
     position: fixed;
     top: 0;
     bottom: 0;

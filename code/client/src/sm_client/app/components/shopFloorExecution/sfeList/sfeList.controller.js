@@ -1,4 +1,4 @@
-// LINT_TAG C162C246DA277E9FBD4CCB1D5AB098748287A12C912CECB92925686B9583B0F1
+// LINT_TAG 94047F73E07C4F6A1A58CC51287C5A61D1E20C7D7E4C03776FB7C215B30D38E9
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -181,6 +181,12 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        gridConfig.filterRow = {
+            "visible": 'true'
+        };
+        gridConfig.filterPanel = {
+            "visible": 'true'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -229,7 +235,21 @@ class SfeListController extends ShopFloorExecutionController {
                         } );
                 }
             } else {
-                e.component.selectRowsByIndexes( lastSelectedRow );
+                if (lastSelectedRow) {
+                    e.component.selectRowsByIndexes(lastSelectedRow);
+                } else {
+
+                    let columnCount = dataGrid.columnCount();
+                    let hiddenColumns = [];
+                    let i;
+                    dataGrid.beginUpdate();
+                    for (i = 0; i < columnCount; i++) {
+                        dataGrid.columnOption(i, 'selectedFilterOperation', undefined);
+                        dataGrid.columnOption(i, 'sortOrder', undefined);
+                        dataGrid.columnOption(i, 'filterValue', undefined);
+                    }
+                    dataGrid.endUpdate();
+                }
             }
             // if there is only 1 work order, and that work order does not have any operations
             // if ( self.domain.current.gridData.length == 1 && !( self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.routeReleased == "T" ) ) {
@@ -257,7 +277,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'sfeList.onRowClick', e );
 
-            if ( e.key && e.rowType != 'group' ){
+            if ( e.key && e.rowType != 'group' ) {
                 let rowData = e.key;
                 let promise1 = super.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
                 promise1.then( result => {

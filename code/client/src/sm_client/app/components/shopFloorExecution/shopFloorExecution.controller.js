@@ -1,4 +1,4 @@
-// LINT_TAG BA6A6D63855682BEEC79453C62CD06D228CE91213A774D6149D93EF77039BEE9
+// LINT_TAG D301D736D65A244365ED45EF6F04C16BAB7EE2271C07DC76DE33E1D49FD87C82
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -59,7 +59,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         this.sfeViewOnly = ( this.userData.menuAccessMap.SFEfrmSfeProcess822.accessType === 'E' ? false : true );
         this.sfeIPAccess = this.userCanViewPage( this.userData.menuAccessMap.IPfrmIpInspect4 );
-        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 ) && this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
+        this.sfeNCAccess = this.userCanViewPage( this.userData.menuAccessMap.NCfrmNcProcess65 );
         this.sfeTestAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnTestInsp5 );
         this.snTcAccess = this.userCanViewPage( this.userData.menuAccessMap.SNfrmSnConfiguration20 );
 
@@ -735,24 +735,27 @@ class ShopFloorExecutionController extends ComponentController {
 
     //get SFE PwAdmin Data
     getPwadmin () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        return this.dataService.getSFEPwAdmin( params )
-            .then( data => {
-                $log.info( 'get sfepwadmin: ', data.data );
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    angular.element( "#warningModalParent" ).modal( "show" );
-                } else {
-                    this.domain.setSfePwadmin( data.data.sfePwAdmin );
-                    this.sfePwadmin = data.data.sfePwAdmin;
-                    if ( this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T" ) {
-                        this.completionsVisible = true;
+        if(!this.sfePwadmin){
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getSFEPwAdmin( params )
+                .then( data => {
+                    $log.info( 'get sfepwadmin: ', data.data );
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        angular.element( "#warningModalParent" ).modal( "show" );
+                    } else {
+                        this.domain.setSfePwadmin( data.data.sfePwAdmin );
+                        this.sfePwadmin = data.data.sfePwAdmin;
+                        if ( this.sfePwadmin && this.sfePwadmin.shopFloorManufacturing == "T" ) {
+                            this.completionsVisible = true;
+                        }
                     }
-                }
-            } );
+                } );
+        }
+        
     }
 
     refreshCurrentData () {
@@ -1814,7 +1817,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelGridContainer = 'tcLowerLevelGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
-        this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
+        this.isSerialized = ( this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0 ) ? true : false;
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig( !this.recordIsViewOnly, this.isSerialized );
     }
 
@@ -1981,7 +1984,7 @@ class ShopFloorExecutionController extends ComponentController {
             };
             this.dataService.sfeDeleteTool( params ).then( result => {
                 this.startOperationIfNotStarted();
-            }); //Delete from database.
+            } ); //Delete from database.
             shopToolsGridData.splice( index, 1 ); //Delete tool from tool storage array.
         }
     }
@@ -2424,6 +2427,9 @@ class ShopFloorExecutionController extends ComponentController {
 
             } else {
                 this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
+                if ( this.clockOnActive && data.data.isStepComplete == true ) {
+                    this.clockOff();
+                }
             }
         } );
     }
@@ -3383,7 +3389,7 @@ class ShopFloorExecutionController extends ComponentController {
         if ( this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W' ) {
             this.shopFloorExecutionService.startWorkOrderOperation ( this.getWorkOrderStep() ).then( data => {
                 this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
-            });
+            } );
         }
     }
 }

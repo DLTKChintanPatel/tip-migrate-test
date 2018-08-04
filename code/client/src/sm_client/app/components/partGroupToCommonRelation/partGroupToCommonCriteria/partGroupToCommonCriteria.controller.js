@@ -135,7 +135,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 return;
             }
             if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                e.component.columnOption("criteriaCode", "allowEditing", false);
             }
         };
         gridConfig.onRowInserting = ( e ) => {
@@ -311,7 +312,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 var opToCrit = {
                     "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
                     "criteriaCode": data[i].critCode,
-                    "businessUnit": data[i].businessUnit,
+                    "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };
                 params.pgToCritList.push( opToCrit );

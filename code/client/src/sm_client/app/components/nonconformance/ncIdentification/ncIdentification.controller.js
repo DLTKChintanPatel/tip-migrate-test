@@ -52,7 +52,9 @@ class NcIdentificationController extends NonconformanceController {
         this.supplierListGridData = [];
         this.continueWithoutSaving = false;
         this.traceGridData = [];
+        this.traceGridDataIndexMap = [];
         this.assignGridData = [];
+        this.assignGridDataIndexMap = [];
         this.assocaitedReceiversGridCanEdit = false;
         this.cleanupAssocWO();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -536,6 +538,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.isNcViewOnly = false;
                         this.domain.setSelectedListRow( row );
                     }
+                    this.disableNcQtyFldIfSerialized();
 
                     if ( this.isNcUpdating ) {
                         this.updateViews();
@@ -1108,6 +1111,7 @@ class NcIdentificationController extends NonconformanceController {
         // Tool related fields use the same Validate rule
         this.setElementState( "ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F" );
         this.setElementState( "gtCommRefNum", "T", this.ncType.gageValidate, "F" );
+        this.disableNcQtyFldIfSerialized();
     }
 
     assignViewDataSources ( criticalView, quantityView, standardView, partView, adminDrawerView ) {
@@ -1910,6 +1914,7 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.isWorkflowEnabled = ( this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T" ) ? true : false;
         this.isWorkflowReadOnly = !( this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess );
+        
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -3089,7 +3094,7 @@ class NcIdentificationController extends NonconformanceController {
 
                 } else {
                     if ( data.receiverTraceabilityList && data.receiverTraceabilityList.length > 0 ) {
-                        angular.element( "#allocateDeallocateTraceableModal" ).modal( "show" );
+                        angular.element( "#allocateDeallocateTraceableGridModal" ).modal( "show" );
                         this.traceGridConfig = this.getTraceableGridConfig( this.tracebilityMode );
                         this.assignGridConfig = this.getTraceableGridConfig( this.tracebilityMode );
                         this.assignGridData = data.receiverTraceabilityList;
@@ -3102,7 +3107,72 @@ class NcIdentificationController extends NonconformanceController {
             } );
         }
     }
+// for WO serial number modal
+    inputSerial () {
+        var found = false;
+        var selectedOpts = $( '#assignedSerial option' );
+        let foundOpts = [];
+        for ( var i = 0 ;i < selectedOpts.length ;i++ ) {
+            if ( selectedOpts[i].value == $( '#inputAssignedSerial' ).val() ) {
+                found = true;
+                foundOpts.push(selectedOpts[i]);
+                this.manageAssignedUnassignedSerials( this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, foundOpts );
+                $( '#inputAssignedSerial' ).val( "" );
+                break;
+            }
+        }
+        if ( found == false ) {
+            selectedOpts = $( '#unassignedSerial option' );
+            // console.log($('#inputAssignedSerial').val());
+            for ( i = 0 ;i < selectedOpts.length ;i++ ) {
+                if ( selectedOpts[i].value == $( '#inputAssignedSerial' ).val() ) {
+                    found = true;
+                    foundOpts.push(selectedOpts[i]);
+                    this.manageAssignedUnassignedSerials( this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, foundOpts );
+                    $( '#inputAssignedSerial' ).val( "" );
+                    break;
+                }
+            }
+        }
+    }
 
+    manageAssignedUnassignedSerials ( arrayFrom, arrayFromIndexMap, arrayTo, arrayToIndexMap, selectedOpts ) {
+        var x = "STAHP HERE";
+        if ( selectedOpts ) {
+            for ( let i = 0;i < selectedOpts.length;i++ ) {
+                let elementIndex = arrayFromIndexMap.indexOf( selectedOpts[i].value );
+                if ( elementIndex > -1 ) {
+                    arrayTo.push( arrayFrom[elementIndex] );
+                    arrayFrom.splice( elementIndex, 1 );
+                    arrayToIndexMap.push( arrayFromIndexMap[elementIndex] );
+                    arrayFromIndexMap.splice( elementIndex, 1 );
+                }
+            }
+        }
+    }
+
+    snTraceMoveRight () {
+        var selectedOpts = $( '#unassignedSerial option:selected' );
+        this.manageAssignedUnassignedSerials( this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, selectedOpts );
+    }
+
+    snTraceMoveRightAll () {
+        var selectedOpts = $( '#unassignedSerial option' );
+        this.manageAssignedUnassignedSerials( this.traceGridData, this.traceGridDataIndexMap, this.assignGridData, this.assignGridDataIndexMap, selectedOpts );
+    }
+
+    snTraceMoveLeft () {
+        var selectedOpts = $( '#assignedSerial option:selected' );
+        this.manageAssignedUnassignedSerials( this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, selectedOpts );
+    }
+
+    snTraceMoveLeftAll () {
+        var selectedOpts = $( '#assignedSerial option' );
+        this.manageAssignedUnassignedSerials( this.assignGridData, this.assignGridDataIndexMap, this.traceGridData, this.traceGridDataIndexMap, selectedOpts );
+    }
+    //for WO serial modal
+
+    //for RI modal
     moveTraceToAssign () {
         this.moveGridData( this.moveData, this.traceGridData, this.assignGridData );
     }
@@ -3119,7 +3189,8 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
     }
-
+    //for RI modal
+    
     getTraceableGridConfig ( tracebilityMode ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         if ( tracebilityMode == 'RI' ) {
@@ -3484,8 +3555,10 @@ class NcIdentificationController extends NonconformanceController {
                 if ( defaultAssigned ) {
                     this.traceGridData = [];
                     this.assignGridData = data.data.serialAssignList;
+                    this.assignGridDataIndexMap = this.assignGridData.map(function(x) {return x.serialnum; });
                 } else {
                     this.traceGridData = data.data.serialAssignList;
+                    this.traceGridDataIndexMap = this.traceGridData.map(function(x) {return x.serialnum; });
                     this.assignGridData = [];
                 }
             }
@@ -3619,6 +3692,12 @@ class NcIdentificationController extends NonconformanceController {
                 } );
             }
         } );
+    }
+
+    disableNcQtyFldIfSerialized(){
+        if(this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T"){
+            this.lookUpUIElementById["ncQtyNc"].isReadOnly =  true
+        }
     }
 }
 

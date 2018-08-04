@@ -132,12 +132,13 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 return;
             }
             if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
+                e.component.columnOption("criteriaCode", "allowEditing", false);
             }
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
-            e.data.criteriaCode = e.data.criteriaCode.toUpperCase();
+            e.data.criteriaCode = e.data.criteriaCode ? e.data.criteriaCode.toUpperCase() : null;
 
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
@@ -296,7 +297,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 var opToCrit = {
                     "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
                     "criteriaCode":  data[i].critCode,
-                    "businessUnit":  data[i].businessUnit,
+                    "businessUnit":  this.userData.businessUnit,
                     "loginId":       this.userData.loginId
                 };
                 params.opToCritList.push( opToCrit );
