@@ -10,6 +10,7 @@ import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFind
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
+import { hideLeftPane, showLeftPane } from '../../splitter'
 
 class ShopFloorExecutionController extends ComponentController {
     constructor ( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
@@ -2030,12 +2031,14 @@ class ShopFloorExecutionController extends ComponentController {
         $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
         document.getElementById( "operationQuickView" ).style.width = "";
         //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
+        showLeftPane();
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
         dataGrid.refresh();
     }
 
     hideSideBar () {
+        hideLeftPane();
         document.getElementById( "operationQuickView" ).style.width = "0px";
         document.getElementById( "shopFloorUi" ).style.marginLeft = "0px";
     }
