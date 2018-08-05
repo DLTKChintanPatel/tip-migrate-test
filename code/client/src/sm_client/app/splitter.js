@@ -7,7 +7,6 @@ let splitter = angular.module('bgDirectives', [])
     transclude: true,
     scope: {
       orientation: '@',
-      minHeight: '=',
       id: '@'
     },      
     template: '<div class="split-panes {{orientation}}" ng-transclude></div>',
@@ -22,8 +21,6 @@ let splitter = angular.module('bgDirectives', [])
       };
     }],
     link: function(scope, element, attrs) {
-      if(scope.minHeight)
-        element.css('height', scope.minHeight + "px");
       var id = scope.id + "_split_handler"
       var handler = angular.element('<div id="' + id + '" class="split-handler"></div>');
       id = scope.id;
@@ -115,26 +112,26 @@ let splitter = angular.module('bgDirectives', [])
 });
 
 export function hideLeftPane(splitterGenericName){
-let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
-let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
-let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
-leftPane.css("width", "0");
-splitHandler.css("width", "0");
-rightPane.css("left", "0");
-rightPane.css("right", "0");
+  let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+  let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+  let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+  leftPane.css("width", "0");
+  splitHandler.css("width", "0");
+  rightPane.css("left", "0");
+  rightPane.css("right", "0");
 }
 
 export function showLeftPane(splitterGenericName){
-let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
-let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
-let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
-leftPane.css("width", "50%");
-let width = leftPane[0].getBoundingClientRect().width;
-splitHandler.css("left", width);
-splitHandler.css("width", "10");
-width += 10;
-rightPane.css("left", width);
-rightPane.css("right", "0");
+  let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+  let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+  let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+  leftPane.css("width", "50%");
+  let width = leftPane[0].getBoundingClientRect().width;
+  splitHandler.css("left", width);
+  splitHandler.css("width", "10");
+  width += 10;
+  rightPane.css("left", width);
+  rightPane.css("right", "0");
 }
 
 export default splitter;
