@@ -7,23 +7,26 @@ let splitter = angular.module('bgDirectives', [])
     transclude: true,
     scope: {
       orientation: '@',
-      minHeight: '='
+      minHeight: '=',
+      id: '@'
     },      
     template: '<div class="split-panes {{orientation}}" ng-transclude></div>',
     controller: ['$scope', function ($scope) {
       $scope.panes = [];
-      
       this.addPane = function(pane){
         if ($scope.panes.length > 1) 
           throw 'splitters can only have two panes';
+        pane.elem[0].setAttribute("id", $scope.id + "_" + "pane" + "_" + $scope.panes.length);
         $scope.panes.push(pane);
         return $scope.panes.length;
       };
     }],
     link: function(scope, element, attrs) {
-      var handler = angular.element('<div class="split-handler"></div>');
       if(scope.minHeight)
-          element.css('min-height', scope.minHeight + "px");
+        element.css('height', scope.minHeight + "px");
+      var id = scope.id + "_split_handler"
+      var handler = angular.element('<div id="' + id + '" class="split-handler"></div>');
+      id = scope.id;
       var pane1 = scope.panes[0];
       var pane2 = scope.panes[1];
       var vertical = scope.orientation == 'vertical';
@@ -31,6 +34,15 @@ let splitter = angular.module('bgDirectives', [])
       var pane2Min = pane2.minSize || 0;
       var drag = false;
       var lst_x = 0;
+
+      if(!vertical) {
+        let previousWidth = localStorage.getItem(scope.id);
+        if(previousWidth) {
+          pane1.elem.css("width", previousWidth);
+          handler.css("left", previousWidth);
+          pane2.elem.css("left", previousWidth + 10);
+        }
+      }
       
       pane1.elem.after(handler);
       
@@ -64,6 +76,7 @@ let splitter = angular.module('bgDirectives', [])
             return;
           var dx = pane1Width + pos;
           pane1.elem.css('width', dx + 'px');
+          localStorage.setItem(id, dx + '');
           handler.css('left', dx + 'px');
           pane2.elem.css('left', dx + 10 + 'px');
           dx = totalWidth - dx - 10;
@@ -100,5 +113,28 @@ let splitter = angular.module('bgDirectives', [])
     }
   };
 });
+
+export function hideLeftPane(splitterGenericName){
+let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+leftPane.css("width", "0");
+splitHandler.css("width", "0");
+rightPane.css("left", "0");
+rightPane.css("right", "0");
+}
+
+export function showLeftPane(splitterGenericName){
+let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+leftPane.css("width", "50%");
+let width = leftPane[0].getBoundingClientRect().width;
+splitHandler.css("left", width);
+splitHandler.css("width", "10");
+width += 10;
+rightPane.css("left", width);
+rightPane.css("right", "0");
+}
 
 export default splitter;
