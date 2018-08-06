@@ -1,3 +1,4 @@
+// LINT_TAG 2EBBEB358681F075EABC9DA3E269BF9CA23124B971C4A822EE20CF457BB28DF0
 'use strict';
 import sfeWorkInstruction from '../sfeWorkInstruction.controller';
 import GridController from '../../../grid/grid.controller';
@@ -92,7 +93,11 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.workInstructions.selectedWoIndex = 0;
-                    self.domain.workInstructions.selectedWo = this.domain.workInstructions.routingList[0];
+                    if(this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length > 0){
+                        self.domain.workInstructions.selectedWo = this.domain.workInstructions.routingList[0];
+                    } else {
+                        self.domain.workInstructions.selectedWo = null;
+                    }
                 }else{
                     e.component.selectRowsByIndexes(self.domain.workInstructions.selectedWoIndex);
                 }
