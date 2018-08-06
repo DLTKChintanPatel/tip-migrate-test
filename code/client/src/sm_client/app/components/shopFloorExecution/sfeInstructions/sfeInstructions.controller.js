@@ -110,34 +110,33 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
     }
 
-    setSpecificInstructions () {
-        if ( this.instructionData.instructionData.length > 0 ) {
-            let thisInstruction = this.instructionData.instructionData[this.currentIndex];
-            if ( thisInstruction.attatchment ) {
-                this.instructionImage = thisInstruction.attatchment.attachment;
-            } else {
-                this.instructionImage = null;
-            }
+    setSpecificInstructions() {
+        this.instructionImage = null;
+        this.memoText = null;
+        $("#instructionsMemo").html("");
+        this.instructionAttachSettings.attachmentGrp = 0;
 
-            this.memoText = thisInstruction.memoText;
-            $( "#instructionsMemo" ).html( this.memoText );
-            this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
-            this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
-            this.zoom = 1;
-            $( '#sfeImageDiv img' ).css( 'transform', 'scale(' + this.zoom + ')' );
-        } else {
-            this.instructionImage = null;
-            this.memoText = null;
-            $( "#instructionsMemo" ).html( "" );
-            this.instructionAttachSettings.attachmentGrp = 0;
+        if (this.instructionData.instructionData.length > 0) {
+            let thisInstruction = this.instructionData.instructionData[this.currentIndex];
+            if (thisInstruction) {
+                if (thisInstruction.attatchment) {
+                    this.instructionImage = thisInstruction.attatchment.attachment;
+                }
+                this.memoText = thisInstruction.memoText;
+                $("#instructionsMemo").html(this.memoText);
+                this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
+                this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
+                this.zoom = 1;
+                $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+            }
         }
 
-        if ( this.instructionImage == null ) {
-            if ( angular.element( "#sfeImageDiv" ).is( ":visible" ) ) {
+        if (this.instructionImage == null) {
+            if (angular.element("#sfeImageDiv").is(":visible")) {
                 this.toggleImage();
             }
         } else {
-            if ( angular.element( "#sfeImageDiv" ).is( ":hidden" ) ) {
+            if (angular.element("#sfeImageDiv").is(":hidden")) {
                 this.toggleImage();
             }
         }
