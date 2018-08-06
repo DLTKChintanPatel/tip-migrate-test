@@ -237,9 +237,12 @@ class Enums {
         this.SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaList";
         this.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "specificCriteriaHistoryListGridContainer";
         this.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryList";
-        this.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "vm.specCritWizListGridContainer" 
-        this.SPEC_CRIT_WIZ_LIST_GRID_CONFIG = "vm.specCritWizListGridConfig" 
-        this.SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "vm.specCritWizListGenericName"
+        this.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCritWizListGridContainer" ;
+        this.SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCritWizListGenericName";
+        this.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "newSpecCritGridContainer"
+        this.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "newSpecCritGenericName"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "prevSpecCritGridContainer"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "prevSpecCritGenericName"
 
 
         //Specific Instruction

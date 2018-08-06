@@ -2,6 +2,9 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
+import GridController from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
+
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -26,6 +29,13 @@ class SpecificCriteriaController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
+        let self = this;
+
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.specCritWizListGridConfig = self.getSpecCritWizListGridConfig( );
+        } );
+        
 
         this.lookupObj = {
             "partNumber":    "PART_NUMBER",
@@ -37,8 +47,21 @@ class SpecificCriteriaController extends ComponentController {
         this.gridCanEdit = false
         this.specCritWizList = []
         this.specCritWizListGridContainer = this.enums.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER
-        this.specCritWizListGridConfig = this.enums.SPEC_CRIT_WIZ_LIST_GRID_CONFIG
+        this.specCritWizListGridConfig = this.getSpecCritWizListGridConfig();
         this.specCritWizListGenericName = this.enums.SPEC_CRIT_WIZ_LIST_GENERIC_NAME
+
+        this.newSpecCritList = []
+        this.newSpecCritGridContainer = this.enums.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER
+        this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
+        this.newSpecCritGenericName = this.enums.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME
+
+        this.prevSpecCritList = []
+        this.prevSpecCritGridContainer = this.enums.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER
+        this.prevSpecCritGridConfig = this.getPrevSpecCritWizListGridConfig();
+        this.prevSpecCritGenericName = this.enums.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME
+        this.isCritCreated = false
+
+        this.showError = false
     }
 
     getIpSetup () {
@@ -60,6 +83,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = false;
         this.domain.createNewDisable = false;
+        this.domain.headerDisable = false
         this.updateHeaderInfo( record );
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
@@ -186,11 +210,16 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.recordCreationInProcess = false;
+        this.domain.headerDisable = false
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
     createNewCrit () {
         this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+    }
+
+    copyHeader(){
+        this.critCodeScope.$broadcast( 'COPY_HEADER' );
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -285,6 +314,7 @@ class SpecificCriteriaController extends ComponentController {
                     this.domain.currentGridResults.push( data.data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                     this.domain.criteriaGridData.push( data.data.critRecord );
+                    // this.domain.headerDisable = false
                 }
                 // if ( params.isUpdating ) {
                 //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
@@ -315,6 +345,12 @@ class SpecificCriteriaController extends ComponentController {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.saveDataToDb();
                 break;
+            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
+                this.createCritFromWizard();
+                break
+            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
+                angular.element( '#copyWizardModal' ).modal( 'hide' );
+                break
             default:
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
@@ -331,9 +367,14 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     softWarningMessageClickNo () {
-        switch ( this.warningMessage ) {
+        switch ( this.warningMewarningYesNoMessagessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
+            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
+                break;
+            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
+                this.initializeWizardObjs();
+                break
             default:
                 this.doFocus();
                 break;
@@ -489,12 +530,23 @@ class SpecificCriteriaController extends ComponentController {
 
     // Copy Wizard 
     openCopyWizard(){
+        this.copyWizQuery = {}
         angular.element("#copyWizardModal").modal("show");
+        this.initializeWizardObjs();
+    }
+
+    initializeWizardObjs(){
         this.copyWizQuery = {}
         this.specCritWizList = []
         this.newHeaderObj = {}
         this.selectedCritCopyFromList = []
-        this.specCritWizListGridConfig = {}
+        this.isCritCreated = false;
+        this.prevSpecCritList = []
+        this.newSpecCritList = []
+        $("#critQueryResultTab").hide();
+        $("#newHeaderTab").hide();
+        $("#copyCriteriaResultTab").hide();
+        angular.element("#critQueryTab").trigger("click")
     }
 
     queryCriteria(){
@@ -513,12 +565,27 @@ class SpecificCriteriaController extends ComponentController {
                 angular.element("#specCriteriaParentWarningModal").modal("show")
             }
             else{
+                $("#critQueryResultTab").show();
+                this.specCritWizList = []
+                this.newHeaderObj = {}
+                this.selectedCritCopyFromList = []
+                this.isCritCreated = false;
                 this.specCritWizList = data.data.ipCriteriaList?  data.data.ipCriteriaList : [];
-                this.specCritWizListGridConfig = {}
-                this.specCritWizListGridConfig = this.getSpecCritWizListGridConfig()
-                angular("#critQueryResultTab").trigger('click');
+                angular.element("#critQueryResultTab").trigger('click');
+                this.refreshQueryResultGrid()
             }
         })
+    }
+
+    refreshQueryResultGrid(){
+        setTimeout(getGridInstance(this.specCritWizListGridContainer).refresh(), 50);
+    }
+
+    refreshCopyCritResultGrids(){
+        setTimeout(function(){
+            getGridInstance(this.newSpecCritGridContainer).refresh()
+            getGridInstance(this.prevSpecCritGridContainer).refresh()
+        }, 50);
     }
 
     getSpecCritWizListGridConfig(){
@@ -532,20 +599,11 @@ class SpecificCriteriaController extends ComponentController {
         gridConfig.paging = {
             "enabled": false
         };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
         gridConfig.selection = {
             "mode":  'multiple',
             "showCheckBoxesMode": 'none'
         };
         gridConfig.height = 300;
-        gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
-        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -554,24 +612,57 @@ class SpecificCriteriaController extends ComponentController {
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             // self.domain.clear();
-            this.selectedCritCopyFromList = e.currentSelectedRowKeys
+            this.selectedCritCopyFromList = e.selectedRowsData
+            this.prevSpecCritList = angular.copy(e.selectedRowsData)
         };
-        gridConfig.onRowClick = ( e ) => {
-
-        };
-        gridConfig.onRowRemoving = ( e ) => {
-            $log.info( 'onRowRemoving', e );
-        };
-        gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
-        };
-        gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaListGridContainer, self.specificCriteriaListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( this, this.specCritWizListGridContainer, this.specCritWizListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.specificCriteriaListGridContainer, self.specificCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, this, this.specCritWizListGridContainer, this.specCritWizListGenericName, this.gridConfigList, this.vari[0], false );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.specCritWizList );
         };
         return gridConfig;
+    }
+
+    getNewSpecCritWizListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getListGridColumns( this.vari[0], this.showError );
+        gridConfig.height = 200;
+        gridConfig.stateStoring = initGridStateStoring( this, this.newSpecCritGridContainer, this.newSpecCritGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.newSpecCritGridContainer, this.newSpecCritGenericName, this.gridConfigList, this.vari[0], false );
+            //Add pivot grid button
+            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.newSpecCritGridConfig );
+        };
+        return gridConfig;
+    }
+
+    getPrevSpecCritWizListGridConfig(){
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.stateStoring = initGridStateStoring( this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName );
+        gridConfig.height = 200;
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, this, this.prevSpecCritGridContainer, this.prevSpecCritGenericName, this.gridConfigList, this.vari[0], false );
+            //Add pivot grid button
+            activatePivotGrid( e, this.vari[0], this.pivotGridConfig, this.prevSpecCritGridConfig );
+        };
+        return gridConfig;
+    }
+
+    openNewHeader(){
+        if(this.selectedCritCopyFromList && this.selectedCritCopyFromList.length > 0){
+            $("#newHeaderTab").show();
+            angular.element("#newHeaderTab").trigger('click')
+        }
+        else{
+            this.warningMessage = this.vari[0].SELECT_ATLEAST_ONE_CRITERIA_TO_PROCEED;
+            angular.element("#specCriteriaParentWarningModal").modal("show")
+        }
+    }
+
+    clearNewHeader(){
+        this.newHeaderObj = {}
     }
 
     openCopyCritResult(){
@@ -580,13 +671,13 @@ class SpecificCriteriaController extends ComponentController {
             angular.element("#specCriteriaParentWarningModal").modal("show")
         }
         else{
-            angular.element("#copyCriteriaResult").trigger('click')
+            $("#copyCriteriaResultTab").show()
             this.validateNewCritEntries();
         }
     }
 
     validateNewHeaderEntry(){
-        if ( !this.domain.newHeaderObj || ( this.isEmptyOrNull( this.newHeaderObj.partNumber ) && this.isEmptyOrNull( this.newHeaderObj.operationCode )
+        if ( !this.newHeaderObj || ( this.isEmptyOrNull( this.newHeaderObj.partNumber ) && this.isEmptyOrNull( this.newHeaderObj.operationCode )
             && this.isEmptyOrNull( this.newHeaderObj.partRevision ) &&
             this.isEmptyOrNull( this.newHeaderObj.processCode ) && this.isEmptyOrNull( this.newHeaderObj.stepOrder ) &&
             this.isEmptyOrNull( this.newHeaderObj.stepOrderSub ) ) ) {
@@ -606,10 +697,18 @@ class SpecificCriteriaController extends ComponentController {
                 this.warningMessage = data.data.message
                 angular.element("#specCriteriaParentWarningModal").modal("show")
             }
-            else if(data.data.message == "IP_CRIT_EXIST"){
-                this.showError = true;
+            else {
+                if(data.data.message == "IP_CRIT_EXIST"){
+                    this.showError = true;
+                }
+                else if(!data.data.message){
+                    this.showError = false;
+                }
+                this.newSpecCritList = data.data.ipCritList
+                this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
+                angular.element("#copyCriteriaResultTab").trigger('click')
+                
             }
-            //load crit grid
         })
 
         
@@ -624,12 +723,69 @@ class SpecificCriteriaController extends ComponentController {
                 this.selectedCritCopyFromList[i].stepOrder = this.newHeaderObj.stepOrder? this.newHeaderObj.stepOrder: this.selectedCritCopyFromList[i].stepOrder
                 this.selectedCritCopyFromList[i].stepOrderSub = this.newHeaderObj.stepOrderSub? this.newHeaderObj.stepOrderSub: this.selectedCritCopyFromList[i].stepOrderSub
                 this.selectedCritCopyFromList[i].processCode = this.newHeaderObj.processCode? this.newHeaderObj.processCode: this.selectedCritCopyFromList[i].processCode 
+                this.selectedCritCopyFromList[i].critRev = 1
+                this.selectedCritCopyFromList[i].dateApproved = null;
+                this.selectedCritCopyFromList[i].dateCompleted = null;
+                this.selectedCritCopyFromList[i].critDate = null;
+                this.selectedCritCopyFromList[i].approvedBy = null;
+                this.selectedCritCopyFromList[i].completedBy = null;
+                this.selectedCritCopyFromList[i].whoModified = this.userData.loginId;
             }
         }
     }
 
-    getListGridColumns(lang){
+    createCritFromWizard(){
+        let params ={
+            ipCritList: this.newSpecCritList,
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.createMultipleIpCriteriaFromCopyWiz(params).then(data => {
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element("#specCriteriaParentWarningModal").modal("show");
+            }
+            else{
+                this.isCritCreated = true
+            }
+        })
+    }
+
+    againFunction(){
+        if(!this.isCritCreated){
+            this.warningYesNoMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA
+            angular.element("#specCriteriaYesNoParentWarningModal").modal("show")
+        }
+        else{
+            this.initializeWizardObjs();
+        }
+    }
+
+    copyCritCancelClick(){
+        if(!this.isCritCreated){
+            this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA
+            angular.element("#specCriteriaYesNoParentWarningModal").modal("show")
+        }
+        else{
+            angular.element("#copyWizardModal").modal("hide")
+        }
+    }
+
+    navBackTab(backToTabName){
+        $("#"+backToTabName).hide();
+        if(backToTabName == "critQueryResultTab"){
+            this.initializeWizardObjs();
+        }
+    }
+
+
+    getListGridColumns(lang, errorVisible){
         let columns = [
+            {
+                alignment: 'center',
+                dataField: 'error',
+                caption: lang.ERROR,
+                visible: errorVisible ? true: false
+            },
            {
                alignment: 'center',
                dataField: 'operationCode',
