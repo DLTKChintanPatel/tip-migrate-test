@@ -66,11 +66,7 @@ class IpInspectController extends ComponentController {
         this.getIPTypeList().then( data => {
             $log.info( "IPTypeList: ", data );
             if ( data.message ) {
-                if ( self.vari[0][data.message] ) {
-                    self.setIpInspectMessage( self.vari[0][data.message] );
-                } else {
-                    self.setIpInspectMessage( data.message );
-                }
+                self.setIpInspectMessage( self.getVariMessage( data.message ) );
                 angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 self.domain.ipTypes = data.types;
@@ -1238,6 +1234,20 @@ class IpInspectController extends ComponentController {
         }
     }
 
+    priorStepOrdersIncomplete ( row, gridData ) {
+        let response = null;
+        if ( row && gridData && gridData.length > 1 ) {
+            let selectedRowIndex = gridData.indexOf( row );
+            for ( let i = 0;i < selectedRowIndex;i++ ) {
+                if ( gridData[i].operationStatus != "C" ) {
+                    response = gridData[i].operationCode;
+                    break;
+                }
+            }
+        }
+        return response;
+    }
+
     // User pushed the + button on the IP Inspect nav bar
     createIPInspect () {
         $log.info( "createIPInspect" );
@@ -1247,6 +1257,12 @@ class IpInspectController extends ComponentController {
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( priorOpCompleted ) {
+                this.setIpInspectMessage( this.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace( "%1%", priorOpCompleted ) );
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                return;
+            }
         } else {
             //TODO figure out standalone version
         }
