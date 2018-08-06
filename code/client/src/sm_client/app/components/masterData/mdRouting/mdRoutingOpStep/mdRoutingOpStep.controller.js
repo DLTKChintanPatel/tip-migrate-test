@@ -1,3 +1,4 @@
+// LINT_TAG 794FB783130E1680ADD828DE4B1F833CB5143E1CE6C8068B9B7EDDFC05F98BE9
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -225,9 +226,9 @@ class mdRoutingOpStepController extends mdRoutingController {
                     this.domain.newRecord = false;
                     this.domain.recordEdited = false; 
 
-                    for(var i = 0; i< this.opStepListGridData.length;i++){
-                        if(this.selectedStep.stepOrder == this.opStepListGridData[i].stepOrder){
-                            this.selectedStepIndex = i;
+                    for(let j = 0; j < this.opStepListGridData.length; j++){
+                        if(this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder){
+                            this.selectedStepIndex = j;
                         }
                     }
 
@@ -379,6 +380,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                             e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
                             e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
                             e.row.data.businessUnit = self.operationCodes[i].businessUnit;
+                            e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
                         }
                     }
 
