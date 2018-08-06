@@ -1491,7 +1491,7 @@ class AppController extends ComponentController {
             "parentID": 5
         }, {
             "keyId": 9,
-            "menuHeading": "IP Operation to Common Relation",
+            "menuHeading": "Operation to Common Relation",
             "markedFavorite": false,
             "url": "app.operationtocommonrelation.operationtocommonquery",
             "parentID": 5
@@ -1505,7 +1505,7 @@ class AppController extends ComponentController {
             "keyId": 11,
             "menuHeading": "Process to Common Relation",
             "markedFavorite": false,
-            "url": "app.auditadministration.amprocessquery",
+            "url": "app.processtocommonrelation.processtocommonquery",
             "parentID": 5
         }, {
             "keyId": 12,
@@ -2058,7 +2058,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name": "Process to Common Relation",
-                                        "url": "app.auditadministration.amprocessquery"
+                                        "url": "app.processtocommonrelation.processtocommonquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCriteria121'),

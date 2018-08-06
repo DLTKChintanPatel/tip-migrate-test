@@ -135,7 +135,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 return;
             }
             if ( e.column.dataField === 'criteriaCode' && !e.row.inserted ) {
-                e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                e.component.columnOption("criteriaCode", "allowEditing", false);
             }
         };
         gridConfig.onRowInserting = ( e ) => {
@@ -209,55 +210,60 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     }
 
     insertRow ( row, defer, e ) {
-        let params = {
-            "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-            "criteriaCode":  row.criteriaCode.toUpperCase(),
-            "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
-            "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-            "businessUnit":  this.userData.businessUnit,
-            "loginId":       this.userData.loginId,
-            "isNew":         true
-        };
-        this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
-            $log.info( 'inserting row: ', data );
-            if ( data.message ) {
-                this.warningMessage = data.message;
-                if ( data.messsage == "Part Group Relation Exists" ) {
-                    this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                } else if ( data.message == "No Active Part Group Exists" ) {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                } else if ( data.message == "No Operation Exists" ) {
-                    //this.warningMessage = data.message; //update for vari[0] message;
-                }
-                defer.reject( this.warningMessage );
-                e.cancel();
-            } else {
-                let params2 = {
-                    "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
-                    "criteriaCode":  row.criteriaCode.toUpperCase(),
-                    "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-                    "businessUnit":  this.userData.businessUnit
-                };
-                defer.resolve();
-                this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
-                    $log.info( 'getting full row data' );
-                    let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
-                        return item.criteriaCode == data2.criteriaCode;
+        if(!row.criteriaCode){
+            this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+            defer.reject ( this.warningMessage);
+        }else{
+            let params = {
+                "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
+                "criteriaCode":  row.criteriaCode.toUpperCase(),
+                "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+                "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
+                "businessUnit":  this.userData.businessUnit,
+                "loginId":       this.userData.loginId,
+                "isNew":         true
+            };
+            this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
+                $log.info( 'inserting row: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    if ( data.messsage == "Part Group Relation Exists" ) {
+                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    } else if ( data.message == "No Active Part Group Exists" ) {
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                    } else if ( data.message == "No Operation Exists" ) {
+                        //this.warningMessage = data.message; //update for vari[0] message;
+                    }
+                    defer.reject( this.warningMessage );
+                    e.cancel();
+                } else {
+                    let params2 = {
+                        "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
+                        "criteriaCode":  row.criteriaCode.toUpperCase(),
+                        "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
+                        "businessUnit":  this.userData.businessUnit
+                    };
+                    defer.resolve();
+                    this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
+                        $log.info( 'getting full row data' );
+                        let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
+                            return item.criteriaCode == data2.criteriaCode;
+                        } );
+
+                        element.criteriaCode = data2.criteriaCode;
+                        element.description = data2.description;
+                        element.critCodeOrder = data2.critCodeOrder;
+                        element.operationCode = data2.operationCode;
+                        element.revisedBy = data2.revisedBy;
+                        element.dateRevised = data2.dateRevised;
+                        element.originatingBusinessUnit = data2.originatingBusinessUnit;
+                        element.businessUnit = data2.businessUnit;
+
+                        getGridInstance( this.partGroupToCommonCriteriaGridContainer ).refresh();
                     } );
-
-                    element.criteriaCode = data2.criteriaCode;
-                    element.description = data2.description;
-                    element.critCodeOrder = data2.critCodeOrder;
-                    element.operationCode = data2.operationCode;
-                    element.revisedBy = data2.revisedBy;
-                    element.dateRevised = data2.dateRevised;
-                    element.originatingBusinessUnit = data2.originatingBusinessUnit;
-                    element.businessUnit = data2.businessUnit;
-
-                    getGridInstance( this.partGroupToCommonCriteriaGridContainer ).refresh();
-                } );
-            }
-        } );
+                }
+            } );
+        }
     }
 
     deleteRow ( row, defer ) {
@@ -311,7 +317,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 var opToCrit = {
                     "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
                     "criteriaCode": data[i].critCode,
-                    "businessUnit": data[i].businessUnit,
+                    "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };
                 params.pgToCritList.push( opToCrit );
