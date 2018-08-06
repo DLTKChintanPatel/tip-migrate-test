@@ -67,6 +67,18 @@ public class DMRepositoryDAO extends BaseDAO {
 
         return result;
     }
+    
+    public Boolean saveDmRepository ( DmRepository smRecord, Session session ) throws Exception {
+        ZNextId zNextIdDmDocument = null;
+        if ( smRecord.getDmrsn() == 0 ) {
+            zNextIdDmDocument = getNext( "DM_REPOSITORY", smRecord.getBusinessUnit(), "DMRSN" );
+            smRecord.setDmrsn( zNextIdDmDocument.getNextId() );
+        }
+        
+        session.saveOrUpdate( smRecord );
+        
+        return true;
+    }
 
     public Boolean saveDmRepository ( DmRepository smRecord ) throws Exception {
         Transaction tx = null;

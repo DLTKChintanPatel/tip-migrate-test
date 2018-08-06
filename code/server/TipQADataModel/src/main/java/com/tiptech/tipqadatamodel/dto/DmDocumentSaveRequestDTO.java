@@ -48,19 +48,19 @@ public class DmDocumentSaveRequestDTO {
     public DmDocumentSaveRequestDTO () {
     }
 
-    public long getDmrsn () {
+    public Long getDmrsn () {
         return dmrsn;
     }
 
-    public void setDmrsn ( long dmrsn ) {
+    public void setDmrsn ( Long dmrsn ) {
         this.dmrsn = dmrsn;
     }
 
-    public long getDmsn () {
+    public Long getDmsn () {
         return dmsn;
     }
 
-    public void setDmsn ( long dmsn ) {
+    public void setDmsn ( Long dmsn ) {
         this.dmsn = dmsn;
     }
 
@@ -234,7 +234,7 @@ public class DmDocumentSaveRequestDTO {
 
     public boolean validate () throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if ( this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplier() == null || isNull( this.getDmsn() ) || this.getDmsn() == 0 ) {
+        if ( this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplier() == null ) {
             String message = "DM Document Save request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nSite Code : " + getSiteCode()
                     + ":\nSupplier : " + getSupplier();

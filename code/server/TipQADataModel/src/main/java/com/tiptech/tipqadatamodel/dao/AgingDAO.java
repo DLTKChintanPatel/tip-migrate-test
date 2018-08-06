@@ -12,6 +12,7 @@ import java.util.Objects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -55,10 +56,36 @@ public class AgingDAO extends BaseDAO {
 
         return (Date) result;
     }
-
+    
     public void saveAgingInfo ( String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
             String deptResp, String revision, String actionBy, String businessUnit,
             Date actionDate, Date prevActionDate, long mtsn, long delayMinutes ) throws Exception {
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+        
+            saveAgingInfo( module, sequenceNumber, beforeStatus, afterStatus, whoResp, 
+                deptResp, revision, actionBy, businessUnit,
+                actionDate, prevActionDate, mtsn, delayMinutes, session );
+            
+            tx.commit();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        
+    }
+
+    public void saveAgingInfo ( String module, long sequenceNumber, String beforeStatus, String afterStatus, String whoResp,
+            String deptResp, String revision, String actionBy, String businessUnit,
+            Date actionDate, Date prevActionDate, long mtsn, long delayMinutes, Session session ) throws Exception {
 
         String agingTableName = module + "_AGING";
         String agingSeqFieldName = module + "SN";
@@ -84,7 +111,7 @@ public class AgingDAO extends BaseDAO {
                 .append( " :PREV_ACTION_DATE, :DELAY_MIN, :AGING_MTSN, :BUSINESS_UNIT)" );
 
         logger.debug( "saveAgingInfo: " + sql.toString() );
-        Session session = sessionFactory.getCurrentSession();
+        
         NativeQuery query = session.createNativeQuery( sql.toString() );
 
         query.setParameter( "SN", sequenceNumber );

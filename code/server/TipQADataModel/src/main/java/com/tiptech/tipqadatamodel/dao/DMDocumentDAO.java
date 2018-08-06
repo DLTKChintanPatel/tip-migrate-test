@@ -172,23 +172,31 @@ public class DMDocumentDAO extends BaseDAO {
         return zNextIdDmDocument.getNextId();
     }
 
-    public Boolean saveDmDocument ( DmDocument doc ) throws Exception {
-        Transaction tx = null;
+    public Boolean saveDmDocument ( DmDocument doc, Session session ) throws Exception {
         if ( doc.getDmsn() == 0 ) {
             doc.setDmsn( getNextDmsn( doc.getBusinessUnit() ) );
         }
+        
+        DmDocumentHist docHist = new DmDocumentHist();
+        org.apache.commons.beanutils.BeanUtils.copyProperties( docHist, doc );
+
+        session.saveOrUpdate( doc );
+
+        session.save( docHist );
+            
+        return true;
+    }
+    
+    public Boolean saveDmDocument ( DmDocument doc ) throws Exception {
+        Transaction tx = null;
+        
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-
-            DmDocumentHist docHist = new DmDocumentHist();
-            org.apache.commons.beanutils.BeanUtils.copyProperties( docHist, doc );
-
-            session.saveOrUpdate( doc );
-
-            session.save( docHist );
+            
+            saveDmDocument( doc, session );
 
             tx.commit();
             isSuccess = true;
@@ -203,6 +211,13 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return isSuccess;
     }
+    
+    public Boolean saveDmAppr ( DmAppr record, Session session ) throws Exception {
+        
+        session.saveOrUpdate( record );
+        
+        return true;
+    }
 
     public Boolean saveDmAppr ( DmAppr record ) throws Exception {
         Transaction tx = null;
@@ -211,7 +226,9 @@ public class DMDocumentDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
+            
             session.saveOrUpdate( record );
+            
             tx.commit();
             isSuccess = true;
         } catch ( Exception e ) {
@@ -679,10 +696,16 @@ public class DMDocumentDAO extends BaseDAO {
         return dmLowerLevelDocumentResponseDTO;
     }
 
-    public void saveAgingInfo ( DmAging aging ) throws Exception {
-        agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
+    public void saveAgingInfo ( DmAging aging, Session session ) throws Exception {
+        if ( session == null ) {
+            agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
                 aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
                 aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin() );
+        } else {
+            agingDAO.saveAgingInfo( "DM", aging.getDmsn(), aging.getBeforeStat(), aging.getAfterStat(), aging.getAfterResp(),
+                aging.getAfterDept(), aging.getDocRev(), aging.getActionBy(), aging.getBusinessUnit(),
+                aging.getActionDate(), aging.getPrevActionDate(), aging.getAgingMtsn(), aging.getDelayMin(), session );
+        }
     }
 
 }

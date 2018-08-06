@@ -50,6 +50,7 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -344,7 +345,7 @@ public class DMDocumentService {
         return msgText;
     }
 
-    public boolean sendDocumentEmail ( String to_loginId, String type, DmDocument document ) throws Exception {
+    public boolean sendDocumentEmail ( String to_loginId, String type, DmDocument document, Session session ) throws Exception {
         AcIds user = userDAO.getAcIds( to_loginId );
         if ( user == null || !"T".equals( user.getReceiveDmEmail() ) || StringUtils.isEmpty( user.getEmail() ) ) {
             return false;
@@ -376,7 +377,11 @@ public class DMDocumentService {
         anEmail.setDocumentSn( document.getDmsn() );
         anEmail.setBusinessUnit( userInfo.getBusinessUnit() );
 
-        emailDAO.insertEmailMsg( anEmail );
+        if ( session == null ) {
+            emailDAO.insertEmailMsg( anEmail );
+        } else {
+            emailDAO.insertEmailMsg( anEmail, session );
+        }
 
         return true;
     }
