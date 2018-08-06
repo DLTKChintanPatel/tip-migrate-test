@@ -574,12 +574,18 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                         if ( data.dmType.autoLinkDoc == 'R' ) {
                             this.enableReceiverNumFindForm = true;
                             this.enablePoNumberFindForm = false;
+                            this.typeCodeNotR = false;
+                            this.typeCodeNotP = true;
                         } else if ( data.dmType.autoLinkDoc == 'P' ) {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = true;
+                            this.typeCodeNotR = true;
+                            this.typeCodeNotP = false;
                         } else {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = false;
+                            this.typeCodeNotR = true;
+                            this.typeCodeNotP = true;
                         }
                         this.smDocumentsSubmittal.dmTypeDesc = data.dmType.typeDesc;
                     }
@@ -615,7 +621,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns( this.vari[0], this.Scope, this.$compile );
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'cell'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
