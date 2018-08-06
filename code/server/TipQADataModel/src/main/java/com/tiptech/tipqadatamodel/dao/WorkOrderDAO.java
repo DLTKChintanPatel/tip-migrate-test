@@ -760,6 +760,47 @@ public class WorkOrderDAO extends BaseDAO {
         response.setWorkOrderOperationsList(resultList);
         return response;
     }
+    
+    public List<WorkOrderOperationStepDTO> getWorkOrderOperationsList(String workOrder, long routeRev, List<String> buList ) {
+        StringBuffer sb = new StringBuffer(512);
+        sb.append("SELECT GWOOS.OPERATION_CODE, GWOOS.STEP_ORDER, GWOOS.STEP_ORDER_SUB, \n");
+        sb.append("    GWOOS.OPERATION_STATUS, GOP.PREVENT_IF_PRIOR_INCOMPLETE  \n");
+        sb.append("FROM G_WORK_ORDER_OPERATION_STEPS GWOOS \n");
+        sb.append("INNER JOIN G_OPERATION GOP ON GOP.OPERATION_CODE = GWOOS.OPERATION_CODE \n");
+        sb.append("      AND GOP.BUSINESS_UNIT IN ( :businessUnits ) \n");
+        sb.append("WHERE GWOOS.WORK_ORDER = :workOrder \n");
+        sb.append("      AND GWOOS.BUSINESS_UNIT IN ( :businessUnits ) \n");
+        sb.append("      AND GWOOS.ROUTE_REV = :rrev \n");
+        sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
+
+        logger.debug( sb.toString() );
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("businessUnits", buList);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("rrev", routeRev);
+
+        List<Object[]> queryResult = query.list();
+
+        List<WorkOrderOperationStepDTO> response = new ArrayList<>();
+
+        for (Object[] element : queryResult) {
+            WorkOrderOperationStepDTO dto = new WorkOrderOperationStepDTO();
+            dto.setOperationCode( (String) element[0] );
+            if (element[1] != null) {
+                dto.setStepOrder(((BigDecimal) element[1]).longValueExact());
+            }
+            if (element[2] != null) {
+                dto.setStepOrderSub(((BigDecimal) element[2]).longValueExact());
+            }
+            dto.setOperationStatus( (String) element[3] );
+            dto.setPreventIfPriorIncomplete( (String) element[4] );
+
+            response.add(dto);
+        }
+
+        return response;
+    }
 
     public List<WorkOrderOperationStepDTO> getWorkOrderOperationsList(String workOrder, List<String> businessUnitList) {
         StringBuffer sb = new StringBuffer(512);
