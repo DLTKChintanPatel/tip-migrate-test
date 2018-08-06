@@ -156,6 +156,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             }
             if ( e.column.dataField === 'critCode' && !e.row.inserted ) {
                 // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+                // e.component.columnOption("criteriaCode", "allowEditing", false);
             }
 
             // }
@@ -358,7 +359,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 var opToCrit = {
                     "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
                     "critCode":     data[i].critCode,
-                    "businessUnit": data[i].businessUnit,
+                    "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };
                 params.ipCommToCritList.push( opToCrit );

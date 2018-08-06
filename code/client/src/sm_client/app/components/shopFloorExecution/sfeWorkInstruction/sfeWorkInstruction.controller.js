@@ -1,4 +1,4 @@
-// LINT_TAG 9DE981105A78A3C418CB61B67FBABF12C215499D48853651F19B84C443E2E783
+// LINT_TAG F0AB86349AB17D6B7BFF1568284D2775BD939A341BC15D1E3AD9632C76CDDD4
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -19,8 +19,8 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
         this.domain.showSfeHeader = false;
 
         if ( !this.domain.workInstructions ) {
-            this.domain.workInstructions = [];
-            this.domain.workInstructions.header = [];
+            this.domain.workInstructions = {};
+            this.domain.workInstructions.header = {};
         } else {
             if ( this.domain.workInstructions.selectedWo ) {
                 this.domain.workInstructions.header.workOrder = this.domain.workInstructions.selectedWo.workOrder;
@@ -29,7 +29,7 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
                 this.domain.workInstructions.header.partNumber = this.domain.workInstructions.selectedRouting.partNumber;
                 this.domain.workInstructions.header.routingNumber = this.domain.workInstructions.selectedRouting.routeNumber;
             } else{
-                this.domain.workInstructions.header = [];
+                this.domain.workInstructions.header = {};
             }
         }
 
@@ -165,22 +165,22 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
     clear ( type ) {
         this.queryData = [];
         this.dataObject = [];
-        this.domain.workInstructions = [];
-        this.domain.workInstructions.header = [];
+        this.domain.workInstructions = {};
+        this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = type;
         this.scope.$broadcast( 'WORK_INSTRUCTIONS_CLEARED' );
     }
 
     refresh ( type ) {
-        var header = {
+        let header = {
             "routeCode":  angular.copy( this.domain.workInstructions.header.routeCode ),
             "workOrder":  angular.copy( this.domain.workInstructions.header.workOrder ),
             "partNumber": angular.copy( this.domain.workInstructions.header.partNumber ),
         };
         this.queryData = [];
         this.dataObject = [];
-        this.domain.workInstructions = [];
-        this.domain.workInstructions.header = [];
+        this.domain.workInstructions = {};
+        this.domain.workInstructions.header = {};
 
         this.domain.workInstructions.queryType = type;
         this.domain.workInstructions.header = header;
