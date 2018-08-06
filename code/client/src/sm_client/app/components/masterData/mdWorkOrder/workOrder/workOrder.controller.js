@@ -1,4 +1,4 @@
-// LINT_TAG 8C96832D00FF6EECFBC1E3C07FC108D0548CF64DBBA096C5CFB1114F641EF57B
+// LINT_TAG 75DE4BF6FB8E5A7135B24425C15BD049FAD887CC33C816B6A3434683B91DAC3F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -69,7 +69,9 @@ class WorkOrderController extends MasterDataController {
         this.duplicateWO = false;
         this.isOrderQtyBlank = false;
         this.skipSpecificRouting = false;
-
+        if(this.domain.newRecord) {
+            this.populateFields();
+        }
     }
 
     loadDefaultData() {
@@ -101,6 +103,15 @@ class WorkOrderController extends MasterDataController {
                 }
             });
 
+    }
+
+    populateFields () {
+        if(!this.workOrderData.workOrderStatus) {
+            this.workOrderData.workOrderStatus = 'REL Released';
+        }
+        if(!this.workOrderData.workOrderType) {
+            this.workOrderData.workOrderType = 'P';
+        }
     }
 
     saveRecord() {
