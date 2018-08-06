@@ -5,7 +5,7 @@ import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
-import { hideLeftPane } from '../../../splitter';
+import { hideLeftPane } from '../../splitter/splitter';
 
 class SfeListController extends ShopFloorExecutionController {
     constructor ( sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {

@@ -10,11 +10,11 @@ import $log from 'hlog';
 import Grid from './components/grid/grid';
 import domain from './components/transfer/transfer.domain';
 import OperationFindForm from './components/common/operationFindForm/operationFindForm';
-import bgDirectives from './splitter'
+import tipSplitter from './components/splitter/splitter'
 
 let appModule = angular.module('app', [
     'ui.router', 'ngStorage', 'ui.bootstrap', 'grid', 'operationfindform',
-    'bgDirectives',
+    tipSplitter.name,
 	Common.name,
 	Components.name
 ]).factory('domain', domain.factory)

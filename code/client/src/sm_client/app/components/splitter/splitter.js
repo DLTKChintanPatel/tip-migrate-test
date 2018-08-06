@@ -1,0 +1,37 @@
+'use strict'
+
+import splitterComponent from './splitter.component';
+import paneComponent from './pane.component';
+
+let tipSplitter = angular.module('tipSplitter', [])
+.directive('tipSplitter', splitterComponent)
+.directive('tipPane', paneComponent);
+
+export function hideLeftPane(splitterGenericName){
+    let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+    let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+    let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+    leftPane.css("width", "0");
+    splitHandler.css("width", "0");
+    rightPane.css("left", "0");
+    rightPane.css("right", "0");
+  }
+  
+export function showLeftPane(splitterGenericName){
+    let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+    let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+    let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+    let width = localStorage.getItem(splitterGenericName);
+    if(!width) {
+      width = "50%";
+    }
+    leftPane.css("width", width);
+    width = leftPane[0].getBoundingClientRect().width;
+    splitHandler.css("left", width);
+    splitHandler.css("width", "10");
+    width += 10;
+    rightPane.css("left", width);
+    rightPane.css("right", "0");
+  }
+
+export default tipSplitter;
