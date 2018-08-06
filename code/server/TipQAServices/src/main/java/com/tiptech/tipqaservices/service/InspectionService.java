@@ -3712,6 +3712,8 @@ public class InspectionService {
                 ipCritRecord.setIpCriteriaPk(0);
                 ipCritRecord.setBusinessUnit(request.getBusinessUnit());
                 ipCritRecord.setCritRev(new Long(1));
+                ipCritRecord.setIsInstTextRevised("F");
+                ipCritRecord.setIsReviewTextRevised("F");
                 inspectionDAO.saveIpCriteriaAndHist(ipCritRecord, true);
                 ipCritList.add(ipCritRecord);
             }
