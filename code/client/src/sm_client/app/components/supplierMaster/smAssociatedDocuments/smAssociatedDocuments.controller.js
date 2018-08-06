@@ -51,6 +51,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         }
         this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
         this.gridCanEdit = !this.isSmAssocViewOnly;
+        this.submitGridCanEdit = true;
 
         $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
             this.vari = this.dataService.returnLanguage();
@@ -145,11 +146,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
 
-            var dmsn = e.data.dmsn;
-            if ( dmsn === undefined ) {
+            if ( e.data.dmsn === undefined || e.data.dmStatus != 'REL' ) {
                 e.cancel = true;
                 return;
             }
+            
 
             self.domain.setDomainData( e.data );
             let dmDocumentDownloadRequestDTO = {
@@ -237,6 +238,14 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     };
                 }
             } );
+        };
+        gridConfig.onRowPrepared = ( e ) => {
+            $log.info( 'onRowPrepared', e );
+            if ( e.rowType == 'data' ) {
+                if ( e.data.dmStatus != 'REL' ) {
+                    e.rowElement.css( 'background', 'gray' );
+                }
+            }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName );
         gridConfig.onToolbarPreparing = ( e ) => getToolBarConfig( e, this, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.gridConfigList, this.vari[0] );
@@ -574,12 +583,18 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                         if ( data.dmType.autoLinkDoc == 'R' ) {
                             this.enableReceiverNumFindForm = true;
                             this.enablePoNumberFindForm = false;
+                            this.typeCodeNotR = false;
+                            this.typeCodeNotP = true;
                         } else if ( data.dmType.autoLinkDoc == 'P' ) {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = true;
+                            this.typeCodeNotR = true;
+                            this.typeCodeNotP = false;
                         } else {
                             this.enableReceiverNumFindForm = false;
                             this.enablePoNumberFindForm = false;
+                            this.typeCodeNotR = true;
+                            this.typeCodeNotP = true;
                         }
                         this.smDocumentsSubmittal.dmTypeDesc = data.dmType.typeDesc;
                     }
@@ -615,29 +630,14 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns( this.vari[0], this.Scope, this.$compile );
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'cell',
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
+            'editing.allowUpdating': 'vm.gridcanedit'
         };
         gridConfig.paging = {
             "pageSize": 10
-        };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            this.gridInstance = e.component;
-            e.component.selectRowsByIndexes( 0 );
-            var keys = this.gridInstance.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-            }
-        };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
         };
 
         // gridConfig['stateStoring'] = initGridStateStoring(this, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName);
