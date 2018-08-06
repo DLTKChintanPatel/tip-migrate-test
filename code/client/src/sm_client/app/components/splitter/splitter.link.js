@@ -14,7 +14,12 @@ let splitterLink = function(scope, element, attrs) {
 
     if(!vertical) {
       let previousWidth = localStorage.getItem(scope.id);
-      if(previousWidth) {
+      let hideLeftPane = element[0].getAttribute('hideLeftPane');
+      if(hideLeftPane && hideLeftPane == 'true') {
+        pane1.elem.css("width", "0");
+        handler.css("width", "0");
+        pane2.elem.css("left", "0");
+      } else if(previousWidth) {
         pane1.elem.css("width", previousWidth);
         handler.css("left", previousWidth);
         pane2.elem.css("left", previousWidth + 10);

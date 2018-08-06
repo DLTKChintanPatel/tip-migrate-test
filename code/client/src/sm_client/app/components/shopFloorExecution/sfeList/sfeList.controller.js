@@ -18,7 +18,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.fromState = $stateParams.fromState;
         this.sfeListService = sfeListService;
         angular.element(document).ready(function () {
-            hideLeftPane();
+            hideLeftPane('splitter1');
         });
 
         this.parentScope = $scope.$parent.$parent.vm;
