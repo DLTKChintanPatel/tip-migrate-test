@@ -1771,6 +1771,7 @@ class SerialAssignController extends ComponentController {
     }
 
     createTCConfig () {
+        $log.info( "createTCConfig" );
         if ( this.snSetup.useAllRevsWhenUsingBom == "T" && this.tccData.workOrder == "N/A" ) {
             let params = {
                 "workOrder":    this.tccData.workOrder,
@@ -1778,8 +1779,9 @@ class SerialAssignController extends ComponentController {
                 "partNumber":   this.tccData.partNumber
             };
             this.serialAssignService.getTraceableBOMUpper( params ).then ( ( data ) => {
+                $log.info( "getTraceableBOMUpper: ", data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
+                    this.warningMessage = this.getVariMessage( data.message );
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
                     if ( data.snBOMUpperList.length > 0 ) {
@@ -1806,7 +1808,6 @@ class SerialAssignController extends ComponentController {
                 return;
             }
         }
-        let self = this;
         let params = angular.copy( this.tccData );
         if ( this.bomPartRevExits ) {
             params.partRevision = this.BOMPartRevRowSelectedData.ulPartRev;
@@ -1817,7 +1818,9 @@ class SerialAssignController extends ComponentController {
         params.onlyCreateSNUpper = this.onlyCreateSNUpper ? this.onlyCreateSNUpper : false;
         params.loginId = this.userData.loginId;
         params.businessUnit = this.userData.businessUnit;
+        let self = this;
         this.serialAssignService.createTc( params ).then ( ( data ) => {
+            $log.info( "createTc: ", data );
             if ( data.message ) {
                 if ( data.message == "INVALID_OPERATION_CODE" ) {
                     if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
@@ -1825,18 +1828,20 @@ class SerialAssignController extends ComponentController {
                         self.tccData.operationCode = "";
                         self.operationCodeField = true;
                         angular.element( '#validationWarningMess' ).modal( 'show' );
-                    }
-                    if ( self.snSetup.operationValidate === 'L' ) {
+                    } else if ( self.snSetup.operationValidate === 'L' ) {
                         self.validationWarningMessage = self.vari[0].SOFT_OPERATION_CODE_YES_NO;
                         self.operationCodeField = true;
                         angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
+                    } else {
+                        self.validationWarningMessage = self.vari[0].INVALID_OPERATION_CODE;
+                        angular.element( '#validationWarningMess' ).modal( 'show' );
                     }
                 } else if ( data.message == "NO_TRACEABLE_BOM_FOR_PN" ) {
                     self.validationWarningMessage = self.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     self.NO_TRACEABLE_BOM_FOR_PN = true;
                     angular.element( '#validationWarningMessYesNo' ).modal( 'show' );
                 } else {
-                    self.warningMessage = data.message;
+                    self.warningMessage = this.getVariMessage( data.message );
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 }
             } else {
@@ -1858,8 +1863,8 @@ class SerialAssignController extends ComponentController {
     }
 
     warningResponse () {
-        if ( this.Scope.operationCodeField ) {
-            if ( this.Scope.snSetup.operationValidate === 'L' ) {
+        if ( this.operationCodeField ) {
+            if ( this.snSetup.operationValidate === 'L' ) {
                 angular.element( '#validationWarningMessYesNo' ).on( 'hidden.bs.modal', ( e ) => {
                     $( '#operationCode' ).focus();
                 } );
@@ -1868,29 +1873,29 @@ class SerialAssignController extends ComponentController {
                     $( '#operationCode' ).focus();
                 } );
             }
-            this.Scope.tccData.operationCode = "";
-            this.Scope.skipOperationCodeValidation = false;
-            this.Scope.operationCodeField = false;
+            this.tccData.operationCode = "";
+            this.skipOperationCodeValidation = false;
+            this.operationCodeField = false;
         }
-        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
-            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
-            this.Scope.skipBomUpperLevelValidation = false;
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = false;
         }
     }
 
     modalResponseYes () {
-        if ( this.Scope.operationCodeField ) {
+        if ( this.operationCodeField ) {
             angular.element( '#validationWarningMessYesNo' ).on( 'hidden.bs.modal', ( e ) => {
                 $( '#operationCode' ).blur();
             } );
-            this.Scope.skipOperationCodeValidation = true;
-            this.Scope.operationCodeField = false;
+            this.skipOperationCodeValidation = true;
+            this.operationCodeField = false;
         }
-        if ( this.Scope.NO_TRACEABLE_BOM_FOR_PN ) {
+        if ( this.NO_TRACEABLE_BOM_FOR_PN ) {
             angular.element( '#validationWarningMessYesNo' ).modal( 'hide' );
-            this.Scope.NO_TRACEABLE_BOM_FOR_PN = false;
-            this.Scope.skipBomUpperLevelValidation = true;
+            this.NO_TRACEABLE_BOM_FOR_PN = false;
+            this.skipBomUpperLevelValidation = true;
         }
     }
 
