@@ -1,3 +1,4 @@
+// LINT_TAG 53561E7C78C1470C9DBEF9835B0E8AC8CC7DD1A8C337E8273586C5944B951BDB
 'use strict';
 import sfeWorkInstruction from '../sfeWorkInstruction.controller';
 import $log from 'hlog';
@@ -39,12 +40,14 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
     updateQueryData(type){
         this.queryData = [];
         this.dataObject = [];
-        this.domain.workInstructions = [];
+        this.domain.workInstructions = {};
+        this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = type;
     }
 
     queryRouting(){
-        this.domain.workInstructions = [];
+        this.domain.workInstructions = {};
+        this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = "routing"; 
 
         this.domain.selectedRouting = null;
