@@ -1,3 +1,4 @@
+// LINT_TAG 1164FC048B2C50BA51C696B7285352EE067BFFCA5A346A7280B072BE33594DFA
 'use strict';
 import sfeWorkInstruction from '../sfeWorkInstruction.controller';
 import $log from 'hlog';
@@ -30,21 +31,23 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
             this.domain.workInstructions.queryType = "routing"; 
         }
 
-        this.queryData = [];
-
+        this.queryData = {};
+        this.dataObject = {};
         
 
     }
 
     updateQueryData(type){
-        this.queryData = [];
-        this.dataObject = [];
-        this.domain.workInstructions = [];
+        this.queryData = {};
+        this.dataObject = {};
+        this.domain.workInstructions = {};
+        this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = type;
     }
 
     queryRouting(){
-        this.domain.workInstructions = [];
+        this.domain.workInstructions = {};
+        this.domain.workInstructions.header = {};
         this.domain.workInstructions.queryType = "routing"; 
 
         this.domain.selectedRouting = null;
@@ -86,8 +89,8 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
     }
 
     clearRouting(){
-        this.queryData = [];
-        this.queryRouteType = [];
+        this.queryData = {};
+        this.queryRouteType = {};
     }
 
     queryRouteTypeChange(type){
@@ -299,7 +302,7 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
 
     productGroupFindFormGridClickOK(selectedRow) {
         angular.element('#productGroupQuery').modal('hide');
-        dataObject.mdProductGroup = selectedRow[0].productGroup;
+        this.dataObject.mdProductGroup = selectedRow[0].productGroup;
     }
 
     openCustomerFindForm() {
