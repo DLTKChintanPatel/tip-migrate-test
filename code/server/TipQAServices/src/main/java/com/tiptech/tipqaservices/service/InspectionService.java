@@ -114,6 +114,7 @@ import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqaservices.dto.FaiListDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAQLListResponseDTO;
@@ -642,14 +643,38 @@ public class InspectionService {
             response.setMessage( "DUPLICATE_WARNING" );
             return response;
         }
-        // Do Defaults for IpRecord
         IPInspectRecord reqRec = req.getIpRec();
-        if ( reqRec.getAttachmentGrp() == null ) {
-            reqRec.setAttachmentGrp( Long.valueOf( 0 ) );
-        }
         if ( reqRec.getBusinessUnit() == null ) {
             reqRec.setBusinessUnit( userInfo.getBusinessUnit() );
         }
+        List<String> buList = businessUnitService.getBusinessUnitList( reqRec.getBusinessUnit() );
+        
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), reqRec.getBusinessUnit() );
+        List<WorkOrderOperationStepDTO> opStepList = workOrderDAO.getWorkOrderOperationsList( reqRec.getWorkOrder(), gWorkOrders.getRouteRev(), buList );
+        boolean stepMatch = false;
+        boolean prevMustComplete = false;
+        boolean prevComplete = true;
+        for ( WorkOrderOperationStepDTO step : opStepList ) {
+            if ( step.getOperationCode().equals( reqRec.getOperationCode() ) &&
+                    step.getStepOrder().equals( reqRec.getStepOrder() ) &&
+                    step.getStepOrderSub().equals( reqRec.getStepOrderSub() ) ) {
+                stepMatch = true;
+                prevMustComplete = "T".equals( step.getPreventIfPriorIncomplete() );
+                break;
+            }
+            prevComplete = prevComplete ? "C".equals( step.getOperationStatus() ) : false;
+        }
+        if ( prevMustComplete && !prevComplete ) {
+            response.setMessage( "PREVIOUS_STEPS_MUST_COMPLETE" );
+            return response;
+        }
+        
+        // Do Defaults for IpRecord
+        
+        if ( reqRec.getAttachmentGrp() == null ) {
+            reqRec.setAttachmentGrp( Long.valueOf( 0 ) );
+        }
+        
         if ( reqRec.getCheckedOut() == null ) {
             reqRec.setCheckedOut( "F" );
         }
@@ -707,8 +732,6 @@ public class InspectionService {
         }
         reqRec.setQtyScrap( BigDecimal.ZERO );
         
-        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), reqRec.getBusinessUnit() );
-        
         if ( reqRec.getCustomerNumber() == null ) {
             reqRec.setCustomerNumber( gWorkOrders.getCustomerId() );
         }
@@ -746,7 +769,7 @@ public class InspectionService {
         ignoreArray = ignore.toArray( ignoreArray );
         
         PropertyHelper.copyProperties( reqRec, ipRec, ignoreArray );
-        List<String> buList = businessUnitService.getBusinessUnitList( reqRec.getBusinessUnit() );
+        
         
         List<String> procList = req.getProcessCodeList();
         String[] procCodes = new String[0];

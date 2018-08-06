@@ -390,7 +390,11 @@ public class ShopFloorService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             buList.add( userInfo.getMasterBusinessUnit() );
         }
-
+        SnSetup snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+        if("T".equals(snSetup.getTurnOffPartRevSpecInst())) {
+            /** DO NOT CHECK FOR INSTRUCTIONS USING PART REVISION */
+            req.setPartRevision(null);
+        }
         //looks for existing history to determine memo notes at started instance
         List<SnTransHist> transHist = shopFloorDAO.getSnIdentHist( req );
         List<SnSpecInstructions> instructions = new ArrayList<>();
@@ -399,7 +403,7 @@ public class ShopFloorService {
         } else {
             instructions = shopFloorDAO.getSpecificInstructionsByWo( req, buList );
             if(instructions.isEmpty()){
-                 instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+                instructions = shopFloorDAO.getSpecificInstructions( req, buList );
             }
         }
 

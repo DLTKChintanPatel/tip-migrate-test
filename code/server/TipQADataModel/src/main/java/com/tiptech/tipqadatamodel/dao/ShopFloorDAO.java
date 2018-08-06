@@ -437,15 +437,48 @@ public class ShopFloorDAO extends BaseDAO {
 
     public SpecificInstructionQueryResponseDTO getSpecificInstructionQueryResult ( SFEInstructionDataRequestDTO request, List<String> businessUnits ) {
         SpecificInstructionQueryResponseDTO response = new SpecificInstructionQueryResponseDTO();
-        List<SnSpecInstructions> specificInstructions = getSpecificInstructions( request, businessUnits );
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        updateQueryCriteriaForSpecificInstQuery(cr, request, businessUnits);
+        
+        List<SnSpecInstructions> snSpecInstructionsList = cr.list();
+        List<SnSpecInstructions> specificInstructions = null;
+        if ( request.getIncludeAllRevision() == false ) {
+            specificInstructions = new ArrayList<SnSpecInstructions>();
+            Map<String, List<SnSpecInstructions>> specInstsByBusinessUnit = snSpecInstructionsList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getBusinessUnit ) );
+
+            for ( Map.Entry snSpec : specInstsByBusinessUnit.entrySet() ) {
+                List<SnSpecInstructions> snSpecList = (List<SnSpecInstructions>) snSpec.getValue();
+                Map<Long, List<SnSpecInstructions>> specInstsBySn = snSpecList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getSpecInstSn ) );
+                for ( Map.Entry sn : specInstsBySn.entrySet() ) {
+                    List<SnSpecInstructions> snSpecBySnList = (List<SnSpecInstructions>) sn.getValue();
+                    Optional<SnSpecInstructions> snSpecInst = snSpecBySnList.stream().collect( Collectors.maxBy( Comparator.comparing( SnSpecInstructions::getSpecInstRev ) ) );
+
+                    if ( snSpecInst.isPresent() ) {
+                        specificInstructions.add( snSpecInst.get() );
+                    }
+                }
+            }
+        } else {
+            specificInstructions = snSpecInstructionsList;
+        }
+
+        if ( !StringHelper.isNullorEmpty( request.getrStatus() ) ) {
+            List<SnSpecInstructions> tempResponse = specificInstructions;
+            specificInstructions = new ArrayList<SnSpecInstructions>();
+            for ( SnSpecInstructions item : tempResponse ) {
+                if ( item.getRStatus().equals( request.getrStatus() ) ) {
+                    specificInstructions.add( item );
+                }
+            }
+        }
         response.setSpecificInstructionList( specificInstructions );
         return response;
     }
-
-    public List<SnSpecInstructions> getSpecificInstructions ( SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+    
+    private void updateQueryCriteriaForSpecificInstQuery(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits) {
+        
         if ( !StringHelper.isNullorEmpty( req.getOperationCode() ) ) {
             cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
         }
@@ -483,41 +516,43 @@ public class ShopFloorDAO extends BaseDAO {
         if ( req.getSpecInstRev() != null && req.getSpecInstRev() != 0L ) {
             cr.add( Restrictions.eq( "specInstRev", req.getSpecInstRev() ) );
         }
+    }
 
-        List<SnSpecInstructions> response = null;
+    private void updateCriteriaForSpecificInstructions(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits) {
+        cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "partNumber", req.getPartNumber() ) )
+                .add( Restrictions.eq( "partNumber", "N/A" ) )
+        );
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "partRevision", req.getPartRevision()) )
+                .add( Restrictions.eq( "partRevision", "N/A" ) )
+        );
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "workOrder", req.getWorkOrder() ) )
+                .add( Restrictions.eq( "workOrder", "N/A" ) )
+        );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.in( "businessUnit", businessUnits ) );
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "stepOrder", req.getStepOrder() ) )
+                .add(Restrictions.isNull("stepOrder"))
+                .add( Restrictions.eq( "stepOrder", 0L ) )
+        );
+        cr.add( Restrictions.disjunction()
+                .add( Restrictions.eq( "stepOrderSub", req.getSubStepOrder() ) )
+                .add(Restrictions.isNull("stepOrderSub"))
+                .add( Restrictions.eq( "stepOrderSub", 0L ) )
+        );
+    }
+    
+    public List<SnSpecInstructions> getSpecificInstructions (SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        
+        updateCriteriaForSpecificInstructions(cr, req, businessUnits);
         List<SnSpecInstructions> snSpecInstructionsList = cr.list();
-
-        if ( req.getIncludeAllRevision() == false ) {
-            response = new ArrayList<SnSpecInstructions>();
-            Map<String, List<SnSpecInstructions>> specInstsByBusinessUnit = snSpecInstructionsList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getBusinessUnit ) );
-
-            for ( Map.Entry snSpec : specInstsByBusinessUnit.entrySet() ) {
-                List<SnSpecInstructions> snSpecList = (List<SnSpecInstructions>) snSpec.getValue();
-                Map<Long, List<SnSpecInstructions>> specInstsBySn = snSpecList.stream().collect( Collectors.groupingBy( SnSpecInstructions::getSpecInstSn ) );
-                for ( Map.Entry sn : specInstsBySn.entrySet() ) {
-                    List<SnSpecInstructions> snSpecBySnList = (List<SnSpecInstructions>) sn.getValue();
-                    Optional<SnSpecInstructions> snSpecInst = snSpecBySnList.stream().collect( Collectors.maxBy( Comparator.comparing( SnSpecInstructions::getSpecInstRev ) ) );
-
-                    if ( snSpecInst.isPresent() ) {
-                        response.add( snSpecInst.get() );
-                    }
-                }
-            }
-        } else {
-            response = snSpecInstructionsList;
-        }
-
-        if ( !StringHelper.isNullorEmpty( req.getrStatus() ) ) {
-            List<SnSpecInstructions> tempResponse = response;
-            response = new ArrayList<SnSpecInstructions>();
-            for ( SnSpecInstructions item : tempResponse ) {
-                if ( item.getRStatus().equals( req.getrStatus() ) ) {
-                    response.add( item );
-                }
-            }
-        }
-
-        return response;
+        return snSpecInstructionsList;
     }
 
     public SnSpecInstructions getSpecificInstructionByPk ( long snSpecInstructionsPk ) {
@@ -566,10 +601,11 @@ public class ShopFloorDAO extends BaseDAO {
     public List<SnSpecInstructions> getSpecificInstructionsByWo ( SFEInstructionDataRequestDTO req, List<String> businessUnits ) {
 
         Session session = sessionFactory.getCurrentSession();
+        
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
         cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
         cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
-        cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
+        //cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
         cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.in( "businessUnit", businessUnits ) );
