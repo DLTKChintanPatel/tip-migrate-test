@@ -2779,3 +2779,5 @@ PROCESS_LIST = Process List
 PROCESS_TO_COMMON_RELATION = Process To Common Relation
 COPY_WIZARD = Copy Wizard
 VALUE = Value
+INVALID_OPERATION_CODE = Invalid Operation Code.
+NO_TRACEABLE_BOM_FOR_PN = No Traceable BOM for Part Number.
