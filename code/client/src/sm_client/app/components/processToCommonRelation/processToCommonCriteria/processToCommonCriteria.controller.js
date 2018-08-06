@@ -218,54 +218,57 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
     }
 
     insertRow ( row, defer, e ) {
-        let params = {
-            "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
-            "criteriaCode":  row.criteriaCode.toUpperCase(),
-            "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
-            "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-            "businessUnit":  this.userData.businessUnit,
-            "loginId":       this.userData.loginId,
-            "isNew":         true
-        };
-        this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
-            $log.info( 'inserting row: ', data );
-            if ( data.message ) {
-                this.warningMessage = data.message;
-                if ( data.messsage == "Part Group Relation Exists" ) {
-                    this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                } else if ( data.message == "No Active Part Group Exists" ) {
-                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                } else if ( data.message == "No Operation Exists" ) {
-                    //this.warningMessage = data.message; //update for vari[0] message;
-                }
-                defer.reject( this.warningMessage );
-            } else {
-                let params2 = {
-                    "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
-                    "criteriaCode":  row.criteriaCode.toUpperCase(),
-                    "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-                    "businessUnit":  this.userData.businessUnit
-                };
-                defer.resolve();
-                this.processToCommonCriteriaService.getProcessToCommonCriteria( params2 ).then( data2 =>{
-                    $log.info( 'getting full row data' );
-                    let element = this.processToCommonCriteriaGridData.find( function ( item ) {
-                        return item.criteriaCode == data2.criteriaCode;
+        if(!row.criteriaCode){
+            this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+            defer.reject ( this.warningMessage);
+        }else{
+            let params = {
+                "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                "criteriaCode":  row.criteriaCode.toUpperCase(),
+                "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+                "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
+                "businessUnit":  this.userData.businessUnit,
+                "loginId":       this.userData.loginId,
+                "isNew":         true
+            };
+            this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
+                $log.info( 'inserting row: ', data );
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    if ( data.messsage == "Part Group Relation Exists" ) {
+                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                    } else if ( data.message == "No Active Part Group Exists" ) {
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                    }
+                    defer.reject( this.warningMessage );
+                } else {
+                    let params2 = {
+                        "processCode":   this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                        "criteriaCode":  row.criteriaCode.toUpperCase(),
+                        "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
+                        "businessUnit":  this.userData.businessUnit
+                    };
+                    defer.resolve();
+                    this.processToCommonCriteriaService.getProcessToCommonCriteria( params2 ).then( data2 =>{
+                        $log.info( 'getting full row data' );
+                        let element = this.processToCommonCriteriaGridData.find( function ( item ) {
+                            return item.criteriaCode == data2.criteriaCode;
+                        } );
+
+                        element.criteriaCode = data2.criteriaCode;
+                        element.description = data2.description;
+                        element.critCodeOrder = data2.critCodeOrder;
+                        element.operationCode = data2.operationCode;
+                        element.revisedBy = data2.revisedBy;
+                        element.dateRevised = data2.dateRevised;
+                        element.originatingBusinessUnit = data2.originatingBusinessUnit;
+                        element.businessUnit = data2.businessUnit;
+
+                        getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
                     } );
-
-                    element.criteriaCode = data2.criteriaCode;
-                    element.description = data2.description;
-                    element.critCodeOrder = data2.critCodeOrder;
-                    element.operationCode = data2.operationCode;
-                    element.revisedBy = data2.revisedBy;
-                    element.dateRevised = data2.dateRevised;
-                    element.originatingBusinessUnit = data2.originatingBusinessUnit;
-                    element.businessUnit = data2.businessUnit;
-
-                    getGridInstance( this.processToCommonCriteriaGridContainer ).refresh();
-                } );
-            }
-        } );
+                }
+            } );
+        }
     }
 
     deleteRow ( row, defer ) {
