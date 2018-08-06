@@ -1,3 +1,4 @@
+// LINT_TAG 4B9B3BD700153CCAAA7982E295BCF959CCD3A5C86A49142D759703E70F5155D0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -191,17 +192,17 @@ class AuditResultController extends AuditProcessController {
 
     setGridConfigForCriteriaGrid(){
         let self1 = this
-        this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
-        this.gridConfig['columns'] = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile);
-        this.gridConfig['editing'] = {
+        this.gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        this.gridConfig.columns = this.auditResultService.getAuditResultGridColumns(this.vari[0], this.$scope, this.$compile);
+        this.gridConfig.editing = {
             mode: 'cell'
         }
-        this.gridConfig['bindingOptions'] = {
+        this.gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         }
-        let superCustomizeColumns = this.gridConfig['customizeColumns'];
-        this.gridConfig['customizeColumns'] = (columns , refreshColumnOnly) => {
+        let superCustomizeColumns = this.gridConfig.customizeColumns;
+        this.gridConfig.customizeColumns = (columns , refreshColumnOnly) => {
             superCustomizeColumns(columns); 
             if(refreshColumnOnly){
                 return;
@@ -223,8 +224,8 @@ class AuditResultController extends AuditProcessController {
                 }
             });
         }
-        let superOnContentReady = this.gridConfig['onContentReady'];
-        this.gridConfig['onContentReady'] = (e) => {   
+        let superOnContentReady = this.gridConfig.onContentReady;
+        this.gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             this.gridInstance = e.component;
@@ -239,7 +240,7 @@ class AuditResultController extends AuditProcessController {
 
              }*/
         }
-        this.gridConfig['onSelectionChanged'] = (e) => {
+        this.gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             let cont = true;
             let dataGrid = e.component;
@@ -257,7 +258,7 @@ class AuditResultController extends AuditProcessController {
                 }
             }
         }
-        this.gridConfig['onRowClick'] = (e) => {
+        this.gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(e.key, true);
             /*e.component.editRow(e.rowIndex);
@@ -267,13 +268,13 @@ class AuditResultController extends AuditProcessController {
             }*/
         }
 
-        this.gridConfig['onCellClick'] = (e) =>{
+        this.gridConfig.onCellClick = (e) =>{
             $log.info('onCellClick ', e);
             this.selectedRows = e.key;
             e.component.selectRows(e.key, false);
         }
 
-        this.gridConfig['onEditingStart'] = (e) => {
+        this.gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
             //Need to check this.selectedRows == e.data because onEditingStart start called every row if boolean column exist in grid
             if(this.gridInstance && (this.selectedRows == e.data)){
@@ -302,12 +303,12 @@ class AuditResultController extends AuditProcessController {
                 }
             }
         }
-        this.gridConfig['onRowUpdated'] = (e) => {
+        this.gridConfig.onRowUpdated = (e) => {
             $log.info('onRowUpdated', e);
             //this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
             self1.isFirstLoad = false;
         }
-        this.gridConfig['onRowPrepared'] = (e) => {
+        this.gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
             if (e.isEditing && e.isSelected && this.lookUpUIElementById) {
                 this.lookUpUIElementById[2].isReadOnly = this.isAuditReadOnly;
@@ -319,9 +320,9 @@ class AuditResultController extends AuditProcessController {
                 }
             }
         }
-        this.gridConfig['paging'] = { pageSize: 8 }
-        this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);
-        this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0]);
+        this.gridConfig.paging = { pageSize: 8 }
+        this.gridConfig.stateStoring = initGridStateStoring(this, this.gridContainer, this.auditResultGenericName);
+        this.gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditResultGenericName, this.gridConfigList, this.vari[0]);
 
     }
 
@@ -329,9 +330,9 @@ class AuditResultController extends AuditProcessController {
         this.auditToCaListGridContainer = this.enums.AUDIT_TO_CA_LIST_GRID_CONTAINER;
         this.auditToCaListGeneraicName = this.enums.AUDIT_TO_CA_LIST_GRID_GENERIC_NAME;
         this.gridConfigForAuditToCaList = new GridController().getGridDefaultConfig();
-        this.gridConfigForAuditToCaList['columns'] = this.auditResultService.getAuditToCaListGridColumns(this.vari[0], this.$scope, this.$compile);
-        this.gridConfigForAuditToCaList['stateStoring'] = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
-        this.gridConfigForAuditToCaList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
+        this.gridConfigForAuditToCaList.columns = this.auditResultService.getAuditToCaListGridColumns(this.vari[0], this.$scope, this.$compile);
+        this.gridConfigForAuditToCaList.stateStoring = initGridStateStoring(this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName);
+        this.gridConfigForAuditToCaList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.auditToCaListGridContainer, this.auditToCaListGeneraicName, this.gridConfigForAuditToCaList, this.vari[0]);
         this.auditToCaListGridData = this.auditCriteriaAndDetails.caRecordsList
     }
 
@@ -418,7 +419,7 @@ class AuditResultController extends AuditProcessController {
                 bindValue: "dateAuditCompleted",
             }, {
                 id: 9,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "REVISED_BY",
                 isVisible: true,
                 isReadOnly: true,
@@ -624,7 +625,7 @@ class AuditResultController extends AuditProcessController {
             let selRowData = dataGrid.getSelectedRowsData();
             let selRowKey = gridGetSelectedRowKeys(self2.gridContainer)[0];
             let cont = false
-            if(selRowData &&  selRowData[0] && selRowKey){
+            if(selRowData && selRowData[0] && selRowKey){
                  cont = self2.saveCriteriaRow(selRowData[0], selRowData[0].amResult, selRowKey);
             }
             else{
@@ -678,7 +679,7 @@ class AuditResultController extends AuditProcessController {
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerElements);
 
         let uiLayout = { criticalView: criticalView, standardView: standardView, adminDrawerView: adminDrawerView };
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
         let params = {
             loginId: this.userData.loginId,
             screenName: this.name,
@@ -1334,14 +1335,14 @@ class AuditResultController extends AuditProcessController {
     }
 
     getGeneratingCaSelectListGrid() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['selection'] = { mode: "multiple" }
-        gridConfig['columns'] = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0], this.$scope, this.$compile);
-        gridConfig['editing'] =  {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.selection = { mode: "multiple" }
+        gridConfig.columns = this.auditResultService.getGeneratingCaSelectGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig.editing = {
             mode: 'row'
         }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.generatingCaSelectListGridContainer);
@@ -1350,15 +1351,15 @@ class AuditResultController extends AuditProcessController {
                 e.component.selectRowsByIndexes(0);
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             if ( gridDoubleClick(e) ) {
                 this.generatingCaSelectOKClick();
             }
         }
-        gridConfig['onKeyDown'] = (e) => {
+        gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch ( e.jQueryEvent.key ) {
                 case "Enter":
@@ -1406,13 +1407,13 @@ class AuditResultController extends AuditProcessController {
 
 
     getCaTypeListGrid() {
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.auditResultService.getCaTypeListGridColumns(this.vari[0], this.$scope, this.$compile);
-        gridConfig['editing'] =  {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.auditResultService.getCaTypeListGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig.editing = {
             mode: 'row'
         }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.caTypeListGridContainer);
@@ -1425,15 +1426,15 @@ class AuditResultController extends AuditProcessController {
                 // }
             }
         }
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             if ( gridDoubleClick(e) ) {
                 this.caTypeSelectOKClick();
             }
         }
-        gridConfig['onKeyDown'] = (e) => {
+        gridConfig.onKeyDown = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch ( e.jQueryEvent.key ) {
                 case "Enter":
@@ -1446,8 +1447,8 @@ class AuditResultController extends AuditProcessController {
                     break;
             }
         }
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
+        gridConfig.stateStoring = initGridStateStoring(this, this.caTypeListGridContainer, this.caTypeListConfigGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;
     }
@@ -1640,7 +1641,7 @@ class AuditResultController extends AuditProcessController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else  {
+            } else {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.uiDataSource.auditType, this, "AM");
             }
