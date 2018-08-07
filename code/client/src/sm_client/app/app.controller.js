@@ -1931,9 +1931,9 @@ class AppController extends ComponentController {
                                 "name": "General",
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name": "Commodity to Common Relation",
-                                        "url": "app.auditadministration.amcommodityquery"
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommCrit827'),
@@ -1984,11 +1984,11 @@ class AppController extends ComponentController {
                                         "name": "Routing",
                                         "url": "#"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
-                                        "name": "Work Order",
-                                        "url": "#"
-                                    }
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
+                                    //     "name": "Work Order",
+                                    //     "url": "#"
+                                    // }
 
                                 ]
                             }

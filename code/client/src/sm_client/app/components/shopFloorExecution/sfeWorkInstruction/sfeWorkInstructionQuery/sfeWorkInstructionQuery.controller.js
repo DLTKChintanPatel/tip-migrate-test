@@ -33,8 +33,14 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
 
         this.queryData = {};
         this.dataObject = {};
-        
 
+        this.loadDropDownInfo()
+    }
+
+    loadDropDownInfo(){
+        this.loadFracasIdentifierList();
+        this.loadWarehouseList();
+        this.loadWoStatusList();
     }
 
     updateQueryData(type){
@@ -383,6 +389,54 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
     processCodeFindFormGridClickOK(rowData){
         angular.element('#processCodeQuery').modal('hide');
         this.queryData.processCode = rowData[0].processCode;
+    }
+
+    loadFracasIdentifierList(){
+        let params = {
+            rStatus: "A",
+            businessUnit: this.userData.businessUnit
+        }
+        this.dataService.getFracasIdentifierList(params).then(data =>{
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element("#generalWorkInstructionQueryWarningModal").modal("show");
+            }
+            else{
+                this.fracasIdentifierList = data.data.fracasIdentifierStringList
+            }
+        })
+    }
+
+    loadWarehouseList(){
+        let params ={
+            businessUnit: this.userData.businessUnit,
+        }
+        this.dataService.findWarehouseList(params).then(data => {
+            if(data.data.message){
+                this.warningMessage = data.data.message
+                angular.element("#generalWorkInstructionQueryWarningModal").modal("show");
+            }
+            else{
+                this.gWarehouseList = data.data.warehouseNameList
+            }
+        })
+    }
+
+    loadWoStatusList(){
+        this.workOrderStatusList = [
+            {
+                "name": "REL Released",
+                "code": "REL"
+            },
+            {
+                "name": "WIP Work In Progress",
+                "code": "WIP"
+            },
+            {
+                "name": "CLS Closed",
+                "code": "CLS"
+            }
+        ];
     }
 
 
