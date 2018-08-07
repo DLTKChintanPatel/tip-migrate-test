@@ -1032,19 +1032,13 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_ITEM_MASTER.COUNTRY_CODE, \n ");
         sb.append("G_ITEM_MASTER.PART_DESC, \n ");
         sb.append("SFE_PRIORITY.PRIORITY, \n ");
-        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_Pk \n ");
-        sb.append("FROM G_WORK_ORDERS G_WORK_ORDERS \n ");
-        sb.append("LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER \n ");
-        sb.append("ON     (G_WORK_ORDERS.PART_NUMBER = \n ");
-        sb.append("G_ITEM_MASTER.PART_NUMBER) \n ");
-        sb.append("AND (G_ITEM_MASTER.BUSINESS_UNIT IN \n ");
-        sb.append("(G_WORK_ORDERS.BUSINESS_UNIT , 'MBU')) \n ");
-        sb.append("LEFT JOIN SFE_PRIORITY SFE_PRIORITY \n ");
-        sb.append("ON     (G_WORK_ORDERS.WORK_ORDER = SFE_PRIORITY.WORK_ORDER) \n ");
-        sb.append("AND (SFE_PRIORITY.BUSINESS_UNIT IN \n ");
-        sb.append("(G_WORK_ORDERS.BUSINESS_UNIT , 'MBU')) \n ");
-        sb.append("WHERE \n ");
-        sb.append(" (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) \n ");
+        sb.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n ");
+        sb.append("FROM G_WORK_ORDERS \n ");
+        sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
+        sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("LEFT JOIN SFE_PRIORITY SFE_PRIORITY ON (G_WORK_ORDERS.WORK_ORDER = SFE_PRIORITY.WORK_ORDER) \n ");
+        sb.append("      AND SFE_PRIORITY.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
+        sb.append("WHERE G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         
         if(!StringHelper.isNullorEmpty(req.getWorkOrderStatus())){
             sb.append(" AND (G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus) \n ");
@@ -1053,7 +1047,9 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND G_WORK_ORDERS.R_STATUS = :rStatus \n ");
         }
         if (!StringHelper.isNullorEmpty( req.getWorkOrder() ) ) {
-            sb.append("AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n ");
+            sb.append("AND G_WORK_ORDERS.WORK_ORDER ");
+            sb.append( ( req.getWorkOrder().contains("%") || req.getWorkOrder().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :workOrder \n ");
         }
         if ( !StringHelper.isNullorEmpty( req.getWorkOrderStatus() ) ) {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER_STATUS = :workOrderStatus \n ");
@@ -1062,16 +1058,21 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER_TYPE = :workOrderType \n ");
         }
         if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
-            sb.append("AND G_WORK_ORDERS.PART_NUMBER = :partNumber \n ");
+            sb.append("AND G_WORK_ORDERS.PART_NUMBER ");
+            sb.append( ( req.getPartNumber().contains("%") || req.getPartNumber().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :partNumber \n ");
         }
         if ( !StringHelper.isNullorEmpty( req.getPartRevision() ) ) {
-            sb.append("AND G_WORK_ORDERS.PART_REVISION = :partRevision \n ");
+            sb.append("AND G_WORK_ORDERS.PART_REVISION ");
+            sb.append( ( req.getPartRevision().contains("%") || req.getPartRevision().contains("_") ) ? "LIKE" : "=" );
+            sb.append(" :partRevision \n ");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
         sb.append("ORDER BY G_WORK_ORDERS.WORK_ORDER \n ");
         
+        logger.debug( sb.toString() );
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
