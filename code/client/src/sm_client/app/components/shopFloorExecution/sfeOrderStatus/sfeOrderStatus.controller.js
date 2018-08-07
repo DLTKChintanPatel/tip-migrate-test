@@ -4,6 +4,7 @@ import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
+import { showLeftPane } from '../../splitter/splitter'
 
 class SfeOrderStatusController extends ShopFloorExecutionController {
     constructor ( sfeOrderStatusService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
@@ -32,6 +33,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         this.testInspectRecordDetailListExpanded = false;
         this.nonconformanceListExpanded = false;
         this.traceableConfigurationListExpanded = false;
+        showLeftPane("Splitter1");
 
         this.domain.tab = 'OS';
 

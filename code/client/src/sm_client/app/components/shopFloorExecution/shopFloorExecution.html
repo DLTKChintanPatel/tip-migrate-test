@@ -225,9 +225,8 @@
                     </div>
                 </div> -->
 </div>
-<div style="height: 500px;">
-    <tip-splitter orientation="horizontal" pagescope="vm" id="Splitter1" after-drag="vm.afterSplitterDrag()">
-        <tip-pane min-size="100">
+<tip-splitter orientation="horizontal" pagescope="vm" id="Splitter1" after-drag="vm.afterSplitterDrag()">
+    <tip-pane min-size="20">
             <div id="operationQuickView" style="margin-left:-10px;height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
                 <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                     <tipgrid
@@ -245,12 +244,11 @@
                     </tipgrid>
                 </div>
             </div>
-        </tip-pane>
-        <tip-pane min-size="150">
-            <ui-view></ui-view>
-        </tip-pane>
-    </tip-splitter>
-</div>
+    </tip-pane>
+    <tip-pane min-size="40">
+        <ui-view></ui-view>
+    </tip-pane>
+</tip-splitter>
 
 
 

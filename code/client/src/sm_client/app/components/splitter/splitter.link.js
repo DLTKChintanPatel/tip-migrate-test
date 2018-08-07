@@ -4,11 +4,31 @@ let splitterLink = function(scope, element, attrs) {
     var id = scope.id + "_split_handler"
     var handler = angular.element('<div id="' + id + '" class="split-handler"></div>');
     id = scope.id;
+    var bounds = element[0].getBoundingClientRect();
     var pane1 = scope.panes[0];
     var pane2 = scope.panes[1];
     var vertical = scope.orientation == 'vertical';
     var pane1Min = pane1.minSize || 0;
     var pane2Min = pane2.minSize || 0;
+    if(isNaN(pane1Min) && pane1Min.includes("px")) {
+      pane1Min = Number(pane1Min.substring(0, pane1Min.indexOf("px")));
+      pane1Min = isNaN(pane1Min) ? 0 : pane1Min;
+    } else {
+      pane1Min = Number(pane1Min);
+      pane1Min = isNaN(pane1Min) ? 0 : bounds.width * pane1Min / 100;
+    }
+
+    if(isNaN(pane2Min) && pane2Min.includes("px")) {
+      pane2Min = Number(pane2Min.substring(0, pane2Min.indexOf("px")));
+      pane2Min = isNaN(pane2Min) ? 0 : pane2Min;
+    } else {
+      pane2Min = Number(pane2Min);
+      pane2Min = isNaN(pane2Min) ? 0 : bounds.width * pane2Min / 100;
+    }
+
+    if(pane1Min + pane2Min >= bounds.width) {
+      alert("Left and Right pane width is not correct");
+    }
     var drag = false;
     var lst_x = 0;
 
@@ -50,7 +70,6 @@ let splitterLink = function(scope, element, attrs) {
     element.bind('mousemove', function (ev) {
       if (!drag) return;
       
-      var bounds = element[0].getBoundingClientRect();
       var pos = 0;
       
       if (vertical) {
