@@ -1231,7 +1231,7 @@ public class ItemDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            session.save(snUpperLevel);
+            session.saveOrUpdate(snUpperLevel);
             tx.commit();
             session.close();
         } catch (Exception e) {
