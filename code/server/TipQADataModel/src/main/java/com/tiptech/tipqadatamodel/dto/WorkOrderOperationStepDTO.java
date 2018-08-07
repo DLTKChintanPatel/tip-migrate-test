@@ -14,32 +14,50 @@ public class WorkOrderOperationStepDTO {
     private String operationCode;
     private Long stepOrder;
     private Long stepOrderSub;
+    private String operationStatus;
+    private String preventIfPriorIncomplete;
 
-    public WorkOrderOperationStepDTO () {
+    public WorkOrderOperationStepDTO() {
     }
 
-    public String getOperationCode () {
+    public String getOperationCode() {
         return operationCode;
     }
 
-    public void setOperationCode ( String operationCode ) {
+    public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
     }
 
-    public Long getStepOrder () {
+    public Long getStepOrder() {
         return stepOrder;
     }
 
-    public void setStepOrder ( Long stepOrder ) {
+    public void setStepOrder(Long stepOrder) {
         this.stepOrder = stepOrder;
     }
 
-    public Long getStepOrderSub () {
+    public Long getStepOrderSub() {
         return stepOrderSub;
     }
 
-    public void setStepOrderSub ( Long stepOrderSub ) {
+    public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getPreventIfPriorIncomplete() {
+        return preventIfPriorIncomplete;
+    }
+
+    public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
+        this.preventIfPriorIncomplete = preventIfPriorIncomplete;
     }
 
 }

@@ -1,12 +1,15 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dto.WOIPRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WONCRecordsDTO;
 import com.tiptech.tipqadatamodel.dto.WOTCRecordsDTO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
@@ -32,22 +35,39 @@ public class WOStatusService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private GSerialAssignDAO gSerialAssignDAO;
 
     @Autowired
     private ItemMasterHoldService itemMasterHoldService;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
     
     public WOStatusResponseDTO getWOStatus(WOStatusRequestDTO request) throws Exception{
         if(isNull(request)){
             throw new IllegalArgumentException(objToString(request, WOStatusRequestDTO.class));
         }
+        
+        List<String> serialList = new ArrayList<>();
+        if(request.isIsSerialized()){
+            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+            AssignedSerialNumberForWorkOrderResponseDTO serialNumRecordsList = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getOrderNum() );
 
+            for(AssignedSerialNumberForWorkOrderDTO  serialNumRecord: serialNumRecordsList.getAssignedSerialNumberList()){
+                serialList.add(serialNumRecord.getSerialNum());
+            }
+        }
+        
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
         String operation = request.getOperation();
         String stepOrder = request.getStepOrder();
         String subStepOrder = request.getSubStepOrder();
-        List<String> serialsList = request.getSerials();
+        List<String> serialsList = serialList;
         String partNum = request.getPartNum();
         boolean repairOrderView = (request.getRepairOrderView() == null) ? false : request.getRepairOrderView();
         
@@ -114,7 +134,7 @@ public class WOStatusService {
         response.setPartIsOnHold(partIsOnHold);        
         List<WOIPRecordsDTO> woIpTempList = woStatusDAO.getWOIPRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber);
         List<WONCRecordsDTO> woNcTempList = woStatusDAO.getWONCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber);
-        List<WOTCRecordsDTO> woTcTempList = woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber);
+        List<WOTCRecordsDTO> woTcTempList = woStatusDAO.getWOTCRecords(businessUnit, masterBusinessUnit, orderNum, operation, stepOrder, subStepOrder, serialsList, partNum, repairOrderView, repairOrderNumber, request.isIsSerialized());
 
         
         List<WOIPRecordsDTO> woIpList = new ArrayList();

@@ -161,6 +161,9 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -271,6 +274,9 @@ public class SupplierMasterService {
 
     @Autowired
     private GVendorSubtiersDAO gVendorSubtiersDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     @Autowired
     private SupplierCategoryService supplierCategoryService;
@@ -1460,255 +1466,272 @@ public class SupplierMasterService {
         Blob blob = new javax.sql.rowset.serial.SerialBlob( bytes );
 
         repository.setDocument( blob );
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
 
-        dmRepositoryDAO.saveDmRepository( repository );
+            dmRepositoryDAO.saveDmRepository( repository, session );
 
-        DmDocument document = new DmDocument();
-        document.setDefaults();
-        document.setRevision( 1L );
-        document.setBusinessUnit( req.getBusinessUnit() );
-        document.setDocRev( "1A" );
-        document.setWhoResp( userInfo.getLoginId() );
+            DmDocument document = new DmDocument();
+            document.setDefaults();
+            document.setRevision( 1L );
+            document.setBusinessUnit( req.getBusinessUnit() );
+            document.setDocRev( "1A" );
+            document.setWhoResp( userInfo.getLoginId() );
 
-        if ( dmType != null && "T".equals( dmType.getAutoAssignDocAuthor() ) ) {
-            document.setDocAuthor( userInfo.getLoginId() );
-        } else if ( StringUtils.isEmpty( req.getDocAuthor() ) ) {
-            document.setDocAuthor( userInfo.getLoginId() );
-        } else {
-            document.setDocAuthor( req.getDocAuthor() );
-        }
-
-        if ( dmType != null && StringUtils.isNotEmpty( dmType.getAutoAssignDocOwner() ) ) {
-            document.setOwner( dmType.getAutoAssignDocOwner() );
-        } else if ( StringUtils.isNotEmpty( req.getOwner() ) ) {
-            document.setOwner( req.getOwner() );
-        } else {
-            document.setOwner( document.getDocAuthor() );
-        }
-
-        // DM Status
-        if ( StringUtils.isEmpty( req.getDmStatus() ) ) {
-            document.setDmStatus( "WE" );
-        } else {
-            document.setDmStatus( req.getDmStatus() );
-        }
-        if ( dmType != null && "T".equals( dmType.getAutoProcessFromWe() ) ) {
-            List<DmTypeToAprovals> tappr = dmTypeDAO.getDmTypeAprovals( req.getBusinessUnit(), req.getDmTypeCode() );
-            document.setDmStatus( "WA" );
-
-            if ( "T".equals( dmType.getAutoReleaseDoc() ) ) {
-                document.setDmStatus( "REL" );
+            if ( dmType != null && "T".equals( dmType.getAutoAssignDocAuthor() ) ) {
+                document.setDocAuthor( userInfo.getLoginId() );
+            } else if ( StringUtils.isEmpty( req.getDocAuthor() ) ) {
+                document.setDocAuthor( userInfo.getLoginId() );
             } else {
+                document.setDocAuthor( req.getDocAuthor() );
+            }
+
+            if ( dmType != null && StringUtils.isNotEmpty( dmType.getAutoAssignDocOwner() ) ) {
+                document.setOwner( dmType.getAutoAssignDocOwner() );
+            } else if ( StringUtils.isNotEmpty( req.getOwner() ) ) {
+                document.setOwner( req.getOwner() );
+            } else {
+                document.setOwner( document.getDocAuthor() );
+            }
+
+            // DM Status
+            if ( StringUtils.isEmpty( req.getDmStatus() ) ) {
+                document.setDmStatus( "WE" );
+            } else {
+                document.setDmStatus( req.getDmStatus() );
+            }
+            if ( dmType != null && "T".equals( dmType.getAutoProcessFromWe() ) ) {
+                List<DmTypeToAprovals> tappr = dmTypeDAO.getDmTypeAprovals( req.getBusinessUnit(), req.getDmTypeCode() );
                 document.setDmStatus( "WA" );
-            }
 
-            switch ( document.getDmStatus() ) {
-                case "WA":
-                    // create DM_APPR records.
-                    apprList = new ArrayList<>();
-                    emailSet = new HashSet<>();
-                    boolean first = true;
-                    for ( DmTypeToAprovals item : tappr ) {
-                        if ( !"T".equals( item.getApprovals() ) ) {
-                            continue;
-                        }
-                        if ( first ) {
-                            document.setWhoResp( item.getApprovalGroup() );
-                            first = false;
-                            if ( StringHelper.isUpperCase( document.getWhoResp() ) ) {
-                                // group
-                                List<String> logins = approvalGroupService.getApprovalGroupsModulePrimaryUsers( item.getApprovalGroup(), req.getBusinessUnit(), "DM" );
-                                if ( logins.size() > 0 ) {
-                                    emailSet.add( logins.get( 0 ) );
+                if ( "T".equals( dmType.getAutoReleaseDoc() ) ) {
+                    document.setDmStatus( "REL" );
+                } else {
+                    document.setDmStatus( "WA" );
+                }
+
+                switch ( document.getDmStatus() ) {
+                    case "WA":
+                        // create DM_APPR records.
+                        apprList = new ArrayList<>();
+                        emailSet = new HashSet<>();
+                        boolean first = true;
+                        for ( DmTypeToAprovals item : tappr ) {
+                            if ( !"T".equals( item.getApprovals() ) ) {
+                                continue;
+                            }
+                            if ( first ) {
+                                document.setWhoResp( item.getApprovalGroup() );
+                                first = false;
+                                if ( StringHelper.isUpperCase( document.getWhoResp() ) ) {
+                                    // group
+                                    List<String> logins = approvalGroupService.getApprovalGroupsModulePrimaryUsers( item.getApprovalGroup(), req.getBusinessUnit(), "DM" );
+                                    if ( logins.size() > 0 ) {
+                                        emailSet.add( logins.get( 0 ) );
+                                    }
+                                } else {
+                                    // login
+                                    emailSet.add( document.getWhoResp() );
                                 }
-                            } else {
-                                // login
-                                emailSet.add( document.getWhoResp() );
+                            } else if ( "T".equals( dmType.getActivateParallelEmails() ) ) {
+                                if ( StringHelper.isUpperCase( item.getApprovalGroup() ) ) {
+                                    // group
+                                    List<String> logins = approvalGroupService.getApprovalGroupsModulePrimaryUsers( item.getApprovalGroup(), req.getBusinessUnit(), "DM" );
+                                    emailSet.addAll( logins );
+                                } else {
+                                    // login
+                                    emailSet.add( item.getApprovalGroup() );
+                                }
                             }
-                        } else if ( "T".equals( dmType.getActivateParallelEmails() ) ) {
-                            if ( StringHelper.isUpperCase( item.getApprovalGroup() ) ) {
-                                // group
-                                List<String> logins = approvalGroupService.getApprovalGroupsModulePrimaryUsers( item.getApprovalGroup(), req.getBusinessUnit(), "DM" );
-                                emailSet.addAll( logins );
-                            } else {
-                                // login
-                                emailSet.add( item.getApprovalGroup() );
+                            DmAppr newAppr = new DmAppr();
+                            newAppr.setAsmntOrder( item.getAsmntOrder() );
+                            newAppr.setDocRev( document.getDocRev() );
+                            newAppr.setPresp( item.getApprovalGroup() );
+                            newAppr.setBusinessUnit( document.getBusinessUnit() );
+                            apprList.add( newAppr );
+                        }
+                        break;
+                    case "REL":
+                        notifySet = new HashSet<>();
+                        for ( DmTypeToAprovals item : tappr ) {
+                            if ( !"T".equals( item.getNotification() ) ) {
+                                continue;
                             }
+                            Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.ASSIGN, buList, item.getApprovalGroup() );
+                            notifySet.addAll( tlog );
                         }
-                        DmAppr newAppr = new DmAppr();
-                        newAppr.setAsmntOrder( item.getAsmntOrder() );
-                        newAppr.setDocRev( document.getDocRev() );
-                        newAppr.setPresp( item.getApprovalGroup() );
-                        newAppr.setBusinessUnit( document.getBusinessUnit() );
-                        apprList.add( newAppr );
-                    }
-                    break;
-                case "REL":
-                    notifySet = new HashSet<>();
-                    for ( DmTypeToAprovals item : tappr ) {
-                        if ( !"T".equals( item.getNotification() ) ) {
-                            continue;
-                        }
-                        Set<String> tlog = approvalGroupService.getLoginIdsForNotification( MODULE_NAME.DM, EMAIL_TYPE.ASSIGN, buList, item.getApprovalGroup() );
-                        notifySet.addAll( tlog );
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-
-        if ( dmType != null && "T".equals( dmType.getAutoFillTitle() ) ) {
-            document.setDocTitle( req.getFilename() );
-        } else {
-            document.setDocTitle( req.getDocTitle() );
-        }
-
-        document.setDmCategory( req.getDmCategory() );
-        document.setDeptNumber( req.getDeptNumber() );
-        document.setDmTypeCode( req.getDmTypeCode() );
-        document.setDateModified( now );
-        document.setWhoModified( userInfo.getLoginId() );
-        document.setDateReleased( now );
-        document.setFilename( req.getFilename() );
-        if ( dmType != null ) {
-            switch ( dmType.getAutoLinkDoc() ) {
-                case "R":
-                    document.setDocLinkFrom( "RI" );
-                    document.setDocLinkSn( riRec.getRisn() );
-                    break;
-                case "P":
-                    document.setPoNumber( req.getPoNumber() );
-                    document.setPoLine( req.getPoLine() );
-                    document.setReleaseNum( req.getReleaseNum() );
-                    break;
-                default:
-                    break;
-            }
-        }
-
-        // periodic review
-        Date revDate = null;
-        if ( dmType != null ) {
-            if ( "T".equals( dmType.getReqReviewScheduled() ) ) {
-
-                Short sres = dmType.getFrequencyNumber();
-                int cnt = sres != null ? sres : 0;
-
-                switch ( dmType.getFrequencyType() ) {
-                    case "D":
-                        revDate = dateUtils.addDay( tnow, cnt );
-                        break;
-                    case "W":
-                        revDate = dateUtils.addDay( tnow, cnt * 7 );
-                        break;
-                    case "M":
-                        revDate = DateUtils.addOrSubtractMonths( tnow, cnt );
-                        break;
-                    case "Y":
-                        revDate = DateUtils.addOrSubtractMonths( tnow, cnt * 12 );
                         break;
                     default:
-                        revDate = tnow;
                         break;
                 }
-                if ( revDate.before( now ) ) {
-                    revDate = now;
+            }
+
+            if ( dmType != null && "T".equals( dmType.getAutoFillTitle() ) ) {
+                document.setDocTitle( req.getFilename() );
+            } else {
+                document.setDocTitle( req.getDocTitle() );
+            }
+
+            document.setDmCategory( req.getDmCategory() );
+            document.setDeptNumber( req.getDeptNumber() );
+            document.setDmTypeCode( req.getDmTypeCode() );
+            document.setDateModified( now );
+            document.setWhoModified( userInfo.getLoginId() );
+            document.setDateReleased( now );
+            document.setFilename( req.getFilename() );
+            if ( dmType != null ) {
+                switch ( dmType.getAutoLinkDoc() ) {
+                    case "R":
+                        document.setDocLinkFrom( "RI" );
+                        document.setDocLinkSn( riRec.getRisn() );
+                        break;
+                    case "P":
+                        document.setPoNumber( req.getPoNumber() );
+                        document.setPoLine( req.getPoLine() );
+                        document.setReleaseNum( req.getReleaseNum() );
+                        break;
+                    default:
+                        break;
                 }
-                document.setDocReviewDate( revDate );
             }
 
-            // escalation date
-            Integer ires = null;
-            Date baseDate = tnow;
-            switch ( document.getDmStatus() ) {
-                case "REL":
-                    ires = dmType.getEscNotifyRel();
-                    baseDate = revDate != null ? revDate : tnow;
-                    break;
-                case "WA":
-                    ires = dmType.getEscNotifyWa();
-                    break;
-                case "WE":
-                    ires = dmType.getEscNotifyWe();
-                    break;
-                default:
-                    break;
+            // periodic review
+            Date revDate = null;
+            if ( dmType != null ) {
+                if ( "T".equals( dmType.getReqReviewScheduled() ) ) {
+
+                    Short sres = dmType.getFrequencyNumber();
+                    int cnt = sres != null ? sres : 0;
+
+                    switch ( dmType.getFrequencyType() ) {
+                        case "D":
+                            revDate = dateUtils.addDay( tnow, cnt );
+                            break;
+                        case "W":
+                            revDate = dateUtils.addDay( tnow, cnt * 7 );
+                            break;
+                        case "M":
+                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt );
+                            break;
+                        case "Y":
+                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt * 12 );
+                            break;
+                        default:
+                            revDate = tnow;
+                            break;
+                    }
+                    if ( revDate.before( now ) ) {
+                        revDate = now;
+                    }
+                    document.setDocReviewDate( revDate );
+                }
+
+                // escalation date
+                Integer ires = null;
+                Date baseDate = tnow;
+                switch ( document.getDmStatus() ) {
+                    case "REL":
+                        ires = dmType.getEscNotifyRel();
+                        baseDate = revDate != null ? revDate : tnow;
+                        break;
+                    case "WA":
+                        ires = dmType.getEscNotifyWa();
+                        break;
+                    case "WE":
+                        ires = dmType.getEscNotifyWe();
+                        break;
+                    default:
+                        break;
+                }
+                int notify = ires != null ? ires : 0;
+
+                Date warnDate = dateUtils.addDay( baseDate, notify );
+                if ( warnDate.before( now ) ) {
+                    warnDate = now;
+                }
+                document.setNextEscDate( warnDate );
+
             }
-            int notify = ires != null ? ires : 0;
 
-            Date warnDate = dateUtils.addDay( baseDate, notify );
-            if ( warnDate.before( now ) ) {
-                warnDate = now;
+            dmDocumentDAO.saveDmDocument( document, session );
+
+            if ( apprList != null && apprList.size() > 0 ) {
+                for ( DmAppr appr : apprList ) {
+                    appr.setDmsn( document.getDmsn() );
+                    dmDocumentDAO.saveDmAppr( appr, session );
+                }
             }
-            document.setNextEscDate( warnDate );
 
-        }
-
-        dmDocumentDAO.saveDmDocument( document );
-
-        if ( apprList != null && apprList.size() > 0 ) {
-            for ( DmAppr appr : apprList ) {
-                appr.setDmsn( document.getDmsn() );
-                dmDocumentDAO.saveDmAppr( appr );
+            if ( emailSet != null && emailSet.size() > 0 ) {
+                for ( String login : emailSet ) {
+                    dmDocumentService.sendDocumentEmail( login, "approval", document, session );
+                }
             }
-        }
-
-        if ( emailSet != null && emailSet.size() > 0 ) {
-            for ( String login : emailSet ) {
-                dmDocumentService.sendDocumentEmail( login, "approval", document );
+            if ( notifySet != null && notifySet.size() > 0 ) {
+                for ( String login : notifySet ) {
+                    dmDocumentService.sendDocumentEmail( login, "notify", document, session );
+                }
             }
-        }
-        if ( notifySet != null && notifySet.size() > 0 ) {
-            for ( String login : notifySet ) {
-                dmDocumentService.sendDocumentEmail( login, "notify", document );
+
+            GDmVendorRel gDmVendorRel = new GDmVendorRel();
+            gDmVendorRel.setDmsn( document.getDmsn() );
+
+            gDmVendorRel.setBusinessUnit( req.getBusinessUnit() );
+            gDmVendorRel.setSiteCode( req.getSiteCode() );
+            gDmVendorRel.setSupplier( req.getSupplier() );
+            gDmVendorRel.setWhoModified( req.getOwner() );
+            gDmVendorRel.setDateModified( new Date() );
+
+            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel, session );
+
+            // aging
+            DmAging aging = new DmAging();
+            aging.setDmsn( document.getDmsn() );
+            aging.setDocRev( document.getDocRev() );
+            aging.setBusinessUnit( document.getBusinessUnit() );
+            aging.setBeforeStat( "_" );
+            aging.setAfterStat( document.getDmStatus() );
+            aging.setAfterResp( document.getWhoResp() );
+            aging.setActionBy( userInfo.getLoginId() );
+            Date nextDate = document.getNextEscDate();
+            aging.setActionDate( nextDate == null ? now : nextDate );
+            aging.setPrevActionDate( now );
+            aging.setAgingMtsn( Long.valueOf( 0 ) );
+            aging.setDelayMin( Long.valueOf( 0 ) );
+            dmDocumentDAO.saveAgingInfo( aging, session );
+
+            if ( dmType == null || "T".equals( dmType.getAutoReleaseDoc() ) ) {
+                // TODO validations? on IDENTIFIER_VALIDATE, TITLE_VALIDATE, REFERENCEDOC_VALIDATE,
+                //                      DOCUMENTREV_VALIDATE
+                DmReleased dmReleased = new DmReleased();
+                dmReleased.setDmsn( document.getDmsn() );
+                dmReleased.setDmrsn( repository.getDmrsn() );
+                dmReleased.setDocRev( document.getDocRev() );
+                dmReleased.setFilename( document.getFilename() );
+                dmReleased.setDateReleased( now );
+                dmReleased.setDocSuperseded( "F" );
+                dmReleased.setRevSupersedesPreRev( "F" );
+                dmReleased.setBusinessUnit( req.getBusinessUnit() );
+                dmReleased.setNcsn( 0L );
+                dmReleased.setDocumentStoredAs( repository.getDocumentStoredAs() );
+
+                dmReleasedDAO.saveDmReleased( dmReleased, session );
             }
-        }
-
-        GDmVendorRel gDmVendorRel = new GDmVendorRel();
-        gDmVendorRel.setDmsn( document.getDmsn() );
-
-        gDmVendorRel.setBusinessUnit( req.getBusinessUnit() );
-        gDmVendorRel.setSiteCode( req.getSiteCode() );
-        gDmVendorRel.setSupplier( req.getSupplier() );
-        gDmVendorRel.setWhoModified( req.getOwner() );
-        gDmVendorRel.setDateModified( new Date() );
-
-        gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
-
-        // aging
-        DmAging aging = new DmAging();
-        aging.setDmsn( document.getDmsn() );
-        aging.setDocRev( document.getDocRev() );
-        aging.setBusinessUnit( document.getBusinessUnit() );
-        aging.setBeforeStat( "_" );
-        aging.setAfterStat( document.getDmStatus() );
-        aging.setAfterResp( document.getWhoResp() );
-        aging.setActionBy( userInfo.getLoginId() );
-        Date nextDate = document.getNextEscDate();
-        aging.setActionDate( nextDate == null ? now : nextDate );
-        aging.setPrevActionDate( now );
-        aging.setAgingMtsn( Long.valueOf( 0 ) );
-        aging.setDelayMin( Long.valueOf( 0 ) );
-        dmDocumentDAO.saveAgingInfo( aging );
-
-        if ( dmType == null || "T".equals( dmType.getAutoReleaseDoc() ) ) {
-            // TODO validations? on IDENTIFIER_VALIDATE, TITLE_VALIDATE, REFERENCEDOC_VALIDATE,
-            //                      DOCUMENTREV_VALIDATE
-            DmReleased dmReleased = new DmReleased();
-            dmReleased.setDmsn( document.getDmsn() );
-            dmReleased.setDmrsn( repository.getDmrsn() );
-            dmReleased.setDocRev( document.getDocRev() );
-            dmReleased.setFilename( document.getFilename() );
-            dmReleased.setDateReleased( now );
-            dmReleased.setDocSuperseded( "F" );
-            dmReleased.setRevSupersedesPreRev( "F" );
-            dmReleased.setBusinessUnit( req.getBusinessUnit() );
-            dmReleased.setNcsn( 0L );
-            dmReleased.setDocumentStoredAs( repository.getDocumentStoredAs() );
-
-            dmReleasedDAO.saveDmReleased( dmReleased );
-        }
+        
+            tx.commit();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }        
 
         return response;
     }

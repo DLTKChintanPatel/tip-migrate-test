@@ -45,6 +45,17 @@ public class EmailDAO extends BaseDAO {
         query.executeUpdate();
     }
     
+    public void insertEmailMsg(GEmailMsg anEmail, Session session ) throws Exception {
+        ZNextId zNextIdGEmailMsg = null;
+        
+        if (anEmail.getMsgId() == 0) {
+            zNextIdGEmailMsg = getNext("G_EMAIL_MSG", anEmail.getBusinessUnit(), "MSG_ID");
+            anEmail.setMsgId(zNextIdGEmailMsg.getNextId());
+        }
+        
+        session.saveOrUpdate(anEmail);
+    }
+    
     public void insertEmailMsg(GEmailMsg anEmail) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdGEmailMsg = null;
@@ -57,14 +68,16 @@ public class EmailDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            
             session.saveOrUpdate(anEmail);
+            
             tx.commit();
-            session.close();
         } catch (IllegalArgumentException e) {
             tx.rollback();
-            session.close();
             Exception exception = new Exception(e);
             throw exception;
+        } finally {
+            session.close();
         }
     }
     

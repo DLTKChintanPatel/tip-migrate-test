@@ -66,6 +66,13 @@ public class GDmVendorRelDAO {
         } 
         return isSuccess;
     } 
+    
+    public Boolean saveGDmVendorRel( GDmVendorRel smRecord, Session session ) throws Exception{
+        session.saveOrUpdate(smRecord);
+        
+        return true;
+    }
+    
     public Boolean saveGDmVendorRel(GDmVendorRel smRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

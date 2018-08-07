@@ -24,6 +24,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class DmReleasedDAO {
     @Autowired
     private SessionFactory sessionFactory;
+    
+    public Boolean saveDmReleased ( DmReleased smRecord, Session session ) throws Exception {
+        session.saveOrUpdate(smRecord);
+        
+        return true;
+    }
         
     public Boolean saveDmReleased(DmReleased smRecord) throws Exception{
         Transaction tx = null;

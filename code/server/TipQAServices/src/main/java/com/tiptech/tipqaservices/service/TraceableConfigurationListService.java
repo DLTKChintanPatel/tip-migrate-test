@@ -483,7 +483,7 @@ public class TraceableConfigurationListService {
         SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
 
         //Validate Traceable Configuration
-        boolean isValid = validateTcCreate(requestDTO, responseDTO);
+        boolean isValid = validateTcCreate( requestDTO, responseDTO, snSetup, buList );
         if (!isValid) {
             return responseDTO;
         }
@@ -556,12 +556,10 @@ public class TraceableConfigurationListService {
 
     }
 
-    public boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response) throws SQLException {
+    private boolean validateTcCreate(TcCreateRequestDTO requestDTO, TcCreateResponseDTO response, SnSetup snSetup, List<String> buList ) throws SQLException {
         boolean isSuccessful = true;
-        SnSetup snSetup = snSetupDAO.getSnSetup(requestDTO.getBusinessUnit());
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(requestDTO.getBusinessUnit());
         if (isSuccessful && "O".equals(snSetup.getOperationValidate()) && !requestDTO.isSkipOperationCodeValidation()) {
-            GOperation gOperation = operationDAO.getOperation(requestDTO.getOperationCode(), businessUnits);
+            GOperation gOperation = operationDAO.getOperation( requestDTO.getOperationCode(), buList );
             if (gOperation == null) {
                 response.setMessage("INVALID_OPERATION_CODE");
                 isSuccessful = false;
