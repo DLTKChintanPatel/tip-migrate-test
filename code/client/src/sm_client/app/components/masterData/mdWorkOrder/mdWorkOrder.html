@@ -1,8 +1,8 @@
 <div class="white-bk">
-    <div class="col-sm-12 col-md-8 col-lg-8">
+    <div class="col-sm-12 col-md-6 col-lg-6">
         <label style="font-size: 18px;"> {{vm.vari[0].WORK_ORDER}}</label>
     </div>
-    <div class="col-sm-12 col-md-4 col-lg-4">
+    <div class="col-sm-12 col-md-6 col-lg-6">
         <div class="pull-right">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
                 <i class="glyphicon glyphicon-step-backward noMargin"></i>
@@ -35,7 +35,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.selectedListRow.workorder">
+            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.selectedListRow.workOrder">
         </div>
     </div>
 </div>

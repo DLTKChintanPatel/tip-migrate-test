@@ -2800,10 +2800,6 @@ class DataService {
         return this.doPut( 'sf/getSessionVars', params );
     }
 
-    getTestInspectList ( qryParms ) {
-        return this.doPut( 'testinspect/gettestinspectlist', qryParms );
-    }
-
     findAlternatePartList ( params ) {
         return this.doPut( 'find/getAlternatePart', params );
     }

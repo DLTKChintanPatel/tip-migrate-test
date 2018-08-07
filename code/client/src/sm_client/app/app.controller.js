@@ -1,4 +1,4 @@
-// LINT_TAG EF7241ECA70DFCFC41EA78429B0C6B7DBF2642BA2555062E3269548C7EB6875B
+// LINT_TAG 1A4C25398987B2A36E0DD090DF6F1423760C64962367D1FFCEAA8E789A5DEB94
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1160,7 +1160,6 @@ this.getFavoriteTreeView = function (selectedModule) {
         };
 
         gridConfig.onCellPrepared = (e) => {
-            //&& e.cellElement.hasClass("dx-treelist-cell-expandable")
             if (e.data && e.column.dataField == 'markedFavorite' && e.data.checkBoxVisible == false){
                 var instance = e.cellElement.find(".dx-checkbox").dxCheckBox("instance");
                 instance.option("visible", false);
@@ -2024,7 +2023,7 @@ this.getFavoriteTreeView = function (selectedModule) {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
                                         "name": lang.WORK_INSTRUCTION,
-                                        "url": "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery"
+                                        "url": "app.workinstruction.workinstructionquery"
                                     }
                                 ]
                             }
@@ -2050,9 +2049,9 @@ this.getFavoriteTreeView = function (selectedModule) {
                                 "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.auditadministration.amcommodityquery"
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommCrit827'),
@@ -2103,11 +2102,11 @@ this.getFavoriteTreeView = function (selectedModule) {
                                         "name": "Routing",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                         "url": "#"//TODO: need to update
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
-                                        "name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "#"//TODO: need to update
-                                    }
+                                    //{
+                                        //"isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
+                                        //"name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        //"url": "#"//TODO: need to update
+                                    //}
 
                                 ]
                             }

@@ -55,62 +55,62 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             }
         });
     }
-/*
-    loadCustomElements() {
-        let params = {
-            moduleFk: this.domain.currentOperationInfo.operation.goperationPk,
-            moduleRev: this.domain.currentOperationInfo.operation.revision
-            //moduleFk: 694,
-            //moduleRev: 3
-        };
-        this.customDataCaptureView = [];
-        this.customElementData = {};
-        this.enableCustomDataCapture = false;
-        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            this.service.getAllCustomElements(params).then(data => {
-                let message = data.message;
-                if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    if (data.customRecordDetail) {
-                        this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                    }
-                    if (data.elements && data.elements.length > 0) {
-                        this.customDataCaptureView = data.elements;
-                        for (let i = 0; i < this.customDataCaptureView.length; i++) {
-                            //
-                            this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
-                            this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
-                            this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
-                            this.customDataCaptureView[i].isReadOnly = false;
-                            this.customDataCaptureView[i].isVisible = true;
-                            this.customDataCaptureView[i].canDelete = false;
-                            this.customDataCaptureView[i].dataSourceName = 'customElementData';
-                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
-                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk + 'v2';
-                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk + 'v3';
-                            //Convert String to JSON object
-                            if (this.customDataCaptureView[i].attributes) {
-                                let lData = JSON.parse(this.customDataCaptureView[i].attributes);
-                                for (var key in lData) {
-                                    this.customDataCaptureView[i][key] = lData[key];
+    /*
+        loadCustomElements() {
+            let params = {
+                moduleFk: this.domain.currentOperationInfo.operation.goperationPk,
+                moduleRev: this.domain.currentOperationInfo.operation.revision
+                //moduleFk: 694,
+                //moduleRev: 3
+            };
+            this.customDataCaptureView = [];
+            this.customElementData = {};
+            this.enableCustomDataCapture = false;
+            if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+                this.service.getAllCustomElements(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        if (data.customRecordDetail) {
+                            this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                        }
+                        if (data.elements && data.elements.length > 0) {
+                            this.customDataCaptureView = data.elements;
+                            for (let i = 0; i < this.customDataCaptureView.length; i++) {
+                                //
+                                this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId
+                                this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                                this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
+                                this.customDataCaptureView[i].isReadOnly = false;
+                                this.customDataCaptureView[i].isVisible = true;
+                                this.customDataCaptureView[i].canDelete = false;
+                                this.customDataCaptureView[i].dataSourceName = 'customElementData';
+                                this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
+                                this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk + 'v2';
+                                this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk + 'v3';
+                                //Convert String to JSON object
+                                if (this.customDataCaptureView[i].attributes) {
+                                    let lData = JSON.parse(this.customDataCaptureView[i].attributes);
+                                    for (var key in lData) {
+                                        this.customDataCaptureView[i][key] = lData[key];
+                                    }
+                                }
+                                if (this.customDataCaptureView[i].defaultSelectedOption) {
+                                    this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
+                                }
+                                if (this.customDataCaptureView[i].maxLimitTc) {
+                                    this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc ? this.customDataCaptureView[i].minLimitTc : 0;
+                                    this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
                                 }
                             }
-                            if (this.customDataCaptureView[i].defaultSelectedOption) {
-                                this.customElementData[this.customDataCaptureView[i].bindValue] = this.customDataCaptureView[i].defaultSelectedOption;
-                            }
-                            if (this.customDataCaptureView[i].maxLimitTc) {
-                                this.customDataCaptureView[i].minLimitTc = this.customDataCaptureView[i].minLimitTc ? this.customDataCaptureView[i].minLimitTc : 0;
-                                this.customElementData[this.customDataCaptureView[i].bindValue4] = this.customDataCaptureView[i].maxLimitTc;
-                            }
+                            this.loadUILayoutFromDB();
                         }
-                        this.loadUILayoutFromDB();
                     }
-                }
-            });
-        }
-    } */
+                });
+            }
+        } */
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayoutFromDB() {
@@ -554,11 +554,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     geStandardTextGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig.columns = this.service.getStandardRemarkColumns( this.vari[0] );
+        gridConfig.columns = this.service.getStandardRemarkColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
             e.component.selectRowsByIndexes(0);
         };
         gridConfig.paging = {
@@ -683,12 +683,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         }
 
         let defects = [];
-        let serials = [];
-        if (this.dataObject.selectedSerials && this.dataObject.selectedSerials.length == 1) { serials.push(this.dataObject.selectedSerials[0]); } //Auto allocate a single serials number to each defect.
         if (this.isMultiple) {
             this.dataObject.component.forEach(row => {
                 let param = {
-                    "serials": serials,
+                    "serials": this.dataObject.selectedSerials,
                     "defectCode": row.defectCode,
                     "defectQty": row.defectQty,
                     "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
@@ -707,7 +705,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             });
         } else {
             let param = {
-                "serials": serials,
+                "serials": this.dataObject.selectedSerials,
                 "defectCode": JSON.parse(this.dataObject.selectedDefectCode).defectCode,
                 "defectQty": this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
@@ -1209,48 +1207,48 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         });
     }
 
-    checkClockOff () {
-        if (this.domain.clockState != null && this.domain.clockState.transactType == "I" ) {
+    checkClockOff() {
+        if (this.domain.clockState != null && this.domain.clockState.transactType == "I") {
             let clock = this.domain.step;
             this.warnClock = this.vari[0].CLOCKED_ON_WARNING + " " + clock.operationCode;
             this.warnClock = this.warnClock + ", " + clock.stepOrder + ", " + clock.stepOrderSub;
             this.warnClock = this.warnClock + ". " + this.vari[0].WISH_TO_CLOCK_OFF;
-            angular.element( '#warnClockTi' ).modal( 'show' );
+            angular.element('#warnClockTi').modal('show');
         }
     }
 
-    clockOffYes () {
-        angular.element( '#warnClockTi' ).modal( 'hide' );
+    clockOffYes() {
+        angular.element('#warnClockTi').modal('hide');
         let clock = this.domain.clockState;
         let sfeClock = {
-            "clockSn":        0,
-            "loginid":        this.userData.loginId,
-            "workOrder":      clock.workOrder,
-            "operationCode":  clock.operationCode,
-            "transactType":   "O",
-            "stepOrder":      clock.stepOrder,
-            "stepOrderSub":   clock.stepOrderSub,
-            "workCenter":     clock.workCenter,
+            "clockSn": 0,
+            "loginid": this.userData.loginId,
+            "workOrder": clock.workOrder,
+            "operationCode": clock.operationCode,
+            "transactType": "O",
+            "stepOrder": clock.stepOrder,
+            "stepOrderSub": clock.stepOrderSub,
+            "workCenter": clock.workCenter,
             "clockInOutTime": null,
-            "businessUnit":   clock.businessUnit,
-            "laborType":      clock.laborType,
+            "businessUnit": clock.businessUnit,
+            "laborType": clock.laborType,
             "rejectDocument": clock.rejectDocument,
-            "deptNum":        clock.deptNum
+            "deptNum": clock.deptNum
         };
         let gWorkOrderStep = {};
         let params = {
-            "sfeClock":       sfeClock,
+            "sfeClock": sfeClock,
             "gWorkOrderStep": gWorkOrderStep
         };
-        this.dataService.saveClockOnClockOffData( params ).then( data => {
-            if ( data.data.message ) {
-                if ( this.vari[0][data.data.message] ) {
+        this.dataService.saveClockOnClockOffData(params).then(data => {
+            if (data.data.message) {
+                if (this.vari[0][data.data.message]) {
                     this.warningMessage = this.vari[0][data.data.message];
                 } else {
-                    this.warningMessage  = data.data.message;
+                    this.warningMessage = data.data.message;
                 }
-                angular.element( "#warningMess" ).modal( "show" );
-            }else{
+                angular.element("#warningMess").modal("show");
+            } else {
                 // if ( clockOn ) {
                 //     $log.info( "clocked on" );
                 //     this.clockOnActive = true;
@@ -1258,29 +1256,29 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 //     $log.info( "clocked off" );
                 //     this.clockOnActive = false;
                 // }
-                $log.info( "clocked off" );
+                $log.info("clocked off");
                 this.getFinalClockState();
             }
-        } );
+        });
     }
 
-    clockOffNo(){
-        angular.element( '#warnClockTi' ).modal( 'hide' );
+    clockOffNo() {
+        angular.element('#warnClockTi').modal('hide');
         this.navBack();
     }
 
-    getFinalClockState () {
+    getFinalClockState() {
         let self = this;
-        this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
-            $log.info( 'getClockState: ', data );
-            if ( data.data.message ) {
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
                 self.warningMessage = data.data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element('#warningMess').modal('show');
             } else {
-                self.domain.sfeClockState = data.data.clock;  
+                self.domain.sfeClockState = data.data.clock;
                 this.navBack();
             }
-        } );
+        });
     }
 
 
@@ -1505,7 +1503,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.inspQty > 0) {
             this.disableStartingSN = true;
         }
-        if(this.dataObject.selectedSerials == undefined){
+        if (this.dataObject.selectedSerials == undefined) {
             this.dataObject.selectedSerials = [];
         }
         for (var i = 0; i < selectedSerialNumbers.length; i++) {
@@ -1557,10 +1555,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         });
     }
     checkforNotCompeteSnOperations(serialNumberList) {
-        if ( "T" == this.domain.currentOperationInfo.operation.preventIfPriorIncomplete ) {
+        if ("T" == this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) {
             let openParams = {
-                "workOrder": this.domain.selectedWorkOrderData,
-                "routeRev": this.domain.selectedWorkOrderDatarouteRev,
+                "workOrder": this.domain.selectedWorkOrderData.workOrder,
+                "routeRev": this.domain.selectedWorkOrderData.routeRev,
                 "businessUnit": this.userData.businessUnit,
 
                 "serialNumList": this.assignedSerialNumbers,
@@ -1582,8 +1580,8 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                             message += this.vari[0].SERIAL_NUMBER + " " + serialNum + ":\n";
                             for (var j = 0; j < serialNumOpList.length; j++) {
                                 var opMessage = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
-                                    + vm.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
-                                    + vm.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
+                                    + this.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
+                                    + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
                                 if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
                                     && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) { opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF; }
                                 else if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection) {
@@ -1603,6 +1601,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         this.warningMessage += this.vari[0].SN_OPERATIONS_NOT_COMPLETED;
                         angular.element("#notCompleteSnOperations").modal("show");
                     }
+                    this.selectedSerialNumberListUpdate(serialNumberList);
                 } else {
                     this.selectedSerialNumberListUpdate(serialNumberList);
                 }
