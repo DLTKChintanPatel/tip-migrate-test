@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
+import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
@@ -1284,14 +1285,9 @@ public class InspectionService {
         if ( inputInspectionCriteriaDTO.getPreloadQtyType() != null ) {
             switch ( inputInspectionCriteriaDTO.getPreloadQtyType() ) {
                 case "1":
-                    //Per jmw there "1" can't work in WEB serialized, because we need the correlation between Serials and pass/fail. See above comment. 
-                    if ( serialsList != null && serialsList.size() > 0 ) {
-                        //Let case "M" run instead. 
-                    } else {
-                        ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
-                        critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
-                        break;
-                    }
+                    ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
+                    critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
+                    break;
                 case "M":
                     numRows = sampleSize;
                     for ( int i = 1; i <= numRows; i++ ) {
@@ -1624,7 +1620,7 @@ public class InspectionService {
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
                     //inspectionCriteriaDTO.setSampleSize(sampleSize.longValue());
                     // get Viewable Attachment
-
+                    
                     AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
                     attachRequest.setAtRev( 0 );
                     attachRequest.setAtSn( 0 );
@@ -1636,6 +1632,15 @@ public class InspectionService {
                     inspectionCriteriaDTO.setAttachment( attachResponse.getAttachment() );
                     
                 }
+            }
+            
+            if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() != 0){
+                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
+                inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
+            }
+            if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() != 0){
+                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
+                inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
             }
             
             inspectionCriteriaDTOList.add( inspectionCriteriaDTO );
