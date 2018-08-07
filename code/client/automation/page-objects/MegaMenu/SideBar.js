@@ -4,8 +4,8 @@ var SideBar = function() {
     var self = this;
     self.name = 'SideBar';
     //Sort of, not quite fix for mega menu loading time issue since it seems to load this link later than a lot of the others:
-    self.scope = element(by.xpath('//ul[contains(@id, "sideBarMenu")][//li/a/@ng-click = "vm.megaMenu(\'CA\')"]'));
-    // self.scope = $('ul#sideBarMenu');
+    // self.scope = element(by.xpath('//ul[contains(@id, "sideBarMenu")][//li/a/@ng-click = "vm.megaMenu(\'CA\')"]'));
+    self.scope = $('ul#sideBarMenu');
 
     self.favoritesLink = self.scope.$('a[ng-click="vm.megaMenu(\'Favorites\')"]');
     self.masterDataLink = self.scope.$('a[ng-click="vm.megaMenu(\'MASTER_DATA\')"]');

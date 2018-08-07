@@ -74,7 +74,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         test.rdGrid.mapColumns(["Date Completed","Quantity Early","Quantity Late"]);
     });
 
-    if('Allows the user to treat blank dates as on time', function() {
+    it('Allows the user to treat blank dates as on time', function() {
 
     });
 

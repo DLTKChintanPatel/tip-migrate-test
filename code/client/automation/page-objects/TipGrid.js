@@ -7,6 +7,7 @@ function TipGrid(grid) {
     this.tg = grid;
     this.headers = this.tg.$('tr.dx-header-row').$$('td');
     this.headerMappings = this.mapHeaders();
+    this.lastRow = this.getLastRow();
     //I'm intentionally NOT mapping the grid on object instantiation because it can be a lengthy process depending on size 
     //and the test may instantiate the object before Protractor is even on a page with the desired grid.
     this.gridData = [];
@@ -46,7 +47,7 @@ function TipGrid(grid) {
 
 TipGrid.prototype.isEmpty = function () {
     var self = this;
-    return self.noData.getAttribute('class').then(function(classes) {
+    return self.noData.getAttribute('class').then(function (classes) {
         console.log('classes: ', classes);
         return classes.includes('dx-hidden') === false;
     });
@@ -55,11 +56,55 @@ TipGrid.prototype.isEmpty = function () {
 /* The methods below are all added to the TipGrid.prototype so that they will not be re-created and held in memory again for each new TipGrid object that's created. */
 
 TipGrid.prototype.selectRow = function (desiredRow) {
-    //TODO: Still need to figure out how to code this right
+    /*
+        desiredRow must be in the same format as the rows in a grid like:
+        desiredRow = {
+            "Supplier": "1013",
+            "Site Code": "SANTA CLARA-ERS",
+            "PO Number": "100"
+        }
+
+        Then this function will build an xpath searching for a TR element containing TD elements that match all of the desiredRows elements.
+    */
     var self = this;
-    //Old way that is very inaccurate; currently leaving here as temporary usage to properly code tests that rely on it:
-    self.tg.element(by.xpath('//tr//td[contains(text(), "' + desiredRow[Object.keys(desiredRow)[0]] + '")]')).click();
-    // self.supplierCategoryGrid.element(by.xpath('//tr//td[contains(text(), "' + category + '")]')).click();
+    var end = ']';
+    var separator = '][';
+    var xpathStr = '//tr[';
+    var count = 0;
+    var continueMapping = true;
+    var keys = Object.keys(desiredRow);
+
+    function buildXpathString(xpathStr) {
+        xpathStr = xpathStr;
+        return new Promise(function (resolve) {
+                self.getColumnIndex(keys[count]).then(function (colIndex) {
+                    xpathStr = xpathStr + './/td[@aria-colindex=\'' + colIndex + '\' and contains(text(), \'' + desiredRow[keys[count]] + '\')]';
+                    count++;
+                }).then(function () {
+                    xpathStr += count === keys.length ? end : separator;
+                    continueMapping = count === keys.length ? false : true;
+                    if(continueMapping === false) { 
+                        console.log('xpathStr: ', xpathStr);
+                        self.scrollToGridElem(self.tg.element(by.xpath(xpathStr))).then(function() {
+                            resolve(continueMapping);
+                        });
+                    } else {
+                        resolve(continueMapping);
+                    }
+                });
+            })
+            .then(function (continueMapping) {
+                return continueMapping ?
+                    buildXpathString(xpathStr) :
+                    self.tg.element(by.xpath(xpathStr)).click();
+                    // c.scrollTo(self.tg.element(by.xpath(xpathStr))) && self.tg.element(by.xpath(xpathStr)).click();
+            });
+    }
+
+    return buildXpathString(xpathStr);
+
+    //Old way that is very inaccurate; currently leaving here as a reminder:
+    // self.tg.element(by.xpath('//tr//td[contains(text(), "' + desiredRow[Object.keys(desiredRow)[0]] + '")]')).click();
 };
 
 TipGrid.prototype.searchGrid = function (searchData) {
@@ -74,15 +119,15 @@ TipGrid.prototype.addRows = function (newRows, confirm) {
         self.editableCells.each(function (cell) {
             cell.getAttribute('aria-colindex').then(function (indexStr) {
                 var index = parseInt(indexStr);
-                Object.keys(newRow).forEach(function(key) {
-                    if(self.headerMappings[key] == index) {
+                Object.keys(newRow).forEach(function (key) {
+                    if (self.headerMappings[key] == index) {
                         cell.$('input.dx-texteditor-input').click().clear().sendKeys(newRow[key]);
                     }
                 });
             });
         });
         //This seems better than copy/pasting this method as "addRowCancel" or "addRowConfirm" with the only difference being the last line
-        (confirm && confirm == true) ? self.saveRowLink.click() : self.cancelRowLink.click();
+        (confirm && confirm == true) ? self.saveRowLink.click(): self.cancelRowLink.click();
     });
 };
 
@@ -180,9 +225,9 @@ TipGrid.prototype.getVisibleRowIndexes = function (rows) {
     });
 };
 
-TipGrid.prototype.populateGrid = function() {
+TipGrid.prototype.populateGrid = function () {
     var self = this;
-    self.mapGrid().then(function(data) {
+    self.mapGrid().then(function (data) {
         self.gridData = data;
     });
 };
@@ -242,7 +287,6 @@ TipGrid.prototype.mapGrid = function (desiredFirstRow, desiredLastRow) {
                             }).map(function (tr) {
                                 var row = {};
                                 Object.keys(headers).forEach(function (header) {
-                                    //headerIndex must be increased by 1 here because xpath node indexes start at 1, not 0
                                     //using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are really big)
                                     row[header] = tr.$('td[aria-colindex="' + headers[header] + '"]').getAttribute('innerText');
                                 });
@@ -315,7 +359,11 @@ TipGrid.prototype.scrollToTop = function () {
     var self = this;
     //The below element is a hidden div above the grid and behind everything else.
     //I wish there was a better way to scroll up, but I haven't found one.
-    c.scrollTo(self.tg.$('div.dx-datagrid-rowsview').element(by.xpath('//tr[contains(@class, \'dx-virtual-row\')][1]')));
+    var virtualTopRow = self.tg.$('div.dx-datagrid-rowsview').element(by.xpath('//tr[contains(@class, \'dx-virtual-row\')][1]'));
+    var rows = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+    virtualTopRow.isPresent().then(function(present) {
+        present === true ? c.scrollTo(virtualTopRow) : c.scrollTo(rows.first());
+    });
 };
 
 TipGrid.prototype.getLastRow = function () {
@@ -462,8 +510,49 @@ TipGrid.prototype.mapColumns = function (desiredColumns) {
 //Currently an unused method, but it works fine:
 TipGrid.prototype.getColumnIndex = function (columnName) {
     var self = this;
-    return self.tg.$('tr.dx-header-row').element(by.cssContainingText('td', columnName)).getAttribute('aria-colindex').then(function (colIndex) {
+    // The below line caused similar column names to be missed. If you asked for "Supplier" but there was also a column names "Supplier Name", 
+    // you would get multiple results and it would pick the first one automatically.
+    // return self.tg.$('tr.dx-header-row').element(by.cssContainingText('td', columnName)).getAttribute('aria-colindex').then(function (colIndex) {
+    // This solution ensures that you are getting a column header that exactly matches the name you give it. I tried using //td[@title="name"] but
+    // not all headers start with the title attribute. They seem to only gain it after you click on them.
+    return self.tg.$('tr.dx-header-row').element(by.xpath('//td[.//div[text()="' + columnName + '"]]')).getAttribute('aria-colindex').then(function (colIndex) {
         // console.log('Column',columnName,'is at index',colIndex);
         return parseInt(colIndex);
     });
+};
+
+TipGrid.prototype.scrollToGridElem = function(elem) {
+    var self = this;
+    var rowsA = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+    c.scrollTo(rowsA.last());
+    self.scrollToTop();
+    var continueMapping = true;
+
+    function scroll() {
+        return new Promise(function (resolve) {
+                var rows = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+                self.getVisibleRowIndexes(rows).then(function (visibleRows) {
+                    elem.isPresent().then(function(present) {
+                        if(present === true) {
+                            continueMapping = false;
+                            console.log("Desired element found in grid. Done scrolling.");
+                        } else if (present === true && visibleRows.includes(self.lastRow)) {
+                            continueMapping = false;
+                            console.error("Desired element not found when scrolling through the grid.");
+                        } else {
+                            continueMapping = true;
+                            c.scrollTo(rows.get(visibleRows.length - 1));
+                        }
+                    });
+                }).then(function () {
+                    resolve(continueMapping);
+                });
+            })
+            .then(function (continueMapping) {
+                return continueMapping ?
+                    scroll() :
+                    true;
+            });
+    }
+    return scroll();
 };

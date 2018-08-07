@@ -53,6 +53,12 @@ describe('Temp Test', function () {
         //     };
         // });
         // console.log('data: ', data[0]);
+        test.input = {
+            processBy: "bySupplierRadio",
+            supplierId: "1013",
+            month: "7",
+            year: "2018"
+        }
 
         //proceed with test:
         browser.waitForAngularEnabled(false);
@@ -61,27 +67,58 @@ describe('Temp Test', function () {
     });
 
     it('can navigate properly', function () {
-        test.input = {
-            processBy: 'bySupplierRadio',
-            supplierId: 1013,
-            month: 4,
-            year: 2018
-        };
+        //Testing improvement for TipGrid.selectRow():
+        // processMonthlyResults.enterData(test.input);
+        // processMonthlyResults.calculateButton.click();
+        // go.to(poDelivery)
+        // var poGrid = new TipGrid(poDelivery.poDeliveryGrid);
+        // poGrid.selectRow({
+        //     "PO Number": "6247",
+        //     "Shipment Number": "2"
+        // }).then(function() {
+            go.to(smQuery)
+            .then(function() {
+                browser.wait(smQuery.scope.isPresent(), 5000);
+                var supplierList = new TipGrid(smQuery.supplierMasterGrid);
+                console.log('Headings: ' + JSON.stringify(supplierList.headerMappings));
+                // supplierList.mapGrid().then(function(grid) {
+                //     console.log('grid: ', grid);
+                // });
+                supplierList.selectRow({
+                    'Supplier': '20064',
+                    'Site Code': 'MAIN-ERS'
+                }).then(function() {
+                    expect(smGeneral.scope.isPresent()).toBe(true);
+                    smGeneral.previousYearPoTotalField.click().clear().sendKeys(50);
+                    expect(smGeneral.previousYearPoTotalField.getAttribute('value')).toBe('50');
+                });
+            });
+        // });
 
-        var field = {
-            name: 'PO Line Rating Field',
-            elem: poDelivery.poLineRatingField
-        };
 
-        console.log("Started test");
 
-        // go.to(smGeneral);
 
-        processMonthlyResults.enterData(test.input);
-        processMonthlyResults.calculateButton.click();
-        go.to(poDelivery);
-        t.containsNumber(poDelivery.poLineRatingField);
-        expect(poDelivery.scope.isPresent()).toBe(true);
-        // t.containsNumber(field);
+        // test.input = {
+        //     processBy: 'bySupplierRadio',
+        //     supplierId: 1013,
+        //     month: 4,
+        //     year: 2018
+        // };
+
+        // var field = {
+        //     name: 'PO Line Rating Field',
+        //     elem: poDelivery.poLineRatingField
+        // };
+
+        // console.log("Started test");
+
+        // // go.to(smGeneral);
+
+        // processMonthlyResults.enterData(test.input);
+        // processMonthlyResults.calculateButton.click();
+        // go.to(poDelivery);
+        // t.containsNumber(poDelivery.poLineRatingField);
+        // expect(poDelivery.scope.isPresent()).toBe(true);
+        // // t.containsNumber(field);
     });
 });

@@ -8,7 +8,7 @@ var SupplierMaster = function () {
     self.link = self.parent.supplierMasterLink;
     self.url = browser.params.baseUrl + browser.params.appUrl + 'suppliermaster/';
     self.title = browser.params.appTitle;
-    self.scope = $('suppliermaster');
+    self.scope = $('div#pageContent').$('suppliermaster');
 
     //Navigation
     self.queryTab = self.scope.$('a[ui-sref="app.suppliermaster.supplierquery"]');

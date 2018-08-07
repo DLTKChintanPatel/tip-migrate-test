@@ -55,7 +55,7 @@ exports.config = {
 		sec: 'tests/sec/*.spec.js',
 		pmr: 'tests/e2e/processMonthlyResults/*.spec.js',
 		temp: 'tests/temp.spec.js',
-		sperf: 'tests/SQM_WEB_RELEASES/WEB_RELEASE_I/SQM_SupplierPerformance_TestPlan/*/*.spec.js'
+		sperf: 'tests/SQM_WEB_RELEASES/WEB_RELEASE_I/SQM_SupplierPerformance/*/*.spec.js'
 	},
 	multiCapabilities: [
 		/*{browserName: 'firefox'},*/

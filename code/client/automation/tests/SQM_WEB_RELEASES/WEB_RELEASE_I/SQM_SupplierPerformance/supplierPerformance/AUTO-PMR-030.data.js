@@ -1,6 +1,5 @@
 'use strict';
 
-var processMonthlyResults = requirePO('ProcessMonthlyResults');
 var receivingDelivery = requirePO('ProcessMonthlyResults/ReceivingDelivery');
 var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
 var correctiveAction = requirePO('ProcessMonthlyResults/CorrectiveAction');
@@ -15,7 +14,6 @@ var twelveMonth = requirePO('ProcessMonthlyResults/TwelveMonth');
 module.exports = {
     receivingDelivery: {
         pageObj: receivingDelivery,
-        link: processMonthlyResults.receivingDeliveryTab,
         grid: receivingDelivery.receivingDeliveryGrid,
         fields: [
             {name: 'receivingDelivery.riDeliveryRatingField', elem: receivingDelivery.riDeliveryRatingField}
@@ -23,7 +21,6 @@ module.exports = {
     },
     receivingQuality: {
         pageObj: receivingQuality,
-        link: processMonthlyResults.receivingQualityTab,
         grid: receivingQuality.receivingQualityGrid,
         fields: [
             {name: 'receivingQuality.riQualityRatingField', elem: receivingQuality.riQualityRatingField}
@@ -31,14 +28,12 @@ module.exports = {
     },
     poDelivery: {
         pageObj: poDelivery,
-        link: processMonthlyResults.poDeliveryTab,
         fields: [
             {name: 'poDelivery.poLineRatingField', elem: poDelivery.poLineRatingField}
         ]
     },
     correctiveAction: {
         pageObj: correctiveAction,
-        link: processMonthlyResults.correctiveActionTab,
         grid: correctiveAction.correctiveActionGrid,
         fields: [
             {name: 'correctiveAction.trueCaRatingField', elem: correctiveAction.trueCaRatingField},
@@ -47,7 +42,6 @@ module.exports = {
     },
     nonconformance: {
         pageObj: nonconformance,
-        link: processMonthlyResults.nonconformanceTab,
         grid: nonconformance.nonconformanceGrid,
         fields: [
             {name: 'nonconformance.trueNcRatingField', elem: nonconformance.trueNcRatingField},
@@ -56,14 +50,12 @@ module.exports = {
     },
     qualitative: {
         pageObj: qualitative,
-        link: processMonthlyResults.qualitativeTab,
         fields: [
             {name: 'qualitative.qualitativeRatingField', elem: qualitative.qualitativeRatingField}
         ]
     },
     oneMonth: {
         pageObj: oneMonth,
-        link: processMonthlyResults.oneMonthTab,
         fields: [
                 {name: 'oneMonth.riQualityRatingResultField', elem: oneMonth.riQualityRatingResultField},
                 {name: 'oneMonth.riQualityRatingQualityRatingField', elem: oneMonth.riQualityRatingQualityRatingField},
@@ -90,7 +82,6 @@ module.exports = {
     },
     threeMonth: {
         pageObj: threeMonth,
-        link: processMonthlyResults.threeMonthTab,
         fields: [
                 {name: 'threeMonth.riQualityRatingResultField', elem: threeMonth.riQualityRatingResultField},
                 {name: 'threeMonth.riQualityRatingQualityRatingField', elem: threeMonth.riQualityRatingQualityRatingField},
@@ -117,7 +108,6 @@ module.exports = {
     },
     sixMonth: {
         pageObj: sixMonth,
-        link: processMonthlyResults.sixMonthTab,
         fields: [
                 {name: 'sixMonth.riQualityRatingResultField', elem: sixMonth.riQualityRatingResultField},
                 {name: 'sixMonth.riQualityRatingQualityRatingField', elem: sixMonth.riQualityRatingQualityRatingField},
@@ -144,7 +134,6 @@ module.exports = {
     },
     twelveMonth: {
         pageObj: twelveMonth,
-        link: processMonthlyResults.twelveMonthTab,
         fields: [
                 {name: 'twelveMonth.riQualityRatingResultField', elem: twelveMonth.riQualityRatingResultField},
                 {name: 'twelveMonth.riQualityRatingQualityRatingField', elem: twelveMonth.riQualityRatingQualityRatingField},
