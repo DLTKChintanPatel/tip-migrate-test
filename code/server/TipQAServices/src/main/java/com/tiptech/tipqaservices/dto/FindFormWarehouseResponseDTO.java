@@ -15,6 +15,7 @@ import java.util.List;
  */
 public class FindFormWarehouseResponseDTO extends BaseDTO{
     private List<GWarehouse> warehouseList;
+    private List<String> warehouseNameList;
 
     public List<GWarehouse> getWarehouseList() {
         return warehouseList;
@@ -22,6 +23,14 @@ public class FindFormWarehouseResponseDTO extends BaseDTO{
 
     public void setWarehouseList(List<GWarehouse> warehouseList) {
         this.warehouseList = warehouseList;
+    }
+
+    public List<String> getWarehouseNameList() {
+        return warehouseNameList;
+    }
+
+    public void setWarehouseNameList(List<String> warehouseNameList) {
+        this.warehouseNameList = warehouseNameList;
     }
     
 }
