@@ -13,6 +13,10 @@ export function hideLeftPane(splitterGenericName){
     let splitHandler = document.getElementById(splitterGenericName + "_split_handler") && angular.element(document.getElementById(splitterGenericName + "_split_handler"));
     if(leftPane && rightPane && splitHandler) {
         leftPane.css("width", "0");
+        let splitHandlerWidth = splitHandler[0].getBoundingClientRect().width;
+        if(splitHandlerWidth > 0) {
+            splitHandler[0].setAttribute("width", splitHandler[0].getBoundingClientRect().width);
+        }
         splitHandler.css("width", "0");
         rightPane.css("left", "0");
     } else {
@@ -40,9 +44,14 @@ export function showLeftPane(splitterGenericName){
                         width = ldata.size;
                         leftPane.css("width", width);
                         width = leftPane[0].getBoundingClientRect().width;
+                        let handlerWidth = splitHandler[0].getAttribute("width");
+                        handlerWidth = Number(handlerWidth);
+                        if(isNaN(handlerWidth) || handlerWidth == 0) {
+                            handlerWidth = 10;
+                        }
                         splitHandler.css("left", width);
-                        splitHandler.css("width", "10");
-                        width += 10;
+                        splitHandler.css("width", handlerWidth);
+                        width += handlerWidth;
                         rightPane.css("left", width);
                     }
                 }

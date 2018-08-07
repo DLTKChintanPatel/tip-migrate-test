@@ -17,6 +17,7 @@ let splitterLink = function(scope, element, attrs) {
       if(hideLeftPane && hideLeftPane == 'true') {
         pane1.elem.css("width", "0");
         handler.css("width", "0");
+        handler[0].setAttribute("width", "10");
         pane2.elem.css("left", "0");
       } else {
         scope.pagescope.dataService.getSplitterSettings(scope.pagescope.getUser(), scope.id)
@@ -32,8 +33,9 @@ let splitterLink = function(scope, element, attrs) {
                   pane1.elem.css("width", width);
                   width = pane1.elem[0].getBoundingClientRect().width;
                   handler.css("left", width);
-                  handler.css("width", "10");
-                  width += 10;
+                  let handlerWidth = 10;
+                  handler.css("width", handlerWidth);
+                  width += handlerWidth;
                   pane2.elem.css("left", width);
               }
             }
@@ -74,10 +76,9 @@ let splitterLink = function(scope, element, attrs) {
           return;
         var dx = pane1Width + pos;
         pane1.elem.css('width', dx + 'px');
+        let handlerWidth = handler[0].getBoundingClientRect().width;
         handler.css('left', dx + 'px');
-        pane2.elem.css('left', dx + 10 + 'px');
-        dx = totalWidth - dx - 10;
-        pane2.elem.css('right', '0');
+        pane2.elem.css('left', dx + handlerWidth + 'px');
         lst_x = ev.clientX;
       }
     });
