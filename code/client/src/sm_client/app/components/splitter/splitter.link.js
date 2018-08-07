@@ -13,16 +13,32 @@ let splitterLink = function(scope, element, attrs) {
     var lst_x = 0;
 
     if(!vertical) {
-      let previousWidth = localStorage.getItem(scope.id);
       let hideLeftPane = element[0].getAttribute('hideLeftPane');
       if(hideLeftPane && hideLeftPane == 'true') {
         pane1.elem.css("width", "0");
         handler.css("width", "0");
         pane2.elem.css("left", "0");
-      } else if(previousWidth) {
-        pane1.elem.css("width", previousWidth);
-        handler.css("left", previousWidth);
-        pane2.elem.css("left", previousWidth + 10);
+      } else {
+        scope.pagescope.dataService.getSplitterSettings(scope.pagescope.getUser(), scope.id)
+        .then(data => {
+          let width = "50%";
+          if(data.message) {
+            console.log(data);
+          } else {
+            let ldata = JSON.parse(data.ldata);
+            if(ldata) {
+              if(ldata.orientation == "horizontal"){
+                width = ldata.size;
+                  pane1.elem.css("width", width);
+                  width = pane1.elem[0].getBoundingClientRect().width;
+                  handler.css("left", width);
+                  handler.css("width", "10");
+                  width += 10;
+                  pane2.elem.css("left", width);
+              }
+            }
+          }
+        })
       }
     }
     
@@ -58,7 +74,6 @@ let splitterLink = function(scope, element, attrs) {
           return;
         var dx = pane1Width + pos;
         pane1.elem.css('width', dx + 'px');
-        localStorage.setItem(id, dx + '');
         handler.css('left', dx + 'px');
         pane2.elem.css('left', dx + 10 + 'px');
         dx = totalWidth - dx - 10;
@@ -66,15 +81,19 @@ let splitterLink = function(scope, element, attrs) {
         lst_x = ev.clientX;
       }
     });
-
+    
     handler.bind('mousedown', function (ev) { 
       ev.preventDefault();
       drag = true;
       lst_x = ev.clientX; 
     });
-
+    
     angular.element(document).bind('mouseup', function (ev) {
-      drag = false;
+      if(drag) {
+        scope.afterDrag();
+        drag = false;
+        scope.pagescope.dataService.setSplitterSettings(scope.pagescope.getUser(), scope.id, {"orientation": scope.orientation, "size": scope.panes[0].elem[0].getBoundingClientRect().width}).then(data => {})
+      }
     });
   }
 

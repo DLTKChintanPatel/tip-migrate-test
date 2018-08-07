@@ -27,17 +27,27 @@ export function showLeftPane(splitterGenericName){
     let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
     let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
     let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
-    let width = localStorage.getItem(splitterGenericName);
-    if(!width) {
-      width = "50%";
-    }
-    leftPane.css("width", width);
-    width = leftPane[0].getBoundingClientRect().width;
-    splitHandler.css("left", width);
-    splitHandler.css("width", "10");
-    width += 10;
-    rightPane.css("left", width);
-    rightPane.css("right", "0");
-  }
+    let vm = angular.element(document.getElementById(splitterGenericName)).scope().vm;
+    vm.getSplitterSettings(splitterGenericName)
+        .then(data => {
+            let width = "50%";
+            if(data.message){
+                console.log(data);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if(ldata) {
+                    if(ldata.orientation == "horizontal") {
+                        width = ldata.size;
+                        leftPane.css("width", width);
+                        width = leftPane[0].getBoundingClientRect().width;
+                        splitHandler.css("left", width);
+                        splitHandler.css("width", "10");
+                        width += 10;
+                        rightPane.css("left", width);
+                    }
+                }
+            }
+        });
+}
 
 export default tipSplitter;

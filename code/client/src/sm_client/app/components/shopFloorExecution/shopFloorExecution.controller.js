@@ -4,7 +4,7 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import lodash from 'lodash';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridRefresh } from '../grid/grid.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -200,6 +200,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+    }
+
+    afterSplitterDrag() {
+        gridRefresh(this.sfeOperationQuickGridContainer)
     }
 
     setShowSfeHeader ( showSfeHeader ) {
@@ -2031,14 +2035,14 @@ class ShopFloorExecutionController extends ComponentController {
         $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
         document.getElementById( "operationQuickView" ).style.width = "";
         //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
-        showLeftPane('splitter1');
+        showLeftPane('Splitter1');
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
         dataGrid.refresh();
     }
 
     hideSideBar () {
-        hideLeftPane('splitter1');
+        hideLeftPane('Splitter1');
         document.getElementById( "operationQuickView" ).style.width = "0px";
         document.getElementById( "shopFloorUi" ).style.marginLeft = "0px";
     }

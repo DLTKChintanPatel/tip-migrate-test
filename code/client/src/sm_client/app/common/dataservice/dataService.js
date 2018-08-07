@@ -953,6 +953,36 @@ class DataService {
         return this.doPut( 'setGridLayout', params, true ).then( result => result.data );
     }
 
+
+    // Splitter Settings Save Process Begins Here
+    getSplitterSettings ( user, splitterName, configName ) {
+        const params = {
+            "loginId":    user.getLoginId(),
+            "moduleId":   'WEB',
+            "screenName": splitterName,
+            "configName": configName
+        };
+
+        return this.doPut( 'getSplitterSettings', params, true ).then( result => result.data );
+    }
+
+    setSplitterSettings ( user, splitterName, splitterSerrings, configName) {
+        var settings = JSON.stringify( splitterSerrings );
+        const params = {
+            "loginId":    user.getLoginId(),
+            "moduleId":   'WEB',
+            "screenName": splitterName,
+            "configName": configName,
+            "ldata":      settings
+        };
+
+        return this.doPut( 'setSplitterSettings', params, true ).then( result => result.data );
+    }
+    // Splitter Settings Save Process End Here
+
+
+
+
     getGridLayoutConfigList ( user, gridName ) {
         let d = $.Deferred();
         const params = {

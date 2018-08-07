@@ -13,7 +13,9 @@ let splitterComponent = function() {
         link: spiltterLink,
         scope: {
             orientation: '@',
-            id: '@'
+            id: '@',
+            afterDrag: '&',
+            pagescope: '='
         }      
     }
 }
