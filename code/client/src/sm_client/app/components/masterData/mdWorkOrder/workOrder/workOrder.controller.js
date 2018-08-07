@@ -120,7 +120,7 @@ class WorkOrderController extends MasterDataController {
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
         }else if(!this.skipPartValidation){
-            this.warningMessage = YES_NO_PART_NUMBER;
+            this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
             angular.element('#partNumYesNoModel').modal('show');
         }else {
             let params = {
@@ -294,7 +294,9 @@ class WorkOrderController extends MasterDataController {
     }
 
     partNumberFindFormGridClickOK(data) {
+        angular.element('#partNumberQuery').modal('hide');
         this.workOrderData.partNumber = data[0].partNumber;
+        this.workOrderData.partRevision = data[0].partRevision
     }
 
     openProjectFindForm() {

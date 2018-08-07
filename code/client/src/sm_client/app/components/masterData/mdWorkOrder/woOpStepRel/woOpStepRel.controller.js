@@ -457,18 +457,17 @@ class WOOpStepRelController extends MasterDataController {
             businessUnit: this.userData.businessUnit,
         }
 
-        this.dataService.getRoutingOpCodes(params)
-            .then(data => {
-                $log.info('routingList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalRoutingOpWarningModal').modal('show');
-                }
-                else {
-                    this.operationCodes = data.data.operationList;
-                    this.gridListConfig = this.getListGridConfigs();
-                }
-            });
+        this.dataService.getRoutingOpCodes(params).then(data => {
+            $log.info('routingList: ', data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            }
+            else {
+                this.operationCodes = data.data.operationList;
+                this.gridListConfig = this.getListGridConfigs();
+            }
+        });
     }
 
 
