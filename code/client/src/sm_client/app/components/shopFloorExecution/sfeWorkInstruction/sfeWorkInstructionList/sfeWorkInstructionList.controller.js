@@ -69,11 +69,24 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
+
+                if(this.domain.workInstructions.selectedRouting){
+                    if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
+                        this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                        angular.element('#generalWorkInstructionListWarningModal').modal('show'); 
+                    }
+                    // else{
+                    //     this.clickOk();
+                    // }
+                }
+                // else{
+                //     this.clickOk();
+                // }
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
+            this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting);
         };
         return gridConfig;
     }
@@ -121,6 +134,10 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
         };
         return gridConfig;
     }
+
+    // clickOk(){
+    //     this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting);
+    // }
 
     getRouteListGridColumns(lang){
         let columns = [

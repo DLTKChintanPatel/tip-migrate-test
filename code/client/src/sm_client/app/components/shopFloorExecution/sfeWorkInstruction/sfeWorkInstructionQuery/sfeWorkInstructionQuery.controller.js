@@ -435,6 +435,10 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
             {
                 "name": "CLS Closed",
                 "code": "CLS"
+            },
+            {
+                "name": "",
+                "code": ""
             }
         ];
     }
