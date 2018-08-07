@@ -67,6 +67,46 @@ public class GridLayoutController {
         return response;
     }
     
+    @RequestMapping(value = "/getSplitterSettings", method = RequestMethod.PUT)
+    public GridLayoutDTO getSplitterSettings(@RequestBody GetGridLayoutRequestDTO req){
+        GridLayoutDTO response = null;
+        try {    
+            if (req != null && req.validate()) {
+            //GridLayoutDTO gridLayoutDTO = gridLayoutService.getGridLayout(req);
+            //return gridLayoutDTO;
+            response = gridLayoutService.getSplitterSettings(req);
+            return response;
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            //GridLayoutDTO response = new GridLayoutDTO();
+            response = new GridLayoutDTO();
+            response.setMessage(e.getMessage());
+            
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/setSplitterSettings", method = RequestMethod.PUT)
+    public SetGridLayoutResponseDTO setSplitterSettings(@RequestBody GridLayoutDTO layout){
+        SetGridLayoutResponseDTO response = null;
+        try {
+            if (layout != null && layout.validate()) {
+                //SetGridLayoutResponseDTO setGridLayoutResponseDTO = gridLayoutService.setGridLayout(layout);
+                //return setGridLayoutResponseDTO;
+                response = gridLayoutService.setSplitterSettings(layout);
+                return response;
+            }
+        } catch (Exception e) {
+            System.out.println(layout.toString());
+            logger.error(e.getMessage(), e);
+            //SetGridLayoutResponseDTO response = new SetGridLayoutResponseDTO();
+            response = new SetGridLayoutResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/getGridConfigList", method = RequestMethod.PUT)
     public GridConfigListDTO getGridConfigList(@RequestBody GetGridLayoutRequestDTO req){
