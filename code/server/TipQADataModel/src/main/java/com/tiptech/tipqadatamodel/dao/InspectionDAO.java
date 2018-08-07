@@ -2377,6 +2377,16 @@ public class InspectionDAO extends BaseDAO {
         return critAuditTrailList;
     }
     
+    public IpCommCritHist getIpCommonCriteriaHistoryRev (String critCode, Long Rev, String businessUnit) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( IpCommCritHist.class );
+        cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
+        cr.add( Restrictions.eq( "critCode", critCode ) );
+        cr.add( Restrictions.eq( "critRev", Rev ) );
+        IpCommCritHist critAuditTrail =  (IpCommCritHist)cr.uniqueResult();
+        return critAuditTrail;
+    }
+        
     public IpCriteria getIpCriteriaByCritSn(long critSn, String businessUnit) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( IpCriteria.class );
