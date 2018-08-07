@@ -1,4 +1,4 @@
-// LINT_TAG 72418967A334E2C1B3683E4FDB14607690C7DC3082C80B615669DB40CC250B49
+// LINT_TAG E1629BBC5C61E53BDE66E332A3830D2A1917F9C939F66A73D3B10BA00FF9D4A5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -26,6 +26,7 @@ class IpInspectInspectController extends IpInspectController {
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
+        this.showInspectionText = true;
 
         this.domain.setFlagChange( false );
         this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
@@ -406,6 +407,11 @@ class IpInspectInspectController extends IpInspectController {
                     e.row.data.defectCode = args.value;
                     self.domain.setFlagChange( true );
                     self.setHasChanged();
+                    for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
+                        if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                            self.ipInspectInspectionGridData[i].defectCode = args.value;
+                        }
+                    }
                 };
             }
             //had issues with focus after grid was updating
@@ -1044,6 +1050,9 @@ class IpInspectInspectController extends IpInspectController {
         input.scrollTop = scrollPos;
         $log.info( angular.element( input ).val() );
         this.ipInspectInspectionGridData[this.selectedRowIndex].result = input.value || '';
+        this.processResultsRemarks( this.ipInspectInspectionGridData[this.selectedRowIndex]);
+        this.domain.setFlagChange( true );
+        this.setHasChanged();
     }
 
     saveResultRemarksAttachments ( attachmentGrp ) {
@@ -1683,6 +1692,16 @@ class IpInspectInspectController extends IpInspectController {
             }
         }
 
+    }
+
+    expandIPInspectGrid() {
+        this.showInspectionText = false;
+        getGridInstance(this.ipInspectInspectionGridContainer).option('height', 750);
+    }
+
+    shrinkIPInspectGrid() {
+        this.showInspectionText = true;
+        getGridInstance(this.ipInspectInspectionGridContainer).option('height', 500);
     }
 }
 
