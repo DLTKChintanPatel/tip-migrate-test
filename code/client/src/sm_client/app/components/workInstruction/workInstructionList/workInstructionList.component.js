@@ -1,4 +1,4 @@
-// LINT_TAG 3A042399801EB3C17FECFBAB0260697CBDCFA2845496DAA8A2A3990E7BB2061D
+// LINT_TAG 748D7C966DC6C1A0E04AE4B2AAEB2DF1DF90D10FDA0E7D3170D4E2FC8A6B5165
 'use strict';
 import template from './workInstructionList.html!text';
 import controller from './workInstructionList.controller';

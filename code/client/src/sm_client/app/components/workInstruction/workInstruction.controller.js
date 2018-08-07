@@ -1,4 +1,4 @@
-// LINT_TAG 220CFFBCBBBF7D37AB0A3E42724558E4195BAF19125DA120654DF3A19354210C
+// LINT_TAG 64F4CCEE6A892E437924E246F691264BEAE14FDB1A11CB7367CA2AE50F26DFC9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -115,9 +115,9 @@ class WorkInstructionController extends ComponentController {
         let params = {
             "businessUnit":  this.userData.businessUnit,
             "operationCode": selectedOpStep.operationCode,
-            "partNumber":    selectedWo.partNumber,
-            "partRevision":  selectedWo.partRevision,
-            "workOrder":     selectedWo.workOrder,
+            "partNumber":    selectedWo ? selectedWo.partNumber : null,
+            "partRevision":  selectedWo ? selectedWo.partRevision : null,
+            "workOrder":     selectedWo ? selectedWo.workOrder : null,
             "stepOrder":     selectedOpStep.stepOrder,
             "stepOrderSub":  selectedOpStep.stepOrderSub,
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 39CDD955F9BB6FB6B2491B6D1C7E7D8F698FA25EB7903EB697EF49A7FD8AA168
+// LINT_TAG FEDD14E7BCF293EF5C84CB7EF3EA726489DF47B399969CDCBE0BDA1EB0F75171
 'use strict';
 import template from './workInstruction.html!text';
 import controller from './workInstruction.controller';
