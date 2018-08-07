@@ -118,6 +118,8 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             self.getWoStepRelation(self.domain.workInstructions.selectedWo);
+            this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
+			this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
         };
         return gridConfig;
     }

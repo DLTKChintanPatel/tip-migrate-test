@@ -97,15 +97,15 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
             } );
     }
 
-    getSpecificInstructionList ( req ) {
+    getSpecificInstructionList ( selectedWo, selectedOpStep ) {
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "operationCode": req.operationCode,
-            "partNumber":    req.partNumber,
-            "partRevision":  req.partRevision,
-            "workOrder":     req.workOrder,
-            "stepOrder":     req.stepOrder,
-            "stepOrderSub":  req.stepOrderSub,
+            "operationCode": selectedOpStep.operationCode,
+            "partNumber":    selectedWo.partNumber,
+            "partRevision":  selectedWo.partRevision,
+            "workOrder":     selectedWo.workOrder,
+            "stepOrder":     selectedOpStep.stepOrder,
+            "stepOrderSub":  selectedOpStep.stepOrderSub,
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {
