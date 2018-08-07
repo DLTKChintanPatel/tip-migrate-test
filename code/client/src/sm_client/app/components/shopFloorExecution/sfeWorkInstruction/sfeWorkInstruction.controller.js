@@ -92,6 +92,7 @@ class SfeWorkInstructionController extends ShopFloorExecutionController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.navigateToOpStepTab();
                 }
             } );
     }

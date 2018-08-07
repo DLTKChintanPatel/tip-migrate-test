@@ -385,6 +385,13 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
         this.queryData.processCode = rowData[0].processCode;
     }
 
+    selectWorkOrderFind ( row ) {
+        super.selectWorkOrderFind ( row );
+        if ( row ) {
+            this.dataObject.mdWorkOrder = row.workOrder;
+        }
+    }
+
 
 }
 

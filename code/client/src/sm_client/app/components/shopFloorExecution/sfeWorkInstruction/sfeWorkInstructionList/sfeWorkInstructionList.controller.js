@@ -93,8 +93,8 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.workInstructions.selectedWoIndex = 0;
-                    if(this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length > 0){
-                        self.domain.workInstructions.selectedWo = this.domain.workInstructions.routingList[0];
+                    if(this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0){
+                        self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[0];
                     } else {
                         self.domain.workInstructions.selectedWo = null;
                     }
