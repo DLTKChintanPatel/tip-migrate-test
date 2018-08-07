@@ -28,17 +28,20 @@
         <property name="RStatus" type="string">
             <column name="R_STATUS" length="4" not-null="true" />
         </property>
-        <property name="isRequired" type="string">
-            <column name="IS_REQUIRED" length="4" not-null="true" />
-        </property>
         <property name="mruCapable" type="string">
             <column name="MRU_CAPABLE" length="4" not-null="true" />
         </property>
         <property name="groupName" type="string">
             <column name="GROUP_NAME" length="160" />
         </property>
-        <property name="GUiCustomRecordsFk" type="long">
-            <column name="G_UI_CUSTOM_RECORDS_FK" precision="10" scale="0" not-null="true" />
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8" />
+        </property>
+        <property name="dateModified" type="date">
+            <column name="DATE_MODIFIED" />
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
         </property>
     </class>
 </hibernate-mapping>

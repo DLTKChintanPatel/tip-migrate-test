@@ -1,3 +1,4 @@
+// LINT_TAG 5BB0D5ABDC4F08D4D70F1073BD27C099F69AF4A95E034C595C4DE3F03DCF9F03
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -16,26 +17,26 @@ public class GUiElementsData  implements java.io.Serializable {
      private Date dateModified;
      private long revision;
      private long moduleSn;
-     private long GUiElementsFk;
+     private long elementId;
 
     public GUiElementsData() {
     }
 
 	
-    public GUiElementsData(long GUiElementsDataPk, long revision, long moduleSn, long GUiElementsFk) {
+    public GUiElementsData(long GUiElementsDataPk, long revision, long moduleSn, long elementId) {
         this.GUiElementsDataPk = GUiElementsDataPk;
         this.revision = revision;
         this.moduleSn = moduleSn;
-        this.GUiElementsFk = GUiElementsFk;
+        this.elementId = elementId;
     }
-    public GUiElementsData(long GUiElementsDataPk, String elementValue, String whoModified, Date dateModified, long revision, long moduleSn, long GUiElementsFk) {
+    public GUiElementsData(long GUiElementsDataPk, String elementValue, String whoModified, Date dateModified, long revision, long moduleSn, long elementId) {
        this.GUiElementsDataPk = GUiElementsDataPk;
        this.elementValue = elementValue;
        this.whoModified = whoModified;
        this.dateModified = dateModified;
        this.revision = revision;
        this.moduleSn = moduleSn;
-       this.GUiElementsFk = GUiElementsFk;
+       this.elementId = elementId;
     }
    
     public long getGUiElementsDataPk() {
@@ -80,16 +81,14 @@ public class GUiElementsData  implements java.io.Serializable {
     public void setModuleSn(long moduleSn) {
         this.moduleSn = moduleSn;
     }
-    public long getGUiElementsFk() {
-        return this.GUiElementsFk;
-    }
-    
-    public void setGUiElementsFk(long GUiElementsFk) {
-        this.GUiElementsFk = GUiElementsFk;
+
+    public long getElementId() {
+        return elementId;
     }
 
-
-
+    public void setElementId(long elementId) {
+        this.elementId = elementId;
+    }
 
 }
 

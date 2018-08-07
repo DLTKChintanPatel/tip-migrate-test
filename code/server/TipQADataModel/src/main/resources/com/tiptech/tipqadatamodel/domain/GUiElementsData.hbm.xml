@@ -14,10 +14,10 @@
             <column name="ELEMENT_VALUE" length="1020" />
         </property>
         <property name="whoModified" type="string">
-            <column name="WHO_MODIFIED" length="32" />
+            <column name="WHO_MODIFIED" length="8" />
         </property>
         <property name="dateModified" type="date">
-            <column name="DATE_MODIFIED" length="7" />
+            <column name="DATE_MODIFIED"/>
         </property>
         <property name="revision" type="long">
             <column name="REVISION" precision="10" scale="0" not-null="true" />
@@ -25,8 +25,8 @@
         <property name="moduleSn" type="long">
             <column name="MODULE_SN" precision="10" scale="0" not-null="true" />
         </property>
-        <property name="GUiElementsFk" type="long">
-            <column name="G_UI_ELEMENTS_FK" precision="10" scale="0" not-null="true" />
+        <property name="elementId" type="long">
+            <column name="ELEMENT_ID" precision="10" scale="0" not-null="true" />
         </property>
     </class>
 </hibernate-mapping>

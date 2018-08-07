@@ -1,4 +1,4 @@
-// LINT_TAG CA0DBD5B27B1308ECEB67149AEAE41EAD918C35EC141325A339CD6E0AF1E0DD0
+// LINT_TAG BDC2976D03A6827216F6E613CE857C47E8FE7A42550A457BF7754B829A4D9EC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,11 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -37,39 +39,39 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public GUiElementsData getAlreadySavedData(long moduleFk, long moduleSn) {
+    public GUiElementsData getAlreadySavedData(long elementId, long moduleSn) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElementsData.class);
         Projection proj = Projections.max("revision");
-        maxRevisionQuery.add(Restrictions.eq("GUiElementsFk", moduleFk));
+        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("moduleSn", moduleSn));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(GUiElementsData.class);
-        cr.add(Restrictions.eq("GUiElementsFk", moduleFk));
+        cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("moduleSn", moduleSn));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GUiElementsData result = (GUiElementsData) cr.uniqueResult();
         return result;
     }
     
-    public List<GUiElementsData> getSavedDataBySn(long moduleSn, List<Long> gUiElementsFkList) {
+    public List<GUiElementsData> getSavedDataBySn(long moduleSn, List<Long> elementIdList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM G_UI_ELEMENTS_DATA A\n" +
                         "LEFT JOIN G_UI_ELEMENTS_DATA B\n" +
-                        "ON A.G_UI_ELEMENTS_FK   = B.G_UI_ELEMENTS_FK\n" +
+                        "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
                         "AND A.MODULE_SN         = B.MODULE_SN\n" +
                         "AND A.REVISION          < B.REVISION\n" +
                         "WHERE B.REVISION       IS NULL\n" +
-                        "AND A.G_UI_ELEMENTS_FK IN (:gUiElementsFkList)\n" +
+                        "AND A.ELEMENT_ID IN (:elementIdList)\n" +
                         "AND A.MODULE_SN = :moduleSn");
             
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiElementsData.class);
         query.setParameter("moduleSn", moduleSn);
-        query.setParameterList("gUiElementsFkList", gUiElementsFkList);
+        query.setParameterList("elementIdList", elementIdList);
         List<GUiElementsData> result = query.list();
         return result;
     }
@@ -122,13 +124,13 @@ public class CustomElementDAO extends BaseDAO {
         return customRecords;
     }
     
-    public GUiCustomRecords getCustomRecordByPk(long customRecordsPk) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-        cr.add(Restrictions.eq("GUiCustomRecordsPk", customRecordsPk));
-        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
-        return result;
-    }
+//    public GUiCustomRecords getCustomRecordByPk(long customRecordsPk) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GUiCustomRecords.class);
+//        cr.add(Restrictions.eq("GUiCustomRecordsPk", customRecordsPk));
+//        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
+//        return result;
+//    }
     
     public GUiElements getUiElementByPk(long elementPk) {
         Session session = sessionFactory.getCurrentSession();
@@ -138,29 +140,37 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public List<GUiElements> getAllCustomElements(List<Long> gUiCustomRecordsFk, long moduleRev) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT alpha.*\n" +
-                    "FROM G_UI_ELEMENTS alpha\n" +
-                    "INNER JOIN\n" +
-                    "  (SELECT ELEMENT_ID,\n" +
-                    "    MAX(REVISION) REVISION\n" +
-                    "  FROM G_UI_ELEMENTS\n" +
-                    "  WHERE G_UI_CUSTOM_RECORDS_FK IN (:gUiCustomRecordsFk)\n" +
-                    "  GROUP BY ELEMENT_ID\n" +
-                    "  ) beta\n" +
-                    "ON alpha.ELEMENT_ID = beta.ELEMENT_ID\n" +
-                    "   AND alpha.REVISION = beta.REVISION "+
-                    "   AND alpha.R_STATUS = 'A' ");
-            
-        //Get current session and create query:
+//    public List<GUiElements> getAllCustomElements(List<Long> gUiCustomRecordsFk, long moduleRev) {
+//        StringBuilder sql = new StringBuilder(2048);
+//        sql.append("SELECT alpha.*\n" +
+//                    "FROM G_UI_ELEMENTS alpha\n" +
+//                    "INNER JOIN\n" +
+//                    "  (SELECT ELEMENT_ID,\n" +
+//                    "    MAX(REVISION) REVISION\n" +
+//                    "  FROM G_UI_ELEMENTS\n" +
+//                    "  WHERE G_UI_CUSTOM_RECORDS_FK IN (:gUiCustomRecordsFk)\n" +
+//                    "  GROUP BY ELEMENT_ID\n" +
+//                    "  ) beta\n" +
+//                    "ON alpha.ELEMENT_ID = beta.ELEMENT_ID\n" +
+//                    "   AND alpha.REVISION = beta.REVISION "+
+//                    "   AND alpha.R_STATUS = 'A' ");
+//            
+//        //Get current session and create query:
+//        Session session = sessionFactory.getCurrentSession();
+//        NativeQuery query = session.createNativeQuery(sql.toString());
+//        query.addEntity(GUiElements.class);
+//        query.setParameterList("gUiCustomRecordsFk", gUiCustomRecordsFk);
+//        //Execute query and get response:
+//        List<GUiElements> uiElements = query.list();
+//        return uiElements;
+//    }
+    
+    public List<GUiElements> getAllElementsByPk(List<Long> gUiElementsPk) {
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
-        query.addEntity(GUiElements.class);
-        query.setParameterList("gUiCustomRecordsFk", gUiCustomRecordsFk);
-        //Execute query and get response:
-        List<GUiElements> uiElements = query.list();
-        return uiElements;
+        Criteria cr = session.createCriteria(GUiElements.class);
+        cr.add(Restrictions.in("GUiElementsPk", gUiElementsPk));
+        List<GUiElements> result = cr.list();
+        return result;
     }
     
     public boolean createOrUpdateCustomRecord(GUiCustomRecords customRecords) {
@@ -224,6 +234,98 @@ public class CustomElementDAO extends BaseDAO {
            tx = session.beginTransaction();
            tx.setTimeout(1000);
            session.saveOrUpdate(uiEelementData);
+           tx.commit();
+           session.close();
+           success = true;
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            success = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+        return success;
+    }
+    
+    public List<GUiElements> findCustomElements(String label, String elementType, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                    "FROM G_UI_ELEMENTS A\n" +
+                    "INNER JOIN\n" +
+                    "  (SELECT ELEMENT_ID,\n" +
+                    "    MAX(REVISION) REVISION\n" +
+                    "  FROM G_UI_ELEMENTS\n" +
+                    "  WHERE 1=1\n");
+        if(!StringHelper.isNullorEmpty(label)){            
+            if(label.contains("%") || label.contains("_")){
+                sql.append(" AND LABEL like :label \n");
+            }
+            else{            
+                sql.append(" AND LABEL = :label \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(elementType)){            
+            sql.append(" AND ELEMENT_TYPE = :elementType \n");
+        }
+        sql.append(" AND BUSINESS_UNIT = :businessUnit \n");
+        sql.append(" GROUP BY ELEMENT_ID\n");
+                    
+        sql.append("  ) B\n" +
+                    "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                    "   AND A.REVISION = B.REVISION "+
+                    "   AND A.R_STATUS = 'A' ");
+            
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GUiElements.class);
+        query.setParameter("businessUnit", businessUnit);
+        if(!StringHelper.isNullorEmpty(label)){          
+            query.setParameter("label", label);
+        }
+        if(!StringHelper.isNullorEmpty(elementType)){          
+            query.setParameter("elementType", elementType);
+        }
+        List<GUiElements> result = query.list();
+        return result;
+    }
+//    
+//    public List<GUiElements> getCustomElement(String label, String elementType, String businessUnit) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GUiElements.class);
+//        if(!StringHelper.isNullorEmpty(label)){
+//           if(label.contains("%") || label.contains("_")){
+//               cr.add(Restrictions.like("label", label));
+//           }else{
+//               cr.add(Restrictions.eq("label", label));
+//           }
+//        }
+//        if(!StringHelper.isNullorEmpty(elementType)){
+//            cr.add(Restrictions.eq("elementType", elementType));
+//        }
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        List<GUiElements> result = cr.list();
+//        return result;
+//    }
+    
+    public List<GUiRecordsToElements> getElementsByCustomRecord(long guiCustomRecordsPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUiRecordsToElements.class);
+        cr.add(Restrictions.eq("GUiCustomRecordsPk", guiCustomRecordsPk));
+        List<GUiRecordsToElements> result = cr.list();
+        return result;
+    }
+    
+    public boolean updateRecordsToElementsRelation(GUiRecordsToElements operationToCustomRecord) {
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean success = false;
+        try{
+           tx = session.beginTransaction();
+           tx.setTimeout(1000);
+           session.save(operationToCustomRecord);
            tx.commit();
            session.close();
            success = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 8F57F6B2458668110032C344E5BE3EF64349C0398E3E4DCB73375E60243DC1BD
+// LINT_TAG 7BFA54CE43F229C76B3FBCFF3DC50F8F91152A4669A52EAA2E7129C19018B4CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,18 +7,28 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
-public class CustomElementDTO {
+public class CustomElementDTO extends BaseDTO{
     
     private long elementId;
     private long GUiElementsPk;
     private String label;
     private String elementType;
     private String attributes;
-    private String isRequired;
     private String mruCapable;
-    private String groupName;
-    private long GUiCustomRecordsFk;
+    private String groupName; 
+    private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModified;
+    private long revision;
+    private String businessUnit;
 
     public long getElementId() {
         return elementId;
@@ -60,14 +70,6 @@ public class CustomElementDTO {
         this.attributes = attributes;
     }
 
-    public String getIsRequired() {
-        return isRequired;
-    }
-
-    public void setIsRequired(String isRequired) {
-        this.isRequired = isRequired;
-    }
-
     public String getMruCapable() {
         return mruCapable;
     }
@@ -84,12 +86,36 @@ public class CustomElementDTO {
         this.groupName = groupName;
     }
 
-    public long getGUiCustomRecordsFk() {
-        return GUiCustomRecordsFk;
+    public String getWhoModified() {
+        return whoModified;
     }
 
-    public void setGUiCustomRecordsFk(long GUiCustomRecordsFk) {
-        this.GUiCustomRecordsFk = GUiCustomRecordsFk;
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
     }
     
 }

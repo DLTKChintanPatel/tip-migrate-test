@@ -1,4 +1,4 @@
-// LINT_TAG F826C439964FC737EB311E9FBBDD211D937C3D484ACEA4C231D13F660051951A
+// LINT_TAG DCF61E374D0B62BEBF47C99A0D40ABA649447D266B5CBF847876AA994E4DA064
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -353,7 +353,7 @@ public class OperationCodeService {
             CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
             customElementRequest.setModuleFk(oldOperationRecord.getGOperationPk());
             customElementRequest.setModuleRev(oldOperationRecord.getRevision());
-            CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getAllElements(customElementRequest);
+            CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
             customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
             response.setOperationRecord(newOperationRecord);
         }

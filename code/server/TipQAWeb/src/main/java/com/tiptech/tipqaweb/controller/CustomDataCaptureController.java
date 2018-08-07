@@ -1,4 +1,4 @@
-// LINT_TAG 8989865BCCCE3211952774219692941442AB1C9EC00B1EC9665B27EB2C84D335
+// LINT_TAG A442ED0C2525B284C153D49FD5500C2280361D10186FA513147B04D0674D6619
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,13 +13,19 @@ import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetByPkDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
+import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
+import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelResponseDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -70,11 +76,11 @@ public class CustomDataCaptureController {
     }
     
     @RequestMapping(value = "/dataCapture/getAllElements", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementGetResponseDTO getAllElements(@RequestBody CustomElementGetRequestDTO request){
+    public @ResponseBody CustomElementGetResponseDTO getElementsByCustomRecord(@RequestBody CustomElementGetRequestDTO request){
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         try {
             if(request != null && request.validate()){
-                response = customDataCaptureService.getAllElements(request);
+                response = customDataCaptureService.getElementsByCustomRecord(request);
             }
         } catch (Exception e) {
             response = new CustomElementGetResponseDTO();
@@ -84,35 +90,35 @@ public class CustomDataCaptureController {
         return response;
     }
     
-    @RequestMapping(value = "/dataCapture/createOrUpdateElement", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementCreateResponseDTO createOrUpdateElement(@RequestBody CustomElementCreateRequestDTO request) {
-        CustomElementCreateResponseDTO response = null;
+    @RequestMapping(value = "/dataCapture/updateRecordsToElementsRelation", method = RequestMethod.PUT)
+    public @ResponseBody UpdateUiRecordsToElementsRelResponseDTO updateRecordsToElementsRelation(@RequestBody UpdateUiRecordsToElementsRelRequestDTO request) {
+        UpdateUiRecordsToElementsRelResponseDTO response = null;
         try {
             if(request != null && request.validate()){
-                response = customDataCaptureService.createOrUpdateElement(request);
+                response = customDataCaptureService.updateRecordsToElementsRelation(request);
             }
         } catch (Exception e) {
-            response = new CustomElementCreateResponseDTO();
+            response = new UpdateUiRecordsToElementsRelResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
         return response;
     }
     
-    @RequestMapping(value = "/dataCapture/deleteElement", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementDeleteResponseDTO deleteElement(@RequestBody CustomElementDeleteRequestDTO request) {
-        CustomElementDeleteResponseDTO response = null;
-        try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.deleteElement(request);
-            }
-        } catch (Exception e) {
-            response = new CustomElementDeleteResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
+//    @RequestMapping(value = "/dataCapture/deleteElement", method = RequestMethod.PUT)
+//    public @ResponseBody CustomElementDeleteResponseDTO deleteElement(@RequestBody CustomElementDeleteRequestDTO request) {
+//        CustomElementDeleteResponseDTO response = null;
+//        try {
+//            if(request != null && request.validate()){
+//                response = customDataCaptureService.deleteElement(request);
+//            }
+//        } catch (Exception e) {
+//            response = new CustomElementDeleteResponseDTO();
+//            logger.error(e.getMessage(), e);
+//            response.setMessage(e.getMessage());
+//        }
+//        return response;
+//    }
     
     @RequestMapping(value = "/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedData(@RequestBody CustomElementGetSaveDataRequestDTO request) {
@@ -138,6 +144,66 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new CustomElementSaveResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/findElements", method = RequestMethod.PUT)
+    public @ResponseBody FindCustomElementsResponseDTO findElements(@RequestBody FindCustomElementsRequestDTO request){
+        FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.findCutomElements(request);
+            }
+        } catch (Exception e) {
+            response = new FindCustomElementsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/getElementByPk", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementResponseDTO getElementByPk(@RequestBody CustomElementGetByPkDTO request){
+        CustomElementResponseDTO response = new CustomElementResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getElementByPk(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/createOrUpdateCustomElement", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementCreateResponseDTO createOrUpdateCustomElement(@RequestBody CustomElementCreateRequestDTO request){
+        CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.createOrUpdateCustomElement(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementCreateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/deleteCustomElement", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementDeleteResponseDTO deleteCustomElement(@RequestBody CustomElementDeleteRequestDTO request){
+        CustomElementDeleteResponseDTO response = new CustomElementDeleteResponseDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.deleteCustomElement(request);
+            }
+        } catch (Exception e) {
+            response = new CustomElementDeleteResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

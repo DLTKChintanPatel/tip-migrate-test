@@ -1,4 +1,4 @@
-// LINT_TAG D40920B7A1AB2F371845D311835C5A908A39FA87A1610A0C489D46AD2BBA9CBA
+// LINT_TAG 4119FBCA69AA453507E3B0A4C04DABDA41AECBCC0B8A0F9DD2D34C04D9DDC790
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,15 +12,15 @@ import java.util.List;
 
 public class CustomElementGetSaveDataRequestDTO {
 
-    private List<Long> gUiElementsFk;
+    private List<Long> elementId;
     private long moduleSn;
 
-    public List<Long> getgUiElementsFk() {
-        return gUiElementsFk;
+    public List<Long> getElementId() {
+        return elementId;
     }
 
-    public void setgUiElementsFk(List<Long> gUiElementsFk) {
-        this.gUiElementsFk = gUiElementsFk;
+    public void setElementId(List<Long> elementId) {
+        this.elementId = elementId;
     }
 
     public long getModuleSn() {

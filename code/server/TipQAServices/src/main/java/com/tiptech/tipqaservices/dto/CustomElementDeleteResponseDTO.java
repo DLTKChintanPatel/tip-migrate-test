@@ -1,4 +1,4 @@
-// LINT_TAG A965584C97639DED8F55FCA48F6BB8FC6C24DF14574F7A1828BDC4F4254377D6
+// LINT_TAG 2C599F834BD6EEA350925D37B22E29B7341595D3BF261DAC71291BAA4E5CCF92
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,10 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-
 
 public class CustomElementDeleteResponseDTO extends BaseDTO{
     
-    private GUiCustomRecords customRecordDetail;
     private boolean success;
 
     public boolean isSuccess() {
@@ -22,14 +19,6 @@ public class CustomElementDeleteResponseDTO extends BaseDTO{
 
     public void setSuccess(boolean success) {
         this.success = success;
-    }
-
-    public GUiCustomRecords getCustomRecordDetail() {
-        return customRecordDetail;
-    }
-
-    public void setCustomRecordDetail(GUiCustomRecords customRecordDetail) {
-        this.customRecordDetail = customRecordDetail;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F0612E30C39D3A1D1EC2847E9930C5F5D058A7CCD7AA814301FE28D4BD0C7A0E
+// LINT_TAG C0FEE4E82ACBC7BFC2ED62BDC0A3E16B59C078CCCBADD4D2A8C11C62BF6D50A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,9 +14,10 @@ public class CustomElementDeleteRequestDTO {
     
     private long GUiElementsPk;
     private String loginId;
-    private long moduleFk;
-    private long moduleRev;
-    private String moduleName;
+    private String businessUnit;
+//    private long moduleFk;
+//    private long moduleRev;
+//    private String moduleName;
 
     public String getLoginId() {
         return loginId;
@@ -34,37 +35,47 @@ public class CustomElementDeleteRequestDTO {
         this.GUiElementsPk = GUiElementsPk;
     }
 
-    public long getModuleFk() {
-        return moduleFk;
+    public String getBusinessUnit() {
+        return businessUnit;
     }
 
-    public void setModuleFk(long moduleFk) {
-        this.moduleFk = moduleFk;
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
     }
 
-    public long getModuleRev() {
-        return moduleRev;
-    }
-
-    public void setModuleRev(long moduleRev) {
-        this.moduleRev = moduleRev;
-    }
-
-    public String getModuleName() {
-        return moduleName;
-    }
-
-    public void setModuleName(String moduleName) {
-        this.moduleName = moduleName;
-    }
+//    public long getModuleFk() {
+//        return moduleFk;
+//    }
+//
+//    public void setModuleFk(long moduleFk) {
+//        this.moduleFk = moduleFk;
+//    }
+//
+//    public long getModuleRev() {
+//        return moduleRev;
+//    }
+//
+//    public void setModuleRev(long moduleRev) {
+//        this.moduleRev = moduleRev;
+//    }
+//
+//    public String getModuleName() {
+//        return moduleName;
+//    }
+//
+//    public void setModuleName(String moduleName) {
+//        this.moduleName = moduleName;
+//    }
     
     public boolean validate() throws Exception {
         boolean result;
-        if (this.getGUiElementsPk() == 0 || this.getModuleFk() == 0 || this.getModuleRev() == 0 || StringHelper.isNullorEmpty(this.getModuleName())) {
+//        if (this.getGUiElementsPk() == 0 || this.getModuleFk() == 0 || this.getModuleRev() == 0 || StringHelper.isNullorEmpty(this.getModuleName())) {
+        if (this.getGUiElementsPk() == 0 || StringHelper.isNullorEmpty(getBusinessUnit())) {
             String message = "Custom Element delete request expects a value for the following : \nReceived the values :\nGUiElementsPk : " + getGUiElementsPk()
-                    +"\nmoduleFk : " + getModuleFk()
-                    +"\nmoduleRev : "+getModuleRev()
-                    +"\nmoduleName : "+getModuleName();
+//                    +"\nmoduleFk : " + getModuleFk()
+//                    +"\nmoduleRev : "+getModuleRev()
+//                    +"\nmoduleName : "+getModuleName()
+                      +"\nbusinessUnit : " + getBusinessUnit();
             throw new IllegalArgumentException(message);
         } 
         result = true;
