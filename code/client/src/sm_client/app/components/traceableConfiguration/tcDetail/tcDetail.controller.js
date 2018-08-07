@@ -16,7 +16,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.tcDetailService = tcDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
-
+        this.isSFETcDetailFromChange = false;
         this.UlCompleteDefer = [];
 
         this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
@@ -997,6 +997,7 @@ class TcDetailController extends TraceableConfigurationController {
             self.mapSource = new DevExpress.data.DataSource( {
                 "store":    self.tcLowerLevelList,
                 "paginate": false,
+
                 "key":      "id"
             } );
             self.snUpperLevel = data.snUpperLevel;
@@ -1086,6 +1087,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     clickSave ( snUpperLevel, sfeTcDetailFrom ) {
         snUpperLevel.isUpperLevelCommentsChange = this.isUpperLevelCommentsChange;
+        snUpperLevel.businessUnit = this.userData.businessUnit;
         console.log( 'clickSave' );
         this.dataService.updateSnUpperLevel( snUpperLevel ).then( data =>{
             let message = data.message;
@@ -1093,18 +1095,25 @@ class TcDetailController extends TraceableConfigurationController {
                 console.log( 'message', message );
             } else {
                 this.isUpperLevelCommentsChange = true;
-                sfeTcDetailFrom.$pristine = true;
+                this.continueWithoutSaving = true;
+               // sfeTcDetailFrom.$pristine = true;
                 self.snUpperLevel = data.snUpperLevel;
                 self.upperLevelComments = data.upperLevelComments;
+                //$("#saveSFETcDetailFrom").attr('disabled', 'disabled');
+                this.isSFETcDetailFromChange = false;
             }
         } );
     }
 
     clickCancel ( sfeTcDetailFrom ) {
         window.history.back();
-        sfeTcDetailFrom.$pristine = true;
+        //sfeTcDetailFrom.$pristine = true;
     }
 
+    isInputFieldDataChange(){
+        this.isSFETcDetailFromChange = true;
+       // $("#saveSFETcDetailFrom").removeAttr("disabled");
+    }
     changeState () {
         this.continueWithoutSaving = true;
         angular.element( '#warnOnUnSavedData' ).modal( 'hide' );
@@ -1926,6 +1935,8 @@ class TcDetailController extends TraceableConfigurationController {
             row.isLowerLevelTextRevised = true;
             row.llcustText = this.lowerLevelComments;
         }
+        //$("#saveSFETcDetailFrom").removeAttr("disabled");
+        this.isSFETcDetailFromChange = true;
     }
 
     saveLowerLevelAttachments ( attachmentGrp ) {
@@ -1943,6 +1954,8 @@ class TcDetailController extends TraceableConfigurationController {
         this.snUpperLevel.upperLevelComments = this.upperLevelComments;
         this.isUpperLevelCommentsChange = true;
         console.log( this.snUpperLevel );
+        //$("#saveSFETcDetailFrom").removeAttr("disabled");
+        this.isSFETcDetailFromChange = true;
     }
     saveUpperLevelAttachments ( attachmentGrp ) {
         this.snUpperLevel.attachmentGrp = attachmentGrp;
