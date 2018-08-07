@@ -185,17 +185,16 @@ class sfeWorkInstructionQueryController extends sfeWorkInstruction {
 
     queryApply() {
         let params = this.setBaseParams();
-        this.dataService.getWOQueryResult(params)
-            .then(data => {
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    angular.element('#generalWorkInstructionQueryWarningModal').modal('show');
-                } else {
-                    this.domain.workInstructions.workOrderList = data.data.workOrderQueryResult;
-                    this.navigateToListTab();
-
-                }
-            });
+        this.dataService.getWOQueryResult( params ).then( data => {
+            $log.info( "getWOQueryResult: ", data );
+            if ( data.data.message ) {
+                this.warningMessage = this.getVariMessage( data.data.message );
+                angular.element( '#generalWorkInstructionQueryWarningModal' ).modal( 'show' );
+            } else {
+                this.domain.workInstructions.workOrderList = data.data.workOrderQueryResult;
+                this.navigateToListTab();
+            }
+        } );
     }
 
     setBaseParams() {
