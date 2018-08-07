@@ -42,6 +42,7 @@ let splitterLink = function(scope, element, attrs) {
           }
         })
       }
+      element.css("height", Math.max(pane1.elem[0].getBoundingClientRect().height, pane2.elem[0].getBoundingClientRect().height));
     }
     
     pane1.elem.after(handler);

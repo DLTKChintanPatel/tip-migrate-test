@@ -8,6 +8,7 @@ let tipSplitter = angular.module('tipSplitter', [])
 .directive('tipPane', paneComponent);
 
 export function hideLeftPane(splitterGenericName){
+    let splitter = document.getElementById(splitterGenericName) && angular.element(document.getElementById(splitterGenericName));
     let leftPane = document.getElementById(splitterGenericName + "_pane_0") && angular.element(document.getElementById(splitterGenericName + "_pane_0"));
     let rightPane = document.getElementById(splitterGenericName + "_pane_1") && angular.element(document.getElementById(splitterGenericName + "_pane_1"));
     let splitHandler = document.getElementById(splitterGenericName + "_split_handler") && angular.element(document.getElementById(splitterGenericName + "_split_handler"));
@@ -19,6 +20,7 @@ export function hideLeftPane(splitterGenericName){
         }
         splitHandler.css("width", "0");
         rightPane.css("left", "0");
+        splitter.css("height", Math.max(leftPane[0].getBoundingClientRect().height, rightPane[0].getBoundingClientRect().height));
     } else {
         let splitter = document.getElementById(splitterGenericName);
         if(splitter) {
@@ -28,6 +30,7 @@ export function hideLeftPane(splitterGenericName){
   }
   
 export function showLeftPane(splitterGenericName){
+    let splitter = angular.element(document.getElementById(splitterGenericName));
     let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
     let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
     let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
@@ -53,6 +56,7 @@ export function showLeftPane(splitterGenericName){
                         splitHandler.css("width", handlerWidth);
                         width += handlerWidth;
                         rightPane.css("left", width);
+                        splitter.css("height", Math.max(leftPane[0].getBoundingClientRect().height, rightPane[0].getBoundingClientRect().height));
                     }
                 }
             }
