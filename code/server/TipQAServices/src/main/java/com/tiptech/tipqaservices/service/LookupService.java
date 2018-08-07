@@ -688,8 +688,18 @@ public class LookupService {
         FindFormWarehouseResponseDTO response = new FindFormWarehouseResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GWarehouse> warehouseList = warehouseDAO.getWarehouseList(businessUnits, req.getWarehouse(), req.getLocation(), req.getCountry(), req.getReqBaanAutomation(), req.getAutoCompleteReceiver());
+        response.setWarehouseNameList(getWarehouseNames(warehouseList));
         response.setWarehouseList(warehouseList);
         return response;
+    }
+    
+    private List<String> getWarehouseNames(List<GWarehouse> request){
+        List<String> warehouseNameList =  new ArrayList<>();
+        for(GWarehouse record: request){
+            warehouseNameList.add(record.getWarehouse());
+        }
+        warehouseNameList.add("");
+        return warehouseNameList;
     }
 
     public FindFormIpCommonCriteriaResponseDTO getIpCommonCriteriaList(FindFormIpCommonCriteriaRequestDTO req){
