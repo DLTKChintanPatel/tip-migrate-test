@@ -1,0 +1,210 @@
+// LINT_TAG 4B40FB36B103CC3FB3A58C508F2037A0C45360547FCE58201210E92CC45B54EE
+'use strict';
+import $log from 'hlog';
+import DataSegmentController from './../dataSegment.controller';
+import GridController from './../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
+
+class DataSegmentDetailController extends DataSegmentController {
+    constructor(dataSegmentDetailService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
+        super('dataSegmentDetail', dataService, datasegmentdomain, dataSegmentDetailService, $state, $stateParams, $q, $scope, $timeout, $location);
+        this.scope = $scope;
+        this.location = $location;
+        this.fromState = $stateParams.fromState;
+        this.dataSegmentDetailService = dataSegmentDetailService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.dataSegmentService = datasegmentservice;
+        this.domain = datasegmentdomain;
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.loadData();
+        this.setUserAccess();
+
+        let self = this;
+        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+            self.vari = self.dataService.returnLanguage();
+            self.segmentTypeList = self.dataSegmentService.getSegmentTypeList(self.vari[0]);
+        } );
+        $scope.$on( 'SEGMENT_RECORD_CHANGED', function ( event, arg ) {
+            self.loadData();
+        } );
+        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.addCustomElement();
+        } );
+        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+            self.cancelChanges();
+        } );
+        $scope.$on( 'CREATE_SEGMENT', function ( event, arg ) {
+            self.initNew();
+        } );
+        $scope.$on( 'DELETE_SEGMENT', function ( event, arg ) {
+            self.deleteCustomElement();
+        } );
+
+        this.sortableOptionsCustomDataCaptureView = {
+            "connectWith": '#CAIdentificationParentId .tipitem',
+            'ui-floating': true
+        };
+    }
+
+    setUserAccess() {
+        this.screenIsViewOnly = false;
+        if(this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+            this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
+        } else {
+            this.screenIsViewOnly = true;
+        }
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = this.screenIsViewOnly? true : false;
+        this.domain.saveDataDisable = true;
+    }
+    
+    loadData () {
+        if (this.domain.currentSelectedDataSegment) {
+            this.segmentRecord = angular.copy(this.domain.currentSelectedDataSegment);
+            this.selectedElementType = this.segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
+            //Convert String to JSON object
+            if (this.segmentRecord.attributes) {
+                let lData = JSON.parse(this.segmentRecord.attributes);
+                for (var key in lData) {
+                    this.segmentRecord[key] = lData[key];
+                }
+            }
+            this.segmentRecord.radioGroupOptions = this.segmentRecord.radioGroupOptions && this.segmentRecord.radioGroupOptions.length > 0 ? this.segmentRecord.radioGroupOptions.join() : "";
+            this.segmentRecord.dropDownOptions = this.segmentRecord.dropdownselection && this.segmentRecord.dropdownselection.length > 0 ? this.segmentRecord.dropdownselection.join() : "";
+            this.updatePreviewElement();
+        } else {
+            this.segmentRecord = {};
+        }
+    }
+
+    updatePreviewElement() {
+        if(this.selectedElementType) {
+            this.customDataCaptureView = [];
+            this.previewElement = angular.copy(this.segmentRecord);
+            this.previewElement.elementType = this.selectedElementType.id;
+            this.previewElement.isReadOnly = true;
+            this.previewElement.isVisible = true;
+            this.previewElement.canDelete = false;
+            this.customDataCaptureView.push(this.previewElement);
+        }
+    }
+
+    initNew () {
+        this.segmentRecord = {};
+        this.segmentRecord.guiElementsPk = 0;
+        this.segmentRecord.radioGroupOptions = "";
+        this.segmentRecord.dropDownOptions = "";
+        this.segmentRecord.mruCapable = "F";
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+    }
+
+    dataModified() {
+        this.domain.saveDataDisable = false;
+    }
+
+    cancelChanges () {
+        this.domain.saveDataDisable = true;
+        this.loadData();
+    }
+
+    deleteCustomElement (confirm) {
+        let params = {
+            "guiElementsPk": this.segmentRecord.guiElementsPk,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.segmentRecord.businessUnit
+        };
+        if ( confirm ) {
+            this.dataSegmentService.deleteCustomElement( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element( '#warningModal' ).modal( 'show' );
+                } else {
+                    if ( data.success ) {
+                        this.domain.currentSelectedDataSegment = "";
+                        if(this.domain.dataSegmentGridData && this.domain.dataSegmentGridData.length > 0) {
+                            for ( var i = 0; i < this.domain.dataSegmentGridData.length; i++ ) {
+                                if ( this.domain.dataSegmentGridData[i] && this.domain.dataSegmentGridData[i].guiElementsPk === this.segmentRecord.guiElementsPk ) {
+                                    this.domain.dataSegmentGridData.splice( i, 1 );
+                                    break;
+                                }
+                            }
+                        }
+                        this.$state.go("app.datasegment.datasegmentlist");
+                    }
+                }
+                angular.element( '#customElementDeleteConfirm' ).modal( 'hide' );
+            } );
+        } else {
+            angular.element( '#customElementDeleteConfirm' ).modal( 'show' );
+        }
+    }
+
+    addCustomElement () {
+        let newElement = {};
+        newElement.moduleName = "SN";
+        newElement.guiElementsPk = this.segmentRecord.guiElementsPk;
+        newElement.loginId = this.userData.loginId;
+        newElement.elementType = this.selectedElementType.id;
+        newElement.label = this.segmentRecord.label;
+        newElement.isVisible = true;
+        newElement.canDelete = true;
+        newElement.mruCapable = this.segmentRecord.mruCapable;
+        //Prepare data to send to server-- start
+        let params = angular.copy( newElement );
+        //create clob---Start
+        let customAttributes = {};
+        if ( this.segmentRecord.maxlength ) {
+            customAttributes.maxlength = this.segmentRecord.maxlength;
+        }
+        if ( this.segmentRecord.numMaxValue ) {
+            customAttributes.numMaxValue = this.segmentRecord.numMaxValue;
+        }
+        if ( this.segmentRecord.numMinValue ) {
+            customAttributes.numMinValue = this.segmentRecord.numMinValue;
+        }
+        if ( this.segmentRecord.maxLimitTc || this.segmentRecord.maxLimitTc == 0) {
+            customAttributes.maxLimitTc = this.segmentRecord.maxLimitTc;
+        }
+        if ( this.segmentRecord.minLimitTc || this.segmentRecord.minLimitTc == 0) {
+            customAttributes.minLimitTc = this.segmentRecord.minLimitTc;
+        }
+        if ( this.segmentRecord.defaultSelectedOption ) {
+            customAttributes.defaultSelectedOption = this.segmentRecord.defaultSelectedOption;
+        }
+        if ( this.segmentRecord.radioGroupOptions ) {
+            customAttributes.radioGroupOptions = this.segmentRecord.radioGroupOptions.split( ',' );
+        }
+        if ( this.segmentRecord.dropDownOptions ) {
+            customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split( ',' );
+        }
+        if ( this.segmentRecord.duration || this.segmentRecord.duration == 0) {
+            customAttributes.duration = this.segmentRecord.duration;
+        }
+        params.attributes = JSON.stringify( customAttributes );
+        //create clob---End
+        params.businessUnit = this.userData.businessUnit;
+        //Prepare data to send to server-- end
+        this.dataSegmentService.createOrUpdateCustomElement( params ).then( data => {
+            let message = data.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningModal' ).modal( 'show' );
+            } else {
+                if ( data.element ) {
+                    this.segmentRecord.guiElementsPk = data.element.guiElementsPk;
+                    this.segmentRecord.dateModified = data.element.dateModified;
+                    this.segmentRecord.dateModified = data.element.dateModified;
+                    this.segmentRecord.whoModified = data.element.whoModified;
+                    this.segmentRecord.revision = data.element.revision;
+                    this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
+                }
+                this.domain.saveDataDisable = true;
+            }
+        } );
+    }
+    
+  
+}
+
+export default DataSegmentDetailController;

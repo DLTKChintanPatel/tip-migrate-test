@@ -1,4 +1,4 @@
-// LINT_TAG 6C79D8C8FD810CF342B138FC88146DED85C819879E49DB77AAED1B0A3EAC1F31
+// LINT_TAG 42453D964B4BC75B99FE6C2E13B68A7780C6D2BDBC3060A7E71560193C56134B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2985,10 +2985,11 @@ class DataService {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 
-    updateElement ( params ) {
-        return this.doPut( 'dataCapture/createOrUpdateElement', params );
+    updateRecordsToElementsRelation ( params ) {
+        return this.doPut( 'dataCapture/updateRecordsToElementsRelation', params );
     }
 
+    //TODO: Delete it if it's not used
     deleteElement ( params ) {
         return this.doPut( 'dataCapture/deleteElement', params );
     }
@@ -3007,6 +3008,23 @@ class DataService {
 
     saveCustomElemenetsData ( params ) {
         return this.doPut( 'dataCapture/saveData', params );
+    }
+
+    //Data segments
+    findCustomElement ( params ) {
+        return this.doPut( 'dataCapture/findElements', params );
+    }
+
+    getCustomElementByPk ( params ) {
+        return this.doPut( 'dataCapture/getElementByPk', params );
+    }
+
+    createOrUpdateCustomElement ( params ) {
+        return this.doPut( 'dataCapture/createOrUpdateCustomElement', params );
+    }
+
+    deleteCustomElement ( params ) {
+        return this.doPut( 'dataCapture/deleteCustomElement', params );
     }
 
     getMinStepSn ( params ) {

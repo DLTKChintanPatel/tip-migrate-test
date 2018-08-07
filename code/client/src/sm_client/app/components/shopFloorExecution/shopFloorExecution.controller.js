@@ -1,4 +1,4 @@
-// LINT_TAG D301D736D65A244365ED45EF6F04C16BAB7EE2271C07DC76DE33E1D49FD87C82
+// LINT_TAG 2BFAC378B8DE9D33BD50B4CA0057E30F6E820C13C54179BB4B474BE3DCD9A70E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2949,11 +2949,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSavedElementsData () {
-        let gUiElementsFkList = [];
+        let elementIdList = [];
         if ( this.customDataCaptureView ) {
             for ( var key in this.customDataCaptureView ) {
-                if ( this.customDataCaptureView[key] && this.customDataCaptureView[key].bindValue ) {
-                    gUiElementsFkList.push( this.customDataCaptureView[key].bindValue );
+                if ( this.customDataCaptureView[key] && this.customDataCaptureView[key].elementId ) {
+                    elementIdList.push( this.customDataCaptureView[key].elementId );
                 }
             }
         }
@@ -2969,17 +2969,17 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    return this.getSavedElementsDataByMinStepSn ( data.stepSn, gUiElementsFkList );
+                    return this.getSavedElementsDataByMinStepSn ( data.stepSn, elementIdList );
                 }
             } );
         }
     }
 
-    getSavedElementsDataByMinStepSn ( minStepSn, gUiElementsFkList ) {
+    getSavedElementsDataByMinStepSn ( minStepSn, elementIdList ) {
         if ( minStepSn ) {
             let params = {
-                "gUiElementsFk": gUiElementsFkList,
-                "moduleSn":      minStepSn
+                "elementId": elementIdList,
+                "moduleSn":  minStepSn
             };
             return this.shopFloorExecutionService.getCustomElementsSavedData( params ).then( data => {
                 let message = data.message;
@@ -2999,13 +2999,13 @@ class ShopFloorExecutionController extends ComponentController {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let j = 0; j < this.customDataCaptureView.length; j++ ) {
-                    if ( dataFromDb[i].guiElementsFk == this.customDataCaptureView[j].guiElementsPk ) {
+                    if ( dataFromDb[i].elementId == this.customDataCaptureView[j].elementId ) {
                         if ( this.customDataCaptureView[j].elementType === 'number' ) {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = Number( dataFromDb[i].elementValue );
+                            this.customElementData[ dataFromDb[i].elementId ] = Number( dataFromDb[i].elementValue );
                         } else if ( this.customDataCaptureView[j].elementType === 'date' ) {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = this.frmtDateToDate( dataFromDb[i].elementValue );
+                            this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].elementValue );
                         } else {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = dataFromDb[i].elementValue;
+                            this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].elementValue;
                         }
                     }
                 }
@@ -3054,7 +3054,7 @@ class ShopFloorExecutionController extends ComponentController {
         if ( this.customElementData ) {
             for ( var key in this.customElementData ) {
                 let data = {};
-                data.guiElementsFk = key;
+                data.elementId = key;
                 data.elementValue = this.customElementData[key];
                 customElementDataDTO.push( data );
             }

@@ -1,4 +1,4 @@
-// LINT_TAG EF7241ECA70DFCFC41EA78429B0C6B7DBF2642BA2555062E3269548C7EB6875B
+// LINT_TAG B08A0375F5E00A8174F20B475206E8A109FEC7104C39D82241F636E6C9E8DB16
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2666,6 +2666,11 @@ updateSelectedFavoriteMenu () {
                                         "ifCondation": true,
                                         "name":        lang.OPERATION_CODE,
                                         "url":         "app.operationcode.operationcodequery"
+                                    }, 
+                                    {
+                                        "ifCondation": this.userData.isWebAdmin,
+                                        "name":        lang.DATA_SEGMENT,
+                                        "url":         "app.datasegment.datasegmentquery"
                                     }
                                 ]
                             }

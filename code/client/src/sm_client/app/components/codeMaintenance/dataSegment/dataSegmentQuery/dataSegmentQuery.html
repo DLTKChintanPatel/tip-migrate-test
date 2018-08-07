@@ -1,0 +1,34 @@
+<div id="reporting" class=" white-bk" style="padding:20px">
+    <div class="row">   
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
+                <select ng-model="vm.segmentType" class="form-control" ng-options="option.name for option in vm.segmentTypeList track by option.id" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()"></select>
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.segmentName" maxlength="15">
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="pull-right">
+                <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
+                <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Warning Modal -->
+<div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

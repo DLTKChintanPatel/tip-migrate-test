@@ -1,4 +1,4 @@
-// LINT_TAG F1B21CBE497C161E0927725100DC967D2877FB44444435E81C7FEC867C2A562C
+// LINT_TAG 709658054F54DE24FA30802C40D9F8091B2C189C4150F71E4A3BC4AF09700A12
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -311,7 +311,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 if ( data.element ) {
                     newElement.guiElementsPk = data.element.guiElementsPk;
                     newElement.id = data.element.elementId;
-                    newElement.guiCustomRecordsFk = data.element.guiCustomRecordsFk;
+                    // newElement.guiCustomRecordsFk = data.element.guiCustomRecordsFk;
                 }
                 newElement.ngClickEvent = ( element ) => {
                     this.openCustomElementEditingModal( element );
