@@ -1666,10 +1666,6 @@ public class InspectionService {
                 MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
                 inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
             }
-            if(inspectionCriteriaDTO.getResultMtsn() != null && inspectionCriteriaDTO.getResultMtsn() != 0){
-                MemoRequestDTO resultMemoReq = new MemoRequestDTO("IP","A",inspectionCriteriaDTO.getResultMtsn());
-                inspectionCriteriaDTO.setResult(memoService.getMemoText(resultMemoReq, inspectionCriteriaDTO.getBusinessUnit()).getText());
-            }
             
             inspectionCriteriaDTOList.add( inspectionCriteriaDTO );
         }
