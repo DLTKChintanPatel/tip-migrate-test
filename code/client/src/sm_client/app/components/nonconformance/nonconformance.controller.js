@@ -1,6 +1,7 @@
 // LINT_TAG C86BEF1CD3F1A8DEFBA65E2626B116367F01EB505A79B42FE55F604F0B3ED737
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
@@ -322,7 +323,18 @@ class NonconformanceController extends ComponentController {
     }
 
     canCreate () {
-        return ( this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag );
+        //aef 8/7/2018
+        //added (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType')) ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false)
+        //this is for when we are coming from shop floor:
+        //since the nc tab should always be available, but the create button should be disabled if the current record launchExternalType != "N"
+        //if this is not coming from shop floor, just default allowNcCreation to "true"
+        let allowNcCreation = false;
+        if(this.domain.isShopFloorNc){
+            allowNcCreation = (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType') ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false);
+        }else{
+            allowNcCreation = true;
+        }
+        return ( this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowNcCreation );
     }
 
     saveOrCancelData () {
@@ -624,7 +636,7 @@ class NonconformanceController extends ComponentController {
     }
 
     checkClockOn () {
-        if ( this.domain.sfeClockState.workOrder != this.domain.sfeWorkOrder.workOrder || this.domain.sfeClockState.operationCode != this.domain.sfeOperation.woOperationStepRecord.operationCode ) {
+        if ( this.domain.sfeClockState && ( this.domain.sfeClockState.workOrder != this.domain.sfeWorkOrder.workOrder || this.domain.sfeClockState.operationCode != this.domain.sfeOperation.woOperationStepRecord.operationCode )) {
             this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
             angular.element( "#ncClockMessYesNo" ).modal( "show" );
         } else {

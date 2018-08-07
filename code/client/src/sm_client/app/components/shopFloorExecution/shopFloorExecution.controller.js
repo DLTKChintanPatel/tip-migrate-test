@@ -1511,7 +1511,7 @@ class ShopFloorExecutionController extends ComponentController {
         var self_ = this;
         this.dataService.getGSerialAssignRecords( params ).then( data =>{
             if ( data.data.message ) {
-                this.warningMessage = data.data.message;
+                this.warningMessage = this.getVariMessage( data.data.message );
                 angular.element( "#warningModalParent" ).modal( "show" );
             } else {
                 if ( data.data.serializedWorkOrder == true ) {
@@ -1523,7 +1523,7 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.currentOperationInfo.woOperationStepRecord, this.domain.originalOperationGridData );
                     if ( this.domain.currentOperationInfo.operation && self_.domain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null ) {
-                        this.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace( "%opSteps%", priorOpCompleted );
+                        this.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace( "%1%", priorOpCompleted );
                         angular.element( "#warningMess" ).modal( "show" );
                     } else {
                         this.clockOnOrClockOff( true );

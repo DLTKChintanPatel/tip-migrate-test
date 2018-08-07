@@ -5,50 +5,53 @@
             <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <!-- <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
-            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button> -->
+            <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
+            <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.openCopyWizard()">{{vm.vari[0].COPY_WIZARD}}</button>
+            <!-- <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button> -->
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="vm.domain.deleteDisable" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            <div id="navBar">
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="vm.domain.deleteDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0)" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].OPERATION_CODE}}</label>
-            <input type="text" id="operationCode" ng-model="vm.domain.headerData.operationCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess"><span ng-click="vm.domain.recordCreationInProcess && vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" id="operationCode" ng-model="vm.domain.headerData.operationCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].STEP_ORDER}}</label>
-            <input type="number" ng-model="vm.domain.headerData.stepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess">
+            <input type="number" ng-model="vm.domain.headerData.stepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
-            <input type="number" ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess">
+            <input type="number" ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess"><span ng-click="vm.domain.recordCreationInProcess && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess"><span ng-click="vm.domain.recordCreationInProcess && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T'">
+            <input type="text" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PROCESS_CODE}}</label>
-            <input id="processCode" type="text" ng-model="vm.domain.headerData.processCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess"><span ng-click="vm.domain.recordCreationInProcess && vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="processCode" type="text" ng-model="vm.domain.headerData.processCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].CRITERIA_STATUS}}</label>
@@ -97,7 +100,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal fade" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -110,8 +113,8 @@
     </div>
 </div>
 
-<!-- Warning Modal -->
-<div class="modal fade" id="specCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- Yes/No Modal -->
+<div class="modal2 fade" id="specCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -124,3 +127,237 @@
         </div>
     </div>
 </div>
+
+<!-- Copy Wizard Modal -->
+<div class="modal fade" id="copyWizardModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].COPY_CRITERIA_WIZARD}}</h5>
+            </div>
+            <div class="modal-body" >
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="critQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'critQuery')">
+                        <a id="fndContQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                    </li>
+                    <li id="critQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'critQueryResult')">
+                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].QUERY_RESULT_COPY_FROM}}" class="inner_tab wrap-lablel " ng-click="vm.refreshQueryResultGrid()" aria-controls="">
+                            {{vm.vari[0].QUERY_RESULT_COPY_FROM}}
+                        </a>
+                    </li>
+                    <li id="newHeaderTab" role="presentation" class="tablinks" onclick="openTab(event, 'newHeader')">
+                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}" class="inner_tab wrap-lablel " aria-controls="">
+                            {{vm.vari[0].NEW_HEADER_ENTRY_COPY_TO}}
+                        </a>
+                    </li>
+                    <li id="copyCriteriaResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyCriteriaResult')">
+                        <a id="fndContResult" ng-attr-title="{{vm.vari[0].COPY_CRITERIA_RESULTS}}" class="inner_tab wrap-lablel " ng-click="vm.refreshCopyCritResultGrids()" aria-controls="">
+                            {{vm.vari[0].COPY_CRITERIA_RESULTS}}
+                        </a>
+                    </li>
+                </ul>
+                <div id="critQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearWizQuery()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-primary" ng-disabled="true" ng-attr-title="{{vm.vari[0].BACK}}">{{vm.vari[0].BACK_ARROW }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.queryCriteria()" ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].OPERATION_CODE }}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.operationCode" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrder" />
+                        </div>
+                        <div class="col-sm-2">
+                            <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="number" class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrderSub" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PART_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PART_REVISION}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.processCode" />
+                        </div>
+                    </div>
+                </div>
+                <div id="critQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                                <button type="button" class="btn btn-default" ng-disabled="true" ng-attr-title="{{vm.vari[0].CLEAR}}" >{{vm.vari[0].CLEAR }}</button>
+                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackTab('critQueryResultTab')" onclick="openTab(event, 'critQuery')">{{vm.vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.openNewHeader()" ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
+                            </div>
+                    </div>
+                    <div class="row">   
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <tipgrid 
+                                gridcontainer= "vm.specCritWizListGridContainer" 
+                                gridconfig= "vm.specCritWizListGridConfig" 
+                                results= "vm.specCritWizList" 
+                                gridcanedit= "false"
+                                stategenericname= "vm.specCritWizListGenericName"
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.specCritWizListGridContainer]" 
+                                lang= "vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm"
+                                >
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+                <div id="newHeader" class="tabcontent white-bk">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearNewHeader()" >{{vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-primary" onclick="openTab(event, 'critQueryResult')" ng-click="vm.navBackTab('newHeaderTab')" ng-attr-title="{{vm.vari[0].BACK}}">{{vm.vari[0].BACK_ARROW }}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.openCopyCritResult()" ng-attr-title="{{vm.vari[0].NEXT}}">{{vm.vari[0].NEXT_ARROW }}</button>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].OPERATION_CODE }}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.operationCode" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrder" />
+                        </div>
+                        <div class="col-sm-2">
+                            <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                        </div>
+                        <div class="col-sm-3">
+                            <input type="number" class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrderSub" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PART_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PART_REVISION}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'" ng-model="vm.newHeaderObj.partRevision" />
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label >{{vm.vari[0].PROCESS_CODE}}</label>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.processCode" />
+                        </div>
+                    </div>
+                </div>
+                <div id="copyCriteriaResult" class="tabcontent white-bk">
+                        <div class="row margin-btn-rows">
+                            <div class="pull-right">
+                                <button type="button" class="btn btn-default" ng-click="vm.copyCritCancelClick()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                                <!-- <button type="button" class="btn btn-default" ng-disabled="true" ng-attr-title="{{vm.vari[0].CLEAR}}" >{{vm.vari[0].CLEAR }}</button> -->
+                                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackTab('copyCriteriaResultTab')" onclick="openTab(event, 'newHeader')">{{vm.vari[0].BACK_ARROW }}</button>
+                                <button type="button" class="btn btn-primary" ng-disabled="vm.isCritCreated" ng-click="vm.createCritFromWizard()" ng-attr-title="{{vm.vari[0].DONE}}">{{vm.vari[0].DONE }}</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.againFunction()" ng-attr-title="{{vm.vari[0].AGAIN}}">{{vm.vari[0].AGAIN }}</button>
+                            </div>
+                        </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <label>{{ vm.vari[0].NEWLY_CREATED_CRITERIA }}</label>
+                            <!-- <tipgrid gridcontainer="vm.contractListGridContainer" gridconfig="vm.contractListGridConfig" results="vm.contractListGridData"></tipgrid> -->
+                            <tipgrid 
+                                gridcontainer= "vm.newSpecCritGridContainer" 
+                                gridconfig= "vm.newSpecCritGridConfig" 
+                                results= "vm.newSpecCritList" 
+                                gridcanedit= "false"
+                                stategenericname= "vm.newSpecCritGenericName"
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.newSpecCritGridContainer]" 
+                                lang= "vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm"
+                                >
+                            </tipgrid>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <label>{{ vm.vari[0].PREVIOUSLY_ENTERED_CRITERIA }}</label>
+                            <!-- <tipgrid gridcontainer="vm.contractListGridContainer" gridconfig="vm.contractListGridConfig" results="vm.contractListGridData"></tipgrid> -->
+                            <tipgrid 
+                                gridcontainer= "vm.prevSpecCritGridContainer" 
+                                gridconfig= "vm.prevSpecCritGridConfig" 
+                                results= "vm.prevSpecCritList" 
+                                gridcanedit= "false"
+                                stategenericname= "vm.prevSpecCritGenericName"
+                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.prevSpecCritGridContainer]" 
+                                lang= "vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate= "vm.saveGridConfigOkClick"
+                                deletestate= "vm.onGridConfigDeleteClick"
+                                pagescope= "vm"
+                                >
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.clickOkUpdateOperationCodeModal()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div> -->
+        </div>
+    </div>
+</div>
+
+
+

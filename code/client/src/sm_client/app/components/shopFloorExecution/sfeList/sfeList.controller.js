@@ -184,6 +184,9 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.filterRow = {
             "visible": 'true'
         };
+        gridConfig.filterPanel = {
+            "visible": 'true'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -232,7 +235,21 @@ class SfeListController extends ShopFloorExecutionController {
                         } );
                 }
             } else {
-                e.component.selectRowsByIndexes( lastSelectedRow );
+                if (lastSelectedRow) {
+                    e.component.selectRowsByIndexes(lastSelectedRow);
+                } else {
+
+                    let columnCount = dataGrid.columnCount();
+                    let hiddenColumns = [];
+                    let i;
+                    dataGrid.beginUpdate();
+                    for (i = 0; i < columnCount; i++) {
+                        dataGrid.columnOption(i, 'selectedFilterOperation', undefined);
+                        dataGrid.columnOption(i, 'sortOrder', undefined);
+                        dataGrid.columnOption(i, 'filterValue', undefined);
+                    }
+                    dataGrid.endUpdate();
+                }
             }
             // if there is only 1 work order, and that work order does not have any operations
             // if ( self.domain.current.gridData.length == 1 && !( self.domain.selectedWorkOrderData && self.domain.selectedWorkOrderData.routeReleased == "T" ) ) {

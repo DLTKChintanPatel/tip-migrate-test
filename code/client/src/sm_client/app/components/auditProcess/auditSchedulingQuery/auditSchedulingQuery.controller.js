@@ -1,3 +1,4 @@
+// LINT_TAG E1B4DE0F9B4C2E3ADDA4D0111C591F924C8EB2D99D51CBD2EAFC91F366523719
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -204,7 +205,7 @@ class AuditSchedulingQueryController extends AuditProcessController {
             },
             {
                 id: "assignedTo",
-                elementType: "searchableinput",
+                elementType: "mixedcasesearchableinput",
                 displayLabelID: "ASSIGNED_TO",
                 isVisible: true,
                 isReadOnly: false,
@@ -217,7 +218,7 @@ class AuditSchedulingQueryController extends AuditProcessController {
             },
             {
                 id: "approvedBy",
-                elementType: "searchableinput",
+                elementType: "mixedcasesearchableinput",
                 displayLabelID: "APPROVED_BY",
                 isVisible: true,
                 isReadOnly: false,
@@ -240,7 +241,7 @@ class AuditSchedulingQueryController extends AuditProcessController {
             },
             {
                 id: "toBeAudited",
-                elementType: "searchableinput",
+                elementType: "mixedcasesearchableinput",
                 displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
                 isReadOnly: false,

@@ -49,6 +49,7 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
             allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         }
         this.commodityToCommonQueryService.getCommodityList(params).then(data =>{
+            $log.info( "performQuery", data );
             if(data.message){
                 this.warningMessage = data.message;
                 angular.element("#commodityToCommonQueryWarningModal").modal("show");
