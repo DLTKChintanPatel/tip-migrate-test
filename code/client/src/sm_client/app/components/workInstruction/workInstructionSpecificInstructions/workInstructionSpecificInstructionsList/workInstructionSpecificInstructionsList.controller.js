@@ -1,0 +1,133 @@
+// LINT_TAG 88178B59C98FFC6CB40B5A3870417D87F607658B5B2A1507DEADD2D273781590
+'use strict';
+import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
+import GridController from '../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring } from '../../../grid/grid.controller';
+import $log from 'hlog';
+
+class WorkInstructionSpecificInstructionsListController extends WorkInstructionSpecificInstructionsController {
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state,$stateParams, $q, $scope, $timeout );
+        this.domain = workinstructiondomain;
+        this.Scope = $scope.vm;
+
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
+
+        this.specificListGridData = [];
+        this.specificListGridContainer = 'specificListGridContainer';
+        this.specificListGridConfig = this.specificListGridConfig(this);
+        if(this.domain.workInstructions.specificInstructionList){
+            this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+        }
+
+        var self = this;
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+           self.specificListGridData = [];
+        });
+
+    }
+
+    
+    specificListGridConfig (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getSpecificListGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            "mode": 'row'
+        };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e ); 
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }else{
+                e.component.selectRowsByIndexes( self.domain.workInstructions.specificInstructionsIndex );
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            if(self.recordEdited != true && self.specificListGridData.length > 0){
+                self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
+                self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex]; 
+                self.domain.workInstructions.specificInstructionsHeader = angular.copy(self.domain.workInstructions.specificInstructions);
+                self.getInstructionText();  
+                
+            }
+              
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            self.navToSpecificInstructions();
+        };
+        return gridConfig;
+    }
+
+
+    getSpecificListGridColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'operationCode',
+               caption: lang.OPERATION_CODE
+           }, 
+           {            
+                alignment: 'center',
+                dataField: 'partNumber',
+                caption: lang.PART_NUMBER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'partRevision',
+                caption: lang.PART_REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'workOrder',
+                caption: lang.WORK_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'specInstOrder',
+                caption: lang.DISPLAY_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'specInstRev',
+                caption: lang.REVISION
+            },
+            {            
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
+            {            
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {            
+                alignment: 'center',
+                dataField: 'stepOrder',
+                caption: lang.STEP_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'stepOrderSub',
+                caption: lang.SUB_STEP_ORDER
+            },
+            {            
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+        ]
+        return columns;
+    }
+
+
+}
+
+export default WorkInstructionSpecificInstructionsListController;
