@@ -1,4 +1,4 @@
-// LINT_TAG EF7241ECA70DFCFC41EA78429B0C6B7DBF2642BA2555062E3269548C7EB6875B
+// LINT_TAG 1A4C25398987B2A36E0DD090DF6F1423760C64962367D1FFCEAA8E789A5DEB94
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1905,7 +1905,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
                                         "name": lang.WORK_INSTRUCTION,
-                                        "url": "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery"
+                                        "url": "app.workinstruction.workinstructionquery"
                                     }
                                 ]
                             }
@@ -1931,9 +1931,9 @@ class AppController extends ComponentController {
                                 "name": "General",
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
+                                        "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name": "Commodity to Common Relation",
-                                        "url": "app.auditadministration.amcommodityquery"
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommCrit827'),
@@ -1984,11 +1984,11 @@ class AppController extends ComponentController {
                                         "name": "Routing",
                                         "url": "#"
                                     },
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
-                                        "name": "Work Order",
-                                        "url": "#"
-                                    }
+                                    // {
+                                    //     "isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
+                                    //     "name": "Work Order",
+                                    //     "url": "#"
+                                    // }
 
                                 ]
                             }
