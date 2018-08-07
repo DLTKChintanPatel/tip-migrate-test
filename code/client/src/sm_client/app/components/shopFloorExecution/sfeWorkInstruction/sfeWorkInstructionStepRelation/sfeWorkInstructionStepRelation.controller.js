@@ -65,7 +65,7 @@ class sfeWorkInstructionStepRelationController extends sfeWorkInstruction {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
+            this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
         };
         return gridConfig;
     }
@@ -233,14 +233,14 @@ class sfeWorkInstructionStepRelationController extends sfeWorkInstruction {
     prevRecord() {
         if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1 && this.domain.workInstructions.selectedOperationStepIndex > 0) {
             this.domain.workInstructions.selectedOperationStepIndex--;
-            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]) 
+            this.getSpecificInstructionList(this.domain.workInstructions.selectedWo, this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]) 
         }
     }
 
     nextRecord() {
         if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1 && this.domain.workInstructions.selectedOperationStepIndex < this.domain.workInstructions.opListGridData.length - 1) {
             this.domain.workInstructions.selectedOperationStepIndex++;
-            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
+            this.getSpecificInstructionList(this.domain.workInstructions.selectedWo, this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
 
     }
@@ -248,7 +248,7 @@ class sfeWorkInstructionStepRelationController extends sfeWorkInstruction {
     firstRecord() {
         if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1) {
             this.domain.workInstructions.selectedOperationStepIndex = 0;
-            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
+            this.getSpecificInstructionList(this.domain.workInstructions.selectedWo, this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
 
     }
@@ -256,7 +256,7 @@ class sfeWorkInstructionStepRelationController extends sfeWorkInstruction {
     lastRecord() {
         if (this.domain.workInstructions.opListGridData && this.domain.workInstructions.opListGridData.length > 1) {
             this.domain.workInstructions.selectedOperationStepIndex = this.domain.workInstructions.opListGridData.length - 1;
-            this.getSpecificInstructionList(this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
+            this.getSpecificInstructionList(this.domain.workInstructions.selectedWo, this.domain.workInstructions.opListGridData[this.domain.workInstructions.selectedOperationStepIndex]);
         }
     }
 

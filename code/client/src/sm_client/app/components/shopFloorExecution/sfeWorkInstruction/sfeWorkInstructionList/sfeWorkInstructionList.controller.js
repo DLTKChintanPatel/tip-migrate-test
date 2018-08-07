@@ -106,8 +106,8 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
                 if ( keys.length == 0 ) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.workInstructions.selectedWoIndex = 0;
-                    if(this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length > 0){
-                        self.domain.workInstructions.selectedWo = this.domain.workInstructions.routingList[0];
+                    if(this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0){
+                        self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[0];
                     } else {
                         self.domain.workInstructions.selectedWo = null;
                     }
@@ -131,6 +131,8 @@ class sfeWorkInstructionListController extends sfeWorkInstruction {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             self.getWoStepRelation(self.domain.workInstructions.selectedWo);
+            this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
+			this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
         };
         return gridConfig;
     }
