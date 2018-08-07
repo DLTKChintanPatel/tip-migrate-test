@@ -1093,7 +1093,6 @@ class AppController extends ComponentController {
         };
 
         gridConfig.onCellPrepared = (e) => {
-            //&& e.cellElement.hasClass("dx-treelist-cell-expandable")
             if (e.data && e.column.dataField == 'markedFavorite' && e.data.checkBoxVisible == false){
                 var instance = e.cellElement.find(".dx-checkbox").dxCheckBox("instance");
                 instance.option("visible", false);
