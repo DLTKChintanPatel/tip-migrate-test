@@ -247,7 +247,9 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 operationCode: selectedOperationStep.operationCode,
                 stepOrderSub: selectedOperationStep.stepOrderSub,
                 stepOrder: selectedOperationStep.stepOrder,
-                businessUnit: selectedOperationStep.businessUnit
+                businessUnit: selectedOperationStep.businessUnit,
+                partNumber: this.shopfloorexecutiondomain.workInstructions.selectedWo.partNumber,
+                partRevision: this.shopfloorexecutiondomain.workInstructions.selectedWo.partRevision
             }
             this.updateHeaderInfo(params);
             this.dataService.getSpecificCriteriaList(params).then(data =>{

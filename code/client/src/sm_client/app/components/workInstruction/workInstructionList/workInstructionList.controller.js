@@ -40,7 +40,7 @@ class WorkInstructionListController extends WorkInstructionController {
 
     routeListGridConfig (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getRouteListGridColumns( this.vari[0] );
+        gridConfig.columns = self.getRouteListGridColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -48,31 +48,47 @@ class WorkInstructionListController extends WorkInstructionController {
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
-            if(this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length > 0){
+            if(self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0){
                 var keys = e.component.getSelectedRowKeys();
                 if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.workInstructions.selectedRoutingIndex = 0;
-                    self.domain.workInstructions.selectedRouting = this.domain.workInstructions.routingList[0];
                 }else{
                     e.component.selectRowsByIndexes(self.domain.workInstructions.selectedRoutingIndex);
                 }
+                self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex];
+                self.setHeader();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e ); 
-            var currentIndex = this.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
+            var currentIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
             if(currentIndex != self.domain.workInstructions.selectedRoutingIndex && self.routeListGridData.length > 0){
-                self.domain.workInstructions.selectedRoutingIndex = this.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
-                self.domain.workInstructions.selectedRouting = this.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex]; 
+                self.domain.workInstructions.selectedRoutingIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
+                self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex]; 
 
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
+
+                if(this.domain.workInstructions.selectedRouting){
+                    if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
+                        this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                        angular.element('#generalWorkInstructionListWarningModal').modal('show'); 
+                    }
+                    // else{
+                    //     this.clickOk();
+                    // }
+                }
+                // else{
+                //     this.clickOk();
+                // }
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            self.domain.workInstructions.selectedRouting = e.data;
+            self.setHeader();
             self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
         };
         return gridConfig;
@@ -90,17 +106,13 @@ class WorkInstructionListController extends WorkInstructionController {
             $log.info( 'onContentReady', e ); 
             if(this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0){
                 var keys = e.component.getSelectedRowKeys();
-                if ( keys.length == 0 ) {
-                    e.component.selectRowsByIndexes( 0 );
+                if ( keys.length == 0 && !self.domain.workInstructions.selectedWoIndex ) {
                     self.domain.workInstructions.selectedWoIndex = 0;
-                    if(this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length > 0){
-                        self.domain.workInstructions.selectedWo = this.domain.workInstructions.routingList[0];
-                    } else {
-                        self.domain.workInstructions.selectedWo = null;
-                    }
-                }else{
-                    e.component.selectRowsByIndexes(self.domain.workInstructions.selectedWoIndex);
                 }
+                e.component.selectRowsByIndexes(self.domain.workInstructions.selectedWoIndex);
+                
+                self.domain.workInstructions.selectedWo = this.domain.workInstructions.workOrderList[self.domain.workInstructions.selectedWoIndex];
+                self.setHeader();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -117,10 +129,18 @@ class WorkInstructionListController extends WorkInstructionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            self.domain.workInstructions.selectedWo = e.data;
+            self.setHeader();
             self.getWoStepRelation(self.domain.workInstructions.selectedWo);
+            this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
+			this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
         };
         return gridConfig;
     }
+
+    // clickOk(){
+    //     this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting);
+    // }
 
     getRouteListGridColumns(lang){
         let columns = [

@@ -23,15 +23,7 @@ class WorkInstructionController extends ComponentController {
             this.domain.workInstructions = {};
             this.domain.workInstructions.header = {};
         } else {
-            if ( this.domain.workInstructions.selectedWo ) {
-                this.domain.workInstructions.header.workOrder = this.domain.workInstructions.selectedWo.workOrder;
-            } else if ( this.domain.workInstructions.selectedRouting ) {
-                this.domain.workInstructions.header.routeCode = this.domain.workInstructions.selectedRouting.routeCode;
-                this.domain.workInstructions.header.partNumber = this.domain.workInstructions.selectedRouting.partNumber;
-                this.domain.workInstructions.header.routingNumber = this.domain.workInstructions.selectedRouting.routeNumber;
-            } else{
-                this.domain.workInstructions.header = {};
-            }
+            this.setHeader();
         }
 
         this.activate();
@@ -46,6 +38,27 @@ class WorkInstructionController extends ComponentController {
         this.workOrderMRUValues = this.dataService.getMRUList( 'workOrderMRU' );
         this.routeCodeMRUValues = this.dataService.getMRUList( 'routeCodeMRU' );
         this.partNumberMRUValues = this.dataService.getMRUList( 'partNumberMRU' );
+    }
+
+    setHeader () {
+        this.domain.workInstructions.header = {};
+        switch( this.domain.workInstructions.queryType ) {
+            case "routing":
+                if ( this.domain.workInstructions.selectedRouting ) {
+                    this.domain.workInstructions.header.routeCode = this.domain.workInstructions.selectedRouting.routeCode;
+                    this.domain.workInstructions.header.partNumber = this.domain.workInstructions.selectedRouting.partNumber;
+                    this.domain.workInstructions.header.routingNumber = this.domain.workInstructions.selectedRouting.routeNumber;
+                }
+                break;
+            case "workOrder":
+                if ( this.domain.workInstructions.selectedWo ) {
+                    this.domain.workInstructions.header.workOrder = this.domain.workInstructions.selectedWo.workOrder;
+                }
+                break;
+            default:
+                $log.info( "We somehow have not picked a queryType.")
+                break;
+        }
     }
 
     navigateToListTab () {
@@ -74,7 +87,7 @@ class WorkInstructionController extends ComponentController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.operationSteps;
-                    this.navigateToOpStepTab();
+                    // this.navigateToOpStepTab();
                 }
             } );
     }
@@ -93,19 +106,20 @@ class WorkInstructionController extends ComponentController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.workInstructions.opListGridData = data.data.woOpStepList;
+                    this.navigateToOpStepTab();
                 }
             } );
     }
 
-    getSpecificInstructionList ( req ) {
+    getSpecificInstructionList ( selectedWo, selectedOpStep ) {
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "operationCode": req.operationCode,
-            "partNumber":    req.partNumber,
-            "partRevision":  req.partRevision,
-            "workOrder":     req.workOrder,
-            "stepOrder":     req.stepOrder,
-            "stepOrderSub":  req.stepOrderSub,
+            "operationCode": selectedOpStep.operationCode,
+            "partNumber":    selectedWo.partNumber,
+            "partRevision":  selectedWo.partRevision,
+            "workOrder":     selectedWo.workOrder,
+            "stepOrder":     selectedOpStep.stepOrder,
+            "stepOrderSub":  selectedOpStep.stepOrderSub,
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {
