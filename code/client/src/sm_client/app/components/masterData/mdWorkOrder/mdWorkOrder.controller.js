@@ -135,8 +135,8 @@ class MDWorkOrderController extends MasterDataController {
     }
 
     createWorkOrder() {
-        this.domain.selectedListRow = null;
-        this.domain.currentGridResults = [];
+        this.domain.selectedListRow = {};
+        //this.domain.currentGridResults = [];
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
         this.navigateToWorkOrderTab();
@@ -184,10 +184,9 @@ class MDWorkOrderController extends MasterDataController {
              .then(data => {
                  $log.info('getWorkOrder: ', data);
                  if (data.data.message) {
-                     this.warningMessage = data.data.message;
+                     this.warningMessage = this.getVariMessage(data.data.message);
                      angular.element('#workOrderDetailsWarningModal').modal('show');
-                 }
-                 else{
+                 } else {
                      this.domain.selectedListRow = data.data.workOrder;
                      this.scope.$broadcast('WORK_ORDER_CHANGED');
                  }

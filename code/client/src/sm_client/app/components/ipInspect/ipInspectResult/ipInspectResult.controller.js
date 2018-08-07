@@ -2090,11 +2090,11 @@ class IpInspectResultController extends IpInspectController {
         let dataGrid = getGridInstance( this.ipInspectResultGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         this.initCreateConfig( selectedRows );
-        this.assignViewDataSources( this.tccTopView, this.tccMiddleView, this.tccBottomView );
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
         angular.element( '#sfeSnCreateConfigModal' ).modal( 'show' );
     }
 
-    assignViewDataSources ( tccTopView, tccMiddleView, tccBottomView ) {
+    assignViewDataSourcesTc ( tccTopView, tccMiddleView, tccBottomView ) {
         this.assignUILayoutDataSources( tccTopView );
         this.assignUILayoutDataSources( tccMiddleView );
         this.assignUILayoutDataSources( tccBottomView );
