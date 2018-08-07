@@ -1,3 +1,4 @@
+// LINT_TAG C22FE9BA4FB2A81989E0DC12B3B516B67F3B0CC4E55BEB8A9CCAD994950DFE4B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -263,9 +264,9 @@ class WOOpStepRelController extends MasterDataController {
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
-                        for (var i = 0; i < this.opStepListGridData.length; i++) {
-                            if (this.selectedStep.stepOrder == this.opStepListGridData[i].stepOrder) {
-                                this.selectedStepIndex = i;
+                        for (var j = 0; j < this.opStepListGridData.length; j++) {
+                            if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
+                                this.selectedStepIndex = j;
                             }
                         }
 
@@ -400,6 +401,7 @@ class WOOpStepRelController extends MasterDataController {
                             e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
                             e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
                             e.row.data.businessUnit = self.operationCodes[i].businessUnit;
+                            e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
                         }
                     }
 
@@ -455,18 +457,17 @@ class WOOpStepRelController extends MasterDataController {
             businessUnit: this.userData.businessUnit,
         }
 
-        this.dataService.getRoutingOpCodes(params)
-            .then(data => {
-                $log.info('routingList: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalRoutingOpWarningModal').modal('show');
-                }
-                else {
-                    this.operationCodes = data.data.operationList;
-                    this.gridListConfig = this.getListGridConfigs();
-                }
-            });
+        this.dataService.getRoutingOpCodes(params).then(data => {
+            $log.info('routingList: ', data);
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            }
+            else {
+                this.operationCodes = data.data.operationList;
+                this.gridListConfig = this.getListGridConfigs();
+            }
+        });
     }
 
 
@@ -478,14 +479,14 @@ class WOOpStepRelController extends MasterDataController {
             }
 
             this.woOpStepRelService.getOperationNotes(request)
-                .then(data => {
-                    $log.info('Received: ', data);
-                    if (data.message && data.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data.message });
+                .then(data1 => {
+                    $log.info('Received: ', data1);
+                    if (data1.message && data1.messageType == 'ERROR') {
+                        self.$state.go('error', { data: data1.message });
                     }
                     else {
-                        this.operationNotes = data;
-                        this.stepOrderAttachSettings.attachmentGrp = data.attachmentGrp;
+                        this.operationNotes = data1;
+                        this.stepOrderAttachSettings.attachmentGrp = data1.attachmentGrp;
                     }
                 });
         }

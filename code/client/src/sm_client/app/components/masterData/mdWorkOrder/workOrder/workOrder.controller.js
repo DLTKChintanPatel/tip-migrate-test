@@ -1,3 +1,4 @@
+// LINT_TAG 75DE4BF6FB8E5A7135B24425C15BD049FAD887CC33C816B6A3434683B91DAC3F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -22,6 +23,7 @@ class WorkOrderController extends MasterDataController {
         this.domain = mdworkorderdomain;
         this.workOrderService = workOrderService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.workOrderData = {};
 
         let self = this;
         $scope.$on('tip:logout', () => {
@@ -59,13 +61,17 @@ class WorkOrderController extends MasterDataController {
     }
 
     activate() {
-        this.workOrderData = this.domain.selectedListRow
+        if(this.domain.selectedListRow) {
+            this.workOrderData = this.domain.selectedListRow        
+        }
         this.loadDefaultData();
         this.checkViewOnlyState();
         this.duplicateWO = false;
         this.isOrderQtyBlank = false;
         this.skipSpecificRouting = false;
-
+        if(this.domain.newRecord) {
+            this.populateFields();
+        }
     }
 
     loadDefaultData() {
@@ -99,13 +105,22 @@ class WorkOrderController extends MasterDataController {
 
     }
 
+    populateFields () {
+        if(!this.workOrderData.workOrderStatus) {
+            this.workOrderData.workOrderStatus = 'REL Released';
+        }
+        if(!this.workOrderData.workOrderType) {
+            this.workOrderData.workOrderType = 'P';
+        }
+    }
+
     saveRecord() {
         if (this.domain.selectedListRow.orderQty == null) {
             this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
         }else if(!this.skipPartValidation){
-            this.warningMessage = YES_NO_PART_NUMBER;
+            this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
             angular.element('#partNumYesNoModel').modal('show');
         }else {
             let params = {
@@ -114,7 +129,7 @@ class WorkOrderController extends MasterDataController {
                 skipSpecificRouting: this.skipSpecificRouting,
                 workOrderRecord: this.workOrderData,
             }
-            this.dataService.saveUpdateRouting(params)
+            this.dataService.saveOrUpdateWorkOrderData(params)
                 .then(data => {
                     $log.info('woList: ', data);
                     if (data.data.message) {
@@ -269,15 +284,28 @@ class WorkOrderController extends MasterDataController {
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
+    selectWorkOrderFind (data){
+        this.workOrderData.workOrder = data[0].workOrder;
+    }
 
     insertPartNumber() {
         angular.element('#partNumberQuery').modal('show');
         openPartNumberFindForm(this, true);
     }
 
+    partNumberFindFormGridClickOK(data) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.workOrderData.partNumber = data[0].partNumber;
+        this.workOrderData.partRevision = data[0].partRevision
+    }
+
     openProjectFindForm() {
         angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
+        openProjectFindForm(this, null);
+    }
+
+    projectFindFormGridClickOK(data){
+        this.workOrderData.project = data[0].project;
     }
 
     openContractFindForm() {
@@ -285,9 +313,17 @@ class WorkOrderController extends MasterDataController {
         openContractFindForm(this);
     }
 
+    contractFindFormGridClickOK (data) {
+        this.workOrderData.contract = data[0].contract;
+    }
+    
     queryProductGroup() {
         angular.element('#productGroupQuery').modal('show');
         openProductGroupFindForm(this);
+    }
+
+    productGroupFindFormGridClickOK(data) {
+        this.workOrderData.productGroup = data[0].productGroup;
     }
 
     openProductSubGroupFindForm() {
@@ -295,9 +331,17 @@ class WorkOrderController extends MasterDataController {
         openProductSubGroupFindForm(this);
     }
 
+    productSubGroupFindFormGridClickOK(data) {
+        this.workOrderData.productSubGroup = data[0].productSubGroup;
+    }
+    
     openCustomerFindForm() {
         angular.element('#customerQuery').modal('show');
         openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(data) {
+        this.workOrderData.customerId = data[0].customer;
     }
 
     openRouteCode() {

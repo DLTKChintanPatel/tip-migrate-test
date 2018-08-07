@@ -1,0 +1,36 @@
+<div class="white-bk">
+    <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row">
+        <div class='col-xs-12'>
+            <tipgrid 
+                gridcontainer="vm.routeListGridContainer" 
+                gridconfig="vm.routeListGridConfig" 
+                results="vm.routeListGridData"
+                lang= "vm.vari[0]"
+                pagescope= "vm">
+            </tipgrid>     
+        </div>
+    </div>
+    <div ng-hide="vm.domain.workInstructions.queryType != 'workOrder'" class="row">
+        <tipgrid 
+            gridcontainer="vm.woListGridContainer" 
+            gridconfig="vm.woListGridConfig" 
+            results="vm.woListGridData" 
+            lang="vm.vari[0]" 
+            pagescope="vm">
+        </tipgrid>
+    </div>
+</div>
+
+<!-- General warning model -->
+<div class="modal fade" id="generalWorkInstructionListWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

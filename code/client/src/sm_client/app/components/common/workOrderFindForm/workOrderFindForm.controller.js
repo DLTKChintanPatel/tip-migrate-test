@@ -12,25 +12,21 @@ class WorkOrderFindFormController extends ComponentController {
         super( 'WorkOrderFindFormController', dataService, $state, $q, $scope );
         this.name = 'workOrderFindForm';
         this.dataService = dataService;
-        this.$scope = $scope;
-        this.$compile = $compile;
+        
         this.workOrderListGridContainer = 'workOrderListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        woff = this;
         this.routeTypes = [];
-        this.setupDone = false;
+        this.setupDone = true;
         this.forcedPartNumber = "";
-    
+        this.init();
+        this.$scope = $scope;
+        this.$compile = $compile;
+        woff = this;
     }
-
-    setup ( forcedPartNumber, traceMethod ) {
-        $log.info( "workOrderFindForm setup" );
-        $log.info( "vari: " + this.vari );
-        $log.info( "lang: " + this.lang );
-
-        if ( !this.setupDone ) {
-            this.workOrderListGridConfig = this.getWorkOrderListGridConfig();
+    init() {
+        this.lang = this.vari[0];
+        this.workOrderListGridConfig = this.getWorkOrderListGridConfig();
             this.workOrderListGridData = [];
             this.findForm = {};
             this.isOKDisabled = true;
@@ -57,9 +53,13 @@ class WorkOrderFindFormController extends ComponentController {
                 "name": this.lang.OTHER
             };
             this.routeTypes.push( item );
+    }
 
-            this.setupDone = true;
-        }
+    setup ( forcedPartNumber, traceMethod ) {
+        $log.info( "workOrderFindForm setup" );
+        $log.info( "vari: " + this.vari );
+        $log.info( "lang: " + this.lang );
+
         this.forcedPartNumber = forcedPartNumber ? forcedPartNumber : "";
         this.traceMethod = traceMethod ? traceMethod : "";
         this.clearFields();

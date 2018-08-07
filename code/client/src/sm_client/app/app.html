@@ -619,7 +619,7 @@
                                  ui-sref="{{fm.url}}" data-dismiss="modal" -->
                             <ul>
                                 <li ng-repeat="fm in vm.selectedFavoriteMenu">
-                                    <a ui-sref="{{fm.url}}" data-dismiss="modal" class="nav-link nav-toggle"> {{fm.menuHeading}} </a>
+                                    <a data-dismiss="modal" class="nav-link nav-toggle" ng-click="vm.isAccessForMenuItem(fm.isAMIAccess,fm.url)" href="#"> {{fm.menuHeading}} </a>
                                 </li>
                             </ul>
                         </div>
@@ -642,16 +642,32 @@
                     <div class="col-md-12" style="min-height: 400px;">
                         <label>Module Filter</label>
 
-                        <select ng-model="selectedMenu" ng-options="x.value for x in vm.menu"></select>
+                        <!-- <select ng-model="selectedMenu" ng-options="x.value for x in vm.menu"></select> -->
+
+                        <select ng-model="vm.selectedModule" ng-options="x for x in vm.module" ng-change="vm.getFavoriteTreeView(vm.selectedModule);"></select>
+
                         <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions" results="vm.dmTreeGridList"
                             treelistcanedit="vm.userCanEditFavorites"></tiptreelist>
-
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" ng-click="vm.updateSelectedFavoriteMenu()"> Save</button>
                 <button type="button" class="btn btn-sm btn-default" data-dismiss="modal" ng-click="vm.cancelSelectedFavoriteMenu()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Permission warning model -->
+<div class="modal2" id="warningMessageAMIAccess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>

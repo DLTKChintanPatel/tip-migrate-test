@@ -16,7 +16,8 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncListService = ncListService;
         this.siRecordData = $stateParams.data.nonconformanceListDto;
         this.userData = this.dataService.getUser().getUserData();
-        this.defectList = $stateParams.data.nonconformanceListDto.defects;
+        this.serialNums = $stateParams.data.nonconformanceListDto.defects[0].serials;
+        this.createDefectList(this.siRecordData.defects[0]);
         this.sourceNcGridContainer = 'sourceNcGridContainer';
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         //If we are looping back from NC Create, exculde NCs already used. 
@@ -69,6 +70,40 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.serialMaster = [];
     }
 
+    createDefectList(defectData) {
+        this.defectList = [];
+        let param = {
+            critCode: defectData.critCode,
+            critSN: defectData.critSN,
+            critType: defectData.critType,
+            defectCode: defectData.defectCode,
+            failQty: defectData.defectQty,
+            instructions: defectData.snSpecialInstructionText,
+            defectLocation: defectData.defectLocation,
+            remarks: defectData.resultRemarks,
+            measurementText: defectData.measurementText,
+            loginId: defectData.loginId,
+            modLinkFrom: defectData.modLinkFrom,
+            modLinkSn: defectData.modLinkSn,
+            serials: defectData.serials,
+            componentPart: defectData.partNumber,
+            componentSerial: defectData.serialNumber,
+            refDesignator: defectData.refDesignator,
+            supplier: defectData.supplier,
+            siteCode: defectData.siteCode,
+            serial: null
+        }
+        if (this.serialNums.length > 0) {
+            for (var i = 0; i < this.serialNums.length; i++) {
+                param.serial = this.serialNums[i];
+                this.defectList.push(param);
+            }
+        } else {
+            param.serial = null;
+            this.defectList.push(param);
+        }
+    }
+
     getGridConfiguration() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.sfeTestInspectNcCreateService.getListGridColumns(this.vari[0]);
@@ -91,6 +126,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         }
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            e.component.selectAll();
         }
         gridConfig['onRowRemoving'] = (e) => {
             $log.info('onRowRemoving', e);
@@ -149,9 +185,9 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             mode: 'row'
         }
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.ncTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -212,7 +248,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecord.workOrder = this.entryStateParams.nonconformanceListDto.workOrder;
         this.ncRecord.ncLn = this.entryStateParams.nonconformanceListDto.lineNumber;
         this.ncRecord.ncSupplier = this.defectList[0].supplier, // Here we use this.defectList[0] because we have supplier and site code only in single defects
-        this.ncRecord.supplier = this.defectList[0].supplier;
+            this.ncRecord.supplier = this.defectList[0].supplier;
         this.ncRecord.ncReleaseNum = this.entryStateParams.nonconformanceListDto.releaseNumber;
         this.ncRecord.businessUnit = this.userData.businessUnit;
         this.ncRecord.ncType = this.domain.getNcType().typeCode;
