@@ -237,6 +237,13 @@ class Enums {
         this.SPECIFIC_CRITERIA_LIST_GENERIC_NAME = "specificCriteriaList";
         this.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "specificCriteriaHistoryListGridContainer";
         this.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME = "specificCriteriaHistoryList";
+        this.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER = "specCritWizListGridContainer" ;
+        this.SPEC_CRIT_WIZ_LIST_GENERIC_NAME = "specCritWizListGenericName";
+        this.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "newSpecCritGridContainer"
+        this.NEW_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "newSpecCritGenericName"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER  = "prevSpecCritGridContainer"
+        this.PREV_SPEC_CRIT_WIZ_LIST_GENERIC_NAME  = "prevSpecCritGenericName"
+
 
         //Specific Instruction
         this.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER = "specificInstructionListGridContainer";
@@ -249,6 +256,7 @@ class Enums {
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
+        
     }
 }
 

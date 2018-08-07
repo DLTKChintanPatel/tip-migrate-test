@@ -1169,6 +1169,14 @@ class DataService {
         return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
     }
 
+    createMultipleIpCriteriaFromCopyWiz(params){
+        return this.doPut( 'ipMaintenance/createMultipleIpCriteriaFromCopyWiz', params );
+    }
+
+    validateIpSpecCritList(params){
+        return this.doPut( 'ipMaintenance/validateIpSpecCritList', params );
+    }
+
     getIpCriteriaHistory ( params ) {
         return this.doPut( 'ipMaintenance/getIpCriteriaHistory', params );
     }

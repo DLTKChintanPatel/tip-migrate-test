@@ -1,3 +1,4 @@
+// LINT_TAG D1DA84FC3086140A7FC5339EEA01AFDE8DB7218858B17B7CFEEAEA6BE9995432
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -138,7 +139,7 @@ class CaClosureController extends CorrectiveActionController {
             },
             {
                 "id":                      "revisedBy",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,

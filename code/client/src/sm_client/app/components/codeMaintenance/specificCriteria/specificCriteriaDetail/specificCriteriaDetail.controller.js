@@ -47,6 +47,10 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.createNewCrit();
         } );
 
+        $scope.$on( 'COPY_HEADER', function ( event, arg ) {
+            self.createNewCrit(true);
+        } );
+
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
             self.emptyDescriptionFields();
@@ -634,8 +638,11 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         }
     }
 
-    createNewCrit () {
+    createNewCrit (isFromCopyHeader) {
         this.specificcriteriadomain.recordCreationInProcess = true;
+        if(isFromCopyHeader){
+            this.specificcriteriadomain.headerDisable = true
+        }
         this.specificcriteriadomain.deleteDisable = true;
         this.specificcriteriadomain.createNewDisable = true;
         this.critRecord = {};
@@ -680,6 +687,9 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
+        if(isFromCopyHeader){
+            this.copyHeaderFromCurrentRecord();
+        }
         $( "#instructionsMemo" ).html( "" );
         this.emptyDescriptionFields();
         this.enableDisableFrequencyFields();
@@ -697,6 +707,16 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
         this.dataChanged();
+    }
+
+    copyHeaderFromCurrentRecord(){
+        this.critRecord.operationCode = this.specificcriteriadomain.selectedListRow.operationCode;
+        this.critRecord.partNumber = this.specificcriteriadomain.selectedListRow.partNumber;
+        this.critRecord.processCode = this.specificcriteriadomain.selectedListRow.processCode;
+        this.critRecord.stepOrder = this.specificcriteriadomain.selectedListRow.stepOrder;
+        this.critRecord.stepOrderSub = this.specificcriteriadomain.selectedListRow.stepOrderSub;
+        this.critRecord.partRevision = this.specificcriteriadomain.selectedListRow.partRevision;
+        this.critRecord.customerNumber = this.specificcriteriadomain.selectedListRow.customerNumber;
     }
 
     getCritStatusBasedOnParams () {

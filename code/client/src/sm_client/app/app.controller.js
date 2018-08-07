@@ -1092,6 +1092,15 @@ class AppController extends ComponentController {
             $log.info('onContentReady', e);
         };
 
+        gridConfig.onCellPrepared = (e) => {
+            //&& e.cellElement.hasClass("dx-treelist-cell-expandable")
+            if (e.data && e.column.dataField == 'markedFavorite' && e.data.checkBoxVisible == false){
+                var instance = e.cellElement.find(".dx-checkbox").dxCheckBox("instance");
+                instance.option("visible", false);
+                e.cellElement.off();
+            }
+        };
+
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         };
@@ -1202,22 +1211,26 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 3,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
 
@@ -1226,22 +1239,26 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 3,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
 
@@ -1250,56 +1267,66 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Serial Number Assignment",
             "markedFavorite": false,
             "url": "app.shopfloorexecution.sfeserialassign",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 3,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 5,
             "menuHeading": "Code Maintenance",
             "markedFavorite": false,
-            "parentID": 4
+            "parentID": 4,
+            "checkBoxVisible": false
         }, {
             "keyId": 5,
             "menuHeading": "Specific Instructions",
             "markedFavorite": false,
             "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 6,
             "menuHeading": "General",
             "markedFavorite": false,
-            "parentID": 4
+            "parentID": 4,
+            "checkBoxVisible": true
         }, {
             "keyId": 7,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 8,
             "menuHeading": "Supplier Category",
             "markedFavorite": false,
             "url": "app.suppliercategory",
-            "parentID": 7
+            "parentID": 7,
+            "checkBoxVisible": true
         }, {
             "keyId": 9,
             "menuHeading": "Supplier Letter Type",
             "markedFavorite": false,
             "url": "app.suppliermanagement.suppliercommadmin.letterlist",
-            "parentID": 7
+            "parentID": 7,
+            "checkBoxVisible": true
         }];
     }
 
@@ -1308,110 +1335,129 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Bid Calculator",
             "markedFavorite": false,
             "url": "app.suppliermanagement.bidcalculator",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 3,
             "menuHeading": "Letter Distribution",
             "markedFavorite": false,
             "url": "app.suppliermanagement.letterdistribution",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 4,
             "menuHeading": "Process Monthly Results",
             "markedFavorite": false,
             "url": "app.processmonthlyresults.receivingdelivery",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 5,
             "menuHeading": "Supplier Master",
             "markedFavorite": false,
             "url": "app.suppliermaster.supplierquery",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 6,
             "menuHeading": "Supplier Recovery",
             "markedFavorite": false,
             "url": "app.suppliermanagement.supplierrecovery",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 7,
             "menuHeading": "View Monthly Results",
             "markedFavorite": false,
             "url": "app.suppliermanagement.viewmonthlyresults.suppliergridview",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 8,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 9,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 10,
             "menuHeading": "Code Maintenance",
             "markedFavorite": false,
-            "parentID": 9
+            "parentID": 9,
+            "checkBoxVisible": false
         }, {
             "keyId": 11,
             "menuHeading": "Capability Code",
             "markedFavorite": false,
             "url": "app.codemaintenance.capabilitycode",
-            "parentID": 10
+            "parentID": 10,
+            "checkBoxVisible": true
         }, {
             "keyId": 12,
             "menuHeading": "Qualitative Indicator",
             "markedFavorite": false,
             "url": "app.codemaintenance.qualitativeindicator",
-            "parentID": 10
+            "parentID": 10,
+            "checkBoxVisible": true
         }, {
             "keyId": 13,
             "menuHeading": "Supplier Type",
             "markedFavorite": false,
             "url": "app.codemaintenance.suppliertype",
-            "parentID": 10
+            "parentID": 10,
+            "checkBoxVisible": true
         }, {
             "keyId": 14,
             "menuHeading": "Supplier Status",
             "markedFavorite": false,
             "url": "app.codemaintenance.supplierstatus",
-            "parentID": 10
+            "parentID": 10,
+            "checkBoxVisible": true
         }, {
             "keyId": 15,
             "menuHeading": "Survey Approval Class",
             "markedFavorite": false,
             "url": "app.codemaintenance.surveyapproval",
-            "parentID": 10
+            "parentID": 10,
+            "checkBoxVisible": true
         }, {
             "keyId": 16,
             "menuHeading": "General",
             "markedFavorite": false,
-            "parentID": 9
+            "parentID": 9,
+            "checkBoxVisible": true
         }, {
             "keyId": 17,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 18,
             "menuHeading": "Supplier Category",
             "markedFavorite": false,
             "url": "app.suppliercategory",
-            "parentID": 17
+            "parentID": 17,
+            "checkBoxVisible": true
         }, {
             "keyId": 19,
             "menuHeading": "Supplier Letter Type",
             "markedFavorite": false,
             "url": "app.suppliermanagement.suppliercommadmin.letterlist",
-            "parentID": 17
+            "parentID": 17,
+            "checkBoxVisible": true
         }];
     }
 
@@ -1420,28 +1466,33 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Nonconformance",
             "markedFavorite": false,
             "url": "app.nonconformance.nclist",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 3,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 5,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
 
@@ -1450,69 +1501,81 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 3,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Code Maintenance",
             "markedFavorite": false,
-            "parentID": 3
+            "parentID": 3,
+            "checkBoxVisible": true
         }, {
             "keyId": 5,
             "menuHeading": "General",
             "markedFavorite": false,
-            "parentID": 3
+            "parentID": 3,
+            "checkBoxVisible": false
         }, {
             "keyId": 6,
             "menuHeading": "Commodity to Common Relation",
             "markedFavorite": false,
             "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 7,
             "menuHeading": "Common Criteria",
             "markedFavorite": false,
             "url": "app.ipcommoncriteria.ipcommoncriteriaquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 8,
             "menuHeading": "First Article Inspection",
             "markedFavorite": false,
             "url": "app.fai.faiquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 9,
             "menuHeading": "Operation to Common Relation",
             "markedFavorite": false,
             "url": "app.operationtocommonrelation.operationtocommonquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 10,
             "menuHeading": "Part Group to Common Relation",
             "markedFavorite": false,
             "url": "app.partgrouptocommonrelation.partgrouptocommonquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 11,
             "menuHeading": "Process to Common Relation",
             "markedFavorite": false,
             "url": "app.processtocommonrelation.processtocommonquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 12,
             "menuHeading": "Specific Criteria",
             "markedFavorite": false,
             "url": "app.specificcriteria.specificcriteriaquery",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }];
     }
 
@@ -1521,22 +1584,26 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 3,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
 
@@ -1545,49 +1612,58 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Document Management",
             "markedFavorite": false,
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 3,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 5,
             "menuHeading": "Code Maintenance",
             "markedFavorite": false,
-            "parentID": 4
+            "parentID": 4,
+            "checkBoxVisible": false
         }, {
             "keyId": 6,
             "menuHeading": "Task Code",
             "markedFavorite": false,
             "url": "#",
-            "parentID": 5
+            "parentID": 5,
+            "checkBoxVisible": true
         }, {
             "keyId": 7,
             "menuHeading": "General",
             "markedFavorite": false,
-            "parentID": 4
+            "parentID": 4,
+            "checkBoxVisible": false
         }, {
             "keyId": 8,
             "menuHeading": "Task Plan Template",
             "markedFavorite": false,
             "url": "#",
-            "parentID": 7
+            "parentID": 7,
+            "checkBoxVisible": true
         }, {
             "keyId": 9,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
 
@@ -1596,22 +1672,26 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 3,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
 
@@ -1620,28 +1700,33 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Corrective Action",
             "markedFavorite": false,
             "url": "app.correctiveaction.calist",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 3,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 5,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
     getAMMenu() {
@@ -1649,28 +1734,33 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Audit Management",
             "markedFavorite": false,
             "url": "app.auditprocess.auditlist",
-            "parentID": 1
+            "parentID": 1,
+            "checkBoxVisible": true
         }, {
             "keyId": 3,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 5,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
     getACMenu() {
@@ -1678,22 +1768,26 @@ class AppController extends ComponentController {
             "keyId": 1,
             "menuHeading": "Process",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 2,
             "menuHeading": "Reports",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 3,
             "menuHeading": "Administration",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }, {
             "keyId": 4,
             "menuHeading": "Setup",
             "markedFavorite": false,
-            "parentID": 0
+            "parentID": 0,
+            "checkBoxVisible": false
         }];
     }
 

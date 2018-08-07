@@ -18,6 +18,7 @@ class SpecificCriteriaDomain {
         this.currentCritRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
+        this.headerDisable = false
 
         this.modifiedCritRecord = null
 

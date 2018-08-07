@@ -1,3 +1,4 @@
+// LINT_TAG 2CBD518FF77E2A6EE218538A34C0F549424EE3449789E58881018A84901842B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -303,7 +304,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
             {
                 "id":                      "revisedBy",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
