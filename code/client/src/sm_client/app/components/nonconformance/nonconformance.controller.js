@@ -330,7 +330,7 @@ class NonconformanceController extends ComponentController {
         //if this is not coming from shop floor, just default allowNcCreation to "true"
         let allowNcCreation = false;
         if(this.domain.isShopFloorNc){
-            allowNcCreationFromSFE = (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType') ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false);
+            allowNcCreation = (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType') ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false);
         }else{
             allowNcCreation = true;
         }

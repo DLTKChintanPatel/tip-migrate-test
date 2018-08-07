@@ -14,13 +14,6 @@ class sfeWorkInstructionSpecificInstructionsDataController extends sfeWorkInstru
             this.initLanguage( $timeout );
         }
 
-        if(this.domain.workInstructions.specificInstructions && this.domain.workInstructions.recordEdited != true){
-            if(this.domain.workInstructions.specificInstructions.partNumber == null || this.domain.workInstructions.specificInstructions.partNumber == "N/A"){
-                this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-                angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
-            }
-        }
-
         this.visibleAttachSettings = {
             isViewOnly: false,
             moduleType: "SN",
