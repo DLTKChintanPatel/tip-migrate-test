@@ -5,7 +5,7 @@ import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
-import { hideLeftPane } from '../../splitter/splitter';
+import { hideFirstPane } from '../../splitter/splitter';
 
 class SfeListController extends ShopFloorExecutionController {
     constructor ( sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
@@ -18,7 +18,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.fromState = $stateParams.fromState;
         this.sfeListService = sfeListService;
         angular.element(document).ready(function () {
-            hideLeftPane('Splitter1');
+            hideFirstPane('Splitter1');
         });
 
         this.parentScope = $scope.$parent.$parent.vm;

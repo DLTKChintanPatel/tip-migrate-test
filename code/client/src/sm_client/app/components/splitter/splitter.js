@@ -7,7 +7,7 @@ let tipSplitter = angular.module('tipSplitter', [])
 .directive('tipSplitter', splitterComponent)
 .directive('tipPane', paneComponent);
 
-export function hideLeftPane(splitterGenericName){
+export function hideFirstPane(splitterGenericName){
     let splitter = document.getElementById(splitterGenericName) && angular.element(document.getElementById(splitterGenericName));
     let leftPane = document.getElementById(splitterGenericName + "_pane_0") && angular.element(document.getElementById(splitterGenericName + "_pane_0"));
     let rightPane = document.getElementById(splitterGenericName + "_pane_1") && angular.element(document.getElementById(splitterGenericName + "_pane_1"));
@@ -26,12 +26,12 @@ export function hideLeftPane(splitterGenericName){
     } else {
         let splitter = document.getElementById(splitterGenericName);
         if(splitter) {
-            splitter.setAttribute("hideLeftPane", "true");
+            splitter.setAttribute("hideFirstPane", "true");
         }
     }
   }
   
-export function showLeftPane(splitterGenericName){
+export function showFirstPane(splitterGenericName){
     let splitter = angular.element(document.getElementById(splitterGenericName));
     let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
     let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));

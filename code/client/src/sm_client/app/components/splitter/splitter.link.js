@@ -35,8 +35,8 @@ let splitterLink = function(scope, element, attrs) {
     }
 
     if(!vertical) {
-      let hideLeftPane = element[0].getAttribute('hideLeftPane');
-      if(hideLeftPane && hideLeftPane == 'true') {
+      let hideFirstPane = element[0].getAttribute('hideFirstPane');
+      if(hideFirstPane && hideFirstPane == 'true') {
         pane1.elem.css("width", "0");
         pane1.elem.css("display", "none");
         handler.css("width", "0");
