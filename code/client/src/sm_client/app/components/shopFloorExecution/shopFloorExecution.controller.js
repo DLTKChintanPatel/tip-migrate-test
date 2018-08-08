@@ -1831,10 +1831,12 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
+            showFirstPane("ShopFloorSplitter");
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
             angular.element( '#pageContent' ).addClass( "no-margin" );
+            hideFirstPane("ShopFloorSplitter");
         }
     }
 
