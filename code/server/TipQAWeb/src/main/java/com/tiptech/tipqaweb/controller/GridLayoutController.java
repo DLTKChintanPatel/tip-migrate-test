@@ -67,7 +67,6 @@ public class GridLayoutController {
         return response;
     }
     
-    
     @RequestMapping(value = "/getGridConfigList", method = RequestMethod.PUT)
     public GridConfigListDTO getGridConfigList(@RequestBody GetGridLayoutRequestDTO req){
         GridConfigListDTO response = null;
