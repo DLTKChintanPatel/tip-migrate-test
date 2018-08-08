@@ -1,4 +1,4 @@
-// LINT_TAG 7F6BD6D273A7535FBE3BCA4C1E71E0C69DBB59FE684D0F70A160E7640877122E
+// LINT_TAG 8ABA7301D7A5B661F3554ED7B417EB9FF4DE794DE179EEF101C084EA01051216
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -13,10 +13,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             this.initLanguage( $timeout );
         }
 
-        if(!this.domain.workInstructions.specificInstructionsHeader){
-            this.domain.workInstructions.specificInstructionsHeader = [];
+        if(!this.domain.workInstructions.specificInstructionsHeader) {
+            this.domain.workInstructions.specificInstructionsHeader = null;
         }
-
     }
 
     navToSpecificInstructions(){
@@ -253,11 +252,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         }
                     }else{
                         //clear out specific instructions domain
-                        this.domain.workInstructions.specificInstructionsIndex = [];
-                        this.domain.workInstructions.specificInstructions = [];
-                        this.domain.workInstructions.specificInstructionsHeader = [];
-                        this.domain.workInstructions.specificInstructionsText = [];
-                        this.domain.workInstructions.specificInstructionsHeaderText = [];
+                        this.clearSpecificInstructionDomain();
                     }
                  }
                 });

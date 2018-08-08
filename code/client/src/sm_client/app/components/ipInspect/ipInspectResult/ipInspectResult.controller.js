@@ -2228,6 +2228,7 @@ class IpInspectResultController extends IpInspectController {
         let promise1 = this.getUserPreference();
         let self = this;
         this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
         Promise.all( [ promise1 ] ).then( data => {
             if ( self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited ) {
                 angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'show' );
@@ -2326,6 +2327,7 @@ class IpInspectResultController extends IpInspectController {
         } else {
             this.tccData.operationCode = this.defaultOperationCode;
         }
+        this.assignViewDataSourcesTc( this.tccTopView, this.tccMiddleView, this.tccBottomView );
         angular.element( '#warningMessYesNoUseDefaultOperation' ).modal( 'hide' );
     }
 
@@ -2447,7 +2449,6 @@ class IpInspectResultController extends IpInspectController {
     }
 
     warningResponse () {
-        debugger;
         if ( this.operationCodeField ) {
             if ( this.snSetup.operationValidate === 'L' ) {
                 angular.element( '#validationWarningMessYesNo' ).on( 'hidden.bs.modal', ( e ) => {
