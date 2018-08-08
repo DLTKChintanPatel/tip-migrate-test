@@ -1,4 +1,4 @@
-// LINT_TAG 1577B512DBC71AE868233DE07DD68FFEA3B978EB0657CB6DD10AE2EE050405A6
+// LINT_TAG 587DDB5228652D2AA549915A2C48A125DF20F06FB211878E89ED602F4C1CD428
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ public class UpdateUiRecordsToElementsRelRequestDTO {
     private long moduleRev;
     private String moduleName;
     private String loginId;
+    private boolean enableDataCapture;
     private Map<Long, String> uiElementsPks;
 
     public long getModuleFk() {
@@ -56,6 +57,14 @@ public class UpdateUiRecordsToElementsRelRequestDTO {
 
     public void setUiElementsPks(Map<Long, String> uiElementsPks) {
         this.uiElementsPks = uiElementsPks;
+    }
+
+    public boolean isEnableDataCapture() {
+        return enableDataCapture;
+    }
+
+    public void setEnableDataCapture(boolean enableDataCapture) {
+        this.enableDataCapture = enableDataCapture;
     }
     
     public boolean validate() throws Exception {

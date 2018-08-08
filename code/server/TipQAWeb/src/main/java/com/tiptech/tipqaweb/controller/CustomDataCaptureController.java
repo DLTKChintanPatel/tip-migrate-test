@@ -1,4 +1,4 @@
-// LINT_TAG A442ED0C2525B284C153D49FD5500C2280361D10186FA513147B04D0674D6619
+// LINT_TAG C951569FB65D3C6B11D78AF5E8B1DC478334AD35ECD8FFD15FB4531E39E3B8FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,8 +24,6 @@ import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
-import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelResponseDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -60,12 +58,12 @@ public class CustomDataCaptureController {
         return response;
     }
     
-    @RequestMapping(value = "/dataCapture/activate", method = RequestMethod.PUT)
-    public @ResponseBody CustomElementActivationResponseDTO updateActivationStatus(@RequestBody EnableCustomDataCaptureRequestDTO request){
+    @RequestMapping(value = "/dataCapture/updateRecordsToElementsRelation", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementActivationResponseDTO updateRecordsToElementsRelation(@RequestBody EnableCustomDataCaptureRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
         try {
             if(request != null && request.validate()){
-                response = customDataCaptureService.updateActivationStatus(request);
+                response = customDataCaptureService.updateRecordsToElementsRelation(request);
             }
         } catch (Exception e) {
             response = new CustomElementActivationResponseDTO();
@@ -90,20 +88,20 @@ public class CustomDataCaptureController {
         return response;
     }
     
-    @RequestMapping(value = "/dataCapture/updateRecordsToElementsRelation", method = RequestMethod.PUT)
-    public @ResponseBody UpdateUiRecordsToElementsRelResponseDTO updateRecordsToElementsRelation(@RequestBody UpdateUiRecordsToElementsRelRequestDTO request) {
-        UpdateUiRecordsToElementsRelResponseDTO response = null;
-        try {
-            if(request != null && request.validate()){
-                response = customDataCaptureService.updateRecordsToElementsRelation(request);
-            }
-        } catch (Exception e) {
-            response = new UpdateUiRecordsToElementsRelResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
+//    @RequestMapping(value = "/dataCapture/updateRecordsToElementsRelation", method = RequestMethod.PUT)
+//    public @ResponseBody UpdateUiRecordsToElementsRelResponseDTO updateRecordsToElementsRelation(@RequestBody UpdateUiRecordsToElementsRelRequestDTO request) {
+//        UpdateUiRecordsToElementsRelResponseDTO response = null;
+//        try {
+//            if(request != null && request.validate()){
+//                response = customDataCaptureService.updateRecordsToElementsRelation(request);
+//            }
+//        } catch (Exception e) {
+//            response = new UpdateUiRecordsToElementsRelResponseDTO();
+//            logger.error(e.getMessage(), e);
+//            response.setMessage(e.getMessage());
+//        }
+//        return response;
+//    }
     
 //    @RequestMapping(value = "/dataCapture/deleteElement", method = RequestMethod.PUT)
 //    public @ResponseBody CustomElementDeleteResponseDTO deleteElement(@RequestBody CustomElementDeleteRequestDTO request) {

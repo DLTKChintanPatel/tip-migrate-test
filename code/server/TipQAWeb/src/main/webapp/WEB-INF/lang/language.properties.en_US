@@ -2073,7 +2073,8 @@ ZIP = Postal Code
 
 #Merged master into tipweb - 5/10/18
 #All new language property goes below this line. If you change the value in any of the above line then move that line below this
-DUPLICATE_DATA_SEGMENT_ALREADY_EXIST = A duplicat Data Segment already exists in the database. Please re-enter.
+DUPLICATE_DATA_SEGMENT_ALREADY_EXIST = A duplicate Data Segment already exists in the database. Please re-enter.
+DUPLICATE_DATA_SEGMENT_IN_OPERATION = A duplicate Data Segment is already added to this operation. Please choose different segment.
 DATA_SEGMENT = Data Segment
 SEGMENT_TYPE = Segment Type
 SEGMENT_NAME = Segment Name

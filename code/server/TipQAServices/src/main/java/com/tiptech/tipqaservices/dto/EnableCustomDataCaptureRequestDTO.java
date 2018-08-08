@@ -1,3 +1,4 @@
+// LINT_TAG A3A9E10ADDCFC4B8F11E01D0E576AC465622656AB3EA1979B8A811F2191B78CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +8,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Map;
 
 
 public class EnableCustomDataCaptureRequestDTO {
@@ -16,6 +18,7 @@ public class EnableCustomDataCaptureRequestDTO {
     private String moduleName;
     private boolean enableDataCapture;
     private String loginId;
+    private Map<Long, String> uiElementsPks;
 
     public long getModuleFk() {
         return moduleFk;
@@ -55,6 +58,14 @@ public class EnableCustomDataCaptureRequestDTO {
 
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
+    }
+
+    public Map<Long, String> getUiElementsPks() {
+        return uiElementsPks;
+    }
+
+    public void setUiElementsPks(Map<Long, String> uiElementsPks) {
+        this.uiElementsPks = uiElementsPks;
     }
     
     public boolean validate() throws Exception {

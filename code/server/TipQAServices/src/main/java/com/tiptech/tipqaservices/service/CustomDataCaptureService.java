@@ -1,4 +1,4 @@
-// LINT_TAG 3FB9D3B11CC53119DA9A5998F1B793BAF43170C64D805BBE8A374BD239C974CF
+// LINT_TAG DC202EAEC29E5DF214A67E0AC6D634D412A30EAD9828F59A3B35F0D12D3E9FA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,8 +33,8 @@ import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
-import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelResponseDTO;
+//import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelRequestDTO;
+//import com.tiptech.tipqaservices.dto.UpdateUiRecordsToElementsRelResponseDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -66,10 +66,10 @@ public class CustomDataCaptureService {
         return response;
     }
     
-    public CustomElementActivationResponseDTO updateActivationStatus(EnableCustomDataCaptureRequestDTO request) throws SQLException{
+    public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws SQLException{
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
-        long oldCustomRecordPk = 0;
-        long newCustomRecordPk = 0;
+//        long oldCustomRecordPk = 0;
+//        long newCustomRecordPk = 0;
         GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
         if(customRecord == null){
             //If GUiCustomRecords for most recent version of operation code not found, check for maximum of old revision
@@ -87,23 +87,37 @@ public class CustomDataCaptureService {
         customRecord.setDateModified(dateUtils.getCurrentDBDate());
         //Do not update existing record. Always create new record with updated revision
         GUiCustomRecords customRecordToSave = new GUiCustomRecords();
-        oldCustomRecordPk = customRecord.getGUiCustomRecordsPk();
+//        oldCustomRecordPk = customRecord.getGUiCustomRecordsPk();
         String[] propertiesToIgnore = {"GUiCustomRecordsPk"};
         PropertyHelper.copyProperties(customRecord, customRecordToSave, propertiesToIgnore);
-        customElementDao.createOrUpdateCustomRecord(customRecordToSave);
-        newCustomRecordPk = customRecordToSave.getGUiCustomRecordsPk();
+        boolean success = customElementDao.createOrUpdateCustomRecord(customRecordToSave);
+//        newCustomRecordPk = customRecordToSave.getGUiCustomRecordsPk();
         response.setCustomRecordDetail(customRecordToSave);
+        //update the relation table
+        if(success){
+            GUiRecordsToElements operationToCustomRecordRelation = null;
+            for(long elmentPk: request.getUiElementsPks().keySet()) {
+                operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentPk, request.getUiElementsPks().get(elmentPk));
+                customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
+            }
+        }
         //Need to insert new relation records for every G_UI_COSTOM_RECORDS insertion, else associated elements to current operation will be lost
-        this.copyRecordsToElementsRelations(oldCustomRecordPk, newCustomRecordPk);
+//        this.copyRecordsToElementsRelations(oldCustomRecordPk, newCustomRecordPk);
         return response;
     }
     
     public CustomElementGetResponseDTO getElementsByCustomRecord(CustomElementGetRequestDTO request) throws SQLException {
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
-        List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk());
+        List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
+        if(latestCustomRecord != null) {
+            recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk());
+        }
         List<Long> allElementsPk = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
-        List<GUiElements> uiElements = customElementDao.getAllElementsByPk(allElementsPk);
+        List<GUiElements> uiElements = new ArrayList<>();
+        if(!allElementsPk.isEmpty()) {
+            uiElements = customElementDao.getAllElementsByPk(allElementsPk);
+        }
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
         for(GUiElements element : uiElements){
             CustomElementDTO customElement = new CustomElementDTO();
@@ -149,66 +163,66 @@ public class CustomDataCaptureService {
         return response;
     }
     
-    public UpdateUiRecordsToElementsRelResponseDTO updateRecordsToElementsRelation(UpdateUiRecordsToElementsRelRequestDTO request) throws SQLException{
-        UpdateUiRecordsToElementsRelResponseDTO response = new UpdateUiRecordsToElementsRelResponseDTO();
-        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
-        if(customRecord == null) {
-            //create one using last max versioned
-            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
-            customRecord = new GUiCustomRecords();
-            this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
-            customRecord.setWhoModified(request.getLoginId());
-            customRecord.setDateModified(dateUtils.getCurrentDBDate());
-            if(lastMaxVersioned != null) {
-                customRecord.setEnableCustomDataCapture(lastMaxVersioned.getEnableCustomDataCapture());
-                customRecord.setRevision(lastMaxVersioned.getRevision() + 1);
-            }
-            boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
-            //update the relation table
-            if(success){
-                response.setCustomRecordDetail(customRecord);
-                GUiRecordsToElements operationToCustomRecordRelation = null;
-                for(long elmentPk: request.getUiElementsPks().keySet()) {
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, request.getUiElementsPks().get(elmentPk));
-                    customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
-                }
-            }
-        } else {
-            //First update the G_UI_CUSTOM_RECORDS
-            customRecord.setRevision(customRecord.getRevision() + 1);
-            customRecord.setWhoModified(request.getLoginId());
-            customRecord.setDateModified(dateUtils.getCurrentDBDate());
-            //Do not update existing record. Always create new record with updated revision
-            GUiCustomRecords customRecordToSave = new GUiCustomRecords();
-            String[] propertiesToIgnore1 = {"GUiCustomRecordsPk"};
-            PropertyHelper.copyProperties(customRecord, customRecordToSave, propertiesToIgnore1);
-            boolean success = customElementDao.createOrUpdateCustomRecord(customRecordToSave);
-            response.setCustomRecordDetail(customRecordToSave);
-            //update the relation table
-            if(success) {
-                response.setCustomRecordDetail(customRecord);
-                GUiRecordsToElements operationToCustomRecordRelation = null;
-                for(long elmentPk: request.getUiElementsPks().keySet()) {
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, request.getUiElementsPks().get(elmentPk));
-                    customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
-                }
-            }
-        }
-        return response;
-    }
-    
-    private void copyRecordsToElementsRelations(long oldCustomRecordPk, long newCustomRecordPk) {
-        if( oldCustomRecordPk != 0 ) {
-            List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(oldCustomRecordPk);
-//            List<Long> allElementsPk = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
-//            List<GUiElements> uiElements = customElementDao.getAllElementsByPk(allElementsPk);
-            GUiRecordsToElements operationToCustomRecordRelation = null;
-            for(GUiRecordsToElements relationToCopy: recordsToElementsRel) {
-                operationToCustomRecordRelation = new GUiRecordsToElements(newCustomRecordPk, relationToCopy.getGUiElementsPk(), relationToCopy.getIsRequired());
-                customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
-            }
-        }
-    }
+//    public UpdateUiRecordsToElementsRelResponseDTO updateRecordsToElementsRelation(UpdateUiRecordsToElementsRelRequestDTO request) throws SQLException{
+//        UpdateUiRecordsToElementsRelResponseDTO response = new UpdateUiRecordsToElementsRelResponseDTO();
+//        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
+//        if(customRecord == null) {
+//            //create one using last max versioned
+//            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
+//            customRecord = new GUiCustomRecords();
+//            this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
+//            customRecord.setWhoModified(request.getLoginId());
+//            customRecord.setDateModified(dateUtils.getCurrentDBDate());
+//            if(lastMaxVersioned != null) {
+//                customRecord.setEnableCustomDataCapture(lastMaxVersioned.getEnableCustomDataCapture());
+//                customRecord.setRevision(lastMaxVersioned.getRevision() + 1);
+//            }
+//            boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
+//            //update the relation table
+//            if(success){
+//                response.setCustomRecordDetail(customRecord);
+//                GUiRecordsToElements operationToCustomRecordRelation = null;
+//                for(long elmentPk: request.getUiElementsPks().keySet()) {
+//                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, request.getUiElementsPks().get(elmentPk));
+//                    customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
+//                }
+//            }
+//        } else {
+//            //First update the G_UI_CUSTOM_RECORDS
+//            customRecord.setRevision(customRecord.getRevision() + 1);
+//            customRecord.setWhoModified(request.getLoginId());
+//            customRecord.setDateModified(dateUtils.getCurrentDBDate());
+//            //Do not update existing record. Always create new record with updated revision
+//            GUiCustomRecords customRecordToSave = new GUiCustomRecords();
+//            String[] propertiesToIgnore1 = {"GUiCustomRecordsPk"};
+//            PropertyHelper.copyProperties(customRecord, customRecordToSave, propertiesToIgnore1);
+//            boolean success = customElementDao.createOrUpdateCustomRecord(customRecordToSave);
+//            response.setCustomRecordDetail(customRecordToSave);
+//            //update the relation table
+//            if(success) {
+//                response.setCustomRecordDetail(customRecord);
+//                GUiRecordsToElements operationToCustomRecordRelation = null;
+//                for(long elmentPk: request.getUiElementsPks().keySet()) {
+//                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, request.getUiElementsPks().get(elmentPk));
+//                    customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
+//                }
+//            }
+//        }
+//        return response;
+//    }
+//    
+//    private void copyRecordsToElementsRelations(long oldCustomRecordPk, long newCustomRecordPk) {
+//        if( oldCustomRecordPk != 0 ) {
+//            List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(oldCustomRecordPk);
+////            List<Long> allElementsPk = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
+////            List<GUiElements> uiElements = customElementDao.getAllElementsByPk(allElementsPk);
+//            GUiRecordsToElements operationToCustomRecordRelation = null;
+//            for(GUiRecordsToElements relationToCopy: recordsToElementsRel) {
+//                operationToCustomRecordRelation = new GUiRecordsToElements(newCustomRecordPk, relationToCopy.getGUiElementsPk(), relationToCopy.getIsRequired());
+//                customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
+//            }
+//        }
+//    }
     
 //    public CustomElementDeleteResponseDTO deleteElement(CustomElementDeleteRequestDTO request) throws SQLException{
 //        CustomElementDeleteResponseDTO response = new CustomElementDeleteResponseDTO();
