@@ -187,6 +187,10 @@ class AppController extends ComponentController {
                 this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
+                let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && self.vari[0].ENVIRONMENT != 'PROD';
+                if(!showSfe){
+                    $( "#sfeMenu").remove();
+                }
                 $scope.$apply();
             } else {
                 //If userData does not returned from the server try again
@@ -257,7 +261,6 @@ class AppController extends ComponentController {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
-                // alert("tabed");
                 this.getWorkOrderList();
             }
         });
@@ -1981,8 +1984,8 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmGRouting827'),
-                                        "name": "Routing",
-                                        "url": "#"
+                                        "name": lang.ROUTING,
+                                        "url": "app.masterdata.mdrouting.mdroutingquery"
                                     },
                                     // {
                                     //     "isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
