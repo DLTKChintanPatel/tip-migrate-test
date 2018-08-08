@@ -30,6 +30,11 @@
                 <comment>Sub Step of the Step Order</comment>
               </column>
             </key-property>
+            <key-property name="serialNum" type="string">
+            <column length="40" name="SERIALNUM">
+                <comment>Serial Number Witnessed, can be null</comment>
+            </column>
+            </key-property>
             <key-property name="whoWitnessed" type="string">
               <column length="8" name="WHO_WITNESSED" not-null="true">
                 <comment>loginId of the witness</comment>
@@ -41,11 +46,6 @@
               </column>
             </key-property>
         </composite-id>	
-        <property name="serialNum" type="string">
-            <column length="40" name="SERIALNUM">
-                <comment>Serial Number Witnessed, can be null</comment>
-            </column>
-        </property>
         <property name="quantity" type="big_decimal">
           <column name="QUANTITY" precision="14" scale="4" not-null="true">
             <comment>Quantity that was witnessed. can be a partial if serial number is empty</comment>

@@ -184,16 +184,15 @@ public class TraceableConfigurationListService {
    
        public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
 
-        requestDTO.getIsConfigComplete();
-        if (!requestDTO.getIsUpperLevelCommentsChange()) {
-            long mtsn = memoService.saveMemo("SN", requestDTO.getUpperLevelComments(), requestDTO.getBusinessUnit(), requestDTO.getUlConfigMtsn());
+        if (requestDTO.getIsUpperLevelCommentsChange()) {
+            long mtsn = memoService.saveMemo("SN", requestDTO.getBusinessUnit(), requestDTO.getUpperLevelComments(), requestDTO.getUlConfigMtsn());
             requestDTO.setUlConfigMtsn(mtsn);
         }
         Date now = dateUtils.getCurrentDBDate();
         SnUpperLevel upperLevel = new SnUpperLevel();
         BeanUtils.copyProperties(upperLevel, requestDTO);
         upperLevel.setDateModified(now);
-        upperLevel.setUlRev((upperLevel.getUlRev().add(BigDecimal.ONE)));
+        upperLevel.setUlRev((upperLevel.getUlRev().add(BigDecimal.ONE)));       
         itemDAO.insertSnUpperLevel(upperLevel);
 
         // get snupperlevel

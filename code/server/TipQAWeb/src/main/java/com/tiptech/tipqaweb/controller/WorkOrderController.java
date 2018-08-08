@@ -206,10 +206,15 @@ public class WorkOrderController {
     }
 
     @RequestMapping(value = "/saveOrUpdateWorkOrderData", method = RequestMethod.PUT)
-    public SaveWorkOrderResponseDTO saveOrUpdateOperationCodeData(@RequestBody SaveWorkOrderDataRequestDTO request) {
+    public SaveWorkOrderResponseDTO saveOrUpdateWorkOrderData(@RequestBody SaveWorkOrderDataRequestDTO request) {
         SaveWorkOrderResponseDTO response = null;
         try {
-            response = workOrderService.saveOrUpdateWorkOrderData(request);
+            if ( request != null && request.validate() ) {
+                response = workOrderService.saveOrUpdateWorkOrderData(request);
+            } else {
+                response = new SaveWorkOrderResponseDTO();
+                response.setMessage("REQUEST_PARAMS_INVALID");
+            }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveWorkOrderResponseDTO();

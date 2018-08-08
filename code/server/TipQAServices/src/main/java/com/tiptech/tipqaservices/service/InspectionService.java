@@ -2388,6 +2388,10 @@ public class InspectionService {
             ipRecord.setWhoModified(req.getWhoModified() );
             ipRecord.setInspBy(req.getInspBy() );
             ipRecord.setDateModified( currentDBDate );
+            ipRecord.setAttachmentGrp(req.getInspectorAttachment());
+            if(req.isRemarksUpdated()){
+                ipRecord.setLotResultMtsn(memoService.saveMemo("IP", req.getBusinessUnit(), req.getInspectorRemarks(), ipRecord.getLotResultMtsn()));
+            }
             logger.log(Level.DEBUG, "saveInspectionRow setInspStatus IsCompleting=" + req.isIsCompleting() );
             if ( req.isIsCompleting() ) {
                 ipRecord.setDateCompleted( currentDBDate );
