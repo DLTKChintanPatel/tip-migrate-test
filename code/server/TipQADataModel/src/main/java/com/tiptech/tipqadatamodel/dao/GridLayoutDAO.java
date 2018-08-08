@@ -23,6 +23,7 @@ public class GridLayoutDAO extends BaseDAO{
     final long VERSION = 3L;
     final String SPECIFIC_NAME = "DX_DATAGRID_STATE";
     final String MODULE = "WEB";
+    final String SPLITTER_SPECIFIC_NAME = "TIP_SPLITTER_STATE";
     
     public GUserSettings getGUserSettings(String loginId, String screenName, String configName){
         Session session = sessionFactory.getCurrentSession();
@@ -119,7 +120,7 @@ public class GridLayoutDAO extends BaseDAO{
         return gUserSettings;
     }
     
-   public GUserSettings getPublicGridConfig(Long securityGroup, String screenName){
+    public GUserSettings getPublicGridConfig(Long securityGroup, String screenName){
         Session session = sessionFactory.getCurrentSession();
         
         StringBuilder sb = new StringBuilder(2000);

@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.MRUResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -119,6 +120,78 @@ public class GUserSettingsDAO extends BaseDAO{
         cr.add(Restrictions.eq("settingType", settingType));
         cr.add(Restrictions.eq("genericName", genericName));
         return (List<GUserSettings>)cr.list();        
+    }
+    
+    public GUserSettings getGUserSplitterSettings(String loginId, String screenName, String configName, String moduleId){
+        long Version = 3L;
+        String SplitterSpecificName = "TIP_SPLITTER_STATE";
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", moduleId));
+        cr.add(Restrictions.eq("version", Version));
+        cr.add(Restrictions.eq("specificName", SplitterSpecificName));
+        cr.add(Restrictions.eq("genericName", screenName));
+        if(!StringHelper.isNullorEmpty(configName)){
+            cr.add(Restrictions.eq("SData", configName));
+        }else{
+            cr.add(Restrictions.isNull("SData"));
+        }
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        return gUserSettings;
+    }
+    
+    public boolean updateGUserSplitterSettings(String loginId, String screenName, String configName, String ldata, String moduleId){
+        long Version = 3L;
+        String SplitterSpecificName = "TIP_SPLITTER_STATE";
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUserSettings.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("module", moduleId));
+        cr.add(Restrictions.eq("version", Version));
+        cr.add(Restrictions.eq("specificName", SplitterSpecificName));
+        cr.add(Restrictions.eq("genericName", screenName));
+        if(!StringHelper.isNullorEmpty(configName)){
+            cr.add(Restrictions.eq("SData", configName));
+        }else{
+            cr.add(Restrictions.isNull("SData"));
+        }
+        GUserSettings gUserSettings = (GUserSettings)cr.uniqueResult();
+        try {
+            if (gUserSettings == null) {
+                gUserSettings = new GUserSettings();
+                gUserSettings.setLoginid(loginId);
+                gUserSettings.setModule(moduleId);
+                gUserSettings.setSettingType("4");
+                gUserSettings.setGenericName(screenName);
+                gUserSettings.setSpecificName(SplitterSpecificName);
+                gUserSettings.setSData(configName);
+                gUserSettings.setVersion(Version);
+                Clob clob = org.hibernate.Hibernate.getLobCreator(session).createClob(ldata);
+                gUserSettings.setLData(clob);
+                session.save(gUserSettings);
+                return true;
+            } else {
+                // rjw: not sure why, but during update the version is being updated from 3 to 4, 
+                // so used executeUpdate instead to just update the 1 field
+                //   gUserSettings.setLData(lData);
+                //   session.update(gUserSettings);
+        
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append("UPDATE G_USER_SETTINGS ");
+                sql.append("SET L_DATA = :ldata ");
+                sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
+                SQLQuery query = session.createSQLQuery(sql.toString());
+                query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
+                // rjw: doing update via execute, needed to treat as string or 
+                //  the L_DATA was getting corrupted.
+                query.setParameter("ldata", ldata);
+                int result = query.executeUpdate();
+                return result > 0;
+            }            
+        } catch (Exception e) {
+            return false;
+        }
     }
     
 }
