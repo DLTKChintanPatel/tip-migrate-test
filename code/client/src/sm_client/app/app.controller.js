@@ -28,27 +28,11 @@ class AppController extends ComponentController {
         this.megaMenuItem = {};
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
-/*        this.menu = [
-            { "value": "AC", "name": "AC" },
-            { "value": "AM", "name": "AM" },
-            { "value": "CA", "name": "CA" },
-            { "value": "CH", "name": "CH" },
-            { "value": "DM", "name": "DM" },
-            { "value": "GT", "name": "GT" },
-            { "value": "IP", "name": "IP" },
-            { "value": "NC", "name": "NC" },
-            { "value": "SN", "name": "SN" },
-            { "value": "SPC", "name": "SPC" },
-            { "value": "SPR", "name": "SPR" },
-            { "value": "SM", "name": "SM" },
-            { "value": "TM", "name": "TM" }
-        ];*/
 
+        this.module = ["AC", "AM", "CA", "CH", "DM", "GT", "IP", "NC", "SN", "SPC", "SPR", "SM", "TM" ];
+        this.selectedModule = this.module[0];
 
-this.module = ["AC", "AM", "CA", "CH", "DM", "GT", "IP", "NC", "SN", "SPC", "SPR", "SM", "TM" ];
-this.selectedModule = this.module[0];
-
-this.getFavoriteTreeView = function (selectedModule) {
+        this.getFavoriteTreeView = function (selectedModule) {
             console.log("selectedModule", selectedModule);            
             var self =this;
               switch (selectedModule) {
@@ -88,6 +72,7 @@ this.getFavoriteTreeView = function (selectedModule) {
                                 break;
                             }
                             case 'SPR': {
+                                //TODO: need to update
                                 //SPR – Software Problem Reporting
                                 //self.dmTreeGridList = self.favorite.sprMenu;
                                 // break;
@@ -108,69 +93,8 @@ this.getFavoriteTreeView = function (selectedModule) {
                 self.treeListOptions = self.getTreeListGridConfig();
         };
 
-
-
         this.favorite = {};
         this.selectedFavoriteMenu = [];
-/*
-        this.$scope.$watch('selectedMenu', function () {
-            console.log($scope.selectedMenu);
-            switch ($scope.selectedMenu.value) {
-                case 'AC': {
-                    self.dmTreeGridList = self.favorite.acMenu;
-                    break;
-                } case 'AM': {
-                    self.dmTreeGridList = self.favorite.amMenu;
-                    break;
-                } case 'CA': {
-                    self.dmTreeGridList = self.favorite.caMenu;
-                    break;
-                } case 'CH': {
-                    self.dmTreeGridList = self.favorite.chMenu;
-                    break;
-                } case 'DM': {
-                    self.dmTreeGridList = self.favorite.dmMenu;
-                    break;
-                } case 'GT': {
-                    self.dmTreeGridList = self.favorite.gtMenu;
-                    break;
-                }
-                case 'IP': {
-                    self.dmTreeGridList = self.favorite.ipMenu;
-                    break;
-                }
-                case 'NC': {
-                    self.dmTreeGridList = self.favorite.ncMenu;
-                    break;
-                }
-                case 'SN': {
-                    self.dmTreeGridList = self.favorite.snMenu;
-                    break;
-                }
-                case 'SPC': {
-                    self.dmTreeGridList = self.favorite.spcMenu;
-                    break;
-                }
-                case 'SPR': {
-                    //SPR – Software Problem Reporting
-                    //self.dmTreeGridList = self.favorite.sprMenu;
-                    // break;
-                }
-                case 'SM': {
-                    self.dmTreeGridList = self.favorite.smMenu;
-                    break;
-                }
-                case 'TM': {
-                    self.dmTreeGridList = self.favorite.tmMenu;
-                    break;
-                }
-                default: {
-                    self.dmTreeGridList = self.favorite.acMenu;
-                }
-            }
-            self.userCanEditFavorites = true;
-            self.treeListOptions = self.getTreeListGridConfig();
-        });*/
 
         this.isManageFavorites = false;
         this.isFavorite = false;
@@ -1097,16 +1021,12 @@ this.getFavoriteTreeView = function (selectedModule) {
         this.setToSelectedFavoriteMenu(this.favorite.chMenu);
         this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
         this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
-
         this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
         this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
         this.setToSelectedFavoriteMenu(this.favorite.smMenu);
         this.setToSelectedFavoriteMenu(this.favorite.snMenu);
         this.setToSelectedFavoriteMenu(this.favorite.spcMenu);
         this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
-
-        console.log(this.selectedFavoriteMenu);
-
         // save on server
         let loginId = this.dataService.getUser().getUserData().loginId;
         let ldata = angular.toJson(this.favorite);
@@ -1210,9 +1130,6 @@ this.getFavoriteTreeView = function (selectedModule) {
     }
 
     getUserFavorites() {
-        // call api to get favorites menu
-        // if favorites is not nul use serve favorites else set default favorites
-
         let loginId = this.dataService.getUser().getUserData().loginId;
         let params = {
             "loginId": loginId
@@ -1230,7 +1147,6 @@ this.getFavoriteTreeView = function (selectedModule) {
                 this.setSelectedFavoriteMenu(ldata.chMenu, this.favorite.chMenu);
                 this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
                 this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
-
                 this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
                 this.setSelectedFavoriteMenu(ldata.ncMenu, this.favorite.ncMenu);
                 this.setSelectedFavoriteMenu(ldata.smMenu, this.favorite.smMenu);
@@ -1244,8 +1160,6 @@ this.getFavoriteTreeView = function (selectedModule) {
     }
 
     setSelectedFavoriteMenu(selectedMenu, defaultMenu) {
-        /*console.log('selectedMenu',selectedMenu);
-        console.log('defaultMenu',defaultMenu);*/
         if (selectedMenu) {
             for (var i = 0; i < defaultMenu.length; i++) {
                 for (var j = 0; j < selectedMenu.length; j++) {
@@ -1280,6 +1194,7 @@ this.getFavoriteTreeView = function (selectedModule) {
             return true;
         }else{
             console.log("You don't have permission to launch the selected link!");
+            //TODO: need to update warning message
             this.warningMessage = "You don't have permission to launch the selected link!";
             angular.element( '#warningMessageAMIAccess' ).modal( 'show' );
             return false;
