@@ -1,4 +1,4 @@
-// LINT_TAG E1629BBC5C61E53BDE66E332A3830D2A1917F9C939F66A73D3B10BA00FF9D4A5
+// LINT_TAG AA37D8A40B260786E924689EEF29F94F27B51BC066327790041D1480A07DCD0D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -66,7 +66,23 @@ class IpInspectInspectController extends IpInspectController {
         } );
 
         $scope.$on( 'IP_RECORD_SAVE', function () {
-            //TODO SAVE RECORD
+            let rows = [];
+            for(var i=0; i < self.ipInspectInspectionGridData.length; i++){
+                if(self.ipInspectInspectionGridData[i].critCode == self.selectedCriteria.critCode){
+                    rows.push(self.ipInspectInspectionGridData[i]);
+                }
+            }
+            self.defer = $.Deferred();
+            self.validateCriteria(rows);
+            self.defer.done( data => {
+                if ( data == true ) {
+                    var saveDefer = self.saveMultiRow( rows );
+                    saveDefer.then( () => {
+                        self.loadInspectionData();
+                    });
+                }
+            });
+
         } );
 
         $scope.$on( 'IP_RECORD_CANCEL', function () {
@@ -994,6 +1010,10 @@ class IpInspectInspectController extends IpInspectController {
         } else {
             this.ipInspectInspectionGridData[this.selectedRowIndex].result = data;
         }
+
+        this.processResultsRemarks(this.ipInspectInspectionGridData[this.selectedRowIndex]);
+        this.domain.setFlagChange( true );
+        this.setHasChanged();
     }
 
     createTimeStamp () {

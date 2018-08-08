@@ -65,7 +65,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_RELEASED}}</label>
-                <input type="date" class="form-control input-sm" ng-disabled="vm.viewOnlyState" ng-model="">
+                <input type="date" class="form-control input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.jobdate">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="schCompleteDate">{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}</label>
@@ -154,10 +154,10 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="">
+                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderDaa.serialNum">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
-                <div dx-check-box="{value: undefined}" ng-disabled="vm.viewOnlyState" ng-model=""></div>
+                <div dx-check-box="{value: undefined}" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.currentSnAssigOnly"></div>
                 <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
             </div>
         </div>
@@ -287,11 +287,11 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_REVISED}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="">
+                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.dateModifiedRouting">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].REVISED_BY}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="">
+                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.whoModifedRouting">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
             </div>
