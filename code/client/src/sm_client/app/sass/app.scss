@@ -3797,3 +3797,82 @@ ul.breadcrumb li a:hover {
 }
 
 .grooveBorder {border-style: groove;}
+
+
+/* Bg Splitter */
+.split-panes 
+{
+  position: relative;
+  height: 100%;
+}
+
+.split-panes > .split-handler 
+{
+  background: transparent;
+  position: absolute;
+  z-index: 999;
+  background-color: #dedede;
+  background-repeat: no-repeat;
+  background-position: 50%;
+}
+
+/* Horizontal */ 
+
+.split-panes.horizontal > .split-handler
+{
+  width: 10px;
+  left: 50%;
+  height: 100%;
+  cursor: ew-resize;
+  background-image:  url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAeCAYAAADkftS9AAAAIklEQVQoU2M4c+bMfxAGAgYYmwGrIIiDjrELjpo5aiZeMwF+yNnOs5KSvgAAAABJRU5ErkJggg==');
+}
+
+.split-panes.horizontal > .split-pane1,
+.split-panes.horizontal > .split-pane2
+{
+  position: absolute;
+  height: auto;
+}
+
+.split-panes.horizontal > .split-pane1
+{
+  width: 50%; 
+  left: 0;
+}
+
+.split-panes.horizontal > .split-pane2
+{
+  left: calc(50% + 10px);
+  right: 0;
+}
+
+/* Vertical */
+
+.split-panes.vertical > .split-handler
+{
+  height: 4px;
+  top: 50%; 
+  left: 0px;
+  right: 0px;
+  width: 100%;
+  background-image:  url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAFAQMAAABo7865AAAABlBMVEVHcEzMzMzyAv2sAAAAAXRSTlMAQObYZgAAABBJREFUeF5jOAMEEAIEEFwAn3kMwcB6I2AAAAAASUVORK5CYII=');
+  cursor: ns-resize;
+}
+
+.split-panes.vertical > .split-pane1,
+.split-panes.vertical > .split-pane2
+{
+  position: absolute;
+  width: 100%;
+}
+
+.split-panes.vertical > .split-pane1
+{
+  height: 50%; 
+}
+
+.split-panes.vertical > .split-pane2
+{
+  top: calc(50% - 10px);
+  bottom: 0px;
+}
