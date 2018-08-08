@@ -1,4 +1,4 @@
-// LINT_TAG 42183320A831A8F818525E0F37B9DF997DB991C0392B769FE60393A6F7160E81
+// LINT_TAG 97CBB45BB34D5812CFCE7C8CA6DB123CDF9F5B02F2255C83B09488A3D490DAA7
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -95,11 +95,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     setSpecificInstructionData(){
-        this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader.businessUnit;
-        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable;
+        this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
+        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
 
-        this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader.businessUnit;
-        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader.attachmentGrp;
+        this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
+        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
     }
 
     savespecificAttachments(group){
