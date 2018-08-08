@@ -6,6 +6,7 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 
 class NonconformanceController extends ComponentController {
     constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -610,10 +611,12 @@ class NonconformanceController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
+            showFirstPane("ShopFloorSplitter");
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
             angular.element( '#pageContent' ).addClass( "no-margin" );
+            hideFirstPane("ShopFloorSplitter");
         }
     }
 

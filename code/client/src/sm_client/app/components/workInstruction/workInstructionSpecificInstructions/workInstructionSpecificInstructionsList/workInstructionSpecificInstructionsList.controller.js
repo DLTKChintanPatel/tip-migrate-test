@@ -1,4 +1,4 @@
-// LINT_TAG 26EC026BA66AF7B1608DC67C0D0BE4A4903CD5B8CBAFA59DC552FA31D9E6CF9E
+// LINT_TAG 1A771B80D3A66FDFEA5CDC42D7901B37BF2920F21A0670AC5DBCB91238867EE5
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -37,6 +37,9 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 

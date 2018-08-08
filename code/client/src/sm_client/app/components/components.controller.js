@@ -1206,6 +1206,11 @@ class ComponentController {
         }
         return warning;
     }
+
+    getSplitterSettings(splitterGenericName) {
+        return this.dataService.getSplitterSettings(this.getUser(), splitterGenericName)
+            .then(data => data);
+    }
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;
