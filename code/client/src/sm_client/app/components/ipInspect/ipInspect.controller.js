@@ -17,6 +17,7 @@ import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCo
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../grid/grid.controller';
+import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
@@ -1997,10 +1998,12 @@ class IpInspectController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
+            showFirstPane("ShopFloorSplitter");
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
             angular.element( '#pageContent' ).addClass( "no-margin" );
+            hideFirstPane("ShopFloorSplitter");
         }
     }
 

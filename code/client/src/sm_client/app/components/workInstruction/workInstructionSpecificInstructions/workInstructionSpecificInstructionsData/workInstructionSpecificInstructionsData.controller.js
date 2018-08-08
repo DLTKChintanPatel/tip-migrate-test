@@ -1,4 +1,4 @@
-// LINT_TAG 67926F5DD1C95A25145975A640A25DACFF3281ABBD798907E900ED94F35C98AF
+// LINT_TAG 97CBB45BB34D5812CFCE7C8CA6DB123CDF9F5B02F2255C83B09488A3D490DAA7
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -22,8 +22,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader.businessUnit,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable,
+            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             viewingDoc: false
         };
 
@@ -34,8 +34,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader.businessUnit,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader.attachmentGrp,
+            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             viewingDoc: false
         };
 
@@ -95,11 +95,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     setSpecificInstructionData(){
-        this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader.businessUnit;
-        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable;
+        this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
+        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
 
-        this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader.businessUnit;
-        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader.attachmentGrp;
+        this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
+        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
     }
 
     savespecificAttachments(group){

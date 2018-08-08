@@ -1,4 +1,4 @@
-// LINT_TAG 64F4CCEE6A892E437924E246F691264BEAE14FDB1A11CB7367CA2AE50F26DFC9
+// LINT_TAG 26439A752BE722C3D5CDB125A89A6F7330852C4F3D9DDFE0EEEA5351DC7A5143
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -22,6 +22,7 @@ class WorkInstructionController extends ComponentController {
         if ( !this.domain.workInstructions ) {
             this.domain.workInstructions = {};
             this.domain.workInstructions.header = {};
+            this.clearSpecificInstructionDomain();
         } else {
             this.setHeader();
         }
@@ -111,7 +112,16 @@ class WorkInstructionController extends ComponentController {
             } );
     }
 
+    clearSpecificInstructionDomain () {
+        this.domain.workInstructions.specificInstructionsIndex = 0;
+        this.domain.workInstructions.specificInstructions = [];
+        this.domain.workInstructions.specificInstructionsHeader = {};
+        this.domain.workInstructions.specificInstructionsText = "";
+        this.domain.workInstructions.specificInstructionsHeaderText = "";
+    }
+
     getSpecificInstructionList ( selectedWo, selectedOpStep ) {
+        this.clearSpecificInstructionDomain();
         let params = {
             "businessUnit":  this.userData.businessUnit,
             "operationCode": selectedOpStep.operationCode,
