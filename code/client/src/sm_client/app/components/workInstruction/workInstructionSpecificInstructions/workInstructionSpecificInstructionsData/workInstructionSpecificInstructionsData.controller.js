@@ -1,4 +1,4 @@
-// LINT_TAG 67926F5DD1C95A25145975A640A25DACFF3281ABBD798907E900ED94F35C98AF
+// LINT_TAG 42183320A831A8F818525E0F37B9DF997DB991C0392B769FE60393A6F7160E81
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -22,8 +22,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader.businessUnit,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable,
+            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             viewingDoc: false
         };
 
@@ -34,8 +34,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader.businessUnit,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader.attachmentGrp,
+            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             viewingDoc: false
         };
 

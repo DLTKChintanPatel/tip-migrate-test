@@ -1,4 +1,4 @@
-// LINT_TAG 23437CF2F04E377E859CB647DE724200E3ABBC693D492834A0733651722168A5
+// LINT_TAG 81EE1321598F9277EFA4B12F343D58643CFEB5D14DCC7D305357DB00D5DD4F07
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -57,16 +57,14 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
                 self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];
             
                 //clear out specific instructions domain
-                self.domain.workInstructions.specificInstructionsIndex = [];
-                self.domain.workInstructions.specificInstructions = [];
-                self.domain.workInstructions.specificInstructionsHeader = [];
-                self.domain.workInstructions.specificInstructionsText = [];
-                self.domain.workInstructions.specificInstructionsHeaderText = [];
+                //this.clearSpecificInstructionDomain();
+
+                this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
+            ///this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
         };
         return gridConfig;
     }

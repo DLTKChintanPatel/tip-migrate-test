@@ -1,4 +1,4 @@
-// LINT_TAG 7F6BD6D273A7535FBE3BCA4C1E71E0C69DBB59FE684D0F70A160E7640877122E
+// LINT_TAG E9287D00C003AB6C62EA8189DC41539ABA6ED6E8A5C559BFA87A23E29A2EC702
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -13,10 +13,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             this.initLanguage( $timeout );
         }
 
-        if(!this.domain.workInstructions.specificInstructionsHeader){
-            this.domain.workInstructions.specificInstructionsHeader = [];
+        if(!this.domain.workInstructions.specificInstructionsHeader) {
+            this.domain.workInstructions.specificInstructionsHeader = null;
         }
-
     }
 
     navToSpecificInstructions(){
@@ -91,6 +90,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             result = false;
         }
         return result;
+    }
+
+    allowEdit() {
+        return this.domain.workInstructions.specificInstructionList !== undefined && this.domain.workInstructions.specificInstructionList !== null;
     }
 
     setSpecificInstruction(data){
@@ -253,11 +256,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         }
                     }else{
                         //clear out specific instructions domain
-                        this.domain.workInstructions.specificInstructionsIndex = [];
-                        this.domain.workInstructions.specificInstructions = [];
-                        this.domain.workInstructions.specificInstructionsHeader = [];
-                        this.domain.workInstructions.specificInstructionsText = [];
-                        this.domain.workInstructions.specificInstructionsHeaderText = [];
+                        this.clearSpecificInstructionDomain();
                     }
                  }
                 });
