@@ -970,6 +970,14 @@ public class WorkOrderDAO extends BaseDAO {
         GWorkOrderType gWorkOrderType = (GWorkOrderType) cr.uniqueResult();
         return gWorkOrderType;
     }
+    
+    public List<GWorkOrderType> getGWorkOrderTypeList(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrderType.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GWorkOrderType> list = cr.list();
+        return list;
+    }
 
     public List<WorkOrderQueryResult> getWorkOrderQueryList(WorkOrderQueryRequestDTO req, List<String> buList) {
         StringBuilder sb = new StringBuilder(2048);
