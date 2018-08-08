@@ -1229,7 +1229,6 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
-
         try {
             session.saveOrUpdate(snUpperLevel);
             tx.commit();
