@@ -1,4 +1,4 @@
-// LINT_TAG 8ABA7301D7A5B661F3554ED7B417EB9FF4DE794DE179EEF101C084EA01051216
+// LINT_TAG A5D78387E05ECBCD2FE1FFF03A2A439509D9D39E2DCC274B50F80907C05EB057
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -212,14 +212,21 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                  if (data.data.message) {
                      this.warningMessage = data.data.message;
                      angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
-                 }
-                 else{
-                    if(this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
+                 } else {
+                    if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
+                        if (!this.domain.workInstructions.specificInstructionList) {
+                            this.domain.workInstructions.specificInstructionList = [];
+                            this.domain.workInstructions.specificInstructionsIndex = 0;
+                        }
                         this.domain.workInstructions.specificInstructionList.push(data.data.snSpecificInstruction);
                         this.domain.workInstructions.specificInstructionsIndex = this.domain.workInstructions.specificInstructionList.length - 1;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-                    }else{
+                    } else {
+                        if (!this.domain.workInstructions.specificInstructionList) {
+                            this.domain.workInstructions.specificInstructionList = [];
+                            this.domain.workInstructions.specificInstructionsIndex = 0;
+                        }
                         this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
