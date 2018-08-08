@@ -1,4 +1,4 @@
-// LINT_TAG E9287D00C003AB6C62EA8189DC41539ABA6ED6E8A5C559BFA87A23E29A2EC702
+// LINT_TAG 8ABA7301D7A5B661F3554ED7B417EB9FF4DE794DE179EEF101C084EA01051216
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -90,10 +90,6 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             result = false;
         }
         return result;
-    }
-
-    allowEdit() {
-        return this.domain.workInstructions.specificInstructionList !== undefined && this.domain.workInstructions.specificInstructionList !== null;
     }
 
     setSpecificInstruction(data){
