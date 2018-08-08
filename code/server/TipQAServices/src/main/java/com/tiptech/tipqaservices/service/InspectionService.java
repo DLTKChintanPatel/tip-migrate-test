@@ -65,6 +65,8 @@ import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -3783,10 +3785,13 @@ public class InspectionService {
         
     }
     
-    
-    
-    
-    
+    public CriteriaUsageListResponseDTO getIpCriteriaUsage(CriteriaUsageListRequestDTO request){
+        CriteriaUsageListResponseDTO response = null;
+        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = inspectionDAO.getIpCriteriaUsage(businessUnitList, request.getCritCode(), request.getCritSn());
+        return response;
+    }
+
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpCommCritWithText requestData = request.getCritRecord();
