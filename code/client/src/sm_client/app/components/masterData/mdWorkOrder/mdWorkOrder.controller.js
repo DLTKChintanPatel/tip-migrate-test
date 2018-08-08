@@ -5,8 +5,8 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class MDWorkOrderController extends MasterDataController {
-    constructor(mdWorkOrderService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('mdWorkOrder', dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor( dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout, $location) {
+        super("mdWorkOrder", dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -139,6 +139,7 @@ class MDWorkOrderController extends MasterDataController {
         //this.domain.currentGridResults = [];
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
+        this.scope.$broadcast('WORK_ORDER_CREATE');
         this.navigateToWorkOrderTab();
     }
 
@@ -175,22 +176,43 @@ class MDWorkOrderController extends MasterDataController {
     }
 
     
-    getWorkOrderData(data){
+    getWorkOrderData( ta ){
         let params = {
             businessUnit: this.userData.businessUnit,
             workOrder: this.domain.selectedListRow.workOrder
         }
-         this.dataService.getWorkOrder(params)
-             .then(data => {
+         this.dataService.getWorkOrder(params).then(data => {
                  $log.info('getWorkOrder: ', data);
                  if (data.data.message) {
                      this.warningMessage = this.getVariMessage(data.data.message);
                      angular.element('#workOrderDetailsWarningModal').modal('show');
                  } else {
                      this.domain.selectedListRow = data.data.workOrder;
+                     this.convertDates(this.domain.selectedListRow);
                      this.scope.$broadcast('WORK_ORDER_CHANGED');
                  }
              });
+    }
+
+    convertDates( elem ) {
+        if ( elem.adddate ) {
+            elem.adddate = new Date(elem.adddate);
+        }
+        if ( elem.jobdate ) {
+            elem.jobdate = new Date(elem.jobdate);
+        }
+        if ( elem.schCompleteDate ) {
+            elem.schCompleteDate = new Date(elem.schCompleteDate);
+        }
+        if ( elem.configEffDate ) {
+            elem.configEffDate = new Date(elem.configEffDate);
+        }
+        if ( elem.dateModifiedRouting ) {
+            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+        }
+        if ( elem.hostLastImportDate ) {
+            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
     }
 
     selectWoGridRow(index) {

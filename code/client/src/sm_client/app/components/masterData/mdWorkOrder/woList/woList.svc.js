@@ -45,13 +45,12 @@ class woListService {
             },
             {
                 alignment: 'center',
-                dataField: '',// find the date
+                dataField: 'jobdate',
                 caption: lang.DATE_RELEASED
             },
             {
                 alignment: 'center',
-                dataField: '',// find the date
-                dataField: '',
+                dataField: 'schCompleteDate',
                 caption: lang.DATE_COMPLETE_SCHED
             },
             {

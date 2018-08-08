@@ -1,4 +1,4 @@
-// LINT_TAG E9287D00C003AB6C62EA8189DC41539ABA6ED6E8A5C559BFA87A23E29A2EC702
+// LINT_TAG A5D78387E05ECBCD2FE1FFF03A2A439509D9D39E2DCC274B50F80907C05EB057
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -90,10 +90,6 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             result = false;
         }
         return result;
-    }
-
-    allowEdit() {
-        return this.domain.workInstructions.specificInstructionList !== undefined && this.domain.workInstructions.specificInstructionList !== null;
     }
 
     setSpecificInstruction(data){
@@ -215,14 +211,21 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                  if (data.data.message) {
                      this.warningMessage = data.data.message;
                      angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
-                 }
-                 else{
-                    if(this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
+                 } else {
+                    if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
+                        if (!this.domain.workInstructions.specificInstructionList) {
+                            this.domain.workInstructions.specificInstructionList = [];
+                            this.domain.workInstructions.specificInstructionsIndex = 0;
+                        }
                         this.domain.workInstructions.specificInstructionList.push(data.data.snSpecificInstruction);
                         this.domain.workInstructions.specificInstructionsIndex = this.domain.workInstructions.specificInstructionList.length - 1;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-                    }else{
+                    } else {
+                        if (!this.domain.workInstructions.specificInstructionList) {
+                            this.domain.workInstructions.specificInstructionList = [];
+                            this.domain.workInstructions.specificInstructionsIndex = 0;
+                        }
                         this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
