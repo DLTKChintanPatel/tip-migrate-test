@@ -15,7 +15,8 @@ let splitterComponent = function() {
             orientation: '@',
             id: '@',
             afterDrag: '&',
-            pagescope: '='
+            pagescope: '=',
+            splitterheight: '@'
         }      
     }
 }

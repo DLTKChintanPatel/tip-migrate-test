@@ -9,20 +9,32 @@ let tipSplitter = angular.module('tipSplitter', [])
 
 export function hideFirstPane(splitterGenericName){
     let splitter = document.getElementById(splitterGenericName) && angular.element(document.getElementById(splitterGenericName));
-    let leftPane = document.getElementById(splitterGenericName + "_pane_0") && angular.element(document.getElementById(splitterGenericName + "_pane_0"));
-    let rightPane = document.getElementById(splitterGenericName + "_pane_1") && angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+    let firstPane = document.getElementById(splitterGenericName + "_pane_0") && angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+    let secondPane = document.getElementById(splitterGenericName + "_pane_1") && angular.element(document.getElementById(splitterGenericName + "_pane_1"));
     let splitHandler = document.getElementById(splitterGenericName + "_split_handler") && angular.element(document.getElementById(splitterGenericName + "_split_handler"));
-    if(leftPane && rightPane && splitHandler) {
-        leftPane.css("width", "0");
-        leftPane.css("display", "none");
-        let splitHandlerWidth = splitHandler[0].getBoundingClientRect().width;
-        if(splitHandlerWidth > 0) {
-            splitHandler[0].setAttribute("width", splitHandler[0].getBoundingClientRect().width);
+    if(firstPane && secondPane && splitHandler) {
+        if(splitter[0].getAttribute("orientation") == "vertical") {
+            firstPane.css("height", "0");
+            firstPane.css("display", "none");
+            let splitHandlerheight = splitHandler[0].getBoundingClientRect().height;
+            if(splitHandlerheight > 0) {
+                splitHandler[0].setAttribute("height", splitHandlerheight);
+            }
+            splitHandler.css("height", "0");
+            splitHandler.css("display", "none");
+            secondPane.css("top", "0");
+        } else {
+            firstPane.css("width", "0");
+            firstPane.css("display", "none");
+            let splitHandlerWidth = splitHandler[0].getBoundingClientRect().width;
+            if(splitHandlerWidth > 0) {
+                splitHandler[0].setAttribute("width", splitHandlerWidth);
+            }
+            splitHandler.css("width", "0");
+            splitHandler.css("display", "none");
+            secondPane.css("left", "0");
+            splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
         }
-        splitHandler.css("width", "0");
-        splitHandler.css("display", "none");
-        rightPane.css("left", "0");
-        splitter.css("height", Math.max(leftPane[0].getBoundingClientRect().height, rightPane[0].getBoundingClientRect().height));
     } else {
         let splitter = document.getElementById(splitterGenericName);
         if(splitter) {
@@ -33,34 +45,48 @@ export function hideFirstPane(splitterGenericName){
   
 export function showFirstPane(splitterGenericName){
     let splitter = angular.element(document.getElementById(splitterGenericName));
-    let leftPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
-    let rightPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+    let firstPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+    let secondPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
     let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
     let vm = angular.element(document.getElementById(splitterGenericName)).scope().vm;
     vm.getSplitterSettings(splitterGenericName)
         .then(data => {
-            let width = "50%";
+            let size = "50%";
             if(data.message){
                 console.log(data);
             } else {
                 let ldata = JSON.parse(data.ldata);
                 if(ldata) {
-                    if(ldata.orientation == "horizontal") {
-                        width = ldata.size;
-                        leftPane.css("width", width);
-                        leftPane.css("display", "");
-                        width = leftPane[0].getBoundingClientRect().width;
+                    size = ldata.size;
+                    if(splitter[0].getAttribute("orientation") == "vertical") {
+                        firstPane.css("height", size);
+                        firstPane.css("display", "");
+                        size = firstPane[0].getBoundingClientRect().height;
+                        let handlerHeight = splitHandler[0].getAttribute("height");
+                        handlerHeight = Number(handlerHeight);
+                        if(isNaN(handlerHeight) || handlerHeight == 0) {
+                            handlerHeight = 10;
+                        }
+                        splitHandler.css("top", size);
+                        splitHandler.css("display", "");
+                        splitHandler.css("height", handlerHeight);
+                        size += handlerHeight;
+                        secondPane.css("top", size);
+                    } else {
+                        firstPane.css("width", size);
+                        firstPane.css("display", "");
+                        size = firstPane[0].getBoundingClientRect().width;
                         let handlerWidth = splitHandler[0].getAttribute("width");
                         handlerWidth = Number(handlerWidth);
                         if(isNaN(handlerWidth) || handlerWidth == 0) {
                             handlerWidth = 10;
                         }
-                        splitHandler.css("left", width);
+                        splitHandler.css("left", size);
                         splitHandler.css("display", "");
                         splitHandler.css("width", handlerWidth);
-                        width += handlerWidth;
-                        rightPane.css("left", width);
-                        splitter.css("height", Math.max(leftPane[0].getBoundingClientRect().height, rightPane[0].getBoundingClientRect().height));
+                        size += handlerWidth;
+                        secondPane.css("left", size);
+                        splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
                     }
                 }
             }

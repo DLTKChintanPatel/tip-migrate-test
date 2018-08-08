@@ -13,13 +13,20 @@ let splitterLink = function(scope, element, attrs) {
     var dx = 0;
     var drag = false;
     var lastPosition = 0;
+    var totalSizeToCalculatePercentage = 0;
+    if(vertical) {
+      totalSizeToCalculatePercentage = bounds.height;
+      element.css("height", scope.splitterheight);
+    } else {
+      totalSizeToCalculatePercentage = bounds.width;
+    }
 
     if(isNaN(pane1Min) && pane1Min.includes("px")) {
       pane1Min = Number(pane1Min.substring(0, pane1Min.indexOf("px")));
       pane1Min = isNaN(pane1Min) ? 0 : pane1Min;
     } else {
       pane1Min = Number(pane1Min);
-      pane1Min = isNaN(pane1Min) ? 0 : bounds.width * pane1Min / 100;
+      pane1Min = isNaN(pane1Min) ? 0 : totalSizeToCalculatePercentage * pane1Min / 100;
     }
 
     if(isNaN(pane2Min) && pane2Min.includes("px")) {
@@ -27,45 +34,63 @@ let splitterLink = function(scope, element, attrs) {
       pane2Min = isNaN(pane2Min) ? 0 : pane2Min;
     } else {
       pane2Min = Number(pane2Min);
-      pane2Min = isNaN(pane2Min) ? 0 : bounds.width * pane2Min / 100;
+      pane2Min = isNaN(pane2Min) ? 0 : totalSizeToCalculatePercentage * pane2Min / 100;
     }
 
-    if(pane1Min + pane2Min >= bounds.width) {
+    if(pane1Min + pane2Min >= totalSizeToCalculatePercentage) {
       alert("Left and Right pane width is not correct");
     }
 
-    if(!vertical) {
-      let hideFirstPane = element[0].getAttribute('hideFirstPane');
-      if(hideFirstPane && hideFirstPane == 'true') {
+    let hideFirstPane = element[0].getAttribute('hideFirstPane');
+    if(hideFirstPane && hideFirstPane == 'true') {
+      if(vertical) {
+        pane1.elem.css("height", "0");
+        pane1.elem.css("display", "none");
+        handler.css("height", "0");
+        handler.css("top", "0");
+        handler.css("display", "none");
+        handler[0].setAttribute("height", "10");
+        pane2.elem.css("top", "0");
+      } else {
         pane1.elem.css("width", "0");
         pane1.elem.css("display", "none");
         handler.css("width", "0");
+        handler.css("left", "0");
         handler.css("display", "none");
         handler[0].setAttribute("width", "10");
         pane2.elem.css("left", "0");
-      } else {
-        scope.pagescope.dataService.getSplitterSettings(scope.pagescope.getUser(), scope.id)
-        .then(data => {
-          let width = "50%";
-          if(data.message) {
-            console.log(data);
-          } else {
-            let ldata = JSON.parse(data.ldata);
-            if(ldata) {
-              if(ldata.orientation == "horizontal"){
-                width = ldata.size;
-                  pane1.elem.css("width", width);
-                  width = pane1.elem[0].getBoundingClientRect().width;
-                  handler.css("left", width);
-                  let handlerWidth = 10;
-                  handler.css("width", handlerWidth);
-                  width += handlerWidth;
-                  pane2.elem.css("left", width);
-              }
-            }
-          }
-        })
       }
+    } else {
+      scope.pagescope.dataService.getSplitterSettings(scope.pagescope.getUser(), scope.id)
+      .then(data => {
+        let size = "50%";
+        if(data.message) {
+           console.log(data);
+        } else {
+          let ldata = JSON.parse(data.ldata);
+          if(ldata) {
+            let handlerSize = 10;
+            size = ldata.size;
+            if(ldata.orientation == "horizontal"){
+              pane1.elem.css("width", size);
+              size = pane1.elem[0].getBoundingClientRect().width;
+              handler.css("left", size);
+              handler.css("width", handlerSize);
+              size += handlerSize;
+              pane2.elem.css("left", size);
+           } else {
+            pane1.elem.css("height", size);
+            size = pane1.elem[0].getBoundingClientRect().height;
+            handler.css("top", size);
+            handler.css("height", handlerSize);
+            size += handlerSize;
+            pane2.elem.css("top", size);
+           }
+         }
+       }
+     })
+    }
+    if(!vertical) {
       element.css("height", Math.max(pane1.elem[0].getBoundingClientRect().height, pane2.elem[0].getBoundingClientRect().height));
     }
     
@@ -77,20 +102,24 @@ let splitterLink = function(scope, element, attrs) {
       var pos = 0;
       
       if (vertical) {
-
-        var height = bounds.bottom - bounds.top;
-        pos = ev.clientY - bounds.top;
-
-        if (pos < pane1Min) return;
-        if (height - pos < pane2Min) return;
-
-        handler.css('top', pos + 'px');
-        pane1.elem.css('height', pos + 'px');
-        pane2.elem.css('top', pos + 'px');
-  
+        var pane1Height = pane1.elem[0].getBoundingClientRect().height;
+        var pane2Height = pane2.elem[0].getBoundingClientRect().height;
+        pos = ev.clientY - lastPosition;
+        if (pane1Height + pos < pane1Min) 
+          return;
+        if (pane2Height - pos < pane2Min) 
+          return;
+        dx = pane1Height + pos;
+        pane1.elem.css('height', dx + 'px');
+        let handlerHeight = handler[0].getBoundingClientRect().height;
+        handlerHeight = Number(handlerHeight);
+        if(isNaN(handlerHeight) || handlerHeight == 0) {
+          handlerHeight = 10;
+        }
+        handler.css('top', dx + 'px');
+        pane2.elem.css('top', dx + handlerHeight + 'px');
+        lastPosition = ev.clientY;
       } else {
-
-        var totalWidth = bounds.right - bounds.left;
         var pane1Width = pane1.elem[0].getBoundingClientRect().width;
         var pane2Width = pane2.elem[0].getBoundingClientRect().width;
         pos = ev.clientX - lastPosition;
@@ -101,6 +130,10 @@ let splitterLink = function(scope, element, attrs) {
         dx = pane1Width + pos;
         pane1.elem.css('width', dx + 'px');
         let handlerWidth = handler[0].getBoundingClientRect().width;
+        handlerWidth = Number(handlerWidth);
+        if(isNaN(handlerWidth) || handlerWidth == 0) {
+          handlerWidth = 10;
+        }
         handler.css('left', dx + 'px');
         pane2.elem.css('left', dx + handlerWidth + 'px');
         lastPosition = ev.clientX;
@@ -110,14 +143,24 @@ let splitterLink = function(scope, element, attrs) {
     handler.bind('mousedown', function (ev) { 
       ev.preventDefault();
       drag = true;
-      lastPosition = ev.clientX; 
+      if(vertical) {
+        lastPosition = ev.clientY;
+      } else {
+        lastPosition = ev.clientX; 
+      }
     });
     
     angular.element(document).bind('mouseup', function (ev) {
       if(drag) {
         scope.afterDrag();
         drag = false;
-        scope.pagescope.dataService.setSplitterSettings(scope.pagescope.getUser(), scope.id, {"orientation": scope.orientation, "size": scope.panes[0].elem[0].getBoundingClientRect().width}).then(data => {})
+        let size = 0;
+        if(vertical) {
+          size =  scope.panes[0].elem[0].getBoundingClientRect().width;
+        } else {
+          size =  scope.panes[0].elem[0].getBoundingClientRect().height;
+        }
+        scope.pagescope.dataService.setSplitterSettings(scope.pagescope.getUser(), scope.id, {"orientation": scope.orientation, "size": size}).then(data => {})
       }
     });
   }
