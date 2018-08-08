@@ -1,4 +1,4 @@
-// LINT_TAG 68C010BDB11528BF082EDC529FF8EF25FF2CEBBA18EC38E3A854C2399D1D2D81
+// LINT_TAG B4B08EFC2068707448D18426165E87D44C829DB13B165B92B1984345C60C0FFE
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -33,6 +33,8 @@ import './operationToCommonRelation/operationToCommonRelation';
 import './partGroupToCommonRelation/partGroupToCommonRelation';
 import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
+import './serialAssign/serialAssign';
+import './workInstruction/workInstruction';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -60,6 +62,7 @@ export default angular.module( 'app.components', [
     'app.shopfloorexecution',
     'app.ipinspect',
     'app.fai',
+    'serialAssign',
     'app.documentviewer',
     'app.specificcriteria',
     'app.ipcommoncriteria',
@@ -71,6 +74,7 @@ export default angular.module( 'app.components', [
     'app.partgrouptocommonrelation',
     'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
+    'app.workinstruction',
     error.name,
     'angularjs-dropdown-multiselect'
 ] )

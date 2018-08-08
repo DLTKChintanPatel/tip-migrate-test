@@ -1,3 +1,4 @@
+// LINT_TAG EEF258DC2633A87B6E8503EDC1B9B9EA76E256527C299D8635D9BFD30838ED43
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -198,7 +199,7 @@ class FaiQueryController extends FaiController {
             },
             {
                 "id":               "reviewedBy",
-                "elementType":      "searchableinput",
+                "elementType":      "mixedcasesearchableinput",
                 "displayLabelID":   "REVIEWED_BY",
                 "isVisible":        true,
                 "isReadOnly":       false,
@@ -436,7 +437,7 @@ class FaiQueryController extends FaiController {
             },
             {
                 "id":               "completedBy",
-                "elementType":      "searchableinput",
+                "elementType":      "mixedcasesearchableinput",
                 "displayLabelID":   "COMPLETED_BY",
                 "isVisible":        true,
                 "isReadOnly":       false,

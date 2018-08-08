@@ -1,4 +1,4 @@
-// LINT_TAG 69A61EB26C19D31C6EB66440C09F20D23BEF26B2DCD5A3B346D472C2D0033F4C
+// LINT_TAG 351C2A3D6FA6037846E815C63D6056742048D858C5A192E24E621D5CB7A8F35D
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -110,34 +110,33 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         }
     }
 
-    setSpecificInstructions () {
-        if ( this.instructionData.instructionData.length > 0 ) {
-            let thisInstruction = this.instructionData.instructionData[this.currentIndex];
-            if ( thisInstruction.attatchment ) {
-                this.instructionImage = thisInstruction.attatchment.attachment;
-            } else {
-                this.instructionImage = null;
-            }
+    setSpecificInstructions() {
+        this.instructionImage = null;
+        this.memoText = null;
+        $("#instructionsMemo").html("");
+        this.instructionAttachSettings.attachmentGrp = 0;
 
-            this.memoText = thisInstruction.memoText;
-            $( "#instructionsMemo" ).html( this.memoText );
-            this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
-            this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
-            this.zoom = 1;
-            $( '#sfeImageDiv img' ).css( 'transform', 'scale(' + this.zoom + ')' );
-        } else {
-            this.instructionImage = null;
-            this.memoText = null;
-            $( "#instructionsMemo" ).html( "" );
-            this.instructionAttachSettings.attachmentGrp = 0;
+        if (this.instructionData.instructionData.length > 0) {
+            let thisInstruction = this.instructionData.instructionData[this.currentIndex];
+            if (thisInstruction) {
+                if (thisInstruction.attatchment) {
+                    this.instructionImage = thisInstruction.attatchment.attachment;
+                }
+                this.memoText = thisInstruction.memoText;
+                $("#instructionsMemo").html(this.memoText);
+                this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
+                this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
+                this.zoom = 1;
+                $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+            }
         }
 
-        if ( this.instructionImage == null ) {
-            if ( angular.element( "#sfeImageDiv" ).is( ":visible" ) ) {
+        if (this.instructionImage == null) {
+            if (angular.element("#sfeImageDiv").is(":visible")) {
                 this.toggleImage();
             }
         } else {
-            if ( angular.element( "#sfeImageDiv" ).is( ":hidden" ) ) {
+            if (angular.element("#sfeImageDiv").is(":hidden")) {
                 this.toggleImage();
             }
         }
@@ -148,7 +147,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             angular.element( "#sfeImageDiv" ).toggle();
             if ( angular.element( "#sfeImageDiv" ).is( ":visible" ) ) {
                 angular.element( "#instructionsMemo" ).css( 'height', '150px' );
-            }else {
+            } else {
                 angular.element( "#instructionsMemo" ).css( 'height', '600px' );
             }
         } else {

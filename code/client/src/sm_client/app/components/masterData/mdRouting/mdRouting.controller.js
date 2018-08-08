@@ -1,3 +1,4 @@
+// LINT_TAG 2F452F0E5C5B27DEEE7F5AA45069AF9276F65979C224386C16297D2D8020125F
 'use strict';
 import masterDataController from '../masterData.controller';
 import $log from 'hlog';
@@ -36,11 +37,11 @@ class mdRoutingController extends masterDataController {
 
     }
 
-    getRouteCodeData(data,onClick){
+    getRouteCodeData(routeData,onClick){
         let params = {
             businessUnit: this.userData.businessUnit,
-            routeCode: data.routeCode,
-            routeRev: data.routeRev,
+            routeCode: routeData.routeCode,
+            routeRev: routeData.routeRev,
             rStatus: this.domain.active ? "A" : "I"
         }
          this.dataService.getRoutingData(params)
@@ -156,11 +157,22 @@ class mdRoutingController extends masterDataController {
     }
 
     allowCopy(){
-        let result = true;
-        if(this.domain.recordEdited == true){
-            result = false;
+        let result = false;
+        if(this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode){
+            result = true;
         }
         return result;
+    }
+
+    copyRouting(){
+        this.domain.selectedRouting = null;
+        this.domain.newRecord = true;
+        this.domain.recordEdited = true;
+        this.domain.routingData.routeCode.routeRev = 1;
+        this.domain.routingData.routeCode.whoModified = this.userData.loginId;
+        this.domain.routingData.routeCode.routingSequenceId = 0;
+        this.domain.routingData.routeCode.routeCode = "";
+        this.Scope.$broadcast('ROUTING_CREATE');
     }
 
     createRouting(){

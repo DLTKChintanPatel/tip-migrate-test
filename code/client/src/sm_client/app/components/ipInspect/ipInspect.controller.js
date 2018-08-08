@@ -1,4 +1,4 @@
-// LINT_TAG 5182E3EA202D248340D5D55634C57C3C1F1366E107D0C965CB5AF60A6FD1A151
+// LINT_TAG 382CAB88808857D1A8D43DA971A9BD00ED48E63E43EBD4E1299A47150D1DD22
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -66,11 +66,7 @@ class IpInspectController extends ComponentController {
         this.getIPTypeList().then( data => {
             $log.info( "IPTypeList: ", data );
             if ( data.message ) {
-                if ( self.vari[0][data.message] ) {
-                    self.setIpInspectMessage( self.vari[0][data.message] );
-                } else {
-                    self.setIpInspectMessage( data.message );
-                }
+                self.setIpInspectMessage( self.getVariMessage( data.message ) );
                 angular.element( '#ipInspectWarn' ).modal( 'show' );
             } else {
                 self.domain.ipTypes = data.types;
@@ -567,7 +563,7 @@ class IpInspectController extends ComponentController {
                 "elementType":    "number",
                 "displayLabelID": "INSPQTY",
                 "isVisible":      true,
-                "isReadOnly":     this.isSerialized ? true : false,
+                "isReadOnly":     this.isSerialized(),
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "newRec",
@@ -1238,6 +1234,20 @@ class IpInspectController extends ComponentController {
         }
     }
 
+    priorStepOrdersIncomplete ( row, gridData ) {
+        let response = null;
+        if ( row && gridData && gridData.length > 1 ) {
+            let selectedRowIndex = gridData.indexOf( row );
+            for ( let i = 0;i < selectedRowIndex;i++ ) {
+                if ( gridData[i].operationStatus != "C" ) {
+                    response = gridData[i].operationCode;
+                    break;
+                }
+            }
+        }
+        return response;
+    }
+
     // User pushed the + button on the IP Inspect nav bar
     createIPInspect () {
         $log.info( "createIPInspect" );
@@ -1247,6 +1257,12 @@ class IpInspectController extends ComponentController {
         if ( this.domain.locus == 'SFE' ) {
             woInfo = this.domain.woInfo;
             step = this.domain.step;
+            let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
+            if ( priorOpCompleted ) {
+                this.setIpInspectMessage( this.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace( "%1%", priorOpCompleted ) );
+                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                return;
+            }
         } else {
             //TODO figure out standalone version
         }
@@ -1595,21 +1611,24 @@ class IpInspectController extends ComponentController {
         if ( this.ipTraceGridData ) {
             for ( let i = 0; i < this.ipTraceGridData.length; i++ ) {
                 if ( this.dateCode ) {
-                    this.ipTraceGridData[i].dateCode = this.dateCode;
+                    this.ipTraceGridData[i].dateCode = this.dateCode.toUpperCase();
                 } else {
                     delete this.ipTraceGridData[i].dateCode;
                 }
                 if ( this.lotCode ) {
-                    this.ipTraceGridData[i].lotCode = this.lotCode;
+                    this.ipTraceGridData[i].lotCode = this.lotCode.toUpperCase();
                 } else {
                     delete this.ipTraceGridData[i].lotCode;
                 }
                 if ( this.heatCode ) {
-                    this.ipTraceGridData[i].heatCode = this.heatCode;
+                    this.ipTraceGridData[i].heatCode = this.heatCode.toUpperCase();
                 } else {
                     delete this.ipTraceGridData[i].heatCode;
                 }
             }
+            this.dateCode = null;
+            this.lotCode = null;
+            this.heatCode = null;
             $log.info( "defaultTraceable: ", this.ipTraceGridData );
             let dataGrid = getGridInstance( this.ipTraceGridContainer );
             dataGrid.refresh();
@@ -1640,19 +1659,28 @@ class IpInspectController extends ComponentController {
                 "alignment":    "center",
                 "dataField":    "dateCode",
                 "caption":      lang.DATE_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "lotCode",
                 "caption":      lang.LOT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "heatCode",
                 "caption":      lang.HEAT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
@@ -1669,19 +1697,28 @@ class IpInspectController extends ComponentController {
                 "alignment":    "center",
                 "dataField":    "dateCode",
                 "caption":      lang.DATE_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "lotCode",
                 "caption":      lang.LOT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
                 "dataField":    "heatCode",
                 "caption":      lang.HEAT_CODE,
-                "allowEditing": true
+                "allowEditing":  true,
+                "customizeText": function(cell) {
+                    return cell.valueText.toUpperCase();
+                }
             },
             {
                 "alignment":    "center",
@@ -1744,6 +1781,17 @@ class IpInspectController extends ComponentController {
     saveTraceable () {
         this.domain.ipDto.serialList = [];
         this.domain.ipDto.serialList = angular.copy( this.ipTraceGridData );
+        this.domain.ipDto.serialList.forEach( function(elem) {
+            if ( elem.dateCode ) {
+                elem.dateCode = elem.dateCode.toUpperCase();
+            }
+            if ( elem.heatCode ) {
+                elem.heatCode = elem.heatCode.toUpperCase();
+            }
+            if ( elem.lotCode ) {
+                elem.lotCode = elem.lotCode.toUpperCase();
+            }
+        } );
         if ( this.isSerialized() ) {
             this.newRec.lotQty = this.domain.ipDto.serialList.length;
         }

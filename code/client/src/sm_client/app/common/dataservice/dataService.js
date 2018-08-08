@@ -1,4 +1,4 @@
-// LINT_TAG 369254A52A085ED116D70B36F3687FAF1E912479D5BF94E0DA34B68D34D73FD4
+// LINT_TAG 6C79D8C8FD810CF342B138FC88146DED85C819879E49DB77AAED1B0A3EAC1F31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -902,7 +902,7 @@ class DataService {
         return this.doPut( 'getWOStatus', request );
     }
 
-    getSpecificWOStatus ( workOrder, operationCode, stepOrder, subStepOrder ) {
+    getSpecificWOStatus ( workOrder, operationCode, stepOrder, subStepOrder, serials, partNum, isSerialized ) {
         const userData = this.getUser().getUserData();
         const request = {
             "businessUnit":       userData.businessUnit,
@@ -911,8 +911,9 @@ class DataService {
             "operation":          operationCode,
             "stepOrder":          stepOrder,
             "subStepOrder":       subStepOrder,
-            "serials":            userData.serials,
-            "partNum":            userData.partNum
+            "serials":            serials,
+            "partNum":            partNum,
+            "isSerialized":       isSerialized
         };
         return this.doPut( 'getWOStatus', request );
     }
@@ -1196,6 +1197,14 @@ class DataService {
 
     getDescriptionListsData () {
         return this.doPut( 'ipMaintenance/getSpecCritDetailDropDownInfo' );
+    }
+
+    createMultipleIpCriteriaFromCopyWiz(params){
+        return this.doPut( 'ipMaintenance/createMultipleIpCriteriaFromCopyWiz', params );
+    }
+
+    validateIpSpecCritList(params){
+        return this.doPut( 'ipMaintenance/validateIpSpecCritList', params );
     }
 
     getIpCriteriaHistory ( params ) {
@@ -2821,10 +2830,6 @@ class DataService {
         return this.doPut( 'sf/getSessionVars', params );
     }
 
-    getTestInspectList ( qryParms ) {
-        return this.doPut( 'testinspect/gettestinspectlist', qryParms );
-    }
-
     findAlternatePartList ( params ) {
         return this.doPut( 'find/getAlternatePart', params );
     }
@@ -3133,7 +3138,7 @@ class DataService {
     getIpCommToCommonCriteria ( params ) {
         return this.doPut( 'getIpCommodityToCommonCriteria', params );
     }
-    
+
     getIpCommodityToCommonCriteriaList ( params ) {
         return this.doPut( 'getIpCommodityToCommonCriteriaList', params );
     }
@@ -3177,7 +3182,7 @@ class DataService {
         return this.doPut( 'getIpProcessToCommonCriteria', params );
     }
 
-    saveOrUpdateIpProcessToCommonCriteria  ( params ) {
+    saveOrUpdateIpProcessToCommonCriteria ( params ) {
         return this.doPut( 'createOrUpdateIpProcessToCommonCriteria', params );
     }
 
@@ -3273,7 +3278,6 @@ class DataService {
         return this.doPut( 'deletespecificinstructiondata', params );
     }
 
-    
     saveUserFavorites ( params ) {
         return this.doPut( 'web/setUserFavorites', params );
     }

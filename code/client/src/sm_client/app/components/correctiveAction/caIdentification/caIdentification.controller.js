@@ -1,3 +1,4 @@
+// LINT_TAG CC3AA043A91D4FCE14A001F0B3F8FB01093347C751915D759D45D417C4C2515C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -715,7 +716,7 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id":                      "whoModified",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,

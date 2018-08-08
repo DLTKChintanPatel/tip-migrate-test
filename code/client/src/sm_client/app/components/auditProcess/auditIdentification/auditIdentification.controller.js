@@ -1,8 +1,9 @@
+// LINT_TAG F369457B1B797EA7EB8D19A97200BDD4A9FC80099868FC28FC57C870BFE7AC0E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 import GridController from '../../grid/grid.controller';
-import {getToolBarConfig, initGridStateStoring, getGridInstance, gridGetRowIndexByKey, gridDeleteRow  } from '../../grid/grid.controller';
+import {getToolBarConfig, initGridStateStoring, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller'
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
@@ -299,7 +300,7 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     updateLocationList(){
-        this.auditIdentificationData.amRecord.locationCodeList  = this.domain.locationCodes;
+        this.auditIdentificationData.amRecord.locationCodeList = this.domain.locationCodes;
     }
 
     updateFactoryCodeList(){
@@ -325,7 +326,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.dataChanged = true;
         if(this.userData.restrictSupplier){
             this.auditIdentificationData.amRecord.siteCodeList = [];
-            let supplier =  this.auditIdentificationData.amRecord.supplier;
+            let supplier = this.auditIdentificationData.amRecord.supplier;
             for (var i in this.userData.supplierSiteCodeMap[supplier]) {
                 this.auditIdentificationData.amRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[supplier][i]);
             }
@@ -371,7 +372,7 @@ class AuditIdentificationController extends AuditProcessController {
         //Create the layout object for persistence.
         let uiLayout = { criticalView: criticalView, standardView: standardView, adminDrawerView: adminDrawerView };
         //Convert layout object to a string.
-        let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
         let params = {
             loginId: this.userData.loginId,
             screenName: this.name,
@@ -543,7 +544,7 @@ class AuditIdentificationController extends AuditProcessController {
             {
                 id: 2,
                 elementType: "attachmentbarWithTextareaAndButton",
-                displayLabelID: "STANDARD_AUDIT_OBJECTIVE",  //"Standard Audit Objective",
+                displayLabelID: "STANDARD_AUDIT_OBJECTIVE", //"Standard Audit Objective",
                 displayButtonID:"INSERT",
                 ngClickEventName: "insertMemoText",
                 isVisible: true,
@@ -600,7 +601,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 7,
-                elementType: "searchableinput",
+                elementType: "mixedcasesearchableinput",
                 displayLabelID: "TO_BE_AUDITED",
                 isVisible: true,
                 isReadOnly: false,
@@ -621,7 +622,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 9,
-                elementType: "searchableinput",
+                elementType: "mixedcasesearchableinput",
                 displayLabelID: "ASSIGNED_TO",
                 isVisible: true,
                 isReadOnly: false,
@@ -723,7 +724,7 @@ class AuditIdentificationController extends AuditProcessController {
             },
             {
                 id: 18,
-                elementType: "input",
+                elementType: "mixedcaseinput",
                 displayLabelID: "REVISED_BY",
                 isVisible: true,
                 isReadOnly: true,
@@ -930,40 +931,40 @@ class AuditIdentificationController extends AuditProcessController {
         this.gridContainerForProcessCodeList = this.enums.AUDIT_PROCESS_CODE_GRID_CONTAINER;
         this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
-        this.gridConfigForProcessCodeList['selection'] = { mode: "multiple" }
-        this.gridConfigForProcessCodeList['columns'] = this.auditIdentificationService.getProcessCodeListGridColumns(vari[0], this.$scope, this.$compile);
-        this.gridConfigForProcessCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForProcessCodeList, this.processCodeListGenericName);
-        this.gridConfigForProcessCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.gridConfigList, this.vari[0]);
+        this.gridConfigForProcessCodeList.selection = { mode: "multiple" }
+        this.gridConfigForProcessCodeList.columns = this.auditIdentificationService.getProcessCodeListGridColumns(vari[0], this.$scope, this.$compile);
+        this.gridConfigForProcessCodeList.stateStoring = initGridStateStoring(this, this.gridContainerForProcessCodeList, this.processCodeListGenericName);
+        this.gridConfigForProcessCodeList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.gridConfigList, this.vari[0]);
     }
 
     setCommodityCodeListGridAndData(vari) {
         this.gridContainerForCommodityCodeList = this.enums.AUDIT_COMMODITY_CODE_GRID_CONTAINER;
         this.commodityCodeListGenericName = this.enums.AUDIT_COMMODITY_CODE_GRID_GENERIC_NAME;
         this.gridConfigForCommodityCodeList = new GridController().getGridDefaultConfig();
-        this.gridConfigForCommodityCodeList['selection'] = { mode: "multiple" }
-        this.gridConfigForCommodityCodeList['columns'] = this.auditIdentificationService.getCommodityCodeListGridColumns(vari[0], this.$scope, this.$compile);
-        this.gridConfigForCommodityCodeList['stateStoring'] = initGridStateStoring(this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName);
-        this.gridConfigForCommodityCodeList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.gridConfigList, this.vari[0]);
+        this.gridConfigForCommodityCodeList.selection = { mode: "multiple" }
+        this.gridConfigForCommodityCodeList.columns = this.auditIdentificationService.getCommodityCodeListGridColumns(vari[0], this.$scope, this.$compile);
+        this.gridConfigForCommodityCodeList.stateStoring = initGridStateStoring(this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName);
+        this.gridConfigForCommodityCodeList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainerForCommodityCodeList, this.commodityCodeListGenericName, this.gridConfigList, this.vari[0]);
     }
 
     setPartGroupListGridAndData(vari) {
         this.gridContainerForPartGroupList = this.enums.AUDIT_PART_GROUP_GRID_CONTAINER;
         this.partGroupListGenericName = this.enums.AUDIT_PART_GROUP_GRID_GENERIC_NAME;
         this.gridConfigForPartGroupList = new GridController().getGridDefaultConfig();
-        this.gridConfigForPartGroupList['selection'] = { mode: "multiple" }
-        this.gridConfigForPartGroupList['columns'] = this.auditIdentificationService.getPartGroupListGridColumns(vari[0], this.$scope, this.$compile);
-        this.gridConfigForPartGroupList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartGroupList, this.partGroupListGenericName);
-        this.gridConfigForPartGroupList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.gridConfigList, this.vari[0]);
+        this.gridConfigForPartGroupList.selection = { mode: "multiple" }
+        this.gridConfigForPartGroupList.columns = this.auditIdentificationService.getPartGroupListGridColumns(vari[0], this.$scope, this.$compile);
+        this.gridConfigForPartGroupList.stateStoring = initGridStateStoring(this, this.gridContainerForPartGroupList, this.partGroupListGenericName);
+        this.gridConfigForPartGroupList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainerForPartGroupList, this.partGroupListGenericName, this.gridConfigList, this.vari[0]);
     }
 
     setPartNumberListGridAndData(vari) {
         this.gridContainerForPartNumberList = this.enums.AUDIT_PART_NUMBER_GRID_CONTAINER;
         this.partNumberListGenericName = this.enums.AUDIT_PART_NUMBER_GRID_GENERIC_NAME;
         this.gridConfigForPartNumberList = new GridController().getGridDefaultConfig();
-        this.gridConfigForPartNumberList['selection'] = { mode: "multiple" }
-        this.gridConfigForPartNumberList['columns'] = this.auditIdentificationService.getPartNumberListGridColumns(vari[0], this.$scope, this.$compile);
-        this.gridConfigForPartNumberList['stateStoring'] = initGridStateStoring(this, this.gridContainerForPartNumberList, this.partNumberListGenericName);
-        this.gridConfigForPartNumberList['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.gridConfigList, this.vari[0]);
+        this.gridConfigForPartNumberList.selection = { mode: "multiple" }
+        this.gridConfigForPartNumberList.columns = this.auditIdentificationService.getPartNumberListGridColumns(vari[0], this.$scope, this.$compile);
+        this.gridConfigForPartNumberList.stateStoring = initGridStateStoring(this, this.gridContainerForPartNumberList, this.partNumberListGenericName);
+        this.gridConfigForPartNumberList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainerForPartNumberList, this.partNumberListGenericName, this.gridConfigList, this.vari[0]);
     }
 
     applyMenuItemAccess() {
@@ -1228,7 +1229,7 @@ class AuditIdentificationController extends AuditProcessController {
             })
         }
         else{
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
             angular.element('#warningMess').modal('show');
         }
     }
@@ -1329,7 +1330,7 @@ class AuditIdentificationController extends AuditProcessController {
             let isCommodityExist = false
             let duplicateCode = ""
             parentLoop: for (let j = 0; j<selectedRows.length; j++) {
-            childLoop:      for (let i = 0; i < this.commodityCodeListData.length; i++) {
+            childLoop: for (let i = 0; i < this.commodityCodeListData.length; i++) {
                                 if(selectedRows[j].commRefNum == this.commodityCodeListData[i].commRefNum){
                                     isCommodityExist = true
                                     duplicateCode = selectedRows[j].commRefNum
@@ -1425,7 +1426,7 @@ class AuditIdentificationController extends AuditProcessController {
             let isPartNumberExist = false
             let duplicatePn = ""
             parentLoop: for(let j=0;j<selectedRows.length ;j++){
-            childLoop:    for(let i=0;i<this.partNumberListData.length; i++){
+            childLoop: for(let i=0;i<this.partNumberListData.length; i++){
                         if(selectedRows[j].partNumber == this.partNumberListData[i].partNumber){
                             isPartNumberExist = true
                             duplicatePn = selectedRows[j].partNumber
@@ -1535,7 +1536,7 @@ class AuditIdentificationController extends AuditProcessController {
             let isPartGroupExist = false;
             let duplicateGroup = ""
             parentLoop: for(let j=0;j<selectedRows.length;j++){
-            childLoop:      for(let i=0;i<this.partGroupListData.length; i++){
+            childLoop: for(let i=0;i<this.partGroupListData.length; i++){
                         if(selectedRows[j].partGroup == this.partGroupListData[i].partGroup){
                             isPartGroupExist = true
                             duplicateGroup = selectedRows[j].partGroup
@@ -1637,7 +1638,7 @@ class AuditIdentificationController extends AuditProcessController {
             let isProcessCodeExist = false;
             let duplicateGroup = ""
             parentLoop: for(let j=0;j<selectedRows.length;j++){
-            childLoop:      for(let i=0;i<this.processCodeListData.length; i++){
+            childLoop: for(let i=0;i<this.processCodeListData.length; i++){
                         if(selectedRows[j].processCode == this.processCodeListData[i].processCode){
                             isProcessCodeExist = true
                             duplicateGroup = selectedRows[j].processCode
@@ -1825,7 +1826,7 @@ class AuditIdentificationController extends AuditProcessController {
             if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMess').modal('show');
-            } else  {
+            } else {
                 angular.element('#reassignModel').modal('show');
                 openReassignModal(this.amRecord.auditType, this, "AM");
             }

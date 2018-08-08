@@ -1,8 +1,8 @@
-// LINT_TAG 7A1A9B2DEF13849F8677602D6510531BF1F9CD1B18B31F0C6D9AF39DED01202B
+// LINT_TAG F014CFF189A12B3B14749440A8305C76D325DDE8781B907F4CEB80AD8DB9E603
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
-import GridController from '../../../grid/grid.controller'
+import GridController from '../../../grid/grid.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -52,7 +52,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             self.loadDataOnScreen();
         } );
 
-        this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
+        //this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
 
         this.initAttachmentBars();
@@ -63,6 +63,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
         this.ipcommoncriteriadomain.createNewDisable = false;
         this.ipcommoncriteriadomain.deleteDisable = false;
+        this.updateButtons();
 
         $( '#instructionsMemo' ).on( "DOMSubtreeModified", function () {
             console.log( "DOMSubtreeModified: instructionsMemo" );
@@ -73,23 +74,23 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             }
         } );
 
-        $( '#frequency' ).on( 'input', function () {
-            var value = $( this ).val();
-            if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
-                $( this ).val( Math.max( Math.min( value, 9999 ), 0 ) );
-                self.dataChanged();
-            }
-        } );
+        // $( '#frequency' ).on( 'input', function () {
+        //     var value = $( this ).val();
+        //     if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
+        //         $( this ).val( Math.max( Math.min( value, 9999 ), 0 ) );
+        //         self.dataChanged();
+        //     }
+        // } );
 
-        $( '#quantity' ).on( 'input', function () {
-            var value = $( this ).val();
-            if ( ( value !== '' ) ) {
-                $( this ).val( parseFloat( value ).toFixed( 4 ) );
-                self.dataChanged();
-            }
-        } );
+        // $( '#quantity' ).on( 'input', function () {
+        //     var value = $( this ).val();
+        //     if ( ( value !== '' ) ) {
+        //         $( this ).val( parseFloat( value ).toFixed( 4 ) );
+        //         self.dataChanged();
+        //     }
+        // } );
 
-        $( '#minDecimalPrecision' ).on( 'input', function () {
+        $( '#minimumDecimalPrecision' ).on( 'input', function () {
             var value = $( this ).val();
             if ( ( value !== '' ) && ( value.indexOf( '.' ) === -1 ) ) {
                 $( this ).val( Math.max( Math.min( value, 6 ), 1 ) );
@@ -149,7 +150,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
             this.critDate = this.frmtDateToDate( this.critRecord.critDate );
-            this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
+            // this.dateExpires = this.critRecord.dateExpires ? this.frmtDateToDate( this.critRecord.dateExpires ) : null;
             // this.prvntIfPriorCritIncmp = this.convertStringToBoolean(this.critRecord.prvntIfPriorCritIncmp);
             // this.requireRevision = this.convertStringToBoolean(this.critRecord.requireRevision);
             // this.firstarticle = this.convertStringToBoolean(this.critRecord.firstarticle);
@@ -169,7 +170,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
             this.classCodeChanged();
             this.skillLevelChanged();
-            this.enableDisableFrequencyFields();
+            //this.enableDisableFrequencyFields();
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
@@ -179,6 +180,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 $( "#instructionsMemo" ).html( this.critRecord.instText );
             }
             this.updateHeaderInfo( this.critRecord );
+        } else {
+            this.ipcommoncriteriadomain.deleteDisable = true;
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -189,7 +192,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
-        this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord ? false : true;
+        this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType == "V" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             $( '#ncDescription' ).attr( 'contenteditable', !this.isScreenReadOnly );
@@ -200,72 +203,76 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType == "V" ) {
                 this.ipcommoncriteriadomain.createNewDisable = true;
             }
-        } else if ( this.ipcommoncriteriadomain.modifiedCritRecord ) {
+        } else if ( this.ipcommoncriteriadomain.modifiedCritRecord || this.isDataModified ) {
             this.ipcommoncriteriadomain.createNewDisable = true;
             this.ipcommoncriteriadomain.deleteDisable = true;
+        } else if ( this.ipcommoncriteriadomain.selectedListRow ) {
+            this.ipcommoncriteriadomain.createNewDisable = false;
+            this.ipcommoncriteriadomain.deleteDisable = false;
         }
+        this.updateButtons();
     }
 
     convertStringToBoolean ( property ) {
         return property == "T" ? true : false;
     }
 
-    enableDisableFrequencyFields () {
-        if ( this.critRecord.periodType == "N" ) {
-            this.dateExpiresDisable = true;
-            this.quantityDisable = true;
-            this.quantityTypeDisable = true;
-            this.frequencyDisable = true;
-            this.frequencyTypeDisable = true;
-            if ( !this.dataLoading ) {
-                this.critRecord.dateExpires = null;
-                this.critRecord.quantity = null;
-                this.critRecord.quantityType = "";
-                this.critRecord.frequency = null;
-                this.critRecord.frequencyType = "";
-            }
-        } else if ( this.critRecord.periodType == "S" ) {
-            this.dateExpiresDisable = true;
-            this.quantityDisable = true;
-            this.quantityTypeDisable = true;
-            this.frequencyDisable = false;
-            this.frequencyTypeDisable = false;
-            if ( !this.dataLoading ) {
-                this.critRecord.dateExpires = null;
-                this.critRecord.quantity = 0;
-                this.critRecord.quantityType = "";
-                this.critRecord.frequency = null;
-                this.critRecord.frequencyType = "";
-            }
-        } else if ( this.critRecord.periodType == "Q" ) {
-            this.dateExpiresDisable = true;
-            this.quantityDisable = false;
-            this.quantityTypeDisable = false;
-            this.frequencyDisable = true;
-            this.frequencyTypeDisable = true;
-            if ( !this.dataLoading ) {
-                this.critRecord.dateExpires = null;
-                this.critRecord.quantity = 0;
-                this.critRecord.quantityType = "";
-                this.critRecord.frequency = null;
-                this.critRecord.frequencyType = "";
-            }
-        } else if ( this.critRecord.periodType == "E" ) {
-            this.dateExpiresDisable = false;
-            this.quantityDisable = false;
-            this.quantityTypeDisable = false;
-            this.frequencyDisable = true;
-            this.frequencyTypeDisable = true;
-            if ( !this.dataLoading ) {
-                this.critRecord.dateExpires = null;
-                this.critRecord.quantity = 0;
-                this.critRecord.quantityType = "";
-                this.critRecord.frequency = null;
-                this.critRecord.frequencyType = "";
-            }
-        }
-        this.dataChanged();
-    }
+    // enableDisableFrequencyFields () {
+    //     if ( this.critRecord.periodType == "N" ) {
+    //         this.dateExpiresDisable = true;
+    //         this.quantityDisable = true;
+    //         this.quantityTypeDisable = true;
+    //         this.frequencyDisable = true;
+    //         this.frequencyTypeDisable = true;
+    //         if ( !this.dataLoading ) {
+    //             this.critRecord.dateExpires = null;
+    //             this.critRecord.quantity = null;
+    //             this.critRecord.quantityType = "";
+    //             this.critRecord.frequency = null;
+    //             this.critRecord.frequencyType = "";
+    //         }
+    //     } else if ( this.critRecord.periodType == "S" ) {
+    //         this.dateExpiresDisable = true;
+    //         this.quantityDisable = true;
+    //         this.quantityTypeDisable = true;
+    //         this.frequencyDisable = false;
+    //         this.frequencyTypeDisable = false;
+    //         if ( !this.dataLoading ) {
+    //             this.critRecord.dateExpires = null;
+    //             this.critRecord.quantity = 0;
+    //             this.critRecord.quantityType = "";
+    //             this.critRecord.frequency = null;
+    //             this.critRecord.frequencyType = "";
+    //         }
+    //     } else if ( this.critRecord.periodType == "Q" ) {
+    //         this.dateExpiresDisable = true;
+    //         this.quantityDisable = false;
+    //         this.quantityTypeDisable = false;
+    //         this.frequencyDisable = true;
+    //         this.frequencyTypeDisable = true;
+    //         if ( !this.dataLoading ) {
+    //             this.critRecord.dateExpires = null;
+    //             this.critRecord.quantity = 0;
+    //             this.critRecord.quantityType = "";
+    //             this.critRecord.frequency = null;
+    //             this.critRecord.frequencyType = "";
+    //         }
+    //     } else if ( this.critRecord.periodType == "E" ) {
+    //         this.dateExpiresDisable = false;
+    //         this.quantityDisable = false;
+    //         this.quantityTypeDisable = false;
+    //         this.frequencyDisable = true;
+    //         this.frequencyTypeDisable = true;
+    //         if ( !this.dataLoading ) {
+    //             this.critRecord.dateExpires = null;
+    //             this.critRecord.quantity = 0;
+    //             this.critRecord.quantityType = "";
+    //             this.critRecord.frequency = null;
+    //             this.critRecord.frequencyType = "";
+    //         }
+    //     }
+    //     this.dataChanged();
+    // }
 
     enableDisableMeasurmentReq () {
         if ( this.critRecord.measurementType == "A" ) {
@@ -287,14 +294,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         if ( this.critRecord.measurementReq == "T" ) {
             this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
-                this.critRecord.minDecimalPrecision = null;
+                this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
         } else {
             this.toleranceControlDisable = true;
             if ( !this.dataLoading ) {
-                this.critRecord.minDecimalPrecision = null;
+                this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
@@ -365,13 +372,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.dataChanged();
     }
 
-    frequencyChanged ( val ) {
-        console.log( val );
-        if ( this.critRecord.frequency < 0 || this.critRecord.frequency > 9999 ) {
-            return false;
-        }
-        this.dataChanged();
-    }
+    // frequencyChanged ( val ) {
+    //     console.log( val );
+    //     if ( this.critRecord.frequency < 0 || this.critRecord.frequency > 9999 ) {
+    //         return false;
+    //     }
+    //     this.dataChanged();
+    // }
 
     resetMethod () {
         let sampMethod = this.ipcommoncriteriadomain.ipSetup.sampMthdDflt ? this.ipcommoncriteriadomain.ipSetup.sampMthdDflt : "";
@@ -429,11 +436,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
         this.inspectionLevelDisable = false;
-        this.percentageQtyDisable = false;
+        this.percentQtyDisable = false;
         if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
             this.aqlDisable = true;
             this.inspectionLevelDisable = true;
-            this.percentageQtyDisable = false;
+            this.percentQtyDisable = false;
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.ipcommoncriteriadomain.ipSetup.lockoutZCritAql == "T" ) {
                 this.aqlDisable = true;
@@ -454,21 +461,23 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 case 'Major':
                 case 'Critical':
                     this.aqlDisable = true;
-                    this.percentageQtyDisable = true;
+                    this.percentQtyDisable = true;
                     break;
                 default:
                     this.aqlDisable = false;
-                    this.percentageQtyDisable = false;
+                    this.percentQtyDisable = false;
                     break;
             }
         }
     }
 
     defaultPreloadDataCaptureInfo () {
-        if ( this.critRecord.measurementType == "A" ) {
-            this.critRecord.preloadQtyType = "1";
-        } else if ( this.critRecord.measurementType == "V" ) {
-            this.critRecord.preloadQtyType = "M";
+        if ( !this.dataLoading ) {
+            if ( this.critRecord.measurementType == "A" ) {
+                this.critRecord.preloadQtyType = "1";
+            } else if ( this.critRecord.measurementType == "V" ) {
+                this.critRecord.preloadQtyType = "M";
+            }
         }
     }
 
@@ -590,7 +599,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         if ( this.critRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
-                this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
+                // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 this.ipcommoncriteriadomain.modifiedCritRecord = this.critRecord;
             } else {
                 this.ipcommoncriteriadomain.modifiedCritRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? this.ipcommoncriteriadomain.modifiedCritRecord : null;
@@ -620,6 +629,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.saveDataDisable = false;
             this.ipcommoncriteriadomain.createNewDisable = true;
             this.ipcommoncriteriadomain.deleteDisable = true;
+            this.updateButtons();
         }
     }
 
@@ -657,12 +667,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.critRecord.critSn = 0;
         this.critRecord.measurementReq = "F";
         this.critRecord.businessUnit = this.userData.businessUnit;
-        this.critRecord.periodType = "N";
+        //this.critRecord.periodType = "N";
         this.critRecord.accountability = "C";
         this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
-        this.critRecord.dateExpires = null;
-        this.dateExpires = null;
+        // this.critRecord.dateExpires = null;
+        // this.dateExpires = null;
         this.critRecord.critDate = null;
         this.critDate = null;
         this.dmTemplateAttachmentSettings.attachmentGrp = 0;
@@ -670,7 +680,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
         $( "#instructionsMemo" ).html( "" );
-        this.enableDisableFrequencyFields();
+        //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
@@ -684,6 +694,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );
         }
+        this.updateButtons();
         this.dataChanged();
     }
 
@@ -792,8 +803,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     convertToDecimalPlaces ( fieldValue ) {
-        if ( fieldValue && this.critRecord.minDecimalPrecision != null && this.critRecord.minDecimalPrecision > 0 ) {
-            return parseFloat( fieldValue ).toFixed( this.critRecord.minDecimalPrecision );
+        if ( fieldValue && this.critRecord.minimumDecimalPrecision != null && this.critRecord.minimumDecimalPrecision > 0 ) {
+            return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;
     }
@@ -927,11 +938,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( ( super.getGoingToState().includes( "app.ipcommoncriteria.ipcommoncriterialist" ) || super.getGoingToState().includes( "app.ipcommoncriteria.ipcommoncriteriaquery" ) )
-                        && this.isDataModified ) {
+                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.ipcommoncriteriadomain.modifiedCritRecord ) ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
+                    angular.element( '#ipCommonCriteriaDetailWarningModal' ).modal( 'show' );
                 } else {
                     this.updateDomainCritObjectOnTabChange();
                 }

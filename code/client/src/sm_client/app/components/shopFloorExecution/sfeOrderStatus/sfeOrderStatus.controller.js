@@ -36,11 +36,25 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         showFirstPane("Splitter1");
 
         this.domain.tab = 'OS';
-
+        let self1 = this
         this.activate();
 
         $scope.$on( 'OPERATION_CHANGED', () => {
-            this.activate();
+            self1.activate();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "sfeOrderStatus tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
         } );
     }
 
@@ -124,15 +138,17 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
 
     updateData () {
         const workOrder = this.domain.currentOperationInfo.woOperationStepRecord.workOrder;
+        const partNumber = this.domain.selectedWorkOrderData.partNumber;
+        let isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
         if(!this.showCurrentOperationSelected) {
-            this.dataService.getSpecificWOStatus(workOrder, null, null, null).then(data => {
+            this.dataService.getSpecificWOStatus(workOrder, null, null, null, null, partNumber, isSerialized).then(data => {
                 this.updateDataWithWOStatus(data.data);
             });
         } else {
             const operation = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
             const stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
             const subStepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
-            this.dataService.getSpecificWOStatus(workOrder, operation, stepOrder, subStepOrder).then(data => {
+            this.dataService.getSpecificWOStatus(workOrder, operation, stepOrder, subStepOrder, null, partNumber, isSerialized).then(data => {
                 this.updateDataWithWOStatus(data.data);
             });
         }
@@ -154,10 +170,10 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         this.nonconformanceGridData = data.nc;
         this.traceableConfigurationGridData = data.tc;
         if(this.traceableConfigurationGridData) {
-            for(let entry of this.traceableConfigurationGridData) {
-                entry.completed = entry.isConfigComplete === 'T';
-                entry.approved = entry.deviceApproved === 'T';
-            }
+            // for(let entry of this.traceableConfigurationGridData) {
+            //     entry.completed = entry.isConfigComplete === 'T';
+            //     entry.approved = entry.deviceApproved === 'T';
+            // }
         }
     }
 
@@ -183,7 +199,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
 
     clickTestInspectRecordDetail(row) {
         this.warningMessage = "Test/Inspection display is not implemented.";
-        angular.element("#warningMess").modal("show");
+        angular.element("#warningMessWOStatus").modal("show");
     }
 
     clickNonconformance(row) {
@@ -192,7 +208,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
 
     clickTraceableConfiguration(row) {
         this.warningMessage = "Traceable Configuration display is not implemented.";
-        angular.element("#warningMess").modal("show");
+        angular.element("#warningMessWOStatus").modal("show");
 //        let params = {
 //            ulSerialNumber: row.ulSerialNumber,
 //            ulPartNumber: row.ulPartNumber

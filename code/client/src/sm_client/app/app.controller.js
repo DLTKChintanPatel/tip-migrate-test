@@ -1,4 +1,4 @@
-// LINT_TAG 1274D39A3E674E98C99918CAC07961C773E752C5E7780160EAF971474E41F99
+// LINT_TAG 1A4C25398987B2A36E0DD090DF6F1423760C64962367D1FFCEAA8E789A5DEB94
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -6,36 +6,100 @@ import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
 import lodash from 'lodash';
-
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 
 class AppController extends ComponentController {
-    constructor ( $scope, $state, userService, dataService, $stateParams, $q, domain, $timeout, $element, $rootScope ) {
-        $( '#dropdownAnchor' ).dropdown();
-        super( 'app', dataService, $state, $q, $scope );
-        REST.set( this, dataService );
+    constructor($scope, $state, userService, dataService, $stateParams, $q, domain, $timeout, $element, $rootScope) {
+        $('#dropdownAnchor').dropdown();
+        super('app', dataService, $state, $q, $scope);
+        REST.set(this, dataService);
         this.dataService = dataService;
         //alert(dataService.returnLanguage());
         this.domain = domain;
         this.$scope = $scope;
         this.newBU;
         this.frcPasswordChange = false;
-        this.setURL = function ( path ) {
-            console.log( "set_url=", path );
-            this.$state.go( path ); //'app.woList'
+        this.setURL = function (path) {
+            console.log("set_url=", path);
+            this.$state.go(path); //'app.woList'
         };
         var self = this;
         this.megaMenuItem = {};
         this.recursiveSelectionEnabled = false;
-        this.selectedRowKeys = [];
-        this.$scope.$watch( "recursiveSelectionEnabled", function ( value ) {
-            self.selectedRowKeys = [];
-        } );
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
+        this.module = ["AC", "AM", "CA", "CH", "DM", "GT", "IP", "NC", "SN", "SPC", "SPR", "SM", "TM" ];
+        this.selectedModule = this.module[0];
+
+        this.getFavoriteTreeView = function (selectedModule) {
+            console.log("selectedModule", selectedModule);            
+            var self =this;
+              switch (selectedModule) {
+                            case 'AC': {
+                                self.dmTreeGridList = self.favorite.acMenu;
+                                break;
+                            } case 'AM': {
+                                self.dmTreeGridList = self.favorite.amMenu;
+                                break;
+                            } case 'CA': {
+                                self.dmTreeGridList = self.favorite.caMenu;
+                                break;
+                            } case 'CH': {
+                                self.dmTreeGridList = self.favorite.chMenu;
+                                break;
+                            } case 'DM': {
+                                self.dmTreeGridList = self.favorite.dmMenu;
+                                break;
+                            } case 'GT': {
+                                self.dmTreeGridList = self.favorite.gtMenu;
+                                break;
+                            }
+                            case 'IP': {
+                                self.dmTreeGridList = self.favorite.ipMenu;
+                                break;
+                            }
+                            case 'NC': {
+                                self.dmTreeGridList = self.favorite.ncMenu;
+                                break;
+                            }
+                            case 'SN': {
+                                self.dmTreeGridList = self.favorite.snMenu;
+                                break;
+                            }
+                            case 'SPC': {
+                                self.dmTreeGridList = self.favorite.spcMenu;
+                                break;
+                            }
+                            case 'SPR': {
+                                //TODO: need to update
+                                //SPR – Software Problem Reporting
+                                //self.dmTreeGridList = self.favorite.sprMenu;
+                                // break;
+                            }
+                            case 'SM': {
+                                self.dmTreeGridList = self.favorite.smMenu;
+                                break;
+                            }
+                            case 'TM': {
+                                self.dmTreeGridList = self.favorite.tmMenu;
+                                break;
+                            }
+                            default: {
+                                self.dmTreeGridList = self.favorite.acMenu;
+                            }
+                        }
+                self.userCanEditFavorites = true;
+                self.treeListOptions = self.getTreeListGridConfig();
+        };
+
+        this.favorite = {};
+        this.selectedFavoriteMenu = [];
+
         this.isManageFavorites = false;
-        this.iFavorites = true;
-        this.isMegaMenu = true;
+        this.isFavorite = false;
+        this.isMegaMenu = false;
+        this.isSelectFavoriteModalOpen = false;
 
         this.tipQaVersion = "";
         this.userService = userService;
@@ -63,7 +127,7 @@ class AppController extends ComponentController {
         this.selectedLang;
         this.MRUData;
         this.isSelectedBU = false;
-        this.vari = [ {} ];
+        this.vari = [{}];
         this.languageArray = [];
         this.languageCodeArray = [];
         this.companyName;
@@ -87,37 +151,37 @@ class AppController extends ComponentController {
         this.userObj = {};
         this.allowDashboardConfig = false;
         this.buHomeScreenAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "AC",
+            "isViewOnly": true,
+            "moduleType": "AC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
-        this.waitForUserData = () =>{
-            if ( typeof ( this.dataService.getUser() ) == 'object' ) {
+        this.waitForUserData = () => {
+            if (typeof (this.dataService.getUser()) == 'object') {
                 //variable exists, do what you want
                 this.userData = this.dataService.getUser().getUserData();
 
                 this.vari = this.dataService.returnLanguage();
 
-                if ( !this.vari ) {
-                    this.initLanguage( $timeout );
+                if (!this.vari) {
+                    this.initLanguage($timeout);
                 }
-                this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries( this.userData.sqmdashboardQueries );
-                this.allowDashboardConfig = ( this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T" );
-                this.buHomeScreenAttachSettings.canInsertAttachment = ( this.userData.businessUnitObj.attachmentInsert == "T" );
+                this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
+                this.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
+                this.buHomeScreenAttachSettings.canInsertAttachment = (this.userData.businessUnitObj.attachmentInsert == "T");
                 this.buHomeScreenAttachSettings.maxAttachmentSize = this.userData.setupObj.maxAttachmentSize;
-                this.buHomeScreenAttachSettings.allowProprietary = ( this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T" );
-                this.buHomeScreenAttachSettings.canShowProprietary = ( this.userData.businessUnitObj.proprietaryAttachments == "T" );
+                this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
+                this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
                 $scope.$apply();
             } else {
                 //If userData does not returned from the server try again
-                setTimeout( this.waitForUserData, 1000 );
+                setTimeout(this.waitForUserData, 1000);
             }
         };
         this.waitForUserData();
@@ -134,34 +198,34 @@ class AppController extends ComponentController {
         Layout.init();
         this.dropdownSettings = {
             "scrollableHeight": '300px',
-            "scrollable":       true,
-            "enableSearch":     true,
-            "displayProp":      'language',
-            "idProp":           'langLocale'
+            "scrollable": true,
+            "enableSearch": true,
+            "displayProp": 'language',
+            "idProp": 'langLocale'
         };
 
-        this.normalizeSQMDashboardQueries = ( sqmdashboardQueries ) => {
+        this.normalizeSQMDashboardQueries = (sqmdashboardQueries) => {
             var dashboardQueries = [];
             try {
-                if ( sqmdashboardQueries && sqmdashboardQueries.length ) {
-                    dashboardQueries = sqmdashboardQueries.map( item => {
-                        return JSON.parse( item.queryDetails );
-                    } );
+                if (sqmdashboardQueries && sqmdashboardQueries.length) {
+                    dashboardQueries = sqmdashboardQueries.map(item => {
+                        return JSON.parse(item.queryDetails);
+                    });
                 }
-            } catch ( e ) {
+            } catch (e) {
                 // do nothing.. this is added because JSON.parse() can throw exception if the data is inappropriate
             }
             return dashboardQueries;
         };
 
-        this.setInitialData = () =>{
+        this.setInitialData = () => {
             this.MRUData = this.dataService.getMRU().workorder;
             this.vari = this.dataService.returnLanguage();
-            $( "#txtworkOrder" ).removeAttr( "readonly" );
-            $( "#refreshImage" ).removeClass( "inactiveLink" );
+            $("#txtworkOrder").removeAttr("readonly");
+            $("#refreshImage").removeClass("inactiveLink");
         };
 
-        this.setHeaderFooterInfo = () =>{
+        this.setHeaderFooterInfo = () => {
             this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage ? "data:image/jpg;base64," + this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage : "images/default.png";
             this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
             this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
@@ -175,256 +239,256 @@ class AppController extends ComponentController {
         // let userObj = dataService.getUserFromServer();
         // dataService.setUser(userObj);
         // console.log("User obj" + userObj);
-        $( document ).on( 'UPDATE_HEADER_AND_FOOTER_LANGUAGE', () => {
-            console.log( "UPDATE_HEADER_AND_FOOTER_LANGUAGE" );
+        $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', () => {
+            console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
             self.setInitialData();
             self.setHeaderFooterInfo();
-        } );
-        $( document ).delegate( '#txtworkOrder', 'keydown', ( e ) => {
+        });
+        $(document).delegate('#txtworkOrder', 'keydown', (e) => {
             var keyCode = e.keyCode || e.which;
-            if ( keyCode == 9 || keyCode == 13 ) {
+            if (keyCode == 9 || keyCode == 13) {
                 e.preventDefault();
                 // alert("tabed");
                 this.getWorkOrderList();
             }
-        } );
-        $( document ).on( 'FORCE_PASSWORD_CHANGE', () => {
+        });
+        $(document).on('FORCE_PASSWORD_CHANGE', () => {
             this.frcPasswordChange = true;
             this.cleanData();
-        } );
-        $( document ).on( 'DISABLE_TABS', () => {
+        });
+        $(document).on('DISABLE_TABS', () => {
             this.hasSelectedSerials = true;
             this.hasSerials = false;
-            $( '#woStatus,#tc,#nonconformance,#ipInspection' ).removeClass( 'disabled' );
-        } );
-        $( document ).on( 'SELECTSERIAL', () => {
+            $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
+        });
+        $(document).on('SELECTSERIAL', () => {
             // $('#selectSerials').modal('show');
             this.currentPage = 0;
             this.enableAutoSelected = true;
             this.allSelected = false;
             this.hasOnlyOneSerials = false;
             this.openSelectSerials();
-        } );
-        $( document ).on( 'WARN_USER', () => {
+        });
+        $(document).on('WARN_USER', () => {
             // this.hasSerials = true;
-            $( '#warnEmptySerials' ).modal( 'show' );
-        } );
+            $('#warnEmptySerials').modal('show');
+        });
 
         //Available to Admin only
-        this.enableLanguage = () =>{
+        this.enableLanguage = () => {
             this.allLanguages = [];
             this.selectedLanguages = [];
-            this.dataService.getLanguageListFromServer().then( result =>{
-                for ( var i = 0;i < result.data.langList.length;i++ ) {
+            this.dataService.getLanguageListFromServer().then(result => {
+                for (var i = 0; i < result.data.langList.length; i++) {
                     let language = {
-                        "language":   result.data.langList[i].language,
+                        "language": result.data.langList[i].language,
                         "langLocale": result.data.langList[i].langLocale
                     };
-                    this.allLanguages.push( language );
-                    if ( result.data.langList[i].isEnabled ) {
-                        this.selectedLanguages.push( this.allLanguages[i] );
+                    this.allLanguages.push(language);
+                    if (result.data.langList[i].isEnabled) {
+                        this.selectedLanguages.push(this.allLanguages[i]);
                     }
                 }
-                angular.element( "#enableLanguage" ).modal( "show" );
-            } );
+                angular.element("#enableLanguage").modal("show");
+            });
         };
 
         //Available to Admin only
         this.saveEnabledLanguages = () => {
             let requestDTO = {
-                "loginId":  this.userData.loginId,
-                "language": JSON.stringify( this.selectedLanguages )
+                "loginId": this.userData.loginId,
+                "language": JSON.stringify(this.selectedLanguages)
             };
-            console.log( requestDTO );
-            if ( this.selectedLanguages.length > 0 ) {
-                this.dataService.enableLanguages( requestDTO ).then( result => {
-                    console.log( result.data );
-                    angular.element( "#enableLanguage" ).modal( "hide" );
-                } );
+            console.log(requestDTO);
+            if (this.selectedLanguages.length > 0) {
+                this.dataService.enableLanguages(requestDTO).then(result => {
+                    console.log(result.data);
+                    angular.element("#enableLanguage").modal("hide");
+                });
             }
         };
 
         //Available to all users
-        this.changeLANG = () =>{
+        this.changeLANG = () => {
             this.languageArray = [];
             this.languageCodeArray = [];
             this.selectedLang = "";
-            this.dataService.getEnabledLanguages( this.userData.loginId ).then( result =>{
-                console.log( result.data );
+            this.dataService.getEnabledLanguages(this.userData.loginId).then(result => {
+                console.log(result.data);
                 this.languageListResponseDTO = result.data.langList;
-                for ( var i = 0;i < result.data.langList.length;i++ ) {
-                    this.languageArray.push( result.data.langList[i].language );
-                    this.languageCodeArray.push( result.data.langList[i].langLocale );
-                    if ( result.data.langList[i].isEnabled == true ) {
+                for (var i = 0; i < result.data.langList.length; i++) {
+                    this.languageArray.push(result.data.langList[i].language);
+                    this.languageCodeArray.push(result.data.langList[i].langLocale);
+                    if (result.data.langList[i].isEnabled == true) {
                         this.selectedLang = result.data.langList[i].language;
                     }
                 }
                 this.languages = this.languageArray;
-                console.log( this.selectedLang );
-                angular.element( "#selectLang" ).modal( "show" );
-            } );
+                console.log(this.selectedLang);
+                angular.element("#selectLang").modal("show");
+            });
         };
 
         //Available to all users
         this.submitLANG = () => {
-            if ( !( typeof ( this.selectedLang ) == undefined ) ) {
-                let languageLocaleCodeIndex = this.languageArray.indexOf( this.selectedLang );
+            if (!(typeof (this.selectedLang) == undefined)) {
+                let languageLocaleCodeIndex = this.languageArray.indexOf(this.selectedLang);
                 this.languageLocaleCode = this.languageListResponseDTO[languageLocaleCodeIndex].langLocale;
                 this.ext = this.languageLocaleCode;
                 let languageObj = {
                     "language": this.languageLocaleCode
                 };
-                console.log( "languageObj", languageObj );
-                this.dataService.getLanguage( languageObj ).then( result => {
-                    console.log( result.data[0].LANGUAGE_SELECTED );
-                    if ( result.data[0].LANGUAGE_SELECTED == "English" ) {
+                console.log("languageObj", languageObj);
+                this.dataService.getLanguage(languageObj).then(result => {
+                    console.log(result.data[0].LANGUAGE_SELECTED);
+                    if (result.data[0].LANGUAGE_SELECTED == "English") {
                         this.languageLocaleCode = "en_US";
                     }
-                    this.dataService.setLanguage( result.data );
-                    this.dataService.updateLanguagePreferanceToDB( this.languageLocaleCode );
+                    this.dataService.setLanguage(result.data);
+                    this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
                     this.setInitialData();
-                    angular.element( "#selectLang" ).modal( "hide" );
+                    angular.element("#selectLang").modal("hide");
                     super.updateLang();
-                } );
+                });
             }
         };
 
-        this.cancelEnabledLanguages = () =>{
-            angular.element( "#enableLanguage" ).modal( "hide" );
+        this.cancelEnabledLanguages = () => {
+            angular.element("#enableLanguage").modal("hide");
         };
 
-        this.cancelLANG = () =>{
-            angular.element( "#selectLang" ).modal( "hide" );
+        this.cancelLANG = () => {
+            angular.element("#selectLang").modal("hide");
         };
 
-        this.newBUSubmit = () =>{
+        this.newBUSubmit = () => {
             let buObj = { "businessUnit": this.newBU };
-            this.dataService.getUserFromServerWhenChangeBusinessUnit( buObj ).then( result => {
-                console.log( "NEW User Data", result.data );
-                if ( result.data.message ) {
-                    angular.element( "#selectBU" ).modal( "hide" );
-                    angular.element( "#buChangeFailed" ).modal( "hide" );
+            this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+                console.log("NEW User Data", result.data);
+                if (result.data.message) {
+                    angular.element("#selectBU").modal("hide");
+                    angular.element("#buChangeFailed").modal("hide");
                 } else {
-                    this.dataService.getUser().setUserData( result.data );
-                    console.log( "NEW Dataservice user Data", this.dataService.getUser().getUserData() );
+                    this.dataService.getUser().setUserData(result.data);
+                    console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                     this.userData = this.dataService.getUser().getUserData();
                     this.setHeaderFooterInfo();
-                    super.updateUserData( this.newBU );
-                    angular.element( "#selectBU" ).modal( "hide" );
-                    document.getElementById( "defaultBUBtn" ).disabled = true;
-                    document.getElementById( "submitBU" ).disabled = true;
-                    this.$state.go( "app.wolist" );
+                    super.updateUserData(this.newBU);
+                    angular.element("#selectBU").modal("hide");
+                    document.getElementById("defaultBUBtn").disabled = true;
+                    document.getElementById("submitBU").disabled = true;
+                    this.$state.go("app.wolist");
                 }
-            } );
-            $( '#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder' ).val( "" );
-            $( '#woList' ).addClass( 'active' );
-            $( '#woStatus,#tc,#nonconformance,#ipInspection' ).removeClass( 'active' );
+            });
+            $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
+            $('#woList').addClass('active');
+            $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
         };
 
-        this.changeBU = () =>{
+        this.changeBU = () => {
             var gridConfig = new GridController().getGridDefaultConfig();
             var customGridConfig = {
                 "dataSource": {
                     "store": {
                         "type": "array",
-                        "key":  "businessUnit",
+                        "key": "businessUnit",
                         "data": []
                     }
                 },
                 "columnAutoWidth": false,
-                "height":          200,
-                "headerFilter":    { "visible": false },
+                "height": 200,
+                "headerFilter": { "visible": false },
                 "wordWrapEnabled": false,
-                "onRowClick":      ( info ) => {
-                    self.updateBU( info.data.businessUnit );
-                    document.getElementById( "defaultBUBtn" ).disabled = false;
-                    document.getElementById( "submitBU" ).disabled = false;
-                    console.log( "CliCKED" );
+                "onRowClick": (info) => {
+                    self.updateBU(info.data.businessUnit);
+                    document.getElementById("defaultBUBtn").disabled = false;
+                    document.getElementById("submitBU").disabled = false;
+                    console.log("CliCKED");
                 },
-                "columns": [ {
+                "columns": [{
                     "dataField": "businessUnit",
-                    "caption":   "Business Unit"
+                    "caption": "Business Unit"
                 },
                 {
                     "dataField": "parentBu",
-                    "caption":   "Parent Business Unit"
+                    "caption": "Parent Business Unit"
                 },
                 {
                     "dataField": "businessUnitDesc",
-                    "caption":   "Business Unit Description"
+                    "caption": "Business Unit Description"
                 },
                 {
                     "dataField": "buIsMasterBu",
-                    "caption":   "Master Business Unit?"
+                    "caption": "Master Business Unit?"
                 },
                 {
                     "dataField": "defaultBU",
-                    "caption":   "Default BU ?"
+                    "caption": "Default BU ?"
                 }
                 ],
                 "masterDetail": {
-                    "enabled":  true,
-                    "template": function ( container, options ) {
+                    "enabled": true,
+                    "template": function (container, options) {
                         var ChildData = options.data;
 
-                        container.addClass( "internal-grid-container" );
+                        container.addClass("internal-grid-container");
 
-                        $( "<div>" )
-                            .addClass( "internal-grid" )
-                            .dxDataGrid( {
+                        $("<div>")
+                            .addClass("internal-grid")
+                            .dxDataGrid({
                                 "allowColumnReordering": true,
                                 //allowColumnResizing: true,
-                                "headerFilter":          {
+                                "headerFilter": {
                                     "visible": false
                                 },
                                 "rowAlternationEnabled": true,
-                                "selection":             {
+                                "selection": {
                                     "mode": 'single'
                                 },
                                 "wordWrapEnabled": false,
                                 "columnAutoWidth": true,
-                                "onRowClick":      ( info ) => {
-                                    self.updateBU( info.data.childBU );
-                                    document.getElementById( "defaultBUBtn" ).disabled = false;
-                                    document.getElementById( "submitBU" ).disabled = false;
-                                    console.log( " CHILD CliCKED" );
+                                "onRowClick": (info) => {
+                                    self.updateBU(info.data.childBU);
+                                    document.getElementById("defaultBUBtn").disabled = false;
+                                    document.getElementById("submitBU").disabled = false;
+                                    console.log(" CHILD CliCKED");
                                     // this.isSelectedBU = true;
-                                    $( '#submitBU,#defaultBUBtn' ).removeClass( "disabled" );
+                                    $('#submitBU,#defaultBUBtn').removeClass("disabled");
                                     info.jQueryEvent.stopPropagation();
                                 },
-                                "columns": [ {
+                                "columns": [{
                                     "dataField": "childBU",
-                                    "caption":   "Business Unit"
+                                    "caption": "Business Unit"
                                 },
                                 {
                                     "dataField": "parentBu",
-                                    "caption":   "Parent Business Unit"
+                                    "caption": "Parent Business Unit"
                                 },
                                 {
                                     "dataField": "businessUnitDesc",
-                                    "caption":   "Business Unit Description"
+                                    "caption": "Business Unit Description"
                                 },
                                 {
                                     "dataField": "buIsMasterBu",
-                                    "caption":   "Master Business Unit?"
+                                    "caption": "Master Business Unit?"
                                 },
                                 {
                                     "dataField": "defaultBU",
-                                    "caption":   "Default BU?"
+                                    "caption": "Default BU?"
                                 }
                                 ],
                                 "dataSource": ChildData.childBU
-                            } ).appendTo( container );
+                            }).appendTo(container);
                     }
                 }
             };
-            this.myConfig = angular.merge( {}, gridConfig, customGridConfig );
-            $( "#gridContainerBU" ).dxDataGrid( this.myConfig );
+            this.myConfig = angular.merge({}, gridConfig, customGridConfig);
+            $("#gridContainerBU").dxDataGrid(this.myConfig);
 
-            this.dataService.getBUList( { "loginId": this.dataService.getUser().getUserData().loginId } ).then( result =>{
+            this.dataService.getBUList({ "loginId": this.dataService.getUser().getUserData().loginId }).then(result => {
                 let resultData = [];
-                console.log( "Mbu Cbu List ", result );
-                if ( result.data.masterBUList && result.data.masterBUList.length > 1 ) {
+                console.log("Mbu Cbu List ", result);
+                if (result.data.masterBUList && result.data.masterBUList.length > 1) {
                     let userObject = self.dataService.getUser().getUserData();
                     let defaultBU = userObject.defaultBU;
 
@@ -436,14 +500,14 @@ class AppController extends ComponentController {
                     //     }
                     // }
 
-                    for ( var i = 0;i < resultData.length;i++ ) {
-                        if ( resultData[i].businessUnit == defaultBU/* DEFAULT BU*/ ) {
+                    for (var i = 0; i < resultData.length; i++) {
+                        if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
                             // console.log(resultData[i].businessUnit);
                             resultData[i].defaultBU = "Yes";
                             break;
                         } else {
-                            for ( var j = 0;resultData[i].childBU && j < resultData[i].childBU.length;j++ ) {
-                                if ( resultData[i].childBU[j].childBU == defaultBU ) {
+                            for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
+                                if (resultData[i].childBU[j].childBU == defaultBU) {
                                     resultData[i].childBU[j].defaultBU = "Yes";
                                 }
                             }
@@ -453,28 +517,28 @@ class AppController extends ComponentController {
                     resultData = [];
                 }
                 // console.log("GOT BULIST",resultData);
-                $( "#gridContainerBU" ).dxDataGrid( {
+                $("#gridContainerBU").dxDataGrid({
                     "dataSource": {
                         "store": {
                             "data": resultData
                         }
                     }
-                } );
-                angular.element( "#selectBU" ).modal( 'show' );
-            } );
+                });
+                angular.element("#selectBU").modal('show');
+            });
         };
 
-        this.userPreference = ()=>{
+        this.userPreference = () => {
             let params = {
                 "loginId": this.userData.loginId,
             };
-            $log.info( "Get User Preference obj:", params );
-            this.dataService.getUserPref( params ).then( result =>{
-                if ( result.data.message ) {
+            $log.info("Get User Preference obj:", params);
+            this.dataService.getUserPref(params).then(result => {
+                if (result.data.message) {
                     this.warningMessage = result.data.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
-                } else if ( result.data.ldata ) {
-                    let userPrefdata = JSON.parse( result.data.ldata );
+                    angular.element('#warningMess').modal('show');
+                } else if (result.data.ldata) {
+                    let userPrefdata = JSON.parse(result.data.ldata);
                     this.ShowDashboard = userPrefdata.ShowDashboard;
                     this.ClockOffCompletingSFEOP = userPrefdata.ClockOffCompletingSFEOP;
                     this.enableDefaultOperationCodeForNewTC = userPrefdata.enableDefaultOperationCodeForNewTC;
@@ -487,135 +551,135 @@ class AppController extends ComponentController {
                     this.promptWhenSNAssignTCCreateIsInited = false;
                     this.defaultOperationCode = '';
                 }
-            } );
-            angular.element( "#userPref" ).modal( 'show' );
+            });
+            angular.element("#userPref").modal('show');
         };
 
         /** Save user preferences configuration into the database */
-        this.saveUserPreference = ()=>{
+        this.saveUserPreference = () => {
             let userPref = {
-                "ShowDashboard":                      this.ShowDashboard,
-                "ClockOffCompletingSFEOP":            this.ClockOffCompletingSFEOP,
+                "ShowDashboard": this.ShowDashboard,
+                "ClockOffCompletingSFEOP": this.ClockOffCompletingSFEOP,
                 "enableDefaultOperationCodeForNewTC": this.enableDefaultOperationCodeForNewTC,
                 "promptWhenSNAssignTCCreateIsInited": this.promptWhenSNAssignTCCreateIsInited,
-                "defaultOperationCode":               this.defaultOperationCode
+                "defaultOperationCode": this.defaultOperationCode
             };
-            let userPreference = angular.toJson( userPref ); //Angular toJson strips out any $$ properties.
+            let userPreference = angular.toJson(userPref); //Angular toJson strips out any $$ properties.
 
             let params = {
                 "loginId": this.userData.loginId,
-                "lData":   userPreference
+                "lData": userPreference
             };
-            $log.info( "User Preference save obj:", params );
-            this.dataService.saveUserPref( params ).then( result =>{
-                if ( result.message ) {
+            $log.info("User Preference save obj:", params);
+            this.dataService.saveUserPref(params).then(result => {
+                if (result.message) {
                     this.warningMessage = result.message;
-                    angular.element( '#warningMess' ).modal( 'show' );
+                    angular.element('#warningMess').modal('show');
                 }
-            } );
+            });
         };
 
-        this.cancelBUModal = () =>{
+        this.cancelBUModal = () => {
             this.newBU = "";
-            document.getElementById( "defaultBUBtn" ).disabled = true;
-            document.getElementById( "submitBU" ).disabled = true;
+            document.getElementById("defaultBUBtn").disabled = true;
+            document.getElementById("submitBU").disabled = true;
         };
 
-        this.setDefaultBU = () =>{
+        this.setDefaultBU = () => {
             let loginId = this.dataService.getUser().getUserData().loginId;
             let defaultBU = this.newBU;
-            console.log( "SET DEFAULTdata", defaultBU );
+            console.log("SET DEFAULTdata", defaultBU);
             let obj = {
-                "loginId":   loginId,
+                "loginId": loginId,
                 "defaultBU": defaultBU
             };
-            this.dataService.setDefaultBusinessUnit( obj ).then( result =>{
-                console.log( "SET DEFAULT", result.data );
-                if ( result.data.message == "Success" ) {
+            this.dataService.setDefaultBusinessUnit(obj).then(result => {
+                console.log("SET DEFAULT", result.data);
+                if (result.data.message == "Success") {
                     self.dataService.getUser().getUserData().defaultBU = defaultBU;
-                    console.log( self.dataService.getUser().getUserData() );
-                    angular.element( "#selectBU" ).modal( "hide" );
-                    document.getElementById( "defaultBUBtn" ).disabled = true;
-                    document.getElementById( "submitBU" ).disabled = true;
-                    angular.element( '#successDefaultBU' ).modal( 'show' );
+                    console.log(self.dataService.getUser().getUserData());
+                    angular.element("#selectBU").modal("hide");
+                    document.getElementById("defaultBUBtn").disabled = true;
+                    document.getElementById("submitBU").disabled = true;
+                    angular.element('#successDefaultBU').modal('show');
                 }
-            } );
+            });
         };
 
-        this.getWorkOrderList = () =>{
+        this.getWorkOrderList = () => {
             let woNumber = {
-                "workOrder":        this.workOrderData ? this.workOrderData.toUpperCase() : this.workOrderData,
-                "partNumber":       "",
-                "workCenter":       "",
+                "workOrder": this.workOrderData ? this.workOrderData.toUpperCase() : this.workOrderData,
+                "partNumber": "",
+                "workCenter": "",
                 "currentOperation": "",
-                "lastOperation":    "",
-                "dateReleased":     "",
-                "factoryCode":      "",
-                "warehouse":        "",
-                "warehouser":       "",
-                "serialNumber":     "",
-                "workOrderStatus":  "",
-                "projectAccess":    this.dataService.getUser().getUserData().projectAccess,
+                "lastOperation": "",
+                "dateReleased": "",
+                "factoryCode": "",
+                "warehouse": "",
+                "warehouser": "",
+                "serialNumber": "",
+                "workOrderStatus": "",
+                "projectAccess": this.dataService.getUser().getUserData().projectAccess,
                 "activateProjAccs": this.dataService.getUser().getUserData().businessUnitObj.activateProjAccs,
-                "sigNumOfPrjCh":    this.dataService.getUser().getUserData().businessUnitObj.sigNumOfPrjCh,
+                "sigNumOfPrjCh": this.dataService.getUser().getUserData().businessUnitObj.sigNumOfPrjCh,
                 "inclNullProjects": this.dataService.getUser().getUserData().businessUnitObj.inclNullProjects,
-                "loginId":          this.dataService.getUser().getUserData().loginId
+                "loginId": this.dataService.getUser().getUserData().loginId
             };
-            console.log( woNumber );
-            this.dataService.woListGet( woNumber ).then( data => {
-                if ( data.data.messageType == "INFO" && data.data.message == "So many records" ) {
-                    angular.element( '#warnWorkOrderRecords' ).modal( 'show' );
+            console.log(woNumber);
+            this.dataService.woListGet(woNumber).then(data => {
+                if (data.data.messageType == "INFO" && data.data.message == "So many records") {
+                    angular.element('#warnWorkOrderRecords').modal('show');
                 } else {
-                    if ( data.data.workListResults.length <= 0 ) {
-                        $( "#txtworkOrder" ).css( "border-color", "red" );
+                    if (data.data.workListResults.length <= 0) {
+                        $("#txtworkOrder").css("border-color", "red");
                     } else {
-                        self.dataService.setMRU( 'workorder', woNumber.workOrder );
-                        $( "#txtworkOrder" ).css( "border-color", "rgb(102,175,233)" );
+                        self.dataService.setMRU('workorder', woNumber.workOrder);
+                        $("#txtworkOrder").css("border-color", "rgb(102,175,233)");
                         this.MRUData = self.dataService.getMRU().workorder;
 
-                        REST.get( this ).setMRUToDb().then( mruData1 => {
+                        REST.get(this).setMRUToDb().then(mruData1 => {
                             let asd = mruData1.data;
-                        } );
+                        });
                     }
-                    $( '#woStatus,#tc,#nonconformance,#ipInspection' ).addClass( 'disabled' );
+                    $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                     this.hasSelectedSerials = false;
-                    this.$state.go( "app.wolist" );
+                    this.$state.go("app.wolist");
                     // this.$state.go('app.wolist',{}, { reload: 'app.wolist' });
                     // super.changes(data.data.workListResults);
                     this.hasSerials = false;
-                    $element.trigger( 'LOAD_WOLIST', [ data.data.workListResults ] );
-                    console.log( "DATA FROM APP...............", data.data.workListResults );
+                    $element.trigger('LOAD_WOLIST', [data.data.workListResults]);
+                    console.log("DATA FROM APP...............", data.data.workListResults);
                 }
-            } );
+            });
         };
 
-        this.successOK = () =>{
-            angular.element( '#successUpdate' ).modal( 'hide' );
-            angular.element( '#changePassword' ).modal( 'hide' );
+        this.successOK = () => {
+            angular.element('#successUpdate').modal('hide');
+            angular.element('#changePassword').modal('hide');
         };
 
-        this.successOKDefaultBU = () =>{
-            angular.element( "#selectBU" ).modal( "hide" );
-            angular.element( '#successDefaultBU' ).modal( 'hide' );
+        this.successOKDefaultBU = () => {
+            angular.element("#selectBU").modal("hide");
+            angular.element('#successDefaultBU').modal('hide');
         };
 
-        this.warningYes = () =>{
+        this.warningYes = () => {
             this.hasSelectedSerials = true;
-            $( '#woStatus,#tc,#nonconformance,#ipInspection' ).removeClass( 'disabled' );
-            angular.element( '#warnEmptySerials' ).modal( 'hide' );
+            $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
+            angular.element('#warnEmptySerials').modal('hide');
             dataService.getUser().getUserData().serials = [];
-            this.$state.go( 'app.wostatus' );
+            this.$state.go('app.wostatus');
         };
 
-        this.warningNo = () =>{
-            angular.element( '#warnEmptySerials' ).modal( 'hide' );
+        this.warningNo = () => {
+            angular.element('#warnEmptySerials').modal('hide');
         };
 
-        this.cleanData = () =>{
-            angular.element( '#successUpdate' ).modal( 'hide' );
-            angular.element( '#changePassword' ).modal( 'hide' );
+        this.cleanData = () => {
+            angular.element('#successUpdate').modal('hide');
+            angular.element('#changePassword').modal('hide');
             this.loginId = this.userData.loginId;
-            angular.element( '#changePassword' ).modal( 'show' );
+            angular.element('#changePassword').modal('show');
         };
 
         this.cancelPSW = () => {
@@ -624,128 +688,128 @@ class AppController extends ComponentController {
             this.newpassword = "";
             this.confirmpassword = "";
             this.error = "";
-            angular.element( '#changePassword' ).modal( 'hide' );
+            angular.element('#changePassword').modal('hide');
         };
 
         this.changePSW = () => {
-            console.log( "changePSW" );
+            console.log("changePSW");
             let userInfo = {
-                "loginId":         this.userData.loginId, //this.loginId,
-                "password":        this.password,
-                "newpassword":     this.newpassword,
+                "loginId": this.userData.loginId, //this.loginId,
+                "password": this.password,
+                "newpassword": this.newpassword,
                 "confirmpassword": this.confirmpassword
             };
-            console.log( userInfo );
+            console.log(userInfo);
 
-            this.dataService.changePassword( userInfo ).then( result =>{
+            this.dataService.changePassword(userInfo).then(result => {
                 let message = result.data.message;
-                console.log( message );
-                if ( message == "SUCCESS" ) {
+                console.log(message);
+                if (message == "SUCCESS") {
                     self.frcPasswordChange = false;
-                    angular.element( '#changePassword' ).modal( 'hide' );
-                    angular.element( '#successUpdate' ).modal( 'show' );
+                    angular.element('#changePassword').modal('hide');
+                    angular.element('#successUpdate').modal('show');
                     self.loginId = "";
                     self.password = "";
                     self.newpassword = "";
                     self.confirmpassword = "";
                 } else {
                     let messageMap = self.vari[0];
-                    if ( message ) {
+                    if (message) {
                         self.error = messageMap[message];
                     }
-                    angular.element( '#changePassword' ).modal( 'hide' );
-                    angular.element( '#pwChangeFailed' ).modal( 'show' );
+                    angular.element('#changePassword').modal('hide');
+                    angular.element('#pwChangeFailed').modal('show');
                 }
-            } );
+            });
         };
 
-        this.openSelectSerials = () =>{
+        this.openSelectSerials = () => {
             // this.openSelectSerialNumbers();
-            console.log( "select serials cliked" );
+            console.log("select serials cliked");
 
             this.selectedSerialNumbers = dataService.getUser().getUserData().workOrderSerials;
 
-            if ( typeof dataService.getUser().getUserData().selectedSerialNums == "undefined" ) {
-                this.serialNumberList = lodash.map( this.selectedSerialNumbers, function ( serialNumber ) {
+            if (typeof dataService.getUser().getUserData().selectedSerialNums == "undefined") {
+                this.serialNumberList = lodash.map(this.selectedSerialNumbers, function (serialNumber) {
                     return { "SerialNumber": serialNumber, "Selected": false };
-                } );
+                });
             } else {
                 this.serialNumberList = dataService.getUser().getUserData().selectedSerialNums;
             }
-            if ( this.isAllSelectedButton == false && this.enableAutoSelected == true ) {
+            if (this.isAllSelectedButton == false && this.enableAutoSelected == true) {
                 this.allSelected = false;
                 this.onclickAllSerialNumbersSN();
                 this.isAllSelectedButton = true;
             }
-            this.numberOfPagesSN = Math.ceil( this.serialNumberList.length / this.pageSize );
-            this.tempSelectedSerialNums = JSON.parse( JSON.stringify( this.serialNumberList ) );
-            if ( this.selectedSerialNumbers.length > 0 ) {
+            this.numberOfPagesSN = Math.ceil(this.serialNumberList.length / this.pageSize);
+            this.tempSelectedSerialNums = JSON.parse(JSON.stringify(this.serialNumberList));
+            if (this.selectedSerialNumbers.length > 0) {
                 this.hasSerials = true;
             } else {
                 this.hasSerials = false;
                 this.hasSelectedSerials = false;
             }
-            this.vari = REST.get( this ).returnLanguage();
-            console.log( "serialNumbers :" + this.selectedSerialNumbers );
-            angular.element( '#successUpdatePWD' ).modal( 'hide' );
-            angular.element( '#changePassword' ).modal( 'hide' );
+            this.vari = REST.get(this).returnLanguage();
+            console.log("serialNumbers :" + this.selectedSerialNumbers);
+            angular.element('#successUpdatePWD').modal('hide');
+            angular.element('#changePassword').modal('hide');
 
-            if ( this.hasOnlyOneSerials == false && this.selectedSerialNumbers && angular.isArray( this.selectedSerialNumbers ) && this.selectedSerialNumbers.length == 1 ) {
+            if (this.hasOnlyOneSerials == false && this.selectedSerialNumbers && angular.isArray(this.selectedSerialNumbers) && this.selectedSerialNumbers.length == 1) {
                 // this.onclickAllSerialNumbersSN();
                 // angular.element('#selectSerials').modal('hide');
                 this.clickSubmitSN();
                 this.hasOnlyOneSerials = true;
             } else {
-                angular.element( '#selectSerials' ).modal( 'show' );
+                angular.element('#selectSerials').modal('show');
             }
         };
-        this.onclickAllSerialNumbersSN = () =>{
-            $log.info( 'Select All Numbers Onclick' );
+        this.onclickAllSerialNumbersSN = () => {
+            $log.info('Select All Numbers Onclick');
             var toggle = !this.allSelected;
             this.allSelected = toggle;
             this.allowSubmit = toggle;
-            this.serialNumberList.forEach( function ( element ) {
+            this.serialNumberList.forEach(function (element) {
                 element.Selected = toggle;
-            }, this );
+            }, this);
         };
-        this.clickCancelSN = () =>{
+        this.clickCancelSN = () => {
             dataService.getUser().getUserData().selectedSerialNums = this.tempSelectedSerialNums;
             this.tempSelectedSerialNums = [];
-            $log.info( 'selectSerials Cancel Onclick' );
-            angular.element( '#selectSerials' ).modal( 'hide' );
-            if ( this.isAllSelectedButton == true && this.enableAutoSelected == true ) {
+            $log.info('selectSerials Cancel Onclick');
+            angular.element('#selectSerials').modal('hide');
+            if (this.isAllSelectedButton == true && this.enableAutoSelected == true) {
                 this.isAllSelectedButton = false;
             }
         };
-        this.clickSubmitSN = () =>{
-            $log.info( 'selectSerials Submit Onclick' );
-            if ( this.allowSubmit ) { //mob 4/1/16 #32255: Create NC only if SN selected
-                if ( this.isAllSelectedButton == true && this.enableAutoSelected == true ) {
+        this.clickSubmitSN = () => {
+            $log.info('selectSerials Submit Onclick');
+            if (this.allowSubmit) { //mob 4/1/16 #32255: Create NC only if SN selected
+                if (this.isAllSelectedButton == true && this.enableAutoSelected == true) {
                     this.isAllSelectedButton = false;
                 }
                 this.enableAutoSelected = false;
                 let selectedSerials = [];
-                const selectedSerialNumbers = lodash.filter( this.serialNumberList, function ( serialNumber ) {
+                const selectedSerialNumbers = lodash.filter(this.serialNumberList, function (serialNumber) {
                     return serialNumber.Selected;
-                } );
-                for ( var x in selectedSerialNumbers ) {
-                    selectedSerials.push( selectedSerialNumbers[x].SerialNumber );
+                });
+                for (var x in selectedSerialNumbers) {
+                    selectedSerials.push(selectedSerialNumbers[x].SerialNumber);
                 }
-                console.log( "selectedserial :" + JSON.stringify( this.serialNumberList ) );
-                console.log( "selectedSerials :" + selectedSerials );
+                console.log("selectedserial :" + JSON.stringify(this.serialNumberList));
+                console.log("selectedSerials :" + selectedSerials);
                 dataService.getUser().getUserData().serials = selectedSerials;
                 dataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
                 this.hasSelectedSerials = true;
-                $( '#woStatus,#tc,#nonconformance,#ipInspection' ).removeClass( 'disabled' );
-                this.$state.go( 'app.wostatus', {}, { "reload": 'app.wostatus' } );
-                angular.element( '#selectSerials' ).modal( 'hide' );
-                $( '#woStatus' ).addClass( 'active' );
-                $( '#woList' ).removeClass( 'active' );
+                $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
+                this.$state.go('app.wostatus', {}, { "reload": 'app.wostatus' });
+                angular.element('#selectSerials').modal('hide');
+                $('#woStatus').addClass('active');
+                $('#woList').removeClass('active');
             }
         };
-        this.clickSNSelectedSN = () =>{
-            console.log( "clickSNSelectedSN invoked" );
-            this.allowSubmit = this.serialNumberList.some( element => element.Selected );
+        this.clickSNSelectedSN = () => {
+            console.log("clickSNSelectedSN invoked");
+            this.allowSubmit = this.serialNumberList.some(element => element.Selected);
         };
         //this.workOrderData = this.dataService.returnWorkOrder();
 
@@ -762,51 +826,51 @@ class AppController extends ComponentController {
         //     this.isSFS = false;
         //     this.setURL('app.wolist');
         // }
-        this.logout = () =>{
-            $log.info( "app.controller logout" );
-            if ( this.userData.menuAccessMap.SFEfrmSfeProcess822 ) {
+        this.logout = () => {
+            $log.info("app.controller logout");
+            if (this.userData.menuAccessMap.SFEfrmSfeProcess822) {
                 // check if we are clocked in
-                this.dataService.getSfeClockState().then( data => {
-                    $log.info( 'getClockState: ', data );
-                    if ( data.data.message ) {
+                this.dataService.getSfeClockState().then(data => {
+                    $log.info('getClockState: ', data);
+                    if (data.data.message) {
                         self.warningMessage = data.data.message;
-                        angular.element( '#warningMess' ).modal( 'show' );
+                        angular.element('#warningMess').modal('show');
                     } else {
                         self.clock = data.data.clock;
-                        if ( self.clock ) {
-                            if ( self.clock.transactType === 'I' ) {
+                        if (self.clock) {
+                            if (self.clock.transactType === 'I') {
                                 self.warnClock = self.vari[0].CLOCKED_ON_WARNING + " " + self.clock.operationCode;
                                 self.warnClock = self.warnClock + ", " + self.clock.stepOrder + ", " + self.clock.stepOrderSub;
                                 self.warnClock = self.warnClock + ". " + self.vari[0].WISH_TO_CLOCK_OFF;
-                                angular.element( '#warnClock' ).modal( 'show' );
+                                angular.element('#warnClock').modal('show');
                             } else {
-                                self.$scope.$parent.$broadcast( "tip:logout", "logout" );
-                                console.log( "app.controller logout invoked" );
+                                self.$scope.$parent.$broadcast("tip:logout", "logout");
+                                console.log("app.controller logout invoked");
                             }
                         } else {
-                            self.$scope.$parent.$broadcast( "tip:logout", "logout" );
-                            console.log( "app.controller logout invoked" );
+                            self.$scope.$parent.$broadcast("tip:logout", "logout");
+                            console.log("app.controller logout invoked");
                         }
                     }
-                } );
+                });
             } else {
-                this.$scope.$parent.$broadcast( "tip:logout", "logout" );
-                console.log( "app.controller logout invoked" );
+                this.$scope.$parent.$broadcast("tip:logout", "logout");
+                console.log("app.controller logout invoked");
             }
         };
 
-        this.goHome = () =>{ //Called from session timeout logout modal dialog.
-            $log.info( 'Redirect to home.html.' );
+        this.goHome = () => { //Called from session timeout logout modal dialog.
+            $log.info('Redirect to home.html.');
             this.cleanup(); //Remove listeners.
-            if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
-                window.location.replace( "./../sfe/home.html" );
+            if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+                window.location.replace("./../sfe/home.html");
             } else {
-                window.location.replace( "home.html" );
+                window.location.replace("home.html");
             }
         };
 
-        this.openAddChartModal = ( data ) => {
-            $rootScope.$broadcast( 'DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', data );
+        this.openAddChartModal = (data) => {
+            $rootScope.$broadcast('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', data);
         };
         // this.BUImage;
         // dataService.getUser().getUserData().then(result => {
@@ -833,165 +897,172 @@ class AppController extends ComponentController {
         //Get TipQaVersion
     }
 
-    updateBU ( BU ) {
+    updateBU(BU) {
         this.newBU = BU;
-        console.log( "NEW BU", this.newBU );
+        console.log("NEW BU", this.newBU);
     }
 
-    activate () {
-        $log.info( "Activate" );
+    activate() {
+        $log.info("Activate");
     }
 
-    openAboutModal () {
-        if ( this.tipQaVersion ) {
-            angular.element( "#aboutTipQA" ).modal( "show" );
+    openAboutModal() {
+        if (this.tipQaVersion) {
+            angular.element("#aboutTipQA").modal("show");
         } else {
-            this.dataService.getVersionInfo().then( data =>{
+            this.dataService.getVersionInfo().then(data => {
                 this.tipQaVersion = data.data.buildNumber;
-                angular.element( "#aboutTipQA" ).modal( "show" );
-            } );
+                angular.element("#aboutTipQA").modal("show");
+            });
         }
     }
 
-    getUserGuide () {
+    getUserGuide() {
         let form = this.constructDownloadForm();
         form.submit();
-        document.body.removeChild( form );
+        document.body.removeChild(form);
         return;
     }
 
-    constructDownloadForm () {
+    constructDownloadForm() {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'sqm/downloadUserGuide ';
-        var form = document.createElement( "form" );
+        var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
-        document.body.appendChild( form );
+        document.body.appendChild(form);
 
         return form;
     }
 
-    clockOffNo () {
-        angular.element( '#warnClock' ).modal( 'hide' );
-        this.$scope.$parent.$broadcast( "tip:logout", "logout" );
-        console.log( "app.controller logout invoked" );
+    clockOffNo() {
+        angular.element('#warnClock').modal('hide');
+        this.$scope.$parent.$broadcast("tip:logout", "logout");
+        console.log("app.controller logout invoked");
     }
 
-    clockOffYes () {
-        angular.element( '#warnClock' ).modal( 'hide' );
+    clockOffYes() {
+        angular.element('#warnClock').modal('hide');
         let sfeClock = {
-            "clockSn":        0,
-            "loginid":        this.userData.loginId,
-            "workOrder":      this.clock.workOrder,
-            "operationCode":  this.clock.operationCode,
-            "transactType":   "O",
-            "stepOrder":      this.clock.stepOrder,
-            "stepOrderSub":   this.clock.stepOrderSub,
-            "workCenter":     this.clock.workCenter,
+            "clockSn": 0,
+            "loginid": this.userData.loginId,
+            "workOrder": this.clock.workOrder,
+            "operationCode": this.clock.operationCode,
+            "transactType": "O",
+            "stepOrder": this.clock.stepOrder,
+            "stepOrderSub": this.clock.stepOrderSub,
+            "workCenter": this.clock.workCenter,
             "clockInOutTime": null,
-            "businessUnit":   this.clock.businessUnit,
-            "laborType":      this.clock.laborType,
+            "businessUnit": this.clock.businessUnit,
+            "laborType": this.clock.laborType,
             "rejectDocument": this.clock.rejectDocument,
-            "deptNum":        this.clock.deptNum
+            "deptNum": this.clock.deptNum
         };
         let gWorkOrderStep = {};
         let params = {
-            "sfeClock":       sfeClock,
+            "sfeClock": sfeClock,
             "gWorkOrderStep": gWorkOrderStep
         };
-        this.dataService.saveClockOnClockOffData( params ).then( data => {
-            if ( data.data.message ) {
+        this.dataService.saveClockOnClockOffData(params).then(data => {
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element( "#warningMess" ).modal( "show" );
+                angular.element("#warningMess").modal("show");
             } else {
-                this.$scope.$parent.$broadcast( "tip:logout", "logout" );
-                console.log( "app.controller logout invoked" );
+                this.$scope.$parent.$broadcast("tip:logout", "logout");
+                console.log("app.controller logout invoked");
             }
-        } );
+        });
     }
 
-    openOperationFind () {
+    openOperationFind() {
         let findFormParams = {};
-        findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC' ];
-        openOperationFindForm( this, findFormParams );
-        angular.element( '#operationQuery' ).modal( 'show' );
+        findFormParams.appliesTo = ['APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC'];
+        openOperationFindForm(this, findFormParams);
+        angular.element('#operationQuery').modal('show');
     }
 
-    selectOperationFind ( rowData ) {
-        angular.element( '#operationQuery' ).modal( 'hide' );
+    selectOperationFind(rowData) {
+        angular.element('#operationQuery').modal('hide');
         this.defaultOperationCode = rowData.operationCode;
     }
 
-    userCanViewPage ( menuItem ) {
+    userCanViewPage(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
-        return ( !this.objectIsEmpty( this.userData.menuAccessMap[menuItem] ) && this.userData.menuAccessMap[menuItem].menuItem != 'N' );
+        return (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].menuItem != 'N');
     }
 
-    showBusinessUnitInfo () {
+    showBusinessUnitInfo() {
         this.buHomeScreenComment = "";
         this.buHomeScreenAttachSettings.attachmentGrp = this.userData.businessUnitObj.attachGrpComments;
         let memoTextReqDto = {
-            "moduleType":   "AC",
-            "rStatus":      "A",
-            "mtsn":         this.userData.businessUnitObj.homescreenCommentsMtsn,
+            "moduleType": "AC",
+            "rStatus": "A",
+            "mtsn": this.userData.businessUnitObj.homescreenCommentsMtsn,
             "businessUnit": this.userData.businessUnit
         };
-        if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            this.dataService.getMemoText( memoTextReqDto )
-                .then( data => {
-                    if ( data.data && data.data.text !== null && data.data.text !== "" ) {
+        if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+            this.dataService.getMemoText(memoTextReqDto)
+                .then(data => {
+                    if (data.data && data.data.text !== null && data.data.text !== "") {
                         this.buHomeScreenComment = data.data.text;
                     }
-                } );
+                });
         }
-        angular.element( '#businessUnitInfo' ).modal( 'show' );
+        angular.element('#businessUnitInfo').modal('show');
     }
 
-    manageFavorites () {
-        this.dmTreeGridList = [ {
-            "keyId":          1,
-            "Task_Subject":   "Plans 2015",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 0
-        }, {
-            "keyId":          2,
-            "Task_Subject":   "Health Insurance",
-            "Task_Status":    "In Progress",
-            "Task_Parent_ID": 0
-        }, {
-            "keyId":          3,
-            "Task_Subject":   "New Brochures",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 1
-        }, {
-            "keyId":          4,
-            "Task_Subject":   "New Brochures",
-            "Task_Status":    "Completed",
-            "Task_Parent_ID": 1
-        } ];
-
-        this.recursiveOptions = {
-            "text":           "Recursive Selection",
-            "bindingOptions": {
-                "value": "recursiveSelectionEnabled"
-            }
+    updateSelectedFavoriteMenu() {
+        this.selectedFavoriteMenu = [];
+        this.isSelectFavoriteModalOpen = false;
+        this.setToSelectedFavoriteMenu(this.favorite.acMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.amMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.caMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.chMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.dmMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.gtMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.ipMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.ncMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.smMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.snMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.spcMenu);
+        this.setToSelectedFavoriteMenu(this.favorite.tmMenu);
+        // save on server
+        let loginId = this.dataService.getUser().getUserData().loginId;
+        let ldata = angular.toJson(this.favorite);
+        let params = {
+            "loginId": loginId,
+            "lData": ldata
         };
-        this.treeListOptions = this.getTreeListGridConfig();
-        angular.element( '#selectfavoritesModal' ).modal( 'show' );
+        this.dataService.saveUserFavorites(params).then(result => {
+            console.log("result", result);
+        });
     }
 
-    getTreeListGridConfig () {
+    cancelSelectedFavoriteMenu() {
+        this.isSelectFavoriteModalOpen = false;
+    }
+
+    setToSelectedFavoriteMenu(module) {
+        let index = this.selectedFavoriteMenu.length;
+        for (let i = 0; i < module.length; i++) {
+            if (module[i].markedFavorite == true) {
+                this.selectedFavoriteMenu[index] = module[i];
+                index = index + 1;
+            }
+        }
+    }
+
+    getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
-        gridConfig.columns = this.getIndentureGridColumns( this.vari[0] );
-        gridConfig.height = 500;
+        gridConfig.columns = this.getFavoriteGridColumns(this.vari[0]);
+        gridConfig.height = 400;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
-
+            "editing.allowUpdating": 'vm.treelistcanedit',
         };
-
-        gridConfig.selection = {
-            "mode": "multiple"
+        gridConfig.editing = {
+            "mode": 'cell'
         };
         gridConfig.columnChooser = {
             "enabled": false
@@ -1001,240 +1072,931 @@ class AppController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.keyExpr = "keyId";
-        gridConfig.parentIdExpr = "Task_Parent_ID";
+        gridConfig.parentIdExpr = "parentID";
         gridConfig.showRowLines = true;
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
         };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.data && e.column.dataField == 'markedFavorite' && e.data.checkBoxVisible == false){
+                var instance = e.cellElement.find(".dx-checkbox").dxCheckBox("instance");
+                instance.option("visible", false);
+                e.cellElement.off();
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
         };
 
         return gridConfig;
     }
 
-    getIndentureGridColumns ( lang ) {
+    getFavoriteGridColumns(lang) {
         let columns = [
             {
-                "dataField": "Task_Subject",
-                "caption":   "MenuItem",
-                "alignment": "center"
+                "dataField": "menuHeading",
+                "caption": "MenuItem",
+                "alignment": "center",
+                "allowEditing": false
+            },
+            {
+                "dataField": "markedFavorite",
+                "caption": "Favorite",
+                "alignment": "center",
+                "allowEditing": true,
+                "dataType": "boolean",
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.markedFavorite == true) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function (rowData, value) {
+                    var newValue = (value == true ? true : false);
+                    this.defaultSetCellValue(rowData, newValue);
+                },
             }
         ];
         return columns;
     }
+    manageFavorites() {
+        this.isSelectFavoriteModalOpen = true;
+        angular.element('#selectFavoriteModal').modal('show');
+        this.getFavoriteTreeView (this.selectedModule);
+    }
 
-    megaMenu ( menuName ) {
-        switch ( menuName ) {
+    getUserFavorites() {
+        let loginId = this.dataService.getUser().getUserData().loginId;
+        let params = {
+            "loginId": loginId
+        };
+
+        this.dataService.getUserFavorites(params).then(result => {
+            console.log("getUserFavorites", result);
+            if (result.data.ldata) {
+                let ldata = angular.fromJson(result.data.ldata);
+                this.selectedFavoriteMenu = [];
+                this.getDefaultFavoriteMenu();
+                this.setSelectedFavoriteMenu(ldata.acMenu, this.favorite.acMenu);
+                this.setSelectedFavoriteMenu(ldata.amMenu, this.favorite.amMenu);
+                this.setSelectedFavoriteMenu(ldata.caMenu, this.favorite.caMenu);
+                this.setSelectedFavoriteMenu(ldata.chMenu, this.favorite.chMenu);
+                this.setSelectedFavoriteMenu(ldata.dmMenu, this.favorite.dmMenu);
+                this.setSelectedFavoriteMenu(ldata.gtMenu, this.favorite.gtMenu);
+                this.setSelectedFavoriteMenu(ldata.ipMenu, this.favorite.ipMenu);
+                this.setSelectedFavoriteMenu(ldata.ncMenu, this.favorite.ncMenu);
+                this.setSelectedFavoriteMenu(ldata.smMenu, this.favorite.smMenu);
+                this.setSelectedFavoriteMenu(ldata.snMenu, this.favorite.snMenu);
+                this.setSelectedFavoriteMenu(ldata.spcMenu, this.favorite.spcMenu);
+                this.setSelectedFavoriteMenu(ldata.tmMenu, this.favorite.tmMenu);
+            } else {
+                this.getDefaultFavoriteMenu();
+            }
+        });
+    }
+
+    setSelectedFavoriteMenu(selectedMenu, defaultMenu) {
+        if (selectedMenu) {
+            for (var i = 0; i < defaultMenu.length; i++) {
+                for (var j = 0; j < selectedMenu.length; j++) {
+                    if ((defaultMenu[i].keyId == selectedMenu[j].keyId) && (selectedMenu[j].markedFavorite == true)) {
+                        defaultMenu[i].markedFavorite = true;
+                        this.selectedFavoriteMenu[this.selectedFavoriteMenu.length] = defaultMenu[i];
+                    }
+                }
+            }
+        }
+    }
+
+    getDefaultFavoriteMenu() {
+        this.favorite.acMenu = this.getACMenu(this.vari[0]);
+        this.favorite.amMenu = this.getAMMenu(this.vari[0]);
+        this.favorite.caMenu = this.getCAMenu(this.vari[0]);
+        this.favorite.chMenu = this.getCHMenu(this.vari[0]);
+        this.favorite.dmMenu = this.getDMMenu(this.vari[0]);
+        this.favorite.gtMenu = this.getGTMenu(this.vari[0]);
+        this.favorite.ipMenu = this.getIPMenu(this.vari[0]);
+        this.favorite.ncMenu = this.getNCMenu(this.vari[0]);
+        this.favorite.smMenu = this.getSMMenu(this.vari[0]);
+        this.favorite.snMenu = this.getSNMenu(this.vari[0]);
+        this.favorite.spcMenu = this.getSPCMenu(this.vari[0]);
+        this.favorite.tmMenu = this.getTMMenu(this.vari[0]);
+    }
+
+    isAccessForMenuItem(isAMIAccess, url){
+        if(isAMIAccess){            
+            console.log("You have permission to launch the selected link!");
+            this.$state.go(url);
+            return true;
+        }else{
+            console.log("You don't have permission to launch the selected link!");
+            //TODO: need to update warning message
+            this.warningMessage = "You don't have permission to launch the selected link!";
+            angular.element( '#warningMessageAMIAccess' ).modal( 'show' );
+            return false;
+        }
+    }
+
+    getTMMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    getSPCMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    getSNMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": lang.SERIALNUM_ASSIGNMENT,
+            "markedFavorite": false,
+            "url": "app.shopfloorexecution.sfeserialassign",
+            "isAMIAccess":    this.userCanViewPage('SNfrmGSerialAssignments5'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 3,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 6,
+            "menuHeading": lang.SPECIFIC_INSTRUCTIONS,
+            "markedFavorite": false,
+            "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
+            "isAMIAccess":   this.userCanViewPage('SNfrmSnSpecInstruct218'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 7,
+            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 8,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 9,
+            "menuHeading": lang.SUPPLIER_CATEGORY,
+            "markedFavorite": false,
+            "url": "app.suppliercategory",
+            "isAMIAccess":   this.userCanViewPage('SNfrmSnSetup482'),
+            "parentID": 8,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 10,
+            "menuHeading": lang.SUPPLIER_LETTER_TYPE,
+            "markedFavorite": false,
+            "url": "app.suppliermanagement.suppliercommadmin.letterlist",
+            "isAMIAccess":   true,//TODO: need to update
+            "parentID": 8,
+            "checkBoxVisible": true
+        }];
+    }
+
+    getSMMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": lang.BID_CALCULATOR,
+            "markedFavorite": false,
+            "url": "app.suppliermanagement.bidcalculator",
+            "isAMIAccess":   this.userCanViewPage('SRfrmSRBidCalc3'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.LETTER_DISTRIBUTION,
+            "markedFavorite": false,
+            "url": "app.suppliermanagement.letterdistribution",
+            "isAMIAccess":   this.userCanViewPage('SRfrmSRMonthlyLetter35'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.PROCESS_MONTHLY_RESULTS,
+            "markedFavorite": false,
+            "url": "app.processmonthlyresults.receivingdelivery",
+            "isAMIAccess":   this.userCanViewPage('SRfrmCalcRating3'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 5,
+            "menuHeading":  lang.SM,
+            "markedFavorite": false,
+            "url": "app.suppliermaster.supplierquery",
+            "isAMIAccess":  this.userCanViewPage('SRfrmSupplier3'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 6,
+            "menuHeading": lang.SM_SUPPLIER_RECOVERY,
+            "markedFavorite": false,
+            "url": "app.suppliermanagement.supplierrecovery",
+            "isAMIAccess":  this.userCanViewPage('SRfrmSrSupplierRecovery3'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 7,
+            "menuHeading": lang.VIEW_MONTHLY_RESULTS,
+            "markedFavorite": false,
+            "url": "app.suppliermanagement.viewmonthlyresults.suppliergridview",
+            "isAMIAccess":  this.userCanViewPage('SRfrmViewMonthly3'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 8,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 9,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 10,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 9,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 11,
+            "menuHeading": lang.CAPABILITY_CODE,
+            "markedFavorite": false,
+            "url": "app.codemaintenance.capabilitycode",
+            "isAMIAccess":  this.userCanViewPage('SRfrmSrPCodeStatus467'),
+            "parentID": 10,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 12,
+            "menuHeading": lang.QUALITATIVE_INDICATOR,
+            "markedFavorite": false,
+            "url": "app.codemaintenance.qualitativeindicator",
+            "isAMIAccess":  true,//TODO: need to update
+            "parentID": 10,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 13,
+            "menuHeading": lang.SUPPLIER_TYPE,
+            "markedFavorite": false,
+            "url": "app.codemaintenance.suppliertype",
+            "isAMIAccess":  true,//TODO: need to update
+            "parentID": 10,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 14,
+            "menuHeading": lang.SM_SUPPLIER_STATUS,
+            "markedFavorite": false,
+            "url": "app.codemaintenance.supplierstatus",
+            "isAMIAccess":  this.userCanViewPage('SRfrmSrStatus467'),
+            "parentID": 10,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 15,
+            "menuHeading": lang.SURVEY_APPROVAL_CLASS,
+            "markedFavorite": false,
+            "url": "app.codemaintenance.surveyapproval",
+            "isAMIAccess":  this.userCanViewPage('SRfrmGApprClass467'),
+            "parentID": 10,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 16,
+            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 9,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 17,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 18,
+            "menuHeading": lang.SUPPLIER_CATEGORY,
+            "markedFavorite": false,
+            "url": "app.suppliercategory",
+            "isAMIAccess":  this.userCanViewPage('SRfrmSrSetup468'),
+            "parentID": 17,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 19,
+            "menuHeading": lang.SUPPLIER_LETTER_TYPE,
+            "markedFavorite": false,
+            "url": "app.suppliermanagement.suppliercommadmin.letterlist",
+            "isAMIAccess":   true,//TODO: need to update
+            "parentID": 17,
+            "checkBoxVisible": true
+        }];
+    }
+
+    getNCMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "app.nonconformance.nclist",
+            "isAMIAccess":   true,//TODO: need to update
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 3,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    getIPMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 3,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 5,
+            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 3,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 6,
+            "menuHeading": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
+            "isAMIAccess":  this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 7,
+            "menuHeading": lang.COMMON_CRITERIA,
+            "markedFavorite": false,
+            "url": "app.ipcommoncriteria.ipcommoncriteriaquery",
+            "isAMIAccess":  this.userCanViewPage('IPfrmIpCommCrit121'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 8,
+            "menuHeading": lang.FAI_INSPECT,
+            "markedFavorite": false,
+            "url": "app.fai.faiquery",
+            "isAMIAccess":  this.userCanViewPage('IPfrmIpFirstReceipt121'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 9,
+            "menuHeading": lang.OPERATION_COMMON_RELATION,
+            "markedFavorite": false,
+            "url": "app.operationtocommonrelation.operationtocommonquery",
+            "isAMIAccess":  this.userCanViewPage('IPfrmIpOperationToCrit121'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 10,
+            "menuHeading": lang.PART_GROUP_TO_COMMON_RELATION,
+            "markedFavorite": false,
+            "url": "app.partgrouptocommonrelation.partgrouptocommonquery",
+            "isAMIAccess":  this.userCanViewPage('IPfrmIpPgrpToCrit121'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 11,
+            "menuHeading": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "app.processtocommonrelation.processtocommonquery",
+            "isAMIAccess":  this.userCanViewPage('IPfrmIpProcessToCrit121'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 12,
+            "menuHeading": lang.SPECIFIC_CRITERIA,
+            "markedFavorite": false,
+            "url": "app.specificcriteria.specificcriteriaquery",
+            "isAMIAccess":  this.userCanViewPage('IPfrmIpCriteria121'),
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 13,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    getGTMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    getDMMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Document Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "#",//TODO: need to update
+            "isAMIAccess":  true,//TODO: need to update
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 3,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.CODE_MAINTENANCE,
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 6,
+            "menuHeading": "Task Code",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "#",//TODO: need to update
+            "isAMIAccess":  true,//TODO: need to update
+            "parentID": 5,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 7,
+            "menuHeading": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 4,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 8,
+            "menuHeading": "Task Plan Template",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "#",//TODO: need to update
+            "isAMIAccess":  true,//TODO: need to update
+            "parentID": 7,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 9,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    getCHMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    getCAMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Corrective Action",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "app.correctiveaction.calist",
+            "isAMIAccess":  true,//TODO: need to update
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 3,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+    
+    getAMMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Audit Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "url": "app.auditprocess.auditlist",
+            "isAMIAccess":  this.userCanViewPage('AMfrmAMAudit384'),
+            "parentID": 1,
+            "checkBoxVisible": true
+        }, {
+            "keyId": 3,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 5,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+    getACMenu(lang) {
+        return [{
+            "keyId": 1,
+            "menuHeading": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 2,
+            "menuHeading": "Reports",//TODO: need to cahange as lang.Server_Menu_Key_Name
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 3,
+            "menuHeading": lang.ADMINISTRATION,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }, {
+            "keyId": 4,
+            "menuHeading": lang.SET_UP,
+            "markedFavorite": false,
+            "parentID": 0,
+            "checkBoxVisible": false
+        }];
+    }
+
+    megaMenu(menuName) {
+
+        this.isMegaMenu = true;
+        this.isFavorite = false;
+        switch (menuName) {
             case 'MASTER_DATA': {
-                this.megaMenuItem = this.getMasterDataManagement( this.vari[0] );
-                $log.info( "getMasterDataManagement: ", this.megaMenuItem );
+                this.megaMenuItem = this.getMasterDataManagement(this.vari[0]);
                 break;
             }
             case 'AM': {
-                this.megaMenuItem = this.getAuditManagement( this.vari[0], this.userData, this.enums );
-                $log.info( "getAuditManagement: ", this.megaMenuItem );
+                this.megaMenuItem = this.getAuditManagement(this.vari[0]);
                 break;
             }
             case 'CA': {
-                this.megaMenuItem = this.getCorrectiveAction( this.vari[0], this.userData, this.enums );
-                $log.info( "getCorrectiveAction: ", this.megaMenuItem );
+                this.megaMenuItem = this.getCorrectiveAction(this.vari[0]);
                 break;
             }
             case 'NC': {
-                this.megaMenuItem = this.getNonconformance( this.vari[0], this.userData, this.enums );
-                $log.info( "getNonconformance: ", this.megaMenuItem );
+                this.megaMenuItem = this.getNonconformance(this.vari[0]);
                 break;
             }
             case 'SM': {
-                this.megaMenuItem = this.getSupplierManagement( this.vari[0], this.userData, this.enums );
-                $log.info( "getSupplierManagement: ", this.megaMenuItem );
+                this.megaMenuItem = this.getSupplierManagement(this.vari[0]);
                 break;
             }
             case 'AC': {
-                this.megaMenuItem = this.getAccessControl( this.vari[0] );
+                this.megaMenuItem = this.getAccessControl(this.vari[0]);
                 break;
             }
             case 'CH': {
-                this.megaMenuItem = this.getComplaintHandling( this.vari[0] );
+                this.megaMenuItem = this.getComplaintHandling(this.vari[0]);
                 break;
             }
-            case 'GTM': {
-                this.megaMenuItem = this.getGageTool( this.vari[0] );
+            case 'GT': {
+                this.megaMenuItem = this.getGageTool(this.vari[0]);
                 break;
             }
             case 'TM': {
-                this.megaMenuItem = this.getTrainingManagement( this.vari[0] );
+                this.megaMenuItem = this.getTrainingManagement(this.vari[0]);
                 break;
             }
             case 'SPC': {
-                this.megaMenuItem = this.getStatisticalProcessControl( this.vari[0] );
+                this.megaMenuItem = this.getStatisticalProcessControl(this.vari[0]);
                 break;
             }
             case 'DM': {
-                this.megaMenuItem = this.getDocumentManagement( this.vari[0] );
+                this.megaMenuItem = this.getDocumentManagement(this.vari[0]);
                 break;
             }
-            case 'IPI': {
-                this.megaMenuItem = this.getIn_ProcessInspection( this.vari[0] );
+            case 'IP': {
+                this.megaMenuItem = this.getInProcessInspection(this.vari[0]);
                 break;
             }
             case 'RI': {
-                this.megaMenuItem = this.getReceivingInspection( this.vari[0], this.userData, this.enums );
+                this.megaMenuItem = this.getReceivingInspection(this.vari[0]);
                 break;
             }
-            case 'CM': {
-                this.megaMenuItem = this.getConfigurationManagement( this.vari[0] );
+            case 'SN': {
+                this.megaMenuItem = this.getConfigurationManagement(this.vari[0]);
                 break;
             }
             case 'SFE': {
-                this.megaMenuItem = this.getShopFloorExecution( this.vari[0], this.userData, this.enums );
+                this.megaMenuItem = this.getShopFloorExecution(this.vari[0]);
+                break;
+            }
+            case 'Favorites': {
+                this.getUserFavorites();
+                $log.info("selectedFavoriteMenu: ", this.selectedFavoriteMenu);
+                this.isMegaMenu = false;
+                this.isFavorite = true;
                 break;
             }
             default:
                 this.megaMenuName = {};
         }
-        if ( menuName == "Favorites" ) {
-            angular.element( '#favoritesMenu' ).modal( 'show' );
-        } else if ( this.isMegaMenu == true ) {
-            angular.element( '#megaMenu' ).modal( 'show' );
+
+        if (this.isFavorite) {
+            angular.element('#favoritesMenu').modal('show');
+            angular.element('#megaMenu').modal('hide');
+
+            if (this.isSelectFavoriteModalOpen == true) {
+                angular.element('#selectFavoriteModal').modal('show');
+            }
+        } else {
+            angular.element('#megaMenu').modal('show');
+            angular.element('#favoritesMenu').modal('hide');
+            angular.element('#selectFavoriteModal').modal('hide');
         }
     }
 
-    getShopFloorExecution ( lang, userData, enums ) {
+
+    getShopFloorExecution(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Shop Floor Execution",
+                "heading": "Shop Floor Execution",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process",
-                        "ul":       [
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage('SFEfrmGSerialAssignments822'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
-                                        "url":  "app.shopfloorexecution.sfeserialassign"
+                                        "url": "app.shopfloorexecution.sfeserialassign"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'SFEfrmSfeProcess822' ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId == this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
                                         "name": lang.SHOP_FLOOR,
-                                        "url":  "app.shopfloorexecution.sfelist"
+                                        "url": "app.shopfloorexecution.sfelist"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'SFEfrmSfeWorkInstructions822' ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && this.userCanViewPage( 'SFEfrmGSerialAssignments822' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
                                         "name": lang.WORK_INSTRUCTION,
-                                        "url":  "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionquery"
+                                        "url": "app.workinstruction.workinstructionquery"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
-                        "ul":       [
+                        "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li":   [
+                                "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' );
-                                        },
+                                        "isVisible": this.userCanViewPage('SFEfrmSnSpecInstruct828'),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
-                                        "url":  "app.codemaintenance.specificinstruction.specificinstructionquery"
+                                        "url": "app.codemaintenance.specificinstruction.specificinstructionquery"
                                     }
                                 ]
                             },
                             {
-                                "name": "General",
-                                "li":   [
+                                "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        "Commodity to Common Relation",
-                                        "url":         "app.auditadministration.amcommodityquery"
+                                        "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
+                                        "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userCanViewPage( 'IPfrmIpCommCrit121' ) || this.vari[0].ENVIRONMENT === 'PROD' );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.COMMON_CRITERIA,
-                                        "url":         "app.ipcommoncriteria.ipcommoncriteriaquery"
+                                        "isVisible": this.userCanViewPage('SFEfrmIpCommCrit827'),
+                                        "name": lang.COMMON_CRITERIA,
+                                        "url": "app.ipcommoncriteria.ipcommoncriteriaquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpFirstReceipt121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.vari[0].ENVIRONMENT != 'PROD' );
-                                        },
+                                        "isVisible": this.userCanViewPage('SFEfrmIpFirstReceipt827'),
                                         "name": lang.FAI_INSPECT,
-                                        "url":  "app.fai.faiquery"
+                                        "url": "app.fai.faiquery"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage('SFEfrmIpOperationToCrit827'),
                                         "name": lang.OPERATION_COMMON_RELATION,
-                                        "url":  "app.operationtocommonrelation.operationtocommonquery"
+                                        "url": "app.operationtocommonrelation.operationtocommonquery"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": function () {
-                                            return ( ( this.vari[0].ENVIRONMENT != 'PROD' ) && ( this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage('SFEfrmIpPgrpToCrit827'),
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
-                                        "url":  "app.partgrouptocommonrelation.partgrouptocommonquery"
+                                        "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.AMfrmAmProcToCrit389 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        "Process to Common Relation",
-                                        "url":         "app.auditadministration.amprocessquery"
+                                        "isVisible": this.userCanViewPage('SFEfrmIpProcessToCrit827'),
+                                        "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.auditadministration.amprocessquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.IPfrmIpCriteria121 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SPECIFIC_CRITERIA,
-                                        "url":         "app.specificcriteria.specificcriteriaquery"
+                                        "isVisible": this.userCanViewPage('SFEfrmIpCriteria827'),
+                                        "name": lang.SPECIFIC_CRITERIA,
+                                        "url": "app.specificcriteria.specificcriteriaquery"
                                     }
                                 ]
                             }
@@ -1242,30 +2004,24 @@ class AppController extends ComponentController {
                     },
                     {
                         "menuName": lang.SET_UP,
-                        "ul":       [
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SFEfrmGOperation828 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.OPERATION_CODE,
-                                        "url":         "app.operationcode.operationcodequery"
+                                        "isVisible": this.userCanViewPage('SFEfrmGOperation828'),
+                                        "name": lang.OPERATION_CODE,
+                                        "url": "app.operationcode.operationcodequery"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Routing",
-                                        "url":         "#"
+                                        "isVisible": this.userCanViewPage('SFEfrmGRouting827'),
+                                        "name": "Routing",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "#"//TODO: need to update
                                     },
-                                    {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Work Order",
-                                        "url":         "#"
-                                    }
+                                    //{
+                                        //"isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
+                                        //"name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        //"url": "#"//TODO: need to update
+                                    //}
 
                                 ]
                             }
@@ -1277,76 +2033,62 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getConfigurationManagement ( lang ) {
+
+    getConfigurationManagement(lang) {
+
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Configuration Management",
+                "heading": "Configuration Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process",
-                        "ul":       [
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = !this.userCanViewPage( 'SFEfrmGSerialAssignments822' );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SERIALNUM_ASSIGNMENT,
-                                        "url":         "app.shopfloorexecution.sfeserialassign"
+                                        "isVisible": this.userCanViewPage('SNfrmGSerialAssignments5'),
+                                        "name": lang.SERIALNUM_ASSIGNMENT,
+                                        "url": "app.shopfloorexecution.sfeserialassig"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
-                        "ul":       [
+                        "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li":   [
+                                "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || ( this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' ) );
-                                        },
+                                        "isVisible": this.userCanViewPage('SNfrmSnSpecInstruct218'),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
-                                        "url":  "app.codemaintenance.specificinstruction.specificinstructionquery"
+                                        "url": "app.codemaintenance.specificinstruction.specificinstructionquery"
                                     }
                                 ]
                             },
                             {
-                                "name": "General"
+                                "name": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
                             }
                         ]
                     },
                     {
                         "menuName": lang.SET_UP,
-                        "ul":       [
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrSetup468 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SUPPLIER_CATEGORY,
-                                        "url":         "app.suppliercategory"
+                                        "isVisible": this.userCanViewPage('SNfrmSnSetup482'),
+                                        "name": lang.SUPPLIER_CATEGORY,
+                                        "url": "app.suppliercategory"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        lang.SUPPLIER_LETTER_TYPE,
-                                        "url":         "app.suppliermanagement.suppliercommadmin.letterlist"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.SUPPLIER_LETTER_TYPE,
+                                        "url": "app.suppliermanagement.suppliercommadmin.letterlist"
                                     }
 
                                 ]
@@ -1356,30 +2098,31 @@ class AppController extends ComponentController {
                 ]
             }
         };
+
         return megaMenu;
     }
-    getReceivingInspection ( lang, userData, enums ) {
+
+    getReceivingInspection(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Receiving Inspection",
+                "heading": "Receiving Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process",
-                        "ul":       [
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Receiving / Source Inspection",
-                                        "url":         "app.sourceinspection.sourcelist"
+                                        "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
+                                        "name": "Receiving / Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.sourceinspection.sourcelist"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1393,148 +2136,117 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getIn_ProcessInspection ( lang ) {
+    getInProcessInspection(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "In-Process Inspection",
+                "heading": "In-Process Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"
+                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
-                        "ul":       [
+                        "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE
                             },
                             {
-                                "name": "General",
+                                "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
 
-"li": [
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121);
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": "Commodity to Common Relation",
-              "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userCanViewPage('IPfrmIpCommCrit121') || this.vari[0].ENVIRONMENT === 'PROD');
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": lang.COMMON_CRITERIA,
-              "url": "app.ipcommoncriteria.ipcommoncriteriaquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpFirstReceipt121);
-                return ngHideValue;
-            },
-              "ifCondation": function () {
-                return (this.vari[0].ENVIRONMENT != 'PROD');
-            },
-              "name": lang.FAI_INSPECT,
-              "url": "app.fai.faiquery"
-              },
-              {
-              "isHide": false,
-              "ifCondation": function () {
-                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'N'));
-            },
-              "name": lang.OPERATION_COMMON_RELATION,
-              "url": "app.operationtocommonrelation.operationtocommonquery"
-              },
-              {
-              "isHide": false,
-              "ifCondation": function () {
-                return ((this.vari[0].ENVIRONMENT != 'PROD') && (this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 && this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != 'N'));
-            },
-              "name": lang.PART_GROUP_TO_COMMON_RELATION,
-              "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.AMfrmAmProcToCrit389);
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": "Process to Common Relation",
-              "url": "app.auditadministration.amprocessquery"
-              },
-              {
-              "isHide": function ( ) {
-                let ngHideValue = (!this.userData.menuAccessMap.IPfrmIpCriteria121);
-                return ngHideValue;
-            },
-              "ifCondation": true,
-              "name": lang.SPECIFIC_CRITERIA,
-              "url": "app.specificcriteria.specificcriteriaquery"
-              }             
-            ]
-          }
-        ]
-      },      
-      { 
-      "menuName": lang.SET_UP
-      }
-    ]
-  }
-};
-        return megaMenu;
-    }
-
-    getDocumentManagement ( lang ) {
-        let megaMenu = {
-            "megaMenu": {
-                "heading":  "Document Management",
-                "menuItem": [
-                    {
-                        "menuName": "Process",
-                        "ul":       [
-                            {
                                 "li": [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Document Management",
-                                        "url":         "#"
+                                        "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
+                                        "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpCommCrit121'),
+                                        "name": lang.COMMON_CRITERIA,
+                                        "url": "app.ipcommoncriteria.ipcommoncriteriaquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpFirstReceipt121'),
+                                        "name": lang.FAI_INSPECT,
+                                        "url": "app.fai.faiquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpOperationToCrit121'),
+                                        "name": lang.OPERATION_COMMON_RELATION,
+                                        "url": "app.operationtocommonrelation.operationtocommonquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpPgrpToCrit121'),
+                                        "name": lang.PART_GROUP_TO_COMMON_RELATION,
+                                        "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpProcessToCrit121'),
+                                        "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.processtocommonrelation.processtocommonquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmIpCriteria121'),
+                                        "name": lang.SPECIFIC_CRITERIA,
+                                        "url": "app.specificcriteria.specificcriteriaquery"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": lang.SET_UP
+                    }
+                ]
+            }
+        };
+        return megaMenu;
+    }
+
+    getDocumentManagement(lang) {
+        let megaMenu = {
+            "megaMenu": {
+                "heading": "Document Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "menuItem": [
+                    {
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,//TODO: need to update
+                                        "name": "Document Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "#"//TODO: need to update
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
-                        "ul":       [
+                        "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li":   [
+                                "li": [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Task Code",
-                                        "url":         "#"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": "Task Code",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "#"//TODO: need to update
                                     }
                                 ]
                             },
                             {
-                                "name": "General",
-                                "li":   [
+                                "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                "li": [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Task Plan Template",
-                                        "url":         "#"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": "Task Plan Template",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "#"//TODO: need to update
                                     }
                                 ]
                             }
@@ -1549,16 +2261,16 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getStatisticalProcessControl ( lang ) {
+    getStatisticalProcessControl(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Statistical Process Control",
+                "heading": "Statistical Process Control",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"
+                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1572,16 +2284,16 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getTrainingManagement ( lang ) {
+    getTrainingManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Training Management",
+                "heading": "Training Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"
+                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1595,166 +2307,106 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getSupplierManagement ( lang, userData, enums ) {
+    getSupplierManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Supplier Management",
+                "heading": "Supplier Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process",
-                        "ul":       [
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSRBidCalc3 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.BID_CALCULATOR,
-                                        "url":         "app.suppliermanagement.bidcalculator"
+                                        "isVisible": this.userCanViewPage('SRfrmSRBidCalc3'),
+                                        "name": lang.BID_CALCULATOR,
+                                        "url": "app.suppliermanagement.bidcalculator"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage('SRfrmSRMonthlyLetter35'),
                                         "name": lang.LETTER_DISTRIBUTION,
-                                        "url":  "app.suppliermanagement.letterdistribution"
+                                        "url": "app.suppliermanagement.letterdistribution"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( ( !this.userData.menuAccessMap.PSfrmCalcRating3 && this.userData.restrictSupplier ) || ( !this.userData.menuAccessMap.SRfrmCalcRating3 ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function ( userData_, enums_ ) {
-                                            return ( this.userData_.moduleId != this.enums_.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage('SRfrmCalcRating3'),
                                         "name": lang.PROCESS_MONTHLY_RESULTS,
-                                        "url":  "app.processmonthlyresults.receivingdelivery"
+                                        "url": "app.processmonthlyresults.receivingdelivery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSupplier3 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage('SRfrmSupplier3'),
                                         "name": lang.SM,
-                                        "url":  "app.suppliermaster.supplierquery"
+                                        "url": "app.suppliermaster.supplierquery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage('SRfrmSrSupplierRecovery3'),
                                         "name": lang.SM_SUPPLIER_RECOVERY,
-                                        "url":  "app.suppliermanagement.supplierrecovery"
+                                        "url": "app.suppliermanagement.supplierrecovery"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmViewMonthly3 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function () {
-                                            return ( this.userData.moduleId != this.enums.MODULE_NAME.SFE );
-                                        },
+                                        "isVisible": this.userCanViewPage('SRfrmViewMonthly3'),
                                         "name": lang.VIEW_MONTHLY_RESULTS,
-                                        "url":  "app.suppliermanagement.viewmonthlyresults.suppliergridview"
+                                        "url": "app.suppliermanagement.viewmonthlyresults.suppliergridview"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION,
-                        "ul":       [
+                        "ul": [
                             {
                                 "name": lang.CODE_MAINTENANCE,
-                                "li":   [
+                                "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrPCodeStatus467 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.CAPABILITY_CODE,
-                                        "url":         "app.codemaintenance.capabilitycode"
+                                        "isVisible": this.userCanViewPage('SRfrmSrPCodeStatus467'),
+                                        "name": lang.CAPABILITY_CODE,
+                                        "url": "app.codemaintenance.capabilitycode"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        lang.QUALITATIVE_INDICATOR,
-                                        "url":         "app.codemaintenance.qualitativeindicator"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.QUALITATIVE_INDICATOR,
+                                        "url": "app.codemaintenance.qualitativeindicator"
                                     },
                                     {
-                                        "isHide": function () {
-                                            return true;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SM_SUPPLIER_TYPE,
-                                        "url":         "app.codemaintenance.suppliertype"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.SUPPLIER_TYPE,
+                                        "url": "app.codemaintenance.suppliertype"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrStatus467 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SM_SUPPLIER_STATUS,
-                                        "url":         "app.codemaintenance.supplierstatus"
+                                        "isVisible": this.userCanViewPage('SRfrmSrStatus467'),
+                                        "name": lang.SM_SUPPLIER_STATUS,
+                                        "url": "app.codemaintenance.supplierstatus"
                                     },
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmGApprClass467 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SURVEY_APPROVAL_CLASS,
-                                        "url":         "app.codemaintenance.surveyapproval"
+                                        "isVisible": this.userCanViewPage('SRfrmGApprClass467'),
+                                        "name": lang.SURVEY_APPROVAL_CLASS,
+                                        "url": "app.codemaintenance.surveyapproval"
                                     }
 
                                 ]
                             },
                             {
-                                "name": "General"
+                                "name": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
                             }
                         ]
                     },
                     {
                         "menuName": lang.SET_UP,
-                        "ul":       [
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SRfrmSrSetup468 );
-                                            $log.info( "ngHideValue: ", ngHideValue );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.SUPPLIER_CATEGORY,
-                                        "url":         "app.suppliercategory"
+                                        "isVisible": this.userCanViewPage('SRfrmSrSetup468'),
+                                        "name": lang.SUPPLIER_CATEGORY,
+                                        "url": "app.suppliercategory"
                                     },
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        lang.SUPPLIER_LETTER_TYPE,
-                                        "url":         "app.suppliermanagement.suppliercommadmin.letterlist"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.SUPPLIER_LETTER_TYPE,
+                                        "url": "app.suppliermanagement.suppliercommadmin.letterlist"
                                     }
 
                                 ]
@@ -1764,38 +2416,30 @@ class AppController extends ComponentController {
                 ]
             }
         };
-
-        $log.info( "megaMenu: ", megaMenu );
         return megaMenu;
     }
 
-    getNonconformance ( lang, userData, enums ) {
+    getNonconformance(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Nonconformance",
+                "heading": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process",
-                        "ul":       [
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function ( userData_ ) {
-                                            let ngHideValue = ( ( !userData_.menuAccessMap.PSfrmCaProcess1 && userData_.restrictSupplier ) || ( !userData_.menuAccessMap.CAfrmCaProcess1 && ( userData_.isWebAdmin || !userData_.restrictSupplier ) ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function ( userData_, enums_ ) {
-                                            return ( userData_.moduleId != enums_.MODULE_NAME.SFE );
-                                        },
-                                        "name": "Nonconformance",
-                                        "url":  "app.nonconformance.nclist"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": "Nonconformance",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.nonconformance.nclist"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1809,33 +2453,27 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getCorrectiveAction ( lang, userData, enums ) {
+    getCorrectiveAction(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Corrective Action",
+                "heading": "Corrective Action",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process",
-                        "ul":       [
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function ( userData_ ) {
-                                            let ngHideValue = ( ( !userData_.menuAccessMap.PSfrmCaProcess1 && userData_.restrictSupplier ) || ( !userData_.menuAccessMap.CAfrmCaProcess1 && ( userData_.isWebAdmin || !userData_.restrictSupplier ) ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function ( userData_, enums_ ) {
-                                            return ( userData_.moduleId != enums_.MODULE_NAME.SFE );
-                                        },
-                                        "name": "Corrective Action",
-                                        "url":  "app.correctiveaction.calist"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": "Corrective Action",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.correctiveaction.calist"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1849,16 +2487,16 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getGageTool ( lang ) {
+    getGageTool(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Gage & Tool",
+                "heading": "Gage & Tool",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"
+                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1872,16 +2510,16 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getAccessControl ( lang ) {
+    getAccessControl(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Access Control",
+                "heading": "Access Control",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"
+                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1895,16 +2533,16 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getComplaintHandling ( lang ) {
+    getComplaintHandling(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Complaint Handling",
+                "heading": "Complaint Handling",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"
+                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1917,33 +2555,28 @@ class AppController extends ComponentController {
         };
         return megaMenu;
     }
-    getAuditManagement ( lang, userData, enums ) {
+
+    getAuditManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Audit Management",
+                "heading": "Audit Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process",
-                        "ul":       [
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function ( userData_ ) {
-                                            let ngHideValue = ( ( !userData_.menuAccessMap.PSfrmAMAudit384 && userData_.restrictSupplier ) || ( !userData_.menuAccessMap.AMfrmAMAudit384 && ( userData_.isWebAdmin || !userData_.restrictSupplier ) ) );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": function ( userData_, enums_ ) {
-                                            return ( userData_.moduleId != enums_.MODULE_NAME.SFE );
-                                        },
-                                        "name": "Audit Management",
-                                        "url":  "app.auditprocess.auditlist"
+                                        "isVisible": this.userCanViewPage('AMfrmAMAudit384'),
+                                        "name": "Audit Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.auditprocess.auditlist"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "Reports"
+                        "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
                         "menuName": lang.ADMINISTRATION
@@ -1957,56 +2590,50 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getMasterDataManagement ( lang ) {
+    getMasterDataManagement(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading":  "Master Data Management",
+                "heading": "Master Data Management",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
                         "menuName": lang.CODE_MAINTENANCE,
-                        "ul":       [
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide": function () {
-                                            let ngHideValue = ( !this.userData.menuAccessMap.SFEfrmGOperation828 );
-                                            return ngHideValue;
-                                        },
-                                        "ifCondation": true,
-                                        "name":        lang.OPERATION_CODE,
-                                        "url":         "app.operationcode.operationcodequery"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": lang.OPERATION_CODE,
+                                        "url": "app.operationcode.operationcodequery"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "General"
+                        "menuName": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": "Master Data",
-                        "ul":       [
+                        "menuName": "Master Data",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
                             {
                                 "li": [
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Routing",
-                                        "url":         "app.shopfloorexecution"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": "Routing",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.masterdata.mdrouting.mdroutingquery"
                                     },
 
                                     {
-                                        "isHide":      false,
-                                        "ifCondation": true,
-                                        "name":        "Work Order",
-                                        "url":         "app.shopfloorexecution"
+                                        "isVisible": true,//TODO: need to update
+                                        "name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.masterdata.mdworkorder.woquery"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "menuName": "TBD"
+                        "menuName": "TBD" //TODO: need to cahange as lang.Server_Menu_Key_Name
                     }
                 ]
             }

@@ -93,7 +93,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.specificCriteriaListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -247,7 +247,9 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 operationCode: selectedOperationStep.operationCode,
                 stepOrderSub: selectedOperationStep.stepOrderSub,
                 stepOrder: selectedOperationStep.stepOrder,
-                businessUnit: selectedOperationStep.businessUnit
+                businessUnit: selectedOperationStep.businessUnit,
+                partNumber: this.shopfloorexecutiondomain.workInstructions.selectedWo.partNumber,
+                partRevision: this.shopfloorexecutiondomain.workInstructions.selectedWo.partRevision
             }
             this.updateHeaderInfo(params);
             this.dataService.getSpecificCriteriaList(params).then(data =>{

@@ -22,24 +22,24 @@
                 </div>
             </div>
             <div class="pull-right">
-                <button class="btn btn-default btn-sm" ng-click="vm.clickFirst()">
+                <button class="btn btn-default btn-sm" ng-click="vm.firstRecord()">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-click="vm.clickPrevious()">
+                <button class="btn btn-default btn-sm" ng-click="vm.prevRecord()">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-click="vm.clickNext()">
+                <button class="btn btn-default btn-sm" ng-click="vm.nextRecord()">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
+                <button class="btn btn-default btn-sm" ng-click="vm.lastRecord()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <!--<button class="btn btn-default btn-sm" ng-disabled="sfeTcDetailFrom.$pristine" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
+                <button id="saveSFETcDetailFrom" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" ng-disabled="!vm.isSFETcDetailFromChange" ng-click="vm.clickSave(vm.snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button class="btn btn-default btn-sm" ng-disabled="!sfeTcDetailFrom.$pristine"  ng-click="vm.clickCancel(sfeTcDetailFrom)">
+                <button id="cancelSFETcDetailFrom" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm"   ng-click="vm.clickCancel(sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-remove"></span>
-                </button> -->
+                </button> 
             </div>
         </div>
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12" ng-if="!vm.massDataEntry">
@@ -51,109 +51,109 @@
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
                         <label for="user_title">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_firstname">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].LOT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].HEAT_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DATE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.showTraceCodes">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].TRACE_CODE}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].OPERATION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulPartNumber" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].PART_DESCRIPTION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.partDescription" type="text" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_NUMBER}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="number" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_VERSION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].DRAWING_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].BOM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" ng-readonly="vm.configurationComplete" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="number" ng-readonly="vm.configurationComplete" ng-change="vm.isInputFieldDataChange();" />
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.tcdomain.fullView">
                     <div class='form-group'>
                         <label for="user_lastname">{{vm.vari[0].SYSTEM_REVISION}}</label>
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" />
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-change="vm.isInputFieldDataChange();"/>
                     </div>
                 </div>
             </div>
