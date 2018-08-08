@@ -1,4 +1,4 @@
-// LINT_TAG FEA490288466C2079ECA85A701CCE263BCB5679CDF75A4C3FC2059C834A42D0F
+// LINT_TAG 5B88430E6B59DD03171F5478548E85FD7E09C057CDD69D20BBC49188A5C4A561
 /**
  * Base controller class
  */
@@ -503,7 +503,7 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */ 
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, ngEnterEvent, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, ngEnterEvent, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, zoomMemoEventName, ngClickEventName, dropdownselection,attachmentSettingsName, attachmentSaveEventName,displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }

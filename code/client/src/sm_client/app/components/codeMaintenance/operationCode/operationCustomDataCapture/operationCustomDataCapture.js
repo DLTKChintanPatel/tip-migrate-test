@@ -1,3 +1,4 @@
+// LINT_TAG 16F46420EC78D756FFC424B1E93C5185CABCFA676EA3EAA8B241054D8E675B2C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,9 +12,10 @@ import operationCustomDataCaptureService from './operationCustomDataCapture.svc'
 import 'angular-ui-sortable';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
+import DataSegmentFindForm from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let operationCustomDataCapture = angular.module( 'operationcustomdatacapture', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'ui.sortable', 'datasegmentfindform'
     // 'adminuidrawer','tipqauicomponent'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

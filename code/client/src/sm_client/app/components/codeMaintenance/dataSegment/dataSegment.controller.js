@@ -1,4 +1,4 @@
-// LINT_TAG AC5E2C8A24C76EEA419924F2A1DA24A9F0FCD220E407849ED2E1858C656306E
+// LINT_TAG C13D79C4308AD26E505A7D03656241E6D22C2DC8AB530B94A1B1AAA69781B232
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -20,7 +20,7 @@ class DataSegmentController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
+        
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();

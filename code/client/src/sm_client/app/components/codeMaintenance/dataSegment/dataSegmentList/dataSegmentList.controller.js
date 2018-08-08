@@ -1,4 +1,4 @@
-// LINT_TAG 934E2D72E3A0AF303F7CADD0ACEE513EF119410B74D693ED3156C3859776D899
+// LINT_TAG A95520E6CBCBDCC81A8785349FC6A521FEB465649FDBA3B15BB89D54B565EA28
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -6,11 +6,12 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from './../../../grid/grid.controller';
 
 class DataSegmentListController extends DataSegmentController {
-    constructor(dataSegmentListService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(dataSegmentListService, dataService, $state, datasegmentdomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
         super('dataSegmentList', dataService, datasegmentdomain, dataSegmentListService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataSegmentListService = dataSegmentListService;
+        this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
         this.dataSegmentListGridContainer = this.enums.DATA_SEGMENT_LIST_GRID_CONTAINER;
         this.dataSegmentListGenericName = this.enums.DATA_SEGMENT_LIST_GENERIC_NAME;
@@ -20,11 +21,13 @@ class DataSegmentListController extends DataSegmentController {
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
         let self1 = this
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self1.vari = self.dataService.returnLanguage();
             self1.dataSegmentListGridConfig = self1.listGetGridConfig(self1);
+            self1.segmentTypeList = self1.dataSegmentService.getSegmentTypeList(self1.vari[0]);
         });
         $scope.$on('DATA_SEGMENT_CHANGED', function( event ){
             self1.changeSelectedRow();
@@ -50,7 +53,7 @@ class DataSegmentListController extends DataSegmentController {
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.dataSegmentListService.getListGridColumns(this.vari[0], this.segmentTypeList);
         gridConfig.scrolling = {
             mode: 'virtual'
         }

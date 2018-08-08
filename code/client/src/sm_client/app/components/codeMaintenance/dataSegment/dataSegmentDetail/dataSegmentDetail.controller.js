@@ -1,4 +1,4 @@
-// LINT_TAG 4B40FB36B103CC3FB3A58C508F2037A0C45360547FCE58201210E92CC45B54EE
+// LINT_TAG B82D2A04084F16485A2A983209B9557B3000809A37C63D886C615CC919236B9F
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -18,7 +18,6 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
         this.setUserAccess();
-
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -95,7 +94,6 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.radioGroupOptions = "";
         this.segmentRecord.dropDownOptions = "";
         this.segmentRecord.mruCapable = "F";
-        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
     }
 
     dataModified() {

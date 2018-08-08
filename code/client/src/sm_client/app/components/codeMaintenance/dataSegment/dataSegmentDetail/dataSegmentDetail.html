@@ -12,7 +12,7 @@
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
-                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.segmentTypeList track by option.id" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();"></select>
+                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.segmentTypeList track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk" ng-change="vm.dataModified(); vm.updatePreviewElement();"></select>
                 </div>  
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
