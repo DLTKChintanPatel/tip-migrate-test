@@ -16,7 +16,7 @@
                 </div>
             <div class="col-xs-12">
                 <div class="col-xs-12" id="resultInstructionsContainer">
-                    <textarea id="instructionsMemo" ng-readonly='!vm.canEditIP()' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                    <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
                     <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -32,7 +32,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4">
                 <div class="col-md-6" style="padding-top:10px" >
-                    <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
+                    <button type="button" ng-click="vm.addStandardRemarks()" ng-disabled=" vm.domain.inspectDetails.ipRec.inspStatus == 'C'" class="btn btn-primary " ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"><div class="fixed-length" style="width: 135px; font-size:12px">{{vm.vari[0].AUDIT_TRAIL}}</div></button>
@@ -46,14 +46,14 @@
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.AcceptAllTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.AcceptAllTraceable()" ng-attr-title="{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion ) || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vm.vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <!-- ng-disabled="vm.isCreateNcDisable" -->
                 <div class="col-md-4" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ng-disabled="vm.isCreateNcDisable"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].CREATE_NC}}" ng-click="vm.createNCFromIP()"  ng-disabled="vm.isCreateNcDisable || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vm.vari[0].CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary btn-block" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary btn-block" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
                     <button type="button" class="btn btn-primary btn-block" ng-attr-title="{{vm.vari[0].SPLIT}}" ng-disabled="vm.serializedRecord || !vm.canSplitRecord()" ng-click="vm.splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vm.vari[0].SPLIT}}</div></button>
@@ -72,16 +72,16 @@
                     <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].MODIFY_KEY_DATA}}</div></button>
                 </div> -->
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}" ng-disabled="!vm.tAccept" ng-click="vm.acceptTraceable()"><div class="fixed-length" style="width: 60px; font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ACCEPT}}" ng-disabled="!vm.tAccept || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.acceptTraceable()"><div class="fixed-length" style="width: 60px; font-size:12px">{{vm.vari[0].ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}" ng-disabled="!vm.tNcr" ng-click="vm.ncrTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].NCR}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NCR}}" ng-disabled="!vm.tNcr || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.ncrTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].NCR}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}" ng-disabled="!vm.tScrap" ng-click="vm.scrapTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].SCRAP}}" ng-disabled="!vm.tScrap || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.scrapTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].SCRAP}}</div></button>
                 </div>                
                 <div class="col-md-3" style="padding-top:10px">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}" ng-disabled="!vm.tOpen" ng-click="vm.openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
+                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OPEN}}" ng-disabled="!vm.tOpen || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vm.vari[0].OPEN}}</div></button>    
                 </div>
             </div>
         </div>
@@ -117,10 +117,10 @@
         <div class="row margin-btn-rows">
             <div class='col-md-4'>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
-                    <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
+                    <button ng-click="vm.addStandardRemarks()" ng-disabled=" vm.domain.inspectDetails.ipRec.inspStatus == 'C'" type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vm.vari[0].STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 135px">
-                    <button type="button" class="btn btn-primary " ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion)"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
+                    <button type="button" class="btn btn-primary " ng-click="vm.completionsClick()" ng-attr-title="{{vm.vari[0].INSP_COMPLETE}}"ng-disabled="(vm.domain.woInfo.partIsOnHold =='T' && vm.domain.step.opControlInspection=='T' && vm.domain.preventIPInspectionCompletion) || vm.domain.inspectDetails.ipRec.inspStatus == 'C'"><div class="fixed-length">{{vm.vari[0].INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-xs-12" style="padding-top:10px" style="width: 125px;">
                     <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="!vm.allowPrintLabel || vm.inspectionViewOnly"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
@@ -135,7 +135,7 @@
                     </div>
                 <div class="col-xs-12">
                     <div class="col-xs-12" id="resultInstructionsContainer">
-                        <textarea id="instructionsMemo" ng-readonly='!vm.canEditIP()' ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
                         <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -683,3 +683,5 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- MemoText Find Form -->
+<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
