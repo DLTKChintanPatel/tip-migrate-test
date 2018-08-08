@@ -33,7 +33,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         this.testInspectRecordDetailListExpanded = false;
         this.nonconformanceListExpanded = false;
         this.traceableConfigurationListExpanded = false;
-        showFirstPane("Splitter1");
+        showFirstPane("ShopFloorSplitter");
 
         this.domain.tab = 'OS';
         let self1 = this

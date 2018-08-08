@@ -51,43 +51,43 @@ export function showFirstPane(splitterGenericName){
     let vm = angular.element(document.getElementById(splitterGenericName)).scope().vm;
     vm.getSplitterSettings(splitterGenericName)
         .then(data => {
-            let size = "50%";
+            let size = "20%";
             if(data.message){
                 console.log(data);
             } else {
                 let ldata = JSON.parse(data.ldata);
                 if(ldata) {
                     size = ldata.size;
-                    if(splitter[0].getAttribute("orientation") == "vertical") {
-                        firstPane.css("height", size);
-                        firstPane.css("display", "");
-                        size = firstPane[0].getBoundingClientRect().height;
-                        let handlerHeight = splitHandler[0].getAttribute("height");
-                        handlerHeight = Number(handlerHeight);
-                        if(isNaN(handlerHeight) || handlerHeight == 0) {
-                            handlerHeight = 10;
-                        }
-                        splitHandler.css("top", size);
-                        splitHandler.css("display", "");
-                        splitHandler.css("height", handlerHeight);
-                        size += handlerHeight;
-                        secondPane.css("top", size);
-                    } else {
-                        firstPane.css("width", size);
-                        firstPane.css("display", "");
-                        size = firstPane[0].getBoundingClientRect().width;
-                        let handlerWidth = splitHandler[0].getAttribute("width");
-                        handlerWidth = Number(handlerWidth);
-                        if(isNaN(handlerWidth) || handlerWidth == 0) {
-                            handlerWidth = 10;
-                        }
-                        splitHandler.css("left", size);
-                        splitHandler.css("display", "");
-                        splitHandler.css("width", handlerWidth);
-                        size += handlerWidth;
-                        secondPane.css("left", size);
-                        splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
+                }
+                if(splitter[0].getAttribute("orientation") == "vertical") {
+                    firstPane.css("height", size);
+                    firstPane.css("display", "");
+                    size = firstPane[0].getBoundingClientRect().height;
+                    let handlerHeight = splitHandler[0].getAttribute("height");
+                    handlerHeight = Number(handlerHeight);
+                    if(isNaN(handlerHeight) || handlerHeight == 0) {
+                        handlerHeight = 10;
                     }
+                    splitHandler.css("top", size);
+                    splitHandler.css("display", "");
+                    splitHandler.css("height", handlerHeight);
+                    size += handlerHeight;
+                    secondPane.css("top", size);
+                } else {
+                    firstPane.css("width", size);
+                    firstPane.css("display", "");
+                    size = firstPane[0].getBoundingClientRect().width;
+                    let handlerWidth = splitHandler[0].getAttribute("width");
+                    handlerWidth = Number(handlerWidth);
+                    if(isNaN(handlerWidth) || handlerWidth == 0) {
+                        handlerWidth = 10;
+                    }
+                    splitHandler.css("left", size);
+                    splitHandler.css("display", "");
+                    splitHandler.css("width", handlerWidth);
+                    size += handlerWidth;
+                    secondPane.css("left", size);
+                    splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
                 }
             }
         });

@@ -2038,14 +2038,14 @@ class ShopFloorExecutionController extends ComponentController {
         $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
         document.getElementById( "operationQuickView" ).style.width = "";
         //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
-        showFirstPane('Splitter1');
+        showFirstPane('ShopFloorSplitter');
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
         dataGrid.refresh();
     }
 
     hideSideBar () {
-        hideFirstPane('Splitter1');
+        hideFirstPane('ShopFloorSplitter');
         document.getElementById( "operationQuickView" ).style.width = "0px";
         document.getElementById( "shopFloorUi" ).style.marginLeft = "0px";
     }
