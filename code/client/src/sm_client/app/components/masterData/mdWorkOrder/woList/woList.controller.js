@@ -142,7 +142,7 @@ class WOListController extends MasterDataController {
         };
         gridConfig.onRowClick = ( e ) => {
             if( e.data){
-                this.domain.currentWORecordIndex = this.domain.currentGridResults.indexOf( e.data );
+                this.domain.currentWoRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                 //this.domain.currentGridResults([this.domain.currentWORecordIndex]);
                 this.domain.setSelectedListRow(e.data);
             }

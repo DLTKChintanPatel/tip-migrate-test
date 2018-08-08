@@ -17,7 +17,7 @@ class sfeTestInspectNcCreateService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: "center",
-                dataField: 'componentSerial'
+                dataField: 'serial'
             },
              {
                 caption: 'Quantity',
