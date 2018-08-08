@@ -8,6 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqaservices.dto.GetSplitterSettingsRequestDTO;
+import com.tiptech.tipqaservices.dto.SetSplitterSettingsResponseDTO;
+import com.tiptech.tipqaservices.dto.SplitterSettingsDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 import java.sql.Clob;
@@ -142,4 +145,25 @@ public class UserSettingsService {
         return response;
     }
     
+    public SplitterSettingsDTO getSplitterSettings(GetSplitterSettingsRequestDTO getSplitterSettingsRequestDTO) throws Exception{
+        String loginId = getSplitterSettingsRequestDTO.getLoginId();
+        String moduleId = getSplitterSettingsRequestDTO.getModuleId();
+        String screenName = getSplitterSettingsRequestDTO.getScreenName();
+        String configName = getSplitterSettingsRequestDTO.getConfigName();
+        GUserSettings gUserSettings = gUserSettingDAO.getGUserSplitterSettings(loginId, screenName, configName, moduleId);
+        SplitterSettingsDTO response = new SplitterSettingsDTO(gUserSettings);
+        return response;
+    }
+    
+    public SetSplitterSettingsResponseDTO setSplitterSettings(SplitterSettingsDTO splitterSettingsDTO) throws Exception{
+        String loginId = splitterSettingsDTO.getLoginId();
+        String moduleId = splitterSettingsDTO.getModuleId();
+        String screenName = splitterSettingsDTO.getScreenName();
+        String configName = splitterSettingsDTO.getConfigName();
+        String ldata = splitterSettingsDTO.getLdata();
+        boolean success = gUserSettingDAO.updateGUserSplitterSettings(loginId, screenName, configName, ldata, moduleId);
+        SetSplitterSettingsResponseDTO setSplitterSettingsResponseDTO = new SetSplitterSettingsResponseDTO();
+        setSplitterSettingsResponseDTO.setSuccess(success);
+        return setSplitterSettingsResponseDTO;
+    }
 }
