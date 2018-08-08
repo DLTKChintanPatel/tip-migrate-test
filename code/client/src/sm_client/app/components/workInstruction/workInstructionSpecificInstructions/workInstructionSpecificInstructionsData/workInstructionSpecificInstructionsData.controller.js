@@ -1,4 +1,4 @@
-// LINT_TAG 97CBB45BB34D5812CFCE7C8CA6DB123CDF9F5B02F2255C83B09488A3D490DAA7
+// LINT_TAG B3CB49C6B98CF3B12DC015A4866D93CFD502458DF18A1644D519C38FE1386AFB
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -71,10 +71,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         var self = this;
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
            self.setSpecificInstructionData();
-           if(self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A"){
-            self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-            angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
-        }
+            if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
+                self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
+            }
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
