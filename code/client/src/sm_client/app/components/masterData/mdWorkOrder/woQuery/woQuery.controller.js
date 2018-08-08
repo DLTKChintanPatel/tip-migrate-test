@@ -1,6 +1,6 @@
 'use strict';
 import $log from 'hlog';
-//import MDWorkOrderController from '../mdWorkOrder.controller';
+// import MDWorkOrderController from '../mdWorkOrder.controller';
 import MasterDataController from '../../masterData.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
@@ -77,7 +77,7 @@ class WOQueryController extends MasterDataController {
         this.woQueryService.getPreWOQueryData(params)
             .then(data => {
                 if (data.message) {
-                    this.warningMessage = data.message;
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#warningMessWOQuery').modal('show');
                 } else {
                     let gFracasIdentifierList = [];
@@ -100,43 +100,47 @@ class WOQueryController extends MasterDataController {
 
     }
 
+    convertDates( elem ) {
+        if ( elem.adddate ) {
+            elem.adddate = new Date(elem.adddate);
+        }
+        if ( elem.jobdate ) {
+            elem.jobdate = new Date(elem.jobdate);
+        }
+        if ( elem.schCompleteDate ) {
+            elem.schCompleteDate = new Date(elem.schCompleteDate);
+        }
+        if ( elem.configEffDate ) {
+            elem.configEffDate = new Date(elem.configEffDate);
+        }
+        if ( elem.dateModifiedRouting ) {
+            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+        }
+        if ( elem.hostLastImportDate ) {
+            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
+    }
+
     queryApply() {
         this.domain.active = this.dataObject.mdActive;
         let params = this.setBaseParams();
+        var self = this;
         this.woQueryService.getWOQueryResult( params ).then( data => {
             $log.info("getWOQueryResult: ", data);
             if (data.message) {
-                this.warningMessage = this.getVariMessage( data.message );
+                self.warningMessage = self.getVariMessage( data.message );
                 angular.element('#warningMessWOQuery').modal('show');
             } else {
-                this.workOrderQueryResult = data.workOrderQueryResult;
+                self.workOrderQueryResult = data.workOrderQueryResult;
                 // convert dates
-                this.workOrderQueryResult.forEach( function(elem) {
-                    if ( elem.adddate ) {
-                        elem.adddate = new Date(elem.adddate);
-                    }
-                    if ( elem.jobdate ) {
-                        elem.jobdate = new Date(elem.jobdate);
-                    }
-                    if ( elem.schCompleteDate ) {
-                        elem.schCompleteDate = new Date(elem.schCompleteDate);
-                    }
-                    if ( elem.configEffDate ) {
-                        elem.configEffDate = new Date(elem.configEffDate);
-                    }
-                    if ( elem.dateModifiedRouting ) {
-                        elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
-                    }
-                    if ( elem.hostLastImportDate ) {
-                        elem.hostLastImportDate = new Date(elem.hostLastImportDate);
-                    }
+                self.workOrderQueryResult.forEach( function(elem) {
+                    self.convertDates(elem);
                 } );
-                this.domain.setCurrentGridResults(this.workOrderQueryResult);
-                this.domain.setIsWoUpdating(false);
-                this.domain.setIsWoCreating(false);
-                this.domain.active = this.dataObject.mdActive;
-                this.$state.go("app.masterdata.mdworkorder.wolist");
-
+                self.domain.setCurrentGridResults(self.workOrderQueryResult);
+                self.domain.setIsWoUpdating(false);
+                self.domain.setIsWoCreating(false);
+                self.domain.active = self.dataObject.mdActive;
+                self.$state.go("app.masterdata.mdworkorder.wolist");
             }
         } );
     }

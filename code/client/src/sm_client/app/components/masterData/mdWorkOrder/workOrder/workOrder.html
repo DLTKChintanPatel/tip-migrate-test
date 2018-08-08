@@ -10,19 +10,19 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="workOrderStatus">{{vm.vari[0].WO_STATUS}}</label>
-                <select ng-model="vm.workOrderData.workOrderStatus" ng-disabled="vm.viewOnlyState" class="form-control input-sm" ng-options="woStatus for woStatus in vm.workOrderStatusList"></select>
+                <select ng-model="vm.workOrderData.workOrderStatus" ng-disabled="vm.viewOnlyState" class="form-control input-sm" ng-options="x.id as x.name for x in vm.workOrderStatusList"></select>
 
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="workOrderType">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.workOrderType">
+                <select class="form-control input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.workOrderType" ng-options="x.id as x.name for x in vm.typeList"></select>
             </div>
         </div>
 
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber">
+                <input id="partNumber" class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber">
                 <span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -291,7 +291,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].REVISED_BY}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.whoModifedRouting">
+                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.whoModifiedRouting">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
             </div>
