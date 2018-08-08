@@ -75,16 +75,6 @@ class TcDetailController extends TraceableConfigurationController {
         this.partNumberMRUValues = this.dataService.getMRUList( "partNumberMRU" );
         this.warningMessage = "";
         this.warningMessageYesNo = "";
-        //      this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess = 'T';
-        //      this.domain.snPwadmin.allowLimitOpcodeConfigs = 'T';
-
-        if ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
-            console.log( 'view a Traceable Configuration record' );
-        } else {
-            console.log( "user can't view a Traceable Configuration record" );
-            this.warningMessage = "You can't view selected Traceable Configuration";
-            this.$state.go( 'error', { "data": this.warningMessage } );
-        }
 
         if ( !this.domain.snSetup ) {
             //If user is comming from IP result screen
@@ -120,6 +110,16 @@ class TcDetailController extends TraceableConfigurationController {
             this.tcdomain.externalDomain = shopfloorexecutiondomain;
             if ( this.tcdomain.externalDomain ) {
                 this.tcdomain.externalDomain.tab = 'TC';
+            }
+            //      this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess = 'T';
+            //      this.domain.snPwadmin.allowLimitOpcodeConfigs = 'T';
+
+            if ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'F' || ( ( this.tcdomain.externalDomain.currentOperationInfo.operation.limitConfigAccess == 'T' ) && ( this.domain.snPwadmin.allowLimitOpcodeConfigs == 'T' ) ) ) {
+                console.log( 'view a Traceable Configuration record' );
+            } else {
+                console.log( "user can't view a Traceable Configuration record" );
+                this.warningMessage = "You can't view selected Traceable Configuration";
+                this.$state.go( 'error', { "data": this.warningMessage } );
             }
         } else {
             this.tcdomain.externalDomain = null;
