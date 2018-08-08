@@ -27,6 +27,20 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
            self.specificListGridData = [];
         });
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( " tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
     }
 
     
