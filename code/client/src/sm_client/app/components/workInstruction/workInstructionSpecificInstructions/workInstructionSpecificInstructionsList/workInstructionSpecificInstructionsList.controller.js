@@ -1,4 +1,4 @@
-// LINT_TAG 1A771B80D3A66FDFEA5CDC42D7901B37BF2920F21A0670AC5DBCB91238867EE5
+// LINT_TAG 28DB11F1B75D817F7D20B366FECCD0F0CBEEFA4F6DA80C8BFC5CE6D1A5BE8AAA
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -27,6 +27,9 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
            self.specificListGridData = [];
         });
 
+        $scope.$on('REFRESHED_SPECIFIC_INSTRUCTION_LIST', (event, arg) => {
+            this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+        });
     }
 
     

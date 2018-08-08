@@ -1,4 +1,4 @@
-// LINT_TAG 26439A752BE722C3D5CDB125A89A6F7330852C4F3D9DDFE0EEEA5351DC7A5143
+// LINT_TAG A21FD6F1603EAB019176625DE288F2009C1396ABAB4A2FFB777AF25756B118B6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -224,6 +224,7 @@ class WorkInstructionController extends ComponentController {
                     angular.element( '#generalWorkInstructionWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.workInstructions.specificInstructionList = data.data.specificInstructionList;
+                    this.scope.$broadcast('REFRESHED_SPECIFIC_INSTRUCTION_LIST');
                     this.navigateToSpecificInstructionTab();
                 }
             } );
