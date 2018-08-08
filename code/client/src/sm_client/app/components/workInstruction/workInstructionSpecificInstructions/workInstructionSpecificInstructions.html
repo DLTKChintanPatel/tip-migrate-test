@@ -5,7 +5,7 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.specificInstructions.operationCode"  ng-click="vm.copyHeaderSpecificInstruction()" >{{vm.vari[0].COPY_HEADER}}</button> 
+                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.selectedOperationStep || !vm.domain.workInstructions.selectedOperationStep.operationCode"  ng-click="vm.copyHeaderSpecificInstruction()" >{{vm.vari[0].COPY_HEADER}}</button> 
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -18,16 +18,16 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.specificInstructions.operationCode" ng-click="vm.createSpecificInstruction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.selectedOperationStep || !vm.domain.workInstructions.selectedOperationStep.operationCode" ng-click="vm.createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.specificInstructions.operationCode" ng-click="vm.deleteSpecificInstruction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.selectedOperationStep || !vm.domain.workInstructions.selectedOperationStep.operationCode" ng-click="vm.deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.specificInstructions.operationCode" ng-click="vm.saveSpecificInstruction()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.selectedOperationStep || !vm.domain.workInstructions.selectedOperationStep.operationCode" ng-click="vm.saveSpecificInstruction()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.specificInstructions.operationCode" ng-click="vm.cancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.workInstructions.recordEdited == true || !vm.domain.workInstructions.selectedOperationStep || !vm.domain.workInstructions.selectedOperationStep.operationCode" ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

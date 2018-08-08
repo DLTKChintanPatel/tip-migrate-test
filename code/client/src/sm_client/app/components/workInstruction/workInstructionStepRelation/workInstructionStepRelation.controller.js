@@ -1,4 +1,4 @@
-// LINT_TAG 81EE1321598F9277EFA4B12F343D58643CFEB5D14DCC7D305357DB00D5DD4F07
+// LINT_TAG BEFBA0670CAFA2D2BDCE0EDE4B1BB190705AA92E60328510DEE03FAD4C69000E
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -58,7 +58,7 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             
                 //clear out specific instructions domain
                 //this.clearSpecificInstructionDomain();
-
+                
                 this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
             }
         };
