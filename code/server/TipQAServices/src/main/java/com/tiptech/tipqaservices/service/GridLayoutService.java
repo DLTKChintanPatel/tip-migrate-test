@@ -44,16 +44,6 @@ public class GridLayoutService {
         return response;
     }
     
-    public GridLayoutDTO getSplitterSettings(GetGridLayoutRequestDTO getGridLayoutRequestDTO) throws Exception{
-        String loginId = getGridLayoutRequestDTO.getLoginId();
-        String moduleId = getGridLayoutRequestDTO.getModuleId();
-        String screenName = getGridLayoutRequestDTO.getScreenName();
-        String configName = getGridLayoutRequestDTO.getConfigName();
-        GUserSettings gUserSettings = gridLayoutDAO.getGUserSplitterSettings(loginId, screenName, configName);
-        GridLayoutDTO response = new GridLayoutDTO(gUserSettings);
-        return response;
-    }
-    
     public SetGridLayoutResponseDTO setGridLayout(GridLayoutDTO gridLayoutDTO) throws Exception{
         String loginId = gridLayoutDTO.getLoginId();
         String screenName = gridLayoutDTO.getScreenName();
@@ -61,18 +51,6 @@ public class GridLayoutService {
         String ldata = gridLayoutDTO.getLdata();
         boolean isPublic = false;
         boolean success = gridLayoutDAO.updateGUserSettings(loginId, screenName, configName, ldata, isPublic);
-        SetGridLayoutResponseDTO setGridLayoutResponseDTO = new SetGridLayoutResponseDTO();
-        setGridLayoutResponseDTO.setSuccess(success);
-        return setGridLayoutResponseDTO;
-    }
-    
-    public SetGridLayoutResponseDTO setSplitterSettings(GridLayoutDTO gridLayoutDTO) throws Exception{
-        String loginId = gridLayoutDTO.getLoginId();
-        String screenName = gridLayoutDTO.getScreenName();
-        String configName = gridLayoutDTO.getConfigName();
-        String ldata = gridLayoutDTO.getLdata();
-        boolean isPublic = false;
-        boolean success = gridLayoutDAO.updateGUserSplitterSettings(loginId, screenName, configName, ldata, isPublic);
         SetGridLayoutResponseDTO setGridLayoutResponseDTO = new SetGridLayoutResponseDTO();
         setGridLayoutResponseDTO.setSuccess(success);
         return setGridLayoutResponseDTO;
