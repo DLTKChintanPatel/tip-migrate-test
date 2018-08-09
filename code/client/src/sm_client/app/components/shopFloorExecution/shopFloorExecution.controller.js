@@ -19,6 +19,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
+        this.$state = $state;
         let someDate = new Date();
         $log.info( "someDate:", someDate.toJSON() );
         let nextDate = new Date( someDate.toJSON() );
@@ -147,6 +148,9 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element( "#stickySidebar" ).show();
                 angular.element( "#shopFloorUiTop" ).show();
                 angular.element( '#pageContent' ).removeClass( "no-margin" );
+                if(!self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+                    showFirstPane("ShopFloorSplitter");
+                }
             }
         } );
 
@@ -1831,7 +1835,9 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
-            showFirstPane("ShopFloorSplitter");
+            if(!this.$state.current.name.includes("app.shopfloorexecution.sfelist") && !this.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+                showFirstPane("ShopFloorSplitter");
+            }
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();

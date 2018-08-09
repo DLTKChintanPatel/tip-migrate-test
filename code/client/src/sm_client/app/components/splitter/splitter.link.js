@@ -156,9 +156,9 @@ let splitterLink = function(scope, element, attrs) {
         drag = false;
         let size = 0;
         if(vertical) {
-          size =  scope.panes[0].elem[0].getBoundingClientRect().width;
-        } else {
           size =  scope.panes[0].elem[0].getBoundingClientRect().height;
+        } else {
+          size =  scope.panes[0].elem[0].getBoundingClientRect().width;
         }
         scope.pagescope.dataService.setSplitterSettings(scope.pagescope.getUser(), scope.id, {"orientation": scope.orientation, "size": size}).then(data => {})
       }
