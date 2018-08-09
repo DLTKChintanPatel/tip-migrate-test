@@ -9,6 +9,8 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import masterDataService from './masterData.svc';
 import mdWorkOrder from './mdWorkOrder/mdWorkOrder';
+import workOrder from './mdWorkOrder/workOrder/workOrder';
+import woQuery from './mdWorkOrder/woQuery/woQuery';
 import masterDataDomain from './masterData.domain';
 import mdRouting from './mdRouting/mdRouting';
 import mdRoutingList from './mdRouting/mdRoutingList/mdRoutingList';
@@ -21,6 +23,8 @@ let masterData = angular.module('app.masterdata', [
      mdWorkOrder.name,
      mdRouting.name,
      mdRoutingList.name,
+     workOrder.name,
+     woQuery.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

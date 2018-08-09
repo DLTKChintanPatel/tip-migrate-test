@@ -1,4 +1,4 @@
-// LINT_TAG 23437CF2F04E377E859CB647DE724200E3ABBC693D492834A0733651722168A5
+// LINT_TAG BEFBA0670CAFA2D2BDCE0EDE4B1BB190705AA92E60328510DEE03FAD4C69000E
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -31,6 +31,20 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
            self.opListGridData = [];
         });
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( " tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
     }
 
     opListGridConfig (self) {
@@ -57,11 +71,9 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
                 self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];
             
                 //clear out specific instructions domain
-                self.domain.workInstructions.specificInstructionsIndex = [];
-                self.domain.workInstructions.specificInstructions = [];
-                self.domain.workInstructions.specificInstructionsHeader = [];
-                self.domain.workInstructions.specificInstructionsText = [];
-                self.domain.workInstructions.specificInstructionsHeaderText = [];
+                //this.clearSpecificInstructionDomain();
+                
+                // this.getSpecificInstructionList(self.domain.workInstructions.selectedWo, self.domain.workInstructions.selectedOperationStep);
             }
         };
         gridConfig.onRowClick = ( e ) => {

@@ -4,12 +4,13 @@ import $log from 'hlog';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import lodash from 'lodash';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll } from '../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsDataAll, gridRefresh } from '../grid/grid.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openWorkOrderFindForm } from '../common/workOrderFindForm/workOrderFindForm.controller';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../common/operationFindForm/operationFindForm.controller';
 import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller';
+import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 
 class ShopFloorExecutionController extends ComponentController {
     constructor ( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
@@ -18,6 +19,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
+        this.$state = $state;
         let someDate = new Date();
         $log.info( "someDate:", someDate.toJSON() );
         let nextDate = new Date( someDate.toJSON() );
@@ -147,6 +149,9 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element( "#stickySidebar" ).show();
                 angular.element( "#shopFloorUiTop" ).show();
                 angular.element( '#pageContent' ).removeClass( "no-margin" );
+                if(!self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+                    showFirstPane("ShopFloorSplitter");
+                }
             }
         } );
 
@@ -200,6 +205,10 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
+    }
+
+    afterSplitterDrag() {
+        gridRefresh(this.sfeOperationQuickGridContainer)
     }
 
     setShowSfeHeader ( showSfeHeader ) {
@@ -1827,10 +1836,14 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
+            if(!this.$state.current.name.includes("app.shopfloorexecution.sfelist") && !this.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+                showFirstPane("ShopFloorSplitter");
+            }
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
             angular.element( '#pageContent' ).addClass( "no-margin" );
+            hideFirstPane("ShopFloorSplitter");
         }
     }
 
@@ -2032,14 +2045,16 @@ class ShopFloorExecutionController extends ComponentController {
     showSideBar () {
         $( 'body' ).addClass( "page-sidebar-closed" );
         $( '#sideBarMenu' ).addClass( "page-sidebar-menu-closed" );
-        document.getElementById( "operationQuickView" ).style.width = "250px";
-        document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
+        document.getElementById( "operationQuickView" ).style.width = "";
+        //document.getElementById( "shopFloorUi" ).style.marginLeft = "250px";
+        showFirstPane('ShopFloorSplitter');
         let dataGrid = getGridInstance( this.sfeOperationQuickGridContainer );
         dataGrid.selectRows( this.domain.currentOperationInfo.woOperationStepRecord, false );
         dataGrid.refresh();
     }
 
     hideSideBar () {
+        hideFirstPane('ShopFloorSplitter');
         document.getElementById( "operationQuickView" ).style.width = "0px";
         document.getElementById( "shopFloorUi" ).style.marginLeft = "0px";
     }
