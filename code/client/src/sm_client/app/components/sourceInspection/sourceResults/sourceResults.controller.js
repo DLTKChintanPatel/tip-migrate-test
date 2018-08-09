@@ -195,7 +195,7 @@ class SourceResultsController extends SourceInspectionController {
             self.activate();
          });
         if(this.fromState == "/ncdiscrepancy"){
-            this.siRecord = sourceinspectiondomain.siCritData.riRecord;
+            this.siRecord = this.sourceinspectiondomain.siCritData.riRecord;
             this.getSIRecords();
         }else{
             this.loadSICriteriaGrid(); 

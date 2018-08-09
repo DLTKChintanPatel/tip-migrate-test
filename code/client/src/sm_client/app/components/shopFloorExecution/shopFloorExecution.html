@@ -208,7 +208,7 @@
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null' || vm.domain.currentOperationInfo.woOperationStepRecord.operationStatus !='S'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
@@ -894,7 +894,7 @@
                             <p>Your browser does not support iframes.</p>
                         </iframe>
                     </div>
-                    <label ng-hide="!vm.witnessAuthenticated">Authentication Successful</label>
+                    <label ng-hide="!vm.witnessAuthenticated">{{vm.vari[0].AUTHENTICATION_SUCCESSFUL}}</label>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class=" col-sm-offset-9 col-sm-2">
@@ -906,14 +906,14 @@
                         <span>
                         <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].WITNESS_COMMENTS}}">{{vm.vari[0].WITNESS_COMMENTS}}</label>
                             <label ng-disabled="!vm.witnessAuthenticated" ng-click="vm.openZoomMemoForm(vm.witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
-                        </span>
+                        </span><span class="required">*</span>
                         <textarea class="form-control form-control-static" rows="3" ng-model="vm.witnessComments" ng-disabled="!vm.witnessAuthenticated"></textarea>
                         <attachmentbar class="dropdown" settings="vm.witnessCommentAttachSettings" ng-disabled="!vm.witnessAuthenticated" save-parent="vm.saveWitnessCommentAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
                     <div class="row margin-btn-rows">
                       <div class="col-sm-4">
-                        <label class="ng-binding">Witness Quantity {{vm.domain.selectedWorkOrderData.woSerialCount}} {{vm.witnessAuthenticated}}</label>
+                        <label class="ng-binding">{{vm.vari[0].WITNESS_QUANTITY}}</label>
                         <input type="number" id="witnessQuantity" ng-readonly="vm.domain.selectedWorkOrderData.woSerialCount != 0 || !vm.witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.witnessQuantity" ng-change="vm.checkWitnessQuantity()">
                       </div>
                       <div class="col-sm-4" style="padding-top:25px">

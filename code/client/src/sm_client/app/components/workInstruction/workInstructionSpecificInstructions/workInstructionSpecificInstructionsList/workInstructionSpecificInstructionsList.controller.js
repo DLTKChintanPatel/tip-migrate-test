@@ -27,9 +27,23 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
            self.specificListGridData = [];
         });
 
-        $scope.$on('REFRESHED_SPECIFIC_INSTRUCTION_LIST', (event, arg) => {
-            this.specificListGridData = this.domain.workInstructions.specificInstructionList;
-        });
+        $scope.$on( 'tip:logout', () => {
+            $log.info( " tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
+        // $scope.$on('REFRESHED_SPECIFIC_INSTRUCTION_LIST', (event, arg) => {
+        //     this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+        // });
     }
 
     

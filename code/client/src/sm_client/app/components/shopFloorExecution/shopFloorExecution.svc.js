@@ -12,27 +12,27 @@ class ShopFloorExecutionService {
     }
 
     getWitnessTransList ( params ) {//not used, for later witness work.
-        return this.dataService.getWitnessTransList( params ).then( result ).then( result => result.data );
+        return this.dataService.getWitnessTransList( params ).then( result => result.data );
     }
 
     saveSFEWitnessData ( params ) {
-        return this.dataService.saveSFEWitnessData( params ).then( result ).then( result => result.data );
+        return this.dataService.saveSFEWitnessData( params ).then( result => result.data );
     }
 
     getOpNonWitnessedAsssignedSN ( params ) {
-        return this.dataService.getOpNonWitnessedAsssignedSN( params ).then( result ).then( result => result.data );
+        return this.dataService.getOpNonWitnessedAsssignedSN( params ).then( result => result.data );
     }
 
     getOpWitnessedComplete ( params ) {
-        return this.dataService.getOpWitnessedComplete( params ).then( result ).then( result => result.data );
+        return this.dataService.getOpWitnessedComplete( params ).then( result => result.data );
     }
 
     getOpNonWitnessedSn ( params ) {
-        return this.dataService.getOpNonWitnessedSn( params ).then( result ).then( result => result.data );
+        return this.dataService.getOpNonWitnessedSn( params ).then( result => result.data );
     }
 
     getOpWitnessTransList ( params ) {
-        return this.dataService.getOpWitnessTransList( params ).then( result ).then( result=> result.data );
+        return this.dataService.getOpWitnessTransList( params ).then( result=> result.data );
     }
 
     getOperationNotes ( request ) {
