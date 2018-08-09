@@ -4,6 +4,7 @@ import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { showFirstPane } from '../../splitter/splitter'
 
 class SfeTransactionsController extends ShopFloorExecutionController {
     constructor ( sfeTransactionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, tcDetailService ) {
@@ -29,6 +30,7 @@ class SfeTransactionsController extends ShopFloorExecutionController {
         $scope.$on( 'OPERATION_CHANGED', function () {
             self.activate();
         } );
+        showFirstPane("ShopFloorSplitter");
     }
 
     activate () {

@@ -1,4 +1,4 @@
-// LINT_TAG 7F6BD6D273A7535FBE3BCA4C1E71E0C69DBB59FE684D0F70A160E7640877122E
+// LINT_TAG A5D78387E05ECBCD2FE1FFF03A2A439509D9D39E2DCC274B50F80907C05EB057
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -13,10 +13,9 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             this.initLanguage( $timeout );
         }
 
-        if(!this.domain.workInstructions.specificInstructionsHeader){
-            this.domain.workInstructions.specificInstructionsHeader = [];
+        if(!this.domain.workInstructions.specificInstructionsHeader) {
+            this.domain.workInstructions.specificInstructionsHeader = null;
         }
-
     }
 
     navToSpecificInstructions(){
@@ -140,14 +139,13 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     }
 
     createSpecificInstruction(){
-        
         let params = {
             operationCode: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.operationCode : null,
             stepOrder: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrder : null,
             stepOrderSub: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.stepOrderSub : null,
-            partNumber: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.partNumber : null,
-            workOrder: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.workOrder : null,
-            partRevision: this.domain.workInstructions.selectedOperationStep ? this.domain.workInstructions.selectedOperationStep.partRevision : null,
+            partNumber: this.domain.workInstructions.header.partNumber ? this.domain.workInstructions.header.partNumber : null,
+            workOrder: this.domain.workInstructions.header.workOrder ? this.domain.workInstructions.header.workOrder : null,
+            partRevision: this.domain.workInstructions.header.partRevision  ? this.domain.workInstructions.header.partRevision : null,
             attachmentGrp: 0,
             attachmentGrpViewable: 0,
             businessUnit: this.userData.businessUnit,
@@ -164,12 +162,12 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
 
     copyHeaderSpecificInstruction(){
         let params = {
-            operationCode: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.operationCode : null,
-            stepOrder: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.stepOrder : null,
-            stepOrderSub: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.stepOrderSub : null,
-            partNumber: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.partNumber : null,
-            workOrder: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.workOrder : null,
-            partRevision: this.domain.workInstructions.specificInstructions ? this.domain.workInstructions.specificInstructions.partRevision : null,
+            operationCode: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.operationCode : null,
+            stepOrder: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.stepOrder : null,
+            stepOrderSub: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.stepOrderSub : null,
+            partNumber: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.partNumber : null,
+            workOrder: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.workOrder : null,
+            partRevision: this.domain.workInstructions.specificInstructionsHeader  ? this.domain.workInstructions.specificInstructionsHeader.partRevision : null,
             attachmentGrp: 0,
             attachmentGrpViewable: 0,
             businessUnit: this.userData.businessUnit,
@@ -213,14 +211,21 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                  if (data.data.message) {
                      this.warningMessage = data.data.message;
                      angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
-                 }
-                 else{
-                    if(this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
+                 } else {
+                    if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){
+                        if (!this.domain.workInstructions.specificInstructionList) {
+                            this.domain.workInstructions.specificInstructionList = [];
+                            this.domain.workInstructions.specificInstructionsIndex = 0;
+                        }
                         this.domain.workInstructions.specificInstructionList.push(data.data.snSpecificInstruction);
                         this.domain.workInstructions.specificInstructionsIndex = this.domain.workInstructions.specificInstructionList.length - 1;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-                    }else{
+                    } else {
+                        if (!this.domain.workInstructions.specificInstructionList) {
+                            this.domain.workInstructions.specificInstructionList = [];
+                            this.domain.workInstructions.specificInstructionsIndex = 0;
+                        }
                         this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex] = data.data.snSpecificInstruction;
                         this.domain.workInstructions.specificInstructions = data.data.snSpecificInstruction; 
                         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
@@ -253,11 +258,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                         }
                     }else{
                         //clear out specific instructions domain
-                        this.domain.workInstructions.specificInstructionsIndex = [];
-                        this.domain.workInstructions.specificInstructions = [];
-                        this.domain.workInstructions.specificInstructionsHeader = [];
-                        this.domain.workInstructions.specificInstructionsText = [];
-                        this.domain.workInstructions.specificInstructionsHeaderText = [];
+                        this.clearSpecificInstructionDomain();
                     }
                  }
                 });

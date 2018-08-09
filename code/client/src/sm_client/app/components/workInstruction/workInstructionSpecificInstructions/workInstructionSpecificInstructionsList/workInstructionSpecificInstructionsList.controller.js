@@ -1,4 +1,4 @@
-// LINT_TAG 26EC026BA66AF7B1608DC67C0D0BE4A4903CD5B8CBAFA59DC552FA31D9E6CF9E
+// LINT_TAG 28DB11F1B75D817F7D20B366FECCD0F0CBEEFA4F6DA80C8BFC5CE6D1A5BE8AAA
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -27,6 +27,23 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
            self.specificListGridData = [];
         });
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( " tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
+        // $scope.$on('REFRESHED_SPECIFIC_INSTRUCTION_LIST', (event, arg) => {
+        //     this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+        // });
     }
 
     
@@ -37,6 +54,9 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
+        };
+        gridConfig.scrolling = {
+            "mode": 'infinite'
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 

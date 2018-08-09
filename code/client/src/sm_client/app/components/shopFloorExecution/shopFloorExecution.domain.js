@@ -16,6 +16,7 @@ class ShopFloorExecutionDomain {
         this.fullScreenDisable = true;
         this.currentOperationInfo = {};
         this.selectedWorkOrderData = {};
+        this.currentTestInspection = {};
         this.ncType = {};
         this.ncSerailMasterList = {};
         this.isNcNonTraceble = false;

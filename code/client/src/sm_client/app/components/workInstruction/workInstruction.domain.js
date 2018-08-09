@@ -9,6 +9,10 @@ class WorkInstructionDomain {
     constructor () {
         TIC.set( this, {} );
         AP.set( this, {} );
+
+        this.queryData = {};
+        this.dataObject = {};
+
         this.isOperationAccesible = true;
         this.fullScreenDisable = true;
         this.currentOperationInfo = {};

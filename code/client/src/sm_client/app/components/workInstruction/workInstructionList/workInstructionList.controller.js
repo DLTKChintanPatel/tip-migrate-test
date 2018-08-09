@@ -35,6 +35,20 @@ class WorkInstructionListController extends WorkInstructionController {
            self.routeListGridData = [];
         });
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( " tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
     }
 
 
@@ -80,6 +94,7 @@ class WorkInstructionListController extends WorkInstructionController {
                     //     this.clickOk();
                     // }
                 }
+                self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
                 // else{
                 //     this.clickOk();
                 // }
@@ -87,9 +102,9 @@ class WorkInstructionListController extends WorkInstructionController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.domain.workInstructions.selectedRouting = e.data;
-            self.setHeader();
-            self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
+            // self.domain.workInstructions.selectedRouting = e.data;
+            this.setHeader();
+            // self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
         };
         return gridConfig;
     }
@@ -125,15 +140,16 @@ class WorkInstructionListController extends WorkInstructionController {
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
+                self.getWoStepRelation(self.domain.workInstructions.selectedWo);
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            self.domain.workInstructions.selectedWo = e.data;
+            // self.domain.workInstructions.selectedWo = e.data;
             self.setHeader();
-            self.getWoStepRelation(self.domain.workInstructions.selectedWo);
-            this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
-			this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
+            // self.getWoStepRelation(self.domain.workInstructions.selectedWo);
+            // this.domain.workInstructions.header.partNumber = self.domain.workInstructions.selectedWo.partNumber;
+			// this.domain.workInstructions.header.partRevision = self.domain.workInstructions.selectedWo.partRevision;
         };
         return gridConfig;
     }

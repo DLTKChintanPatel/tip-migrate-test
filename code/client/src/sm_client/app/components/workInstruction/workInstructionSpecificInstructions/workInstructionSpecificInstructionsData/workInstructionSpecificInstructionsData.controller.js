@@ -1,4 +1,4 @@
-// LINT_TAG 67926F5DD1C95A25145975A640A25DACFF3281ABBD798907E900ED94F35C98AF
+// LINT_TAG B3CB49C6B98CF3B12DC015A4866D93CFD502458DF18A1644D519C38FE1386AFB
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -22,8 +22,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader.businessUnit,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable,
+            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             viewingDoc: false
         };
 
@@ -34,8 +34,8 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             maxAttachmentSize: 0,
             allowProprietary: false,
             canShowProprietary: false,
-            businessUnit: this.domain.workInstructions.specificInstructionsHeader.businessUnit,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader.attachmentGrp,
+            businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
+            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             viewingDoc: false
         };
 
@@ -71,10 +71,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         var self = this;
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
            self.setSpecificInstructionData();
-           if(self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A"){
-            self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-            angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
-        }
+            if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
+                self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
+            }
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
@@ -87,6 +87,20 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
             // a 'transition prevented' error
          })
 
+         $scope.$on( 'tip:logout', () => {
+             $log.info( " tip:logout" );
+             self.removeOrAddListeners( false );
+             var doLogout = self.cleanup( "tip:logout" );
+             if ( angular.isUndefined( doLogout ) ) {
+                 doLogout = true;
+             }
+             if ( doLogout ) {
+                 self.logout( true );
+             } else {
+                 self.springlogout();
+             }
+         } );
+
     }
 
     editRecord(){
@@ -95,11 +109,11 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
     }
 
     setSpecificInstructionData(){
-        this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader.businessUnit;
-        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable;
+        this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
+        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
 
-        this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader.businessUnit;
-        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader.attachmentGrp;
+        this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
+        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
     }
 
     savespecificAttachments(group){
