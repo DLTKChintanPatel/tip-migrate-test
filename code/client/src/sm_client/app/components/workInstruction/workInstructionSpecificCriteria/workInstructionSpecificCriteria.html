@@ -77,6 +77,12 @@
                 {{vm.vari[0].SPECIFIC_CRITERIA_REVIEW_APPROVAL}}
             </a>
         </li>
+        <li id="specCritUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].CRITERIA_USAGE}}" class="inner_tab wrap-lablel" ui-sref="app.specificcriteria.specificcriteriausage" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].CRITERIA_USAGE}}
+            </a>
+        </li>
     </ul>
     <ui-view></ui-view>
 </div>
