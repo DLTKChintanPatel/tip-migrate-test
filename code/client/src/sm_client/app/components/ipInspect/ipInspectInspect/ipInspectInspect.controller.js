@@ -1,4 +1,4 @@
-// LINT_TAG AA37D8A40B260786E924689EEF29F94F27B51BC066327790041D1480A07DCD0D
+// LINT_TAG 4EBD8793A87EEFAEBF8F597C7A9736095F6D3939954467485ED8195DA47416B1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -202,7 +202,7 @@ class IpInspectInspectController extends IpInspectController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": self.inspectionData.ipRec.inspStatus != 'C',
         };
         gridConfig.paging = {
             "pageSize": 10
