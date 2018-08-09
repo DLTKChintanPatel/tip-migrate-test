@@ -65,6 +65,8 @@ import com.tiptech.tipqadatamodel.enums.CriteriaType;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMAttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -2386,6 +2388,10 @@ public class InspectionService {
             ipRecord.setWhoModified(req.getWhoModified() );
             ipRecord.setInspBy(req.getInspBy() );
             ipRecord.setDateModified( currentDBDate );
+            ipRecord.setAttachmentGrp(req.getInspectorAttachment());
+            if(req.isRemarksUpdated()){
+                ipRecord.setLotResultMtsn(memoService.saveMemo("IP", req.getBusinessUnit(), req.getInspectorRemarks(), ipRecord.getLotResultMtsn()));
+            }
             logger.log(Level.DEBUG, "saveInspectionRow setInspStatus IsCompleting=" + req.isIsCompleting() );
             if ( req.isIsCompleting() ) {
                 ipRecord.setDateCompleted( currentDBDate );
@@ -3783,10 +3789,13 @@ public class InspectionService {
         
     }
     
-    
-    
-    
-    
+    public CriteriaUsageListResponseDTO getIpCriteriaUsage(CriteriaUsageListRequestDTO request){
+        CriteriaUsageListResponseDTO response = null;
+        List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response = inspectionDAO.getIpCriteriaUsage(businessUnitList, request.getCritCode(), request.getCritSn());
+        return response;
+    }
+
     public SaveIpCommonCriteriaRequestDTO saveIpCommonCriteriaForMaintenanceScreen(SaveIpCommonCriteriaRequestDTO request) throws Exception {
         List<String> businessUnitList =  businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         IpCommCritWithText requestData = request.getCritRecord();

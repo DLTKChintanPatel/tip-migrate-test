@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import java.util.List;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  *
@@ -60,4 +61,33 @@ public class SaveWorkOrderDataRequestDTO {
         this.woOperationStepsList = woOperationStepsList;
     }
     
+    public boolean validate() {
+        StringBuffer message = new StringBuffer(500);
+            
+        String workOrder = null;
+        if ( workOrderRecord != null ) {
+            workOrder = workOrderRecord.getWorkOrder();
+        }
+        if ( StringUtils.isEmpty(workOrder) ) {
+            if ( message.length() == 0 ) {
+                message.append("Expects a value for the following :");
+                message.append("\nReceived the values :");
+            }
+            message.append("\nWork Order : ").append(workOrder);
+            
+        }
+        if ( StringUtils.isEmpty(businessUnit) ) {
+            if ( message.length() == 0 ) {
+                message.append("Expects a value for the following :");
+                message.append("\nReceived the values :");
+            }
+            message.append("\nBusiness Unit : ").append(businessUnit);
+        }
+        
+        if ( message.length() > 0 ) {
+            throw new IllegalArgumentException(message.toString());
+        }
+        
+        return true;
+    }
 }

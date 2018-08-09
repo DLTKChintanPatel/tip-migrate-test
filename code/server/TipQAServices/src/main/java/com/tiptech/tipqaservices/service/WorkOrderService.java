@@ -57,6 +57,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -304,9 +305,11 @@ public class WorkOrderService {
 
         List<GFracasIdentifier> fracasIdentifierList = itemDAO.getGFracasIdentifierList(buList);
         List<GWarehouse> GWarehouseList = itemDAO.getGWarehouseList(buList);
+        List<GWorkOrderType> typeList = workOrderDAO.getGWorkOrderTypeList(req.getBusinessUnit());
 
         response.setgFracasIdentifierList(fracasIdentifierList);
         response.setgWarehouseList(GWarehouseList);
+        response.setTypeList(typeList);
 
         return response;
     }
@@ -326,28 +329,32 @@ public class WorkOrderService {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         GWorkOrders workOrderNew = request.getWorkOrderRecord();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        if (!isNull(request)) {
+        if ( !request.isSkipSpecificRouting() ) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
             //check Part number's Route code and  Routing Template Used or Work Order Template
-            if (!isNull(gItemMaster.getRouteCodeSn()) || !request.isSkipSpecificRouting()) {
+            if (!isNull(gItemMaster.getRouteCodeSn())) {
                 if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
                     saveUpdateData(workOrderNew, response, request , businessUnits);
+                }
             }
-            }else {
-                saveUpdateData(workOrderNew, response, request , businessUnits);
-            }
+        } else {
+            saveUpdateData(workOrderNew, response, request , businessUnits);
         }
-
+        
         return response;
     }
 
-    public void saveUpdateData( GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits ) throws Exception{
+    private void saveUpdateData( GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits ) throws Exception{
         if(request.isSkipSpecificRouting()){
             //create Specific Routing
         }
+        Date now = dateUtils.getCurrentDBDate();
+        workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
+        workOrderNew.setDateModifiedRouting(now);
+            
         if (request.isIsNew()) {
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(workOrderNew.getWorkOrder(), businessUnits);
             //check for duplicate WO
@@ -355,17 +362,30 @@ public class WorkOrderService {
                 response.setMessage("DUPLICATE_WORK_ORDER");
             } else {
                 //create New Work Order
-                workOrderNew.setWorkOrderType("P");
-                workOrderNew.setWorkOrderStatus("REL");
+                if ( StringUtils.isEmpty(workOrderNew.getWorkOrderType()) ) {
+                    workOrderNew.setWorkOrderType("P");
+                }
+                if ( StringUtils.isEmpty(workOrderNew.getWorkOrderStatus()) ) {
+                    workOrderNew.setWorkOrderStatus("REL");
+                }
+                workOrderNew.setAttachmentGrp(0);
+                if ( StringUtils.isEmpty(workOrderNew.getBusinessUnit()) ) {
+                    workOrderNew.setBusinessUnit(request.getBusinessUnit());
+                }
+                workOrderNew.setAdddate(now);
+                workOrderNew.setWorkOrderNoteMtsn(0);
+                workOrderNew.setTemplateRouteNumberUsed(0);
+                workOrderNew.setRoutingFromHost("F");
+                workOrderNew.setRouteReleased("T");
                 workOrderNew.setRStatus("A");
+                workOrderNew.setRouteType("S");
+                workOrderNew.setRouteRev(Long.valueOf(1));
                 workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
                 response.setWorkOrder(request.getWorkOrderRecord());
             }
         } else{
             //Update Work Order
             workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
-            workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
-            workOrderNew.setDateModifiedRouting(dateUtils.getCurrentDBDate());
             workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
             response.setWorkOrder(request.getWorkOrderRecord());
             
@@ -376,7 +396,7 @@ public class WorkOrderService {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
-           }
+            }
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
             response.setWoOperationStepsList(WoOpStepRelList);
         } 
@@ -402,12 +422,14 @@ public class WorkOrderService {
         } else {
             response.setIsValid(true);
             response.setPartRevision(gItemMaster.getPartRevision());
-            response.setSnPattern(workOrder.getSnPattern());
             response.setPartStdCost(gItemMaster.getPartStdCost());
             response.setPartPlanner(gItemMaster.getPartPlanner());
             response.setProdGroup(gItemMaster.getProdGroup());
             response.setProductSubgroup(gItemMaster.getProductSubgroup());
-            response.setFracasIdentifier(workOrder.getFracasIdentifier());
+            if ( workOrder != null ) {
+                response.setSnPattern(workOrder.getSnPattern());
+                response.setFracasIdentifier(workOrder.getFracasIdentifier());
+            }
         }
         return response;
     }

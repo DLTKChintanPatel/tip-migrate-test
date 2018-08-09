@@ -37,6 +37,34 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     private String faiPoNumber;
     private String faiReason;
     
+    private String inspectorRemarks;
+    private boolean remarksUpdated;
+    private Long inspectorAttachment;
+
+    public boolean isRemarksUpdated() {
+        return remarksUpdated;
+    }
+
+    public void setRemarksUpdated(boolean remarksUpdated) {
+        this.remarksUpdated = remarksUpdated;
+    }
+
+    public String getInspectorRemarks() {
+        return inspectorRemarks;
+    }
+
+    public void setInspectorRemarks(String inspectorRemarks) {
+        this.inspectorRemarks = inspectorRemarks;
+    }
+
+    public Long getInspectorAttachment() {
+        return inspectorAttachment;
+    }
+
+    public void setInspectorAttachment(Long inspectorAttachment) {
+        this.inspectorAttachment = inspectorAttachment;
+    }
+    
 
     public boolean isIsUpdatingOperation() {
         return isUpdatingOperation;
