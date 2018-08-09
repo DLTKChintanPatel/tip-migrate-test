@@ -8,13 +8,9 @@ var oneMonth = requirePO('ProcessMonthlyResults/OneMonth');
 var threeMonth = requirePO('ProcessMonthlyResults/ThreeMonth');
 var sixMonth = requirePO('ProcessMonthlyResults/SixMonth');
 var twelveMonth = requirePO('ProcessMonthlyResults/TwelveMonth');
-var supplierMaster = requirePO('SupplierMaster');
 var smQuery = requirePO('SupplierMaster/Query');
 var smCurrentRating = requirePO('SupplierMaster/CurrentRating');
-var smGeneral = requirePO('SupplierMaster/General');
 var sql = requireHelper('SQLTools');
-var t = requireHelper('CommonTests');
-var c = requireHelper('CommonTools');
 var Chance = require('chance');
 var test = this;
 test.id = 'AUTO-PMR-035';
@@ -29,10 +25,11 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
     var firstOfLastMonth = 'last_day(add_months(trunc(sysdate,\'MM\'),-2))+1';
     //There is a third possibility for requirements meaning: It could mean the last month with a date_rec, 
     //so I might just need to query for g.v_last_rec and use that date when calculating the rating on the PMR screen.
+    // Old date query: R.DATE_REC > ' + firstOfLastMonth + '
 
     beforeAll(function () {
         var chance = new Chance();
-        var recordQuery = 'SELECT R.SUPPLIER AS SUPPLIER, R.DATE_REC AS DATE_REC FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND G.BUSINESS_UNIT = R.BUSINESS_UNIT WHERE R.DATE_REC > ' + firstOfLastMonth + ' AND G.PARENT_V_NUMBER IS NULL AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
+        var recordQuery = 'SELECT UNIQUE R.SUPPLIER AS SUPPLIER, G.RATEMONTH AS MONTH, G.RATEYEAR AS YEAR FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND G.BUSINESS_UNIT = R.BUSINESS_UNIT WHERE G.RATEMONTH IS NOT NULL AND G.RATEYEAR IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
         // var failQuery = 'select * from ri_record where date_rec > sysdate';
         sql.query(recordQuery).then(function (result) {
             since('No usable data returned from SQL query.').expect(result.length > 0).toBe(true);
@@ -45,9 +42,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             test.input = {
                 processBy: 'bySupplierRadio',
                 supplierId: result[num]['SUPPLIER'],
-                // supplierId: supplierId,
-                month: ((result[num]['DATE_REC'].getMonth()) + 1),
-                year: (result[num]['DATE_REC'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));
             // console.log('Input used: ' + JSON.stringify(result[num]));
@@ -88,7 +84,6 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         twelveMonth.overallTwelveMonthField.getAttribute('value').then(function(value) { test.oTwelveMonth = value; });
 
         go.to(smQuery)
-        // browser.wait(supplierMaster.scope.isPresent(), 15000);
         .then(function() {
             var supplierList = new TipGrid(smQuery.supplierMasterGrid);
             supplierList.selectRow({

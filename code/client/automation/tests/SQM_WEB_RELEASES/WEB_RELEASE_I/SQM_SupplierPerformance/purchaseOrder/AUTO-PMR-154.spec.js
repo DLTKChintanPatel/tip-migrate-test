@@ -21,10 +21,11 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
     beforeAll(function () {
         browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
-
+//s.dormant_inactive_months
         var chance = new Chance();
-        var poQuery = 'select unique supplier as "SUPPLIER", add_months(trunc(sysdate,\'mm\'),-1) as "DATE" from ri_record where business_unit = \'' + businessUnit + '\' and supplier not in (select unique supplier from ri_record where due_date between add_months(trunc(sysdate,\'mm\'),-1) and last_day(add_months(trunc(sysdate,\'mm\'),-1)) and business_unit = \'' + businessUnit + '\' and supplier is not null)';
+        var poQuery = 'select unique r.supplier as "SUPPLIER", to_char(trunc(sysdate,\'mm\'), \'MM\') as "MONTH", to_char(trunc(sysdate,\'mm\'), \'YYYY\') as "YEAR" from ri_record r inner join g_vendor g on g.v_number = r.supplier and g.business_unit = r.business_unit inner join sr_setup s on s.sr_category = g.sr_category and s.business_unit = r.business_unit where g.parent_v_number is null and s.dormant_inactive_months > 0 and r.business_unit = \'' + businessUnit + '\' and r.due_date is not null and r.due_date between add_months(trunc(sysdate,\'mm\'),-s.dormant_inactive_months) and last_day(trunc(sysdate,\'mm\')) and r.supplier not in (select rr.supplier from ri_record rr where rr.due_date between trunc(sysdate,\'mm\') and last_day(trunc(sysdate,\'mm\')) and rr.business_unit = r.business_unit)';
         sql.query(poQuery).then(function (result) {
+            console.log('result: ', result);
             since('No usable data returned from SQL query.').expect(result.length > 0).toBe(true);
             console.log('Size of returned results: ' + result.length);
             var num = chance.integer({
@@ -35,8 +36,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             test.input = {
                 processBy: 'bySupplierRadio',
                 supplierId: result[num]['SUPPLIER'],
-                month: ((result[num]['DATE'].getMonth()) + 1),
-                year: (result[num]['DATE'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));
         });
