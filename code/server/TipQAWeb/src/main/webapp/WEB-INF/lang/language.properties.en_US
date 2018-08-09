@@ -2798,3 +2798,6 @@ ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA = Are you sure yo
 AGAIN = Again
 COPY_HEADER = Copy Header
 FIND_PART_NUMBER = Find Part Number
+NEW_GREATER_THAN_OPEN = cannot have new quantities greater than open quantities
+NEW_LESS_THEN_ZERO = cannot have new quantities less then zero
+CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT_NONTRACE = The inspection cannot be completed with "Failed" criteria and no linked Nonconformance
