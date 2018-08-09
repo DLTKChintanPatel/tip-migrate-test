@@ -1077,7 +1077,7 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
         if ( serialNums == null || serialNums.isEmpty() ) {
-            cr.add( Restrictions.eq( "serialNum", null ) );
+            cr.add( Restrictions.eq( "serialNum", "N/A" ) );
         } else {
             cr.add( Restrictions.in( "serialNum", serialNums ) );
         }
@@ -1109,6 +1109,7 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.ne( "serialNum", "N/A"));
         cr.setProjection( Projections.distinct( Projections.property( "serialNum" ) ) );
         List<String> results = cr.list();
         return results;
@@ -1139,6 +1140,7 @@ public class ShopFloorDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             if ( req.getSerialNums() == null || req.getSerialNums().isEmpty() ) {
                 saveTrans.setQuantity( req.getQuantity() );
+                saveTrans.setSerialNum("N/A");
                 session.save( saveTrans );
             } else {
                 List<String> snList = req.getSerialNums();
