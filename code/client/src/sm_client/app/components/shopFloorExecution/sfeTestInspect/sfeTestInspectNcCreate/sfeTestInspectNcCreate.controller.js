@@ -93,13 +93,13 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             siteCode: defectData.siteCode,
             serial: null
         }
-        if (this.serialNums.length > 0) {
+        if (this.serialNums && this.serialNums.length > 0) {
             for (var i = 0; i < this.serialNums.length; i++) {
-                param.serial = this.serialNums[i];
-                this.defectList.push(param);
+                let tempParam = angular.copy(param);
+                tempParam.serial = this.serialNums[i];
+                this.defectList.push(tempParam);
             }
         } else {
-            param.serial = null;
             this.defectList.push(param);
         }
     }
@@ -158,7 +158,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
     }
 
     onclickCancel() {
-        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { data: this.entryStateParams.ipDetailEntryStateParameters });
+        this.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { data: this.entryStateParams.nonconformanceListDto });
     }
     createNc() {
         //Clear domain data

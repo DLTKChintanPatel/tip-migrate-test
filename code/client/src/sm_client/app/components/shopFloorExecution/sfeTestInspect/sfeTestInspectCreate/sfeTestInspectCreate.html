@@ -29,7 +29,7 @@
                 </label>
                 <label>&nbsp;</label>
                 <label class="checkbox-inline">
-                    <input type="checkbox" value="" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox || vm.inspectionViewOnly"> {{vm.vari[0].RETEST_REINSPECTION}}
+                    <input type="checkbox" ng-model="vm.isRetest" ng-disabled="vm.disableRetestCheckbox || vm.inspectionViewOnly"> {{vm.vari[0].RETEST_REINSPECTION}}
                 </label>
             </div>
             <div class="col-sm-2">
@@ -95,7 +95,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly || vm.disableStartingSN">
+                                <input type="text" class="form-control" ng-model="vm.dataObject.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly || vm.disableStartingSN">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -109,7 +109,7 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control" ng-model="vm.serialNumberList[vm.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly" readonly>
+                                <input type="text" class="form-control" ng-model="vm.dataObject.serialNumberList[vm.dataObject.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly" readonly>
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
@@ -155,7 +155,7 @@
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
                         <input type="number" id="inspQty" class="form-control input-sm" min="0" ng-readonly="vm.recordIsViewOnly || vm.dataObject.isTraceBySerialNumber"
-                            ng-model="vm.inspQty" ng-blur="vm.validateInspQty()" ng-disabled="vm.inspectionViewOnly">
+                            ng-model="vm.dataObject.inspQty" ng-blur="vm.validateInspQty()" ng-disabled="vm.inspectionViewOnly">
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
@@ -569,7 +569,7 @@
                                 <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                             </div> 
                             <div>
-                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionRight()" ng-disabled=""> <i class="fa fa-angle-right"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
                             </div>  
                             <div>
                                 <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.assignedSerialNumbers.length === 1" ng-click="vm.snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>

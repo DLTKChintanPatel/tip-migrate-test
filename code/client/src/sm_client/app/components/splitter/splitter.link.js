@@ -15,7 +15,9 @@ let splitterLink = function(scope, element, attrs) {
     var lastPosition = 0;
     var totalSizeToCalculatePercentage = 0;
     if(vertical) {
-      totalSizeToCalculatePercentage = bounds.height;
+      totalSizeToCalculatePercentage = Number(scope.splitterheight.substring(0, scope.splitterheight.indexOf("px")));
+      if(isNaN(totalSizeToCalculatePercentage) || totalSizeToCalculatePercentage == 0)
+        throw 'Please provide splitter height for vertical splitter';
       element.css("height", scope.splitterheight);
     } else {
       totalSizeToCalculatePercentage = bounds.width;
@@ -38,7 +40,7 @@ let splitterLink = function(scope, element, attrs) {
     }
 
     if(pane1Min + pane2Min >= totalSizeToCalculatePercentage) {
-      alert("Left and Right pane width is not correct");
+      throw "Left and Right pane width is not correct";
     }
 
     let hideFirstPane = element[0].getAttribute('hideFirstPane');
@@ -63,31 +65,31 @@ let splitterLink = function(scope, element, attrs) {
     } else {
       scope.pagescope.dataService.getSplitterSettings(scope.pagescope.getUser(), scope.id)
       .then(data => {
-        let size = "50%";
+        let size = "20%";
+        let handlerSize = 10;
         if(data.message) {
            console.log(data);
         } else {
           let ldata = JSON.parse(data.ldata);
           if(ldata) {
-            let handlerSize = 10;
             size = ldata.size;
-            if(ldata.orientation == "horizontal"){
-              pane1.elem.css("width", size);
-              size = pane1.elem[0].getBoundingClientRect().width;
-              handler.css("left", size);
-              handler.css("width", handlerSize);
-              size += handlerSize;
-              pane2.elem.css("left", size);
-           } else {
-            pane1.elem.css("height", size);
-            size = pane1.elem[0].getBoundingClientRect().height;
-            handler.css("top", size);
-            handler.css("height", handlerSize);
-            size += handlerSize;
-            pane2.elem.css("top", size);
-           }
          }
        }
+       if(ldata.orientation == "horizontal"){
+          pane1.elem.css("width", size);
+          size = pane1.elem[0].getBoundingClientRect().width;
+          handler.css("left", size);
+          handler.css("width", handlerSize);
+          size += handlerSize;
+          pane2.elem.css("left", size);
+       } else {
+          pane1.elem.css("height", size);
+          size = pane1.elem[0].getBoundingClientRect().height;
+          handler.css("top", size);
+          handler.css("height", handlerSize);
+          size += handlerSize;
+          pane2.elem.css("top", size);
+      }
      })
     }
     if(!vertical) {
@@ -156,9 +158,9 @@ let splitterLink = function(scope, element, attrs) {
         drag = false;
         let size = 0;
         if(vertical) {
-          size =  scope.panes[0].elem[0].getBoundingClientRect().width;
-        } else {
           size =  scope.panes[0].elem[0].getBoundingClientRect().height;
+        } else {
+          size =  scope.panes[0].elem[0].getBoundingClientRect().width;
         }
         scope.pagescope.dataService.setSplitterSettings(scope.pagescope.getUser(), scope.id, {"orientation": scope.orientation, "size": size}).then(data => {})
       }
