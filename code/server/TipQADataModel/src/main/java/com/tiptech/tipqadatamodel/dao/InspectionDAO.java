@@ -28,6 +28,8 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.domain.facade.RiCommCritIntfc;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -2366,6 +2368,43 @@ public class InspectionDAO extends BaseDAO {
         cr.add( Restrictions.eq( "critSn", critSn ) );
         List<IpCriteriaHist> critAuditTrailList = (List<IpCriteriaHist>) cr.list();
         return critAuditTrailList;
+    }
+    
+    public CriteriaUsageListResponseDTO getIpCriteriaUsage(List<String> businessUnitList, String critCode, long critSn){
+        StringBuilder sb = new StringBuilder( 256 );
+
+        sb.append( "SELECT DISTINCT ip_record.IPSN,\n" +
+        "                ip_record.WORK_ORDER,\n" +
+        "                ip_record.DATE_COMPLETED,\n" +
+        "                ip_record.DATE_INSP,\n" +
+        "                ip_record.PART_NUMBER,\n" +
+        "                ip_record.OPERATION_CODE,\n" +
+        "                ip_record.BUSINESS_UNIT,\n" +
+        "                ip_result.CRIT_CODE,\n" +
+        "                ip_result.CRIT_REV\n" +
+        "  FROM ip_record, IP_RESULT\n" +
+        " WHERE     ip_record.IPSN = IP_RESULT.IPSN\n" +
+        "       AND ip_record.BUSINESS_UNIT = IP_RESULT.BUSINESS_UNIT\n" +
+        "       AND IP_RESULT.crit_code = :critCode \n" +
+        "       AND IP_RESULT.crit_sn = :critSn \n" +
+        "       AND (IP_RESULT.BUSINESS_UNIT IN (:businessUnitList))" );
+
+        Session session = sessionFactory.getCurrentSession();
+
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+
+        query.setParameterList( "businessUnitList", businessUnitList );
+        query.setParameter( "critCode", critCode );
+        query.setParameter( "critSn", critSn );
+
+        List<Object[]> queryList = query.list();
+        CriteriaUsageListResponseDTO response = new CriteriaUsageListResponseDTO();
+        for(Object[] element: queryList){
+            CriteriaUsageDTO record = new CriteriaUsageDTO(element);
+            response.getCriteriaUsageList().add(record);
+        }
+        
+        return response;
     }
     
     public List<IpCommCritHist> getIpCommonCriteriaHistory (String critCode, String businessUnit) throws Exception {

@@ -20,10 +20,10 @@ public class SfeWitnessTrans implements java.io.Serializable{
     private String workOrder;
     private String businessUnit;
     private String operationCode;
-    private Long stepOrder;//nullable
-    private Long stepOrderSub;//nullable
-    private String serialNum;//nullable
-    private BigDecimal quantity;//nullable
+    private Long stepOrder;
+    private Long stepOrderSub;
+    private String serialNum;
+    private BigDecimal quantity;
     private String whoWitnessed;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)

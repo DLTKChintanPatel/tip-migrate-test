@@ -3,6 +3,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaUsageListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpFaiDetaillistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpNcHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
@@ -635,6 +637,23 @@ public class IPInspectionController {
         } catch ( Exception e ) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new SaveMultipleIpSpecCritRequestDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    
+    @RequestMapping(value = "ipMaintenance/getIpCriteriaUsageList", method = RequestMethod.PUT)
+    public CriteriaUsageListResponseDTO getIpCriteriaUsageList(CriteriaUsageListRequestDTO request){
+        CriteriaUsageListResponseDTO response = null;
+        try {
+            if ( request != null && request.validate() ) {
+                response = inspectionService.getIpCriteriaUsage(request);
+            }
+        } catch ( Exception e ) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new CriteriaUsageListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
