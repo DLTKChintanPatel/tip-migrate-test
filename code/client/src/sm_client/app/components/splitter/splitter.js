@@ -48,7 +48,7 @@ export function showFirstPane(splitterGenericName){
     let firstPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
     let secondPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
     let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
-    let vm = angular.element(document.getElementById(splitterGenericName)).scope().vm;
+    let vm = splitter.scope().vm;
     vm.getSplitterSettings(splitterGenericName)
         .then(data => {
             let size = "20%";

@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
+            <h4>{{ vm.vari[0].SPECIFIC_CRITERIA}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
@@ -80,10 +80,16 @@
                 {{vm.vari[0].SPECIFIC_CRITERIA}}
             </a>
         </li>
-        <li id="specCritDetail" role="presentation" ui-sref-active="active" style="max-width:18em">
+        <li id="specCritReview" role="presentation" ui-sref-active="active" style="max-width:18em">
             <a id="tab_3" ng-attr-title="{{vm.vari[0].SPECIFIC_CRITERIA_REVIEW_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.specificcriteria.specificcriteriareview" aria-controls="tab_disposition"
                 role="tab">
                 {{vm.vari[0].SPECIFIC_CRITERIA_REVIEW_APPROVAL}}
+            </a>
+        </li>
+        <li id="specCritUsage" role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].CRITERIA_USAGE}}" class="inner_tab wrap-lablel" ui-sref="app.specificcriteria.specificcriteriausage" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].CRITERIA_USAGE}}
             </a>
         </li>
     </ul>

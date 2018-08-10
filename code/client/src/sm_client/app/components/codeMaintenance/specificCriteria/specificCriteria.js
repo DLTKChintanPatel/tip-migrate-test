@@ -12,6 +12,7 @@ import specificCriteriaQuery from './specificCriteriaQuery/specificCriteriaQuery
 import specificCriteriaDetail from './specificCriteriaDetail/specificCriteriaDetail';
 import specificCriteriaList from './specificCriteriaList/specificCriteriaList';
 import specificCriteriaReview from './specificCriteriaReview/specificCriteriaReview';
+import specificCriteriaUsage from './specificCriteriaUsage/specificCriteriaUsage';
 import specificCriteriaDomain from './specificCriteria.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
@@ -28,7 +29,8 @@ let specificCriteria = angular.module('app.specificcriteria', [
     specificCriteriaQuery.name,
     specificCriteriaDetail.name,
     specificCriteriaList.name,
-    specificCriteriaReview.name
+    specificCriteriaReview.name,
+    specificCriteriaUsage.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

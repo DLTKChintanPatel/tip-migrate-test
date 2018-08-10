@@ -1223,6 +1223,10 @@ class DataService {
         return this.doPut( 'ipMaintenance/deleteIpCommonCriteria', params );
     }
 
+    getIpCriteriaUsageList ( params ) {
+        return this.doPut( 'ipMaintenance/getIpCriteriaUsageList', params );
+    }
+
     getNCListForPartNumber ( partNumber ) {
         const params = {
             "partNum":            partNumber,
