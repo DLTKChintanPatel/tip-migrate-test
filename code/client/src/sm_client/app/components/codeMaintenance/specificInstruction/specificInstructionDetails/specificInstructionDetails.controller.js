@@ -1,4 +1,4 @@
-// LINT_TAG 583671D5C43E1C177DFFA31C507EA143D6B0A64FF1CA6CC2CC3EE665E501320B
+// LINT_TAG 681384F945B9B1EAF4F3F1469F7B052A4E2628C8D52661C34C0C06E13F30D38E
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -12,10 +12,26 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionDetailsService = specificInstructionDetailsService;
         this.domain = specificInstructionDomain;
         this.dataService = dataService;
+        this.domain.reactivateDisable = false;
         this.initAttachmentBars();
         this.initializeVariables();
         this.getSnSetUp ();
         let self = this;
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "specificInstructionDetail tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.saveData();
         } );
@@ -44,7 +60,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     reactivateSpecificInstruction () {
         this.specificInstructionRecord = angular.copy( this.specificInstructionRecord );
-        this.specificInstructionRecord.rstatus = "A";
+        this.specificInstructionRecord.RStatus = "A";
         this.domain.isDataModified = true;
         this.saveData();
     }
@@ -56,7 +72,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.snSpecInstructionsPk = 0;
         this.specificInstructionRecord.partNumber = isForCopyHeader ? this.originalSpecificInstruction.partNumber : "";
         this.specificInstructionRecord.operationCode = isForCopyHeader ? this.originalSpecificInstruction.operationCode : "";
-        this.specificInstructionRecord.rstatus = "A";
+        this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : "";
@@ -89,7 +105,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
 
     deleteSpecificInstruction () {
         this.specificInstructionRecord = angular.copy( this.specificInstructionRecord );
-        this.specificInstructionRecord.rstatus = "I";
+        this.specificInstructionRecord.RStatus = "I";
         this.domain.isDataModified = true;
         this.saveData();
     }
@@ -99,12 +115,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.isCopyHeaderDisable = false;
+        this.domain.reactivateDisable = false;
+        this.domain.auditTrailDisable = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord : {};
         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
         this.dateModified = this.specificInstructionRecord.dateModified ? this.dateToFrmtDate( this.specificInstructionRecord.dateModified ) : null;
         this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
         this.specificInstructionAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrp;
+        this.originalRStatus = this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.RStatus : 'A';
         this.checkForEditable();
         this.loadSpecificInstrucion();
     }
@@ -115,8 +134,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go( 'error', { "data": this.warningMessage } );
         } else {
-            this.screenIsViewOnly = this.specificInstructionRecord.rstatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
+            this.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I" || !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.deleteDisable = this.screenIsViewOnly;
+            this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.createNewDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V";
             this.domain.isCopyHeaderDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || !this.specificInstructionRecord.operationCode;
         }
@@ -396,28 +416,41 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if ( this.domain.specificInstructionGridData && this.domain.specificInstructionGridData.length > 0 ) {
                 let rowIndex = this.domain.specificInstructionGridData.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
                 if ( rowIndex > -1 ) {
-                    if ( this.specificInstructionRecord.rstatus == this.domain.currentSelectedSpecificInstructionRecord.rstatus ) {
+                    if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.specificInstructionGridData[rowIndex] = this.specificInstructionRecord;
                     } else {
                         this.domain.specificInstructionGridData.splice( rowIndex, 1 );
                     }
+                } else if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
+                    this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
                 }
+            } else if ( this.domain.specificInstructionGridData && this.specificInstructionRecord.RStatus == this.originalRStatus ) {
+                this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
             }
             if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0 ) {
                 let rowIndex = this.domain.currentSpecificInstructionGridResults.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
                 if ( rowIndex > -1 ) {
-                    if ( this.specificInstructionRecord.rstatus == this.domain.currentSelectedSpecificInstructionRecord.rstatus ) {
+                    if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.specificInstructionRecord;
                     } else {
                         this.domain.currentSpecificInstructionGridResults.splice( rowIndex, 1 );
                     }
+                } else if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
+                    this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
                 }
+            } else if ( this.domain.currentSpecificInstructionGridResults && this.specificInstructionRecord.RStatus == this.originalRStatus ) {
+                this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
             }
 
-            if ( this.specificInstructionRecord.rstatus != this.domain.currentSelectedSpecificInstructionRecord.rstatus ) {
+            if ( this.specificInstructionRecord.RStatus == 'I' && this.originalRStatus == 'A') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = {};
                 this.$state.go( "app.codemaintenance.specificinstruction.specificinstructionlist" );
+            }
+        } else {
+            if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
+                this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
+                this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
             }
         }
     }
@@ -439,6 +472,33 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 $( "#operationCodeField" ).focus();
             }, 250 );
         }
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( this.checkGoingToStateToSaveModifiedData() && this.domain.isDataModified ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#specificInstructionDetailsWarningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 }
 

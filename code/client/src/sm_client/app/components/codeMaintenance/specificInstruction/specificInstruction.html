@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
-            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.rstatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -17,7 +17,7 @@
             <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable" ng-click="vm.deleteSpecificInstruction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Audit Trail" ng-click="vm.auditTrail()"><i class="fa fa-history noMargin"></i></button>                      
+            <button class="btn" title="Audit Trail" ng-disabled="vm.domain.auditTrailDisable || !vm.domain.currentSelectedSpecificInstructionRecord" ng-click="vm.auditTrail()"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
     <div class="row margin-btn-rows">

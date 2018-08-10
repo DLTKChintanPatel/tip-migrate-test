@@ -1,3 +1,4 @@
+// LINT_TAG 50838ECA1F90E38B368864D3A7CA65CBD0AE3A12797CEB96EF756E8303F96FC3
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -17,8 +18,10 @@ class SpecificInstructionDomain {
         this.saveDataDisable = true;
         this.isDataModified = false;
         this.deleteDisable = true;
-        this.createNewDisable = false;
+        this.createNewDisable = true;
         this.isCopyHeaderDisable = true;
+        this.reactivateDisable = true;
+        this.auditTrailDisable = true;
         this.isCreatingNewSpecificInstruction = false;
         this.snSetupObj = {};
     }
@@ -33,6 +36,8 @@ class SpecificInstructionDomain {
 
     dataModified() {
         this.isDataModified = true;
+        this.createNewDisable = true;
+        this.deleteDisable = true;
         this.saveDataDisable = false;
     }
 

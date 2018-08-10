@@ -1,3 +1,4 @@
+// LINT_TAG 337DDF54A40BC940FE3F2A59CF125D9DF36DAFDB78314E94D5B98A21BF46CAE1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -15,18 +16,35 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
+        this.domain.reactivateDisable = true;
+        this.domain.auditTrailDisable = true;
         this.specificInstructionListGridContainer = this.enums.SPECIFIC_INSTRUCTION_LIST_GRID_CONTAINER;
         this.specificInstructionListGridCanEdit = false;
         this.specificInstructionListGenericName = this.enums.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME;
         this.loadData();
         this.domain.isCreatingNewSpecificInstruction = false;
         let self1 = this
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "specificInstructionList tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
+        } );
+
         $scope.$on('SPECIFIC_INSTRUCTION_RECORD_CHANGED', function(event,arg){
             self1.changeSelectedRow();
          });
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.specificInstructionGridData,
+            store: this.domain.specificInstructionGridData.slice(),
             paginate: false
         })
     }
@@ -43,33 +61,33 @@ class SpecificInstructionListController extends SpecificInstructionController {
     listGetGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = self.specificInstructionListService.getListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['export'] = {
+        gridConfig.columns = self.specificInstructionListService.getListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
             enabled: true
         }
-        gridConfig['scrolling'] = {
-            mode: 'virtual'
+        gridConfig.scrolling = {
+            mode: 'infinite'
         }
-        gridConfig['height'] = 500
-        gridConfig['bindingOptions'] = {
+        gridConfig.height = 500
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
         }
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e); 
             let dataGrid = getGridInstance(self.specificInstructionListGridContainer);
 
             if(this.domain.specificInstructionGridData.length > 0){
-                let filter =  dataGrid.getCombinedFilter();
+                let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = self.domain.currentSelectedSpecificInstructionRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
                     e.component.selectRowsByIndexes(0);
                     self.specificInstructionRowData = e.component.getSelectedRowsData(0)[0];
                     if(self.specificInstructionRowData){
@@ -102,20 +120,20 @@ class SpecificInstructionListController extends SpecificInstructionController {
             }
         }
 
-        gridConfig['onSelectionChanged'] = (e) => {
+        gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
 
         }
 
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.domain.currentSelectedSpecificInstructionRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
             this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
         }
 
-        gridConfig['stateStoring'] = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);
-        gridConfig['onToolbarPreparing'] = (e) => {
+        gridConfig.stateStoring = initGridStateStoring(self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.specificInstructionListGridContainer, self.specificInstructionListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         }
 
