@@ -2399,11 +2399,12 @@ public class InspectionDAO extends BaseDAO {
 
         List<Object[]> queryList = query.list();
         CriteriaUsageListResponseDTO response = new CriteriaUsageListResponseDTO();
+        List<CriteriaUsageDTO> critUsageList = new ArrayList<>();
         for(Object[] element: queryList){
             CriteriaUsageDTO record = new CriteriaUsageDTO(element);
-            response.getCriteriaUsageList().add(record);
+            critUsageList.add(record);
         }
-        
+        response.setCriteriaUsageList(critUsageList);
         return response;
     }
     

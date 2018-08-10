@@ -2384,7 +2384,8 @@ public class InspectionService {
             ipRecord.setInspStatus(req.getInspStatus() );
             ipRecord.setQtyAccepted(req.getQtyAccepted() );
             ipRecord.setQtyMrb(req.getQtyMrb() );
-            ipRecord.setQtyRejected(req.getQtyRejected() );  //not used at this time. 
+            //ipRecord.setQtyRejected(req.getQtyRejected() );  //not used at this time. Possibly copy from RI
+            ipRecord.setQtyScrap(req.getQtyRejected());
             ipRecord.setWhoModified(req.getWhoModified() );
             ipRecord.setInspBy(req.getInspBy() );
             ipRecord.setDateModified( currentDBDate );

@@ -35,7 +35,7 @@ public class CriteriaUsageListRequestDTO extends BaseRequestDTO{
      public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getCritCode() == null || this.getCritSn() == 0) {
-            String message = "Request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() +"\nCrit Code: "+getCritCode()+"\nCrit Code: " +getCritSn();
+            String message = "Request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit() +"\nCrit Code: "+getCritCode()+"\nCrit Sn: " +getCritSn();
             throw new IllegalArgumentException(message);
         }
         result = true;

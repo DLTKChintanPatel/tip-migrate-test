@@ -645,7 +645,7 @@ public class IPInspectionController {
     
     
     @RequestMapping(value = "ipMaintenance/getIpCriteriaUsageList", method = RequestMethod.PUT)
-    public CriteriaUsageListResponseDTO getIpCriteriaUsageList(CriteriaUsageListRequestDTO request){
+    public CriteriaUsageListResponseDTO getIpCriteriaUsageList(@RequestBody CriteriaUsageListRequestDTO request){
         CriteriaUsageListResponseDTO response = null;
         try {
             if ( request != null && request.validate() ) {
