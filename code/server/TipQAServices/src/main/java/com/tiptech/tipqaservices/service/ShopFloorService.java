@@ -1,4 +1,4 @@
-// LINT_TAG 5E2E4E847C5DFB211F2A9CA35297A016797F9931371CDAE8F8FAEBA8C494D575
+// LINT_TAG 9B15E2A1D55A53F21F9CD0FCB8C7AF18092E8C218B4A1D164A321E900386C38B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -321,7 +321,7 @@ public class ShopFloorService {
                                                                                                       specificInstructionToSave.getSpecInstSn(), 
                                                                                                       specificInstructionToSave.getSpecInstRev());
                 
-                List<SnSpecInstructions> existingInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto, businessUnits);
+                List<SnSpecInstructions> existingInstructions = shopFloorDAO.getSpecificInstructions(sfeInstDataRequestDto, businessUnits, false);
                 if(existingInstructions.size() > 0) {
                     SnSpecInstructions oldSpecInstruction = existingInstructions.get(0);
                     oldSpecInstruction.setRStatus("I");
