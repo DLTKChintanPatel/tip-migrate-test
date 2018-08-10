@@ -24,7 +24,7 @@ class sfeTestInspectNcCreateService {
                 allowEditing: false,
                 cssClass: 'readonly',
                 alignment: "center",
-                dataField: 'failQty'
+                dataField: 'defectQty'
             }, {
                 caption: 'Defect Code',
                 allowEditing: false,
