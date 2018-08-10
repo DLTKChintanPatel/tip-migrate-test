@@ -137,7 +137,7 @@ public class NonconformanceListService {
         List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
         List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);
         List<String> suppliers = new ArrayList<String>(); 
-        if (!ignoreSupplierRestriction) {
+        if (ignoreSupplierRestriction == null || !ignoreSupplierRestriction) {
             suppliers = userInfo.getSuppliers();
         }
         
@@ -152,42 +152,47 @@ public class NonconformanceListService {
         }
        
         //Filter those which doesn't have cause code
-        for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
-            boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
-            NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
-            if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())){
-                if ( hasSite ) {
-                    ncRecords.add(ncRecord);
-                }
-            }else{
-                boolean hasCauseCode = false; 
-                List<NclineD> nclinesD =  nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), userInfo.getBusinessUnit());
-                if(!isNull(nclinesD)){        
-                    for(int i=0; i<nclinesD.size() && !hasCauseCode; i++){
-                        hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesD.get(i).getCauseCode());
+        if(ignoreSupplierRestriction != null && ignoreSupplierRestriction){
+            ncRecords = ncRecordsWithCauseCode;
+        }
+        else{
+            for(NcSQMListDTO ncRecord : ncRecordsWithCauseCode){
+                boolean hasSite = utilService.hasSupplierSiteCodeAccess(ncRecord.getNcSupplier(), ncRecord.getSiteCode());
+                NcTypeHist ncType = ncTypeDAO.getNcTypeHistRecord(ncRecord.getNcType(), ncRecord.getNcTypeRev(), businessUnitList);
+                if("T".equalsIgnoreCase(ncType.getAllowPortalViewWoCause()) || userInfo.getLoginId().equals(ncRecord.getNcWhoResp())){
+                    if ( hasSite ) {
+                        ncRecords.add(ncRecord);
                     }
-                }
-                if(!hasCauseCode){
-                    List<NclineC> nclinesC =  nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), userInfo.getBusinessUnit());
-                    if(!isNull(nclinesC)){        
-                        for(int i=0; i<nclinesC.size() && !hasCauseCode; i++){
-                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesC.get(i).getCaCode());
+                }else{
+                    boolean hasCauseCode = false; 
+                    List<NclineD> nclinesD =  nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), userInfo.getBusinessUnit());
+                    if(!isNull(nclinesD)){        
+                        for(int i=0; i<nclinesD.size() && !hasCauseCode; i++){
+                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesD.get(i).getCauseCode());
                         }
                     }
-                }
-                if(!hasCauseCode){
-                    List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), userInfo.getBusinessUnit());
-                    if(!isNull(nclines)){        
-                        for(int i=0; i<nclines.size() && !hasCauseCode; i++){
-                            hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclines.get(i).getCauseCode());
+                    if(!hasCauseCode){
+                        List<NclineC> nclinesC =  nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), userInfo.getBusinessUnit());
+                        if(!isNull(nclinesC)){        
+                            for(int i=0; i<nclinesC.size() && !hasCauseCode; i++){
+                                hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclinesC.get(i).getCaCode());
+                            }
                         }
                     }
+                    if(!hasCauseCode){
+                        List<Ncline> nclines =  nonconformanceDAO.getNclines(ncRecord.getNcsn(), userInfo.getBusinessUnit());
+                        if(!isNull(nclines)){        
+                            for(int i=0; i<nclines.size() && !hasCauseCode; i++){
+                                hasCauseCode = hasCauseCode? hasCauseCode : !StringHelper.isNullorEmpty(nclines.get(i).getCauseCode());
+                            }
+                        }
+                    }
+                    if ( hasCauseCode && hasSite ) {
+                        ncRecords.add(ncRecord);
+                    }
                 }
-                if ( hasCauseCode && hasSite ) {
-                    ncRecords.add(ncRecord);
-                }
-            }
 
+            }
         }
 
         HashMap<String, String> ncTypesAvailableToViewOnly = new HashMap<>();
