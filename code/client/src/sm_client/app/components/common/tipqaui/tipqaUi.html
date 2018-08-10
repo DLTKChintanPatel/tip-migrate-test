@@ -24,33 +24,33 @@
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'timeControlled'" ng-show="vm.element.isVisible">
-	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 	<div class="row has-feedback" style="padding-top: 11px;">
 		<div class="col-sm-12">
-			<label>Start Time</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}+'input1'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
+			<label>{{vm.lang.START_TIME}}</label>
+			<input id="{{vm.element.id}}+'input1'" type="datetime-local" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
 			<span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 83px)">
 				<button class="btn btn-default" ng-click="vm.element.startStampClickEvent(vm.element)">
-					Stamp
+					{{vm.lang.STAMP}}
 				</button>
 			</span>
 		</div>
 		<div class="col-sm-12">
-			<label>End Time</label><span ng-show="vm.element.isRequired" class="required">*</span>
-			<input id="{{vm.element.id}}+'input2'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
+			<label>{{vm.lang.END_TIME}}</label>
+			<input id="{{vm.element.id}}+'input2'" type="datetime-local" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
 			<span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 83px)">
 				<button class="btn btn-default" ng-click="vm.element.stopStampClickEvent(vm.element)">
-					Stamp
+					{{vm.lang.STAMP}}
 				</button>
 			</span>
 		</div>
 		<div class="col-sm-12">
-			<label>Elapsed Time</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<label>{{vm.lang.ELAPSED_TIME}}</label>
 			<input id="{{vm.element.id}}+'input3'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue4]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue4]}}" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 		<div class="col-sm-12">
-			<label>Duration</label>
-			<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.duration" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<label>{{vm.lang.DURATION}}</label>
+			<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.duration" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>
@@ -288,7 +288,7 @@
 	<div class="row">
 		<div class="col-sm-12">
 			<div>
-				<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+				<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			</div>
 			<div class="row">
 				<div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="option in vm.element.radioGroupOptions">

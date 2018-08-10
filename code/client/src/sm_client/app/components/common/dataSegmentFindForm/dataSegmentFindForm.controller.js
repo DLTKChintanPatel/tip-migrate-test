@@ -1,9 +1,10 @@
-// LINT_TAG F4750772B6E5A394DF609E643E9767E67319216A68B41F8265C795B67594F6D2
+// LINT_TAG D26660385DE4D3AD3720BF9F74A045168195E6FFE9F87195C44570CAA9746251
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var singleSelect = false;
 
 class DataSegmentFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice){
@@ -58,6 +59,11 @@ class DataSegmentFindFormController{
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.dataSegmentListGridContainer);
+            if ( singleSelect ) {
+                dataGrid.option( 'selection.mode', 'single' );
+            } else{
+                dataGrid.option( 'selection.mode', 'multiple' );
+            }
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
@@ -113,16 +119,28 @@ class DataSegmentFindFormController{
     }
 
     clearFields(){
-        this.findForm ={}
-        this.dataSegmentRowData = {}
+        this.findForm ={} ;
+        this.segmentName = "";
+        this.segmentType = "";
+        this.dataSegmentRowData = {};
     }
 
 }
 
-export function openDataSegmentFindForm(pageScope){
+export function openDataSegmentFindForm(pageScope, selectionModeSingle) {
     angular.element('#dataSegmentQuery').modal('show');
     angular.element('#fdatasegmentQuery').trigger('click');
     parentScope = pageScope;
+    if ( selectionModeSingle ) {
+        if ( selectionModeSingle == true ) {
+            singleSelect = true;
+        }
+        else {
+            singleSelect = false;
+        }
+    } else {
+        singleSelect = false;
+    }
 }
 
 export default DataSegmentFindFormController;

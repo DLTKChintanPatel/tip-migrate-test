@@ -49,8 +49,8 @@
             <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-model="element.isRequired" ng-change=""/>
-                        <label>Required</label>
+                        <input type="checkbox" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
+                        <label>{{vm.vari[0].REQUIRED}}</label>
                         <span class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span>
                     </div>
                 </div>
@@ -178,6 +178,9 @@
         </div>
     </div>
 </div>
+
+<!-- Operation update form -->
+<tipoperationupdateform lang='vm.vari[0]' pagescope='vm'></tipoperationupdateform>
 
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

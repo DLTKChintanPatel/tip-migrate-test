@@ -1,3 +1,4 @@
+// LINT_TAG BD3CCEC562A9FA68A4A1F5AB0D7B53AEDFB5FD1347CFA06FCA6E82702A75931C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -6,10 +7,11 @@ import { gridGetSelectedRowKeys , getGridInstance } from '../../../grid/grid.con
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 
 class OperationCodeQueryController extends OperationCodeController {
-    constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout) {
+    constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice) {
         super('operationCodeQuery', dataService, operationcodedomain,operationCodeQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
         this.operationCodeQueryService = operationCodeQueryService;
+        this.dataSegmentService = datasegmentservice;
         this.domain = operationcodedomain;
         this.warningMessage = ""
         if(!this.$state.previousState.name.includes("app.operationcode")){
@@ -25,6 +27,7 @@ class OperationCodeQueryController extends OperationCodeController {
     }
 
     initializeVariables(){
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.operationMethodList ={
             "": this.vari[0].BLANK,
             "I": this.vari[0].IN_PROCESS_INSPECTION,
@@ -49,7 +52,8 @@ class OperationCodeQueryController extends OperationCodeController {
         this.operationDesc = "";
         this.routeCode = "";
         this.useForFaiProcessing = undefined;
-
+        this.segmentType = "";
+        this.segmentName = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
     }
@@ -62,6 +66,8 @@ class OperationCodeQueryController extends OperationCodeController {
             appliesToIp: this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
             appliesToRouting: this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
             customDataCaptureEnabled: this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
+            segmentType: this.segmentType? this.segmentType.id : "",
+            segmentName: this.segmentName,
             appliesToNc: this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
             appliesToSpc: this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
             businessUnit: this.userData.businessUnit,

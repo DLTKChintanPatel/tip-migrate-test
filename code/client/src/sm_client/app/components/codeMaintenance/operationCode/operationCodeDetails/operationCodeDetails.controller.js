@@ -1,9 +1,10 @@
-// LINT_TAG 6A4ADCCF1C160F9368B4635EADA29CEA951899A25505E88CB10493E7D61634AF
+// LINT_TAG E9DF1071DD51FF2B7C793FD203AA5956295A0CED68FAA40DD425237D88BB93D0
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 
 class OperationCodeDetailsController extends OperationCodeController {
@@ -15,14 +16,6 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationCodeAuditTrailListGridContainer = this.enums.OPERATION_CODE_AUDIT_TRAIL_CONTAINER;
         this.operationCodeAuditTrailListGenericName = this.enums.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME;
         this.operationCodeAuditTrailListGridData = [];
-        this.routeCodeTemplateListGridContainer = this.enums.ROUTE_CODE_TEMPLATE_CONTAINER;
-        this.routeCodeTemplateListGenericName = this.enums.ROUTE_CODE_TEMPLATE_GENERIC_NAME;
-        this.routeCodeTemplateListGridData = [];
-        this.openWorkOrderListGridContainer = this.enums.OPEN_WORK_ORDER_CONTAINER;
-        this.openWorkOrderListGenericName = this.enums.OPEN_WORK_ORDER_GENERIC_NAME;
-        this.openWorkOrderListGridData = [];
-        this.routeCodeTemplateListGridCanEdit = true;
-        this.openWorkOrderListGridCanEdit = true;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.createNewDisable = false;
         // this.openWorkOrderListGridConfig ={}
@@ -257,8 +250,10 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.originalOperationRecord = angular.copy( this.operationRecord );
                             this.isDataModified = false;
                             this.domain.saveDataDisable = true;
-                            this.routeCodeOrOpenWOUpdated = false;
-                            this.getRouteCodeRemplateAndOpenWOWaitingOperationRouting();
+                            let formParams = {
+                                "operationRecord" : this.operationRecord
+                            }
+                            openOperationUpdateForm(this, formParams);
                         }
                     } );
                 }
@@ -326,242 +321,8 @@ class OperationCodeDetailsController extends OperationCodeController {
         }
     }
 
-    getRouteCodeRemplateAndOpenWOWaitingOperationRouting () {
-        let params = {
-            "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-            "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit
-        };
-        this.operationCodeDetailsService.getRouteCodeRemplateAndOpenWOWaitingOperationRouting( params ).then( data =>{
-            if ( data.message ) {
-                this.warningMessage = data.message;
-                angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-            } else {
-                if ( data.openWOWaitingOperationRoutingList ) {
-                    this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
-                } else {
-                    this.openWorkOrderListGridData = [];
-                }
-                if ( data.routeCodeTemplateList ) {
-                    this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
-                } else {
-                    this.routeCodeTemplateListGridData = [];
-                }
-
-                if ( this.openWorkOrderListGridData.length > 0 || this.routeCodeTemplateListGridData.length > 0 ) {
-                    angular.element( "#updateOperationCodeModal" ).modal( "show" );
-                    // let self = this
-                    // setTimeout(function(){
-                    this.openWorkOrderListGridConfig = this.getOpenWorkOrderGridConfig( this );
-                    this.routeCodeTemplateListGridConfig = this.getRouteCodeGridConfig( this );
-                    // }, 1000);
-                }
-            }
-        } );
-    }
-
-    getOpenWorkOrderGridConfig ( self ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.operationCodeDetailsService.getOpenWoListGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-            // 'editing.allowUpdating': 'vm.gridcanedit',
-            // 'editing.allowAdding': false,
-        };
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.openWorkOrderListGridCanEdit
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.height = 300;
-        gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
-            e.cancel = true;
-            if ( e.data.updated == "F" || e.data.updated == false ) {
-                e.cancel = false;
-            }
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-        gridConfig.stateStoring = initGridStateStoring( self, self.openWorkOrderListGridContainer, self.openWorkOrderListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.openWorkOrderListGridContainer, self.openWorkOrderListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        };
-        return gridConfig;
-    }
-
-    getRouteCodeGridConfig ( self ) {
-        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.operationCodeDetailsService.getRouteCodeListGridColumns( this.vari[0] );
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-            // 'editing.allowUpdating': 'vm.gridcanedit',
-            // 'editing.allowAdding': false,
-        };
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'virtual'
-        };
-        gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.routeCodeTemplateListGridCanEdit
-        };
-        gridConfig.height = 300;
-        gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
-            e.cancel = true;
-            if ( e.data.updated == "F" || e.data.updated == false ) {
-                e.cancel = false;
-            }
-        };
-        gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
-        };
-        gridConfig.stateStoring = initGridStateStoring( self, self.routeCodeTemplateListGridContainer, self.routeCodeTemplateListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.routeCodeTemplateListGridContainer, self.routeCodeTemplateListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-        };
-        return gridConfig;
-    }
-
-    //Route Code Template updating
-
-    routeCodeTemplateSelectAll () {
-        this.routeCodeTemplateListGridData.forEach( function ( obj ) {
-            obj.selected = "T";
-        } );
-    }
-
-    routeCodeTemplateUnselectAll () {
-        this.routeCodeTemplateListGridData.forEach( function ( obj ) {
-            if ( obj.updated == "F" || obj.updated == false ) {
-                obj.selected = "F";
-            }
-        } );
-    }
-
-    updateRouteCodeTemplateList () {
-        let params = {
-            "routeCodeTemplateList": [],
-            "operationRecord":       this.operationRecord
-        };
-        let arrayOfSelectedRowIndexes = [];
-        for ( let i = 0; i < this.routeCodeTemplateListGridData.length;i++ ) {
-            if ( this.routeCodeTemplateListGridData[i].selected == "T" || this.routeCodeTemplateListGridData[i].selected == true ) {
-                params.routeCodeTemplateList.push( this.routeCodeTemplateListGridData[i] );
-                arrayOfSelectedRowIndexes.push( i );
-            }
-        }
-        let numberOfSelectedRecords = params.routeCodeTemplateList.length;
-        if ( numberOfSelectedRecords > 0 ) {
-            this.operationCodeDetailsService.updateRouteCodeTemplateList( params ).then( data =>{
-                if ( data.message ) {
-                    angular.element( "#updateOperationCodeModal" ).modal( "hide" );
-                    this.warningMessage = data.message;
-                    angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-                } else {
-                    if ( data.routeCodeTemplateList ) {
-                        this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
-                        this.routeCodeOrOpenWOUpdated = true;
-                        for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                            this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
-                            this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
-                        }
-                    }
-                }
-            } );
-        } else {
-            angular.element( "#updateOperationCodeModal" ).modal( "hide" );
-            this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE;
-            angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-        }
-    }
-
-    //Open WO updating
-
-    openWOSelectAll () {
-        this.openWorkOrderListGridData.forEach( function ( obj ) {
-            obj.selected = "T";
-        } );
-    }
-
-    openWOUnselectAll () {
-        this.openWorkOrderListGridData.forEach( function ( obj ) {
-            if ( obj.updated == "F" || obj.updated == false ) {
-                obj.selected = "F";
-            }
-        } );
-    }
-
-    updateOpenWOWithOperationRoutingRecords () {
-        let params = {
-            "openWOWaitingOperationRoutingList": [],
-            "operationRecord":                   this.operationRecord
-        };
-        let arrayOfSelectedRowIndexes = [];
-        for ( let i = 0; i < this.openWorkOrderListGridData.length;i++ ) {
-            if ( ( this.openWorkOrderListGridData[i].selected == "T" || this.openWorkOrderListGridData[i].selected == true ) && ( this.openWorkOrderListGridData[i].updated == "F" || this.openWorkOrderListGridData[i].selected == false ) ) {
-                params.openWOWaitingOperationRoutingList.push( this.openWorkOrderListGridData[i] );
-                arrayOfSelectedRowIndexes.push( i );
-            }
-        }
-        let numberOfSelectedRecords = params.openWOWaitingOperationRoutingList.length;
-        if ( numberOfSelectedRecords > 0 ) {
-            this.operationCodeDetailsService.updateOpenWOWithOperationRoutingRecords( params ).then( data =>{
-                if ( data.message ) {
-                    angular.element( "#updateOperationCodeModal" ).modal( "hide" );
-                    this.warningMessage = data.message;
-                    angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-                } else {
-                    if ( data.openWOWaitingOperationRoutingList ) {
-                        this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
-                        this.routeCodeOrOpenWOUpdated = true;
-                        for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                            this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
-                            this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
-                        }
-                    }
-                }
-            } );
-        } else {
-            angular.element( "#updateOperationCodeModal" ).modal( "hide" );
-            this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE;
-            angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
-        }
-    }
-
-    clickOkUpdateOperationCodeModal () {
-        if ( !this.routeCodeOrOpenWOUpdated ) {
-            this.warningMessage = this.vari[0].NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_LEAVE;
-            angular.element( "#updateOperationCodeModal" ).modal( "hide" );
-            angular.element( "#operationCodeNoChangesWarningModal" ).modal( "show" );
-        }
-        else{
-            angular.element("#updateOperationCodeModal").modal("hide")
-        }
-    }
-
-    noChangesWarningModalClickNo () {
-        angular.element( "#operationCodeNoChangesWarningModal" ).modal( "hide" );
-        angular.element( "#updateOperationCodeModal" ).modal( "show" );
-    }
-
     warningModalClickOk () {
-        if ( this.warningMessage == this.vari[0].NO_DATA_SELECTED_TO_UPDATE ) {
-            angular.element( "#operationCodeNoChangesWarningModal" ).modal( "hide" );
-            angular.element( "#updateOperationCodeModal" ).modal( "show" );
-        } else if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
+        if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
             setTimeout( function () {
                 $( "#operationCodeField" ).focus();
             }, 250 );

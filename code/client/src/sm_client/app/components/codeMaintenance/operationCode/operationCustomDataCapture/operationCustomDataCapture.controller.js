@@ -1,8 +1,9 @@
-// LINT_TAG 6E602D8D49A7894D52814955BB6D5CE28676FE58EE5F7F93E7F63C13EDA5382B
+// LINT_TAG AF9875294D158CF5BBD75F92C650417D182E779F2B74BD6E757348B8002D27A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import { openDataSegmentFindForm } from './../../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+import { openOperationUpdateForm } from '../../../common/operationUpdateForm/operationUpdateForm.controller';
 
 class OperationCustomDataCaptureController extends OperationCodeController {
     constructor ( operationCustomDataCaptureService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -58,7 +59,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "moduleRev":         this.operationRecord.revision,
                 "moduleName":        "SN",
                 "loginId":           this.userData.loginId,
-                "uiElementsPks":     uiElementsPks
+                "uiElementsPks":     uiElementsPks,
+                "businessUnit":      this.userData.businessUnit
             };
             this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).then( data => {
                 let message = data.message;
@@ -74,6 +76,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     }
                     this.isDataModified = false;
                     this.domain.saveDataDisable = true;
+                    this.operationRecord = data.operationRecord;
+                    this.domain.currentSelectedOperationRecord = this.operationRecord;
+                    if(data.operationUpdated) {
+                        let formParams = {
+                            "operationRecord" : this.operationRecord
+                        }
+                        openOperationUpdateForm(this, formParams);
+                    }
                 }
             } );
             this.saveConfiguration();
@@ -83,7 +93,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     loadElements () {
         let params = {
             "moduleFk":  this.operationRecord.goperationPk,
-            "moduleRev": this.operationRecord.revision
+            "moduleRev": this.operationRecord.revision,
+            "moduleName": "SN",
         };
         this.customDataCaptureView = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -112,7 +123,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                     setTimeout(function () {
                         self.originalCustomDataCaptureView = angular.copy(self.customDataCaptureView);
                         self.isDataModified = false;
-                        this.domain.saveDataDisable = true;
+                        self.domain.saveDataDisable = true;
                     }, 250);
                 }
             });
@@ -230,18 +241,20 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     dataSegmentFindFormGridClickOK (selectedRow) {
-        let selectedElement = selectedRow.length > 0 && selectedRow[0] ? selectedRow[0] : null;
-        if( selectedElement ) {
-            let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElement.elementId);
-            if(duplicateElement) {
-                this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
-                angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
-            } else {
-                let newElementToAdd = angular.copy( selectedElement );
-                newElementToAdd.isRequired = 'T';
-                this.prepareElementToDisplay( newElementToAdd );
-                this.customDataCaptureView.push( newElementToAdd );
-                this.dataModified();
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if( selectedElements ) {
+            for(let i=0; i < selectedElements.length; i++){
+                let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId);
+                if(duplicateElement) {
+                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
+                    angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+                } else {
+                    let newElementToAdd = angular.copy( selectedElements[i] );
+                    newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay( newElementToAdd );
+                    this.customDataCaptureView.push( newElementToAdd );
+                    this.dataModified();
+                }
             }
         }
     }

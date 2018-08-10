@@ -1,0 +1,102 @@
+<!-- Update Operation Code Modal -->
+<div class="modal fade" id="updateOperationCodeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].UPDATE_OPERATION_CODE}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12 text-center">
+                        <span>{{ vm.vari[0].YOU_ARE_CHANGING_PARAMS_FOR_THIS_OPERATION_CODE}} : {{vm.operationCode }}.</span>
+                        <span>{{ vm.vari[0].YOU_ARE_CHANGING_PARAMS_WARNINIG }}</span>
+                        <span>{{ vm.vari[0].PRESS_APPLY_UPDATES_WILL_UPDATE}} </span>
+                    </div>
+                </div>
+                <h4>{{ vm.vari[0].ROUTE_CODE_TEMPLATE_RECORDS}}</h4>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.routeCodeTemplateListGridContainer" 
+                            gridconfig="vm.routeCodeTemplateListGridConfig" 
+                            results="vm.routeCodeTemplateListGridData" 
+                            gridcanedit="vm.routeCodeTemplateListGridCanEdit"
+                            stategenericname="vm.routeCodeTemplateListGenericName"
+                            selectedgridlayoutconfig="vm.parentScope.selectedGridLayoutConfig[vm.routeCodeTemplateListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.parentScope.securityGroups"
+                            savestate="vm.parentScope.saveGridConfigOkClick"
+                            deletestate="vm.parentScope.onGridConfigDeleteClick"
+                            pagescope="vm.parentScope">
+                        </tipgrid> 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-8">
+                        <button class="btn btn-md btn-default" ng-click="vm.routeCodeTemplateSelectAll()">{{ vm.vari[0].SELECT_ALL}}</button>
+                        <button class="btn btn-md btn-default" ng-click="vm.routeCodeTemplateUnselectAll()">{{ vm.vari[0].UNSELECT_ALL}}</button>
+                        <button class="btn btn-md btn-default" ng-click="vm.updateRouteCodeTemplateList()">{{ vm.vari[0].APPLY_UPDATES}}</button>
+                    </div>
+                </div>
+                <h4>{{ vm.vari[0].OPEN_WO_WITH_WAITING_OPERATION_ROUTING_RECORDS}}</h4>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid 
+                            gridcontainer="vm.openWorkOrderListGridContainer" 
+                            gridconfig="vm.openWorkOrderListGridConfig" 
+                            results="vm.openWorkOrderListGridData" 
+                            gridcanedit="vm.openWorkOrderListGridCanEdit"
+                            stategenericname="vm.openWorkOrderListGenericName"
+                            selectedgridlayoutconfig="vm.parentScope.selectedGridLayoutConfig[vm.openWorkOrderListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.parentScope.securityGroups"
+                            savestate="vm.parentScope.saveGridConfigOkClick"
+                            deletestate="vm.parentScope.onGridConfigDeleteClick"
+                            pagescope="vm.parentScope">
+                        </tipgrid> 
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-8">
+                            <button class="btn btn-md btn-default" ng-click="vm.openWOSelectAll()" >{{ vm.vari[0].SELECT_ALL}}</button>
+                            <button class="btn btn-md btn-default" ng-click="vm.openWOUnselectAll()">{{ vm.vari[0].UNSELECT_ALL}}</button>
+                            <button class="btn btn-md btn-default" ng-click="vm.updateOpenWOWithOperationRoutingRecords()" >{{ vm.vari[0].APPLY_UPDATES}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.clickOkUpdateOperationCodeModal()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<!-- Warning Modal -->
+<div class="modal fade" id="operationUpdateFormWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--No changes in Update Operation Code Modal Warning Modal -->
+<div class="modal" id="operationCodeNoChangesWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" >
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.noChangesWarningModalClickNo()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>

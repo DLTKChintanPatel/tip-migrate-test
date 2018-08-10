@@ -1,4 +1,4 @@
-// LINT_TAG 2BFAC378B8DE9D33BD50B4CA0057E30F6E820C13C54179BB4B474BE3DCD9A70E
+// LINT_TAG 9B1515B68791738A8FB89C49D3B40ACEBB2E86F66C3E26B6C84EC0EC1C911843
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2894,7 +2894,8 @@ class ShopFloorExecutionController extends ComponentController {
         };
         let params = {
             "moduleFk":  this.domain.currentOperationInfo.operation.goperationPk,
-            "moduleRev": this.domain.currentOperationInfo.operation.revision
+            "moduleRev": this.domain.currentOperationInfo.operation.revision,
+            "moduleName": "SN",
         };
         this.customDataCaptureView = [];
         this.customElementData = {};
