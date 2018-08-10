@@ -1,4 +1,4 @@
-// LINT_TAG A72C39AA97B1B1E8C959C3AD433BFC51B8702A1A3A0C477933B1A0A42E506FE2
+// LINT_TAG 8866DADF6FBCE1540E38B3DAF1E74BAA31D16684B20A712686AE075259A295CA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -192,6 +192,7 @@ class IpInspectResultController extends IpInspectController {
                 self.allowPrintLabel = self.inspectionData.ipTypeObj.labelSn === 1 && this.domain.inspectDetails.ipRec.dateCompleted;
                 this.bindDataToScreen();
                 this.inspectorRemarksAttachSettings.attachmentGrp = self.inspectionData.ipRec.attachmentGrp;
+                this.getTotalNcQtyForLinkedNC();
             } );
         }
     }
@@ -775,6 +776,22 @@ class IpInspectResultController extends IpInspectController {
         this.completionsClick();
     }
 
+    AcceptAllNonTraceable(){
+        $log.info( "AcceptAllNonTraceable" );
+        this.quantities = {
+            "openQuantity":       0,
+            "qtyAcceptedChanged": 0,
+            "qtyScrapChanged":    0,
+            "qtyMrbChanged":      0,
+            "qtyAcceptedNew":     0,
+            "qtyScrapNew":        0,
+            "qtyMrbNew":          0
+        };
+        let openQty =  this.inspectionData.ipRec.lotQty - (this.inspectionData.ipRec.qtyMrb + this.inspectionData.ipRec.qtyScrap);
+        this.inspectionData.ipRec.qtyAccepted = openQty;
+        this.completionsClick();
+    }
+
     completionsClick () {
         $log.info( "completionsClick openQuantity: ", this.quantities.openQuantity );
         if ( this.quantities.openQuantity < 1 ) {
@@ -802,16 +819,15 @@ class IpInspectResultController extends IpInspectController {
             this.warningMessage = this.vari[0].REQ_ONE_ATTACHMENT + "\n\n" + this.warningMessage;
         }
 
-        //Check NRC QTY
-        if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
-            for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
-                if(this.ipInspectResultGridData[i].mrpStatus == "N"){
-                    ok = false;
-                    this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY + "\n\n" + this.warningMessage;  
-                }
-            }
-            
-        }
+        //Check NRC QTY  this is checked by this.checkOpenNc() method
+        // if ( this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" && this.inspectionData.ipRec.qtyMrb > 0) {
+        //     for ( var i = 0;i < this.ipInspectResultGridData.length;i++ ) {
+        //         if(this.ipInspectResultGridData[i].mrpStatus == "N"){
+        //             ok = false;
+        //             this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY + "\n\n" + this.warningMessage;  
+        //         }
+        //     } 
+        // }
 
         //Check for missing criteria status
         if ( this.inspectionData.ipTypeObj.statusRequired == "T" ) {
@@ -832,7 +848,7 @@ class IpInspectResultController extends IpInspectController {
             let criteriaCodes = [];
             for ( let c = 0;c < this.ipInspectResultGridData.length;c++ ) {
                 for ( var a = 0;a < this.inspectionData.specificCriteriaDTOList.length;a++ ) {
-                    if ( this.ipInspectResultGridData[c].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0 ) {
+                    if ( this.ipInspectResultGridData[c].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN && this.inspectionData.specificCriteriaDTOList[a].failQty > 0  && (this.ipInspectResultGridData[c].childNcsn == null || this.ipInspectResultGridData[c].childNcsn == 0)) {
                         criteriaCodes.push( this.inspectionData.specificCriteriaDTOList[a].critCode );
                     }
                 }
@@ -852,7 +868,7 @@ class IpInspectResultController extends IpInspectController {
 
         let params = {
             "partNumber":   this.inspectionData.ipRec.partNumber,
-            "serialNumber": this.ipResultTransRow.serialNum,
+            "serialNumber": this.ipResultTransRow ? this.ipResultTransRow.serialNum : null,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -867,10 +883,12 @@ class IpInspectResultController extends IpInspectController {
                     if ( data.ncList && data.ncList.length > 0 ) {
                         let ncsnList = [];
                         for ( let i = 0 ; i < data.ncList.length ; i++ ) {
-                            ncsnList.push( data.ncList[i].ncsn );
-                            //TODO message indicates serial numbers, but we don't have them in this result set
+                            if(data.ncList[i].ncStatus != "CLS"){
+                                ncsnList.push( data.ncList[i].ncsn );
+                                //TODO message indicates serial numbers, but we don't have them in this result set
+                            }
                         }
-                        if ( this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ) {
+                        if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'M' ) {
                             this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION_CONTINUE.replace( "%1%", ncsnList );
                             this.modalContinue = () => {
                                 this.modalContinue = () => null;
@@ -879,12 +897,22 @@ class IpInspectResultController extends IpInspectController {
                             };
                             angular.element( '#warningMessageYesNo' ).modal( 'show' );
                         }
-                        if ( this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
+                        if ( ncsnList.length > 0 && this.inspectionData.ipTypeObj.checkForOpenNc == 'P' ) {
                             this.warningMessage = this.vari[0].OPEN_NC_EXIST_FOR_INSPECTION.replace( "%1%", ncsnList );
                             angular.element( '#ipWarningMessageResult' ).modal( 'show' );
                         }
+                        else {
+                            this.inspectionCompletion();
+                        }
                     } else {
-                        this.inspectionCompletion();
+                         //check for failed criteria without open nc's for nonTraceable because other check wont catch it
+                        if(this.inspectionData.ipRec.qtyMrb > 0){
+                            this.warningMessage = this.vari[0].CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT_NONTRACE;
+                            angular.element( '#ipWarningMessageResult' ).modal( 'show' );
+                        }else{
+                            this.inspectionCompletion();
+                        }
+                        
                     }
                 }
             } );
@@ -959,9 +987,9 @@ class IpInspectResultController extends IpInspectController {
             "ipsn":            this.inspectionData.ipRec.ipsn,
             "isCompleting":    true,
             "inspStatus":      this.inspectionData.ipRec.inspStatus,
-            "qtyAccepted":     this.inspectionData.ipRec.qtyAccepted,
-            "qtyRejected":     this.inspectionData.ipRec.qtyScrap,
-            "qtyMrb":          this.inspectionData.ipRec.qtyMrb,
+            "qtyAccepted":     this.traceableRecord ? this.inspectionData.ipRec.qtyAccepted : (this.quantities.qtyAcceptedChanged == 0 ? this.inspectionData.ipRec.qtyAccepted : this.quantities.qtyAcceptedNew),
+            "qtyRejected":     this.traceableRecord ? this.inspectionData.ipRec.qtyScrap : (this.quantities.qtyScrapChanged == 0 ? this.inspectionData.ipRec.qtyScrap : this.quantities.qtyScrapNew),
+            "qtyMrb":          this.traceableRecord ? this.inspectionData.ipRec.qtyMrb : (this.quantities.qtyMrbChanged == 0 ? this.inspectionData.ipRec.qtyMrb : this.quantities.qtyMrbNew),
             //whoModified: ,
             "hostOrderNumber": this.inspectionData.ipRec.hostOrderNumber,
             "serialNumbers":   this.inspectionData.serialList,
@@ -988,6 +1016,15 @@ class IpInspectResultController extends IpInspectController {
                 angular.element( '#ipWarningMessageResult' ).modal( 'show' );
             }
             else{
+                this.quantities = {
+                    "openQuantity":       0,
+                    "qtyAcceptedChanged": 0,
+                    "qtyScrapChanged":    0,
+                    "qtyMrbChanged":      0,
+                    "qtyAcceptedNew":     0,
+                    "qtyScrapNew":        0,
+                    "qtyMrbNew":          0
+                };
                 this.domain.setFlagChange( false );
                 this.getData();
             }
@@ -1026,45 +1063,64 @@ class IpInspectResultController extends IpInspectController {
     }
 
     updateNewAcceptedQuantity () {
-        if ( !Number.isInteger( this.quantities.qtyAcceptedChanged ) || this.quantities.qtyAcceptedChanged < 0 ) { //defaulting "" and neg to 0
+        if ( !Number.isInteger( this.quantities.qtyAcceptedChanged ) ) { 
             this.quantities.qtyAcceptedChanged = 0;
             this.quantities.qtyAcceptedNew = 0;
+        }
+        else if ((this.domain.inspectDetails.ipRec.qtyAccepted + this.quantities.qtyAcceptedChanged) < 0) {
+            this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
+            angular.element( '#warningMess' ).modal( 'show' );
+            this.quantities.qtyAcceptedChanged = 0;
         } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
             this.quantities.qtyAcceptedNew = parseInt( this.quantities.qtyAcceptedChanged ) + parseInt( this.domain.inspectDetails.ipRec.qtyAccepted );
         } else {
-            this.warningMessage = "cannot have new quantities greater than open quantities";
+            this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
             angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyAcceptedChanged = 0;
         }
         this.calculateOpenQuantity();
+        this.domain.setFlagChange( true );
+        this.setHasChanged();
     }
 
     updateNewScrappedQuantity () {
-        if ( !Number.isInteger( this.quantities.qtyScrapChanged ) || this.quantities.qtyScrapChanged < 0 ) {
+        if ( !Number.isInteger( this.quantities.qtyScrapChanged )) {
             this.quantities.qtyScrapChanged = 0;
             this.quantities.qtyScrapNew = 0;
+        } else if ((this.domain.inspectDetails.ipRec.qtyScrap + this.quantities.qtyScrapChanged) < 0) {
+            this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
+            angular.element( '#warningMess' ).modal( 'show' );
+            this.quantities.qtyAcceptedChanged = 0;
         } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
             this.quantities.qtyScrapNew = parseInt( this.quantities.qtyScrapChanged ) + parseInt( this.domain.inspectDetails.ipRec.qtyScrap );
         } else {
-            this.warningMessage = "cannot have new quantities greater than open quantities";
+            this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
             angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyScrapChanged = 0;
         }
         this.calculateOpenQuantity();
+        this.domain.setFlagChange( true );
+        this.setHasChanged();
     }
 
     updateNewNonconformQuantity () {
-        if ( !Number.isInteger( this.quantities.qtyMrbChanged ) || this.quantities.qtyMrbChanged < 0 ) {
+        if ( !Number.isInteger( this.quantities.qtyMrbChanged )) {
             this.quantities.qtyMrbChanged = 0;
             this.quantities.qtyMrbNew = 0;
+        } else if ((this.domain.inspectDetails.ipRec.qtyMrb + this.quantities.qtyMrbChanged) < 0) {
+            this.warningMessage = this.vari[0].NEW_LESS_THEN_ZERO;
+            angular.element( '#warningMess' ).modal( 'show' );
+            this.quantities.qtyAcceptedChanged = 0;
         } else if ( this.currentSetQuantity() <= this.domain.inspectDetails.ipRec.lotQty ) {
             this.quantities.qtyMrbNew = parseInt( this.quantities.qtyMrbChanged ) + parseInt( this.domain.inspectDetails.ipRec.qtyMrb );
         } else {
-            this.warningMessage = "cannot have new quantities greater than open quantities";
+            this.warningMessage = this.vari[0].NEW_GREATER_THAN_OPEN;
             angular.element( '#warningMess' ).modal( 'show' );
             this.quantities.qtyMrbChanged = 0;
         }
         this.calculateOpenQuantity();
+        this.domain.setFlagChange( true );
+        this.setHasChanged();
     }
 
     currentSetQuantity () {
@@ -1193,9 +1249,9 @@ class IpInspectResultController extends IpInspectController {
             "isCompleting":    false,
             "isSaving":        true,
             "inspStatus":      this.inspectionData.ipRec.inspStatus,
-            "qtyAccepted":     this.inspectionData.ipRec.qtyAccepted,
-            "qtyRejected":     this.inspectionData.ipRec.qtyScrap,
-            "qtyMrb":          this.inspectionData.ipRec.qtyMrb,
+            "qtyAccepted":     this.traceableRecord ? this.inspectionData.ipRec.qtyAccepted : (this.quantities.qtyAcceptedChanged == 0 ? this.inspectionData.ipRec.qtyAccepted : this.quantities.qtyAcceptedNew),
+            "qtyRejected":     this.traceableRecord ? this.inspectionData.ipRec.qtyScrap : (this.quantities.qtyScrapChanged == 0 ? this.inspectionData.ipRec.qtyScrap : this.quantities.qtyScrapNew),
+            "qtyMrb":          this.traceableRecord ? this.inspectionData.ipRec.qtyMrb : (this.quantities.qtyMrbChanged == 0 ? this.inspectionData.ipRec.qtyMrb : this.quantities.qtyMrbNew),
             "hostOrderNumber": this.inspectionData.ipRec.hostOrderNumber,
             "serialNumbers":   this.inspectionData.serialList,
             "inspBy":          this.userData.loginId,
@@ -1223,7 +1279,18 @@ class IpInspectResultController extends IpInspectController {
                 this.handleValidationErrors( data.message );
                 angular.element( '#ipWarningMessageResult' ).modal( 'show' );
             }else{
+                this.quantities = {
+                    "openQuantity":       0,
+                    "qtyAcceptedChanged": 0,
+                    "qtyScrapChanged":    0,
+                    "qtyMrbChanged":      0,
+                    "qtyAcceptedNew":     0,
+                    "qtyScrapNew":        0,
+                    "qtyMrbNew":          0
+                };
                 this.domain.setFlagChange( false );
+                this.getData();
+                
             }
         } );
     }
@@ -1308,6 +1375,7 @@ class IpInspectResultController extends IpInspectController {
 
     getAvailableNcCriteria () {
         this.ncExists = false;
+        let failedCriteriaTemp = [];
         this.failedCriteria = [];
         //Create list of all failed criteria not already used in a NC.
         let critList = this.specificCriteriaDTOList.filter( c => {
@@ -1320,21 +1388,27 @@ class IpInspectResultController extends IpInspectController {
                 for ( let i = 0; i < this.serialList.length && !found; i++ ) {
                     if ( found = this.serialList[i].serialNum === c.serialNumber ) {
                         childNcsn = this.serialList[i].childNcsn;
+                        if(childNcsn == null){
+                            childNcsn = 0;
+                        }
                     }
                 }
-                serialAvailable = childNcsn <= 0;
+                serialAvailable = childNcsn <= 0 ;
             }
             //set ncExists parameter to true if there is a NC associated to the criteria
             if ( c.childNcsn > 0 ) {
                 this.ncExists = true;
             }
             let criteriaHasNoChildNcsn = angular.isUndefined( c.childNcsn ) || c.childNcsn == null || c.childNcsn <= 0;
-            return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
+            //return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
+            if(c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable )){
+                failedCriteriaTemp.push(c)
+            }
         } );
-        this.failedCritList = critList;
+        //this.failedCritList = critList;
         let prevCrit = {};
         //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
-        critList.forEach( c => {
+        failedCriteriaTemp.forEach( c => {
             let crit = {
                 "critCode":   c.critCode,
                 "critSN":     c.critSN,
@@ -1875,7 +1949,7 @@ class IpInspectResultController extends IpInspectController {
                 critHeader = "Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
                     .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
                     .concat( " | Max: " ).concat( row.specMax ).concat( "\n" );
-                let measurements = this.measurementRows.filter( c => {
+                let measurements = this.domain.inspectDetails.specificCriteriaDTOList.filter( c => {
                     return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
                 } );
                 measurements.forEach( m =>{
