@@ -32,17 +32,21 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
     public void onApplicationEvent(SessionDestroyedEvent event) {
         for (SecurityContext securityContext : event.getSecurityContexts()) {
             Authentication auth = securityContext.getAuthentication();
-            TipUser user = (TipUser) auth.getPrincipal();
-            
-            UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();            
-            userLoginRequestDTO.setLoginId(user.getUsername());
-            userLoginRequestDTO.setBusinessUnit(user.getBusinessUnit());
-            
-            try {
-                userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
-            } catch (Exception e) {
-                System.out.println(userLoginRequestDTO.toString());
-                logger.error(e.getMessage(), e);
+            Object principalObj = auth.getPrincipal();
+            logger.debug("Auth Principal is :"+principalObj);
+            if(principalObj != null && principalObj instanceof TipUser) {
+                TipUser user = (TipUser) auth.getPrincipal();
+
+                UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
+                userLoginRequestDTO.setLoginId(user.getUsername());
+                userLoginRequestDTO.setBusinessUnit(user.getBusinessUnit());
+
+                try {
+                    userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+                } catch (Exception e) {
+                    System.out.println(userLoginRequestDTO.toString());
+                    logger.error(e.getMessage(), e);
+                }
             }
         }
     }
