@@ -1271,7 +1271,7 @@ class AppController extends ComponentController {
             "keyId": 2,
             "menuHeading": lang.SERIALNUM_ASSIGNMENT,
             "markedFavorite": false,
-            "url": "app.shopfloorexecution.sfeserialassign",
+            "url": "serialassign",
             "isAMIAccess":    this.userCanViewPage('SNfrmGSerialAssignments5'),
             "parentID": 1,
             "checkBoxVisible": true
@@ -1931,7 +1931,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmGSerialAssignments822'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
-                                        "url": "app.shopfloorexecution.sfeserialassign"
+                                        "url": "serialassign"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeProcess822'),
@@ -2051,7 +2051,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SNfrmGSerialAssignments5'),
                                         "name": lang.SERIALNUM_ASSIGNMENT,
-                                        "url": "app.shopfloorexecution.sfeserialassig"
+                                        "url": "serialassign"
                                     }
                                 ]
                             }
