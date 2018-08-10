@@ -1,4 +1,4 @@
-// LINT_TAG 7BFA54CE43F229C76B3FBCFF3DC50F8F91152A4669A52EAA2E7129C19018B4CE
+// LINT_TAG E5580841F66C0046CBEAEAF277B8C9E6A9BE86C09B74B2938488FEB4507E0733
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class CustomElementDTO extends BaseDTO{
     private String elementType;
     private String attributes;
     private String mruCapable;
+    private String isRequired;
     private String groupName; 
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -116,6 +117,14 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+
+    public String getIsRequired() {
+        return isRequired;
+    }
+
+    public void setIsRequired(String isRequired) {
+        this.isRequired = isRequired;
     }
     
 }

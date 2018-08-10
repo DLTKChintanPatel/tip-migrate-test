@@ -1,3 +1,4 @@
+// LINT_TAG C5762723C88446CD22C306E4886F1A234B8185DA15F0854500BF5C154510834A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +11,7 @@ package com.tiptech.tipqadatamodel.dto;
  * @author Dhaivat
  */
 public class OperationCodeQueryRequestDTO {
+    private long GOperationPk;
     private String operationCode;
     private String operationDesc;
     private String rStatus;
@@ -35,7 +37,17 @@ public class OperationCodeQueryRequestDTO {
     //extension table
     private String reqSfeWitness;
     private String customDataCaptureEnabled;
+    private String segmentType;
+    private String segmentName;
 
+    public long getGOperationPk() {
+        return GOperationPk;
+    }
+
+    public void setGOperationPk(long GOperationPk) {
+        this.GOperationPk = GOperationPk;
+    }
+    
     public String getOperationCode() {
         return operationCode;
     }
@@ -219,6 +231,22 @@ public class OperationCodeQueryRequestDTO {
 
     public void setCustomDataCaptureEnabled(String customDataCaptureEnabled) {
         this.customDataCaptureEnabled = customDataCaptureEnabled;
+    }
+
+    public String getSegmentType() {
+        return segmentType;
+    }
+
+    public void setSegmentType(String segmentType) {
+        this.segmentType = segmentType;
+    }
+
+    public String getSegmentName() {
+        return segmentName;
+    }
+
+    public void setSegmentName(String segmentName) {
+        this.segmentName = segmentName;
     }
     
 }

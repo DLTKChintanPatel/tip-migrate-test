@@ -1,4 +1,4 @@
-// LINT_TAG A3A9E10ADDCFC4B8F11E01D0E576AC465622656AB3EA1979B8A811F2191B78CD
+// LINT_TAG 9B3F5F81DB7537437105FE66AD89DF02EF487F07826DFC96B165EE7C06D3B1FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ public class EnableCustomDataCaptureRequestDTO {
     private boolean enableDataCapture;
     private String loginId;
     private Map<Long, String> uiElementsPks;
+    private String businessUnit;
 
     public long getModuleFk() {
         return moduleFk;
@@ -67,13 +68,22 @@ public class EnableCustomDataCaptureRequestDTO {
     public void setUiElementsPks(Map<Long, String> uiElementsPks) {
         this.uiElementsPks = uiElementsPks;
     }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
     
     public boolean validate() throws Exception {
         boolean result;
         if (this.getModuleFk() == 0 || this.getModuleRev() == 0 || StringHelper.isNullorEmpty(this.getModuleName())) {
             String message = "Enable Custom Data Capture request expects a value for the following : \nReceived the values :\nmoduleFk : " + getModuleFk()
                     +"\nmoduleRev : "+getModuleRev()
-                    +"\nmoduleName : "+getModuleName();
+                    +"\nmoduleName : "+getModuleName()
+                    +"\nbusinessUnit : "+getBusinessUnit();
             throw new IllegalArgumentException(message);
         } 
         result = true;

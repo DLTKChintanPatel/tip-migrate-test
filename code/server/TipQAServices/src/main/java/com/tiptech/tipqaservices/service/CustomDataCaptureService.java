@@ -1,4 +1,4 @@
-// LINT_TAG DC202EAEC29E5DF214A67E0AC6D634D412A30EAD9828F59A3B35F0D12D3E9FA4
+// LINT_TAG 4A81E893529BA8373E1111D0F08B7F6EC585733D48EDFA47283A26062B1C29A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,13 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
+import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
@@ -38,7 +41,10 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -57,11 +63,17 @@ public class CustomDataCaptureService {
     private CustomElementDAO customElementDao;
     
     @Autowired
+    private OperationDAO operationDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
     private DateUtils dateUtils;
     
     public CustomElementActivationResponseDTO getActivationStatus(CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
-        GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
+        GUiCustomRecords customRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         response.setCustomRecordDetail(customRecord);
         return response;
     }
@@ -70,10 +82,11 @@ public class CustomDataCaptureService {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
 //        long oldCustomRecordPk = 0;
 //        long newCustomRecordPk = 0;
-        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev());
+        Date currentDate = dateUtils.getCurrentDBDate();
+        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         if(customRecord == null){
             //If GUiCustomRecords for most recent version of operation code not found, check for maximum of old revision
-            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
+            GUiCustomRecords lastMaxVersioned = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
             customRecord = new GUiCustomRecords();
             this.initNewCustomRecord(customRecord, request.getModuleName(), request.getModuleFk(), request.getModuleRev());
             if(lastMaxVersioned != null){
@@ -84,7 +97,7 @@ public class CustomDataCaptureService {
         }
         customRecord.setEnableCustomDataCapture(request.isEnableDataCapture()? "T" : "F");
         customRecord.setWhoModified(request.getLoginId());
-        customRecord.setDateModified(dateUtils.getCurrentDBDate());
+        customRecord.setDateModified(currentDate);
         //Do not update existing record. Always create new record with updated revision
         GUiCustomRecords customRecordToSave = new GUiCustomRecords();
 //        oldCustomRecordPk = customRecord.getGUiCustomRecordsPk();
@@ -100,6 +113,19 @@ public class CustomDataCaptureService {
                 operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentPk, request.getUiElementsPks().get(elmentPk));
                 customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
             }
+            //Update Operation code revision
+            if(customRecordToSave.getModuleName().equals("SN")) {
+                OperationCodeQueryRequestDTO operationCodeRequest =  new OperationCodeQueryRequestDTO();
+                operationCodeRequest.setGOperationPk(customRecordToSave.getModuleFk());
+                List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+                GOperation operation = operationDAO.getOperationCodeQueryResult(operationCodeRequest, businessUnits).getOperationCodeList().get(0);
+                operation.setRevision(operation.getRevision() + 1);
+                operation.setDateModified(currentDate);
+                operation.setWhoModified(request.getLoginId());
+                operationDAO.saveOrUpdateOperationCode(operation, false);
+                response.setOperationRecord(operation);
+                response.setOperationUpdated(Boolean.TRUE);
+            }
         }
         //Need to insert new relation records for every G_UI_COSTOM_RECORDS insertion, else associated elements to current operation will be lost
 //        this.copyRecordsToElementsRelations(oldCustomRecordPk, newCustomRecordPk);
@@ -108,12 +134,13 @@ public class CustomDataCaptureService {
     
     public CustomElementGetResponseDTO getElementsByCustomRecord(CustomElementGetRequestDTO request) throws SQLException {
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
-        GUiCustomRecords latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev());
+        GUiCustomRecords latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
         List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
         if(latestCustomRecord != null) {
             recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk());
         }
         List<Long> allElementsPk = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
+        Map<Long, GUiRecordsToElements> allElementsMap = recordsToElementsRel.stream().collect(Collectors.toMap(GUiRecordsToElements::getGUiElementsPk, Function.identity()));
         List<GUiElements> uiElements = new ArrayList<>();
         if(!allElementsPk.isEmpty()) {
             uiElements = customElementDao.getAllElementsByPk(allElementsPk);
@@ -128,6 +155,12 @@ public class CustomDataCaptureService {
                 String clobString = clobObject.getSubString(1, (int) clobObject.length());
                 customElement.setAttributes(clobString);
             }
+            GUiRecordsToElements currentElementRelation = allElementsMap.get(element.getGUiElementsPk());
+            if(currentElementRelation != null) {
+                customElement.setIsRequired(currentElementRelation.getIsRequired()); 
+            } else {
+                customElement.setIsRequired("F");
+            }
             customElementsDto.add(customElement);
         }
         response.setElements(customElementsDto);
@@ -137,7 +170,7 @@ public class CustomDataCaptureService {
     
     public CustomElementCreateResponseDTO copyElementsToNewRecord(List<CustomElementDTO> oldElements, long moduleFk, long moduleRev, String moduleName, String loginId, String enableCustomDataCapture) throws SQLException{
         CustomElementCreateResponseDTO response = new CustomElementCreateResponseDTO();
-        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(moduleFk, moduleRev);
+        GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(moduleFk, moduleRev, moduleName);
         if(customRecord == null){
             //create one
             customRecord = new GUiCustomRecords();

@@ -1,3 +1,4 @@
+// LINT_TAG BA2F8F936438F48EB145BA69AC1E84DE130DA5672C8F0917C38C8BEE3458A2B3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -6,6 +7,8 @@ import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
 import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.domain.GUiElements;
+import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationSkillRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
@@ -13,11 +16,12 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -65,9 +69,14 @@ public class OperationDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GOperation.class);
+        
         cr.add(Restrictions.in("businessUnit", businessUnitList));
                 
-        if(!isNullorEmpty(request.getOperationCode())){
+        if(request.getGOperationPk() != 0){
+            cr.add(Restrictions.eq("GOperationPk", request.getGOperationPk()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getOperationCode())){
             if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
                 cr.add(Restrictions.like("operationCode", request.getOperationCode()));
             }
@@ -76,7 +85,7 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(request.getOperationDesc())){
+        if(!StringHelper.isNullorEmpty(request.getOperationDesc())){
             if(request.getOperationDesc().contains("%") || request.getOperationDesc().contains("_")){
                 cr.add(Restrictions.like("operationDesc", request.getOperationDesc()));
             }
@@ -85,11 +94,11 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(request.getrStatus())){
+        if(!StringHelper.isNullorEmpty(request.getrStatus())){
             cr.add(Restrictions.eq("RStatus", request.getrStatus()));
         }
         
-        if(!isNullorEmpty(request.getRouteCode())){
+        if(!StringHelper.isNullorEmpty(request.getRouteCode())){
             if(request.getRouteCode().contains("%") || request.getRouteCode().contains("_")){
                 cr.add(Restrictions.like("routeCode", request.getRouteCode()));
             }
@@ -98,54 +107,54 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(request.getLaunchExternalType())){
+        if(!StringHelper.isNullorEmpty(request.getLaunchExternalType())){
             cr.add(Restrictions.eq("launchExternalType", request.getLaunchExternalType()));
         }
         
         
-        if(!isNullorEmpty(request.getOpControlFromHost())){
+        if(!StringHelper.isNullorEmpty(request.getOpControlFromHost())){
             cr.add(Restrictions.eq("opControlFromHost", request.getOpControlFromHost()));
         }
 
-        if(!isNullorEmpty(request.getOpControlInspection())){
+        if(!StringHelper.isNullorEmpty(request.getOpControlInspection())){
             cr.add(Restrictions.eq("opControlInspection", request.getOpControlInspection()));
         }
         
-        if(!isNullorEmpty(request.getOpControlManufacturing())){
+        if(!StringHelper.isNullorEmpty(request.getOpControlManufacturing())){
             cr.add(Restrictions.eq("opControlManufacturing", request.getOpControlManufacturing()));
         }
         
-        if(!isNullorEmpty(request.getOpControlOsp())){
+        if(!StringHelper.isNullorEmpty(request.getOpControlOsp())){
             cr.add(Restrictions.eq("opControlOsp", request.getOpControlOsp()));
         }
         
-        if(!isNullorEmpty(request.getReworkStep())){
+        if(!StringHelper.isNullorEmpty(request.getReworkStep())){
             cr.add(Restrictions.eq("reworkStep", request.getReworkStep()));
         }
         
-        if(!isNullorEmpty(request.getUseForFaiProcessing())){
+        if(!StringHelper.isNullorEmpty(request.getUseForFaiProcessing())){
             cr.add(Restrictions.eq("useForFaiProcessing", request.getUseForFaiProcessing()));
         }
         
         Disjunction appliesToOr = Restrictions.disjunction();
         int cnt = 0;
           
-        if(!isNullorEmpty(request.getAppliesToIp())){
+        if(!StringHelper.isNullorEmpty(request.getAppliesToIp())){
             appliesToOr.add(Restrictions.eq("appliesToIp", request.getAppliesToIp()));
             cnt++;
         }
         
-        if(!isNullorEmpty(request.getAppliesToRouting())){
+        if(!StringHelper.isNullorEmpty(request.getAppliesToRouting())){
             appliesToOr.add(Restrictions.eq("appliesToRouting", request.getAppliesToRouting()));
             cnt++;
         }
         
-        if(!isNullorEmpty(request.getAppliesToNc())){
+        if(!StringHelper.isNullorEmpty(request.getAppliesToNc())){
             appliesToOr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
             cnt++;
         }
         
-        if(!isNullorEmpty(request.getAppliesToSpc())){
+        if(!StringHelper.isNullorEmpty(request.getAppliesToSpc())){
             appliesToOr.add(Restrictions.eq("appliesToSpc", request.getAppliesToSpc()));
             cnt++;
         }
@@ -190,7 +199,7 @@ public class OperationDAO extends BaseDAO {
      * @param businessUnitList
      * @return list of extension criteria
      */
-    private List<GOperationExt> getOperationCodeExtensionList(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
+    private List<GOperationExt> getOperationCodeExtensionList(List<String> businessUnitList){
         
         
         List<GOperationExt> extensionList = new ArrayList<GOperationExt>();
@@ -217,7 +226,7 @@ public class OperationDAO extends BaseDAO {
     public OperationCodeQueryResponseDTO getOperationCodeQueryResult(OperationCodeQueryRequestDTO request, List<String> businessUnitList){
         OperationCodeQueryResponseDTO response = new OperationCodeQueryResponseDTO();
         List<GOperation> operations = getOperationCodes(request, businessUnitList);
-        List<GOperationExt> extensions = getOperationCodeExtensionList(request, businessUnitList);
+        List<GOperationExt> extensions = getOperationCodeExtensionList(businessUnitList);
         for(GOperation gOp : operations){
             for(GOperationExt ext : extensions){
                 if(ext.getOperationCode().equals(gOp.getOperationCode())
@@ -228,14 +237,14 @@ public class OperationDAO extends BaseDAO {
                 }
             }
             //set any null extension parameters to default values
-            if(isNullorEmpty(gOp.getReqSfeWitness())){
+            if(StringHelper.isNullorEmpty(gOp.getReqSfeWitness())){
                 gOp.setReqSfeWitness("N");
             }
         }
         List<Long> operationPkList = operations.stream().map(GOperation::getGOperationPk).collect(Collectors.toList());
         List<GUiCustomRecords> customRecords = new ArrayList<>();
         if(!operationPkList.isEmpty()){
-            customRecords = customElementDao.getCustomRecordsByList(operationPkList);
+            customRecords = customElementDao.getCustomRecordsByList(operationPkList, "SN");
         }
 //        List<GOperation> respOperations = new ArrayList<>();
         for(GOperation gOperation : operations){
@@ -249,7 +258,7 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(request.getCustomDataCaptureEnabled())){//remove any that do not have the right custom data capture status
+        if(!StringHelper.isNullorEmpty(request.getCustomDataCaptureEnabled())){//remove any that do not have the right custom data capture status
             for(Iterator<GOperation> iterator = operations.iterator(); iterator.hasNext(); ){            
                 GOperation currentGOp = iterator.next();
                 if(!currentGOp.getCustomDataCaptureEnabled().equals(request.getCustomDataCaptureEnabled())){
@@ -258,10 +267,40 @@ public class OperationDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(request.getReqSfeWitness())){//remove any that do not have the right extension parameters
+        if(!StringHelper.isNullorEmpty(request.getReqSfeWitness())){//remove any that do not have the right extension parameters
             for(Iterator<GOperation> iterator = operations.iterator(); iterator.hasNext(); ){            
                 GOperation currentGOp = iterator.next();
                 if(!currentGOp.getReqSfeWitness().equals(request.getReqSfeWitness())){
+                    iterator.remove();
+                }
+            }
+        }
+        
+        if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
+            //Find pk of all elements which are matched with query criteria
+            List<GUiElements> customElements = customElementDao.findCustomElements(request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit());
+            List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
+            List<Long> operationElements = new ArrayList<>();
+            Set<Long> operationToKeep = new  HashSet<>();
+            for(GUiCustomRecords customRecord : customRecords){
+                //Find list of elements for each operation
+                List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(customRecord.getGUiCustomRecordsPk());
+                operationElements = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
+                //Remove those which didn't match with query criteria from operationElements
+                operationElements.retainAll(elementsList);
+                if(!operationElements.isEmpty()) {
+                    for(GOperation currentGOp : operations){            
+                        if(currentGOp.getGOperationPk() == customRecord.getModuleFk()){
+                            //Create list of operation which has valid custom data segment as per query criteria
+                            operationToKeep.add(currentGOp.getGOperationPk());
+                        }
+                    }
+                }
+            }
+            //remove any that do not have the right Data Segment 
+            for(Iterator<GOperation> iterator = operations.iterator(); iterator.hasNext(); ){            
+                GOperation currentGOp = iterator.next();
+                if(!operationToKeep.contains(currentGOp.getGOperationPk())){
                     iterator.remove();
                 }
             }
@@ -311,6 +350,46 @@ public class OperationDAO extends BaseDAO {
         
         return response;    
     }
+    
+//    public List<OperationCustomRecordDTO> getMaxedCustomRecordForOperations(List<Long> operationCodesPk, List<String> businessUnitList){
+//        List<OperationCustomRecordDTO>  response = new ArrayList<>();
+//        StringBuilder sb = new StringBuilder(1024);
+//        sb.append("SELECT \n" +
+//                    "  OP.OPERATION_CODE,\n" +
+//                    "  OP.G_OPERATION_PK,\n" +
+//                    "  CR.G_UI_CUSTOM_RECORDS_PK,\n" +
+//                    "  CR.REVISION\n" +
+//                    "FROM G_OPERATION OP\n" +
+//                    "INNER JOIN G_UI_CUSTOM_RECORDS CR\n" +
+//                    "    ON CR.MODULE_FK   = OP.G_OPERATION_PK\n" +
+//                    "    AND CR.MODULE_REV = OP.REVISION\n" +
+//                    "INNER JOIN\n" +
+//                    "  (SELECT MODULE_FK,\n" +
+//                    "    MAX(REVISION) REVISION\n" +
+//                    "      FROM G_UI_CUSTOM_RECORDS\n" +
+//                    "        WHERE MODULE_FK IN (:operationCodesPk)\n" +
+//                    "        GROUP BY MODULE_FK\n" +
+//                    "      ) MAXED_RECORD\n" +
+//                    "ON CR.MODULE_FK        = MAXED_RECORD.MODULE_FK\n" +
+//                    "AND CR.REVISION        = MAXED_RECORD.REVISION\n" +
+//                    "WHERE OP.BUSINESS_UNIT IN (:businessUnitList)");
+//                
+//        Session session = sessionFactory.getCurrentSession();
+//        SQLQuery query = session.createSQLQuery(sb.toString());
+//        query.setParameter("operationCodesPk", operationCodesPk);
+//        query.setParameterList("businessUnitList", businessUnitList);
+//        List<Object[]> results = query.list();        
+//        for(Object[] result : results){            
+//            OperationCustomRecordDTO temp = new OperationCustomRecordDTO();
+//            temp.setOperationCode((String)result[0]);
+//            temp.setGOperationPk(((BigDecimal)result[1]).longValue());
+//            temp.setGUiCustomRecordsPk(((BigDecimal)result[2]).longValue());
+//            temp.setRevision(((BigDecimal)result[3]).longValue());
+//            response.add(temp);
+//        }        
+//        return response;    
+//    }
+    
     public OperationDefectRelationListResponseDTO getOperationDefectRelationList(String operationCode,List<String>businessUnitList)
     {
         OperationDefectRelationListResponseDTO  response = new OperationDefectRelationListResponseDTO();

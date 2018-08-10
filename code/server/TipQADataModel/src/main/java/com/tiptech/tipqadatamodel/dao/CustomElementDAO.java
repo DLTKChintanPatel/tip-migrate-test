@@ -1,4 +1,4 @@
-// LINT_TAG BDC2976D03A6827216F6E613CE857C47E8FE7A42550A457BF7754B829A4D9EC5
+// LINT_TAG C6D90D8D120AB40E092F307F9BDAF816F4591E5C224051EC1A6389553EECE1F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,14 +30,14 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class CustomElementDAO extends BaseDAO {
     
-    public List<GUiCustomRecords> getAllCustomRecord(long moduleFk, long moduleRev) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-        cr.add(Restrictions.eq("moduleFk", moduleFk));
-        cr.add(Restrictions.le("moduleRev", moduleRev));
-        List<GUiCustomRecords> result = cr.list();
-        return result;
-    }
+//    public List<GUiCustomRecords> getAllCustomRecord(long moduleFk, long moduleRev) {
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GUiCustomRecords.class);
+//        cr.add(Restrictions.eq("moduleFk", moduleFk));
+//        cr.add(Restrictions.le("moduleRev", moduleRev));
+//        List<GUiCustomRecords> result = cr.list();
+//        return result;
+//    }
     
     public GUiElementsData getAlreadySavedData(long elementId, long moduleSn) {
         Session session = sessionFactory.getCurrentSession();
@@ -76,49 +76,58 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public GUiCustomRecords getMaxVersionedCustomRecord(long moduleFk, long moduleRev) {
+    public GUiCustomRecords getMaxVersionedCustomRecord(long moduleFk, long moduleRev, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
         maxRevisionQuery.add(Restrictions.le("moduleRev", moduleRev));
+        maxRevisionQuery.add(Restrictions.eq("moduleName", moduleName));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(GUiCustomRecords.class);
         cr.add(Restrictions.eq("moduleFk", moduleFk));
         cr.add(Restrictions.le("moduleRev", moduleRev));
+        cr.add(Restrictions.eq("moduleName", moduleName));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
         return result;
     }
     
-    public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev) {
+    public GUiCustomRecords getLatestCustomRecord(long moduleFk, long moduleRev, String moduleName) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiCustomRecords.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("moduleFk", moduleFk));
         maxRevisionQuery.add(Restrictions.eq("moduleRev", moduleRev));
+        maxRevisionQuery.add(Restrictions.eq("moduleName", moduleName));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(GUiCustomRecords.class);
         cr.add(Restrictions.eq("moduleFk", moduleFk));
         cr.add(Restrictions.eq("moduleRev", moduleRev));
+        cr.add(Restrictions.eq("moduleName", moduleName));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
         return result;
     }
     
-    public List<GUiCustomRecords> getCustomRecordsByList(List<Long> moduleFk) {
+    public List<GUiCustomRecords> getCustomRecordsByList(List<Long> moduleFk, String moduleName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                     "FROM G_UI_CUSTOM_RECORDS A  \n" +
                     "  LEFT JOIN G_UI_CUSTOM_RECORDS B  \n" +
-                    "      ON A.MODULE_FK = B.MODULE_FK AND A.REVISION < B.REVISION\n" +
-                    "WHERE B.REVISION is NULL AND A.MODULE_FK IN (:moduleFk)");
+                    "      ON A.MODULE_FK = B.MODULE_FK "+
+                    "      AND A.MODULE_NAME = B.MODULE_NAME\n" +
+                    "      AND A.REVISION < B.REVISION\n" +
+                    "WHERE B.REVISION is NULL AND \n"+
+                    "       A.MODULE_FK IN (:moduleFk) \n"+
+                    "       AND A.MODULE_NAME = :moduleName ");
             
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(GUiCustomRecords.class);
+        query.setParameter("moduleName", moduleName);
         query.setParameterList("moduleFk", moduleFk);
         List<GUiCustomRecords> customRecords = query.list();
         return customRecords;

@@ -2073,8 +2073,7 @@ ZIP = Postal Code
 
 #Merged master into tipweb - 5/10/18
 #All new language property goes below this line. If you change the value in any of the above line then move that line below this
-DUPLICATE_DATA_SEGMENT_ALREADY_EXIST = A duplicate Data Segment already exists in the database. Please re-enter.
-DUPLICATE_DATA_SEGMENT_IN_OPERATION = A duplicate Data Segment is already added to this operation. Please choose different segment.
+DUPLICATE_DATA_SEGMENT_IN_OPERATION = One or more Data Segments are already added to this operation.
 DATA_SEGMENT = Data Segment
 SEGMENT_TYPE = Segment Type
 SEGMENT_NAME = Segment Name
@@ -2086,7 +2085,7 @@ CHECK_BOX = Checkbox
 DATE_AND_TIME = Date & Time
 STAMP = Stamp
 ELAPSED_TIME = Elapsed Time
-DUPLICATE_DATA_SEGMENT_ALREADY_EXIST = A duplicat Data Segment already exists in the database. Please re-enter.
+DUPLICATE_DATA_SEGMENT_ALREADY_EXIST = A duplicate Data Segment already exists in the database. Please re-enter.
 INVALID_UPPER_LEVEL_CONFIG = Upper level configuration not found for given ULSN and Business Unit.
 LL_CONFIGURATION_NOT_FOUND = No Configuration record is associated with the Lower Level. Drill Down is canceled.
 UL_CONFIGURATION_NOT_FOUND = No Configuration record is associated with the Lower Level. Drill Up is canceled.

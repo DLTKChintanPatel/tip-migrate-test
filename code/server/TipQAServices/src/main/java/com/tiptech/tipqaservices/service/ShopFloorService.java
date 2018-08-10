@@ -1,4 +1,4 @@
-// LINT_TAG 5E2E4E847C5DFB211F2A9CA35297A016797F9931371CDAE8F8FAEBA8C494D575
+// LINT_TAG 147ECC4C70298BF23B5F77A6B6E3C296048319F0CE43494DAF52B415291DE261
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1408,6 +1408,9 @@ public class ShopFloorService {
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
             GWorkOrderOperationSteps gWorkOrderOperationStepsNew = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(gWorkOrderOperationStepsOld, gWorkOrderOperationStepsNew);
+            if(request.getOperationRecord().getOperationCode().equals(gWorkOrderOperationStepsNew.getOperationCode())) {
+                gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+            }
             gWorkOrderOperationStepsNew.setStepSn(0);
             gWorkOrderOperationStepsNew.setRouteRev(gWorkOrderOperationStepsOld.getRouteRev() +1);
             workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
