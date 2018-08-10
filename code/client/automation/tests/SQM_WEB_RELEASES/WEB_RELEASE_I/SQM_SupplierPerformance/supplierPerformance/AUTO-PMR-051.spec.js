@@ -16,7 +16,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
 
     beforeAll(function () {
         var chance = new Chance();
-        var srQuery = 'select s.sr_category as "CATEGORY", r.supplier as "SUPPLIER", r.date_rec as "DATE_REC" from sr_setup s inner join g_vendor g on g.sr_category = s.sr_category inner join ri_record r on r.supplier = g.v_number where r.date_rec is not null and g.parent_v_number is null and s.calc_active_or_cal = \'A\' and s.business_unit = \'' + businessUnit + '\' and g.business_unit = \'' + businessUnit + '\' and r.business_unit = \'' + businessUnit + '\'';
+        var srQuery = 'select s.sr_category as "CATEGORY", r.supplier as "SUPPLIER", to_char(r.date_rec, \'MM\') as "MONTH", to_char(r.date_rec, \'YYYY\') as "YEAR" from sr_setup s inner join g_vendor g on g.sr_category = s.sr_category inner join ri_record r on r.supplier = g.v_number where r.date_rec is not null and g.parent_v_number is null and s.calc_active_or_cal = \'A\' and s.business_unit = \'' + businessUnit + '\' and g.business_unit = \'' + businessUnit + '\' and r.business_unit = \'' + businessUnit + '\'';
         sql.query(srQuery).then(function (srResult) {
             since('No usable data returned from SQL query to find a Supplier Category.').expect(srResult.length > 0).toBe(true);
             console.log('Size of returned results: ' + srResult.length);
@@ -29,8 +29,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
                 supplierCategory: srResult[srNum]['CATEGORY'],
                 processBy: 'bySupplierRadio',
                 supplierId: srResult[srNum]['SUPPLIER'],
-                month: ((srResult[srNum]['DATE_REC'].getMonth()) + 1),
-                year: (srResult[srNum]['DATE_REC'].getFullYear())
+                month: srResult[srNum]['MONTH'],
+                year: srResult[srNum]['YEAR']
             };
 
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));

@@ -19,7 +19,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
 
     beforeAll(function () {
         var chance = new Chance();
-        var recordQuery = 'SELECT r.SUPPLIER AS SUPPLIER,r.PART_NUMBER AS PART_NUMBER,r.DATE_REC AS DATE_REC FROM RI_RECORD r INNER JOIN G_VENDOR g ON r.SUPPLIER = g.V_NUMBER AND r.DATE_REC IS NOT NULL AND r.DATE_COMPLETED IS NULL AND g.PARENT_V_NUMBER IS NULL AND g.BUSINESS_UNIT = \'' + businessUnit + '\' AND r.BUSINESS_UNIT = \'' + businessUnit + '\'';
+        var recordQuery = 'SELECT r.SUPPLIER AS SUPPLIER,r.PART_NUMBER AS PART_NUMBER, to_char(r.DATE_REC, \'MM\') AS "MONTH", to_char(r.date_rec, \'YYYY\') as "YEAR" FROM RI_RECORD r INNER JOIN G_VENDOR g ON r.SUPPLIER = g.V_NUMBER AND r.DATE_REC IS NOT NULL AND r.DATE_COMPLETED IS NULL AND g.PARENT_V_NUMBER IS NULL AND g.BUSINESS_UNIT = \'' + businessUnit + '\' AND r.BUSINESS_UNIT = \'' + businessUnit + '\'';
         sql.query(recordQuery).then(function (result) {
             console.log('Size of returned results: ' + result.length);
             var num = chance.integer({
@@ -30,8 +30,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             test.input = {
                 processBy: 'bySupplierRadio',
                 supplierId: result[num]['SUPPLIER'],
-                month: ((result[num]['DATE_REC'].getMonth()) + 1),
-                year: (result[num]['DATE_REC'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             var vendorQuery = 'select g.sr_category as CATEGORY from g_vendor g where g.v_number = \'' + test.input.supplierId + '\' and g.BUSINESS_UNIT = \'' + businessUnit + '\'';
             sql.query(vendorQuery).then(function (vendorResult) {

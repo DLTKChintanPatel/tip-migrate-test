@@ -18,7 +18,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         loginPage.fullLogin();
 
         var chance = new Chance();
-        var recordQuery = 'SELECT RI_RECORD.SUPPLIER AS SUPPLIER,RI_RECORD.PART_NUMBER AS PART_NUMBER,RI_RECORD.DATE_REC AS DATE_REC FROM RI_RECORD INNER JOIN G_VENDOR ON RI_RECORD.SUPPLIER = G_VENDOR.V_NUMBER AND RI_RECORD.DATE_REC IS NOT NULL AND RI_RECORD.PART_NUMBER IS NOT NULL AND G_VENDOR.PARENT_V_NUMBER IS NULL AND G_VENDOR.BUSINESS_UNIT = \'' + businessUnit + '\' AND RI_RECORD.BUSINESS_UNIT = \'' + businessUnit + '\'';
+        var recordQuery = 'SELECT R.SUPPLIER AS SUPPLIER,R.PART_NUMBER AS PART_NUMBER,to_char(r.date_rec, \'MM\') as "MONTH", to_char(r.date_rec, \'YYYY\') as "YEAR" FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND R.DATE_REC IS NOT NULL AND R.PART_NUMBER IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND G.BUSINESS_UNIT = \'' + businessUnit + '\' AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
         // var failQuery = 'select * from ri_record where date_rec > sysdate';
         sql.query(recordQuery).then(function (result) {
             since('No usable data returned from SQL query.').expect(result.length > 0).toBe(true);
@@ -33,8 +33,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
                 supplierId: result[num]['SUPPLIER'],
                 // supplierId: supplierId,
                 partNumber: result[num]['PART_NUMBER'],
-                month: ((result[num]['DATE_REC'].getMonth()) + 1),
-                year: (result[num]['DATE_REC'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));
             // console.log('Input used: ' + JSON.stringify(result[num]));

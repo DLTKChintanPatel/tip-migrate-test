@@ -20,7 +20,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         loginPage.fullLogin();
 
         var chance = new Chance();
-        var sQuery = 'SELECT R.SUPPLIER AS SUPPLIER, R.DATE_REC AS DATE_REC FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND G.BUSINESS_UNIT = R.BUSINESS_UNIT INNER JOIN SR_SETUP S ON S.SR_CATEGORY = G.SR_CATEGORY AND S.BUSINESS_UNIT = R.BUSINESS_UNIT INNER JOIN PO_DELIVERY P ON R.PO_NUMBER = P.PO_NUMBER AND R.BUSINESS_UNIT = P.BUSINESS_UNIT WHERE R.DATE_REC IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND S.PO_WINDOW_OR_SCALE = \'Scale\' AND P.DAYS_LATE > 0 AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
+        var sQuery = 'SELECT R.SUPPLIER AS SUPPLIER, TO_CHAR(R.DATE_REC, \'MM\') AS "MONTH", TO_CHAR(R.DATE_REC, \'YYYY\') AS "YEAR" FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND G.BUSINESS_UNIT = R.BUSINESS_UNIT INNER JOIN SR_SETUP S ON S.SR_CATEGORY = G.SR_CATEGORY AND S.BUSINESS_UNIT = R.BUSINESS_UNIT INNER JOIN PO_DELIVERY P ON R.PO_NUMBER = P.PO_NUMBER AND R.BUSINESS_UNIT = P.BUSINESS_UNIT WHERE R.DATE_REC IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND S.PO_WINDOW_OR_SCALE = \'Scale\' AND P.DAYS_LATE > 0 AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
 
         sql.query(sQuery).then(function (result) {
             since('No usable data returned from SQL query.').expect(result.length > 0).toBe(true);
@@ -33,8 +33,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             test.input = {
                 processBy: 'bySupplierRadio',
                 supplierId: result[num]['SUPPLIER'],
-                month: ((result[num]['DATE_REC'].getMonth()) + 1),
-                year: (result[num]['DATE_REC'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             console.log('Randomly Chosen Input For Rate Method Scale: ' + JSON.stringify(test.input));
             // console.log('Input used: ' + JSON.stringify(result[num]));

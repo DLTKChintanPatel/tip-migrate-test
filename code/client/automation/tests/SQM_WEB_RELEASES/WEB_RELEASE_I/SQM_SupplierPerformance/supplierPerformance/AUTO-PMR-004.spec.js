@@ -18,7 +18,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         loginPage.fullLogin();
 
         var chance = new Chance();
-        var recordQuery = 'SELECT R.SUPPLIER AS SUPPLIER,R.COMM_REF_NUM AS COMMODITY_CODE,R.DATE_REC AS DATE_REC FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND R.DATE_REC IS NOT NULL AND R.COMM_REF_NUM IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND G.BUSINESS_UNIT = \'' + businessUnit + '\' AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
+        var recordQuery = 'SELECT R.SUPPLIER AS SUPPLIER,R.COMM_REF_NUM AS COMMODITY_CODE,TO_CHAR(R.DATE_REC, \'MM\') AS "MONTH", TO_CHAR(R.DATE_REC, \'YYYY\') AS "YEAR" FROM RI_RECORD R INNER JOIN G_VENDOR G ON R.SUPPLIER = G.V_NUMBER AND R.DATE_REC IS NOT NULL AND R.COMM_REF_NUM IS NOT NULL AND G.PARENT_V_NUMBER IS NULL AND G.BUSINESS_UNIT = \'' + businessUnit + '\' AND R.BUSINESS_UNIT = \'' + businessUnit + '\'';
         sql.query(recordQuery).then(function (result) {
             since('No usable data returned from SQL query.').expect(result.length > 0).toBe(true);
             console.log('Size of returned results: ' + result.length);
@@ -32,8 +32,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
                 supplierId: result[num]['SUPPLIER'],
                 // supplierId: supplierId,
                 commodityCode: result[num]['COMMODITY_CODE'],
-                month: ((result[num]['DATE_REC'].getMonth()) + 1),
-                year: (result[num]['DATE_REC'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));
             // console.log('Input used: ' + JSON.stringify(result[num]));

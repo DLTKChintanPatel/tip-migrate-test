@@ -17,7 +17,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
 
     beforeAll(function () {
         var chance = new Chance();
-        var recordQuery = 'SELECT r.supplier AS SUPPLIER,r.date_rec AS DATE_REC FROM ri_record r INNER JOIN g_vendor g ON r.supplier = g.v_number AND r.date_rec < add_months(TRUNC(SYSDATE) +1, -24) AND g.parent_v_number IS NULL AND g.business_unit = \'' + businessUnit + '\' AND r.business_unit = \'' + businessUnit + '\'';
+        var recordQuery = 'SELECT r.supplier AS SUPPLIER,to_char(r.date_rec, \'MM\') as "MONTH", to_char(r.date_rec, \'YYYY\') as "YEAR" FROM ri_record r INNER JOIN g_vendor g ON r.supplier = g.v_number AND r.date_rec < add_months(TRUNC(SYSDATE) +1, -24) AND g.parent_v_number IS NULL AND g.business_unit = \'' + businessUnit + '\' AND r.business_unit = \'' + businessUnit + '\'';
         sql.query(recordQuery).then(function (result) {
             console.log('Size of returned results: ' + result.length);
             var num = chance.integer({
@@ -29,8 +29,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
                 processBy: 'bySupplierRadio',
                 supplierId: result[num]['SUPPLIER'],
                 // supplierId: supplierId,
-                month: ((result[num]['DATE_REC'].getMonth()) + 1),
-                year: (result[num]['DATE_REC'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));
             // console.log('Input used: ' + JSON.stringify(result[num]));

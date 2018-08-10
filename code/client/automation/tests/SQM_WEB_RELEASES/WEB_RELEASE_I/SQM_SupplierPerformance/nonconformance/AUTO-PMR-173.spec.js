@@ -18,7 +18,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         loginPage.fullLogin();
 
         var chance = new Chance();
-        var recordQuery = 'select nonconform.nc_supplier as SUPPLIER, nonconform.nc_date_cls as NC_DATE_CLS from nonconform inner join g_vendor on nonconform.nc_supplier = g_vendor.v_number and nonconform.nc_supplier is not null and nonconform.nc_date_cls is not null and g_vendor.parent_v_number is null and nonconform.business_unit = \'' + businessUnit + '\' and g_vendor.business_unit = \'' + businessUnit + '\'';
+        var recordQuery = 'select nc.nc_supplier as SUPPLIER, to_char(nc.nc_date_cls, \'MM\') as "MONTH", to_char(nc.nc_date_cls, \'YYYY\') as "YEAR" from nonconform nc inner join g_vendor g on nc.nc_supplier = g.v_number and g.business_unit = nc.business_unit where nc.nc_supplier is not null and nc.nc_date_cls is not null and g.parent_v_number is null and nc.business_unit = \'' + businessUnit + '\'';
         sql.query(recordQuery).then(function (result) {
             // console.log('Size of returned results: ' + result.length);
             var num = chance.integer({
@@ -29,8 +29,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             test.input = {
                 processBy: 'bySupplierRadio',
                 supplierId: result[num]['SUPPLIER'],
-                month: ((result[num]['NC_DATE_CLS'].getMonth()) + 1),
-                year: (result[num]['NC_DATE_CLS'].getFullYear())
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR']
             };
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));
             // console.log('Input used: ' + JSON.stringify(result[num]));

@@ -20,7 +20,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
 
-        var recordQuery = 'select r.supplier as "SUPPLIER", r.date_rec as "DATE_REC", rs.letter_group as "DISTRIBUTION GROUP" from ri_record r inner join g_vendor g on g.v_number = r.supplier and g.business_unit = r.business_unit inner join g_vendor_report_setup rs on r.supplier = rs.supplier and r.business_unit = rs.business_unit where r.date_rec is not null and g.parent_v_number is null and rs.letter_group is not null and r.business_unit = \'' + businessUnit + '\'';
+        var recordQuery = 'select r.supplier as "SUPPLIER", to_char(r.date_rec, \'MM\') as "MONTH", to_char(r.date_rec, \'YYYY\') as "YEAR", rs.letter_group as "DISTRIBUTION GROUP" from ri_record r inner join g_vendor g on g.v_number = r.supplier and g.business_unit = r.business_unit inner join g_vendor_report_setup rs on r.supplier = rs.supplier and r.business_unit = rs.business_unit where r.date_rec is not null and g.parent_v_number is null and rs.letter_group is not null and r.business_unit = \'' + businessUnit + '\'';
         sql.query(recordQuery).then(function (result) {
             since('No usable data returned from SQL query.').expect(result.length > 0).toBe(true);
             console.log('Size of returned results: ' + result.length);
@@ -34,8 +34,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
                 processBy: 'bySupplierRadio',
                 supplierId: result[num]['SUPPLIER'],
                 // supplierId: supplierId,
-                month: ((result[num]['DATE_REC'].getMonth()) + 1),
-                year: (result[num]['DATE_REC'].getFullYear()),
+                month: result[num]['MONTH'],
+                year: result[num]['YEAR'],
                 distributionGroup: result[num]['DISTRIBUTION GROUP']
             };
             console.log('Randomly Chosen Input: ' + JSON.stringify(test.input));

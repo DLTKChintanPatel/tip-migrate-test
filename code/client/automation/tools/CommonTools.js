@@ -91,5 +91,13 @@ var CommonTools = function() {
     self.selectFromDropdown = function(elem, item) {
         elem.element(by.xpath('option[contains(text(),"' + item + '")]')).click();
     };
+
+    self.cleanseQueryData = function(arrayOfObjs) {
+        return arrayOfObjs.forEach(function(obj) {
+            Object.keys(obj).forEach(function(key) {
+                obj[key] = obj[key] == null ? '' : obj[key].toString();
+            });
+        });
+    };
 }
 module.exports = new CommonTools();

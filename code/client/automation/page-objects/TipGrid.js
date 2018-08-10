@@ -78,16 +78,17 @@ TipGrid.prototype.selectRow = function (desiredRow) {
         xpathStr = xpathStr;
         return new Promise(function (resolve) {
                 self.getColumnIndex(keys[count]).then(function (colIndex) {
-                    xpathStr = xpathStr + './/td[@aria-colindex=\'' + colIndex + '\' and contains(text(), \'' + desiredRow[keys[count]] + '\')]';
+                    xpathStr = xpathStr + './/td[@aria-colindex=\'' + colIndex + '\' and text()=\'' + desiredRow[keys[count]] + '\']';
                     count++;
                 }).then(function () {
                     xpathStr += count === keys.length ? end : separator;
                     continueMapping = count === keys.length ? false : true;
                     if(continueMapping === false) { 
                         console.log('xpathStr: ', xpathStr);
-                        self.scrollToGridElem(self.tg.element(by.xpath(xpathStr))).then(function() {
+                        //TODO: Fix scrollToGridElem(). It is currently causing element reference errors.
+                        // self.scrollToGridElem(self.tg.element(by.xpath(xpathStr))).then(function() {
                             resolve(continueMapping);
-                        });
+                        // });
                     } else {
                         resolve(continueMapping);
                     }
@@ -288,7 +289,12 @@ TipGrid.prototype.mapGrid = function (desiredFirstRow, desiredLastRow) {
                                 var row = {};
                                 Object.keys(headers).forEach(function (header) {
                                     //using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are really big)
-                                    row[header] = tr.$('td[aria-colindex="' + headers[header] + '"]').getAttribute('innerText');
+                                    // row[header] = tr.$('td[aria-colindex="' + headers[header] + '"]').getAttribute('innerText');
+                                    tr.$('td[aria-colindex="' + headers[header] + '"]').getAttribute('innerText').then(function(text) {
+                                        //Added trim() function to fix comparing empty cells to expected data. Previously they contained 
+                                        //a space and some other hidden character, making ' ' not equal to ' ' in tests.
+                                        row[header] = text.trim();
+                                    });
                                 });
                                 return row;
                             }).then(function (newRows) {
@@ -463,7 +469,9 @@ TipGrid.prototype.mapColumns = function (desiredColumns) {
                                 desiredColumns.forEach(function (header) {
                                     //headerIndex must be increased by 1 here because xpath node indexes start at 1, not 0
                                     //using getAttribute('innerText') instead of getText() because the latter can't grab text for elements that are off screen (some tables are really big)
-                                    row[header] = tr.$('td[aria-colindex="' + headers[header] + '"]').getAttribute('innerText');
+                                    tr.$('td[aria-colindex="' + headers[header] + '"]').getAttribute('innerText').then(function(text) {
+                                        row[header] = text.trim();
+                                    });
                                 });
                                 return row;
                             }).then(function (newRows) {
