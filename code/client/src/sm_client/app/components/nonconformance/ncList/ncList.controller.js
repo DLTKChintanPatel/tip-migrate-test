@@ -49,6 +49,7 @@ class NcListController extends NonconformanceController {
 
         if ( this.domain.isShopFloorNc && this.domain.externalDomain ) {
             this.loadSfeQuery ( this.domain.externalDomain.selectedWorkOrderData );
+            // this.loadNcListGrid( this.domain.query );
         }
 
         this.firstLoad = true;

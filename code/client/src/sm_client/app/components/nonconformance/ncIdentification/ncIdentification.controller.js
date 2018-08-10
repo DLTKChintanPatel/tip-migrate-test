@@ -144,6 +144,9 @@ class NcIdentificationController extends NonconformanceController {
         this.serialMasterList = [];
 
         if ( this.ncsn ) {
+            setTimeout(function(){
+                $("#sfeNonconformance").addClass("active")
+            }, 20);
             let request = {
                 "loginId":        this.userData.loginId,
                 "businessUnit":   this.userData.businessUnit,

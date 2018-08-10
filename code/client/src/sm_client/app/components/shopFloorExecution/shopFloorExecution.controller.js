@@ -2165,6 +2165,122 @@ class ShopFloorExecutionController extends ComponentController {
                 "caption":   lang.OPERATION_CODE,
                 "visible":   false
             },
+            {
+                alignment: 'center',
+                dataField: 'altOperation',
+                caption: lang.OPERATION_METHOD,
+                "visible":   false
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyMfg',
+                caption: lang.MFG_COMPLETION_QTY,
+                "visible":   false
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyAccepted',
+                caption: lang.ACCEPTED_QTY,
+                "visible":   false
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyScrap',
+                caption: lang.SCRAPPED_QTY,
+                "visible":   false
+            },
+            {
+                alignment: 'center',
+                dataField: 'qtyNcr',
+                caption: lang.NCR_QTY,
+                "visible":   false
+            },
+            {
+                alignment: 'center',
+                dataField: 'workOrderQty',
+                caption: lang.TOTAL_QTY,
+                "visible":   false
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlInspection',
+                caption: lang.INSPECTION,
+                dataType: 'boolean',
+                "visible":   false,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlManufacturing',
+                caption: lang.MANUFACTURING,
+                dataType: 'boolean',
+                "visible":   false,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'opControlOsp',
+                caption: lang.OSP,
+                dataType: 'boolean',
+                "visible":   false,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+                    return cellvalue;
+                },
+            },
+            {
+                alignment: 'center',
+                dataField: 'reworkStep',
+                caption: lang.REWORK_STEP,
+                dataType: 'boolean',
+                "visible":   false,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {
+                alignment: 'center',
+                dataField: 'reworkType',
+                "visible":   false,
+                caption: lang.REWORK_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'deptCode',
+                "visible":   false,
+                caption: lang.DEPARTMENT_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'workCenter',
+                "visible":   false,
+                caption: lang.WORK_CENTER
+            },
+            {
+                alignment: 'center',
+                dataField: 'operationHours',
+                "visible":   false,
+                caption: lang.OPERATION_HOURS
+            },
+            {
+                alignment: 'center',
+                dataField: 'altOperation',
+                "visible":   false,
+                caption: lang.ALTERNATE_OPERATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'priorityOverrideType',
+                "visible":   false,
+                caption: lang.PRIORITY_OVERRIDE_TYPE
+            }
 
         ];
         return columns;

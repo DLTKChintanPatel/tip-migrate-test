@@ -182,6 +182,10 @@ class AppController extends ComponentController {
                 if(!showSfe){
                     $( "#sfeMenu").remove();
                 }
+                let hideNC = (this.userData.moduleId != this.enums.MODULE_NAME.SFE) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier))
+                if(hideNC){
+                    $( "#ncMenu").remove();
+                }
                 $scope.$apply();
             } else {
                 //If userData does not returned from the server try again
@@ -1960,12 +1964,22 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('SFEfrmSnSpecInstruct828'),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
                                         "url": "app.codemaintenance.specificinstruction.specificinstructionquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SFEfrmGOperation828'),
+                                        "name": lang.OPERATION_CODE,
+                                        "url": "app.operationcode.operationcodequery"
                                     }
                                 ]
                             },
                             {
                                 "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('SFEfrmGRouting827'),
+                                        "name": lang.ROUTING,
+                                        "url": "app.masterdata.mdrouting.mdroutingquery"
+                                    },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
@@ -2005,31 +2019,23 @@ class AppController extends ComponentController {
                             }
                         ]
                     },
-                    {
-                        "menuName": lang.SET_UP,
-                        "ul": [
-                            {
-                                "li": [
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmGOperation828'),
-                                        "name": lang.OPERATION_CODE,
-                                        "url": "app.operationcode.operationcodequery"
-                                    },
-                                    {
-                                        "isVisible": this.userCanViewPage('SFEfrmGRouting827'),
-                                        "name": lang.ROUTING,
-                                        "url": "app.masterdata.mdrouting.mdroutingquery"
-                                    },
-                                    //{
-                                        //"isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
-                                        //"name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        //"url": "#"//TODO: need to update
-                                    //}
+                    // {
+                    //     "menuName": lang.SET_UP,
+                    //     "ul": [
+                    //         {
+                    //             "li": [
+                                    
+                                    
+                    //                 //{
+                    //                     //"isVisible": this.userCanViewPage('SFEfrmGWorkOrders822'),
+                    //                     //"name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                    //                     //"url": "#"//TODO: need to update
+                    //                 //}
 
-                                ]
-                            }
-                        ]
-                    }
+                    //             ]
+                    //         }
+                    //     ]
+                    // }
                 ]
             }
         };

@@ -109,7 +109,7 @@ class SpecificCriteriaUsageController extends SpecificCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.specificcriteriadomain.modifiedCritRecord )) {
+                if ( this.checkGoingToStateToSaveModifiedData()  && (this.specificcriteriadomain.modifiedCritRecord )) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
