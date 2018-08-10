@@ -56,6 +56,16 @@ TipGrid.prototype.isEmpty = function () {
 /* The methods below are all added to the TipGrid.prototype so that they will not be re-created and held in memory again for each new TipGrid object that's created. */
 
 TipGrid.prototype.selectRow = function (desiredRow) {
+    var self = this;
+    self.findXpath(desiredRow).then(function(xpathStr) {        
+        var elemToClick = self.tg.element(by.xpath(xpathStr));
+        self.scrollToGridElem(elemToClick).then(function() {
+            elemToClick.click();
+        });
+    });
+}
+
+TipGrid.prototype.findXpath = function (desiredRow) {
     /*
         desiredRow must be in the same format as the rows in a grid like:
         desiredRow = {
@@ -64,6 +74,7 @@ TipGrid.prototype.selectRow = function (desiredRow) {
             "PO Number": "100"
         }
 
+        *NOTE: The column names you supply must match what's on screen or this simply will not work.
         Then this function will build an xpath searching for a TR element containing TD elements that match all of the desiredRows elements.
     */
     var self = this;
@@ -83,33 +94,20 @@ TipGrid.prototype.selectRow = function (desiredRow) {
                 }).then(function () {
                     xpathStr += count === keys.length ? end : separator;
                     continueMapping = count === keys.length ? false : true;
-                    if(continueMapping === false) { 
-                        console.log('xpathStr: ', xpathStr);
-                        //TODO: Fix scrollToGridElem(). It is currently causing element reference errors.
-                        // self.scrollToGridElem(self.tg.element(by.xpath(xpathStr))).then(function() {
-                            resolve(continueMapping);
-                        // });
-                    } else {
+                        if(continueMapping === false) { console.log('xpathStr: ', xpathStr); }
                         resolve(continueMapping);
-                    }
                 });
             })
             .then(function (continueMapping) {
                 return continueMapping ?
                     buildXpathString(xpathStr) :
-                    self.tg.element(by.xpath(xpathStr)).click();
-                    // c.scrollTo(self.tg.element(by.xpath(xpathStr))) && self.tg.element(by.xpath(xpathStr)).click();
+                    xpathStr;
             });
     }
-
     return buildXpathString(xpathStr);
 
     //Old way that is very inaccurate; currently leaving here as a reminder:
     // self.tg.element(by.xpath('//tr//td[contains(text(), "' + desiredRow[Object.keys(desiredRow)[0]] + '")]')).click();
-};
-
-TipGrid.prototype.searchGrid = function (searchData) {
-
 };
 
 TipGrid.prototype.addRows = function (newRows, confirm) {
@@ -128,7 +126,7 @@ TipGrid.prototype.addRows = function (newRows, confirm) {
             });
         });
         //This seems better than copy/pasting this method as "addRowCancel" or "addRowConfirm" with the only difference being the last line
-        (confirm && confirm == true) ? self.saveRowLink.click(): self.cancelRowLink.click();
+        (confirm && confirm === true) ? self.saveRowLink.click(): self.cancelRowLink.click();
     });
 };
 
@@ -363,13 +361,33 @@ TipGrid.prototype.mapGrid = function (desiredFirstRow, desiredLastRow) {
 
 TipGrid.prototype.scrollToTop = function () {
     var self = this;
-    //The below element is a hidden div above the grid and behind everything else.
-    //I wish there was a better way to scroll up, but I haven't found one.
+    //The below element is a hidden div above the grid and behind everything else that only exists for tables that have virtual scrolling enabled.
     var virtualTopRow = self.tg.$('div.dx-datagrid-rowsview').element(by.xpath('//tr[contains(@class, \'dx-virtual-row\')][1]'));
-    var rows = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+    var virtualScroll = false;
     virtualTopRow.isPresent().then(function(present) {
-        present === true ? c.scrollTo(virtualTopRow) : c.scrollTo(rows.first());
+        virtualScroll = present === true ? true : false;
     });
+    var continueScrolling = true;
+
+    function scrollUp() {
+        var rows = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+        return new Promise(function (resolve) {
+                self.getVisibleRowIndexes(rows).then(function (visibleRows) {
+                    continueScrolling = visibleRows.includes(1) ? false : true;
+                    if(continueScrolling === true) {
+                        virtualScroll === true ? c.scrollTo(virtualTopRow) : c.scrollTo(rows.first());
+                    }
+                }).then(function () {
+                    resolve(continueScrolling);
+                });
+            })
+            .then(function (continueScrolling) {
+                return continueScrolling ?
+                    scrollUp() :
+                    true;
+            });
+    }
+    return scrollUp();    
 };
 
 TipGrid.prototype.getLastRow = function () {
@@ -521,6 +539,7 @@ TipGrid.prototype.getColumnIndex = function (columnName) {
     // The below line caused similar column names to be missed. If you asked for "Supplier" but there was also a column names "Supplier Name", 
     // you would get multiple results and it would pick the first one automatically.
     // return self.tg.$('tr.dx-header-row').element(by.cssContainingText('td', columnName)).getAttribute('aria-colindex').then(function (colIndex) {
+
     // This solution ensures that you are getting a column header that exactly matches the name you give it. I tried using //td[@title="name"] but
     // not all headers start with the title attribute. They seem to only gain it after you click on them.
     return self.tg.$('tr.dx-header-row').element(by.xpath('//td[.//div[text()="' + columnName + '"]]')).getAttribute('aria-colindex').then(function (colIndex) {
@@ -529,38 +548,41 @@ TipGrid.prototype.getColumnIndex = function (columnName) {
     });
 };
 
+//Finally got this to work without any issues (so far); DON'T TOUCH IT!!!!
 TipGrid.prototype.scrollToGridElem = function(elem) {
     var self = this;
-    var rowsA = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
-    c.scrollTo(rowsA.last());
+    var rows = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
+    c.scrollTo(rows.last());
     self.scrollToTop();
-    var continueMapping = true;
+    var continueScrolling = true;
 
-    function scroll() {
+    function scroll(elem) {
+        elem = elem;
+        var rows = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
         return new Promise(function (resolve) {
-                var rows = self.tg.$('div.dx-datagrid-rowsview').$('table.dx-datagrid-table').$$('tr.dx-data-row');
                 self.getVisibleRowIndexes(rows).then(function (visibleRows) {
                     elem.isPresent().then(function(present) {
                         if(present === true) {
-                            continueMapping = false;
+                            c.scrollTo(elem);
+                            continueScrolling = false;
                             console.log("Desired element found in grid. Done scrolling.");
-                        } else if (present === true && visibleRows.includes(self.lastRow)) {
-                            continueMapping = false;
+                        } else if (present === false && visibleRows.includes(self.lastRow)) {
+                            continueScrolling = false;
                             console.error("Desired element not found when scrolling through the grid.");
                         } else {
-                            continueMapping = true;
+                            continueScrolling = true;
                             c.scrollTo(rows.get(visibleRows.length - 1));
                         }
                     });
                 }).then(function () {
-                    resolve(continueMapping);
+                    resolve(continueScrolling);
                 });
             })
-            .then(function (continueMapping) {
-                return continueMapping ?
-                    scroll() :
+            .then(function (continueScrolling) {
+                return continueScrolling ?
+                    scroll(elem) :
                     true;
-            });
+                });
     }
-    return scroll();
+    return scroll(elem);
 };

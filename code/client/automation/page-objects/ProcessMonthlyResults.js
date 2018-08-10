@@ -102,8 +102,8 @@ var ProcessMonthlyResults = function () {
         if(input.partNumber) { self.enterPartNumber(input.partNumber); }
         else if(input.commodityCode) { self.enterCommodityCode(input.commodityCode); }
         if(input.distributionGroup) { self.enterDistributionGroup(input.distributionGroup); }
-        self.enterMonth(input.month);
-        self.enterYear(input.year);
+        if(input.month) { self.enterMonth(input.month); }
+        if(input.year) { self.enterYear(input.year); }
     };
 };
 module.exports = new ProcessMonthlyResults();
