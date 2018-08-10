@@ -19,6 +19,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.domain = shopfloorexecutiondomain;
         this.myscope = $scope;
         this.Scope = $scope.vm;
+        this.$state = $state;
         let someDate = new Date();
         $log.info( "someDate:", someDate.toJSON() );
         let nextDate = new Date( someDate.toJSON() );
@@ -86,6 +87,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.witnessComments = "";
         this.witnessQuantity = 0;
+        this.witnessCompleteQuantity = 0;
         this.witnessSerialSet = false;
         this.originalWitnessedList = [];
         this.originalNonWitnessedList = [];
@@ -147,6 +149,9 @@ class ShopFloorExecutionController extends ComponentController {
                 angular.element( "#stickySidebar" ).show();
                 angular.element( "#shopFloorUiTop" ).show();
                 angular.element( '#pageContent' ).removeClass( "no-margin" );
+                if(!self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+                    showFirstPane("ShopFloorSplitter");
+                }
             }
         } );
 
@@ -1831,7 +1836,9 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
-            showFirstPane("ShopFloorSplitter");
+            if(!this.$state.current.name.includes("app.shopfloorexecution.sfelist") && !this.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+                showFirstPane("ShopFloorSplitter");
+            }
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
@@ -2201,7 +2208,7 @@ class ShopFloorExecutionController extends ComponentController {
                             } else {
                                 // Nonserializes WO
                                 if ( completeAll ) {
-                                    this.completionQty = this.getCompletionQty();
+                                    this.getCompletionQty(completeAll);
                                     this.nonSerializedCompleteClickOk();
                                 } else {
                                     this.nonSerializedCompletionModalOpen();
@@ -2282,7 +2289,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element( "#dispSerialMessModal" ).modal( "show" );
                 } else {
                     if ( this.domain.currentOperationInfo.operation.launchExternalType == 'N' ) {
-                        if ( this.domain.currentOperationInfo.operation.reqSfeWitness == 'N' ) {
+                        if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'N' ) {
                             this.updateCompletionQuantities( assignedSerialNumbers );
                         } else {
                             this.checkForWitnesses( assignedSerialNumbers );
@@ -2320,11 +2327,11 @@ class ShopFloorExecutionController extends ComponentController {
                 for ( var serialNum in data.data.serialList ) {
                     notWitnessWarnList += data.data.serialList[serialNum] + "\n";
                 }
-                if ( this.domain.currentOperationInfo.operation.reqSfeWitness == 'M' ) {
+                if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'M' ) {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_SN_WARN;
                     this.warningMessage = this.warningMessage.replace( "%1%", notWitnessWarnList );
                     angular.element( "#notWitnessedSnWarn" ).modal( "show" );
-                } else if ( this.domain.currentOperationInfo.operation.reqSfeWitness == 'P' ) {
+                } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'P' ) {
                     this.warningMessage = this.vari[0].NOT_WITNESSED_SN_PREV;
                     this.warningMessage = this.warningMessage.replace( "%1%", notWitnessWarnList );
                     angular.element( "#notWitnessedSnPrev" ).modal( "show" );
@@ -2376,15 +2383,19 @@ class ShopFloorExecutionController extends ComponentController {
 
     // Non Serilized Completion
     nonSerializedCompletionModalOpen () {
-        angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
-        this.completionQty = this.getCompletionQty();
+        this.getCompletionQty(false);
     }
 
-    getCompletionQty () {
+    getCompletionQty (completeAll) {
         let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
-        let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;
-        let comppletionQty = workOrderQty - mfgQty;
-        return comppletionQty;
+        let workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty ? this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty : 0;        
+
+        if(!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")){
+            this.getWitnessTransQuantity();
+            angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
+        }else{
+            this.completionQty = workOrderQty - mfgQty;
+        }
     }
 
     nonSerializedCompleteClickOk () {
@@ -2457,26 +2468,27 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element( "#warningModalParent" ).modal( "show" );
             deferred.reject();
         } else if ( this.domain.currentOperationInfo.operation.launchExternalType == 'N' &&
-                ( this.domain.currentOperationInfo.operation.reqSfeWitness == 'M' || this.domain.currentOperationInfo.operation.reqSfeWitness == 'P' ) ) {
+                ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'M' || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'P' ) ) {
+            let totalCompleteQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + completionQty;
             let params = {
                 "workOrder":     this.domain.selectedWorkOrderData.workOrder,
                 "businessUnit":  this.userData.businessUnit,
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "stepOrderSub":  this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "quantity":      ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg )
+                "quantity":      totalCompleteQty
             };
             this.dataService.getOpWitnessedComplete( params ).then( data =>{
                 if ( data.data.success ) {
                     deferred.resolve();
-                } else if ( this.domain.currentOperationInfo.operation.reqSfeWitness == 'M' ) {
+                } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'M' ) {
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
-                    this.warningMessage = warningMessage.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
+                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityWarn" ).modal( "show" );
                     deferred.reject();
-                } else if ( this.domain.currentOperationInfo.operation.reqSfeWitness == 'P' ) {
+                } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'P' ) {
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
-                    this.warningMessage = warningMessage.replace( "%1%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
+                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityPrev" ).modal( "show" );
                     deferred.reject();
                 }
@@ -2629,8 +2641,7 @@ class ShopFloorExecutionController extends ComponentController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.witnessAuthenticated = true;
-                    //if witness is clocked on already...what do i do
-
+                    this.getWitnessTransQuantity();
                     this.witnessClockOnRequestModal();
                 }
             } );
@@ -2888,11 +2899,33 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     checkWitnessQuantity () {
+        // this.getWitnessTransQuantity();
         if ( this.witnessQuantity < 0 ) {
             this.witnessQuantity = 0;
-        } else if ( this.witnessQuantity > ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ) ) {
-            this.witnessQuantity = ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
+        } else if ( this.witnessQuantity > ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.witnessCompleteQuantity ) ) {
+            this.witnessQuantity = ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.witnessCompleteQuantity );
         }
+    }
+
+    getWitnessTransQuantity () {
+        let mfgQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ? this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg : 0;
+        let currentOp = this.domain.currentOperationInfo;
+        let params ={
+            "workOrder":              this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit":           this.userData.businessUnit,
+            "operationCode":          currentOp.woOperationStepRecord.operationCode,
+            "stepOrder":              currentOp.woOperationStepRecord.stepOrder,
+            "stepOrderSub":           currentOp.woOperationStepRecord.stepOrderSub
+        }
+        let quantity = 0;
+        this.shopFloorExecutionService.getOpWitnessTransList(params).then(data => {
+            for(var item in data.hasWitnessedList){
+                quantity += data.hasWitnessedList[item].quantity;
+        }
+            this.witnessCompleteQuantity = quantity;
+            let completionQty = this.witnessCompleteQuantity - mfgQty;
+            this.completionQty = completionQty < 0 ? 0 : completionQty;
+        });
     }
 
     loadCustomElements () {
