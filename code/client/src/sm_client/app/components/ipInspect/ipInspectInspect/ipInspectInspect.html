@@ -39,7 +39,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <textarea id="resultRemarks" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>
+                        <textarea id="resultRemarks" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>
                     </div>
                 </div>
                 <div class="row">
@@ -56,7 +56,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input class="form-control" id="resultTraceability" ></input>
+                            <input ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" class="form-control" id="resultTraceability" ></input>
                         </div>
                     </div>
                 </div>
@@ -66,12 +66,12 @@
             <div style='display:inline-block; margin-left:15px;'> 
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomOut()" ng-disabled="vm.zoom <= 1 || vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-minus noMargin"></i></button> 
                 <button class="btn btn-md btn-sm btn-default" ng-click="vm.zoomIn()" ng-disabled="vm.inspectionImage == vm.transparentImage"><i class="fa fa-search-plus noMargin"></i></button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.selectedCriteria.measurementType == 'A'" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.inspectionData.ipPwadmin.inspectionData == 'F'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.ipRecordToolsClick()" data-toggle="modal" data-target="#ipRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
-                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="vm.ipType.activateFaiButton == 'F'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.selectedCriteria.measurementType == 'A' || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.inspectionData.ipPwadmin.inspectionData == 'F' || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.openStandardRemarks()"> {{ vm.vari[0].STANDARD_REMARK }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.createTimeStamp()"> {{ vm.vari[0].TIMESTAMP }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.ipRecordToolsClick()" data-toggle="modal" data-target="#ipRecordTools"> {{ vm.vari[0].RECORD_TOOLS }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.ipType.activateFaiButton == 'F'" ng-disabled="vm.ipType.activateFaiButton == 'F' || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-click="vm.faiDetailOpen()"> {{ vm.vari[0].FAI_DETAIL }}</button>
             </div>
         </div>
         <div class="row">

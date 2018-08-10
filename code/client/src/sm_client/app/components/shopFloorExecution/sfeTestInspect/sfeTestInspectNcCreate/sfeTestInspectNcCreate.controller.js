@@ -77,21 +77,22 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             critSN: defectData.critSN,
             critType: defectData.critType,
             defectCode: defectData.defectCode,
-            failQty: defectData.defectQty,
-            instructions: defectData.snSpecialInstructionText,
+            defectQty: defectData.failQty,
+            instructions: defectData.instructions,
             defectLocation: defectData.defectLocation,
-            remarks: defectData.resultRemarks,
+            remarks: defectData.remarks,
             measurementText: defectData.measurementText,
             loginId: defectData.loginId,
             modLinkFrom: defectData.modLinkFrom,
             modLinkSn: defectData.modLinkSn,
             serials: defectData.serials,
-            componentPart: defectData.partNumber,
-            componentSerial: defectData.serialNumber,
+            componentPart: defectData.componentPart,
+            componentSerial: defectData.componentSerial,
             refDesignator: defectData.refDesignator,
             supplier: defectData.supplier,
             siteCode: defectData.siteCode,
-            serial: null
+            serial: null,
+            lineQty: 1
         }
         if (this.serialNums && this.serialNums.length > 0) {
             for (var i = 0; i < this.serialNums.length; i++) {
@@ -248,7 +249,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecord.workOrder = this.entryStateParams.nonconformanceListDto.workOrder;
         this.ncRecord.ncLn = this.entryStateParams.nonconformanceListDto.lineNumber;
         this.ncRecord.ncSupplier = this.defectList[0].supplier, // Here we use this.defectList[0] because we have supplier and site code only in single defects
-            this.ncRecord.supplier = this.defectList[0].supplier;
+        this.ncRecord.supplier = this.defectList[0].supplier;
         this.ncRecord.ncReleaseNum = this.entryStateParams.nonconformanceListDto.releaseNumber;
         this.ncRecord.businessUnit = this.userData.businessUnit;
         this.ncRecord.ncType = this.domain.getNcType().typeCode;
@@ -350,7 +351,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
             {
                 "ncsn": this.ncRecord.ncsn,
                 "ncLetter": this.getLetterFromNumber(currentNumber),
-                "lineQty": this.defectList[i].failQty,
+                "lineQty": this.defectList[i].lineQty,
                 "causeCode": '',
                 "disposition": '',
                 "defectCode": this.defectList[i].defectCode,
@@ -361,7 +362,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
                 "canumber": '',
                 "ncLetterOrd": 0,
                 "popupComplete": 'F',
-                "defectQty": this.defectList[i].failQty,
+                "defectQty": this.defectList[i].defectQty,
                 //"attachmentGrp":this.selectedfailedCritData[i].ncDiscrepancyAttachmentGrp,
                 "businessUnit": this.userData.businessUnit,
                 "defectLocation": '',
@@ -406,8 +407,8 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
     serialMasterList(e) {
         let param = {
             "businessUnit": this.userData.businessUnit,
-            "serialNumber": e.componentSerial,
-            "quantity": e.failQty,
+            "serialNumber": e.serial,
+            "quantity": e.defectQty,
             "modLinkFrom": 'SN',
             "receiverNum": 0
         }
@@ -415,7 +416,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
     }
 
     serialCreateList(i) {
-        let serial = this.defectList[i].componentSerial;
+        let serial = this.defectList[i].serial;
         var letter = this.ncRecordParams.ncLineList[i].ncLetter;
         let param = {
             "ncsn": this.ncRecord.ncsn,
