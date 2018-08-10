@@ -66,6 +66,7 @@ import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
 import specificCriteriaDetail from './workInstructionSpecCritDetail/workInstructionSpecCritDetail';
 import specificCriteriaList from './workInstructionSpecCritList/workInstructionSpecCritList';
 import specificCriteriaReview from './workInstructionSpecCritReview/workInstructionSpecCritReview';
+import specificCriteriaUsage from './workInstructionSpecCritUsage/workInstructionSpecCritUsage';
 import specificCriteriaDomain from '../../codeMaintenance/specificCriteria/specificCriteria.domain';
 import specificCriteriaService from '../../codeMaintenance/specificCriteria/specificCriteria.svc';
 import 'angular-ui-sortable';
@@ -89,6 +90,7 @@ let workInstructionSpecificCriteria = angular.module('workInstructionSpecificCri
     specificCriteriaReview.name,
     specificCriteriaList.name,
     specificCriteriaDetail.name,
+    specificCriteriaUsage.name,
     // specificCriteriaQuery.name,
     'operationfindform','processcodefindform',
     'partnumberfindform','customerfindform',

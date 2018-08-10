@@ -102,6 +102,9 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             }
         });
 
+        this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER
+        this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME
+        this.specificCriteriaHistoryList = []
     }
 
     initAttachmentBars () {
@@ -858,17 +861,6 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.specificCriteriaDetailService.getListGridColumns( this.vari[0] );
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.paging = {
-            "enabled": false
-        };
-        gridConfig.scrolling = {
-            "mode": "virtual"
-        };
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -881,76 +873,12 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e); 
-
-            // if ( this.specificcriteriadomain.criteriaGridData && this.specificcriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
-            //     this.firstLoad = false;
-            //     var dataGrid = getGridInstance( self.specificCriteriaListGridContainer );
-            //     let filter = dataGrid.getCombinedFilter();
-            //     $log.info( 'filter', filter );
-            //     let sortOptions = dataGrid.getDataSource().sort();
-
-            //     var lastSelectedRow = self.specificcriteriadomain.getSelectedListRow();
-            //     var keys = dataGrid.getSelectedRowKeys();
-            //     if ( keys.length == 0 && lastSelectedRow == null ) {
-            //         e.component.selectRowsByIndexes( 0 );
-            //         self.critRowData = e.component.getSelectedRowsData( 0 )[0];
-            //         self.specificcriteriadomain.setSelectedListRow( self.critRowData );
-            //         self.updateHeaderInfo(self.critRowData);
-            //     } else if ( lastSelectedRow ) {
-            //         this.changeSelectedRow();
-            //     }
-
-            //     self.mapSource.filter( filter ? filter : null );
-            //     self.mapSource.sort( sortOptions ? sortOptions : null );
-
-            //     self.specificcriteriadomain.setCurrentGridResults( self.mapSource.store()._array );
-
-            //     let self_ = this;
-            //     if ( filter || sortOptions ) {
-            //         self_.mapSource.load()
-            //             .done( function ( items ) {
-            //                 $log.info( 'My filtered datasource', items );
-            //                 self_.specificcriteriadomain.setCurrentGridResults( items );
-            //                 if ( !self_.firstLoad ) {
-            //                     self_.specificcriteriadomain.currentRecordIndex = 0;
-            //                     self_.setRecord( ( self.specificcriteriadomain.getCurrentGridResults()[self_.specificcriteriadomain.currentRecordIndex] ), self.parentScope );
-            //                     self_.changeSelectedRow();
-            //                 // } else {
-            //                 //     self_.firstLoad = false;
-            //                 }
-            //             } );
-            //     // } else {
-            //     //     self_.firstLoad = false;
-            //     }
-
-            //     // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {
-            //     //     self.loadSelectedListRow( self.domain.selectedListRow );
-            //     // }
-
-            //     if ( self.repaintGrid ) { // grid isn't always loading showing all data
-            //         self.repaintGrid = false;
-            //         dataGrid.repaint();
-            //     }
-            // }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
-        };
-        gridConfig.onRowClick = ( e ) => {
-
-        };
-        gridConfig.onRowRemoving = ( e ) => {
-            $log.info( 'onRowRemoving', e );
-        };
-        gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
-        };
-        gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaListGridContainer, self.specificCriteriaListGenericName );
+        gridConfig.stateStoring = initGridStateStoring( self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.specificCriteriaListGridContainer, self.specificCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+            getToolBarConfig( e, self, self.specificCriteriaHistoryListGridContainer, self.specificCriteriaHistoryListGenericName, self.gridConfigList, self.vari[0], false );
             //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.specificCriteriaHistoryList );
         };
         return gridConfig;
     }

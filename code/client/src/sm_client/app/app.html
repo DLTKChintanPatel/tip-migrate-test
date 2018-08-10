@@ -261,8 +261,7 @@
                             <span class="title">In-Process Inspection</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))}"
-                        ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
+                    <li class="start nav-item" id="ncMenu">
                         <a ng-click="vm.megaMenu('NC')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/nonconformance.png" title="Nonconformance">

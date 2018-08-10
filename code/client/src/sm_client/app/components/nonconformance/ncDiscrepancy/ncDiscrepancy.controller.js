@@ -399,7 +399,7 @@ class ncDiscrepancyController extends NonconformanceController {
             },
             {
                 "id":                "canumber",
-                "elementType":       "searchableinputwithremovebutton",
+                "elementType":       "searchableinput",
                 "displayLabelID":    "CANUMBER",
                 "isVisible":         true,
                 "isReadOnly":        true,
@@ -407,9 +407,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "bindValue":         "canumber",
                 "ngChangeEventName": "handleCaChange",
                 "ngClickEventName":  "handleCaSearch",
-                "removeEventName":   "handleCaRemove",
                 "showSearch":        false,
-                "showRemove":        false
             },
             {
                 "id":                "detailTaskPlanReq",
@@ -504,16 +502,16 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
-    handleCaRemove () {
-        if ( this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length && this.ncLineItem.canumber ) {
-            this.ncLineItem.canumber = null;
-            this.caChanged.add( this.scope.currentNumber );
-            this.validateNclinesData().then( () => {
-                this.saveData();
-            }, () => {
-            } );
-        }
-    }
+    // handleCaRemove () {
+    //     if ( this.scope.currentNumber >= 0 && this.scope.currentNumber < this.ncData.nclines.length && this.ncLineItem.canumber ) {
+    //         this.ncLineItem.canumber = null;
+    //         this.caChanged.add( this.scope.currentNumber );
+    //         this.validateNclinesData().then( () => {
+    //             this.saveData();
+    //         }, () => {
+    //         } );
+    //     }
+    // }
 
     handleCaSearch () {
         angular.element( '#correctiveActionQuery' ).modal( 'show' );

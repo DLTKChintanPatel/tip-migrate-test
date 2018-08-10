@@ -517,8 +517,10 @@ class SpecificCriteriaController extends ComponentController {
         let goingToState = super.getGoingToState();
         if ( goingToState == "app.specificcriteria.specificcriteriadetail"
             || goingToState == "app.specificcriteria.specificcriteriareview"
+            || goingToState == "app.specificcriteria.specificcriteriausage"
             || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail"
-            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritreview" ) {
+            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritreview" 
+            || goingToState == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritusage") {
             return false;
         }
         return true;
