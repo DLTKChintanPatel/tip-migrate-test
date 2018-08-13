@@ -1,0 +1,72 @@
+<div class="modal" id="sfeClockOnModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].TIME_LABOR_COLLECTION}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <span><b>{{vm.vari[0].BEGIN_CHARGING_TIME_TO_THIS_OPERATION}}</b><br/></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-3">
+                        <label>
+                            {{vm.vari[0].LABOR_TYPE}}:
+                        </label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="SET"><label> {{vm.vari[0].SETUP}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="REG"><label> {{vm.vari[0].REGULAR}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" ng-disabled="vm.laborTypeDisable" value="REW"><label> {{vm.vari[0].REWORK}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5 has-feedback">
+                        <label>{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isNcNumberDisabled"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-default" ng-click="vm.sfeClockOnModalCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.sfeClockOnModalOK()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipnonconformancefindform lang='vm.vari[0]' pagescope='vm'></tipnonconformancefindform>
+<tiptwopaneform lang='vm.vari[0]' pagescope='vm'></tiptwopaneform>
+
+<div class="modal3 fade" id="sfeClockWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.sfeClockHideWarning()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal3" id="sfeClockYesNoModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <span>{{ vm.warningMessage  }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.sfeClockYesNoNo()">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.sfeClockYesNoYes()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
+</div>

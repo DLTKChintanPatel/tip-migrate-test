@@ -13,6 +13,7 @@ import { openProgramFindForm } from '../common/programFindForm/programFindForm.c
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCodeFindForm.controller';
+import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
@@ -2262,187 +2263,13 @@ class IpInspectController extends ComponentController {
     }
 
     ipCreateSfeClockOnCheck () {
-        if ( this.domain.isShopFloorIP && this.domain.clockState ) {
-            if ( this.domain.clockState.workOrder != this.domain.woInfo.workOrder || this.domain.clockState.operationCode != this.domain.step.operationCode ) {
-                this.checkClockOn();
-            } else {
-                this.createIPInspect();
-            }
-        } else {
-            this.createIPInspect();
-        }
-    }
-
-    checkClockOff () {
-        if ( this.sfeRO == true && this.domain.clockState != null && this.domain.clockState.transactType == "I" ) {
-            let clock = this.domain.step;
-            this.warnClock = this.vari[0].CLOCKED_ON_WARNING + " " + clock.operationCode;
-            this.warnClock = this.warnClock + ", " + clock.stepOrder + ", " + clock.stepOrderSub;
-            this.warnClock = this.warnClock + ". " + this.vari[0].WISH_TO_CLOCK_OFF;
-            angular.element( '#warnClockIp' ).modal( 'show' );
-        }
-    }
-
-    clockOffYes () {
-        angular.element( '#warnClockIp' ).modal( 'hide' );
-        let clock = this.domain.step;
-        let sfeClock = {
-            "clockSn":        0,
-            "loginid":        this.userData.loginId,
-            "workOrder":      clock.workOrder,
-            "operationCode":  clock.operationCode,
-            "transactType":   "O",
-            "stepOrder":      clock.stepOrder,
-            "stepOrderSub":   clock.stepOrderSub,
-            "workCenter":     clock.workCenter,
-            "clockInOutTime": null,
-            "businessUnit":   clock.businessUnit,
-            "laborType":      clock.laborType,
-            "rejectDocument": clock.rejectDocument,
-            "deptNum":        clock.deptNum
-        };
-        let gWorkOrderStep = {};
-        let params = {
-            "sfeClock":       sfeClock,
-            "gWorkOrderStep": gWorkOrderStep
-        };
-        this.dataService.saveClockOnClockOffData( params ).then( data => {
-            if ( data.data.message ) {
-                if ( self.vari[0][data.data.message] ) {
-                    self.setIpInspectMessage( self.vari[0][data.data.message] );
-                } else {
-                    self.setIpInspectMessage( data.data.message );
-                }
-                angular.element( "#ipInspectWarn" ).modal( "show" );
-            } else {
-                $log.info( "clocked off" );
+        runClockOn( this.userData.loginId, this.domain.externalDomain, this).then( result => {
+            $log.info("ipCreateSfeClockOnCheck", result.clockedOn);
+            if ( result.clockedOn ) {
                 this.getClockState();
             }
-        } );
-    }
-
-    checkClockOn () {
-        this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
-        angular.element( "#ipClockMessYesNo" ).modal( "show" );
-    }
-
-    ipClockOnWarningMessYes () {
-        angular.element( "#ipClockMessYesNo" ).modal( "hide" );
-        this.performClockOn();
-    }
-
-    ipClockOnWarningMessNo () {
-        angular.element( "#ipClockMessYesNo" ).modal( "hide" );
-        this.createIPInspect();
-    }
-
-    performClockOn () {
-        if ( this.domain.clockState && this.domain.clockState.transactType == "I" ) {
-            let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
-            this.warningMessage = warningMessage.replace( "%1%", this.domain.clockState.operationCode );
-            angular.element( "#ipAlreadyClockedOnModal" ).modal( "show" );
-        } else {
-            this.openClockOnModal();
-        }
-    }
-
-    ipAlreadyClockedOnYes () {
-        angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
-        this.clockOnOrClockOff( false );
-        this.openClockOnModal();
-    }
-
-    ipAlreadyClockedOnNo () {
-        angular.element( "#ipAlreadyClockedOnModal" ).modal( "hide" );
-        this.ipTypeSelectCreate();
-    }
-
-    openClockOnModal () {
-        this.laborType = "REG";
-        this.isNcNumberDisabled = true;
-        this.laborTypeDisable = false;
-        if ( this.domain.sfeOperation.operation && this.domain.sfeOperation.operation.reworkStep == "T" ) {
-            this.laborType = "REW";
-            this.laborTypeDisable = true;
-        }
-        angular.element( "#ipClockOnModal" ).modal( "show" );
-    }
-
-    ipClockOnClickCancel () {
-        this.createIPInspect();
-    }
-
-    ipClockOnClickOk () {
-        angular.element( "#ipClockOnModal" ).modal( "hide" );
-
-        let currentOp = this.domain.sfeOperation;
-        let params = {
-            "workOrder":    this.domain.woInfo.workOrder,
-            "businessUnit": this.userData.businessUnit,
-            "operation":    currentOp.woOperationStepRecord.operationCode,
-            "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
-            "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
-            "controlMfg":   currentOp.operation.opControlManufacturing
-        };
-        this.clockOnOrClockOff( true );
-        this.createIPInspect();
-    }
-
-    clockOnOrClockOff ( clockOn ) {
-        if ( this.domain.woInfo && this.domain.woInfo.workOrder && this.domain.step && this.domain.step.operationCode ) {
-            let sfeClock = {
-                "clockSn":        0,
-                "loginid":        this.userData.loginId,
-                "workOrder":      this.domain.woInfo.workOrder,
-                "operationCode":  this.domain.step.operationCode,
-                "transactType":   clockOn == true ? "I" : "O",
-                "stepOrder":      this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
-                "stepOrderSub":   this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
-                "workCenter":     this.domain.step.workCenter,
-                "clockInOutTime": this.domain.clockState.clockInOutTime ? this.domain.clockState.clockInOutTime : null,
-                "businessUnit":   this.userData.businessUnit,
-                "laborType":      this.laborType ? this.laborType : this.domain.clockState.laborType ? this.domain.clockState.laborType : "N/A",
-                "rejectDocument": this.ncNumber ? this.ncNumber : this.domain.clockState.rejectDocument ? this.domain.clockState.rejectDocument : null,
-                "deptNum":        this.domain.step.deptCode
-            };
-            let gWorkOrderStep = {
-                "workOrder":       this.domain.woInfo.workOrder,
-                "operationStatus": this.domain.step.operationStatus,
-                "whoModifiedStep": this.userData.loginId,
-                "stepOrder":       this.domain.step.stepOrder ? this.domain.stepstepOrder : 0,
-                "stepOrderSub":    this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
-                "businessUnit":    this.userData.businessUnit,
-                "routeRev":        this.domain.step.routeRev ? this.domain.step.routeRev : 0,
-                "mfgQty":          null,
-                "partNumber":      this.domain.woInfo.partNumber
-            };
-            let params = {
-                "sfeClock":       sfeClock,
-                "gWorkOrderStep": gWorkOrderStep
-            };
-
-            this.dataService.saveClockOnClockOffData( params ).then( data => {
-                if ( data.data.message ) {
-                    this.ipInspectMessage = data.data.message;
-                    if ( clockOn ) {
-                        angular.element( "#ipClockOnModal" ).modal( "hide" );
-                    }
-                    // else
-                    angular.element( "#inspectionWarning" ).modal( "show" );
-                } else {
-                    if ( clockOn ) {
-                        $log.info( "clocked on" );
-                        this.clockOnActive = true;
-                    } else {
-                        $log.info( "clocked off" );
-                        this.clockOnActive = false;
-                    }
-                    angular.element( "#ipClockOnModal" ).modal( "hide" );
-                    this.getClockState();
-                    // this.scope.$broadcast('LOAD_OPERATIONS');
-                }
-            } );
-        }
+            this.createIPInspect();
+        });
     }
 
     getClockState () {
@@ -2450,10 +2277,10 @@ class IpInspectController extends ComponentController {
         this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
             $log.info( 'getClockState: ', data );
             if ( data.data.message ) {
-                self.ipInspectMessage = data.data.message;
+                self.ipInspectMessage = self.getVariMessage(data.data.message);
                 angular.element( '#inspectionWarning' ).modal( 'show' );
             } else {
-                self.domain.clockState = data.data.clock;
+                self.domain.externalDomain.sfeClockState = data.data.clock;
             }
         } );
     }

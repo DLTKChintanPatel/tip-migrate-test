@@ -8,6 +8,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import InfoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import SfeClock from '../../common/sfeClock/sfeClock';
 import ncList from './sfeNcList/sfeNcList';
 import ncIdentification from './sfeNcIdentification/sfeNcIdentification';
 import ncCauseCorrectiveAction from './sfeNcCauseCorrectiveAction/sfeNcCauseCorrectiveAction';
@@ -49,7 +50,8 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncTypeList.name,
     ncActionHistory.name,
     'reassigneefindform',
-    'infodrilldownform'
+    'infodrilldownform',
+    'sfeclock'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

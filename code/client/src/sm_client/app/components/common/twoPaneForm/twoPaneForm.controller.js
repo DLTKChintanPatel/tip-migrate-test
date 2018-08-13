@@ -92,11 +92,7 @@ class TwoPaneFormController {
 
     sendResult () {
         this.parentScope.twoPaneDone.call ( this.parentScope );
-		this.parentScope.twoPaneLeftItems = this.leftItems;
-        this.parentScope.twoPaneRightItems = this.rightItems;
-        this.parentScope.twoPaneCaller = this.twoPaneCaller;
-        this.parentScope.twoPaneDone.call ( this.parentScope );
-        angular.element( "#twoPaneForm" ).modal( "hide" );
+		angular.element( "#twoPaneForm" ).modal( "hide" );
     }
 }
 

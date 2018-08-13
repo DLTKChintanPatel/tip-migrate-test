@@ -203,7 +203,7 @@ class NonconformanceFindFormController{
     }
 
     nonconformanceGridClickOK(){
-        parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);;
+        parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);
     }
 
     nonconformanceGridClickCancel(){
