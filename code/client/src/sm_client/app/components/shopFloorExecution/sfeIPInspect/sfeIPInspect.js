@@ -19,6 +19,7 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import WarehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm';
+import SfeClock from '../../common/sfeClock/sfeClock';
 
 import sfeIpTypeList from './sfeIpTypeList/sfeIpTypeList';
 import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
@@ -51,6 +52,7 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     'partnumberfindform', 'locationfindform', 'factoryfindform', 'projectfindform',
     'workorderfindform', 'operationfindform', 'workcenterfindform',
     'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 'processcodefindform',
+    'sfeclock',
     sfeIpTypeList.name,
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,

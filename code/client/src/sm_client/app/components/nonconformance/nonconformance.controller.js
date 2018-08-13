@@ -6,6 +6,7 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 
 class NonconformanceController extends ComponentController {
@@ -639,144 +640,27 @@ class NonconformanceController extends ComponentController {
     }
 
     checkClockOn () {
-        if ( this.domain.sfeClockState && ( this.domain.sfeClockState.workOrder != this.domain.sfeWorkOrder.workOrder || this.domain.sfeClockState.operationCode != this.domain.sfeOperation.woOperationStepRecord.operationCode )) {
-            this.warningMessage = this.vari[0].BEGIN_CHARGING_FOR_OPERATION;
-            angular.element( "#ncClockMessYesNo" ).modal( "show" );
-        } else {
+        runClockOn(this.userData.loginId, this.domain.externalDomain, this).then( result => {
+            $log.info("checkClockOn: ", result.clockedOn);
+            if ( result.clockedOn ) {
+                this.getClockState();
+            }
             this.ncTypeSelectCreate();
-        }
+        });
     }
 
-    ncClockOnWarningMessYes () {
-        angular.element( "#ncClockMessYesNo" ).modal( "hide" );
-        this.performClockOn();
-    }
-
-    ncClockOnWarningMessNo () {
-        angular.element( "#ncClockMessYesNo" ).modal( "hide" );
-        this.ncTypeSelectCreate();
-    }
-
-    performClockOn () {
-        if ( this.domain.sfeClockState && this.domain.sfeClockState.transactType == "I" ) {
-            let warningMessage = this.vari[0].CLOCK_OFF_WARNING_MSG;
-            this.warningMessage = warningMessage.replace( "%1%", this.domain.sfeClockState.operationCode );
-            angular.element( "#ncAlreadyClockedOnModal" ).modal( "show" );
-        } else {
-            this.openClockOnModal();
-        }
-    }
-
-    ncAlreadyClockedOnYes () {
-        angular.element( "#ncAlreadyClockedOnModal" ).modal( "hide" );
-        this.clockOnOrClockOff( false );
-        this.openClockOnModal();
-    }
-
-    ncAlreadyClockedOnNo () {
-        angular.element( "#ncAlreadyClockedOnModal" ).modal( "hide" );
-        this.ncTypeSelectCreate();
-    }
-
-    openClockOnModal () {
-        this.laborType = "REG";
-        this.isNcNumberDisabled = true;
-        this.laborTypeDisable = false;
-        if ( this.domain.sfeOperation.operation && this.domain.sfeOperation.operation.reworkStep == "T" ) {
-            this.laborType = "REW";
-            this.laborTypeDisable = true;
-        }
-        angular.element( "#ncClockOnModal" ).modal( "show" );
-    }
-
-    ncClockOnClickCancel () {
-        this.ncTypeSelectCreate();
-    }
-
-    ncClockOnClickOk () {
-        angular.element( "#ncClockOnModal" ).modal( "hide" );
-
-        // unused vars
-        // let currentOp = this.domain.sfeOperation;
-        // let params = {
-        //     "workOrder":    this.domain.sfeWorkOrder.workOrder,
-        //     "businessUnit": this.userData.businessUnit,
-        //     "operation":    currentOp.woOperationStepRecord.operationCode,
-        //     "stepOrder":    currentOp.woOperationStepRecord.stepOrder,
-        //     "subStepOrder": currentOp.woOperationStepRecord.stepOrderSub,
-        //     "controlMfg":   currentOp.operation.opControlManufacturing
-        // };
-        this.clockOnOrClockOff( true );
-        this.ncTypeSelectCreate();
-    }
-
-    clockOnOrClockOff ( clockOn ) {
-        if ( this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.workOrder && this.domain.sfeOperation.woOperationStepRecord && this.domain.sfeOperation.woOperationStepRecord.operationCode ) {
-            let sfeClock = {
-                "clockSn":        0,
-                "loginid":        this.userData.loginId,
-                "workOrder":      this.domain.sfeWorkOrder.workOrder,
-                "operationCode":  this.domain.sfeOperation.woOperationStepRecord.operationCode,
-                "transactType":   clockOn == true ? "I" : "O",
-                "stepOrder":      this.domain.sfeOperation.woOperationStepRecord.stepOrder ? this.domain.sfeOperation.woOperationStepRecord.stepOrder : 0,
-                "stepOrderSub":   this.domain.sfeOperation.woOperationStepRecord.stepOrderSub ? this.domain.sfeOperation.woOperationStepRecord.stepOrderSub : 0,
-                "workCenter":     this.domain.sfeOperation.woOperationStepRecord.workCenter,
-                "clockInOutTime": null,
-                "businessUnit":   this.userData.businessUnit,
-                "laborType":      this.laborType ? this.laborType : this.domain.sfeClockState.laborType,
-                "rejectDocument": this.ncNumber,
-                "deptNum":        this.domain.sfeOperation.woOperationStepRecord.deptCode
-            };
-            let gWorkOrderStep = {
-                "workOrder":       this.domain.sfeWorkOrder.workOrder,
-                "operationStatus": this.domain.sfeOperation.woOperationStepRecord.operationStatus,
-                "whoModifiedStep": this.userData.loginId,
-                "stepOrder":       this.domain.sfeOperation.woOperationStepRecord.stepOrder ? this.domain.sfeOperation.woOperationStepRecord.stepOrder : 0,
-                "stepOrderSub":    this.domain.sfeOperation.woOperationStepRecord.stepOrderSub ? this.domain.sfeOperation.woOperationStepRecord.stepOrderSub : 0,
-                "businessUnit":    this.userData.businessUnit,
-                "routeRev":        this.domain.sfeOperation.woOperationStepRecord.routeRev ? this.domain.sfeOperation.woOperationStepRecord.routeRev : 0,
-                "mfgQty":          null,
-                "partNumber":      this.domain.sfeWorkOrder.partNumber
-            };
-            let params = {
-                "sfeClock":       sfeClock,
-                "gWorkOrderStep": gWorkOrderStep
-            };
-
-            this.dataService.saveClockOnClockOffData( params ).then( data => {
-                if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    if ( clockOn ) {
-
-                    }
-                    // else
-                    angular.element( "#warningMessNc" ).modal( "show" );
-                } else {
-                    if ( clockOn ) {
-                        $log.info( "clocked on" );
-                        this.clockOnActive = true;
-                    } else {
-                        $log.info( "clocked off" );
-                        this.clockOnActive = false;
-                    }
-                    this.getClockState();
-                    // this.scope.$broadcast('LOAD_OPERATIONS');
-                }
-            } );
-        }
-    }
-
-    getClockState () {
+    getClockState() {
         let self = this;
-        this.clockStatePromise = this.dataService.getSfeClockState().then( data => {
-            $log.info( 'getClockState: ', data );
-            if ( data.data.message ) {
-                self.warningMessage = data.data.message;
-                angular.element( '#warningMessNc' ).modal( 'show' );
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessage = self.getVariMessage(data.data.message);
+                angular.element('#warningMessNc').modal('show');
             } else {
                 self.domain.sfeClockState = data.data.clock;
+                self.domain.externalDomain.sfeClockState = data.data.clock;
             }
-        } );
+        });
     }
 
     drilldownAssignedTo() {
