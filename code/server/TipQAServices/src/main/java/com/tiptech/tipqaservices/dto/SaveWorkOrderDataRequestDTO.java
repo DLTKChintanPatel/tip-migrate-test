@@ -18,6 +18,7 @@ public class SaveWorkOrderDataRequestDTO {
     private String businessUnit;
     private boolean isNew;
     private boolean skipSpecificRouting;
+    private boolean specificRoutingInit;
     private GWorkOrders workOrderRecord;
     private List<WoOpStepResultDTO> woOperationStepsList;
 
@@ -43,6 +44,14 @@ public class SaveWorkOrderDataRequestDTO {
 
     public void setSkipSpecificRouting(boolean skipSpecificRouting) {
         this.skipSpecificRouting = skipSpecificRouting;
+    }
+
+    public boolean isSpecificRoutingInit() {
+        return specificRoutingInit;
+    }
+
+    public void setSpecificRoutingInit(boolean specificRoutingInit) {
+        this.specificRoutingInit = specificRoutingInit;
     }
     
     public GWorkOrders getWorkOrderRecord() {

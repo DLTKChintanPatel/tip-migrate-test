@@ -2722,6 +2722,7 @@ WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE = Do you want to create a Wo
 ROUTING_ALREADY_EXISTS = A Work Order specific Routing already exists for this Work Order. Continuing will delete and overwrite all Operation Steps for this Work Order and create a fresh Work Order Speicif Routing. Do you wish to continue?
 FIND_DM_TEMPLATE = Find DM Template
 ROUTING_TEMPLATE_APPLIED_WO = Routing Template (%1%) has been applied to this Work Order
+OPERATION_STEP_APPLIED_WO = The Operation steps from Work Order (%1%) have been applied to this Work Order
 COMPONENT_DESCRIPTION = component Description
 DMSN = DMSN
 COMPLETE_ALL = Complete All
