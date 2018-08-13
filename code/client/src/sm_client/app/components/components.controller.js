@@ -1,4 +1,4 @@
-// LINT_TAG 5B88430E6B59DD03171F5478548E85FD7E09C057CDD69D20BBC49188A5C4A561
+// LINT_TAG 2777DA8EEB60229E553F5DE96E8577872A0A8918D6E0F1E3EBA3250176ADD65B
 /**
  * Base controller class
  */
@@ -879,8 +879,11 @@ class ComponentController {
     }
 
     /** Convert string date into javascript object */
-    frmtDateToDate ( strDate ) {
+    frmtDateToDate ( strDate , ignoreSeconds) {
         let date = new Date( strDate );
+        if(ignoreSeconds) {
+            date.setSeconds(0);
+        }
         return date;
     }
 

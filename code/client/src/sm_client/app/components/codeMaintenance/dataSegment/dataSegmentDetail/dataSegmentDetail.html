@@ -59,12 +59,6 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly>    
             </div>
-            <div style="border:2px dotted #EBEBDB;" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
-                <div class="form-group {{element.width}}" ng-repeat="element in vm.customDataCaptureView">
-                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                </div>
-                <div style="clear: both;"></div>
-            </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
@@ -79,6 +73,21 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-8 col-sm-8">
+            <div class="equal-margin">
+                <div class="row">
+                    <label class="col-xs-12 col-sm-12 col-md-12">{{vm.vari[0].DATA_SEGMENT_PREVIEW}}</label>
+                    <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-6': element.width == null}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
+                        <div>
+                            <div class="col-sm-12 tipqaui-dotted-border">
+                                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>
 

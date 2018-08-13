@@ -1,4 +1,4 @@
-// LINT_TAG B82D2A04084F16485A2A983209B9557B3000809A37C63D886C615CC919236B9F
+// LINT_TAG A87A0AD0A47E1FE9D4B49C10A5D5F5F6EE285FB03D8DAA7375585C302694F89A
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -84,6 +84,9 @@ class DataSegmentDetailController extends DataSegmentController {
             this.previewElement.isReadOnly = true;
             this.previewElement.isVisible = true;
             this.previewElement.canDelete = false;
+            if (this.previewElement.elementType === 'timeControlled') {
+                this.previewElement.width = 'col-xs-12 col-sm-12 col-md-12';
+            }
             this.customDataCaptureView.push(this.previewElement);
         }
     }

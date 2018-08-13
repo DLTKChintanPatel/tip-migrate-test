@@ -1,4 +1,4 @@
-// LINT_TAG AF9875294D158CF5BBD75F92C650417D182E779F2B74BD6E757348B8002D27A
+// LINT_TAG B1A14D00A424EBD45B185CD6C5D7167507E739BF389F11F16F32907EE0F056A1
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -138,6 +138,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         elementToView.isReadOnly = false;
         elementToView.isVisible = true;
         elementToView.canDelete = true;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
         // element.ngClickEvent = (element) => {
         //     this.openCustomElementEditingModal(element);
         // };
@@ -245,8 +248,12 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if( selectedElements ) {
             for(let i=0; i < selectedElements.length; i++){
                 let duplicateElement = this.customDataCaptureView.find(x => x.elementId === selectedElements[i].elementId);
-                if(duplicateElement) {
+                let isTimeDurationElementAlreadyExist = this.customDataCaptureView.find(x => x.elementType === 'timeControlled');
+                if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
+                    angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
+                } else if ( selectedElements[i].elementType === 'timeControlled' && isTimeDurationElementAlreadyExist ) {
+                    this.warningMessage = this.vari[0].CAN_NOT_ADD_MORE_THAN_ONE_TIME_ELEMENT;
                     angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                 } else {
                     let newElementToAdd = angular.copy( selectedElements[i] );
