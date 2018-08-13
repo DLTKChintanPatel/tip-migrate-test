@@ -56,7 +56,7 @@
                         <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
                     </div>
                     <div>
-                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N'" ng-change="vm.dataModified()">
+                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N' || vm.screenIsViewOnly" ng-change="vm.dataModified()">
                             <option ng-repeat="witnessReqSelect in vm.reqSfeWitnessList"value="{{witnessReqSelect}}">{{witnessReqSelect}}</option>
                         </select>
                     </div>
@@ -173,7 +173,7 @@
 </div>
     
 <!-- Warning Modal -->
-<div class="modal fade" id="operationCodeDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2 fade" id="operationCodeDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -187,7 +187,7 @@
 </div>
 
 <!--No changes in Update Operation Code Modal Warning Modal -->
-<div class="modal" id="operationCodeNoChangesWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="operationCodeNoChangesWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -271,7 +271,7 @@
                     <div class="col-sm-8">
                         <button class="btn btn-md btn-default" ng-click="vm.routeCodeTemplateSelectAll()">{{ vm.vari[0].SELECT_ALL}}</button>
                         <button class="btn btn-md btn-default" ng-click="vm.routeCodeTemplateUnselectAll()">{{ vm.vari[0].UNSELECT_ALL}}</button>
-                        <button class="btn btn-md btn-default" ng-click="vm.updateRouteCodeTemplateList()">{{ vm.vari[0].APPLY_UPDATES}}</button>
+                        <button class="btn btn-md btn-default" ng-disabled="vm.routeCodeUpdateDisable" ng-click="vm.updateRouteCodeTemplateList()">{{ vm.vari[0].APPLY_UPDATES}}</button>
                     </div>
                 </div>
                 <h4>{{ vm.vari[0].OPEN_WO_WITH_WAITING_OPERATION_ROUTING_RECORDS}}</h4>
@@ -296,7 +296,7 @@
                     <div class="col-sm-8">
                             <button class="btn btn-md btn-default" ng-click="vm.openWOSelectAll()" >{{ vm.vari[0].SELECT_ALL}}</button>
                             <button class="btn btn-md btn-default" ng-click="vm.openWOUnselectAll()">{{ vm.vari[0].UNSELECT_ALL}}</button>
-                            <button class="btn btn-md btn-default" ng-click="vm.updateOpenWOWithOperationRoutingRecords()" >{{ vm.vari[0].APPLY_UPDATES}}</button>
+                            <button class="btn btn-md btn-default" ng-disabled="vm.woUpdateDisable" ng-click="vm.updateOpenWOWithOperationRoutingRecords()" >{{ vm.vari[0].APPLY_UPDATES}}</button>
                     </div>
                 </div>
             </div>

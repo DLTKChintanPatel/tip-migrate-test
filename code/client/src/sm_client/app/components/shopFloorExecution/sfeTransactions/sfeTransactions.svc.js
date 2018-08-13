@@ -7,7 +7,7 @@ class sfeTransactionsService {
     }
 
     getTransactionsHistory(params){
-       return this.dataService.getTransactionsHistory(params);
+       return this.dataService.getTransactionsHistory(params).then(result => result.data);
     }
 
     getListGridColumns(lang, $scope, $compile){
