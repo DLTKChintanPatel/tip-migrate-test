@@ -62,8 +62,6 @@ public class SnTransactionsDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private String dateCode;
      private String accepted;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
      private Long dateCodeQuantity;
      private String lotCode;
      private long revision;
