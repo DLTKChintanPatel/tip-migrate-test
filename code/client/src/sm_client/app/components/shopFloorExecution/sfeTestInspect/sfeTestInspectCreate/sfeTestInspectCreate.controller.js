@@ -5,6 +5,7 @@ import lodash from 'lodash';
 import moment from 'moment';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
+import { runClockOff } from '../../../common/sfeClock/sfeClock.controller';
 import SfeTestInspectController from '../sfetestinspect.controller';
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
@@ -1223,63 +1224,13 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     }
 
     checkClockOff() {
-        if (this.domain.clockState != null && this.domain.clockState.transactType == "I") {
-            let clock = this.domain.step;
-            this.warnClock = this.vari[0].CLOCKED_ON_WARNING + " " + clock.operationCode;
-            this.warnClock = this.warnClock + ", " + clock.stepOrder + ", " + clock.stepOrderSub;
-            this.warnClock = this.warnClock + ". " + this.vari[0].WISH_TO_CLOCK_OFF;
-            angular.element('#warnClockTi').modal('show');
-        }
-    }
-
-    clockOffYes() {
-        angular.element('#warnClockTi').modal('hide');
-        let clock = this.domain.clockState;
-        let sfeClock = {
-            "clockSn": 0,
-            "loginid": this.userData.loginId,
-            "workOrder": clock.workOrder,
-            "operationCode": clock.operationCode,
-            "transactType": "O",
-            "stepOrder": clock.stepOrder,
-            "stepOrderSub": clock.stepOrderSub,
-            "workCenter": clock.workCenter,
-            "clockInOutTime": null,
-            "businessUnit": clock.businessUnit,
-            "laborType": clock.laborType,
-            "rejectDocument": clock.rejectDocument,
-            "deptNum": clock.deptNum
-        };
-        let gWorkOrderStep = {};
-        let params = {
-            "sfeClock": sfeClock,
-            "gWorkOrderStep": gWorkOrderStep
-        };
-        this.dataService.saveClockOnClockOffData(params).then(data => {
-            if (data.data.message) {
-                if (this.vari[0][data.data.message]) {
-                    this.warningMessage = this.vari[0][data.data.message];
-                } else {
-                    this.warningMessage = data.data.message;
-                }
-                angular.element("#warningMess").modal("show");
-            } else {
-                // if ( clockOn ) {
-                //     $log.info( "clocked on" );
-                //     this.clockOnActive = true;
-                // } else {
-                //     $log.info( "clocked off" );
-                //     this.clockOnActive = false;
-                // }
-                $log.info("clocked off");
+        runClockOff( this.userData.loginId, this.domain, this).then( result => {
+            if ( result.clockedOff ) {
                 this.getFinalClockState();
+            } else {
+                this.navBack();
             }
         });
-    }
-
-    clockOffNo() {
-        angular.element('#warnClockTi').modal('hide');
-        this.navBack();
     }
 
     getFinalClockState() {
@@ -1287,7 +1238,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
             $log.info('getClockState: ', data);
             if (data.data.message) {
-                self.warningMessage = data.data.message;
+                self.warningMessage = self.getVariMessage(data.data.message);
                 angular.element('#warningMess').modal('show');
             } else {
                 self.domain.sfeClockState = data.data.clock;
@@ -1683,7 +1634,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.lastPartNumber = qryParams.partNumber;
             return this.dataService.checkPartNumber(qryParams).then(data => {
                 if (data.data.message) {
-                    this.validationWarningMessage = data.data.message;
+                    this.validationWarningMessage = this.getVariMessage(data.data.message);
                     this.componentDetails.partNumber = "";
                     if (this.selectedRowPartNumber) {
                         e.data.partNumber = "";
@@ -1691,7 +1642,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     }
                     this.partNumberField = false;
                     angular.element('#validationWarningMess').modal('show');
-                    angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                    angular.element('#validationWarningMess').on('hidden.bs.modal', () => {
                         $('#partNumber').focus();
                     });
                 } else if (!data.data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')) {
@@ -1703,7 +1654,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     }
                     this.partNumberField = false;
                     angular.element('#validationWarningMess').modal('show');
-                    angular.element('#validationWarningMess').on('hidden.bs.modal', (e) => {
+                    angular.element('#validationWarningMess').on('hidden.bs.modal', () => {
                         $('#partNumber').focus();
                     });
                 } else if (!data.data.isValid && this.dataObject.snSetup.componentValidate == 'L') {

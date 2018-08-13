@@ -27,7 +27,7 @@ class IpInspectListController extends IpInspectController {
             this.domain.sfePwAdmin = this.domain.externalDomain.sfePwAdmin;
             if ( this.domain.externalDomain.currentOperationInfo && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord ) {
                 this.domain.step = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord;
-                this.domain.clockState = this.domain.externalDomain.clockState;
+                this.domain.clockState = this.domain.externalDomain.sfeClockState;
                 this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
             }
             if ( this.domain.externalDomain.selectedWorkOrderData ) {

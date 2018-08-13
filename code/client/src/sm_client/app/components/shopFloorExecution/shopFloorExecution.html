@@ -210,8 +210,8 @@
         <!-- for witness, remove operationStatus== 'S' if not needed-->
         <button class="btn btn-md btn-sm btn-primary" ng-hide="!(vm.$state.current.url =='/sfeoperations' || vm.$state.current.url == '/sfeinstructions')" ng-disabled="vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
-            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.clockOnActive && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
-            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="!vm.clockOnActive && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.domain.sfeClockState.transactType == 'I' && !vm.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
+            <button class="btn btn-md btn-sm btn-default " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-if="vm.domain.sfeClockState.transactType != 'I' && !vm.sfeViewOnly" ng-disabled="vm.clockOnDisable" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performClockOn()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'" ng-disabled="vm.viewTimeDisabled" ng-click="vm.getViewTimeData()"> {{ vm.vari[0].VIEW_TIME }}</button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].LEGEND}}" ng-click="vm.openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
             <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
@@ -430,7 +430,7 @@
         </div>
     </div>
 </div>
-<!-- Clock On Modal -->
+<!-- Clock On Modal
 <div class="modal" id="clockOnModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -472,8 +472,8 @@
             </div>
         </div>
     </div>
-</div>
-<!--witness ClockOnRequest Modal-->
+</div> -->
+<!--witness ClockOnRequest Modal
 <div class="modal2 fade" id="witnessClockOnRequestModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" data-keyboard="false">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -486,9 +486,9 @@
             </div>
         </div>
     </div>
-</div>
+</div>-->
 
-<!--witness Clock On Modal -->
+<!--witness Clock On Modal 
 <div class="modal2" id="witnessClockOnModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
@@ -530,7 +530,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>-->
 
 <!-- Shop Data Modal -->
 <div class="modal" id="shopDataModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -839,10 +839,10 @@
                         </div>
                     </div>
                     <div class="col-sm-8">
-                        <div class="margin-btn-rows" style="display: block;">
+                        <div class="margin-btn-rows" style="display: block;" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'">
                             <button class="btn btn-md  btn-primary " ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" > <span class="glyphicon glyphicon-time"></span></button> <span> {{vm.vari[0].INSERT_TIMER_OFF_TRANSACTION}}</span>
                         </div>
-                        <div class="margin-btn-rows" style="display: block;">
+                        <div class="margin-btn-rows" style="display: block;" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'">
                             <button class="btn btn-md  btn-default " ng-attr-title="{{vm.vari[0].CLOCK_ON}}" > <span class="glyphicon glyphicon-time"></span></button> <span> {{vm.vari[0].INSERT_TIMER_ON_TRANSACTION}}</span>
                         </div>
                         <div class="margin-btn-rows" style="display: block;">
@@ -863,7 +863,7 @@
         </div>
     </div>
 </div>
-<!--witness Modal-->
+<!--witness Modal
 <div class="modal" id="witnessModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -890,7 +890,7 @@
                     </div>
                     <div ng-if="vm.hasWitnessIframe" ng-hide="vm.witnessAuthenticated">
                         <iframe><p>remove this line for the real iframe</p>
-                            <!-- THIS IS AN IFRAME PLACEHOLDER..-->
+                            <!-- THIS IS AN IFRAME PLACEHOLDER..->
                             <p>Your browser does not support iframes.</p>
                         </iframe>
                     </div>
@@ -927,7 +927,7 @@
             </div>
         </div>
     </div>
-</div>
+</div>-->
 
 <!-- witness same as user error modal-->
 <div class="modal2 fade" id="witnessSameUserPrevModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" data-keyboard="false">
@@ -943,7 +943,7 @@
     </div>
 </div>
 
-<!-- witness previously clocked on error modal-->
+<!-- witness previously clocked on error modal
 <div class="modal" id="witnessPreviousClockOnModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -956,9 +956,9 @@
             </div>
         </div>
     </div>
-</div>
+</div>-->
 
-<!-- Serial Number Witness Modal -->
+<!-- Serial Number Witness Modal 
 <div class="modal2" id="witnessSerialModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
@@ -1017,7 +1017,7 @@
             </div>
         </div>
     </div>
-</div>
+</div>-->
 <!-- Witness Comment Warning Modal -->
 <div class="modal3" id="witnessCommentRequiredModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -1138,3 +1138,4 @@
 </div>
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipzoommemoform>
+<tipsfeclock lang='vm.vari[0]' pagescope='vm' style="z-index: 1080;"></tipsfeclock>
