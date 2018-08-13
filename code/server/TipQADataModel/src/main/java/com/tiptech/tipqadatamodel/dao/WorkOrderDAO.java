@@ -838,7 +838,8 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
 
-    private boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
+    private boolean updateGWorkOrderOperationStep(String updateField, UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
+        //TODO change to use StringBuffer for sql creation
         String sql = " UPDATE G_WORK_ORDER_OPERATION_STEPS SET WHO_MODIFIED_STEP = :modifiedBy, DATE_MODIFIED_STEP = :currentDate, \n";
         switch (updateField) {
             case "OPERATION_STATUS":
@@ -869,8 +870,11 @@ public class WorkOrderDAO extends BaseDAO {
                 + "                       AND ROUTE_REV <= :routeRev)";
 
         boolean success = false;
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql);
+        
+        if ( session == null ) {
+            session = sessionFactory.getCurrentSession();
+        }
+        NativeQuery query = session.createNativeQuery(sql);
         if (updateField.equals("OPERATION_STATUS")) {
             query.setParameter("operationStatus", request.getOperationStatus());
         } else if (updateField.equals("QTY_MFG")) {
@@ -890,15 +894,15 @@ public class WorkOrderDAO extends BaseDAO {
         return success;
     }
 
-    public boolean startOperationStep(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
+    public boolean startOperationStep(UpdateWorkOrderOperationStepsRequestDTO request, Session session) throws SQLException {
         boolean success = false;
-        success = updateGWorkOrderOperationStep("OPERATION_STATUS", request);
+        success = updateGWorkOrderOperationStep("OPERATION_STATUS", request, session);
         return success;
     }
 
     public boolean updateMfgQtyForWOCompletion(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
         boolean success = false;
-        success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request);
+        success = updateGWorkOrderOperationStep("QTY_AND_STATUS", request, null);
         return success;
     }
 
