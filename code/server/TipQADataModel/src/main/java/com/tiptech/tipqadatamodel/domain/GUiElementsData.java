@@ -1,4 +1,4 @@
-// LINT_TAG 5BB0D5ABDC4F08D4D70F1073BD27C099F69AF4A95E034C595C4DE3F03DCF9F03
+// LINT_TAG 82855B3912DD14EAB556333A79957CD542856BB359D3492D45DD7400EC545857
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -13,6 +13,8 @@ public class GUiElementsData  implements java.io.Serializable {
 
      private long GUiElementsDataPk;
      private String elementValue;
+     private String elementValue2;
+     private String elementValue3;
      private String whoModified;
      private Date dateModified;
      private long revision;
@@ -28,15 +30,6 @@ public class GUiElementsData  implements java.io.Serializable {
         this.revision = revision;
         this.moduleSn = moduleSn;
         this.elementId = elementId;
-    }
-    public GUiElementsData(long GUiElementsDataPk, String elementValue, String whoModified, Date dateModified, long revision, long moduleSn, long elementId) {
-       this.GUiElementsDataPk = GUiElementsDataPk;
-       this.elementValue = elementValue;
-       this.whoModified = whoModified;
-       this.dateModified = dateModified;
-       this.revision = revision;
-       this.moduleSn = moduleSn;
-       this.elementId = elementId;
     }
    
     public long getGUiElementsDataPk() {
@@ -88,6 +81,22 @@ public class GUiElementsData  implements java.io.Serializable {
 
     public void setElementId(long elementId) {
         this.elementId = elementId;
+    }
+
+    public String getElementValue2() {
+        return elementValue2;
+    }
+
+    public void setElementValue2(String elementValue2) {
+        this.elementValue2 = elementValue2;
+    }
+
+    public String getElementValue3() {
+        return elementValue3;
+    }
+
+    public void setElementValue3(String elementValue3) {
+        this.elementValue3 = elementValue3;
     }
 
 }

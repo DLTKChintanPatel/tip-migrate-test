@@ -1,4 +1,4 @@
-// LINT_TAG 4A81E893529BA8373E1111D0F08B7F6EC585733D48EDFA47283A26062B1C29A
+// LINT_TAG F069BD38383AC9B421AA673FA28880F49825FA0F8DEA95F9AF1BFF6CFDBA738D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -366,7 +366,9 @@ public class CustomDataCaptureService {
             GUiElementsData gUiElementsDataOld = customElementDao.getAlreadySavedData(elementData.getElementId(), moduleSn);
             GUiElementsData gUiElementsData = new GUiElementsData();
             if(gUiElementsDataOld != null) {
-                if(gUiElementsDataOld.getElementValue() == null? elementData.getElementValue() == null : gUiElementsDataOld.getElementValue().equals(elementData.getElementValue())){
+                if(gUiElementsDataOld.getElementValue() == null? elementData.getElementValue() == null : gUiElementsDataOld.getElementValue().equals(elementData.getElementValue())
+                    && gUiElementsDataOld.getElementValue2() == null? elementData.getElementValue2() == null : gUiElementsDataOld.getElementValue2().equals(elementData.getElementValue2())
+                    && gUiElementsDataOld.getElementValue3() == null? elementData.getElementValue3() == null : gUiElementsDataOld.getElementValue3().equals(elementData.getElementValue3())){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
@@ -379,6 +381,8 @@ public class CustomDataCaptureService {
                 gUiElementsData.setModuleSn(moduleSn);
             }
             gUiElementsData.setElementValue(elementData.getElementValue());
+            gUiElementsData.setElementValue2(elementData.getElementValue2());
+            gUiElementsData.setElementValue3(elementData.getElementValue3());
             gUiElementsData.setWhoModified(whoModified);
             gUiElementsData.setDateModified(dateUtils.getCurrentDBDate()); 
             success = customElementDao.saveOrUpdateElementData(gUiElementsData);

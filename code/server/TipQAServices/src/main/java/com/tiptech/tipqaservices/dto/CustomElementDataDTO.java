@@ -1,4 +1,4 @@
-// LINT_TAG C5E1CC5F208225E6AE03E750A39EE1256FCB4661A2ECA8F1BB6010257439565B
+// LINT_TAG C1D6FDE2B28CB2520499B43A6634773587738EAF3E72A3CBB56EB9922FC85D56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,8 @@ package com.tiptech.tipqaservices.dto;
 public class CustomElementDataDTO {
     
     private String elementValue;
+    private String elementValue2;
+    private String elementValue3;
     private long elementId;
 
     public String getElementValue() {
@@ -27,6 +29,22 @@ public class CustomElementDataDTO {
 
     public void setElementId(long elementId) {
         this.elementId = elementId;
+    }
+
+    public String getElementValue2() {
+        return elementValue2;
+    }
+
+    public void setElementValue2(String elementValue2) {
+        this.elementValue2 = elementValue2;
+    }
+
+    public String getElementValue3() {
+        return elementValue3;
+    }
+
+    public void setElementValue3(String elementValue3) {
+        this.elementValue3 = elementValue3;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG AF9FE1323705B8ECA0B197A82C22BAC5D1B6B43B808660F476315CDF7EF954D8
+// LINT_TAG E2FAABEB2A87188E30CF1A0BD28626EE0B1CCF5EC04BFA90364ADB21FB199EB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1110,6 +1110,8 @@ public class ShopFloorDAO extends BaseDAO {
                 for ( String serialNum : snList ) {
                     saveTrans.setSerialNum( serialNum );
                     SfeWitnessTrans tempSaveTrans = new SfeWitnessTrans();
+                    session.flush();
+                    session.clear();
                     BeanUtils.copyProperties( saveTrans, tempSaveTrans );
                     session.save( tempSaveTrans );
                 }

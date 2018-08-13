@@ -13,6 +13,12 @@
         <property name="elementValue" type="string">
             <column name="ELEMENT_VALUE" length="1020" />
         </property>
+        <property name="elementValue2" type="string">
+            <column name="ELEMENT_VALUE_2" length="20" />
+        </property>
+        <property name="elementValue3" type="string">
+            <column name="ELEMENT_VALUE_3" length="20" />
+        </property>
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8" />
         </property>
