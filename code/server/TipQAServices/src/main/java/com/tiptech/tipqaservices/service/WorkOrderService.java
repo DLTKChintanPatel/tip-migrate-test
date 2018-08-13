@@ -329,7 +329,7 @@ public class WorkOrderService {
         SaveWorkOrderResponseDTO response = new SaveWorkOrderResponseDTO();
         GWorkOrders workOrderNew = request.getWorkOrderRecord();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        if ( !request.isSkipSpecificRouting() ) {
+        if ( request.isSpecificRoutingInit() ) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
             //check Part number's Route code and  Routing Template Used or Work Order Template
             if (!isNull(gItemMaster.getRouteCodeSn())) {

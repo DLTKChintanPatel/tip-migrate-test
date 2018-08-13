@@ -50,8 +50,19 @@ public class SfeClockDAO extends BaseDAO {
         List<SfeClock> sfeClockList = cr.list();
         return sfeClockList;
     }
+    
+    public Boolean saveSfeClockRecord ( SfeClock sfeClockRecord, Session session ) throws Exception {
+        ZNextId zNextIdSfeClock = null;
+        if ( sfeClockRecord.getClockSn() == 0 ) {
+            zNextIdSfeClock = getNext( "SFE_CLOCK", sfeClockRecord.getBusinessUnit(), "CLOCK_SN" );
+            sfeClockRecord.setClockSn( zNextIdSfeClock.getNextId() );
+        }
+        sfeClockRecord.setClockInOutTime( dateUtils.getCurrentDBDate() );
+        session.save( sfeClockRecord );
+        return true;
+    }
 
-    public Boolean saveSfeClockRecord ( SfeClock sfeClockRecord ) throws SQLException {
+    public Boolean saveSfeClockRecord ( SfeClock sfeClockRecord ) throws Exception {
         Transaction tx = null;
         ZNextId zNextIdSfeClock = null;
         if ( sfeClockRecord.getClockSn() == 0 ) {
@@ -65,17 +76,18 @@ public class SfeClockDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            session.save( sfeClockRecord );
+            
+            saveSfeClockRecord( sfeClockRecord, session );
+            
             tx.commit();
-            session.close();
             isSuccess = true;
         } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
             }
-            session.close();
-            isSuccess = false;
             throw e;
+        } finally {
+            session.close();
         }
         return isSuccess;
     }

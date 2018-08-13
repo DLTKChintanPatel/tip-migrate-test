@@ -143,6 +143,9 @@ import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -211,6 +214,9 @@ public class ShopFloorService {
 
     @Autowired
     private SerialService serialService;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
     
     @Autowired
     private SFEToolUsageDAO sfeToolUsageDAO;
@@ -489,16 +495,60 @@ public class ShopFloorService {
 
     public BaseDTO saveDataWhenClockOnClockOffRecord ( SaveDataClockOnClockOffRequestDTO request ) throws Exception {
         BaseDTO response = new BaseDTO();
-        boolean isSuccessClock = false;
+        
         boolean isSuccessWoSteps = false;
-        isSuccessClock = sfeClockDAO.saveSfeClockRecord(request.getSfeClock());
-        if(request.getSfeClock().getTransactType().equals("I") && request.getgWorkOrderStep().getOperationStatus().equals("W")){
-            if(isSuccessClock){
-                isSuccessWoSteps = this.startWorkOrderOperation(request.getgWorkOrderStep());
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            
+            SfeClock newClock = request.getSfeClock();
+            String loginId = newClock.getLoginid() != null ? newClock.getLoginid() : userInfo.getLoginId();
+            String busUnit = newClock.getBusinessUnit() != null ? newClock.getBusinessUnit() : userInfo.getBusinessUnit();
+            
+            SfeClock lastClock = sfeClockDAO.getClockState( loginId, busUnit );
+            if ( lastClock != null ) {
+                if ( lastClock.getTransactType().equals(newClock.getTransactType()) ) {
+                    response.setMessage( lastClock.getTransactType().equals("I") ? "ALREADY_CLOCKED_ON" : "ALREADY_CLOCKED_OFF");
+                    return response;
+                }
+                if ( lastClock.getTransactType().equals("I") &&
+                        ( !lastClock.getOperationCode().equals(newClock.getOperationCode()) ||
+                           lastClock.getStepOrder() != newClock.getStepOrder() ||
+                           lastClock.getStepOrderSub() != newClock.getStepOrderSub() ) ) {
+                    response.setMessage("CLOCKED_ON_TO_OTHER");
+                    return response;
+                }
             }
-            if ( !isSuccessClock && !isSuccessWoSteps ) {
-                response.setMessage( "SAVE_FAILED" );
+            
+            sfeClockDAO.saveSfeClockRecord(newClock);
+            
+            UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
+            if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && "W".equals(stepRec.getOperationStatus()) ){
+                stepRec.setOperationStatus("S");
+                isSuccessWoSteps = workOrderDAO.startOperationStep(stepRec, session);
+                if ( isSuccessWoSteps ) {
+                    GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(stepRec.getWorkOrder(), stepRec.getBusinessUnit());
+                    if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
+                        record.setWorkOrderStatus( "WIP" );
+                        session.update(record);
+                    }
+                }
+                
+                if ( !isSuccessWoSteps ) {
+                    response.setMessage( "SAVE_FAILED" );
+                }
             }
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
         }
         return response;
     }
@@ -507,7 +557,7 @@ public class ShopFloorService {
         boolean success = false;
         if(request.getOperationStatus().equals("W")) {
             request.setOperationStatus("S");
-            boolean isSuccessWoSteps = workOrderDAO.startOperationStep(request);
+            boolean isSuccessWoSteps = workOrderDAO.startOperationStep(request, null);
             if( isSuccessWoSteps ) {
                 GWorkOrders record = woStatusDAO.getWorkOrderStatusRecord(request.getWorkOrder(), request.getBusinessUnit());
                 if ( !isNull( record ) && record.getWorkOrderStatus().equals( "REL" ) ) {
@@ -1563,6 +1613,7 @@ public class ShopFloorService {
         response.setCompPriorSerial(compPriorSerial);
         return response;
     }
+    
     public SerialListResponseDTO getNotWitnessedAssignedSNForOperation(SFEWitnessTransRequestDTO req){
         SerialListResponseDTO response = new SerialListResponseDTO();
         List<String> allNotWitnessed = getNotWitnessedSNForOperation(req).getSerialList();

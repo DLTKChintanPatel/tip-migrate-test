@@ -242,14 +242,16 @@ public class ShopFloorController {
     }
 
     @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
-    public BaseDTO getViewTimeList(@RequestBody SaveDataClockOnClockOffRequestDTO req){
+    public BaseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req){
         BaseDTO response = null;
         try {
-            response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
+            if ( req.validate() ) {
+                response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
+            }
         } catch (Exception e) {
             response = new BaseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage("Service failed due to unexpected exception.");
+            response.setMessage( "Unexpected exception: " + e.getMessage() );
         }
         return response;
     }

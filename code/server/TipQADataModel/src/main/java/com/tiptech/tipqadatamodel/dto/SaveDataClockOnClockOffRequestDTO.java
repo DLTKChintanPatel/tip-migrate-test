@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.SfeClock;
 public class SaveDataClockOnClockOffRequestDTO {
     private SfeClock sfeClock;
     private UpdateWorkOrderOperationStepsRequestDTO gWorkOrderStep;
+    
+    public SaveDataClockOnClockOffRequestDTO() {}
 
     public SfeClock getSfeClock() {
         return sfeClock;
@@ -32,5 +34,19 @@ public class SaveDataClockOnClockOffRequestDTO {
         this.gWorkOrderStep = gWorkOrderStep;
     }
     
-    
+    public boolean validate() {
+        StringBuilder message = new StringBuilder();
+        if ( sfeClock == null ) {
+            message.append( message.length() == 0 ? "Expected values:" : "" );
+            message.append( "\nsfeClock: null");
+        }
+        if ( gWorkOrderStep == null && "I".equals(sfeClock.getTransactType()) ) {
+            message.append( message.length() == 0 ? "Expected values:" : "" );
+            message.append( "\ngWorkOrderStep: null");
+        }
+        if ( message.length() > 0 ) {
+            throw new IllegalArgumentException(message.toString());
+        }
+        return true;
+    }
 }
