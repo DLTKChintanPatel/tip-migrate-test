@@ -229,7 +229,7 @@
                             <span class="title">{{vm.vari[0].CA}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="(vm.vari[0].ENVIRONMENT != 'PROD') && (vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)">
                         <a ng-click="vm.megaMenu('CH')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">

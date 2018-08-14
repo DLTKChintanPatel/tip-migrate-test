@@ -10,7 +10,7 @@ class TraceableConfigurationStateController extends TraceableConfigurationContro
         super( 'traceableconfiguration', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
         this.activate();
-        showFirstPane("ShopFloorSplitter");
+        //showFirstPane("ShopFloorSplitter");
     }
     activate () {
         super.activate();
