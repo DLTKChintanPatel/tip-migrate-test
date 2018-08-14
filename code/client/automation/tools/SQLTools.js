@@ -3,6 +3,7 @@
 var dotenv = require('dotenv').config({path: './process.env'});
 var oracledb = require('oracledb');
 const fs = require('fs');
+var c = requireHelper('CommonTools');
 //I'm leaving the below line, but it doesn't seem to work. I had to manually add a commit() statement into my connection.execute() functions
 oracledb.autoCommit = true;
 oracledb.poolTimeout = 30;
@@ -105,6 +106,7 @@ var SQLTools = function() {
         return new Promise(function(resolve,reject){
             self.oracleQuery(query,function(err,result) {
                 if(err !== null) { return reject(err); }
+                c.cleanseQueryData(result);
                 resolve(result);
             });
         });

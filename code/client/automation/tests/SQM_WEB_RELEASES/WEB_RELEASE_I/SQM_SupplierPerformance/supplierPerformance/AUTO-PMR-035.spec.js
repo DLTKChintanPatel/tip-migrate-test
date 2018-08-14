@@ -45,7 +45,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             //Get most recently calculated ratings for the chosen supplier and site code from above
             var ratingsQuery = 'select unique q.rating_type as "Rating Type", q.part_number as "Part Number", q.comm_ref as "Commodity Code", s.business_unit as "Business Unit", s.r_mnt as "Month", s.r_yr as "Year", a.ri_activity as "RI Activity", a.po_activity as "PO Activity", a.nc_activity as "NC Activity", s.overall as "Overall 1 Month", q.delivery_1_month as "Delivery 1 Month", s.q_overall as "Quality 1 Month", s.o_3_month as "Overall 3 Month Avg", q.delivery_3_month as "Delivery 3 Month Avg", s.q_3_month as "Quality 3 Month Avg", s.o_6_month as "Overall 6 Month Avg", q.delivery_6_month as "Delivery 6 Month Avg", s.q_6_month as "Quality 6 Month Avg", s.o_12_month as "Overall 12 Month Avg", q.delivery_12_month as "Delivery 12 Month Avg", s.q_12_month as "Quality 12 Month Avg" from sr_vendor_rate s inner join sr_vendor_rate_qm q on s.v_number = q.v_number and s.business_unit = q.business_unit and s.site_code = q.site_code and s.r_mnt = q.r_mnt and s.r_yr = q.r_yr inner join sr_vendor_rate_activity a on a.business_unit = s.business_unit and q.rate_fk = a.rate_fk where s.v_number = \'' + test.input.supplierId + '\' and s.site_code = \'' + test.input.siteCode + '\'  order by s.r_yr desc, s.r_mnt desc';
             sql.query(ratingsQuery).then(function (ratingsResults) {
-                c.cleanseQueryData(ratingsResults);
+                // c.cleanseQueryData(ratingsResults);
                 test.expected = ratingsResults[0];
                 console.log('test.expected: ', test.expected);
             });
@@ -55,13 +55,14 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         loginPage.fullLogin();
         go.to(smQuery);
     });
-
+    
     it('should display the most recent ratings on the Supplier Master - Current Rating tab', function () {
-        var supplierList = new TipGrid(smQuery.supplierMasterGrid);
-        supplierList.selectRow({
+        test.supplierList = new TipGrid(smQuery.supplierMasterGrid);
+        test.supplierList.selectRow({
             'Supplier': test.input.supplierId,
             'Site Code': test.input.siteCode
         });
+
         go.to(smCurrentRating);
         expect(smCurrentRating.businessUnitField.getAttribute('value')).toEqual(businessUnit);
         expect(smCurrentRating.riActivityField.getAttribute('value')).toEqual(test.expected['RI Activity']);

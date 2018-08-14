@@ -78,7 +78,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             sql.query(rQuery).then(function (sub_result) {
                 // console.log('rQuery result: ', sub_result);
                 test.rRecords = sub_result;
-                c.cleanseQueryData(test.rRecords);
+                // c.cleanseQueryData(test.rRecords);
                 console.log('test.rRecords: ', test.rRecords);
             });
 
@@ -87,7 +87,7 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
             sql.query(sQuery).then(function (sub_result) {
                 console.log('sQuery result: ', sub_result);
                 test.sRecords = sub_result;
-                c.cleanseQueryData(test.sRecords);
+                // c.cleanseQueryData(test.sRecords);
             });
         });
         go.to(processMonthlyResults);

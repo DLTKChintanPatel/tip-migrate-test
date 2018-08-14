@@ -33,15 +33,15 @@ var Navigation = function () {
             }).then(function (continueLooking) {
                 return continueLooking ?
                     navigateTo(page) :
-                    // true;
-                    console.log("Navigated to page: " + desiredPage.name);
+                    true;
+                    // console.log("Navigated to page: " + desiredPage.name);
             });
         }
 
         //If the desired page has a link, use the navigate method above.
         //Else if the desired page has a URL, go to that URL directly.
         //Else return error message because the page can't be navigated to.
-        return !(typeof desiredPage.link === "undefined") ? navigateTo(desiredPage) : !(typeof desiredPage.url === "undefined") ? browser.get(desiredPage.url) : console.error('No link or URL defined. Unable to navigate to desired page: ' + desiredPage.name);
+        return !(typeof desiredPage.link === "undefined") ? browser.wait(navigateTo(desiredPage)) : !(typeof desiredPage.url === "undefined") ? browser.get(desiredPage.url) : console.error('No link or URL defined. Unable to navigate to desired page: ' + desiredPage.name);
     };
 
     self.logOut = function() {

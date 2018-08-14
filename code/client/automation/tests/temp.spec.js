@@ -12,11 +12,19 @@ var poDelivery = requirePO('ProcessMonthlyResults/PODelivery');
 var receivingQuality = requirePO('ProcessMonthlyResults/ReceivingQuality');
 var qualitative = requirePO('ProcessMonthlyResults/Qualitative');
 var data = require('../data/databases/ora12cr2-dt/test_710/pmr001.module');
+
 var supplierMaster = requirePO('SupplierMaster');
 var smQuery = requirePO('SupplierMaster/Query');
 var smGeneral = requirePO('SupplierMaster/General');
 var smAddress = requirePO('SupplierMaster/Address');
 var smCurrentRating = requirePO('SupplierMaster/CurrentRating');
+
+var viewMonthlyResults = requirePO('ViewMonthlyResults');
+var vmQuery = requirePO('ViewMonthlyResults/Query');
+var vmSupplierList = requirePO('ViewMonthlyResults/SupplierList');
+var vmBySupplier = requirePO('ViewMonthlyResults/BySupplier');
+var vmByPartNumber = requirePO('ViewMonthlyResults/ByPartNumber');
+var vmByCommodityCode = requirePO('ViewMonthlyResults/ByCommodityCode');
 var em = requirePO('Modals/Error');
 var general = requirePO('SupplierCategory/General');
 var oneMonth = requirePO('ProcessMonthlyResults/OneMonth');
@@ -42,11 +50,15 @@ describe('Temp Test', function () {
     var date = new Date();
     var currentMonth = (date.getMonth() + 1).toString();
     var currentYear = date.getFullYear().toString();
+    // var supplier = "ABBY''S ARTISTS";
 
     beforeAll(function () {
         //Get list of supplier + site code + most recent rating month/year combos that have not been rated for THIS month
+        // var supplierQuery = 'select unique s.v_number as "SUPPLIER", s.site_code as "SITE CODE" from sr_vendor_rate s where s.v_number = \'' + supplier + '\' and business_unit = \'ORA\' and s.site_code is not null';
         var supplierQuery = 'select unique s.v_number as "SUPPLIER", s.site_code as "SITE CODE" from sr_vendor_rate s inner join g_vendor g on g.v_number = s.v_number and g.business_unit = s.business_unit where g.parent_v_number is null and s.site_code is not null and s.site_code <> \'N/A\' and s.business_unit = \'' + businessUnit + '\'';
         sql.query(supplierQuery).then(function (supplierResult) {
+            // c.cleanseQueryData(supplierResult);
+            // console.log('supplierResult: ', supplierResult);
             since('No usable data returned from SQL query.').expect(supplierResult.length > 0).toBe(true);
             console.log('Size of returned supplierResults: ' + supplierResult.length);
             var num = chance.integer({
@@ -67,45 +79,23 @@ describe('Temp Test', function () {
         browser.waitForAngularEnabled(false);
         loginPage.fullLogin();
         // go.to(processMonthlyResults);
-        go.to(smQuery);
+        go.to(vmQuery);
     });
 
     it('should display the most recent ratings on the Supplier Master - Current Rating tab', function () {
-        var supplierList = new TipGrid(smQuery.supplierMasterGrid);
-        supplierList.selectRow({
-            'Supplier': test.input.supplierId,
-            'Site Code': test.input.siteCode
-        });
+        // console.log(test.input.supplierId);
+        vmQuery.supplierIdField.click().clear().sendKeys(test.input.supplierId);
+        vmQuery.okButton.click();
 
-        // go.to(smGeneral);
+        since(vmSupplierList.name + ' did not display as expected after searching for supplier ' + test.input.supplierId).expect(vmSupplierList.scope.isPresent()).toBe(true);
 
-        var fakeSupplier = {
-            supplierId: 'fakeSupplierId',
-            supplierName: 'fakeSupplierName',
-            siteCode: 'fakeSiteCode'
-        };
+        // var supplierList = new TipGrid(vmSupplierList.supplierListGrid);
+        // supplierList.selectRow({
+        //     'Supplier': test.input.supplierId,
+        //     'Site Code': test.input.siteCode
+        // });
 
+        // expect(vmBySupplier.scope.isPresent()).toBe(true);
         
-        go.to(smCurrentRating);
-        // supplierMaster.validateCurrentSupplier(test.input);
-        expect(smCurrentRating.businessUnitField.getAttribute('value')).toEqual(businessUnit);
-        // expect(smCurrentRating.businessUnitField.getAttribute('value')).toBe("intentional failure");
-
-        var quickSupplier = {
-            processBy: "bySupplierRadio",
-            supplierId: "1",
-        }
-
-        var desiredRow = {
-            'PO Number': '6575'
-        };
-
-        go.to(processMonthlyResults);
-        processMonthlyResults.enterData(quickSupplier);
-        processMonthlyResults.calculateButton.click();
-        go.to(poDelivery);
-        var poGrid = new TipGrid(poDelivery.poDeliveryGrid);
-        poGrid.selectRow(desiredRow);
-        // browser.sleep(15000);
     });
 });

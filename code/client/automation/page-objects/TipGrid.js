@@ -7,7 +7,6 @@ function TipGrid(grid) {
     this.tg = grid;
     this.headers = this.tg.$('tr.dx-header-row').$$('td');
     this.headerMappings = this.mapHeaders();
-    this.lastRow = this.getLastRow();
     //I'm intentionally NOT mapping the grid on object instantiation because it can be a lengthy process depending on size 
     //and the test may instantiate the object before Protractor is even on a page with the desired grid.
     this.gridData = [];
@@ -48,7 +47,7 @@ function TipGrid(grid) {
 TipGrid.prototype.isEmpty = function () {
     var self = this;
     return self.noData.getAttribute('class').then(function (classes) {
-        console.log('classes: ', classes);
+        // console.log('classes: ', classes);
         return classes.includes('dx-hidden') === false;
     });
 };
@@ -57,12 +56,12 @@ TipGrid.prototype.isEmpty = function () {
 
 TipGrid.prototype.selectRow = function (desiredRow) {
     var self = this;
-    self.findXpath(desiredRow).then(function(xpathStr) {        
+    return browser.wait(self.findXpath(desiredRow).then(function(xpathStr) {        
         var elemToClick = self.tg.element(by.xpath(xpathStr));
-        self.scrollToGridElem(elemToClick).then(function() {
-            elemToClick.click();
+        return self.scrollToGridElem(elemToClick).then(function() {
+            return elemToClick.click();
         });
-    });
+    }));
 }
 
 TipGrid.prototype.findXpath = function (desiredRow) {
@@ -78,9 +77,9 @@ TipGrid.prototype.findXpath = function (desiredRow) {
         Then this function will build an xpath searching for a TR element containing TD elements that match all of the desiredRows elements.
     */
     var self = this;
-    var end = ']';
-    var separator = '][';
-    var xpathStr = '//tr[';
+    var end = "]";
+    var separator = "][";
+    var xpathStr = "//tr[";
     var count = 0;
     var continueMapping = true;
     var keys = Object.keys(desiredRow);
@@ -89,7 +88,10 @@ TipGrid.prototype.findXpath = function (desiredRow) {
         xpathStr = xpathStr;
         return new Promise(function (resolve) {
                 self.getColumnIndex(keys[count]).then(function (colIndex) {
-                    xpathStr = xpathStr + './/td[@aria-colindex=\'' + colIndex + '\' and text()=\'' + desiredRow[keys[count]] + '\']';
+                    //No solution to escape quotes if desired string contains both double and single quotes at the moment.
+                    xpathStr = desiredRow[keys[count]].includes("'")
+                        ? xpathStr + ".//td[@aria-colindex=\"" + colIndex + "\" and text()=\"" + desiredRow[keys[count]] + "\"]"
+                        : xpathStr + './/td[@aria-colindex=\'' + colIndex + '\' and text()=\'' + desiredRow[keys[count]] + '\']';
                     count++;
                 }).then(function () {
                     xpathStr += count === keys.length ? end : separator;
@@ -393,6 +395,7 @@ TipGrid.prototype.scrollToTop = function () {
 TipGrid.prototype.getLastRow = function () {
     var self = this;
     return self.tg.$('div.dx-gridbase-container').getAttribute('aria-rowcount').then(function (rowCount) {
+        // console.log('rowCount: ', rowCount);
         return parseInt(rowCount);
     });
 };
@@ -555,6 +558,9 @@ TipGrid.prototype.scrollToGridElem = function(elem) {
     c.scrollTo(rows.last());
     self.scrollToTop();
     var continueScrolling = true;
+    self.getLastRow().then(function(last) {
+        self.lastRow = last;
+    });
 
     function scroll(elem) {
         elem = elem;
