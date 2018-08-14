@@ -182,7 +182,7 @@ class AppController extends ComponentController {
                 if(!showSfe){
                     $( "#sfeMenu").remove();
                 }
-                let hideNC = (this.userData.moduleId != this.enums.MODULE_NAME.SFE) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier))
+                let hideNC = ((this.userData.moduleId != this.enums.MODULE_NAME.SFE) && (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)))
                 if(hideNC){
                     $( "#ncMenu").remove();
                 }
@@ -2114,7 +2114,7 @@ class AppController extends ComponentController {
     getReceivingInspection(lang) {
         let megaMenu = {
             "megaMenu": {
-                "heading": "Receiving Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                "heading": "Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
                         "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
@@ -2123,7 +2123,7 @@ class AppController extends ComponentController {
                                 "li": [
                                     {
                                         "isVisible": this.userCanViewPage('RIfrmRIInspect2'),
-                                        "name": "Receiving / Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "name": "Source Inspection",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                         "url": "app.sourceinspection.sourcelist"
                                     }
                                 ]
