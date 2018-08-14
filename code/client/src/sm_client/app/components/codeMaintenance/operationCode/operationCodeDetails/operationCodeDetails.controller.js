@@ -349,6 +349,10 @@ class OperationCodeDetailsController extends OperationCodeController {
 
                 if ( this.openWorkOrderListGridData.length > 0 || this.routeCodeTemplateListGridData.length > 0 ) {
                     angular.element( "#updateOperationCodeModal" ).modal( "show" );
+                    this.routeCodeUpdateDisable = false
+                    this.woUpdateDisable = true
+                    this.enableDisableBasedOnUpdate("routeCodeUpdateDisable",this.routeCodeTemplateListGridData)
+                    // this.enableDisableBasedOnUpdate("woUpdateDisable",this.openWorkOrderListGridData)
                     // let self = this
                     // setTimeout(function(){
                     this.openWorkOrderListGridConfig = this.getOpenWorkOrderGridConfig( this );
@@ -478,13 +482,28 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
                             this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
                         }
+                        this.enableDisableBasedOnUpdate("routeCodeUpdateDisable",this.routeCodeTemplateListGridData)
                     }
                 }
             } );
         } else {
-            angular.element( "#updateOperationCodeModal" ).modal( "hide" );
+            // angular.element( "#updateOperationCodeModal" ).modal( "hide" );
             this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE;
             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
+        }
+    }
+
+    enableDisableBasedOnUpdate(propertyTobeUpdated, gridData){
+        if(!gridData || gridData.length == 0){
+            this[propertyTobeUpdated] = true
+        }
+        else{
+            let updatedRecordsList = gridData.filter(function(record){
+                return record.updated == "T"
+            })
+            if(updatedRecordsList.length == gridData.length){
+                this[propertyTobeUpdated] = true
+            }
         }
     }
 
@@ -531,11 +550,12 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
                             this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
                         }
+                        this.enableDisableBasedOnUpdate("woUpdateDisable",this.openWorkOrderListGridData)
                     }
                 }
             } );
         } else {
-            angular.element( "#updateOperationCodeModal" ).modal( "hide" );
+            // angular.element( "#updateOperationCodeModal" ).modal( "hide" );
             this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE;
             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
         }

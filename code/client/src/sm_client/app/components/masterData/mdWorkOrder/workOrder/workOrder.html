@@ -3,8 +3,8 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.workOrder">
-                <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <input id="workOrder" class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.workOrder">
+                <span ng-click="vm.queryWorkOrder()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -23,7 +23,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
                 <input id="partNumber" class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber">
-                <span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span ng-click="vm.insertPartNumber()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -49,7 +49,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="customerId">{{vm.vari[0].CUSTOMER_NUM}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.customerId">
-                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
                 <!-- <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
@@ -61,7 +61,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="orderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.orderQty">
+                <input id="orderQty" class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.orderQty">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_RELEASED}}</label>
@@ -77,7 +77,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="contract">{{vm.vari[0].CONTRACT}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.contract">
-                <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span ng-click="vm.openContractFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -95,12 +95,12 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="planner">{{vm.vari[0].PLANNER}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.planner">
-                <span ng-click="vm.drilldownPlanner()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                <span ng-click="vm.drilldownPlanner()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="project">{{vm.vari[0].PROJECT}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.project">
-                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span ng-click="vm.openProjectFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -114,14 +114,14 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="productGroup">{{vm.vari[0].PRODUCT_GROUP}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.productGroup">
-                <span ng-click="vm.queryProductGroup()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span ng-click="vm.queryProductGroup()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="productSubgroup">{{vm.vari[0].PROD_SUB_GROUP}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.productSubgroup">
-                <span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span ng-click="vm.openProductSubGroupFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -139,7 +139,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
                 <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.workSupervisor">
-                <span ng-click="vm.drilldownSupervisor()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
+                <span ng-click="vm.drilldownSupervisor()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="fracasIdentifier">{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
@@ -192,7 +192,7 @@
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="templateRouteCodeUsed">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
                     <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.templateRouteCodeUsed">
-                    <span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                    <span ng-click="vm.openRouteCode()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
@@ -235,7 +235,7 @@
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="woRoutingTemplate">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
                     <input class="form-control  text-uppercase input-sm" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplate">
-                    <span class="form-control-feedback" ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
+                    <span class="form-control-feedback" ng-hide="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>

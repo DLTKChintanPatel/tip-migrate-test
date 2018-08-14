@@ -27,6 +27,7 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import sfeTraceableConfiguration from './sfeTraceableConfiguration/sfeTraceableConfiguration';
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
 import zoommemoform from '../common/zoomMemoForm/zoomMemoForm';
+import sfeClock from '../common/sfeClock/sfeClock';
 import 'angular-ui-sortable';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
@@ -48,7 +49,8 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     sfeTraceableConfiguration.name,
     'infodrilldownform',
     'twopaneform',
-    'zoommemoform'
+    'zoommemoform',
+    'sfeclock'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
