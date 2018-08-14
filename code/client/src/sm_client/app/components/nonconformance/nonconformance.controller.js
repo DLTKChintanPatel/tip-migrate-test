@@ -43,6 +43,10 @@ class NonconformanceController extends ComponentController {
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
             $state.go( this.$state.previousState.name );
         }
+        
+        if(this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
+            showFirstPane("ShopFloorSplitter");
+        }
     }
 
     getUserHasEditAccess ( thisScope ) {
@@ -612,12 +616,16 @@ class NonconformanceController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
-            showFirstPane("ShopFloorSplitter");
+            if(this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
+                showFirstPane("ShopFloorSplitter");
+            }                
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
             angular.element( '#pageContent' ).addClass( "no-margin" );
-            hideFirstPane("ShopFloorSplitter");
+            if(this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
+                hideFirstPane("ShopFloorSplitter");
+            }
         }
     }
 
