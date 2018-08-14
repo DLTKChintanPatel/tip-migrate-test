@@ -1151,7 +1151,7 @@ public class ShopFloorService {
                 snTransCurrRecord.setOpControlManufacturing(request.getCurrentWoOperationStep().getOpControlManufacturing());
                 snTransCurrRecord.setOpControlOsp(request.getCurrentWoOperationStep().getOpControlOsp());
                 snTransCurrRecord.setDateCodeQuantity(1L);
-                snProcDAO.saveSnTransCurr(snTransCurrRecord);
+                snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
             }
         }
         this.updateSnTransToSpecificInstructionRelation(request);

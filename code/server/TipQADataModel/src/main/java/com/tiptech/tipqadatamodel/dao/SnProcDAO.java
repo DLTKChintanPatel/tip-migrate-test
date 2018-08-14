@@ -125,8 +125,9 @@ public class SnProcDAO extends BaseDAO {
         cr.add( Restrictions.eq( "businessUnit", aRequest.getBusinessUnit() ) );
         return (SnTransCurr) cr.uniqueResult();
     }
+      
 
-    public SnTransSnDTO saveSnTransCurr ( SnTransCurr snTransCurr ) throws Exception {
+    public SnTransSnDTO saveSnTransCurr ( SnTransCurr snTransCurr, SnProcRequestDTO aRequest) throws Exception {
         SnTransSnDTO response = new SnTransSnDTO();
         Session session = sessionFactory.getCurrentSession();
         ZNextId zNextId = null;
@@ -188,7 +189,40 @@ public class SnProcDAO extends BaseDAO {
             snTransHist.setPartRev( snTransCurr.getPartRevision() );
             snTransHist.setDefectnum( "0" );
             snTransHist.setRetestInsp( snTransCurr.getReworkStep() );
-            saveSnTransHist( snTransHist );
+            
+            if(aRequest != null){
+                snTransHist.setOperation(aRequest.getOperationCode());
+                snTransHist.setOpcodeRevision(aRequest.getOpCodeRevision());
+                snTransHist.setDateCodeQuantity(aRequest.getDateCodeQuantity());
+                snTransHist.setDefectnum(aRequest.getDefectCode());
+                snTransHist.setDefectQty(aRequest.getDefectQty());
+                snTransHist.setRetestInsp(aRequest.getReinspect() != null && aRequest.getReinspect() ? "T" : "F");
+                snTransHist.setAttachmentGrp(aRequest.getAttachmentGrp());
+                snTransHist.setIsAttachmentRevised(aRequest.isIsAttachmentRevised() ? "T" : "F");
+                snTransHist.setFailureSn(aRequest.getFailureSn());
+                snTransHist.setFailureGrouping(aRequest.getFailureGrouping());
+                snTransHist.setFailureParent(aRequest.getFailureParent());
+                snTransHist.setInspectPartRevision(aRequest.getInspectionPartRev());
+                snTransHist.setSnPopupType(aRequest.getSnPopupType());
+                snTransHist.setCustomPopRevision(aRequest.getCustomPopupRevision());
+                snTransHist.setComponent(aRequest.getComponentPart());
+                snTransHist.setDateCode(aRequest.getDateCode());
+                snTransHist.setHeatCode(aRequest.getHeatCode());
+                snTransHist.setLotCode(aRequest.getLotCode());
+                snTransHist.setTraceCode(aRequest.getTraceCode());
+                snTransHist.setOperresp(aRequest.getOperator());  
+                snTransHist.setDesignate(aRequest.getDesignate());
+                snTransHist.setCompvend(aRequest.getCompVend());
+                snTransHist.setSiteCode(aRequest.getSiteCode());
+                snTransHist.setPartRev(aRequest.getPartRevision());
+                
+               // snTransHist.setLineQty(0L); //TODO : Buy off Quantity NC was not developed for GE. Hence defaulting it to Zero.
+                if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
+                    snTransHist.setOpControlInspection(aRequest.getOpControlInspection());
+                }
+                snTransHist.setTransHistMtsn(aRequest.getTransHistMtsn());
+            }
+            response.setSnTransHistSn(saveSnTransHist(snTransHist));
 
         } catch ( Throwable e ) {
             throw e;
@@ -819,7 +853,7 @@ public class SnProcDAO extends BaseDAO {
                 snTransCurrRecord.setNextOperation( "" );
                 snTransCurrRecord.setNextOperationStepOrder( 0L );
                 snTransCurrRecord.setNextOperationStepOrderSub( 0L );
-                saveSnTransCurr( snTransCurrRecord );
+                saveSnTransCurr( snTransCurrRecord, null );
             }
 
             tx.commit();
@@ -894,7 +928,7 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurrRecord.setNextOperation( "" );
                     snTransCurrRecord.setNextOperationStepOrder( 0L );
                     snTransCurrRecord.setNextOperationStepOrderSub( 0L );
-                    saveSnTransCurr( snTransCurrRecord );
+                    saveSnTransCurr( snTransCurrRecord, null );
 
                     //get SN_UPPER_LEVEL TRANSACTION
                     SnUpperLevel originalSnUpper = itemDAO.getPnBySnUpperLevel( businessUnit, gSerialAssign.getSerialnum() );
@@ -958,7 +992,7 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurr.setNextOperation( "NOOP FOUND" );
                     snTransCurr.setNextOperationStepOrder( 0L );
                     snTransCurr.setNextOperationStepOrderSub( 0L );
-                    saveSnTransCurr( snTransCurr );
+                    saveSnTransCurr( snTransCurr , null );
                 }
             }
             tx.commit();
