@@ -194,7 +194,7 @@
                             <span class="title">Favorites</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
                         <a ng-click="vm.megaMenu('MASTER_DATA')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Favorites">
@@ -269,12 +269,12 @@
                             <span class="title">{{vm.vari[0].NC}}</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
+                    <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)">
                         <a ng-click="vm.megaMenu('RI')">
                             <span class="left-menu-icon">
-                                <img src="images/icons/receiving_inspection.png" title="Receiving Inspection">
+                                <img src="images/icons/receiving_inspection.png" title="Source Inspection">
                             </span>
-                            <span class="title">Receiving Inspection</span>
+                            <span class="title">{{vm.vari[0].SI}}</span>
                         </a>
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
@@ -294,7 +294,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item">
+                    <li class="nav-item" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)">
                         <a ng-click="vm.megaMenu('SM')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
