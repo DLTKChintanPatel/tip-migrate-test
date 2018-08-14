@@ -1,4 +1,4 @@
-// LINT_TAG C13D79C4308AD26E505A7D03656241E6D22C2DC8AB530B94A1B1AAA69781B232
+// LINT_TAG D25806E5628146CE0497245408E1AA5195FDB368EA50FC155B1F0D5EB0ADEF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -56,6 +56,47 @@ class DataSegmentController extends ComponentController {
 
     deleteSegment(){
         this.segmentScope.$broadcast('DELETE_SEGMENT');
+    }
+
+    prevRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedDataSegment = record;
+        this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
+    }
+
+    allowPrev () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG A95520E6CBCBDCC81A8785349FC6A521FEB465649FDBA3B15BB89D54B565EA28
+// LINT_TAG 5DA9371A0379C85E62C5B304D94B61F39095DB703B97C04083F425DC6F36A6C4
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -29,7 +29,7 @@ class DataSegmentListController extends DataSegmentController {
             self1.dataSegmentListGridConfig = self1.listGetGridConfig(self1);
             self1.segmentTypeList = self1.dataSegmentService.getSegmentTypeList(self1.vari[0]);
         });
-        $scope.$on('DATA_SEGMENT_CHANGED', function( event ){
+        $scope.$on('SEGMENT_RECORD_CHANGED', function( event ){
             self1.changeSelectedRow();
          });
 
@@ -57,30 +57,28 @@ class DataSegmentListController extends DataSegmentController {
         gridConfig.scrolling = {
             mode: 'virtual'
         }
-        gridConfig.height = 500
-        gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+        gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             let dataGrid = getGridInstance(self.dataSegmentListGridContainer);
 
-            if(this.domain.dataSegmentGridData.length > 0){
-                let filter =  dataGrid.getCombinedFilter();
+            if(this.domain.dataSegmentGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
-                let sortOptions =  dataGrid.getDataSource().sort();
+                let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = self.domain.currentSelectedDataSegment;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
                     if(rowData){
+                        this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedDataSegment = rowData;
                     }
-                } else if ( lastSelectedRow ){
+                } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 
@@ -106,10 +104,6 @@ class DataSegmentListController extends DataSegmentController {
                     });
                 }
             }
-        }
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-
         }
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);

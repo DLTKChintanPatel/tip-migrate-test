@@ -1,4 +1,4 @@
-// LINT_TAG A87A0AD0A47E1FE9D4B49C10A5D5F5F6EE285FB03D8DAA7375585C302694F89A
+// LINT_TAG 96430DF5068C03D52D3AE13401AD15713B857003B8FABB7FE25543638585BEDF
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -15,6 +15,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
+        super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
         this.setUserAccess();
@@ -203,6 +204,34 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.domain.saveDataDisable = true;
             }
         } );
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                if ( !this.domain.saveDataDisable ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#warningModal' ).modal( 'show' );
+                }
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                $log.info( "unloadHandler" );
+                super.cleanup();
+                this.addCustomElement();
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
     
   

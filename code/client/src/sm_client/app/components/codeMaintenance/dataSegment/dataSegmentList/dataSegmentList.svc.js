@@ -1,4 +1,4 @@
-// LINT_TAG 56DCC2ABC62AD1922EE5DA28898500549BFDAC0521BBC0836A179485B4B65963
+// LINT_TAG F21287FA425C12C810C82F9F989F1CC2739285C35DDAD434F8ABBF70D611DD66
 'use strict';
 
 class dataSegmentListService {
@@ -23,7 +23,7 @@ class dataSegmentListService {
                 caption: lang.SEGMENT_TYPE,
                 cellTemplate: function (container, options) {
                     let segmentType = segmentTypeList.find( x => x.id === options.data.elementType );
-                    container[0].innerText = options.data.elementType ? segmentType.name : "";
+                    container[0].innerText = segmentType ? segmentType.name : options.data.elementType;
                 }
             },
             {            
