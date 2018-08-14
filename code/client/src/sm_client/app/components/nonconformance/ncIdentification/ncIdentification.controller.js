@@ -483,6 +483,9 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.getNcRecordInfo( data );
                             super.ncDataWasSaved ();
+                            if(this.domain.isShopFloorNc){
+                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                            }
                         }
                     } );
             }
