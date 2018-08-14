@@ -125,6 +125,10 @@ class ShopFloorExecutionController extends ComponentController {
             self.buildQuickEntry( self.vari[0] );
         } );
 
+        $scope.$on( 'UPDATE_STEP_NC_STATUS', function () {
+            self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+        } );
+
         this.allowQEFind = true;
 
         this.getSessionVars();

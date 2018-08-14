@@ -79,22 +79,23 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.domain.createNewDisable = true;
             }
         }
-        // this.attachmentSettings = {
-        //     isViewOnly: this.screenIsViewOnly,
-        //     moduleType: "G",
-        //     canInsertAttachment: true,
-        //     maxAttachmentSize: 0,
-        //     allowProprietary: false,
-        //     canShowProprietary: false,
-        //     businessUnit: "",
-        //     attachmentGrp: 0,
-        //     viewingDoc: false
+        // this.dmTemplateAttachmentSettings = {
+        //     "isViewOnly":          false,
+        //     "moduleType":          "SFE",
+        //     "canInsertAttachment": true,
+        //     "maxAttachmentSize":   0,
+        //     "allowProprietary":    false,
+        //     "canShowProprietary":  false,
+        //     "businessUnit":        "",
+        //     "attachmentGrp":       0,
+        //     "viewingDoc":          false,
+        //     "useDmTemplate":       true
         // };
 
-        // this.setupAttachBars(this.attachmentSettings);
-
-        // this.attachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate
-        // this.attachmentSettings.attachmentGrp = this.operationRecord.businessUnit
+        // this.setupAttachBars(this.dmTemplateAttachmentSettings);
+        // this.dmTemplateAttachmentSettings.businessUnit = this.operationRecord.businessUnit
+        // this.dmTemplateAttachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate
+        // this.dmTemplateAttachmentSettings.isViewOnly = this.screenIsViewOnly;
     }
 
     createNewOperationCode () {
@@ -158,6 +159,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.screenIsViewOnly = false;
         // this.standardDispoAttachSettings.businessUnit = this.userData.businessUnit
         // this.standardDispoAttachSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;
+        // this.dmTemplateAttachmentSettings.isViewOnly = this.screenIsViewOnly;
     }
 
     openAuditTrailModal () {
@@ -350,7 +352,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                 if ( this.openWorkOrderListGridData.length > 0 || this.routeCodeTemplateListGridData.length > 0 ) {
                     angular.element( "#updateOperationCodeModal" ).modal( "show" );
                     this.routeCodeUpdateDisable = false
-                    this.woUpdateDisable = true
+                    this.woUpdateDisable = false
                     this.enableDisableBasedOnUpdate("routeCodeUpdateDisable",this.routeCodeTemplateListGridData)
                     // this.enableDisableBasedOnUpdate("woUpdateDisable",this.openWorkOrderListGridData)
                     // let self = this

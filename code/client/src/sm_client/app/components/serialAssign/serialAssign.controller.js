@@ -1673,6 +1673,8 @@ class SerialAssignController extends ComponentController {
                 angular.element( '#warningMessYesNoSerialAssign' ).modal( 'show' );
             } else if ( this.enableDefaultOperationCodeForNewTC ) {
                 this.useDefaultOpCode( true );
+            } else if ( !this.enableDefaultOperationCodeForNewTC ) {
+                this.useDefaultOpCode( false );
             }
         } );
     }

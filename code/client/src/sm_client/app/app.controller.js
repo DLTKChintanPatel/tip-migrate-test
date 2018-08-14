@@ -163,12 +163,13 @@ class AppController extends ComponentController {
         };
         this.waitForUserData = () => {
             if (typeof (this.dataService.getUser()) == 'object') {
+                
                 //variable exists, do what you want
                 this.userData = this.dataService.getUser().getUserData();
 
                 this.vari = this.dataService.returnLanguage();
 
-                if (!this.vari) {
+               if (!this.vari) {
                     this.initLanguage($timeout);
                 }
                 this.userData.listOfDashboardQueries = this.normalizeSQMDashboardQueries(this.userData.sqmdashboardQueries);
@@ -178,11 +179,14 @@ class AppController extends ComponentController {
                 this.buHomeScreenAttachSettings.allowProprietary = (this.userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.canShowProprietary = (this.userData.businessUnitObj.proprietaryAttachments == "T");
                 this.buHomeScreenAttachSettings.businessUnit = this.userData.businessUnit;
-                let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE) && self.vari[0].ENVIRONMENT != 'PROD';
+                let showSfe = (self.userData.moduleId == self.enums.MODULE_NAME.SFE);
+                console.log("self.vari.length ==> " + self.vari.length);
+                console.log("self.vari.toString ==> " + self.vari[0].toString());
+                 console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
                 if(!showSfe){
                     $( "#sfeMenu").remove();
                 }
-                let hideNC = ((this.userData.moduleId != this.enums.MODULE_NAME.SFE) && (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)))
+                let hideNC = ((showSfe) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)))
                 if(hideNC){
                     $( "#ncMenu").remove();
                 }
