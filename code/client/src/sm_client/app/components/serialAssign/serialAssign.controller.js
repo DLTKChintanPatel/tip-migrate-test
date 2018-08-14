@@ -1502,13 +1502,8 @@ class SerialAssignController extends ComponentController {
 
         this.serialAssignService.autoAssignSerialNumbersToWO( params ).then ( ( data ) => {
             if ( data.message ) {
-                if ( self.vari[0][data.message] ) {
-                    self.warningMessage = self.vari[0][data.message];
-                    angular.element( '#snAssignWarnModel' ).modal( 'show' );
-                } else {
-                    self.warningMessage = data.message;
-                    angular.element( '#snAssignWarnModel' ).modal( 'show' );
-                }
+                self.warningMessage = self.getVariMessage(data.message);
+                angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
                 self.snRangeGridData = [];
                 self.workOrderData.partNumber = self.origWoPartNumber;

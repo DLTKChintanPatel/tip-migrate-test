@@ -1492,6 +1492,7 @@ class ShopFloorExecutionController extends ComponentController {
         var self = this;
         this.doExtendChecks = true;
         runClockOn(this.userData.loginId, this.domain, this).then( result => {
+            $log.info("performClockOn: ", result);
             let hasOpenNcList = lodash.has( this.domain.currentOperationInfo, 'openNcList' );
             if ( result.clockedOn ) {
                 if ( result.userId == self.userData.loginId ) {
