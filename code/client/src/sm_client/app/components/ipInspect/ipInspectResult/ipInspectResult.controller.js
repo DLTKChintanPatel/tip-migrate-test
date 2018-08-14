@@ -95,7 +95,6 @@ class IpInspectResultController extends IpInspectController {
         } );
 
         $scope.$on( 'IP_RECORD_SAVE', function () {
-            //this.checkClockOff();
             self.saveInspectionRecord();
         } );
 

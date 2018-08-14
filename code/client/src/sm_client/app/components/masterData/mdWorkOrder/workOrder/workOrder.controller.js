@@ -68,7 +68,7 @@ class WorkOrderController extends MasterDataController {
         this.checkViewOnlyState();
         this.duplicateWO = false;
         this.isOrderQtyBlank = false;
-        this.skipSpecificRouting = false;
+        this.specificRoutingInit = true;
         if(this.domain.newRecord) {
             this.workOrderData = {};
             this.populateFields();
@@ -140,6 +140,7 @@ class WorkOrderController extends MasterDataController {
             let params = {
                 businessUnit: this.userData.businessUnit,
                 isNew: this.domain.newRecord,
+                specificRoutingInit : this.specificRoutingInit,
                 skipSpecificRouting: this.skipSpecificRouting,
                 workOrderRecord: this.workOrderData,
             }
@@ -157,6 +158,7 @@ class WorkOrderController extends MasterDataController {
                         self.warningMessage = self.warningMessage.replace("%1%", routeCode);
                         angular.element('#createSpecificRoutingYesNo').modal('show');
                         self.skipSpecificRouting = false;
+                        self.specificRoutingInit = false;
                     } else {
                         self.warningMessage = self.getVariMessage(data.data.message);
                         angular.element('#warningMessWorkOrder').modal('show');
@@ -200,11 +202,13 @@ class WorkOrderController extends MasterDataController {
     createSpecificRoutingYes(){
         angular.element('#createSpecificRoutingYesNo').modal('hide');
         this.skipSpecificRouting = false;
+        this.saveRecord();
     }
 
     createSpecificRoutingNo(){
         angular.element('#createSpecificRoutingYesNo').modal('hide');
         this.skipSpecificRouting = true;
+        this.saveRecord();
     }
 
     validateAndPopulatePartNumData(){
@@ -287,6 +291,7 @@ class WorkOrderController extends MasterDataController {
     partNumValidateYes(){
         angular.element('#partNumYesNoModel').modal('hide');
         this.skipPartValidation = true;
+        this.saveRecord();
     }
 
     partNumValidateNo(){
@@ -295,13 +300,23 @@ class WorkOrderController extends MasterDataController {
         $('#partNumber').focus();
     }
 
-    //Find Forms
+    //Start Find Forms
     queryWorkOrder() {
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
-    selectWorkOrderFind (data){
-        this.workOrderData.workOrder = data[0].workOrder;
+
+    selectWorkOrderFind(data){
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+        this.warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
+        this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
+        angular.element('#warningMessWorkOrder').modal('show');
+        this.workOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
+        this.workOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
+        this.workOrderData.workOrderData.templateRouteCodeUsed = "";
+        this.workOrderData.templateRouteRevUsed = "";
+        this.workOrderData.templateRouteNumberUsed = "";
+        this.workOrderData.mrpRouteRev = "";
     }
 
     insertPartNumber() {
@@ -321,6 +336,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     projectFindFormGridClickOK(data){
+        angular.element('#projectQuery').modal('hide');
         this.workOrderData.project = data[0].project;
     }
 
@@ -330,6 +346,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     contractFindFormGridClickOK (data) {
+        angular.element('#contractQuery').modal('hide');
         this.workOrderData.contract = data[0].contract;
     }
     
@@ -339,6 +356,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     productGroupFindFormGridClickOK(data) {
+        angular.element('#productGroupQuery').modal('hide');
         this.workOrderData.productGroup = data[0].productGroup;
     }
 
@@ -348,6 +366,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     productSubGroupFindFormGridClickOK(data) {
+        angular.element('#productSubGroupQuery').modal('hide');
         this.workOrderData.productSubGroup = data[0].productSubGroup;
     }
     
@@ -357,6 +376,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     customerFindFormGridClickOK(data) {
+        angular.element('#customerQuery').modal('hide');
         this.workOrderData.customerId = data[0].customer;
     }
 
@@ -366,6 +386,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     routeCodeFindFormGridClickOK(routeCodeRowData){
+        angular.element("#routeCodeQuery").modal("hide");
         this.warningMessage = this.vari[0].ROUTING_TEMPLATE_APPLIED_WO;
         this.warningMessage = this.warningMessage.replace("%1%", routeCodeRowData.routeCode);
         angular.element('#warningMessWorkOrder').modal('show');
@@ -377,17 +398,8 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.woRoutingTemplateRev = "";
     }
 
-    selectWorkOrderFind(data){
-        this.warningMessage = OPERATION_STEP_APPLIED_WO;
-        this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
-        angular.element('#warningMessWorkOrder').modal('show');
-        this.workOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
-        this.workOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
-        this.workOrderData.workOrderData.templateRouteCodeUsed = "";
-        this.workOrderData.templateRouteRevUsed = "";
-        this.workOrderData.templateRouteNumberUsed = "";
-        this.workOrderData.mrpRouteRev = "";
-    }
+    // End Find Form
+
 }
 
 export default WorkOrderController;

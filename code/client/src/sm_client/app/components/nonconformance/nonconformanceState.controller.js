@@ -10,7 +10,7 @@ class NonconformanceStateController extends NonconformanceController{
         super('nonconformance', dataService, nonconformancedomain,nonconformanceservice, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.activate();
-        //showFirstPane("ShopFloorSplitter");
+        // showFirstPane("ShopFloorSplitter");
     }   
     activate() {      
         super.activate();        

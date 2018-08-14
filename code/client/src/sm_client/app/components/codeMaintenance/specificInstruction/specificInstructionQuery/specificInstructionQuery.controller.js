@@ -1,3 +1,4 @@
+// LINT_TAG C629B67E63473330313DE25510EA322E27492A5895595E728B96CF1E48C9A0C0
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -19,8 +20,27 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
+        this.domain.reactivateDisable = true;
+        this.domain.auditTrailDisable = true;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.vari = this.dataService.returnLanguage();
+        
+        let self = this;
+        
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "specificInstructionList tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
+
         if(!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")){
             this.domain.clearDomain();
         }

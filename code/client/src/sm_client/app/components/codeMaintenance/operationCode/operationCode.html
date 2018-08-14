@@ -4,8 +4,8 @@
             <h4>{{ vm.vari[0].OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
-            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
+            <button class="btn btn-md btn-primary" ng-disabled=" vm.screenViewOnly || !vm.domain.currentSelectedOperationRecord.operationCode || vm.domain.currentSelectedOperationRecord.rstatus == 'I'" ng-click="vm.openCopyOperationModal()">{{vm.vari[0].COPY_OPERATION}}</button>
+            <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="vm.screenViewOnly || !vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

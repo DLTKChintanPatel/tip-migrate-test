@@ -85,7 +85,7 @@ class SfeListController extends ShopFloorExecutionController {
                 self.parentScope.sfSessionVarsPromise.then( function () {
                     self.clockStatePromise.then( function () {
                         $log.info( "QUERYPOP_READY: inside thens" );
-                        let clock = self.domain.clockState;
+                        let clock = self.domain.sfeClockState;
                         if ( clock && clock.transactType === "O" ) {
                             runDefault = 'T';
                         }
@@ -106,7 +106,7 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     gotoClockedInTask ( self ) {
-        let clock = self.domain.clockState;
+        let clock = self.domain.sfeClockState;
         // run main query
         let params = {};
         let tempCondition = {};

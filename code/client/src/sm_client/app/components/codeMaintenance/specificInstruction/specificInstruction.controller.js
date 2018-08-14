@@ -1,3 +1,4 @@
+// LINT_TAG 5E16856B88B43FB44049B2A99FC470B29DAAD5F0E193E17016687895D0EC7292
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -61,7 +62,7 @@ class SpecificInstructionController extends ComponentController{
         if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.length - 1;
             this.setRecord(this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex], this.Scope);
-        };
+        }
     }
 
     createNewSpecificInstruction() {
@@ -119,6 +120,14 @@ class SpecificInstructionController extends ComponentController{
         this.domain.currentSelectedSpecificInstructionRecord.workOrder = selectedRow.workOrder;
     }
 
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        if ( goingToState == "app.codemaintenance.specificinstruction.specificinstructiondetails" ) {
+            return false;
+        }
+        return true;
+    }
+
     dateToFrmtDate(dateObj) {
         let date = new Date(dateObj);
         var str = "" + (date.getMonth() + 1);
@@ -129,7 +138,7 @@ class SpecificInstructionController extends ComponentController{
         pad = "0000";
         str = "" + date.getFullYear();
         var year = pad.substring(0, pad.length - str.length) + str;
-        let frmtDate = (month + '/' + day + '/' +  year);
+        let frmtDate = (month + '/' + day + '/' + year);
         return frmtDate;
     }
 

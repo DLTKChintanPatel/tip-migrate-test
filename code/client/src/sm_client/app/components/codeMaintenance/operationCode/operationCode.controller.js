@@ -13,9 +13,9 @@ class OperationCodeController extends ComponentController{
             this.warningMessage = "You are not authorized to access operation Codes";
             this.$state.go('error', {data: this.warningMessage });
         } else if(this.userData.menuAccessMap.SFEfrmGOperation828.accessType == "E"){
-            this.gridCanEdit = true;
+            this.screenViewOnly = false;
         } else if (this.userData.menuAccessMap.SFEfrmGOperation828.accessType =="V"){
-            this.gridCanEdit = false;
+            this.screenViewOnly = true;
         }
          this.vari = this.dataService.returnLanguage();
         // if (!this.vari) {

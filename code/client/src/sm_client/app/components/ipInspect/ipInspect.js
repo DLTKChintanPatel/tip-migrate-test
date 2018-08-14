@@ -19,6 +19,7 @@ import ProcessCodeFindForm from '../common/processCodeFindForm/processCodeFindFo
 import ContractFindForm from '../common/contractFindForm/contractFindForm';
 import WarehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
+import SfeClock from '../common/sfeClock/sfeClock';
 
 import ipInspectComponent from './ipInspect.component';
 
@@ -35,7 +36,7 @@ import ipInspectService from './ipInspect.svc';
 let ipInspectModule = angular.module( 'app.ipinspect', [
     'ui.router', 'ui.bootstrap', 'partnumberfindform', 'locationfindform', 'factoryfindform',
     'projectfindform', 'workorderfindform', 'operationfindform', 'workcenterfindform',
-    'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 
+    'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 'sfeclock',
     'processcodefindform',
     ipTypeList.name,
     ipInspectResult.name,
