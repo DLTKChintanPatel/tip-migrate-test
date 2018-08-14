@@ -5,9 +5,10 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys , getGridInstance } from '../../grid/grid.controller';
 
 class QualitativeIndicatorController extends CodeMaintenanceController {
-    constructor(qualitativeIndicatorService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+    constructor(qualitativeIndicatorService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, $compile) {
         super('qualitativeIndicator', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
-
+        this.$compile = $compile;
+        this.$scope = $scope;
         super.activate();
         this.gridContainer = 'gridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -39,7 +40,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.qualitativeIndicatorService.getQualitativeIndicatorGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.qualitativeIndicatorService.getQualitativeIndicatorGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['editing'] =  {
             mode: 'row'
         }
