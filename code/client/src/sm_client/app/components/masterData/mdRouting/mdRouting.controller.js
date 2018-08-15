@@ -1,6 +1,7 @@
-// LINT_TAG C06947B62AB2244A13B71D12FA0314575063CD6AD95DA1538C47711AD5E6E6B7
+// LINT_TAG 3E7217D27819157A47317D35651984559BBC112BC61789BB76AEC79BC36A1627
 'use strict';
 import masterDataController from '../masterData.controller';
+import GridController from '../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingController extends masterDataController {
@@ -256,6 +257,346 @@ class mdRoutingController extends masterDataController {
         this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
     }
+
+    openAuditHistory(){
+        this.historyRouteCodeGridData = [];
+        this.historyRouteCodeGridContainer = 'historyRouteCodeGridContainer';
+        this.historyRouteCodeGridConfig = this.getHistoryRouteCodeGridConfig(this);
+
+        this.historyOpStepsGridData = [];
+        this.historyOpStepsGridContainer = 'historyOpStepsGridContainer';
+        this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
+
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            routeCode: this.domain.selectedRouting.routeCode,
+        }
+         this.dataService.getRoutingAuditList(params)
+             .then(data => {
+                 $log.info('routingList: ', data);
+                 if (data.data.message) {
+                     this.warningMessage = data.data.message;
+                     angular.element('#generalRoutingWarningModal').modal('show');
+                 }
+                 else{
+                    this.historyRouteCodeGridData = data.data.routeCodeList;
+                    angular.element('#auditModal').modal('show');
+                 }
+             });
+    }
+
+    getHistoryRouteCodeGridConfig (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getHistoryRouteCodeColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e ); 
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }else{
+
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );  
+            if(e.selectedRowsData.length > 0){
+                this.getRouteCodeAuditData(e.selectedRowsData[0])
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );  
+        };
+        return gridConfig;
+    }
+
+    getHistoryOpStepsGridConfig (self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getHistoryOpStepsColumns( this.vari[0] );
+        gridConfig.columnMinWidth = 100;
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e ); 
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );            
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );  
+        };
+        return gridConfig;
+    }
+
+    getRouteCodeAuditData(routeData){
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            routeCode: routeData.routeCode,
+            routeRev: routeData.routeRev,
+            rStatus: routeData.rStatus
+        }
+         this.dataService.getRoutingData(params)
+             .then(data => {
+                 $log.info('routingList: ', data);
+                 if (data.data.message) {
+                     this.warningMessage = data.data.message;
+                     angular.element('#generalRoutingWarningModal').modal('show');
+                 }
+                 else{
+                    this.historyOpStepsGridData = data.data.operationSteps; 
+                 }
+             });
+    }
+
+    getHistoryRouteCodeColumns(lang){
+        let columns = [
+           {            
+               alignment: 'center',
+               dataField: 'routeCode',
+               caption: lang.ROUTE_CODE
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'routeDesc',
+               caption: lang.DESCRIPTION
+           }, 
+           {
+               alignment: 'center',
+               dataField: 'routeRev',
+               caption: lang.ROUTING_REVISION
+           },
+           {
+                alignment: 'center',
+                dataField: 'routeReleased',
+                caption: lang.ROUTING_RELEASED
+            },
+            {
+                alignment: 'center',
+                dataField: 'mrpRouteRev',
+                caption: lang.MPR_REVISION
+            },
+            {
+                alignment: 'center',
+                dataField: 'routeType',
+                caption: lang.ROUTING_TYPE
+            },
+            {
+                alignment: 'center',
+                dataField: 'alternate',
+                caption: lang.ALTERNATE
+            },
+            {
+                alignment: 'center',
+                dataField: 'hostOrganization',
+                caption: lang.HOST_ORG
+            },
+            {
+                alignment: 'center',
+                dataField: 'routingSequenceId',
+                caption: lang.ROUTE_SEQ_ID
+            },
+            {
+                alignment: 'center',
+                dataField: 'origRouteCode',
+                caption: lang.ORIGINAL_ROUTE_CODE
+            },
+            {
+                alignment: 'center',
+                dataField: 'supersedePrev',
+                caption: lang.SUPERSEDE_PREVIOUS_REVISIONS
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncnumber',
+                caption: lang.NC_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncsn',
+                caption: lang.NCSN
+            },
+            {
+                alignment: 'center',
+                dataField: 'ncLetter',
+                caption: lang.NC_LETTER
+            },
+            {
+                alignment: 'center',
+                dataField: 'lineNumber',
+                caption: lang.LINE_NUMBER
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModified',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModified',
+                caption: lang.DATE_REVISED
+            },
+            {
+                alignment: 'center',
+                dataField: 'businessUnit',
+                caption: lang.BUSINESS_UNIT
+            },
+       ];
+       return columns;
+   }
+
+   getHistoryOpStepsColumns(lang){
+        let columns = [
+        {            
+           alignment: 'center', 
+           dataField: 'stepOrder',
+           caption: lang.STEP_ORDER
+       }, 
+       {            
+            alignment: 'center', 
+            dataField: 'stepOrderDesc',
+            caption: lang.STEP_ORDER_DESCRIPTION
+        },
+        {            
+            alignment: 'center', 
+            dataField: 'stepOrderSub',
+            caption: lang.SUB_STEP_ORDER
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'operationCode',
+            caption: lang.OPERATION_CODE
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'launchExternalType',
+            caption: lang.OPERATION_METHOD
+        },
+        {            
+            alignment: 'center',   
+            dataField: 'opControlInspection',
+            caption: lang.INSPECTION, 
+            dataType: 'boolean',
+            calculateCellValue: function (data) {
+                let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true)? true: false;
+                return cellvalue;
+            },
+        },
+        {            
+            alignment: 'center',   
+            dataField: 'opControlManufacturing',
+            caption: lang.MANUFACTURING,
+            dataType: 'boolean',
+            calculateCellValue: function (data) {
+                let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
+                return cellvalue;
+            },
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'opControlOsp',
+            caption: lang.OSP,
+            dataType: 'boolean',
+            calculateCellValue: function (data) {
+                let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true)? true: false;
+                return cellvalue;
+            },
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'deptCode',
+            caption: lang.DEPARTMENT_CODE
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'workCenter',
+            caption: lang.WORK_CENTER
+        },
+        {            
+            alignment: 'center',
+            dataField: 'reworkStep', 
+            caption: lang.REWORK_STEP,
+            dataType: 'boolean',
+            calculateCellValue: function (data) {
+                let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true)? true: false;
+                return cellvalue;
+            },
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'reworkType',
+            caption: lang.REWORK_TYPE
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'operationHours',
+            caption: lang.OPERATION_HOURS
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'altOperation',
+            caption: lang.ALTERNATE_OPERATION
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'priorityOverrideType',
+            caption: lang.PRIORITY_OVERRIDE_TYPE
+        },
+        {            
+            alignment: 'center',
+            dataField: 'opcodeRevision',
+            caption: lang.OPERATION_CODE_REVISION,
+            allowEditing: false,
+            cssClass:     'readonly'
+        },
+        {            
+            alignment: 'center',
+            dataField: 'fromHost',
+            caption: lang.FROM_HOST,
+            dataType: 'boolean',
+            calculateCellValue: function (data) {
+                let cellvalue = (data.fromHost == 'T' || data.fromHost == true)? true: false;
+                return cellvalue;
+            },
+            allowEditing: false,
+            cssClass:     'readonly'
+        },
+        {            
+            alignment: 'center',
+            dataField: 'hostMrpType',
+            caption: lang.HOST_MRP_TYPE,
+            allowEditing: false,
+            cssClass:     'readonly'
+        },
+        {            
+            alignment: 'center',
+            dataField: 'hostOrganization',
+            caption: lang.HOST_ORG,
+            allowEditing: false,
+            cssClass:     'readonly'
+        },
+        {            
+            alignment: 'center',
+            dataField: 'hostLastImportDate',
+            caption: lang.HOST_IMPORT_DATE,
+            allowEditing: false,
+            cssClass:     'readonly'
+        },
+        {            
+            alignment: 'center',
+            dataField: 'routeNumber',
+            caption: lang.ROUTING_NUMBER,
+            allowEditing: false,
+            cssClass:     'readonly'
+        },
+        {            
+            alignment: 'center',  
+            dataField: 'routingSequenceId',
+            caption: lang.ROUTE_SEQ_ID
+        },                      
+   ];
+   return columns;
+}
 
 }
 

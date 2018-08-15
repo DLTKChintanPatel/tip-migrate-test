@@ -197,6 +197,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.setupAttachBars( this.operationAttachSettings );
         this.setupAttachBars( this.lowerLevelAttachSettings );
 
+        $scope.$on( 'SFE_SPLITTER_LOAD', function () {
+            self.showSideBar();
+        } );
+
+        if(!self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+            this.showSideBar();
+        }
+        
+
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
         // making the html element instead have this function: ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.qeQueryBegin()"
@@ -1807,8 +1816,8 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element( '#warningModalParent' ).modal( 'show' );
     }
 
-    sideBar ( openQuickView ) {
-        $log.info( "sideBar", openQuickView );
+    sideBar () {
+        $log.info( "sideBar" );
         if ( document.getElementById( "operationQuickView" ).style.width == "0px" ) {
             this.showSideBar();
         } else {
