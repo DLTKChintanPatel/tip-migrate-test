@@ -6,7 +6,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeCode" >
+                                <input id="routeCode" type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeCode" >
                             </div>
                         </div>
                         <div class="row">
@@ -18,7 +18,7 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeNumber">
+                                <input id="routeNumber" type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeNumber">
                             </div>
                             <div class="col-md-6" style="padding-top: 20px">
                                 <input type="checkbox" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.routeCode.routeReleased" ng-true-value="'T'" ng-false-value="'F'" ><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
@@ -81,7 +81,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.genRouteWarnOK()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
@@ -95,7 +95,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.routeWarnNo()">{{vm.vari[0].NO}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.usehistory()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
