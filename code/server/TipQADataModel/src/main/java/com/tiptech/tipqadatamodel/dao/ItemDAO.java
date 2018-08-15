@@ -364,10 +364,13 @@ public class ItemDAO extends BaseDAO {
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
         return gItemMaster;
     }
-
+    
     public GItemMaster getItemMaster(String partNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
+        return getItemMaster( partNumber, businessUnits, session);
+    }
 
+    public GItemMaster getItemMaster(String partNumber, List<String> businessUnits, Session session) {
         Criteria cr = session.createCriteria(GItemMaster.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("partNumber", partNumber));

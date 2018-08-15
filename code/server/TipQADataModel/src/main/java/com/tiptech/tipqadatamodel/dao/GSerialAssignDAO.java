@@ -44,8 +44,12 @@ public class GSerialAssignDAO {
 
     final static Logger logger = LogManager.getLogger(GSerialAssignDAO.class);
 
-
-    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder) {
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> buList, String bu, String workOrder) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAssignedSerialNumberForWO(buList, bu, workOrder, session);
+    }
+    
+    public AssignedSerialNumberForWorkOrderResponseDTO getAssignedSerialNumberForWO(List<String> businessUnitList, String businessUnit, String workOrder, Session session) {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
         StringBuilder sql = new StringBuilder(3800);
         sql.append( " SELECT G_SERIAL_ASSIGN.SERIALNUM,\n" );
@@ -127,7 +131,6 @@ public class GSerialAssignDAO {
         sql.append( " ORDER BY SERIALNUM");
 
         logger.debug( sql.toString() );
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);

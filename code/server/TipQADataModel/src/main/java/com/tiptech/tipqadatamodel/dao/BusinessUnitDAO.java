@@ -59,10 +59,13 @@ public class BusinessUnitDAO extends BaseDAO {
         AcIds acIds = (AcIds) cr.uniqueResult();
         return acIds;        
     }
-
+    
     public GBusinessUnit getGBusinessUnit(String businessUnit) {
-
         Session session = sessionFactory.getCurrentSession();
+        return getGBusinessUnit( businessUnit, session );
+    }
+
+    public GBusinessUnit getGBusinessUnit(String businessUnit, Session session) {
         Criteria cr = session.createCriteria(GBusinessUnit.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("RStatus", "A"));

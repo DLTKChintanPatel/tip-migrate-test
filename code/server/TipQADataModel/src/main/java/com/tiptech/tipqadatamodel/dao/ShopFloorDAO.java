@@ -872,8 +872,9 @@ public class ShopFloorDAO extends BaseDAO {
         GWorkOrderOperationSteps sfeOperationSteps = (GWorkOrderOperationSteps) temp;
         return sfeOperationSteps;
     }
-
-    public void updateOperationStepsStepSN ( Long stepSn, long stepOrderSn, long attachmenetGrp, String businessUnit ) {
+    
+    
+    public void updateOperationStepsStepSN ( Long stepSn, long stepOrderSn, long attachmentGrp, String businessUnit ) {
         StringBuilder sql = new StringBuilder( 512 );
         sql.append( "UPDATE G_WORK_ORDER_OPERATION_STEPS \n"
                 + " SET STEP_ORDER_MTSN = :orderSn \n"
@@ -883,7 +884,7 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "orderSn", stepOrderSn );
-        query.setParameter( "attachmentGrp", attachmenetGrp );
+        query.setParameter( "attachmentGrp", attachmentGrp );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "stepSn", stepSn );
         query.executeUpdate();

@@ -50,6 +50,7 @@ import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
@@ -81,6 +82,7 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
@@ -88,6 +90,7 @@ import com.tiptech.tipqadatamodel.dto.UidDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
@@ -615,12 +618,12 @@ public class ShopFloorService {
         return response;
     }
     
-    private void serialUids( String bu, List<String> buList, String customer, String partNum, List<GSerialAssignDTO> serials  ) {
+    private void serialUids( String bu, List<String> buList, String customer, String partNum, List<GSerialAssignDTO> serials, Session session ) {
         boolean doUid = false;
-        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( bu );
+        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( bu, session );
         if ( "T".equals( busUnit.getGenerateUidSnAssign() ) ) {
             if ( "T".equals( busUnit.getGenUidOnlyUidTraceParts() ) ) {
-                GItemMaster part = itemDAO.getItemMaster( partNum, buList );
+                GItemMaster part = itemDAO.getItemMaster( partNum, buList, session );
                 if ( "T".equals( part.getTraceByUid() ) ) {
                     doUid = true;
                 }
@@ -632,7 +635,7 @@ public class ShopFloorService {
             String agency;
             String entId;
             if ( StringUtils.isNotEmpty( customer ) ) {
-                GCustomer cust = customerDAO.getCustomerRecord( customer, buList );
+                GCustomer cust = customerDAO.getCustomerRecord( customer, buList, session );
                 agency = cust.getIssuingAgencyCode();
                 entId = cust.getEnterpriseIdentifier();
             } else {
@@ -651,81 +654,247 @@ public class ShopFloorService {
             }
         }
     }
+    
+    private GSerialAssign getGSerialAssignFromDTO ( GSerialAssignDTO serialAssignDTO ) {
+        GSerialAssign gSerialAssign = new GSerialAssign();
+        // handle NotNull fields
+        BeanUtils.copyProperties( serialAssignDTO, gSerialAssign, PropertyHelper.getNullPropertyNames( serialAssignDTO ) );
+        gSerialAssign.setRevision( isNull( serialAssignDTO.getRevision() ) ? 1 : serialAssignDTO.getRevision() );
+        gSerialAssign.setLabelPrinted( isNull( serialAssignDTO.getLabelPrinted() ) ? "F" : serialAssignDTO.getLabelPrinted() );
+        gSerialAssign.setCustSnMtsn( isNull( serialAssignDTO.getCustSnMtsn() ) ? 0 : serialAssignDTO.getCustSnMtsn() );
+        gSerialAssign.setIsCustSnTextRevised( isNull( serialAssignDTO.getIsCustSnTextRevised() ) ? "F" : serialAssignDTO.getIsCustSnTextRevised() );
+        gSerialAssign.setCustSnAttachmentGrp( isNull( serialAssignDTO.getCustSnAttachmentGrp() ) ? 0 : serialAssignDTO.getCustSnAttachmentGrp() );
+        gSerialAssign.setIsCustSnAttachmentRevised( isNull( serialAssignDTO.getIsCustSnAttachmentRevised() ) ? "F" : serialAssignDTO.getIsCustSnAttachmentRevised() );
+        gSerialAssign.setAssetNumber( isNull( serialAssignDTO.getAssetNumber() ) ? 0 : serialAssignDTO.getAssetNumber() );
+        return gSerialAssign;
+    }
+    
+    private AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SnSetup snSetup, SerialAssignRequestDTO request, Session session ) throws Exception {
+        
+        List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
+        String assignName = snSetup.getDfltLabelOpCode();
+            
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(request.getWorkOrder(), buList);
+        List<GWorkOrderOperationSteps> stepList = null;
+        if(wo != null) {
+            stepList = workOrderDAO.getGWorkOrderOperationSteps(wo.getWorkOrder(), wo.getBusinessUnit(), wo.getRouteRev());
+        }
+        
+        List<GSerialAssignDTO> aList = request.getSerialAssignments();
+
+        GWorkOrderOperationSteps assignStep = null;
+        GWorkOrderOperationSteps nextStep = null;
+        if(StringUtils.isNotEmpty(assignName) && stepList != null && !stepList.isEmpty()) {
+            // find assign step if it exists
+            for(GWorkOrderOperationSteps step : stepList) {
+                if(step.getOperationCode().equals(assignName)) {
+                    assignStep = step;
+                    continue;
+                }
+                if(assignStep != null) {
+                    nextStep = step;
+                    break;
+                }
+            }
+        }
+        // step info to variables
+        String op = "NOOP FOUND";
+        String opCtrlIns = "F";
+        String opCtrlMfg = "F";
+        String opCtrlOsp = "F";
+        long opRev = 1L;
+        long stepOrder = 0L;
+        long stepOrderSub = 0L;
+        String nextOp = "";
+        long nextStepOrder = 0L;
+        long nextStepOrderSub = 0L;
+
+        if ( assignStep != null ) {
+            op = assignStep.getOperationCode();
+            opCtrlIns = assignStep.getOpControlInspection();
+            opCtrlMfg = assignStep.getOpControlManufacturing();
+            opCtrlOsp = assignStep.getOpControlOsp();
+            opRev = assignStep.getOpcodeRevision();
+            stepOrder = assignStep.getStepOrder();
+            stepOrderSub = assignStep.getStepOrderSub();
+        }
+
+        if ( nextStep != null ) {
+            nextOp = nextStep.getOperationCode();
+            nextStepOrder = nextStep.getStepOrder();
+            nextStepOrderSub = nextStep.getStepOrderSub();
+        }
+        
+        serialUids(request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), aList, session);
+
+        for(GSerialAssignDTO dto : aList) {
+            // build GSerialAssign 
+            GSerialAssign asn = getGSerialAssignFromDTO(dto);
+            asn.setSerialnum(dto.getSerialNum());
+            asn.setLastOperation(op);
+            snProcDAO.saveGSerialAssign(asn, true, session, userInfo.getLoginId());
+            
+            // get/build SN_TRANS_CURR
+            long revision = 0;
+
+            SnTransCurr transCurr = snProcDAO.getSnTranCurrRecord( asn.getPartNumber(), asn.getSerialnum(), asn.getBusinessUnit() );
+            if ( isNull( transCurr ) ) {
+                transCurr = new SnTransCurr();
+            } else {
+                revision = transCurr.getRevision();
+            }
+            BeanUtils.copyProperties( asn, transCurr, PropertyHelper.getNullPropertyNames( asn ) );
+            transCurr.setRevision( revision ); // we do not want the gSerialAssign revision, they're different
+            transCurr.setPartRevision( dto.getPartRevision() );
+            transCurr.setOpControlInspection( opCtrlIns );
+            transCurr.setOpControlManufacturing( opCtrlMfg );
+            transCurr.setOpControlOsp( opCtrlOsp );
+            transCurr.setDateCodeQuantity( 1L );
+            transCurr.setPassFail( "P" );
+            transCurr.setLineQty( 0L );
+            transCurr.setOpcodeRevision( opRev );
+            transCurr.setAccepted( "F" );
+            transCurr.setStepOrder( stepOrder );
+            transCurr.setStepOrderSub( stepOrderSub );
+            transCurr.setNextOperation( nextOp );
+            transCurr.setNextOperationStepOrder( nextStepOrder );
+            transCurr.setNextOperationStepOrderSub( nextStepOrderSub );
+            transCurr = snProcDAO.saveSnTransCurr( transCurr, session, userInfo.getLoginId() );
+
+            // build SN_TRANS_HIST
+            SnTransHist snTransHist = new SnTransHist();
+            PropertyHelper.copyProperties( transCurr, snTransHist );
+            snTransHist.setAttachmentGrp(0L);
+            snTransHist.setOperation( transCurr.getLastOperation() );
+            snTransHist.setPartRev( transCurr.getPartRevision() );
+            snTransHist.setRetestInsp( transCurr.getReworkStep() );
+            snTransHist.setDefectPopupSn(0L);
+            snProcDAO.saveSnTransHist( snTransHist, session );
+        }
+
+        AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );
+
+        List<AssignedSerialNumberForWorkOrderDTO> tmpList = response.getAssignedSerialNumberList();
+        if ( assignStep != null && tmpList != null && !tmpList.isEmpty() ) {
+            if ( wo.getOrderQty() != null && wo.getOrderQty().compareTo(BigDecimal.valueOf(tmpList.size())) <= 0 ) {
+                // complete the step, if needed.
+                if(!"C".equals(assignStep.getOperationStatus())) {
+                    assignStep.setOperationStatus("C");
+                    assignStep.setWhoModifiedStep(userInfo.getLoginId());
+                    assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
+                }
+            } else {
+                if(!"S".equals(assignStep.getOperationStatus())) {
+                    assignStep.setOperationStatus("S");
+                    assignStep.setWhoModifiedStep(userInfo.getLoginId());
+                    assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
+                }
+            }
+        }
+        return response;  
+    }
 
     public AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
-        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        AssignedSerialNumberForWorkOrderResponseDTO response = null;
+        
+        // check that at least one serial number provided
+        if ( request.getSerialAssignments() == null || request.getSerialAssignments().isEmpty() ) {
+            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response.setMessage("SELECT_AT_LEAST_ONE_SN");
+            return response;
+        }
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
             boolean result = false;
             
-            List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
-            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
-
+            SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());            
+            
+            // validate 
             BaseDTO validateResp = new BaseDTO();
             if ( !request.getUserAcceptedAllWarnings() ) {
                 validateResp = snProcDAO.validateSerialNumbersForWO(snSetup, request.getSerialAssignments());
             }
 
             if (validateResp.getMessageType() == EnumTypes.MESSAGE_TYPE.WARNING) {
+                response = new AssignedSerialNumberForWorkOrderResponseDTO();
                 response.setMessageType(validateResp.getMessageType());
                 response.setMessage(validateResp.getMessage());
-            } else {
-                serialUids( request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), request.getSerialAssignments() );
-                result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), request.getSerialAssignments() );
+                return response;
             }
+            
+            response = assignSerialNumbersToWO( snSetup, request, session );
+            
+            tx.commit();
 
-            if (result) {
-                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
-                woRequest.setWorkOrder(request.getWorkOrder());
-                woRequest.setBusinessUnit(request.getBusinessUnit());
-                response = getAssignedSerialNumberForWO(woRequest);
-            }
-
-        } catch ( ParseException e ) {
+        } catch ( Exception e ) {
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if ( tx != null ) {
+                tx.rollback();
+            }
+        } finally {
+            session.close();
         }
         return response;
     }
 
     public AssignedSerialNumberForWorkOrderResponseDTO autoAssignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
-        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        AssignedSerialNumberForWorkOrderResponseDTO response = null;
+        
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        
         try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
             boolean result = false;
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
             SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
             String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
-
-            SerialAssignResponseDTO serialAssignResponseDTO = setupAutoAssignSerialNumbersForWO( buList, snUniqueOrSnPn, request );
-            if (serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
+            
+            SerialAssignResponseDTO serialAssignResponseDTO = setupAutoAssignSerialNumbersForWO(buList, snUniqueOrSnPn, request, session);
+            if(serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
                 response = new AssignedSerialNumberForWorkOrderResponseDTO();
                 response.setMessageType(serialAssignResponseDTO.getMessageType());
                 response.setMessage(serialAssignResponseDTO.getMessage());
                 return response;
             }
-            serialUids( request.getBusinessUnit(), buList, request.getCustomerNumber(), request.getPartNumber(), serialAssignResponseDTO.getSerialAssignments() );
-            result = snProcDAO.assignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), serialAssignResponseDTO.getSerialAssignments() );
+            
+            List<GSerialAssignDTO> aList = serialAssignResponseDTO.getSerialAssignments();
+            request.setGSerialAssign(aList);
+            
+            response = assignSerialNumbersToWO( snSetup, request, session );
+            
+            tx.commit();
 
-            if (result) {
-                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
-                woRequest.setWorkOrder(request.getWorkOrder());
-                woRequest.setBusinessUnit(request.getBusinessUnit());
-                response = getAssignedSerialNumberForWO(woRequest);
-            }
-
-        } catch ( ParseException e ) {
+        } catch ( Exception e ) {
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            if ( tx != null ) {
+                tx.rollback();
+            }
+        } finally {
+            session.close();
         }
         return response;
     }
 
-    private SerialAssignResponseDTO setupAutoAssignSerialNumbersForWO( List<String> businessUnits, String snUniqueOrSnPn, SerialAssignRequestDTO request) throws Exception {
+    private SerialAssignResponseDTO setupAutoAssignSerialNumbersForWO( List<String> buList, String snUniqueOrSnPn, SerialAssignRequestDTO request, Session session) throws Exception {
         SerialAssignResponseDTO result = new SerialAssignResponseDTO();
         result.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-        GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), businessUnits);
+        GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), buList, session);
 
         String serialPattern = "";
         String startingSerial = "";
@@ -735,7 +904,7 @@ public class ShopFloorService {
         if (isNull(gItemMaster)) {
             result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } else if ("F".equals(gItemMaster.getSerialNumberUniqueness()) && !gItemMaster.getPartNumber().equals(gItemMaster.getPartFamily())) {
-            gItemMaster = itemDAO.getItemMaster(gItemMaster.getPartFamily(), businessUnits);
+            gItemMaster = itemDAO.getItemMaster(gItemMaster.getPartFamily(), buList, session);
             if (isNull(gItemMaster)) {
                 result.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             }

@@ -8,11 +8,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingTemplateListResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +21,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -231,9 +230,29 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return record;
     }
     
-    public Boolean saveOrUpdateWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew){
+    public Boolean saveOrUpdateWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
+        Boolean result = false;
+        try {
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            
+            result = saveOrUpdateWOOperationSteps(gWorkOrderOperationSteps, isNew, session); 
+            
+            tx.commit();
+        } catch( Exception e) {
+            if (tx != null) { 
+                tx.rollback(); 
+            } 
+        } finally {
+            session.close();
+        }
+        return result;
+    }
+    
+    public Boolean saveOrUpdateWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew, Session session) throws Exception {
+        
         ZNextId zNextIdStepSN = null;
         if(gWorkOrderOperationSteps.getStepSn() == 0 && isNew){
             zNextIdStepSN = getNext("G_WORK_ORDER_OPERATION_STEPS", gWorkOrderOperationSteps.getBusinessUnit(), "STEP_SN");
@@ -241,26 +260,16 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         }
         
         Boolean isSuccess = false;
-        try { 
-            tx = session.beginTransaction(); 
-            tx.setTimeout(1000); 
-            if(isNew){
-                session.save(gWorkOrderOperationSteps);
-            }
-            else{
-                session.update(gWorkOrderOperationSteps);
-            }
-            tx.commit(); 
-            session.close(); 
-            isSuccess = true;
-        } catch (Exception e) { 
-            if (tx != null) { 
-                tx.rollback(); 
-            } 
-            session.close(); 
-            isSuccess = false;
-            throw e; 
-        } 
+        
+        if(isNew){
+            session.save(gWorkOrderOperationSteps);
+        }
+        else{
+            session.update(gWorkOrderOperationSteps);
+        }
+
+        isSuccess = true;
+        
         return isSuccess;
     }
     
