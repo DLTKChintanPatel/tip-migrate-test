@@ -30,7 +30,7 @@
 
     <div id="SMRatingHistoryDetailParentId" class="white-bk" ng-show="vm.showRatingHistoryDetailView">
         <div class="tipitem margin-betn-divs" ui-sortable="vm.showRatingHistoryDetailView" ng-model="vm.historyHeader">
-            <div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.historyHeader">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible" ng-if="element.isVisible" ng-repeat="element in vm.historyHeader">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>

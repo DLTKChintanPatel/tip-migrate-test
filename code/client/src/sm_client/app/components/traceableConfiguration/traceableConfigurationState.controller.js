@@ -9,6 +9,9 @@ class TraceableConfigurationStateController extends TraceableConfigurationContro
         super( 'traceableconfiguration', dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
         this.activate();
+        if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
+            this.scope.$emit('SFE_SPLITTER_LOAD');
+        }
     }
     activate () {
         super.activate();

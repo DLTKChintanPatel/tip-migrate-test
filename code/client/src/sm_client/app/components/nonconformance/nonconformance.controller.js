@@ -44,9 +44,6 @@ class NonconformanceController extends ComponentController {
             $state.go( this.$state.previousState.name );
         }
         
-        if(this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
-            showFirstPane("ShopFloorSplitter");
-        }
     }
 
     getUserHasEditAccess ( thisScope ) {
