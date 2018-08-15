@@ -3,17 +3,17 @@
         <div class="col-md-12">
             <div style="padding-bottom: 10px" class="pull-right">
                 <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false" ng-click="vm.addStepRelation()">
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly" ng-click="vm.addStepRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false" ng-click="vm.deleteStepRelation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly" ng-click="vm.deleteStepRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false" ng-click="vm.saveStepRelation()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly" ng-click="vm.saveStepRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false" ng-click="vm.rowCancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly" ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>

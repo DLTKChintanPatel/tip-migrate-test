@@ -73,6 +73,9 @@ class ncClosureController extends NonconformanceController {
             "dataSource": this,
             "bindValue":  "standardClosureModalValue"
         };
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCClosureId",displayAdminPane);
     }
 
     loadData ( self ) {

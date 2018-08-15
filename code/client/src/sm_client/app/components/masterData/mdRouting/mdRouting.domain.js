@@ -7,6 +7,7 @@ class mdRoutingDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.screenIsViewOnly = false
        
     }
 

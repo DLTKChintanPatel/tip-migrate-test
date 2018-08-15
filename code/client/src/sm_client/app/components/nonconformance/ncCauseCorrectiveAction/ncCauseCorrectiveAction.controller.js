@@ -55,6 +55,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCCauseParentId",displayAdminPane);
     }
 
     loadData ( self ) {

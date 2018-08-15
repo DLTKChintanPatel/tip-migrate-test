@@ -75,6 +75,9 @@ class ncDispositionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.process();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCDispositionId",displayAdminPane);
     }
 
     loadData ( self ) {

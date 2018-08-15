@@ -5,7 +5,7 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.allowCopy()" ng-click="vm.copyRouting()" >{{vm.vari[0].COPY_ROUTING}}</button>
+                <button class="btn btn-md btn-primary" ng-disabled="!vm.allowCopy() || vm.domain.screenIsViewOnly" ng-click="vm.copyRouting()" >{{vm.vari[0].COPY_ROUTING}}</button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -18,10 +18,10 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate() || vm.domain.screenIsViewOnly" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.allowDelete()" ng-click="vm.requestDelete()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.allowDelete() || vm.domain.screenIsViewOnly" ng-click="vm.requestDelete()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.requestSave()">

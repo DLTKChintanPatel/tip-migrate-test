@@ -68,6 +68,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             "dataSource": this,
             "bindValue":  "standardTextModalValue"
         };
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CADiscrepancyParentId",displayAdminPane);
     }
 
     activate () {
