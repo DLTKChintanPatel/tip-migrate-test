@@ -9,6 +9,9 @@ class IpInspectStateController extends IpInspectController {
         super( 'ipinspect', dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
         this.activate();
+        if( this.userData.moduleId == this.enums.MODULE_NAME.SFE ){
+            this.scope.$emit('SFE_SPLITTER_LOAD');
+        }
     }
     activate () {
         $log.info( "IpInspectStateController activate" );

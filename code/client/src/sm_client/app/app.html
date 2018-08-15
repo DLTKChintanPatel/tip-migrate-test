@@ -213,7 +213,9 @@
 
                     <li class="nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmAMAudit384 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.AMfrmAMAudit384 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}"
                         ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
-                        <a ng-click="vm.megaMenu('AM')">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <!-- <a ng-click="vm.megaMenu('AM')"> -->
+                        <a ui-sref="app.auditprocess.auditlist">
                             <span class="left-menu-icon">
                                 <img src="images/icons/audit_management.png" title="Audit Management">
                             </span>
@@ -222,7 +224,9 @@
                     </li>
                     <li class="start nav-item" ng-class="{'ng-hide': (!vm.userData.menuAccessMap.PSfrmCaProcess1 && vm.userData.restrictSupplier) || (!vm.userData.menuAccessMap.CAfrmCaProcess1 && (vm.userData.isWebAdmin ||  !vm.userData.restrictSupplier))}"
                         ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
-                        <a ng-click="vm.megaMenu('CA')">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <!-- <a ng-click="vm.megaMenu('CA')"> -->
+                        <a ui-sref="app.correctiveaction.calist">
                             <span class="left-menu-icon">
                                 <img src="images/icons/corrective_action.png" title="Corrective Action">
                             </span>
@@ -262,7 +266,9 @@
                         </a>
                     </li>
                     <li class="start nav-item" id="ncMenu">
-                        <a ng-click="vm.megaMenu('NC')">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <!-- <a ng-click="vm.megaMenu('NC')"> -->
+                        <a ui-sref="app.nonconformance.nclist">
                             <span class="left-menu-icon">
                                 <img src="images/icons/nonconformance.png" title="Nonconformance">
                             </span>
@@ -270,7 +276,9 @@
                         </a>
                     </li>
                     <li class="nav-item" ng-class="{'ng-hide': !vm.userData.menuAccessMap.PSfrmRIInspect2 && vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE)">
-                        <a ng-click="vm.megaMenu('RI')">
+                        <!-- TODO Change Back when mega menu has more then 1 Item -->
+                        <!-- <a ng-click="vm.megaMenu('RI')"> -->
+                        <a ui-sref="app.sourceinspection.sourcelist">
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="Source Inspection">
                             </span>
@@ -310,7 +318,7 @@
                             <span class="title">Training Management</span>
                         </a>
                     </li>
-                    <li class="nav-item" id="sfeMenu">
+                    <li class="nav-item" ng-if="(vm.userData.moduleId == vm.enums.MODULE_NAME.SFE)" id="sfeMenu">
                         <a ng-click="vm.megaMenu('SFE')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
