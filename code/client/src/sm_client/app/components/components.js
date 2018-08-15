@@ -3,7 +3,7 @@
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './transfer/transfer';
-import './woList/woList';
+import './dashboard/dashboard';
 import './auditprocess/auditprocess';
 import './auditscheduling/auditscheduling';
 import './supplierCategory/supplierCategory';
@@ -21,8 +21,8 @@ import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 // import './deviceApproval/deviceApproval'
-import './woList/dataManager/dataManager';
-import './woList/chartWizard/chartWizard';
+import './dashboard/dataManager/dataManager';
+import './dashboard/chartWizard/chartWizard';
 import './ipInspect/ipInspect';
 import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
@@ -45,7 +45,7 @@ export default angular.module( 'app.components', [
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
-    'woList',
+    'dashboard',
     'transfer',
     "app.suppliercategory",
     'app.codemaintenance',

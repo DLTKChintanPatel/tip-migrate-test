@@ -3,7 +3,7 @@ import $log from 'hlog';
 import lodash from 'lodash';
 
 
-class WoListService {
+class DashboardService {
 
     constructor(dataService) {
         this.dataservice = dataService;
@@ -15,13 +15,13 @@ class WoListService {
     }
 
     getData(params) {
-        console.log("woList svc called");
-        return this.dataservice.woListGet(params).then(result => result.data);
+        console.log("dashboard svc called");
+        return this.dataservice.dashboardGet(params).then(result => result.data);
     }
 
     getSerials(params) {
         console.log("getSerials svc called");
-        return this.dataservice.getWOSeriels(params).then(result => result.data);
+        return this.dataservice.getDashboardSerials(params).then(result => result.data);
     }
 
     getDashboardPreferences(params) {
@@ -37,7 +37,7 @@ class WoListService {
     }
 
     loadCharts(params) {
-        console.log("wolistsvc:: loadcharts:: ", params);
+        console.log("dashboardsvc:: loadcharts:: ", params);
         return this.dataservice.loadCharts(params);
     }
 
@@ -943,9 +943,9 @@ class WoListService {
 
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
-        return new WoListService(dataService);
+        return new DashboardService(dataService);
     }
 }
 
-WoListService.factory.$inject = ['dataService'];
-export default WoListService;
+DashboardService.factory.$inject = ['dataService'];
+export default DashboardService;

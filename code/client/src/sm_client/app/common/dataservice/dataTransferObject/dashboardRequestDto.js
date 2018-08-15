@@ -1,6 +1,6 @@
 'use strict';
 
-class WoListRequestDto {
+class DashboardRequestDto {
     constructor() {
 
         this.partNumber = null;
@@ -24,4 +24,4 @@ class WoListRequestDto {
     }
 }
 
-export default WoListRequestDto;
+export default DashboardRequestDto;
