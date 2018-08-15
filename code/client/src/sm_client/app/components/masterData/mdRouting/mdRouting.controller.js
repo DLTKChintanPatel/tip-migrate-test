@@ -1,4 +1,4 @@
-// LINT_TAG 2F452F0E5C5B27DEEE7F5AA45069AF9276F65979C224386C16297D2D8020125F
+// LINT_TAG C06947B62AB2244A13B71D12FA0314575063CD6AD95DA1538C47711AD5E6E6B7
 'use strict';
 import masterDataController from '../masterData.controller';
 import $log from 'hlog';
@@ -133,7 +133,7 @@ class mdRoutingController extends masterDataController {
     allowNext() {
         let result = false;
         if ( this.domain.routingList ) {
-            result =  (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
+            result = (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
             if(this.domain.recordEdited == true){
                 result = false;
             }
@@ -144,7 +144,7 @@ class mdRoutingController extends masterDataController {
     allowLast() {
         let result = false;
         if ( this.domain.routingList ) {
-            result =  (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
+            result = (this.domain.selectedRoutingIndex < (this.domain.routingList.length - 1) ? true : false);
             if(this.domain.recordEdited == true){
                 result = false;
             }
@@ -170,7 +170,7 @@ class mdRoutingController extends masterDataController {
 
     allowCopy(){
         let result = false;
-        if(this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode){
+        if(this.domain.recordEdited != true && this.domain.routingData && this.domain.routingData.routeCode && this.domain.active != false){
             result = true;
         }
         return result;
@@ -214,7 +214,7 @@ class mdRoutingController extends masterDataController {
     }
 
     requestDelete(){
-        this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
+        this.warningMessage = this.vari[0].DELETE_ROUTING;
         this.continueModelGen = this.deleteRouting;
         angular.element('#yesRoutingWarningModal').modal('show');
     }
