@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
@@ -144,6 +145,22 @@ public class RoutingCodeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RoutingStepRelationResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getRoutingAuditList", method = RequestMethod.PUT)
+    public RoutingAuditListResponseDTO getRoutingAuditList(@RequestBody RoutingListRequestDTO req){
+        RoutingAuditListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = routingCodeService.getRoutingAuditList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RoutingAuditListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

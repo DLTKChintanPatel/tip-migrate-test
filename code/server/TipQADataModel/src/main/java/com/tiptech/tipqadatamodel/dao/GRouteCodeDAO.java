@@ -49,6 +49,15 @@ public class GRouteCodeDAO {
         return RouteCodeList;
     }
     
+    public List<GRouteCode> getRouteCodeAuditList (String routeCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        List<GRouteCode> RouteCodeList = cr.list();   
+        return RouteCodeList;
+    }
+        
     public List<GRouteCode> getRouteCodeFindForm (FindFormRouteCodeRequestDTO req, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
