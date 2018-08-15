@@ -116,9 +116,12 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
-        for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
-            this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
+        if(this.ncData && this.ncData.nclines){
+            for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
+                this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
+            }
         }
+        
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
