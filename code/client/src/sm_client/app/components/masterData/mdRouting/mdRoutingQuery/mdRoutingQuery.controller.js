@@ -47,7 +47,7 @@ class mdRoutingQueryController extends mdRoutingController {
             hostOrganization: this.queryData.hostOrganization ,
             orgRouteCode: this.queryData.orgRouteCode?  this.queryData.orgRouteCode.toUpperCase():"",
             ncNumber: this.queryData.ncNumber? this.queryData.ncNumber.toUpperCase() : "",
-            dateRevised: this.queryData.dateRevised ,
+            dateRevised: this.queryData.dateRevised? this.queryData.dateRevised : null,
             whoModified: this.queryData.whoModifiedwhoModified ,
             routingType: this.queryData.routingType ,
             operationCode: this.queryData.operationCode? this.queryData.operationCode.toUpperCase():"",
