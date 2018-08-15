@@ -278,9 +278,10 @@ class NcTaskPlanController extends NonconformanceController {
             $log.info( 'onRowUpdating', e );
             let d = $.Deferred();
             e.cancel = d.promise();
-            if ( !e.oldData.dateActionDue && !e.newData.dateActionDue ) {
-                dueDateUpdated = true;
-            }
+            // let dueDateUpdated = false;
+            // if ( !e.oldData.dateActionDue && !e.newData.dateActionDue ) {
+            //     dueDateUpdated = true;
+            // }
             if ( ( e.oldData.assignTo != e.newData.assignTo ) && e.newData.assignTo ) {
                 let params = {
                     "loginId":      e.newData.assignTo,
