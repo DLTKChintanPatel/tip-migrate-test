@@ -47,6 +47,21 @@ class mdRoutingRouteController extends mdRoutingController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+
+        this.appyMenuAccess()
+    }
+
+    appyMenuAccess(){
+        // if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
+        //     this.domain.screenIsViewOnly = true;
+        //     // this.domain.deleteDisable = true;
+        //     if ( !this.userData.menuAccessMap.SFEtsWORouting834 ) {
+        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //     } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
+        //         // this.domain.createNewDisable = true;
+        //     }
+        // }
     }
 
     startedEditing () {

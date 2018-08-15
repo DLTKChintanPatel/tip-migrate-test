@@ -35,6 +35,14 @@ class mdRoutingController extends masterDataController {
             }
         } );
 
+        if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
+            this.domain.screenIsViewOnly = true;
+            if ( !this.userData.menuAccessMap.SFEtsWORouting834 ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+                this.$state.go( 'error', { "data": this.warningMessage } );
+            } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
+            }
+        }
     }
 
     getRouteCodeData(routeData,onClick){

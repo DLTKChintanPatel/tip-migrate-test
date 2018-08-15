@@ -119,6 +119,9 @@ class NcIdentificationController extends NonconformanceController {
         $( '#workflowModal' ).on( 'shown.bs.modal', function () {
             $( '#' + self.focusId ).focus();
         } );
+
+        var displayAdminPane = false
+        this.handleAdminUIPaneOpenClose("NCIdentificationParentId",displayAdminPane)
     }
 
     activate () {

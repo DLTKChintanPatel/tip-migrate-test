@@ -64,7 +64,7 @@ class mdRoutingListController extends mdRoutingController {
             if ( keys.length == 0 &&  self.domain.selectedRouting == null) {
                 e.component.selectRowsByIndexes( 0 );
                 self.domain.selectedRoutingIndex = 0;
-                self.domain.selectedRouting = self.domain.routingList[0];
+                self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0]: {};
             }else{
                 e.component.selectRowsByIndexes(self.domain.routingList.indexOf(self.domain.selectedRouting));
                 self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(self.domain.selectedRouting);

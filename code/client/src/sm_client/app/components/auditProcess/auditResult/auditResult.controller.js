@@ -169,6 +169,9 @@ class AuditResultController extends AuditProcessController {
         $scope.$on('AM_RELOAD', function(event,arg){
             self.loadCriteria(self.domain.getSelectedListRow());
         });
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("parentId",displayAdminPane);
     }
 
     setAttachmentBars() {

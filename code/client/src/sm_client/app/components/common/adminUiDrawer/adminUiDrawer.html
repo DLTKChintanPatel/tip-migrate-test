@@ -1,11 +1,11 @@
 
-    <div class="reorder-panel close-panel white-bg show-on-top" ng-class="{'close-panel':showPanel == true}">
+    <div class="reorder-panel close-panel white-bg show-on-top" ng-class="{'close-panel':showPanel == true}" ng-init="showPanel = true">
         <div class="admin-drawer-container" style="height:100%">
-            <a class="reorder-handle" ng-click="showPanel = !showPanel">
+            <a class="reorder-handle" ng-click="showPanel = !showPanel" id="openCloseAdminPaneAnchor">
             <i class="close-ico glyphicon glyphicon-chevron-right"></i>
             <i class="open-ico glyphicon glyphicon-chevron-left"></i>
             </a>
-            <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elementsArray" style="padding:10px; height: inherit;" s ng-show="vm.isVisible">
+            <div class="tipitem" ui-sortable="vm.sortableObptions" ng-model="vm.elementsArray" style="padding:10px; height: inherit;" ng-show="vm.isVisible">
                 <div class="form-group col-md-12" ng-repeat="element in vm.elementsArray">
                     <tipqaui element="element" lang="vm.lang"></tipqaui>
                 </div>
