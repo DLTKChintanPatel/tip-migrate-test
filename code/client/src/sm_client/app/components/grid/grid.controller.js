@@ -13,6 +13,7 @@ class GridController {
             "allowColumnReordering": true,
             "columnResizingMode":    'widget',
             "allowColumnResizing":   true,
+            "columnMinWidth":        100,
             "columnAutoWidth":       true,
             "columnChooser":         {
                 "visible":        true,
