@@ -88,11 +88,28 @@ class SfeListController extends ShopFloorExecutionController {
                         let clock = self.domain.sfeClockState;
                         if ( clock && clock.transactType === "O" ) {
                             runDefault = 'T';
-                        }
-                        if ( clock && clock.transactType === "I" ) {
+                            // override queryType pref if default query or machine query
+                            if (val[0] == 'T') {
+                                self.domain.setQueryType( "SFE_WO" );
+                            }
+                            if (val[2] == 'T' || val[1] == 'T') {
+                                self.domain.setQueryType( "SFE_TI" );
+                            }
+
+                        } else if ( clock && clock.transactType === "I" ) {
                             // Run query to get work order info and operation info and nav to instructions
                             //TODO
                             self.gotoClockedInTask( self );
+                            
+                        } else {
+                            runDefault = 'T';
+                            // override queryType pref if default query or machine query
+                            if (val[0] == 'T') {
+                                self.domain.setQueryType( "SFE_WO" );
+                            }
+                            if (val[2] == 'T' || val[1] == 'T') {
+                                self.domain.setQueryType( "SFE_TI" );
+                            }
                         }
                         defaultSFEQueryPopup( self, runDefault );
                     } );

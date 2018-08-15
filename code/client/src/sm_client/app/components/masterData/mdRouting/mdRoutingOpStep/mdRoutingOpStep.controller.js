@@ -23,7 +23,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         this.gridListContainer = 'gridListContainer';
        
 
-        if(this.domain.routingData){
+        if(this.domain.routingData && this.domain.routingData.operationSteps){
            this.opStepListGridData = this.domain.routingData.operationSteps; 
         }
         
@@ -264,7 +264,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": self.domain.active,
+            "allowUpdating": true,
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 

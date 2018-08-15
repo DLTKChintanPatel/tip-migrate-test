@@ -592,6 +592,7 @@ class NonconformanceController extends ComponentController {
                     angular.element( '#warningMessNc' ).modal( 'show' );
                 } else {
                     // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                    this.domain.ncData.ncRecord = data.data.ncRecord;
                     this.setHeaderInfo( data.data.ncRecord, this );
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
                     this.scope.$broadcast( 'NC_RECORD_CHANGED' );
