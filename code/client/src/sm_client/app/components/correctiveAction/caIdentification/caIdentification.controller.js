@@ -80,6 +80,9 @@ class CaIdentificationController extends CorrectiveActionController {
             self.loadCAIdentificationData();
         } );
 
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CAIdentificationParentId",displayAdminPane);
+
         this.activate();
     }
 

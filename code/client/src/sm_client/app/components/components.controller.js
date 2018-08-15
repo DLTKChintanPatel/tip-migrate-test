@@ -1211,6 +1211,20 @@ class ComponentController {
         return this.dataService.getSplitterSettings(this.getUser(), splitterGenericName)
             .then(data => data);
     }
+
+    // Change size based on Admin UI Pan open/close
+    handleAdminUIPaneOpenClose(parentId, panShowHide){
+        $("#openCloseAdminPaneAnchor").click(function(){
+            if(panShowHide){
+                panShowHide = false
+                $("#"+parentId).css("width","100%");
+            }
+            else {
+                panShowHide = true
+                $("#"+parentId).css("width","100%").css("width","-=240px");
+            }
+        })
+    }
 }
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

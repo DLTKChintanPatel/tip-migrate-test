@@ -6,7 +6,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.routeCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.routeCode">
                         </div>
                     </div>
                     <div class="row">
@@ -18,7 +18,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.routingNumber">
+                            <input type="number" class="form-control" ng-model="vm.queryData.routingNumber">
                         </div>
                         <div class="col-md-6" style="padding-top: 20px">
                             <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryData.routingReleased" ></div><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
@@ -27,11 +27,11 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_REVISION}}">{{vm.vari[0].ROUTE_REVISION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.routeRev">
+                            <input type="number" class="form-control" ng-model="vm.queryData.routeRev">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.mrpRevision">
+                            <input type="number" class="form-control" ng-model="vm.queryData.mrpRevision">
                         </div>
                     </div>
                     <div class="row">
@@ -47,11 +47,11 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ORIGINAL_ROUTE_CODE}}">{{vm.vari[0].ORIGINAL_ROUTE_CODE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.orgRouteCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.orgRouteCode">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.ncNumber">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.ncNumber">
                             <span ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -88,14 +88,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.operationCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.operationCode">
                             <span ng-click="vm.openOperation()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.workCenter">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.workCenter">
                             <span ng-click="vm.openWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -104,14 +104,14 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_CODE}}">{{vm.vari[0].DEPARTMENT_CODE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.departmentCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.departmentCode">
                             <span ng-click="vm.openDepartmentCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.processCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.processCode">
                             <span ng-click="vm.openProcessCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -120,11 +120,11 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}">{{vm.vari[0].TOOL_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.toolNumber">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.toolNumber">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.skillLevel">
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.skillLevel">
                         </div>
                     </div>
                 </div>

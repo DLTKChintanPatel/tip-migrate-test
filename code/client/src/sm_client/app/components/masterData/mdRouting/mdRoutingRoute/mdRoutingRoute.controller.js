@@ -47,6 +47,21 @@ class mdRoutingRouteController extends mdRoutingController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+
+        this.appyMenuAccess()
+    }
+
+    appyMenuAccess(){
+        // if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
+        //     this.domain.screenIsViewOnly = true;
+        //     // this.domain.deleteDisable = true;
+        //     if ( !this.userData.menuAccessMap.SFEtsWORouting834 ) {
+        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //     } else if ( this.userData.menuAccessMap.SFEtsWORouting834.accessType == "V" ) {
+        //         // this.domain.createNewDisable = true;
+        //     }
+        // }
     }
 
     startedEditing () {
@@ -60,12 +75,31 @@ class mdRoutingRouteController extends mdRoutingController {
                 this.saveRecord();
             } else {
                 this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
+                this.focusId = "routeNumber";
                 angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
             }
         } else {
             this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+            this.focusId = "routeCode";
             angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
         }
+    }
+
+    doFocus () {
+        if ( this.focusId ) { 
+            $( '#' + this.focusId ).focus();
+            this.focusId = "";
+        }
+    }
+
+    genRouteWarnOK() {
+        angular.element( '#generalRoutingRouteWarningModal' ).modal( 'hide' );
+        this.doFocus();
+    }
+
+    routeWarnNo() {
+        angular.element( '#duplicateRoutingRouteWarningModal' ).modal( 'hide' );
+        this.doFocus();
     }
 
     saveRecord () {
@@ -82,13 +116,15 @@ class mdRoutingRouteController extends mdRoutingController {
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_ROUTING" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                        this.focusId = "routeCode";
                         angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                     } else if ( data.data.message == "ROUTING_HISTORY_EXISTS" ) {
                         this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
                         this.historyRecord = data.data.routeCode;
+                        this.focusId = "routeCode";
                         angular.element( '#duplicateRoutingRouteWarningModal' ).modal( 'show' );
                     } else {
-                        this.warningMessage = data.data.message;
+                        this.warningMessage = this.getVariMessage(data.data.message);
                         angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                     }
                 } else {
@@ -119,7 +155,7 @@ class mdRoutingRouteController extends mdRoutingController {
             .then( data => {
                 $log.info( 'routingList: ', data );
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.getVariMessage(data.data.message);
                     angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
                 } else {
                     this.domain.routingList.push( data.data.routeCode );

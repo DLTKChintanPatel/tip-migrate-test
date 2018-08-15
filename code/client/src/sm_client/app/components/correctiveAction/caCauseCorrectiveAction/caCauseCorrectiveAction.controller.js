@@ -74,6 +74,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "dataSource": this,
             "bindValue":  "standardTextModalValue"
         };
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CACauseParentId",displayAdminPane);
     }
 
     activate () {

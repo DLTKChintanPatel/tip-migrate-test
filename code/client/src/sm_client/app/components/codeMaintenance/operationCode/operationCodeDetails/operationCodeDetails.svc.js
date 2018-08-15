@@ -374,6 +374,13 @@ class OperationCodeDetailsService
                 },
                 allowEditing: false
             },
+            {            
+                alignment: 'center',
+                dataField: 'opcodeRevision',
+                caption: lang.OPERATION_CODE_REVISION,
+                allowEditing: false,
+                visible: false
+            },
 
         ];
         return columns;
@@ -501,6 +508,13 @@ class OperationCodeDetailsService
                     return cellvalue;
                 },
                 allowEditing: false
+            },
+            {            
+                alignment: 'center',
+                dataField: 'opcodeRevision',
+                caption: lang.OPERATION_CODE_REVISION,
+                allowEditing: false,
+                visible: false
             },
 
         ];

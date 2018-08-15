@@ -63,6 +63,9 @@ class CaFollowUpController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_PROCESS', function () {
             self.process();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CAFollowUpParentId",displayAdminPane);
     }
 
     activate () {

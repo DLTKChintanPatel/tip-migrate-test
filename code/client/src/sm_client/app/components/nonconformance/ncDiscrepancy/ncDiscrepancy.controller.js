@@ -106,6 +106,9 @@ class ncDiscrepancyController extends NonconformanceController {
             "dataSource": this,
             "bindValue":  "standardDispoModalValue"
         };
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCDiscrepancyParentId",displayAdminPane);
     }
 
     loadData ( self ) {

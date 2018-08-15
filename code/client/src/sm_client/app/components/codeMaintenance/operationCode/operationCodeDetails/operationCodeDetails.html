@@ -108,11 +108,11 @@
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"/><label>{{vm.vari[0].PART_MODIFICATION_POP_UP}}</label>
                 </div> -->
             </div>
-            <!-- <div class="equal-margin">
+            <div class="equal-margin">
                 <hr class="sqm-hr ">
                 <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
             </div>
-            <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar> -->
+            <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.screenIsViewOnly"></attachmentbar>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">

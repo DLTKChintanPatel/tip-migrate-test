@@ -65,6 +65,9 @@ class IpInspectIdentController extends IpInspectController {
         $scope.$on( 'IP_FOCUS', function ( arg ) {
             $log.info( "IP_FOCUS", arg );
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ipInspectIdentParentId",displayAdminPane);
     }
 
     activate () {
