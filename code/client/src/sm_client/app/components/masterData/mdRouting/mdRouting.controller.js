@@ -83,14 +83,16 @@ class mdRoutingController extends masterDataController {
     prevRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1 && this.domain.selectedRoutingIndex > 0) {
             this.domain.selectedRoutingIndex--;
-            this.getRouteCodeData(this.domain.routingList[this.domain.selectedRoutingIndex]) 
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
+            this.getRouteCodeData(this.domain.selectedRouting) 
         }
     }
 
     nextRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1 && this.domain.selectedRoutingIndex < this.domain.routingList.length - 1) {
             this.domain.selectedRoutingIndex++;
-            this.getRouteCodeData(this.domain.routingList[this.domain.selectedRoutingIndex]);
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
+            this.getRouteCodeData(this.domain.selectedRouting) 
         }
 
     }
@@ -98,7 +100,8 @@ class mdRoutingController extends masterDataController {
     firstRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1) {
             this.domain.selectedRoutingIndex = 0;
-            this.getRouteCodeData(this.domain.routingList[this.domain.selectedRoutingIndex]);
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
+            this.getRouteCodeData(this.domain.selectedRouting) 
         }
 
     }
@@ -106,7 +109,8 @@ class mdRoutingController extends masterDataController {
     lastRecord() {
         if (this.domain.routingList && this.domain.routingList.length > 1) {
             this.domain.selectedRoutingIndex = this.domain.routingList.length - 1;
-            this.getRouteCodeData(this.domain.routingList[this.domain.selectedRoutingIndex]);
+            this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex]
+            this.getRouteCodeData(this.domain.selectedRouting) 
         }
     }
 
