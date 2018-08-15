@@ -1,4 +1,4 @@
-// LINT_TAG 794FB783130E1680ADD828DE4B1F833CB5143E1CE6C8068B9B7EDDFC05F98BE9
+// LINT_TAG 81A29D3F068CD9EF0FC70C7742B2FFF8AAEECF274735F15D7D1321467049A462
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -264,7 +264,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": self.domain.active == false ? false : true,
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
