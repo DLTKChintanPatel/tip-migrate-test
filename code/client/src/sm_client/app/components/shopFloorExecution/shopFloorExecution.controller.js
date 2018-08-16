@@ -1,4 +1,4 @@
-// LINT_TAG C87CDFB556346E04D36652BDDA6D8441C5AAF7D8695DAC6D9E97839AC5C14BCA
+// LINT_TAG 4E324F88A576A11290EBD1045CD7BD4FE2227093405A4AF5EF739A24A5FF82C2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -345,6 +345,7 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case "PN":
                     params.queryType = "SFE_WO";
+                    // params.showRouteOperations = true;
                     tempCondition.columnValue = "166";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
@@ -2926,9 +2927,9 @@ class ShopFloorExecutionController extends ComponentController {
                             if (this.customDataCaptureView[i].elementType === 'timeControlled') {
                                 this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
                             }
-                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
-                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk + 'ev2';
-                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk + 'ev3';
+                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
+                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
+                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
                             //Convert String to JSON object
                             if ( this.customDataCaptureView[i].attributes ) {
                                 let lData = JSON.parse( this.customDataCaptureView[i].attributes );
@@ -3007,7 +3008,7 @@ class ShopFloorExecutionController extends ComponentController {
                         //For elementValue
                         if ( this.customDataCaptureView[j].elementType === 'number' ) {
                             this.customElementData[ dataFromDb[i].elementId ] = Number( dataFromDb[i].elementValue );
-                        } else if ( this.customDataCaptureView[j].elementType === 'date' ) {
+                        } else if ( this.customDataCaptureView[j].elementType === 'date' || this.customDataCaptureView[j].elementType === 'datetime' ) {
                             this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].elementValue );
                         } else {
                             this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].elementValue;
@@ -3096,10 +3097,27 @@ class ShopFloorExecutionController extends ComponentController {
         let customElementDataDTO = [];
         if ( this.customElementData ) {
             for ( var key in this.customElementData ) {
+                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
+                    let newKey = key.replace('ev2','');
+                    this.customElementData[newKey] = "";
+                }
+                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
+                    let newKey = key.replace('ev3','');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for ( var key in this.customElementData ) {
                 if(!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
-                    data.elementValue = this.customElementData[key].toString();
+                    if ( typeof this.customElementData[key] == 'undefined' ) {
+                        data.elementValue = "";
+                    } else if ( this.customElementData[key] instanceof Date ) {
+                        data.elementValue = this.customElementData[key]? this.dateToFrmtDateDetailed(this.customElementData[key]) : null;
+                    }
+                    else {
+                        data.elementValue = this.customElementData[key].toString();
+                    }
                     if (this.customElementData[key + 'ev2'] instanceof Date) {
                         data.elementValue2 = this.customElementData[key + 'ev2']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev2']) : null;
                     }
