@@ -37,6 +37,15 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String processCode;
     private String toolNumber;
     private String skillLevel;
+    private long routingSequenceId;
+
+    public long getRoutingSequenceId() {
+        return routingSequenceId;
+    }
+
+    public void setRoutingSequenceId(long routingSequenceId) {
+        this.routingSequenceId = routingSequenceId;
+    }
 
     public Date getDateRevised() {
         return dateRevised;

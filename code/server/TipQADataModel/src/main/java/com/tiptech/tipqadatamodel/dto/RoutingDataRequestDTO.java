@@ -11,8 +11,26 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class RoutingDataRequestDTO extends BaseRequestDTO{
     private String routeCode;
+    private String alternate;
     private Long routeRev;
+    private long routingSequenceId;
 
+    public long getRoutingSequenceId() {
+        return routingSequenceId;
+    }
+
+    public void setRoutingSequenceId(long routingSequenceId) {
+        this.routingSequenceId = routingSequenceId;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
+    }
+    
     public String getRouteCode() {
         return routeCode;
     }

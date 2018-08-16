@@ -62,15 +62,15 @@ public class RoutingCodeService {
     public RoutingAuditListResponseDTO getRoutingAuditList(RoutingListRequestDTO req){
        RoutingAuditListResponseDTO response = new RoutingAuditListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       response.setRouteCodeList(routeCodeDAO.getRouteCodeAuditList(req.getRouteCode(), businessUnitList));
+       response.setRouteCodeList(routeCodeDAO.getRouteCodeAuditList(req.getRouteCode(), req.getRoutingSequenceId(), businessUnitList));
        return response;
    }
    
    public RoutingDataResponseDTO getRoutingData(RoutingDataRequestDTO req){
        RoutingDataResponseDTO response = new RoutingDataResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       response.setRouteCode(routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), businessUnitList, req.getrStatus()));
-       response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), businessUnitList));
+       response.setRouteCode(routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus()));
+       response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList));
        return response;
    }
    
@@ -83,7 +83,7 @@ public class RoutingCodeService {
        if(req.isIsNew()){
             GRouteCode routeNew = req.getRouteCode();
             
-            List<GRouteCode> codeList = routeCodeDAO.getRouteCodeList(routeNew.getRouteCode(), null, businessUnitList);
+            List<GRouteCode> codeList = routeCodeDAO.getRouteCodeList(routeNew.getRouteCode(), null, routeNew.getAlternate(), businessUnitList);
             if(codeList.size() > 0){
                 RoutingListRequestDTO query = new RoutingListRequestDTO();
                 query.setBusinessUnit(routeNew.getBusinessUnit());
@@ -96,7 +96,7 @@ public class RoutingCodeService {
                     query.setrStatus("I");
                     List<RoutingListDTO> inActiveList = routeCodeDAO.getRouteCodeQuery(query, businessUnitList);
                     if(inActiveList.size() == 1){
-                        GRouteCode historyCode = routeCodeDAO.getRouteCodeDetail(inActiveList.get(0).getRouteCode(),inActiveList.get(0).getRouteRev(), businessUnitList, "I");
+                        GRouteCode historyCode = routeCodeDAO.getRouteCodeDetail(inActiveList.get(0).getRouteCode(),inActiveList.get(0).getRouteRev(), inActiveList.get(0).getRoutingSequenceId(), businessUnitList, "I");
                         response.setRouteCode(historyCode);
                         response.setMessage("ROUTING_HISTORY_EXISTS");
                     }
@@ -116,16 +116,17 @@ public class RoutingCodeService {
                         op.setRouteRev(routeNew.getRouteRev());
                         op.setBusinessUnit(routeNew.getBusinessUnit());
                         op.setRouteNumber(routeNew.getRouteNumber());
+                        op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
                         routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
                     }
                 }
 
-                response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), businessUnitList, "A"));
-                response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), businessUnitList));
+                response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
+                response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList));
             }
             
        }else{
-           GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), businessUnitList, "A");
+           GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "A");
            routeOld.setRStatus("I");
            routeCodeDAO.saveOrUpdateRouteCode(routeOld, false);
            
@@ -139,13 +140,12 @@ public class RoutingCodeService {
                op.setRouteRev(routeNew.getRouteRev());
                op.setRouteCode(routeNew.getRouteCode());
                op.setRouteNumber(routeNew.getRouteNumber());
-               
-               
+               op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
                routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
            }
            
-           response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), businessUnitList, "A"));
-           response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), businessUnitList));
+           response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A"));
+           response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList));
        }
        
        return response;
@@ -154,7 +154,7 @@ public class RoutingCodeService {
    public BaseDTO deleteRoutingData(RoutingDataRequestDTO req){
        BaseDTO response = new BaseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-        GRouteCode route = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), businessUnitList, "A");
+        GRouteCode route = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, "A");
         route.setRStatus("I");
         routeCodeDAO.saveOrUpdateRouteCode(route, false);
        return response;
@@ -179,9 +179,9 @@ public class RoutingCodeService {
        Date now = dateUtils.getCurrentDBDate();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        
-       List<GRouteOperationSteps> operationList = routeCodeDAO.getRouteOperationDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), businessUnitList);
+       List<GRouteOperationSteps> operationList = routeCodeDAO.getRouteOperationDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList);
 
-       GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), businessUnitList, "I");
+       GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "I");
        routeOld.setWhoModified(req.getRouteCode().getWhoModified());
        routeOld.setRStatus("A");
        routeOld.setDateModified(now);
@@ -196,8 +196,8 @@ public class RoutingCodeService {
             routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
         }
        
-        response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), businessUnitList, "A"));
-        response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), businessUnitList));
+        response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList, "A"));
+        response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList));
  
        return response;
    }
@@ -205,7 +205,7 @@ public class RoutingCodeService {
    public RoutingStepRelationResponseDTO getRoutingStepRelation(RoutingDataRequestDTO req){
        RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), businessUnitList));
+       response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList));
        return response;
    }
     
