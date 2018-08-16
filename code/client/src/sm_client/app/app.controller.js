@@ -2042,6 +2042,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCriteria827'),
                                         "name": lang.SPECIFIC_CRITERIA,
                                         "url": "app.specificcriteria.specificcriteriaquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SFEtsWOPriority834'),
+                                        "name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                                        "url": "app.masterdata.mdworkorder.woquery"
                                     }
                                 ]
                             }
@@ -2655,13 +2660,13 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('SFEtsWORouting834'),//TODO: need to update
                                         "name": "Routing",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                         "url": "app.masterdata.mdrouting.mdroutingquery"
                                     },
 
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('SFEtsWOPriority834'),//TODO: need to update
                                         "name": "Work Order",//TODO: need to cahange as lang.Server_Menu_Key_Name
                                         "url": "app.masterdata.mdworkorder.woquery"
                                     }
