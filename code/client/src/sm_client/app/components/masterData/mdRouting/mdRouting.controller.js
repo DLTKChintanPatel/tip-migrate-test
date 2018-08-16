@@ -50,6 +50,8 @@ class mdRoutingController extends masterDataController {
         let params = {
             businessUnit: this.userData.businessUnit,
             routeCode: routeData.routeCode,
+            alternate: routeData.alternate,
+            routingSequenceId: routeData.routingSequenceId,
             routeRev: routeData.routeRev,
             rStatus: this.domain.active ? "A" : "I"
         }
@@ -234,6 +236,8 @@ class mdRoutingController extends masterDataController {
             businessUnit: this.userData.businessUnit,
             routeCode: this.domain.selectedRouting.routeCode,
             routeRev: this.domain.selectedRouting.routeRev,
+            alternate: this.domain.selectedRouting.alternate,
+            routingSequenceId: this.domain.selectedRouting.routingSequenceId,
         }
          this.dataService.deleteRoutingData(params)
              .then(data => {
@@ -270,6 +274,7 @@ class mdRoutingController extends masterDataController {
         let params = {
             businessUnit: this.userData.businessUnit,
             routeCode: this.domain.selectedRouting.routeCode,
+            routingSequenceId: this.domain.selectedRouting.routingSequenceId,
         }
          this.dataService.getRoutingAuditList(params)
              .then(data => {
@@ -334,7 +339,9 @@ class mdRoutingController extends masterDataController {
             businessUnit: this.userData.businessUnit,
             routeCode: routeData.routeCode,
             routeRev: routeData.routeRev,
-            rStatus: routeData.rStatus
+            alternate: routeData.alternate,
+            rStatus: routeData.rStatus,
+            routingSequenceId: routeData.routingSequenceId,
         }
          this.dataService.getRoutingData(params)
              .then(data => {
