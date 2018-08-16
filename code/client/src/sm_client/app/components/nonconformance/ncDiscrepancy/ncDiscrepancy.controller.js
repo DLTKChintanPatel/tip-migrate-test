@@ -2102,6 +2102,10 @@ class ncDiscrepancyController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            if(self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0){
+                                self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
+                                self.ncSerialMasterListBasedOnLetterForTrace = [];
+                            }
                             self.loadAllocateDeallocateAssign( self.ncSerialMasterListBasedOnLetterForAssign );
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
