@@ -183,11 +183,15 @@ class AppController extends ComponentController {
                 // console.log("self.vari.toString ==> " + self.vari[0].toString());
                 //  console.log("self.vari[0].ENVIRONMENT ==> " + self.vari[0].ENVIRONMENT);
                 if(!showSfe){
-                    $( "#sfeMenu").remove();
+                    setTimeout(function(){
+                        $( "#sfeMenu").remove();
+                    },1000)
                 }
                 let hideNC = ((showSfe) || (!this.userData.menuAccessMap.PSfrmNcProcess65 && this.userData.restrictSupplier) ||  (!this.userData.menuAccessMap.NCfrmNcProcess65 && (this.userData.isWebAdmin || !this.userData.restrictSupplier)))
                 if(hideNC){
-                    $( "#ncMenu").remove();
+                    setTimeout(function(){
+                        $( "#ncMenu").remove();
+                    },1000)
                 }
                 $scope.$apply();
             } else {

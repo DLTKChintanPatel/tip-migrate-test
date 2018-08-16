@@ -110,7 +110,7 @@ class TransferController extends ComponentController {
 
         angular.element('#successForce').modal('hide');
 
-        if ( this.userData.showDashboard ) {
+        if ( this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.showDashboard ) {
             this.$state.go('app.dashboard');
             return;
         }
@@ -158,7 +158,13 @@ class TransferController extends ComponentController {
             this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
             return;
         }
-        this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE});
+        if(this.userData.moduleId == this.enums.MODULE_NAME.SFE){
+            this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE});
+        }
+        else{
+            this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE});
+        }
+        
     }
 
     openForcePassword() {
