@@ -59,6 +59,7 @@ public class SnProcRequestDTO extends BaseDTO {
     private Long customPopupRevision;
     private String opControlInspection;
     private String inspectionPartRev;
+    private Long transHistMtsn;
     
     public SnProcRequestDTO () {
         this.serialnum = new ArrayList(); 
@@ -447,6 +448,14 @@ public class SnProcRequestDTO extends BaseDTO {
 
     public void setInspectionPartRev(String inspectionPartRev) {
         this.inspectionPartRev = inspectionPartRev;
+    }
+
+    public Long getTransHistMtsn() {
+        return transHistMtsn;
+    }
+
+    public void setTransHistMtsn(Long transHistMtsn) {
+        this.transHistMtsn = transHistMtsn;
     }
     
 }

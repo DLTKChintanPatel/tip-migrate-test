@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.RoutingAuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingOpResponseDTO;
@@ -55,6 +56,13 @@ public class RoutingCodeService {
        RoutingListResponseDTO response = new RoutingListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        response.setRouteList(routeCodeDAO.getRouteCodeQuery(req, businessUnitList));
+       return response;
+   }
+   
+    public RoutingAuditListResponseDTO getRoutingAuditList(RoutingListRequestDTO req){
+       RoutingAuditListResponseDTO response = new RoutingAuditListResponseDTO();
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+       response.setRouteCodeList(routeCodeDAO.getRouteCodeAuditList(req.getRouteCode(), businessUnitList));
        return response;
    }
    

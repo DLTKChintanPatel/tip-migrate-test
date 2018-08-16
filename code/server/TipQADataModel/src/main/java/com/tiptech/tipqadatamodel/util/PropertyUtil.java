@@ -1,5 +1,6 @@
 package com.tiptech.tipqadatamodel.util;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -8,6 +9,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Enumeration;
+import java.util.Iterator;
 import java.util.Properties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -82,15 +84,15 @@ public final class PropertyUtil {
         if (properties != null) {
             ObjectMapper mapper = new ObjectMapper();
             arrayNode = mapper.createArrayNode();
-            ObjectNode objectNode1 = mapper.createObjectNode();
+            ObjectNode objectNode = mapper.createObjectNode();
 
             Enumeration enuKeys = properties.keys();
             while (enuKeys.hasMoreElements()) {
                 String key = (String) enuKeys.nextElement();
                 String value = properties.getProperty(key);
-                objectNode1.put(key, value);
+                objectNode.put(key, value);
             }
-            arrayNode.add(objectNode1);
+            arrayNode.add(objectNode);
         }
         return arrayNode;
     }
@@ -122,19 +124,22 @@ public final class PropertyUtil {
         
     public static Object getAllPropertyObjectsAsJSON(String contextPath, String extensionOfLanguageToUpload) {
         Object propertyObjectAsJSON = "ERROR";
-        if(contextPath == null || contextPath.trim().length() <= 0) {
+        if (contextPath == null || contextPath.trim().length() <= 0) {
             throw new IllegalArgumentException("Context Path cannot be NULL or Empty.");
         }
-        
+
         try {
             initApplicationProperties(contextPath, extensionOfLanguageToUpload);
             ArrayNode arrayNode = buildAndReturnPropertyObjectAsJSON(languageProperties);
-            
+
             initSystemProperties(contextPath);
             ArrayNode sysPropertyArrayNode = buildAndReturnPropertyObjectAsJSON(systemProperties);
-            
-            if(arrayNode != null) {
-                arrayNode.addAll(sysPropertyArrayNode);
+
+            if (arrayNode != null) {
+                JsonNode mergedNode = merge(arrayNode.get(0), sysPropertyArrayNode.get(0));
+                ObjectMapper mapper = new ObjectMapper();
+                arrayNode = mapper.createArrayNode();
+                arrayNode.insert(0, mergedNode);
             } else {
                 arrayNode = sysPropertyArrayNode;
             }
@@ -144,6 +149,25 @@ public final class PropertyUtil {
             logger.error("Exception occured while loading property files.", ex);
         }
         return propertyObjectAsJSON;
+    }
+    
+    private static JsonNode merge(JsonNode mainNode, JsonNode updateNode) {
+
+        Iterator<String> fieldNames = updateNode.fieldNames();
+        while (fieldNames.hasNext()) {
+            String fieldName = fieldNames.next();
+            System.out.println(fieldName);
+            JsonNode jsonNode = mainNode.get(fieldName);
+            if (jsonNode != null && jsonNode.isObject()) {
+                merge(jsonNode, updateNode.get(fieldName));
+            } else {
+                if (mainNode instanceof ObjectNode) {
+                    JsonNode value = updateNode.get(fieldName);
+                    ((ObjectNode) mainNode).put(fieldName, value);
+                }
+            }
+        }
+        return mainNode;
     }
 
 }

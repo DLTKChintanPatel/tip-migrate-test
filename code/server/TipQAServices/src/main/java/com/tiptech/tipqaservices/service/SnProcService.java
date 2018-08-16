@@ -407,16 +407,20 @@ public class SnProcService {
         if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {
             snTransCurr.setOpControlInspection(aRequest.getOpControlInspection());
         }
-        
+        long mtsn = memoService.saveMemo("SN", aRequest.getBusinessUnit(), aRequest.getResultsMemo(), 0L);
+        aRequest.setTransHistMtsn(mtsn);
         try {
-            responseDTO = snProcDAO.saveSnTransCurr(snTransCurr);
+            //Save snTransCurr, snTransCurrAudit and snTransHist
+            responseDTO = snProcDAO.saveSnTransCurr(snTransCurr, aRequest );
         } catch (Throwable e) {
             e.printStackTrace();
             Exception exception = new Exception(e);
             throw exception;
         }
-        currentSnsn = responseDTO.getSnTransCurrSn();
-        responseDTO.setSnTransHistSn(saveTransHist(currentSnsn, snTransCurr, aRequest));
+        //ANP 8/14/2018: Commented below lines because we save snTransHist in saveSnTransCurr() function.
+        //currentSnsn = responseDTO.getSnTransCurrSn();
+        //responseDTO.setSnTransHistSn(saveTransHist(currentSnsn, snTransCurr, aRequest));
+        
         responseDTO.setIsSuccess(true);
         return responseDTO;
     }

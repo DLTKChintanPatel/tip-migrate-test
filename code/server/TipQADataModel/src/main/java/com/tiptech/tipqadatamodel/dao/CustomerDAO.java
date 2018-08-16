@@ -145,12 +145,16 @@ public class CustomerDAO {
         return response;
     }
     
-    public GCustomer getCustomerRecord(String customerNumber, List<String> businessUnitList){
+    public GCustomer getCustomerRecord(String customerNumber, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
+        return getCustomerRecord(customerNumber, buList, session);
+    }
+
+    public GCustomer getCustomerRecord(String customerNumber, List<String> buList, Session session) {
         Criteria ca = session.createCriteria(GCustomer.class);
-        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.in("businessUnit", buList));
         ca.add(Restrictions.eq("customerNumber", customerNumber));
-        GCustomer customerRecord = (GCustomer) ca.uniqueResult();   
+        GCustomer customerRecord = (GCustomer)ca.uniqueResult();
         return customerRecord;
     }
     

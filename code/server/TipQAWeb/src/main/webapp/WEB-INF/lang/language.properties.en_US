@@ -2808,3 +2808,6 @@ ALREADY_CLOCKED_OFF = You are already clocked off
 CLOCKED_ON_TO_OTHER = You are clocked on to a different operation. Must clock off that operation.
 OPERATION_CODE_REVISION = Operation Code Revison
 NOT_AUTHORIZED_ROUTING = You are not authorized to access Routing maintenance.
+DELETE_ROUTING = DELETE ROUTING?
+ROUTING_HISTORY = Routing History
+ROUTE_CODE_HISTORY = Route Code History
