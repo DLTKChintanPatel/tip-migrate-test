@@ -774,7 +774,12 @@ class ncDiscrepancyController extends NonconformanceController {
 
         let validate = "O";
         validate = ( this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T' ) ? "O" : "D";
-        this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", validate, "F" );
+        if(this.ncRecord.ncStatus == "WD"){
+            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", "D", "F" );
+        }else{
+            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", validate, "F" );
+        }
+        
         if ( validate == "O" ) {
             this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
         }

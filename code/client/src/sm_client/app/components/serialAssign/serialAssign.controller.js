@@ -25,9 +25,17 @@ class SerialAssignController extends ComponentController {
         this.getPwadmin();
         this.choice = "B";
         this.reassignCount = 0;
-
+        if(!this.userData.menuAccessMap.SFEfrmGSerialAssignments822){
+            this.warningMessage = "You are not authorized to access operation Codes";
+            this.$state.go('error', {data: this.warningMessage });
+        } else if(this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E"){
+            this.viewOnly = false;
+        } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType =="V"){
+            this.viewOnly = true;
+        }
+        
         //this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
-        this.canEditThisPage = true;
+        this.canEditThisPage = !this.viewOnly;
         this.canCreateConfig = false;
         this.canAutoAssign = false;
         this.canUnAssign = false;
@@ -115,7 +123,7 @@ class SerialAssignController extends ComponentController {
         this.getTccBottom();
         this.getCriticalView();
         this.uidChange();
-        if ( !this.userCanEditPage( this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ) ) {
+        if ( this.viewOnly ) {
             this.setScreenViewOnly ();
         }
 
@@ -185,7 +193,7 @@ class SerialAssignController extends ComponentController {
 
     setScreenViewOnly () {
         this.canEditThisPage = false;
-        let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        let combinedArrayOfAllSection = [ this.standardView, this.tccTopView, this.tccMiddleView, this.tccBottomView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -811,7 +819,7 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.partNumber.drawRedBorder = ( canEditPart );
 
         this.lookUpUIElementById.phantomQty.isVisible = ( this.snSetup.allowPhantomSnAssign );
-        this.lookUpUIElementById.phantomQty.isReadOnly = ( !this.canEditThisPage || !this.lookUpUIElementById.phantomQty.isVisible || this.itemMaster.itemType != 'P' );
+        this.lookUpUIElementById.phantomQty.isReadOnly = ( this.viewOnly || !this.lookUpUIElementById.phantomQty.isVisible || this.itemMaster.itemType != 'P' );
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign );
 
@@ -910,7 +918,7 @@ class SerialAssignController extends ComponentController {
                 } else {
                     self.assignGridData = data.assignedSerialNumberList;
                     self.updateHeaderQtys();
-
+                    angular.element( '#snAssign' ).trigger( 'click' );
                     self.enableDisableFields();
                 }
             } );
