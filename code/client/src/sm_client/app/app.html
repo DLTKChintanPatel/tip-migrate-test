@@ -265,7 +265,7 @@
                             <span class="title">In-Process Inspection</span>
                         </a>
                     </li>
-                    <li class="start nav-item" id="ncMenu">
+                    <li class="start nav-item" ng-if="(!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <!-- <a ng-click="vm.megaMenu('NC')"> -->
                         <a ui-sref="app.nonconformance.nclist">
@@ -318,7 +318,7 @@
                             <span class="title">Training Management</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="(vm.userData.moduleId == vm.enums.MODULE_NAME.SFE)" id="sfeMenu">
+                    <li class="nav-item" id="sfeMenu">
                         <a ng-click="vm.megaMenu('SFE')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
