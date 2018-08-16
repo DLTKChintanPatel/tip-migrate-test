@@ -1188,15 +1188,21 @@ class TcDetailController extends TraceableConfigurationController {
                         element.lotCodeList = (angular.isObject(rtn.lotCodeList) && rtn.lotCodeList.length>0) ? rtn.lotCodeList : [element.lotCode || ''];
                         element.heatCodeList = (angular.isObject(rtn.heatCodeList) && rtn.heatCodeList.length>0) ? rtn.heatCodeList : [element.heatCode || ''];
                         // $log.warn('getTcDropdownListsByRow():lotCodeList', rtn.lotCodeList);
-                        //Add options to blank out cells. 
+                        //Add option to blank out cells if it does not exist.
                         if (angular.isArray(element.serialNumberList)) {
-                            element.serialNumberList.push("");
+                            if (!element.serialNumberList.includes("")) {
+                                element.serialNumberList.push("");
+                            }
                         }
                         if (angular.isArray(element.lotCodeList)) {
-                            element.lotCodeList.push("");                            
+                            if (!element.lotCodeList.includes("")){
+                                element.lotCodeList.push("");
+                            }                            
                         }
                         if (angular.isArray(element.heatCodeList)) {
-                            element.heatCodeList.push("");                            
+                            if (!element.heatCodeList.includes("")) {
+                                element.heatCodeList.push("");  
+                            }                          
                         }
                     });
                 }
