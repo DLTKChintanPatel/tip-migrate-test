@@ -2806,3 +2806,5 @@ PROGRAM_ERROR = Programmatic error: %1%
 ALREADY_CLOCKED_ON = You are already clocked on to an operation.
 ALREADY_CLOCKED_OFF = You are already clocked off
 CLOCKED_ON_TO_OTHER = You are clocked on to a different operation. Must clock off that operation.
+OPERATION_CODE_REVISION = Operation Code Revison
+NOT_AUTHORIZED_ROUTING = You are not authorized to access Routing maintenance.

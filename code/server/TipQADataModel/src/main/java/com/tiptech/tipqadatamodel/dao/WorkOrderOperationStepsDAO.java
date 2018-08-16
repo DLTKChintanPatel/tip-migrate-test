@@ -55,11 +55,12 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP,\n");
                 if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
                     sb.append("                  CAST ('F' AS VARCHAR2 (1)) AS SELECTED,\n" +
-                              "                  CAST ('F' AS VARCHAR2 (1)) AS UPDATED\n");
+                              "                  CAST ('F' AS VARCHAR2 (1)) AS UPDATED, \n");
                 }else{
                     sb.append("                  CAST ('F' AS NVARCHAR (1)) AS SELECTED,\n" +
-                              "                  CAST ('F' AS NVARCHAR (1)) AS UPDATED\n");
+                              "                  CAST ('F' AS NVARCHAR (1)) AS UPDATED, \n");
                 }
+                    sb.append("                  G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION \n");
                     sb.append("    FROM G_WORK_ORDERS\n" +
                     "         LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n" +
                     "             ON     (G_WORK_ORDERS.WORK_ORDER =\n" +
@@ -122,8 +123,9 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_ROUTE_OPERATION_STEPS.STEP_ORDER_DESC,\n" +
                     "                  G_ROUTE_OPERATION_STEPS.STEP_ORDER_SUB,\n" +
                     "                  G_ROUTE_OPERATION_STEPS.REWORK_STEP,\n" +
-                    "                  G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT\n" +
-                    "    FROM G_ROUTE_CODE\n" +
+                    "                  G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT, \n" +
+                    "                  G_ROUTE_OPERATION_STEPS.OPCODE_REVISION \n" +
+                    "    FROM G_ROUTE_CODE \n" +
                     "         LEFT JOIN G_ROUTE_OPERATION_STEPS\n" +
                     "             ON     (G_ROUTE_CODE.ROUTE_CODE = \n" +
                     "                         G_ROUTE_OPERATION_STEPS.ROUTE_CODE)\n" +
