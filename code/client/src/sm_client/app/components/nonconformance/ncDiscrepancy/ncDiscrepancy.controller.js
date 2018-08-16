@@ -2102,7 +2102,12 @@ class ncDiscrepancyController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            this.autoAssignSerial = false;
                             if(self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0){
+                                this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
+                                this.moveData[0].ncLetter = "A";
+                                this.autoAssignSerial = true;
+                                this.insertNcSerialCreate (  this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
                                 self.ncSerialMasterListBasedOnLetterForTrace = [];
                             }
@@ -2150,6 +2155,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 } else {
                     this.getAllocatedBasedOnLetter( true );
                     this.moveData = [];
+                    if(this.autoAssignSerial){
+                        this.closeAllocateDeallocate();
+                    }
                 }
             } );
     }
