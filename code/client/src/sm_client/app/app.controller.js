@@ -1936,6 +1936,10 @@ class AppController extends ComponentController {
                 angular.element('#selectFavoriteModal').modal('hide');
                 this.$state.go(getActiveMenuObj.singleActiveMenupath);
             }
+            else if(getActiveMenuObj.activeMenus == 0){
+                angular.element('#favoritesMenu').modal('hide');
+                angular.element('#selectFavoriteModal').modal('hide');
+            }
             else{
                 angular.element('#megaMenu').modal('show');
                 angular.element('#favoritesMenu').modal('hide');
