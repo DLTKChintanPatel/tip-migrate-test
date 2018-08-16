@@ -33,6 +33,7 @@ class SerialAssignController extends ComponentController {
         } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType =="V"){
             this.viewOnly = true;
         }
+        this.userCanEdit = !this.viewOnly;
         
         //this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
         this.canEditThisPage = !this.viewOnly;
@@ -48,6 +49,7 @@ class SerialAssignController extends ComponentController {
         this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ];
         this.partIsOnHold = false;
         this.proceedNoUid = false;
+        this.proceedRevDiff = false;
         this.customerData = {};
 
         this.headerData = {};
@@ -141,10 +143,6 @@ class SerialAssignController extends ComponentController {
             this.buildUid = false;
             return;
         }
-    }
-
-    userCanEditPage ( formAccess ) {
-        return ( formAccess && formAccess.accessType == 'E' ) ? true : false;
     }
 
     getSnSetup () {
@@ -784,10 +782,22 @@ class SerialAssignController extends ComponentController {
             this.processManualCheck = false;
             this.proceedNoUid = true;
             this.processManualAssign();
+        } else if ( this.assignRevDiffFlag ) {
+            this.assignRevDiffFlag = false;
+            this.proceedRevDiff = true;
+            this.processManualAssign();
         } else if ( this.autoAssignSerialFlag ) {
             this.autoAssignSerialFlag = false;
             this.proceedNoUid = true;
             this.autoAssignSerials();
+        } else if ( this.autoAssignRevDiffFlag ) {
+            this.autoAssignRevDiffFlag = false;
+            this.proceedRevDiff = true;
+            this.autoAssignSerials();
+        } else if ( this.reassignRevDiffFlag ) {
+            this.reassignRevDiffFlag = false;
+            this.proceedRevDiff = true;
+            this.reassignApplyClick();
         }
     }
 
@@ -803,6 +813,9 @@ class SerialAssignController extends ComponentController {
         this.reassignQtyExceeded = false;
         this.processManualCheck = false;
         this.autoAssignSerialFlag = false;
+        this.autoAssignRevDiffFlag = false;
+        this.assignRevDiffFlag = false;
+        this.reassignRevDiffFlag = false;
         this.doFocus();
     }
 
@@ -1211,6 +1224,15 @@ class SerialAssignController extends ComponentController {
                     }
                 }
             }
+            if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
+                    !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
+                    this.workOrderData.partRevision != this.itemMaster.partRevision ) {
+                this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
+                this.focusId = 'workOrder';
+                this.autoAssignRevDiffFlag = true;
+                angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+                return;
+            }
             this.autoAssignSerialNumbersToWO ( [], customerNum );
         }
     }
@@ -1308,6 +1330,15 @@ class SerialAssignController extends ComponentController {
                 }
             }
         }
+        if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
+                    !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
+                    this.workOrderData.partRevision != this.itemMaster.partRevision ) {
+                this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
+                this.focusId = 'workOrder';
+                this.assignRevDiffFlag = true;
+                angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+                return;
+            }
 
         for ( let i = 0; i < this.snRangeGridData.length; i++ ) {
             // serialNum = this.snRangeGridData[i].serialNumber;
@@ -1490,6 +1521,8 @@ class SerialAssignController extends ComponentController {
                 self.enableDisableFields();
             }
         } );
+        this.proceedNoUid = false;
+        this.proceedRevDiff = false;
     }
 
     autoAssignSerialNumbersToWO ( serialNumberList, customerNum ) {
@@ -1521,6 +1554,8 @@ class SerialAssignController extends ComponentController {
                 self.autoOpenCreateConfig( self.assignGridData );
             }
         } );
+        this.proceedNoUid = false;
+        this.proceedRevDiff = false;
     }
 
     reassignSerialNumbersToWO ( serialNumberList ) {
@@ -1553,6 +1588,7 @@ class SerialAssignController extends ComponentController {
                 self.enableDisableFields();
             }
         } );
+        this.proceedRevDiff = false;
     }
 
     handleCustSerialValidationFail ( message ) {
@@ -1638,7 +1674,7 @@ class SerialAssignController extends ComponentController {
     initCreateConfig ( selectedRows ) {
         //check for Part Revision
         this.createConfigRowsData = selectedRows;
-        this.retrivePartRev();
+        this.retrievePartRev();
     }
 
     startCreateConfig () {
@@ -1687,7 +1723,7 @@ class SerialAssignController extends ComponentController {
         } );
     }
 
-    retrivePartRev () {
+    retrievePartRev () {
         let params = {
             "loginId":      this.userData.loginId,
             "workOrder":    this.workOrderData.workOrder,
@@ -1710,7 +1746,7 @@ class SerialAssignController extends ComponentController {
                     this.multipleTCBom = true;
                     angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                 } else {
-                    this.warningMessage = data.message;
+                    this.warningMessage = this.getVariMessage(data.message);
                     angular.element( '#warningMess' ).modal( 'show' );
                 }
             } else {
@@ -1954,6 +1990,15 @@ class SerialAssignController extends ComponentController {
         let cntExceeded = ( this.getSerialQtyToAssign() < this.reassignGridData.length );
         this.reassignQtyExceeded = false;
 
+        if ( !this.proceedRevDiff && this.snSetup.checkPartRev == "T" &&
+                !this.isNullOrEmpty( this.workOrderData.partRevision ) &&
+                this.workOrderData.partRevision != this.itemMaster.partRevision ) {
+            this.warningMessage = this.vari[0].PART_REV_DOES_NOT_MATCH;
+            this.focusId = 'workOrder';
+            this.reassignRevDiffFlag = true;
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        }
         if ( cntExceeded ) {
             switch ( this.snGtrThanWoQty ) {
                 case "N": // no message
