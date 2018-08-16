@@ -1,3 +1,4 @@
+// LINT_TAG B8A280AACCA1B130152322E28F3B100FBCCC56B617AA08ED11EFA1B26EC923F8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -14,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -241,16 +241,14 @@ public class WorkOrderDAO extends BaseDAO {
             String inclNullProjects,
             String loginId) throws ParseException {
         Date dateReleased = null;
-        if (dateReleased1 != null) {
-            if (!dateReleased1.isEmpty()) {
-                String startDateString = dateReleased1;
-                DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        if ((dateReleased1 != null) && (!dateReleased1.isEmpty())) {
+            String startDateString = dateReleased1;
+            DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
 
-                try {
-                    dateReleased = df.parse(startDateString);
-                } catch (ParseException e) {
-                    e.printStackTrace();
-                }
+            try {
+                dateReleased = df.parse(startDateString);
+            } catch (ParseException e) {
+                e.printStackTrace();
             }
         }
 
@@ -701,11 +699,14 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS')\n");
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
         sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");
-        sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS \n" );
+        sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS, \n" );
+        sb.append("          G_OPERATION.G_OPERATION_PK \n" );
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE)\n");
         sb.append("      AND (G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_HIST.REVISION)\n");
         sb.append("      AND (G_OPERATION_HIST.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sb.append("LEFT JOIN G_OPERATION G_OPERATION ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION.OPERATION_CODE)\n");
+        sb.append("      AND (G_OPERATION.BUSINESS_UNIT IN (:businessUnitList)) \n");
         //operation extension table
         sb.append("LEFT JOIN G_OPERATION_EXT ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_EXT.OPERATION_CODE)\n");
 	sb.append("AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_OPERATION_EXT.BUSINESS_UNIT\n");
@@ -830,13 +831,19 @@ public class WorkOrderDAO extends BaseDAO {
         boolean success = false;
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql);
-        if (updateField.equals("OPERATION_STATUS")) {
-            query.setParameter("operationStatus", request.getOperationStatus());
-        } else if (updateField.equals("QTY_MFG")) {
-            query.setParameter("mfgQty", request.getMfgQty());
-        } else if (updateField.equals("QTY_AND_STATUS")) {
-            query.setParameter("mfgQty", request.getMfgQty());
-            query.setParameter("operationStatus", request.getOperationStatus());
+        switch (updateField) {
+            case "OPERATION_STATUS":
+                query.setParameter("operationStatus", request.getOperationStatus());
+                break;
+            case "QTY_MFG":
+                query.setParameter("mfgQty", request.getMfgQty());
+                break;
+            case "QTY_AND_STATUS":
+                query.setParameter("mfgQty", request.getMfgQty());
+                query.setParameter("operationStatus", request.getOperationStatus());
+                break;
+            default:
+                break;
         }
         query.setParameter("businessUnit", request.getBusinessUnit());
         query.setParameter("workOrder", request.getWorkOrder());

@@ -1,4 +1,4 @@
-// LINT_TAG F069BD38383AC9B421AA673FA28880F49825FA0F8DEA95F9AF1BFF6CFDBA738D
+// LINT_TAG 1C1EC72B5F2CFB1B628F1C2C2E2BE122B9C20BDD043816E5FFC6CC735B8745FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -366,9 +366,9 @@ public class CustomDataCaptureService {
             GUiElementsData gUiElementsDataOld = customElementDao.getAlreadySavedData(elementData.getElementId(), moduleSn);
             GUiElementsData gUiElementsData = new GUiElementsData();
             if(gUiElementsDataOld != null) {
-                if(gUiElementsDataOld.getElementValue() == null? elementData.getElementValue() == null : gUiElementsDataOld.getElementValue().equals(elementData.getElementValue())
-                    && gUiElementsDataOld.getElementValue2() == null? elementData.getElementValue2() == null : gUiElementsDataOld.getElementValue2().equals(elementData.getElementValue2())
-                    && gUiElementsDataOld.getElementValue3() == null? elementData.getElementValue3() == null : gUiElementsDataOld.getElementValue3().equals(elementData.getElementValue3())){
+                if((gUiElementsDataOld.getElementValue() == null? elementData.getElementValue() == null : gUiElementsDataOld.getElementValue().equals(elementData.getElementValue()))
+                    && (gUiElementsDataOld.getElementValue2() == null? elementData.getElementValue2() == null : gUiElementsDataOld.getElementValue2().equals(elementData.getElementValue2()))
+                    && (gUiElementsDataOld.getElementValue3() == null? elementData.getElementValue3() == null : gUiElementsDataOld.getElementValue3().equals(elementData.getElementValue3()))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }

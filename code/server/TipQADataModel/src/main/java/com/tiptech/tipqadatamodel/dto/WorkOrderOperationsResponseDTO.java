@@ -1,4 +1,4 @@
-// LINT_TAG 3EACBED79AC6C6D3B7B43F81D470843AB9F33EDFE7C69A0BFBA242049359486A
+// LINT_TAG 10C762FBB50325CE5E5868E8A9138C0F122C3EF3F3B45C0BD9EF67BAED824AC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
 //import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.Map;
 
 /**
  *
@@ -73,7 +74,9 @@ public class WorkOrderOperationsResponseDTO {
     private Long ncFlagCount;
     private Long ncClosedFlagCount;
     private String reqSfeWitness;
-
+    private long GOperationPk;
+    private Map<String, OperationCustomElement> customDataSegments;
+    
     public WorkOrderOperationsResponseDTO () {
 
     }
@@ -127,6 +130,7 @@ public class WorkOrderOperationsResponseDTO {
         this.closedNcCount = ( element[45] != null ) ? new BigDecimal( ( (Number) element[45] ).toString() ) : BigDecimal.ZERO;
         this.openFailchainNcCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
         this.reqSfeWitness = ( element[47] == null ) ? "N" : (String) element[47];
+        this.GOperationPk = ( element[48] != null ) ? ( (BigDecimal) element[48] ).longValue() : 0;
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -527,6 +531,22 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setReqSfeWitness ( String reqSfeWitness ) {
         this.reqSfeWitness = reqSfeWitness;
+    }
+
+    public long getGOperationPk() {
+        return GOperationPk;
+    }
+
+    public void setGOperationPk(long GOperationPk) {
+        this.GOperationPk = GOperationPk;
+    }
+
+    public Map<String, OperationCustomElement> getCustomDataSegments() {
+        return customDataSegments;
+    }
+
+    public void setCustomDataSegments(Map<String, OperationCustomElement> customDataSegments) {
+        this.customDataSegments = customDataSegments;
     }
 
 }

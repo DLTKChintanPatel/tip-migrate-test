@@ -1,3 +1,4 @@
+// LINT_TAG 5A32E94C9218136E7EFB3898DBACF13212988844DBA6B32659F73FA4B240556C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +14,7 @@ public class QueryRequestDTO {
     private String queryType;
     private String conditions;
     private String rStatus;
+    private boolean showRouteOperations;
     private Boolean ignoreSupplierRestriction;
     
     public QueryRequestDTO() {
@@ -54,6 +56,14 @@ public class QueryRequestDTO {
 
     public void setIgnoreSupplierRestriction(Boolean ignoreSupplierRestriction) {
         this.ignoreSupplierRestriction = ignoreSupplierRestriction;
+    }
+
+    public boolean isShowRouteOperations() {
+        return showRouteOperations;
+    }
+
+    public void setShowRouteOperations(boolean showRouteOperations) {
+        this.showRouteOperations = showRouteOperations;
     }
     
     public boolean validate() throws Exception {

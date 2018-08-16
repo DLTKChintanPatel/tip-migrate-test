@@ -1,3 +1,4 @@
+// LINT_TAG 5314C5192F15D383FD241EFC97FE32788CE4EACDB32F51087CF2C86C9D38A27F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -16,6 +18,7 @@ import java.util.List;
 public class SFEWorkOrderListResponseDTO extends BaseDTO {
 
     private List<SFEWorkOrderDTO> list;
+    private Map<String, CustomDataFieldDTO> customDataFields;
 
     public SFEWorkOrderListResponseDTO () {
     }
@@ -28,4 +31,12 @@ public class SFEWorkOrderListResponseDTO extends BaseDTO {
         this.list = list;
     }
 
+    public Map<String, CustomDataFieldDTO> getCustomDataFields() {
+        return customDataFields;
+    }
+
+    public void setCustomDataFields(Map<String, CustomDataFieldDTO> customDataFields) {
+        this.customDataFields = customDataFields;
+    }
+    
 }
