@@ -160,6 +160,14 @@ class AppController extends ComponentController {
             "attachmentGrp": 0,
             "viewingDoc": false
         };
+
+        $(document).ready(function () {
+            $(".page-sidebar .page-sidebar-menu > li").click(function () {
+                $(".page-sidebar .page-sidebar-menu > li").removeClass("active");
+                $(this).addClass("active");
+            });
+        });
+
         this.waitForUserData = () => {
             if (typeof (this.dataService.getUser()) == 'object') {
                 
@@ -1922,9 +1930,18 @@ class AppController extends ComponentController {
                 angular.element('#selectFavoriteModal').modal('show');
             }
         } else {
-            angular.element('#megaMenu').modal('show');
-            angular.element('#favoritesMenu').modal('hide');
-            angular.element('#selectFavoriteModal').modal('hide');
+            let getActiveMenuObj = this.getActiveMenuObjForMegaMennPerModule(this.megaMenuItem);
+            if(getActiveMenuObj.activeMenus == 1 && getActiveMenuObj.singleActiveMenupath.includes("app")){
+                angular.element('#favoritesMenu').modal('hide');
+                angular.element('#selectFavoriteModal').modal('hide');
+                this.$state.go(getActiveMenuObj.singleActiveMenupath);
+            }
+            else{
+                angular.element('#megaMenu').modal('show');
+                angular.element('#favoritesMenu').modal('hide');
+                angular.element('#selectFavoriteModal').modal('hide');
+            }
+            
         }
     }
 
@@ -2655,6 +2672,26 @@ class AppController extends ComponentController {
             }
         };
         return megaMenu;
+    }
+
+    getActiveMenuObjForMegaMennPerModule(megaMenuItemObj){
+        let activeMenus = 0
+        let singleActiveMenuPath = ""
+        for(let i=0;i<megaMenuItemObj.megaMenu.menuItem.length;i++){
+            for(let j=0;megaMenuItemObj.megaMenu.menuItem[i].ul && 	j<megaMenuItemObj.megaMenu.menuItem[i].ul.length;j++){
+                for(let k=0;megaMenuItemObj.megaMenu.menuItem[i].ul[j].li && k<megaMenuItemObj.megaMenu.menuItem[i].ul[j].li.length;k++){
+                    if(megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].isVisible){
+                        activeMenus++ ;
+                        singleActiveMenuPath = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].url
+                    }
+                }
+            }
+        }
+        let activeMenuObj = {
+            "activeMenus": activeMenus,
+            "singleActiveMenupath": activeMenus == 1? singleActiveMenuPath : ""
+        }
+        return activeMenuObj
     }
 }
 
