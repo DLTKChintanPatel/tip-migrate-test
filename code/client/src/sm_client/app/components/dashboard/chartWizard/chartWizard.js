@@ -16,7 +16,6 @@ let chartWizardModule = angular.module('chartWizard', [
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
-
         $stateProvider
             .state('app.dashboardchartWizard', {
                 url: '/chartWizard',

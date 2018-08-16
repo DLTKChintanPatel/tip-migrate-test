@@ -1000,5 +1000,15 @@ class DashboardController extends ComponentController {
             });
     } */
 
+    navToDataManager() {
+        let params = { };
+        this.$state.go('app.dashboarddataManager', params);
+    }
+
+
+    navToChartWizard() {
+        let params = { };
+        this.$state.go('app.dashboardchartWizard', params);
+    }
 }
 export default DashboardController;
