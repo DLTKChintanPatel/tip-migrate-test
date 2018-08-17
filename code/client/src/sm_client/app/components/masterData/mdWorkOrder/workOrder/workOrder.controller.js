@@ -250,8 +250,8 @@ class WorkOrderController extends MasterDataController {
     validatePartNumAndPopulateData() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            partNumber: this.workOrderData.partNumber,
-            workOrder: this.workOrderData.workOrder
+            partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
+            workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
         }
         this.dataService.validatePartNumAndPopulateData(params)
             .then(data => {
