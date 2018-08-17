@@ -1,3 +1,4 @@
+// LINT_TAG B4958B9A6DD44B09C9540D400817BA5847E700D7324D4BD83600B87169AA6B15
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -31,6 +32,13 @@ class MDWorkOrderController extends MasterDataController {
             }
         });
 
+        if ( this.userData.menuAccessMap.SFEtsWOPriority834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWOPriority834.accessType ) {
+            this.domain.screenIsViewOnly = true;
+            if ( !this.userData.menuAccessMap.SFEtsWOPriority834 ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+                this.$state.go( 'error', { "data": this.warningMessage } );
+            }
+        }
     }
 
     navigateToListTab(){
