@@ -1,4 +1,5 @@
 var TipGrid = requirePO('TipGrid');
+var vm = requirePO('ViewMonthlyResults');
 var vmQuery = requirePO('ViewMonthlyResults/Query');
 var vmSupplierList = requirePO('ViewMonthlyResults/SupplierList');
 var sql = requireHelper('SQLTools');
@@ -46,7 +47,8 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         vmQuery.supplierIdField.click().clear().sendKeys(test.input.supplierId);
         vmQuery.okButton.click();
         since(vmSupplierList.name + ' did not display as expected after searching for supplier ' + test.input.supplierId).expect(vmSupplierList.scope.isPresent()).toBe(true);
-        expect(vmSupplierList.supplierListGrid.isPresent()).toBe(true);
+        since('Supplier List grid did not display as expected after searching for supplier ' + test.input.supplierId).expect(vmSupplierList.supplierListGrid.isPresent()).toBe(true);
+        since('Supplier ID Field should be "#{expected}", but is showing "#{actual}".').expect(vm.supplierIdField.getAttribute('value')).toBe(test.input.supplierId);
         var supplierList = new TipGrid(vmSupplierList.supplierListGrid);
 
         supplierList.mapColumns(["Supplier","Site Code"]).then(function(rows) {

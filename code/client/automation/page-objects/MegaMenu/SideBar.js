@@ -11,7 +11,8 @@ var SideBar = function() {
     self.masterDataLink = self.scope.$('a[ng-click="vm.megaMenu(\'MASTER_DATA\')"]');
     self.accessControlLink = self.scope.$('a[ng-click="vm.megaMenu(\'AC\')"]');
     self.auditManagementLink = self.scope.$('a[ng-click="vm.megaMenu(\'AM\')"]');
-    self.correctiveActionLink = self.scope.$('a[ng-click="vm.megaMenu(\'CA\')"]');
+    // self.correctiveActionLink = self.scope.$('a[ng-click="vm.megaMenu(\'CA\')"]');
+    self.correctiveActionLink = self.scope.$('a[ui-sref="app.correctiveaction.calist"]');
     self.complaintHandlingLink = self.scope.$('a[ng-click="vm.megaMenu(\'CH\')"]');
     self.documentManagementLink = self.scope.$('a[ng-click="vm.megaMenu(\'DM\')"]');
     self.gageToolManagementLink = self.scope.$('a[ng-click="vm.megaMenu(\'GTM\')"]');

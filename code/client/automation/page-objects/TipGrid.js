@@ -79,7 +79,7 @@ TipGrid.prototype.findXpath = function (desiredRow) {
     var self = this;
     var end = "]";
     var separator = "][";
-    var xpathStr = "//tr[";
+    var xpathStr = ".//tr[";
     var count = 0;
     var continueMapping = true;
     var keys = Object.keys(desiredRow);
@@ -545,7 +545,7 @@ TipGrid.prototype.getColumnIndex = function (columnName) {
 
     // This solution ensures that you are getting a column header that exactly matches the name you give it. I tried using //td[@title="name"] but
     // not all headers start with the title attribute. They seem to only gain it after you click on them.
-    return self.tg.$('tr.dx-header-row').element(by.xpath('//td[.//div[text()="' + columnName + '"]]')).getAttribute('aria-colindex').then(function (colIndex) {
+    return self.tg.$('tr.dx-header-row').element(by.xpath('.//td[.//div[text()="' + columnName + '"]]')).getAttribute('aria-colindex').then(function (colIndex) {
         // console.log('Column',columnName,'is at index',colIndex);
         return parseInt(colIndex);
     });

@@ -50,5 +50,14 @@ describe(test.id + ' - ' + test.requirements + ' - ' + test.description, functio
         var supplierList = new TipGrid(vmSupplierList.supplierListGrid);
         supplierList.selectRow({ "Supplier": test.input.supplierId, "Site Code": test.siteCodes[randomIndex]});
         since('The By Supplier tab did not load after selecting a supplier from the grid.').expect(vmBySupplier.scope.isPresent()).toBe(true);
+        var scorecardGrid = new TipGrid(vmBySupplier.bySupplierGrid);
+        var count = 0;
+        scorecardGrid.mapColumns(["Supplier"]).then(function(rows) {
+            rows.forEach(function(row) {
+                count = row["Supplier"] === test.input.supplierId ? count : count + 1;
+            });
+        }).then(function() {
+            since('The grid contained suppliers other than the selected one: ' + test.input.supplierId).expect(count === 0).toBe(true);
+        });
     });
 });
