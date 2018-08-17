@@ -213,6 +213,7 @@ class WorkOrderController extends MasterDataController {
 
     validateAndPopulatePartNumData(){
         if(this.workOrderData.partNumber){
+            this.workOrderData.partNumber = this.workOrderData.partNumber.toUpperCase();
             this.validatePartNumAndPopulateData();
         }else {
             this.clearPartAssociatedData();

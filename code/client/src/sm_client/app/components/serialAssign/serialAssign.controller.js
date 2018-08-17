@@ -26,7 +26,7 @@ class SerialAssignController extends ComponentController {
         this.choice = "B";
         this.reassignCount = 0;
         if(!this.userData.menuAccessMap.SFEfrmGSerialAssignments822){
-            this.warningMessage = "You are not authorized to access operation Codes";
+            this.warningMessage = "You are not authorized to access serial assignment";
             this.$state.go('error', {data: this.warningMessage });
         } else if(this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E"){
             this.viewOnly = false;
@@ -1286,6 +1286,7 @@ class SerialAssignController extends ComponentController {
         if ( this.totalSerialAssign > 0 ) {
             this.warningMessage = this.vari[0].SERIAL_ASSIGN_CANCEL;
             this.assignCancelFlag = true;
+            this.focusId = "manualAssignOK";
             angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
             return;
         } else {
