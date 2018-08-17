@@ -83,7 +83,7 @@ class SourceResultsController extends SourceInspectionController {
         this.recordIsLocked = false;
         this.gridCols = null;
         this.gridCanEdit = null;
-        this.sourceResultsGridConfig = this.listGridConfig();
+        // this.sourceResultsGridConfig = this.listGridConfig();
         this.siResultsData = this.domain.getDomainData();
         this.siConfigData = this.domain.getSiConfig();
         $log.info('GridConfiguration: ' + this.listGridConfig);
