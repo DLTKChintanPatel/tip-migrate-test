@@ -136,7 +136,7 @@ class WorkOrderController extends MasterDataController {
         }else if(!this.skipPartValidation){
             this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
             angular.element('#partNumYesNoModel').modal('show');
-        }else {
+        }else {}
             let params = {
                 businessUnit: this.userData.businessUnit,
                 isNew: this.domain.newRecord,
@@ -250,8 +250,8 @@ class WorkOrderController extends MasterDataController {
     validatePartNumAndPopulateData() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            partNumber: this.workOrderData.partNumber,
-            workOrder: this.workOrderData.workOrder
+            partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
+            workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
         }
         this.dataService.validatePartNumAndPopulateData(params)
             .then(data => {
