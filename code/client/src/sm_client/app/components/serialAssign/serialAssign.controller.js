@@ -1371,6 +1371,7 @@ class SerialAssignController extends ComponentController {
 
     serialRangeClear () {
         this.snRangeGridData = [];
+        this.totalSerialAssign = 0;
     }
 
     serialRangeAdd () {
