@@ -1145,10 +1145,18 @@ class ncDispositionController extends NonconformanceController {
 
     clickAdd () {
         $log.info( 'clickAdd' );
-        this.validateNclinesData().then(() => {
-            angular.element( '#letterSelect' ).modal( 'show' );
-        }, () => {
-        });
+        if(this.letterList.length > 1){
+            this.validateNclinesData().then(() => {
+                angular.element( '#letterSelect' ).modal( 'show' );
+            }, () => {
+            });
+        }else{
+            this.selectedLetter  = this.letterList[0];
+            this.saveData().then(() => {
+                this.addLetter();
+            });
+        }
+
     }
 
     clickAddLetter () {
