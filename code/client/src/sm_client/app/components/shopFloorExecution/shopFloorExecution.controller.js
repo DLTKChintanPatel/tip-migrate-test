@@ -197,15 +197,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.setupAttachBars( this.operationAttachSettings );
         this.setupAttachBars( this.lowerLevelAttachSettings );
 
-        $scope.$on( 'SFE_SPLITTER_LOAD', function () {
-            self.showSideBar();
-        } );
+        // $scope.$on( 'SFE_SPLITTER_LOAD', function () {
+        //     self.showSideBar();
+        // } );
 
-        let temp = self.$state.current.name;
-        let count = temp.match( new RegExp('\\.','g') ).length;
-        if(count == 2 && !self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
-            this.showSideBar();
-        }
+        // let temp = self.$state.current.name;
+        // let count = temp.match( new RegExp('\\.','g') ).length;
+        // if(count == 2 && !self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+        //     this.showSideBar();
+        // }
         
 
         /*

@@ -1769,6 +1769,15 @@ class ncDispositionController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            this.autoAssignSerial = false;
+                            if(self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0){
+                                this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
+                                this.moveData[0].ncLetter = "A";
+                                this.autoAssignSerial = true;
+                                this.insertNcSerialDisp( this.moveData );
+                                self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
+                                self.ncSerialMasterListBasedOnLetterForTrace = [];
+                            }
                             self.loadAllocateDeallocateAssign( self.ncSerialMasterListBasedOnLetterForAssign );
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
@@ -1809,6 +1818,9 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     self.getAllocatedBasedOnLetter( true );
                     self.moveData = [];
+                    if(this.autoAssignSerial){
+                        this.closeAllocateDeallocate ();
+                    }
                 }
             } );
     }
