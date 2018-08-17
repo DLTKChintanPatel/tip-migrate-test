@@ -2308,8 +2308,8 @@ class IpInspectResultController extends IpInspectController {
                 self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
             } else if ( self.enableDefaultOperationCodeForNewTC ) {
                 self.useDefaultOpCode( true );
-            } else {
-                self.createConfig();
+            } else if ( !self.enableDefaultOperationCodeForNewTC ){
+                self.useDefaultOpCode( false );
             }
         } );
     }

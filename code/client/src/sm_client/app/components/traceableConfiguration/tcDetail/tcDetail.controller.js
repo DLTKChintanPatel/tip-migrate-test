@@ -997,7 +997,6 @@ class TcDetailController extends TraceableConfigurationController {
             self.mapSource = new DevExpress.data.DataSource( {
                 "store":    self.tcLowerLevelList,
                 "paginate": false,
-
                 "key":      "id"
             } );
             self.snUpperLevel = data.snUpperLevel;

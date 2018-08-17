@@ -69,12 +69,12 @@ class SFEQueryPopupController extends ComponentController {
                 this.currentQuery = this.defaultQueryWO;
                 this.currentQueryId = this.defaultQueryWOId;
             } else {
-                if ( this.defaultQueryTI ) {
+                if ( this.machineQuery ) {
+                    this.currentQuery = this.machineQuery;
+                    this.currentQueryId = this.machineQueryId;
+                } else {
                     this.currentQuery = this.defaultQueryTI;
                     this.currentQueryId = this.defaultQueryTIId
-                } else {
-                    this.currentQuery  = this.machineQuery;
-                    this.currentQueryId = this.machineQueryId;
                 }
             }
             if (this.queryType == "SFE_WO") {
@@ -304,6 +304,11 @@ class SFEQueryPopupController extends ComponentController {
                             self.machineQueryId = newq.id;
                             haveMachine = true;
                         }
+                    }
+                    if (haveMachine && self.queryType === "SFE_TI") {
+                        self.currentQuery = self.machineQuery;
+                        self.currentQueryId = self.machineQueryId;
+                        self.selectQueryId = self.machineQueryId;
                     }
                 }
                 self.setLocalType(self.queryType);
@@ -1022,8 +1027,8 @@ class SFEQueryPopupController extends ComponentController {
                                 isValid = false;
                                 break validate;
                             }
-                            for (let i = 0; i < criteriaValue.length; i++) {
-                                if (!(typeof criteriaValue[i] === 'string' || criteriaValue[i] instanceof String)) {
+                            for (let j = 0; j < criteriaValue.length; j++) {
+                                if (!(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String)) {
                                     isValid = false;
                                     break validate;
                                 }
@@ -1063,21 +1068,20 @@ class SFEQueryPopupController extends ComponentController {
                 // WO
                 this.currentQuery = this.defaultQueryWO;
                 this.currentQueryId = this.currentQuery.id;
+                this.selectQueryId = this.currentQuery.id;
                 this.runQuery(this.currentQuery);
                 this.prepareUIFields();
             }
             if (this.queryType === 'SFE_TI') {
-                if (this.defaultQueryTI) {
-                    this.currentQuery = this.defaultQueryTI;
-                    this.currentQueryId = this.currentQuery.id;
-                    this.runQuery(this.currentQuery);
-                    this.prepareUIFields();
-                } else if (this.machineQuery) {
+                if (this.machineQuery) {
                     this.currentQuery = this.machineQuery;
-                    this.currentQueryId = this.currentQuery.id;
-                    this.runQuery(this.currentQuery);
-                    this.prepareUIFields();
-                }
+                } else if (this.defaultQueryTI) {
+                    this.currentQuery = this.defaultQueryTI;
+                } 
+                this.currentQueryId = this.currentQuery.id;
+                this.selectQueryId = this.currentQuery.id;
+                this.runQuery(this.currentQuery);
+                this.prepareUIFields();
             }
         }
     }

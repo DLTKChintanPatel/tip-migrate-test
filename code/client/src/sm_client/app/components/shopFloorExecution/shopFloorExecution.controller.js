@@ -125,6 +125,10 @@ class ShopFloorExecutionController extends ComponentController {
             self.buildQuickEntry( self.vari[0] );
         } );
 
+        $scope.$on( 'UPDATE_STEP_NC_STATUS', function () {
+            self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+        } );
+
         this.allowQEFind = true;
 
         this.getSessionVars();
@@ -192,6 +196,17 @@ class ShopFloorExecutionController extends ComponentController {
         };
         this.setupAttachBars( this.operationAttachSettings );
         this.setupAttachBars( this.lowerLevelAttachSettings );
+
+        $scope.$on( 'SFE_SPLITTER_LOAD', function () {
+            self.showSideBar();
+        } );
+
+        let temp = self.$state.current.name;
+        let count = temp.match( new RegExp('\\.','g') ).length;
+        if(count == 2 && !self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+            this.showSideBar();
+        }
+        
 
         /*
         // This may be causing duplicate calls to happen on pages, since child controllers also create a constructor for the main controller
@@ -1492,6 +1507,7 @@ class ShopFloorExecutionController extends ComponentController {
         var self = this;
         this.doExtendChecks = true;
         runClockOn(this.userData.loginId, this.domain, this).then( result => {
+            $log.info("performClockOn: ", result);
             let hasOpenNcList = lodash.has( this.domain.currentOperationInfo, 'openNcList' );
             if ( result.clockedOn ) {
                 if ( result.userId == self.userData.loginId ) {
@@ -1802,8 +1818,8 @@ class ShopFloorExecutionController extends ComponentController {
         angular.element( '#warningModalParent' ).modal( 'show' );
     }
 
-    sideBar ( openQuickView ) {
-        $log.info( "sideBar", openQuickView );
+    sideBar () {
+        $log.info( "sideBar" );
         if ( document.getElementById( "operationQuickView" ).style.width == "0px" ) {
             this.showSideBar();
         } else {

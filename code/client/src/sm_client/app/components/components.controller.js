@@ -27,7 +27,7 @@ class ComponentController {
         this.leavingState;
         this.goingToState;
         this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
-        this.stateToList = [ "app.transfer", "app.wolist", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
+        this.stateToList = [ "app.transfer", "app.dashboard", "app.auditscheduling", "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
         this.selectBoxInstance = {}; //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
@@ -1210,6 +1210,20 @@ class ComponentController {
     getSplitterSettings(splitterGenericName) {
         return this.dataService.getSplitterSettings(this.getUser(), splitterGenericName)
             .then(data => data);
+    }
+
+    // Change size based on Admin UI Pan open/close
+    handleAdminUIPaneOpenClose(parentId, panShowHide){
+        $("#openCloseAdminPaneAnchor").click(function(){
+            if(panShowHide){
+                panShowHide = false
+                $("#"+parentId).css("width","100%");
+            }
+            else {
+                panShowHide = true
+                $("#"+parentId).css("width","100%").css("width","-=240px");
+            }
+        })
     }
 }
 //ComponentController.controller.$inject = [$timeout];

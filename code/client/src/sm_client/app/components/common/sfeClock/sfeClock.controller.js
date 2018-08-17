@@ -260,7 +260,7 @@ class SFEClockController extends ComponentController {
             "sfeClock": crec,
             "gWorkOrderStep": null
         };
-        return this.dataService.saveClockOnClockOffData(params)
+        return this.dataService.saveClockOnClockOffData(params);
     }
 
     sfeClockYesNoNo() {
@@ -427,9 +427,8 @@ class SFEClockController extends ComponentController {
 
     clockOn() {
         this.onFlag = true;
-        this.deferred = null;
+        this.deferred = this.$q.defer();
         if (this.userData.businessUnitObj.activateTimeCharging != "T") {
-            this.deferred = this.$q.defer();
             let val = {
                 "userId": this.userId,
                 "message": null,
@@ -442,10 +441,9 @@ class SFEClockController extends ComponentController {
             self.failOnWarn = true;
             angular.element('#sfeClockWarning').modal('show');
         } else {
-            this.deferred = this.$q.defer();
+            this.doExtendChecks = parentScope.doExtendChecks;
+            this.getState();
         }
-        this.doExtendChecks = parentScope.doExtendChecks;
-        this.getState();
         return this.deferred.promise;
     }
 
@@ -462,8 +460,8 @@ class SFEClockController extends ComponentController {
             this.deferred.resolve(val);
         } else {
             this.deferred = this.$q.defer();
+            this.getState();
         }
-        this.getState();
         return this.deferred.promise;
     }
 }

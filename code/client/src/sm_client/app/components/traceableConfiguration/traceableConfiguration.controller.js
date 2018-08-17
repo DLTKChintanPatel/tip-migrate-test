@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { showFirstPane } from '../splitter/splitter'
 
 class TraceableConfigurationController extends ComponentController {
     constructor ( name, dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -15,6 +16,10 @@ class TraceableConfigurationController extends ComponentController {
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+        
+        if($state.current.name.includes("app.shopfloorexecution.sfetraceableconfiguration.sfetclist")) {
+            showFirstPane("ShopFloorSplitter");
         }
 
         this.domain.isShopFloorTc = ( $state.current.name.includes( 'shopfloorexecution' ) );

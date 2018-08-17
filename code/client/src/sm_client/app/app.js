@@ -29,8 +29,8 @@ let appModule = angular.module( 'app', [
     Components.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
-//     // when there is an empty route, redirect to /app/wolist
-//     $urlRouterProvider.when('/', '/app/wolist');
+//     // when there is an empty route, redirect to /app/dashboard
+//     $urlRouterProvider.when('/', '/app/dashboard');
 // })
     .config( ( $stateProvider, $localStorageProvider )=>{
         /*

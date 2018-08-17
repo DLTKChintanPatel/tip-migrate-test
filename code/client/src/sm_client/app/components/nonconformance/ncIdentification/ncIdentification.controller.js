@@ -119,7 +119,31 @@ class NcIdentificationController extends NonconformanceController {
         $( '#workflowModal' ).on( 'shown.bs.modal', function () {
             $( '#' + self.focusId ).focus();
         } );
+
+        var displayAdminPane = false
+        this.handleAdminUIPaneOpenClose("NCIdentificationParentId",displayAdminPane)
+        // this.clicked = false, 
+        // this.clickY;
+        // $("#ncPageContainer").on({
+        //     'mousemove': function(e) {
+        //         self.clicked && self.updateScrollPos(e);
+        //     },
+        //     'mousedown': function(e) {
+        //         self.clicked = true;
+        //         self.clickY = e.clientY;
+        //     },
+        //     'mouseup': function() {
+        //         self.clicked = false;
+        //         // $('html').css('cursor', 'auto');
+        //     }
+        // });
+
     }
+
+    // updateScrollPos(e) {
+    //     // $('html').css('cursor', 'row-resize');
+    //     $(window).scrollTop($(window).scrollTop() + (this.clickY - e.clientY));
+    // }
 
     activate () {
         super.activate();
@@ -279,19 +303,19 @@ class NcIdentificationController extends NonconformanceController {
 
         if ( this.userData.isWebAdmin == false ) {
             this.sortableOptionsNCDrawer = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsQuantityView = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsStandardView = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsPartView = {
-                "disabled": true
+                "disabled": true,
             };
         }
     }
@@ -483,6 +507,9 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.getNcRecordInfo( data );
                             super.ncDataWasSaved ();
+                            if(this.domain.isShopFloorNc){
+                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                            }
                         }
                     } );
             }

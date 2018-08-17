@@ -43,6 +43,7 @@ class NonconformanceController extends ComponentController {
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
             $state.go( this.$state.previousState.name );
         }
+        
     }
 
     getUserHasEditAccess ( thisScope ) {
@@ -588,6 +589,7 @@ class NonconformanceController extends ComponentController {
                     angular.element( '#warningMessNc' ).modal( 'show' );
                 } else {
                     // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
+                    this.domain.ncData.ncRecord = data.data.ncRecord;
                     this.setHeaderInfo( data.data.ncRecord, this );
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
                     this.scope.$broadcast( 'NC_RECORD_CHANGED' );
@@ -612,12 +614,16 @@ class NonconformanceController extends ComponentController {
             angular.element( "#stickySidebar" ).show();
             angular.element( "#shopFloorUiTop" ).show();
             angular.element( '#pageContent' ).removeClass( "no-margin" );
-            showFirstPane("ShopFloorSplitter");
+            if(this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
+                showFirstPane("ShopFloorSplitter");
+            }                
         } else {
             angular.element( "#stickySidebar" ).hide();
             angular.element( "#shopFloorUiTop" ).hide();
             angular.element( '#pageContent' ).addClass( "no-margin" );
-            hideFirstPane("ShopFloorSplitter");
+            if(this.$state.current.name.includes("app.shopfloorexecution.sfenonconformance")) {
+                hideFirstPane("ShopFloorSplitter");
+            }
         }
     }
 

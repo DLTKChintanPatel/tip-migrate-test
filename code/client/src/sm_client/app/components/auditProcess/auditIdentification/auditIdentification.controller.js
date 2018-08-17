@@ -93,6 +93,9 @@ class AuditIdentificationController extends AuditProcessController {
         $scope.$on('AM_RECORD_SAVE', function(event,arg){
             self.clickSaveIdentification();
          });
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("auditIdentificationParentId",displayAdminPane);
     }
 
     assignVariables(){

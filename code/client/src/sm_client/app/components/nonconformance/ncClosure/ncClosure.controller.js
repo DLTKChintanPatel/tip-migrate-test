@@ -73,6 +73,9 @@ class ncClosureController extends NonconformanceController {
             "dataSource": this,
             "bindValue":  "standardClosureModalValue"
         };
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCClosureId",displayAdminPane);
     }
 
     loadData ( self ) {
@@ -813,7 +816,11 @@ class ncClosureController extends NonconformanceController {
             "recordIsViewOnly": this.getIsStatusViewOnly(),
             "lineNumber":       this.ncLineItem.lineNumber
         };
-        this.$state.go( 'app.nonconformance.nctaskplan', params );
+        if (this.domain.isShopFloorNc) {
+            this.$state.go('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
+        } else {
+            this.$state.go('app.nonconformance.nctaskplan', params);
+        }
     }
 
     getDefaultContacts () {

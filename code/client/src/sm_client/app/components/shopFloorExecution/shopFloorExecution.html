@@ -229,7 +229,7 @@
 </div>
 <tip-splitter orientation="horizontal" pagescope="vm" id="ShopFloorSplitter" after-drag="vm.afterSplitterDrag()">
     <tip-pane min-size="10">
-        <div id="operationQuickView" style="margin-left:-10px;height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+        <div id="operationQuickView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
             <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
                 <tipgrid
                     gridcontainer="vm.sfeOperationQuickGridContainer"
@@ -639,7 +639,7 @@
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.enableCustomDataCapture">
-                            <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null}" ng-repeat="element in vm.customDataCaptureView">
+                            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.customDataCaptureView">
                                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                             </div>
                             <div style="clear: both;"></div>

@@ -20,8 +20,9 @@ class AuditSchedulingQueryController extends AuditProcessController {
         this.forApprovedBy = false
         this.forToBeAudited = false
         this.parentScope = $scope.$parent.$parent.vm;
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("AmSchedulingQueryParentId",displayAdminPane);
         this.activate();
-
     }
 
     activate(){

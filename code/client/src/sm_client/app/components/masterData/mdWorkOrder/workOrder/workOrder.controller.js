@@ -1,4 +1,4 @@
-// LINT_TAG 75DE4BF6FB8E5A7135B24425C15BD049FAD887CC33C816B6A3434683B91DAC3F
+// LINT_TAG 57435B226C02D9FC50B38A5F852A0D0E5C02F8B3DE0E4B678B5DE6763F24C140
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -182,7 +182,7 @@ class WorkOrderController extends MasterDataController {
 
     checkViewOnlyState() {
         this.viewOnlyState = false;
-        if (!this.domain.active) {
+        if (!this.domain.active || this.domain.screenIsViewOnly == true) {
             this.viewOnlyState = true;
         }
     }
@@ -250,8 +250,8 @@ class WorkOrderController extends MasterDataController {
     validatePartNumAndPopulateData() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            partNumber: this.workOrderData.partNumber,
-            workOrder: this.workOrderData.workOrder
+            partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
+            workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
         }
         this.dataService.validatePartNumAndPopulateData(params)
             .then(data => {

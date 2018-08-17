@@ -55,6 +55,9 @@ class CaClosureController extends CorrectiveActionController {
             self.process();
         } );
 
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CAClosureParentId",displayAdminPane);
+
         this.activate();
     }
 
