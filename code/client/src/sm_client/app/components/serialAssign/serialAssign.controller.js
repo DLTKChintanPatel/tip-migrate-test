@@ -1059,11 +1059,12 @@ class SerialAssignController extends ComponentController {
                 "ulPartNumber": this.origWoPartNumber
             };
             this.serialAssignService.getTraceableBOMLower( params ).then ( ( data ) => {
+                $log.info("getTraceableBOMLower: ", data);
                 if ( data.message ) {
-                    self.warningMessage = data.message;
+                    self.warningMessage = self.getVariMessage(data.message);
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
-                    if ( data.snBOMLowerList != null && data.snBOMLowerList.length == 1 ) {
+                    if ( data.snBOMLowerList && data.snBOMLowerList.length > 0 ) {
                         self.headerData.phantomQty = data.snBOMLowerList[0].llQuantity;
                     }
                 }
