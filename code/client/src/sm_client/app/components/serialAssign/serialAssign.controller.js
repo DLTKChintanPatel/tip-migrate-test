@@ -1444,7 +1444,7 @@ class SerialAssignController extends ComponentController {
                         self.warningMessage = data.data.message;
                         break;
                 }
-                self.focusId = 'rangeStart';
+                self.focusId = 'ARM_StartSn';
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
                 self.serialNumbersToAdd = data.data.serialNumbers;

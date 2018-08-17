@@ -136,7 +136,7 @@ class WorkOrderController extends MasterDataController {
         }else if(!this.skipPartValidation){
             this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
             angular.element('#partNumYesNoModel').modal('show');
-        }else {}
+        }else {
             let params = {
                 businessUnit: this.userData.businessUnit,
                 isNew: this.domain.newRecord,
