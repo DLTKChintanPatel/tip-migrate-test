@@ -201,7 +201,9 @@ class ShopFloorExecutionController extends ComponentController {
             self.showSideBar();
         } );
 
-        if(!self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
+        let temp = self.$state.current.name;
+        let count = temp.match( new RegExp('\\.','g') ).length;
+        if(count == 2 && !self.$state.current.name.includes("app.shopfloorexecution.sfelist") && !self.$state.current.name.includes("app.shopfloorexecution.sfeoperations")){
             this.showSideBar();
         }
         
