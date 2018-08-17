@@ -260,7 +260,7 @@
                             <span class="title">In-Process Inspection</span>
                         </a>
                     </li>
-                    <li class="start nav-item" ng-if="(!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))" id="ncMenu">
+                    <li class="start nav-item" ng-if="!(!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a ng-click="vm.megaMenu('NC')">
                         <!-- <a ui-sref="app.nonconformance.nclist"> -->
