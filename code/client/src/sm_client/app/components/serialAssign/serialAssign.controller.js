@@ -799,6 +799,9 @@ class SerialAssignController extends ComponentController {
             this.reassignRevDiffFlag = false;
             this.proceedRevDiff = true;
             this.reassignApplyClick();
+        } else if ( this.assignCancelFlag ) {
+            this.assignCancelFlag = false;
+            angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
         }
     }
 
@@ -817,6 +820,7 @@ class SerialAssignController extends ComponentController {
         this.autoAssignRevDiffFlag = false;
         this.assignRevDiffFlag = false;
         this.reassignRevDiffFlag = false;
+        this.assignCancelFlag = false;
         this.doFocus();
     }
 
@@ -1275,6 +1279,17 @@ class SerialAssignController extends ComponentController {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'show' );
         } else {
             this.processManualAssign();
+        }
+    }
+
+    manualAssignCancelClick() {
+        if ( this.totalSerialAssign > 0 ) {
+            this.warningMessage = this.vari[0].SERIAL_ASSIGN_CANCEL;
+            this.assignCancelFlag = true;
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        } else {
+            angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
         }
     }
 
