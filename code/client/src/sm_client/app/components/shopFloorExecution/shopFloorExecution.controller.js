@@ -1,4 +1,4 @@
-// LINT_TAG 4E324F88A576A11290EBD1045CD7BD4FE2227093405A4AF5EF739A24A5FF82C2
+// LINT_TAG 31693C5995045EDCA855F38FF050AD52D7BCBB4407519525D8691BFEA8DC7C02
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -976,7 +976,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     performValidationForSelectedRow ( selectedRow, parentScope ) {
         $log.info( "performValidationForSelectedRow" );
-        let self = parentScope;
+        let self = this;
         let params = {
             "operationCode":      selectedRow.operationCode,
             "businessUnit":       self.userData.businessUnit,
@@ -986,7 +986,7 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":          selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":       selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
         };
-        self.shopFloorExecutionService.validateUserSkillLevelForOperation( params ).then( data =>{
+        return self.shopFloorExecutionService.validateUserSkillLevelForOperation( params ).then( data =>{
             if ( data.message ) {
                 self.warningMessage = data.message;
                 self.openWarningModel();
@@ -996,11 +996,12 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.operation = data.operationRecord;
                     self.domain.userHasSkill = true;
 
-                    if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
+                    if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode ) || data.hasSkills ) {
                         //process
                         self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                         self.domain.currentOperationInfo.isOperationEditable = ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" );
                         self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" );
+                        return true;
                     } else {
                         self.domain.currentOperationInfo.hasBeenOverridden = false;
                         self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
@@ -1009,6 +1010,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.userHasSkill = false;
                         self.openSkillLevelModal( data, self, 'USER' );
                         self.disableSubMenu( self );
+                        return false;
                     }
                 } else {
                     //Clocked ON
@@ -1017,6 +1019,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.activeClockOn( self, true );
                     self.domain.currentOperationInfo.isOperationEditable = true;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    return true;
                 }
             }
             self.scope.$broadcast( 'OPERATION_CHANGED' );

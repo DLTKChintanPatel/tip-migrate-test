@@ -1,4 +1,4 @@
-// LINT_TAG B5D86472AAFEB2D263B880AA58A2241240C10D75DDC8D42235BD4B88AA16B95E
+// LINT_TAG 41568F532A2E88642EFAF58A6C7CE951C8277C2C0A93304330D34BB8F9C9A998
 'use strict';
 import $log from 'hlog';
 
@@ -482,6 +482,16 @@ class sfeListService {
             },
             {
                 alignment: 'center',
+                dataField: 'operationDesc',
+                caption: lang.OPERATION_DESC
+            },
+            {
+                alignment: 'center',
+                dataField: 'opcodeRevision',
+                caption: lang.OPERATION_CODE_REVISION
+            },
+            {
+                alignment: 'center',
                 dataField: 'altOperation',
                 caption: lang.OPERATION_METHOD
             },
@@ -558,6 +568,11 @@ class sfeListService {
             },
             {
                 alignment: 'center',
+                dataField: 'proccessCode',
+                caption: lang.PROCESS_CODE
+            },
+            {
+                alignment: 'center',
                 dataField: 'deptCode',
                 caption: lang.DEPARTMENT_CODE
             },
@@ -575,9 +590,31 @@ class sfeListService {
                 alignment: 'center',
                 dataField: 'altOperation',
                 caption: lang.ALTERNATE_OPERATION
+            },
+            {
+                alignment: 'center',
+                dataField: 'whoModifiedStep',
+                caption: lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataField: 'dateModifiedStep',
+                caption: lang.DATE_REVISED
             }
         ]
         return columns;
+    }
+
+    saveCustomElemenetsData ( request ) {
+        return this.dataService.saveCustomElemenetsData( request ).then( result => result.data );
+    }
+
+    startWorkOrderOperation ( request ) {
+        return this.dataService.startWorkOrderOperation( request ).then( result => result.data );
+    }
+
+    validateUserSkillLevelForOperation ( request ) {
+        return this.dataService.validateUserSkillLevelForOperation( request ).then( result => result.data );
     }
     
     static factory(dataService) {
