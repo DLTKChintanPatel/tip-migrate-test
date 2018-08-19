@@ -1,4 +1,4 @@
-// LINT_TAG 10C762FBB50325CE5E5868E8A9138C0F122C3EF3F3B45C0BD9EF67BAED824AC9
+// LINT_TAG 678C798526DA1B1B0B288B771CE945CF822D562730B7BD9BA39FEA7BA0EE3607
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,6 +76,7 @@ public class WorkOrderOperationsResponseDTO {
     private String reqSfeWitness;
     private long GOperationPk;
     private Map<String, OperationCustomElement> customDataSegments;
+    private long minStepSn;
     
     public WorkOrderOperationsResponseDTO () {
 
@@ -547,6 +548,14 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setCustomDataSegments(Map<String, OperationCustomElement> customDataSegments) {
         this.customDataSegments = customDataSegments;
+    }
+
+    public long getMinStepSn() {
+        return minStepSn;
+    }
+
+    public void setMinStepSn(long minStepSn) {
+        this.minStepSn = minStepSn;
     }
 
 }

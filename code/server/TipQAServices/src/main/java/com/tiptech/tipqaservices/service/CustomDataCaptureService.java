@@ -1,4 +1,4 @@
-// LINT_TAG 1C1EC72B5F2CFB1B628F1C2C2E2BE122B9C20BDD043816E5FFC6CC735B8745FF
+// LINT_TAG 12F0CAAB21E73E5DB65B42E1AA3E6ECF1FAD6A68B7BB939226FF42DDA0020B7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GUiElementsData;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
@@ -366,9 +367,9 @@ public class CustomDataCaptureService {
             GUiElementsData gUiElementsDataOld = customElementDao.getAlreadySavedData(elementData.getElementId(), moduleSn);
             GUiElementsData gUiElementsData = new GUiElementsData();
             if(gUiElementsDataOld != null) {
-                if((gUiElementsDataOld.getElementValue() == null? elementData.getElementValue() == null : gUiElementsDataOld.getElementValue().equals(elementData.getElementValue()))
-                    && (gUiElementsDataOld.getElementValue2() == null? elementData.getElementValue2() == null : gUiElementsDataOld.getElementValue2().equals(elementData.getElementValue2()))
-                    && (gUiElementsDataOld.getElementValue3() == null? elementData.getElementValue3() == null : gUiElementsDataOld.getElementValue3().equals(elementData.getElementValue3()))){
+                if((StringHelper.isNullorEmpty(gUiElementsDataOld.getElementValue())? StringHelper.isNullorEmpty(elementData.getElementValue()) : gUiElementsDataOld.getElementValue().equals(elementData.getElementValue()))
+                    && (StringHelper.isNullorEmpty(gUiElementsDataOld.getElementValue2()) ? StringHelper.isNullorEmpty(elementData.getElementValue2()) : gUiElementsDataOld.getElementValue2().equals(elementData.getElementValue2()))
+                    && (StringHelper.isNullorEmpty(gUiElementsDataOld.getElementValue3()) ? StringHelper.isNullorEmpty(elementData.getElementValue3()) : gUiElementsDataOld.getElementValue3().equals(elementData.getElementValue3()))){
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }

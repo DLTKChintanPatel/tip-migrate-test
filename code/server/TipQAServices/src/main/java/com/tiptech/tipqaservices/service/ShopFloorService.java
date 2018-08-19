@@ -1,4 +1,4 @@
-// LINT_TAG C74F525B970D59F3543294E5DE98B6BB3F1B03B517E7BD93B04388D8D7ED1FFD
+// LINT_TAG FE1896469FB5AE49D69A5145DFA6E64D31BBC00A3AFF9D12CECE357A0929B1EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -312,6 +312,7 @@ public class ShopFloorService {
                 newResponse.add(woListDto);
             }
         }
+        Date currentTime = dateUtils.getCurrentDBDate();
         //Get custom elements
         for(SFEWorkOrderDTO row : newResponse) {
             CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN");
@@ -332,12 +333,12 @@ public class ShopFloorService {
                 //Create columns for custom elements
                 if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) {
                     //if not timeControlled
-                    if(!elementDto.getElementType().equals("timeControlled")) {
+                    if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader")) {
                         CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
                         customDataField.setElementId(String.valueOf(elementDto.getElementId()));
                         customDataField.setDisplayName(elementDto.getLabel());
                         customDataFields.put(String.valueOf(elementDto.getElementId()), customDataField);
-                    } else {
+                    } else if (elementDto.getElementType().equals("timeControlled")) {
                         //if timeControlled
                         timeControlledElements.add(elementDto.getElementId());
                         CustomDataFieldDTO timeDuration = new CustomDataFieldDTO("timeDuration", "Time Duration");
@@ -364,61 +365,36 @@ public class ShopFloorService {
             //If WO routing is at revision 1 then stepSn will be minimum
             long minStepSn = row.getRouteRev() == 1 ? row.getStepSn() : shopFloorDAO.getMinStepSn(row.getWorkOrder(), row.getOperationCode(), row.getStepOrder(), row.getStepOrderSub(), row.getBusinessUnit());                        
             //To get data for custom datasegment, need stepSn of lowest revision of routing
+            //minStepSn will be used when we use start/stop button on sfeList grid
+            row.setMinStepSn(minStepSn);
             if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
                 List<GUiElementsData> savedData = customElementDao.getSavedDataBySn(minStepSn, allElementsByWo);
+                Map<String, GUiElementsData> savedDataMap = new HashMap<>();
                 for (GUiElementsData dataByElement : savedData) {
-                    if(!timeControlledElements.contains(dataByElement.getElementId())) {
-                        customDataSegmentsResponse.get(String.valueOf(dataByElement.getElementId())).setElementValue(dataByElement.getElementValue());
+                    savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
+                }
+                for(CustomElementDTO elementDto : customElementResponse.getElements()){ 
+                    if(!timeControlledElements.contains(elementDto.getElementId())) {
+                        //Fill data for the elements other than time duration
+                        if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
+                            customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getElementValue());
+                        }
                     } else {
                         //Fill data for Time Duration Fields
-                        //Time Duration
-                        OperationCustomElement operationCustomElement = new OperationCustomElement();
-                        operationCustomElement.setElementId("timeDuration");
-                        operationCustomElement.setElementValue(customElementsMap.get(dataByElement.getElementId()).getLabel());
-                        customDataSegmentsResponse.put(String.valueOf("timeDuration"), operationCustomElement);
-                        //Duration
-                        OperationCustomElement operationCustomElement2 = new OperationCustomElement();
-                        operationCustomElement2.setElementId("duration");
-                        CustomElementDTO currentElement = customElementsMap.get(dataByElement.getElementId());
-                        //Get duration from JSON object
-                        long duration = 0;
-                        if(!StringHelper.isNullorEmpty(currentElement.getAttributes())){
-                            String jsonString = currentElement.getAttributes();
-                            ObjectMapper mapper = new ObjectMapper();
-                            JsonNode actualObj = mapper.readTree(jsonString);
-                            JsonNode jsonNode1 = actualObj.get("duration");
-                            duration = jsonNode1 != null ? jsonNode1.asLong() : 0;
+                        if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
+                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, savedDataMap.get(String.valueOf(elementDto.getElementId())), currentTime);
+                        } else {
+                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, new GUiElementsData(), currentTime);
                         }
-                        operationCustomElement2.setElementValue(String.valueOf(duration));
-                        customDataSegmentsResponse.put(String.valueOf("duration"), operationCustomElement2);
-
-                        //start time
-                        OperationCustomElement operationCustomElement3 = new OperationCustomElement();
-                        operationCustomElement3.setElementId("startTime");
-                        operationCustomElement3.setElementValue(dataByElement.getElementValue2());
-                        customDataSegmentsResponse.put(String.valueOf("startTime"), operationCustomElement3);
-
-                        //end time
-                        OperationCustomElement operationCustomElement4 = new OperationCustomElement();
-                        operationCustomElement4.setElementId("endTime");
-                        operationCustomElement4.setElementValue(dataByElement.getElementValue3());
-                        customDataSegmentsResponse.put(String.valueOf("endTime"), operationCustomElement4);
-
-                        //elapsed time
-                        OperationCustomElement operationCustomElement5 = new OperationCustomElement();
-                        operationCustomElement5.setElementId("elapsedTime");
-                        //calculate elapsed time
-                        if(dataByElement.getElementValue2() != null && dataByElement.getElementValue3() != null) {
-                            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-                            Date startTime = sdf.parse(dataByElement.getElementValue2());
-                            Date endTime = sdf.parse(dataByElement.getElementValue3());
-                            long diff  = endTime.getTime() - startTime.getTime();
-                            long diffInMinutes = TimeUnit.MILLISECONDS.toMinutes(diff);
-                            operationCustomElement5.setElementValue(String.valueOf(diffInMinutes));
-                        }
-                        customDataSegmentsResponse.put(String.valueOf("elapsedTime"), operationCustomElement5);
-                    }
+                    } 
                 }
+                    
+//                }
+//                if( savedData.isEmpty() ) {
+//                    for(Long timeControlledElement: timeControlledElements) {
+//                        this.fillTimeDurationElementData(timeControlledElement, customElementsMap, customDataSegmentsResponse, new GUiElementsData(), currentTime);
+//                    }
+//                }
             }
             //Set data of custom elements for each row
             row.setCustomDataSegments(customDataSegmentsResponse);
@@ -427,6 +403,66 @@ public class ShopFloorService {
         response.setCustomDataFields(customDataFields);
         //Done, send the result
         response.setList( newResponse );
+    }
+    
+    private void fillTimeDurationElementData(long elementId, Map<Long, CustomElementDTO> customElementsMap,  Map<String, OperationCustomElement> customDataSegmentsResponse, GUiElementsData dataByElement, Date currentTime) throws IOException, ParseException, ParseException {
+        //Time Duration
+        OperationCustomElement operationCustomElement = new OperationCustomElement();
+        operationCustomElement.setElementId("timeDuration");
+        operationCustomElement.setTimeControlElementId(elementId);
+        operationCustomElement.setElementValue(customElementsMap.get(elementId).getLabel());
+        customDataSegmentsResponse.put(String.valueOf("timeDuration"), operationCustomElement);
+        //Duration
+        OperationCustomElement operationCustomElement2 = new OperationCustomElement();
+        operationCustomElement2.setElementId("duration");
+        operationCustomElement2.setTimeControlElementId(elementId);
+        CustomElementDTO currentElement = customElementsMap.get(elementId);
+        //Get duration from JSON object
+        long duration = 0;
+        if(!StringHelper.isNullorEmpty(currentElement.getAttributes())){
+            String jsonString = currentElement.getAttributes();
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode actualObj = mapper.readTree(jsonString);
+            JsonNode jsonNode1 = actualObj.get("duration");
+            duration = jsonNode1 != null ? jsonNode1.asLong() : 0;
+        }
+        operationCustomElement2.setElementValue(String.valueOf(duration));
+        customDataSegmentsResponse.put(String.valueOf("duration"), operationCustomElement2);
+
+        //start time
+        OperationCustomElement operationCustomElement3 = new OperationCustomElement();
+        operationCustomElement3.setElementId("startTime");
+        operationCustomElement3.setElementValue(dataByElement.getElementValue2());
+        operationCustomElement3.setTimeControlElementId(elementId);
+        customDataSegmentsResponse.put(String.valueOf("startTime"), operationCustomElement3);
+
+        //end time
+        OperationCustomElement operationCustomElement4 = new OperationCustomElement();
+        operationCustomElement4.setElementId("endTime");
+        operationCustomElement4.setElementValue(dataByElement.getElementValue3());
+        operationCustomElement4.setTimeControlElementId(elementId);
+        customDataSegmentsResponse.put(String.valueOf("endTime"), operationCustomElement4);
+
+        //elapsed time
+        OperationCustomElement operationCustomElement5 = new OperationCustomElement();
+        operationCustomElement5.setElementId("elapsedTime");
+        operationCustomElement5.setTimeControlElementId(elementId);
+        if(!StringHelper.isNullorEmpty(dataByElement.getElementValue())) {
+            //when start time and end time is not null
+            operationCustomElement5.setElementValue(dataByElement.getElementValue());
+        } else {
+            //when start time is not null and end time is null
+            //calculate elapsed time
+            if(dataByElement.getElementValue2() != null && dataByElement.getElementValue3() == null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                Date startTime = sdf.parse(dataByElement.getElementValue2());
+                long diff  = currentTime.getTime() - startTime.getTime();
+                long diffInMinutes = TimeUnit.MILLISECONDS.toMinutes(diff);
+                operationCustomElement5.setElementValue(String.valueOf(diffInMinutes));
+            }  
+        }
+
+        customDataSegmentsResponse.put(String.valueOf("elapsedTime"), operationCustomElement5);
     }
 
     public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) {
