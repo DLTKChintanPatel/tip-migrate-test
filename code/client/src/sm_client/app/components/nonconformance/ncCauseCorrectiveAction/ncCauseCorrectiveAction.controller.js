@@ -1,4 +1,4 @@
-// LINT_TAG DAEDBC4B98BE3CB5ECBEEE9AAABC66A1962B7A4C95F06D608F10BE76E48B64B3
+// LINT_TAG EAB35AB6DBFB21ECC3CCF6DDB3DFED69920637340321D17AE01425C0106CFD9E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -55,6 +55,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCCauseParentId",displayAdminPane);
     }
 
     loadData ( self ) {
@@ -760,7 +763,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
             super.navigateToPage( 'ncdiscrepancy' );
-        } else if ( this.ncRecord.ncStatus == 'WD' && this.ncPwadmin.allowViewWdPriorToWcl == 'F' ) {
+        } else if ( this.ncRecord.ncStatus == 'WD' && this.domain.pwAdmin.allowViewWdPriorToWcl == 'F' ) {
             // this.$state.go('app.nonconformance.ncidentification');
             super.navigateToPage( 'ncidentification' );
         } else if ( this.ncRecord.ncStatus == 'WA' ) {
@@ -832,7 +835,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         }
                     }
                 }
-                if ( !userCanEdit || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC ) ) ) {
+                if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
                     this.setScreenViewOnly();
                 }
             }

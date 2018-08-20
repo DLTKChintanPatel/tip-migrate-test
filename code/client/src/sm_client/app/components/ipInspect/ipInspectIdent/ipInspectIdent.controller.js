@@ -1,4 +1,4 @@
-// LINT_TAG EBF353EC49550CA6B4D8FE2467A1B02A8C7DF1430F0CA8C9B9BE0786561AE533
+// LINT_TAG A99E6FFD3B59864ED06C192885371F3B05B3D3DABB7010DF196A12DE0CAB4106
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -65,6 +65,9 @@ class IpInspectIdentController extends IpInspectController {
         $scope.$on( 'IP_FOCUS', function ( arg ) {
             $log.info( "IP_FOCUS", arg );
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("ipInspectIdentParentId",displayAdminPane);
     }
 
     activate () {

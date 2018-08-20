@@ -1,4 +1,4 @@
-// LINT_TAG 4B9B3BD700153CCAAA7982E295BCF959CCD3A5C86A49142D759703E70F5155D0
+// LINT_TAG CBE9DE821577DF65103D6F6ABDE39461DFC0E6443A353698ADA7072FF256AB0D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -169,6 +169,9 @@ class AuditResultController extends AuditProcessController {
         $scope.$on('AM_RELOAD', function(event,arg){
             self.loadCriteria(self.domain.getSelectedListRow());
         });
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("parentId",displayAdminPane);
     }
 
     setAttachmentBars() {

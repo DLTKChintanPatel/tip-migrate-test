@@ -1,4 +1,4 @@
-// LINT_TAG A98401F2B3B3BA97527DF00EA8689D12B9B1286C49BEC16F644FCAD3C105FB83
+// LINT_TAG 3268D6C03852C51159C42B1A6C206BCA3E050A8A9E3E2ECDFE44512939EA70F6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,7 @@ import ProgramFindForm from '../../common/programFindForm/programFindForm';
 import ProcessCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import WarehouseFindForm from '../../common/warehouseFindForm/warehouseFindForm';
+import SfeClock from '../../common/sfeClock/sfeClock';
 
 import sfeIpTypeList from './sfeIpTypeList/sfeIpTypeList';
 import sfeIpInspectList from './sfeIpInspectList/sfeIpInspectList';
@@ -51,6 +52,7 @@ let sfeIpInspect = angular.module( 'sfeipinspect', [
     'partnumberfindform', 'locationfindform', 'factoryfindform', 'projectfindform',
     'workorderfindform', 'operationfindform', 'workcenterfindform',
     'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 'processcodefindform',
+    'sfeclock',
     sfeIpTypeList.name,
     sfeIpInspectResult.name,
     sfeIpInspectInspect.name,

@@ -1,3 +1,4 @@
+// LINT_TAG 51A36ABAED2463251B4FA96BA25F101513058267D1AF75109C94F6709DA9150E
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import { openNonconformanceFindForm } from '../../../common/nonconformanceFindForm/nonconformanceFindForm.controller';
@@ -37,7 +38,7 @@ class mdRoutingQueryController extends mdRoutingController {
         this.domain.selectedRouting = null;
         let params = {
             businessUnit: this.userData.businessUnit,
-            routeCode: this.queryData.routeCode ,
+            routeCode: this.queryData.routeCode? this.queryData.routeCode.toUpperCase(): "",
             description: this.queryData.description ,
             routingNumber: this.queryData.routingNumber ,
             routingReleased: this.queryData.routingReleased ,
@@ -45,17 +46,17 @@ class mdRoutingQueryController extends mdRoutingController {
             mrpRevision: this.queryData.mrpRevision ,
             alternate: this.queryData.alternate ,
             hostOrganization: this.queryData.hostOrganization ,
-            orgRouteCode: this.queryData.orgRouteCode ,
-            ncNumber: this.queryData.ncNumber ,
-            dateRevised: this.queryData.dateRevised ,
+            orgRouteCode: this.queryData.orgRouteCode?  this.queryData.orgRouteCode.toUpperCase():"",
+            ncNumber: this.queryData.ncNumber? this.queryData.ncNumber.toUpperCase() : "",
+            dateRevised: this.queryData.dateRevised? this.queryData.dateRevised : null,
             whoModified: this.queryData.whoModifiedwhoModified ,
             routingType: this.queryData.routingType ,
-            operationCode: this.queryData.operationCode ,
-            workCenter: this.queryData.workCenter ,
-            departmentCode: this.queryData.departmentCode ,
-            processCode: this.queryData.processCode ,
-            toolNumber: this.queryData.toolNumber ,
-            skillLevel: this.queryData.skillLevel ,
+            operationCode: this.queryData.operationCode? this.queryData.operationCode.toUpperCase():"",
+            workCenter: this.queryData.workCenter? this.queryData.workCenter.toUpperCase() :"" ,
+            departmentCode: this.queryData.departmentCode? this.queryData.departmentCode.toUpperCase() :"",
+            processCode: this.queryData.processCode? this.queryData.processCode.toUpperCase(): "" ,
+            toolNumber: this.queryData.toolNumber? this.queryData.toolNumber.toUpperCase() : "" ,
+            skillLevel: this.queryData.skillLevel? this.queryData.skillLevel.toUpperCase(): "",
             rStatus: (this.active == true ? "A" : "I"),
         }
         this.dataService.getRoutingList(params)

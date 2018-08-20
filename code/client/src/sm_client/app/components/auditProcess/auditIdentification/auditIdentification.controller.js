@@ -1,4 +1,4 @@
-// LINT_TAG F369457B1B797EA7EB8D19A97200BDD4A9FC80099868FC28FC57C870BFE7AC0E
+// LINT_TAG D8C14F062EAB7626322E6F43F35275085413BF0FBFF229152E23BDEAFA389BE0
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -93,6 +93,9 @@ class AuditIdentificationController extends AuditProcessController {
         $scope.$on('AM_RECORD_SAVE', function(event,arg){
             self.clickSaveIdentification();
          });
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("auditIdentificationParentId",displayAdminPane);
     }
 
     assignVariables(){

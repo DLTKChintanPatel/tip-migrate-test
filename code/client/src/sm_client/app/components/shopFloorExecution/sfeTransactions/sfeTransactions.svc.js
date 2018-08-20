@@ -1,3 +1,4 @@
+// LINT_TAG 8E148F931485D51DD129CF07F35745B260801C45443F0122FFD5DCD7981145C7
 'use strict';
 import $log from 'hlog';
 
@@ -7,7 +8,7 @@ class sfeTransactionsService {
     }
 
     getTransactionsHistory(params){
-       return this.dataService.getTransactionsHistory(params);
+       return this.dataService.getTransactionsHistory(params).then(result => result.data);
     }
 
     getListGridColumns(lang, $scope, $compile){

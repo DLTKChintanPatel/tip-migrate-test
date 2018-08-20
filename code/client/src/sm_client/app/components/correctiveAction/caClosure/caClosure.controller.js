@@ -1,4 +1,4 @@
-// LINT_TAG D1DA84FC3086140A7FC5339EEA01AFDE8DB7218858B17B7CFEEAEA6BE9995432
+// LINT_TAG A1C0B426CC2F9A96A984899B03F8AC2648B7731EE1CEA5D6CF1441F0BD32BB82
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -54,6 +54,9 @@ class CaClosureController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_PROCESS', function () {
             self.process();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CAClosureParentId",displayAdminPane);
 
         this.activate();
     }

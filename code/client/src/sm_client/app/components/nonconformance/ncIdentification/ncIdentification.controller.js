@@ -1,4 +1,4 @@
-// LINT_TAG 899B0CF6EE87CA949B28F05C11470EB4D696CB4B7F130725F05FA105B6796EFA
+// LINT_TAG 576CB7BF2AF5EAAB3E40312C4BE071DC6EE0AC8560A50C9E8FC12173754FE8C6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -119,7 +119,31 @@ class NcIdentificationController extends NonconformanceController {
         $( '#workflowModal' ).on( 'shown.bs.modal', function () {
             $( '#' + self.focusId ).focus();
         } );
+
+        var displayAdminPane = false
+        this.handleAdminUIPaneOpenClose("NCIdentificationParentId",displayAdminPane)
+        // this.clicked = false, 
+        // this.clickY;
+        // $("#ncPageContainer").on({
+        //     'mousemove': function(e) {
+        //         self.clicked && self.updateScrollPos(e);
+        //     },
+        //     'mousedown': function(e) {
+        //         self.clicked = true;
+        //         self.clickY = e.clientY;
+        //     },
+        //     'mouseup': function() {
+        //         self.clicked = false;
+        //         // $('html').css('cursor', 'auto');
+        //     }
+        // });
+
     }
+
+    // updateScrollPos(e) {
+    //     // $('html').css('cursor', 'row-resize');
+    //     $(window).scrollTop($(window).scrollTop() + (this.clickY - e.clientY));
+    // }
 
     activate () {
         super.activate();
@@ -206,6 +230,8 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.ncQtyInsp = this.domain.sfeWorkOrder.orderQty;
                 if ( this.ncRecord.ncLotQty == 1 ) {
                     this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                }else{
+                    this.ncRecord.ncQtyNc = null;
                 }
 
                 this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
@@ -279,19 +305,19 @@ class NcIdentificationController extends NonconformanceController {
 
         if ( this.userData.isWebAdmin == false ) {
             this.sortableOptionsNCDrawer = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsQuantityView = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsStandardView = {
-                "disabled": true
+                "disabled": true,
             };
             this.sortableOptionsPartView = {
-                "disabled": true
+                "disabled": true,
             };
         }
     }
@@ -483,6 +509,9 @@ class NcIdentificationController extends NonconformanceController {
                         } else {
                             this.getNcRecordInfo( data );
                             super.ncDataWasSaved ();
+                            if(this.domain.isShopFloorNc){
+                                this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                            }
                         }
                     } );
             }

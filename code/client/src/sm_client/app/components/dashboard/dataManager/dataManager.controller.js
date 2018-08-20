@@ -9,7 +9,7 @@ import queryBuild from '../../supplierManagement/purchasingDetail/queryBuild/que
 const REST = new WeakMap();
 
 class DataManagerController extends ComponentController {
-    constructor (dataService, DataManagerService, $state, $stateParams, $q,$scope, $localStorage, domain, $sessionStorage,$timeout,$element){
+    constructor (dataService, DataManagerService, $state, $stateParams, $q, $scope, $localStorage, domain, $sessionStorage, $timeout, $element){
         super('dataManager', dataService, $state, $q, $scope);
         this.dataManagerService = DataManagerService;
         this.domain = domain;
@@ -51,7 +51,7 @@ class DataManagerController extends ComponentController {
         }
 
         $scope.$on('tip:logout', (event) => {
-            $log.info("woList tip:logout");
+            $log.info("dashboarddataManager tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -200,18 +200,18 @@ class DataManagerController extends ComponentController {
                 var recordDetails = data.data;
                 var self = this;
                 if (recordDetails && recordDetails.queryType) {
-                    var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (data) {
-                        self.fieldsForQueryType = data.data;
+                    var promise1 = this.fetchFieldsForQueryType(recordDetails.queryType).then(function (ret) {
+                        self.fieldsForQueryType = ret.data;
                         self.addDataSet.remainingColumns = angular.copy(self.fieldsForQueryType);
                         self.addDataSet.selectedColumns = [];
-                        return data.data;
+                        return ret.data;
                     });
-                    var promise2 = this.fetchOperatorsForQueryType(recordDetails.queryType).then(function(data) {
-                        self.fieldOperators = data.data && data.data.operations && data.data.operations.length ? data.data.operations : [];
-                        return data.data;
+                    var promise2 = this.fetchOperatorsForQueryType(recordDetails.queryType).then(function(res) {
+                        self.fieldOperators = res.data && res.data.operations && res.data.operations.length ? res.data.operations : [];
+                        return res.data;
                     });
 
-                    this.$q.all([ promise1, promise2 ]).then(data => {
+                    this.$q.all([ promise1, promise2 ]).then( () => {
                         angular.element('#AddDataSetModal').modal('show');
                         self.initQueryBuilder();
                         self.addDataSet.dataSetName = recordDetails.description;
@@ -276,8 +276,8 @@ class DataManagerController extends ComponentController {
         // ];
         this
             .fetchFieldsForQueryType(this.addDataSet.dataSource)
-            .then(data => {
-                this.fieldsForQueryType = data.data;
+            .then(res => {
+                this.fieldsForQueryType = res.data;
                 this.addDataSet.remainingColumns = angular.copy(this.fieldsForQueryType);
                 this.addDataSet.selectedColumns = [];
                 this.addDataSet.columnsToSelect = selectedColumns;

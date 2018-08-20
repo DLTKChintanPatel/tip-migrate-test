@@ -1,4 +1,4 @@
-// LINT_TAG A00410DACCA8D8454A45AE11F5239E29E0721F8EAF6F983DFB48FBC4250AFB1
+// LINT_TAG 13955B476F5E7D55E51D8AB0C52033D5CD434AABCD4DDD14B68527E6FB4FA1E4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,6 +27,7 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import sfeTraceableConfiguration from './sfeTraceableConfiguration/sfeTraceableConfiguration';
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
 import zoommemoform from '../common/zoomMemoForm/zoomMemoForm';
+import sfeClock from '../common/sfeClock/sfeClock';
 import 'angular-ui-sortable';
 
 let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
@@ -48,7 +49,8 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     sfeTraceableConfiguration.name,
     'infodrilldownform',
     'twopaneform',
-    'zoommemoform'
+    'zoommemoform',
+    'sfeclock'
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

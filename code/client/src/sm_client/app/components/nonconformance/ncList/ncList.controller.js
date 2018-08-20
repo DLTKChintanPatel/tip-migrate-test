@@ -1,4 +1,4 @@
-// LINT_TAG 21E73184F847FE057FD6E8832D020ED12196B3EC82B92E476F29C59116605445
+// LINT_TAG 51CF8E9FC33B61C5F2C94E6B4F6B855A847764E789BA3F28222BE57E3C0E2CDD
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -569,8 +569,7 @@ class NcListController extends NonconformanceController {
             this.domain.query = params;
         }
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
-        this.domain.externalCreateFlag = ( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
-        this.domain.sfeClockState = this.domain.externalDomain.clockState;
+        this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;
         this.domain.externalCreateFlag = ( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType == 'N' && this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.operationStatus != 'C' ) ? true : false;
     }
 }

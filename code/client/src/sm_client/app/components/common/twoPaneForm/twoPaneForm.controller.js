@@ -1,3 +1,4 @@
+// LINT_TAG 64276CF127166A35DA8A664F1E8B2E96BC2835B45EEB223CA8C8B11464B3ED52
 'use strict';
 import $log from 'hlog';
 
@@ -92,11 +93,7 @@ class TwoPaneFormController {
 
     sendResult () {
         this.parentScope.twoPaneDone.call ( this.parentScope );
-		this.parentScope.twoPaneLeftItems = this.leftItems;
-        this.parentScope.twoPaneRightItems = this.rightItems;
-        this.parentScope.twoPaneCaller = this.twoPaneCaller;
-        this.parentScope.twoPaneDone.call ( this.parentScope );
-        angular.element( "#twoPaneForm" ).modal( "hide" );
+		angular.element( "#twoPaneForm" ).modal( "hide" );
     }
 }
 

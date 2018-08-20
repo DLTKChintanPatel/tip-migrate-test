@@ -1,4 +1,4 @@
-// LINT_TAG 3FAE916C4381117AD0C8579B08EA2FBE202FE9AC36FB99DF16F3F2EA3F06C098
+// LINT_TAG E15753EC2F9A0261604D26581DF605D1F355EBB59A1A94889071BFA715A34121
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -61,7 +61,7 @@ class SfeTransactionsController extends ShopFloorExecutionController {
                 if ( data.message && data.messageType == 'ERROR' ) {
 
                 } else {
-                    this.transGridData = data.data.snTransHist;
+                    this.transGridData = data.snTransHist;
                     this.mapSource = new DevExpress.data.DataSource( {
                         "store":    this.transGridData,
                         "paginate": false
@@ -146,7 +146,7 @@ class SfeTransactionsController extends ShopFloorExecutionController {
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "dataSourceName": "selectedGridRow",
-                "bindValue":      "snsn",
+                "bindValue":      "serialnum",
             },
             {
                 "id":             2,

@@ -1,6 +1,8 @@
+// LINT_TAG 284B78CE4127AE003F08AC6D506A218409CE0E6C482C0DF1DE35B13DF42C7845
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { showFirstPane } from '../splitter/splitter'
 
 class TraceableConfigurationController extends ComponentController {
     constructor ( name, dataService, traceableconfigurationdomain, traceableconfigurationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -15,6 +17,10 @@ class TraceableConfigurationController extends ComponentController {
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+        
+        if($state.current.name.includes("app.shopfloorexecution.sfetraceableconfiguration.sfetclist")) {
+            showFirstPane("ShopFloorSplitter");
         }
 
         this.domain.isShopFloorTc = ( $state.current.name.includes( 'shopfloorexecution' ) );

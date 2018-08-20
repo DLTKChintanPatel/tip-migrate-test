@@ -1,3 +1,4 @@
+// LINT_TAG 818BEA85F140FB91B20E3B8B9FD3E0066123E9B07590F6E07ED22E5AE736FE4B
 'use strict';
 import $log from 'hlog';
 
@@ -374,6 +375,13 @@ class OperationCodeDetailsService
                 },
                 allowEditing: false
             },
+            {            
+                alignment: 'center',
+                dataField: 'opcodeRevision',
+                caption: lang.OPERATION_CODE_REVISION,
+                allowEditing: false,
+                visible: false
+            },
 
         ];
         return columns;
@@ -501,6 +509,13 @@ class OperationCodeDetailsService
                     return cellvalue;
                 },
                 allowEditing: false
+            },
+            {            
+                alignment: 'center',
+                dataField: 'opcodeRevision',
+                caption: lang.OPERATION_CODE_REVISION,
+                allowEditing: false,
+                visible: false
             },
 
         ];

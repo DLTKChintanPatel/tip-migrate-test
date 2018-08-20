@@ -1,4 +1,4 @@
-// LINT_TAG 72E3634229D65BE5809AC1284425BDFABAAE9B4EAA27D7183FECD3E0140F838
+// LINT_TAG 3318EE0CE7D10D73574F16EA23F0D14D8141034681EC2CF5B74B135BA06AFC72
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -278,9 +278,10 @@ class NcTaskPlanController extends NonconformanceController {
             $log.info( 'onRowUpdating', e );
             let d = $.Deferred();
             e.cancel = d.promise();
-            if ( !e.oldData.dateActionDue && !e.newData.dateActionDue ) {
-                dueDateUpdated = true;
-            }
+            // let dueDateUpdated = false;
+            // if ( !e.oldData.dateActionDue && !e.newData.dateActionDue ) {
+            //     dueDateUpdated = true;
+            // }
             if ( ( e.oldData.assignTo != e.newData.assignTo ) && e.newData.assignTo ) {
                 let params = {
                     "loginId":      e.newData.assignTo,
@@ -1099,19 +1100,12 @@ class NcTaskPlanController extends NonconformanceController {
             let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
             this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
         };
-        gridConfig.paging = {
-            "pageSize": 5
-        };
         return gridConfig;
     }
 
     getTaskPlanTemplateLowerGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
-        gridConfig.paging = {
-            "pageSize": 5
-        };
-
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );

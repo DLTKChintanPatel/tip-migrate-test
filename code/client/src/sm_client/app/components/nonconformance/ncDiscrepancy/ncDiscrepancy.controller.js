@@ -1,4 +1,4 @@
-// LINT_TAG BAAD2814068C18199F77066F30693ACA77428F5F1FBB41B37349A6DED064626F
+// LINT_TAG 5B5B66E24726E6850E9156D8368402981955974D4AC811F861F15F48BE82AC47
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -106,6 +106,9 @@ class ncDiscrepancyController extends NonconformanceController {
             "dataSource": this,
             "bindValue":  "standardDispoModalValue"
         };
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCDiscrepancyParentId",displayAdminPane);
     }
 
     loadData ( self ) {
@@ -116,9 +119,12 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         this.ncPwAdmin = this.domain.getPwadmin();
         this.oldCaValues.clear();
-        for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
-            this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
+        if(this.ncData && this.ncData.nclines){
+            for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
+                this.oldCaValues.set( i, this.ncData.nclines[i].canumber );
+            }
         }
+        
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
@@ -768,7 +774,12 @@ class ncDiscrepancyController extends NonconformanceController {
 
         let validate = "O";
         validate = ( this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T' ) ? "O" : "D";
-        this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", validate, "F" );
+        if(this.ncRecord.ncStatus == "WD"){
+            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", "D", "F" );
+        }else{
+            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", validate, "F" );
+        }
+        
         if ( validate == "O" ) {
             this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
         }
@@ -2091,6 +2102,15 @@ class ncDiscrepancyController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            this.autoAssignSerial = false;
+                            if(self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0){
+                                this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
+                                this.moveData[0].ncLetter = "A";
+                                this.autoAssignSerial = true;
+                                this.insertNcSerialCreate (  this.moveData );
+                                self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
+                                self.ncSerialMasterListBasedOnLetterForTrace = [];
+                            }
                             self.loadAllocateDeallocateAssign( self.ncSerialMasterListBasedOnLetterForAssign );
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
@@ -2135,6 +2155,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 } else {
                     this.getAllocatedBasedOnLetter( true );
                     this.moveData = [];
+                    if(this.autoAssignSerial){
+                        this.closeAllocateDeallocate();
+                    }
                 }
             } );
     }

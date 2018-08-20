@@ -38,7 +38,7 @@ class ChartWizardController extends ComponentController {
         });
 
         $scope.$on('tip:logout', (event) => {
-            $log.info("woList tip:logout");
+            $log.info("chartWizard tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -181,12 +181,12 @@ class ChartWizardController extends ComponentController {
                         .getQueryDetails({
                             "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
                         })
-                        .then(data => {
-                            var queryDetails = data.data;
+                        .then(ret => {
+                            var queryDetails = ret.data;
                             this
                                 .fetchFieldsForQueryType(queryDetails.queryType)
-                                .then(function (data) {
-                                    self.fieldsForQueryType = data.data;
+                                .then( (res) => {
+                                    self.fieldsForQueryType = res.data;
                                     // self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
                                     //     return queryDetails.columnList.indexOf(item.id) !== -1;
                                     // });
@@ -269,8 +269,8 @@ class ChartWizardController extends ComponentController {
                 var queryDetails = data.data;
                 this
                     .fetchFieldsForQueryType(queryDetails.queryType)
-                    .then(function (data) {
-                        self.fieldsForQueryType = data.data;
+                    .then(function (res) {
+                        self.fieldsForQueryType = res.data;
                         // self.fieldsForYAxisDropDown = self.fieldsForQueryType.filter(function (item) {
                         //     return queryDetails.columnList.indexOf(item.id) !== -1;
                         // });

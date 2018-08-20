@@ -1,3 +1,4 @@
+// LINT_TAG 87AC825F349B374C2F83086FA39BEBE82E6D33897874094284775CF9379FB20A
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -64,7 +65,8 @@ class mdRoutingListController extends mdRoutingController {
             if ( keys.length == 0 &&  self.domain.selectedRouting == null) {
                 e.component.selectRowsByIndexes( 0 );
                 self.domain.selectedRoutingIndex = 0;
-                self.domain.selectedRouting = self.domain.routingList[0];
+                self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0]: {};
+                self.getRouteCodeData(self.domain.selectedRouting,false);
             }else{
                 e.component.selectRowsByIndexes(self.domain.routingList.indexOf(self.domain.selectedRouting));
                 self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(self.domain.selectedRouting);

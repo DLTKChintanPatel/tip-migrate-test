@@ -1,4 +1,4 @@
-// LINT_TAG 6A4ADCCF1C160F9368B4635EADA29CEA951899A25505E88CB10493E7D61634AF
+// LINT_TAG F2714CD4BF9725A956B5FE47DCBA1A2D38354BBFE251BFD0811837F0A2F708B4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -79,22 +79,21 @@ class OperationCodeDetailsController extends OperationCodeController {
                 this.domain.createNewDisable = true;
             }
         }
-        // this.attachmentSettings = {
-        //     isViewOnly: this.screenIsViewOnly,
-        //     moduleType: "G",
-        //     canInsertAttachment: true,
-        //     maxAttachmentSize: 0,
-        //     allowProprietary: false,
-        //     canShowProprietary: false,
-        //     businessUnit: "",
-        //     attachmentGrp: 0,
-        //     viewingDoc: false
-        // };
+        this.dmTemplateAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false,
+            "useDmTemplate":       true
+        };
 
-        // this.setupAttachBars(this.attachmentSettings);
-
-        // this.attachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate
-        // this.attachmentSettings.attachmentGrp = this.operationRecord.businessUnit
+        this.setupAttachBars(this.dmTemplateAttachmentSettings);
+        this.initializeDmTemplate();
     }
 
     createNewOperationCode () {
@@ -156,8 +155,7 @@ class OperationCodeDetailsController extends OperationCodeController {
             "N": this.vari[0].NORMAL_MANUFACTURING,
         };
         this.screenIsViewOnly = false;
-        // this.standardDispoAttachSettings.businessUnit = this.userData.businessUnit
-        // this.standardDispoAttachSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;
+        this.initializeDmTemplate();
     }
 
     openAuditTrailModal () {
@@ -203,10 +201,25 @@ class OperationCodeDetailsController extends OperationCodeController {
         return gridConfig;
     }
 
+    initializeDmTemplate(){
+        this.dmTemplateAttachmentSettings.businessUnit = this.operationRecord.businessUnit
+        this.dmTemplateAttachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate
+        this.dmTemplateAttachmentSettings.isViewOnly = this.screenIsViewOnly;
+    }
+
+    dmTemplateAttachmentSaveEvent(attachmentGrp){
+        this.operationRecord.attachmentGrpTemplate = attachmentGrp;
+        this.operationRecord.isAttachmentGrpTemplateRevised = "T";
+        this.dataModified();
+    }
+
     dataModified () {
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
+        this.domain.deleteDisable = true;
+        this.domain.createNewDisable = true;
     }
+
     operationMethodChanged () {
         if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
@@ -218,10 +231,13 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.domain.currentSelectedOperationRecord = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable = true;
+        this.domain.deleteDisable = false;
+        this.domain.createNewDisable = false;
         this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
         if ( angular.equals( this.operationRecord, {} ) ) {
             this.screenIsViewOnly = true;
         }
+        this.initializeDmTemplate();
     }
 
     saveData () {
@@ -252,11 +268,14 @@ class OperationCodeDetailsController extends OperationCodeController {
                             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
                         } else {
                             this.operationRecord = data.operationRecord;
+                            this.dateModified = this.operationRecord.dateModified ? this.dateToFrmtDate( this.operationRecord.dateModified ) : null;
                             this.updateOperationCodeGridData();
                             this.domain.currentSelectedOperationRecord = this.operationRecord;
                             this.originalOperationRecord = angular.copy( this.operationRecord );
                             this.isDataModified = false;
                             this.domain.saveDataDisable = true;
+                            this.domain.deleteDisable = false;
+                            this.domain.createNewDisable = false;
                             this.routeCodeOrOpenWOUpdated = false;
                             this.getRouteCodeRemplateAndOpenWOWaitingOperationRouting();
                         }
@@ -349,6 +368,10 @@ class OperationCodeDetailsController extends OperationCodeController {
 
                 if ( this.openWorkOrderListGridData.length > 0 || this.routeCodeTemplateListGridData.length > 0 ) {
                     angular.element( "#updateOperationCodeModal" ).modal( "show" );
+                    this.routeCodeUpdateDisable = false
+                    this.woUpdateDisable = false
+                    this.enableDisableBasedOnUpdate("routeCodeUpdateDisable",this.routeCodeTemplateListGridData)
+                    // this.enableDisableBasedOnUpdate("woUpdateDisable",this.openWorkOrderListGridData)
                     // let self = this
                     // setTimeout(function(){
                     this.openWorkOrderListGridConfig = this.getOpenWorkOrderGridConfig( this );
@@ -478,13 +501,28 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
                             this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
                         }
+                        this.enableDisableBasedOnUpdate("routeCodeUpdateDisable",this.routeCodeTemplateListGridData)
                     }
                 }
             } );
         } else {
-            angular.element( "#updateOperationCodeModal" ).modal( "hide" );
+            // angular.element( "#updateOperationCodeModal" ).modal( "hide" );
             this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE;
             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
+        }
+    }
+
+    enableDisableBasedOnUpdate(propertyTobeUpdated, gridData){
+        if(!gridData || gridData.length == 0){
+            this[propertyTobeUpdated] = true
+        }
+        else{
+            let updatedRecordsList = gridData.filter(function(record){
+                return record.updated == "T"
+            })
+            if(updatedRecordsList.length == gridData.length){
+                this[propertyTobeUpdated] = true
+            }
         }
     }
 
@@ -531,11 +569,12 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
                             this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
                         }
+                        this.enableDisableBasedOnUpdate("woUpdateDisable",this.openWorkOrderListGridData)
                     }
                 }
             } );
         } else {
-            angular.element( "#updateOperationCodeModal" ).modal( "hide" );
+            // angular.element( "#updateOperationCodeModal" ).modal( "hide" );
             this.warningMessage = this.vari[0].NO_DATA_SELECTED_TO_UPDATE;
             angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
         }

@@ -1,9 +1,9 @@
-// LINT_TAG B4B08EFC2068707448D18426165E87D44C829DB13B165B92B1984345C60C0FFE
+// LINT_TAG 810165E2A3FB34FBA03B1E230ECE313448F55303A38571A170FA973F05B42E85
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './transfer/transfer';
-import './woList/woList';
+import './dashboard/dashboard';
 import './auditprocess/auditprocess';
 import './auditscheduling/auditscheduling';
 import './supplierCategory/supplierCategory';
@@ -21,8 +21,8 @@ import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
 import './supplierManagement/supplierManagement';
 // import './deviceApproval/deviceApproval'
-import './woList/dataManager/dataManager';
-import './woList/chartWizard/chartWizard';
+import './dashboard/dataManager/dataManager';
+import './dashboard/chartWizard/chartWizard';
 import './ipInspect/ipInspect';
 import './fai/fai';
 import './snTestInspectionTracebleConfigMaintenance/snTestInspTcMaintenance';
@@ -45,7 +45,7 @@ export default angular.module( 'app.components', [
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
-    'woList',
+    'dashboard',
     'transfer',
     "app.suppliercategory",
     'app.codemaintenance',

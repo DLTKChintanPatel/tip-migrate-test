@@ -1,4 +1,4 @@
-// LINT_TAG D12722B8B9986E3588FAB8E2B14C7AE32313152E789F300B2C51D80318F262E3
+// LINT_TAG 63585A494D1B3F74B924D4493A0B3C658DA79B31D3C94DB3AE6FF4029B8D3C39
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,6 +19,7 @@ import ProcessCodeFindForm from '../common/processCodeFindForm/processCodeFindFo
 import ContractFindForm from '../common/contractFindForm/contractFindForm';
 import WarehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import TwoPaneForm from '../common/twoPaneForm/twoPaneForm';
+import SfeClock from '../common/sfeClock/sfeClock';
 
 import ipInspectComponent from './ipInspect.component';
 
@@ -35,7 +36,7 @@ import ipInspectService from './ipInspect.svc';
 let ipInspectModule = angular.module( 'app.ipinspect', [
     'ui.router', 'ui.bootstrap', 'partnumberfindform', 'locationfindform', 'factoryfindform',
     'projectfindform', 'workorderfindform', 'operationfindform', 'workcenterfindform',
-    'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 
+    'programfindform', 'contractfindform', 'warehousefindform', 'twopaneform', 'sfeclock',
     'processcodefindform',
     ipTypeList.name,
     ipInspectResult.name,

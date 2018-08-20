@@ -1,3 +1,4 @@
+// LINT_TAG 694DDE7473E571EE09C1FD9F31D7D7A0502CAA5F023F60134A49CC91C88D8333
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -63,6 +64,9 @@ class CaFollowUpController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_PROCESS', function () {
             self.process();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CAFollowUpParentId",displayAdminPane);
     }
 
     activate () {

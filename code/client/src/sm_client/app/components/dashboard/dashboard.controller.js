@@ -7,15 +7,16 @@ import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
 
-class WoListController extends ComponentController {
-    constructor (dataService, WoListService, $state, $stateParams, $q,$scope, $localStorage, WoListDomain, $sessionStorage,$timeout,$element){
-        super('woList', dataService, $state, $q, $scope);
-        this.woListService = WoListService;
-        this.domain = WoListDomain;
+class DashboardController extends ComponentController {
+    constructor (dataService, DashboardService, $state, $stateParams, $q,$scope, $localStorage, DashboardDomain, $sessionStorage,$timeout,$element){
+        super('dashboard', dataService, $state, $q, $scope);
+        $log.info("DashboardController");
+        this.dashboardService = DashboardService;
+        this.domain = DashboardDomain;
         this.$localStorage = $localStorage;
         this.dataService = dataService;
         super.activate();
-        $("#woList").addClass("active");
+        $("#dashboard").addClass("active");
         $('#woStatus,#nonconformance,#tc,#ipInspection').removeClass("active");
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
@@ -48,7 +49,7 @@ class WoListController extends ComponentController {
         });
 
         $scope.$on('tip:logout', (event) => {
-            $log.info("woList tip:logout");
+            $log.info("dashboard tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( angular.isUndefined(doLogout) ) {
@@ -98,7 +99,7 @@ class WoListController extends ComponentController {
         if(this.userData.isSupplier){
             this.loadSupplierPerformanceDashboard();            
         }
-        this.sfeDashboardGridData = this.woListService.getDashboardGridData(this.dateToFrmtDateDetailed);
+        this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
     }
 
     // stopTheOperation() {
@@ -118,7 +119,7 @@ class WoListController extends ComponentController {
     opListGetGridConfig () {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.woListService.getOpListGridColumns( this.vari[0] );
+        gridConfig.columns = this.dashboardService.getOpListGridColumns( this.vari[0] );
         gridConfig.bindingOptions =  {
             dataSource: 'vm.results',
             'editing.allowDeleting': 'vm.gridcanedit'
@@ -155,7 +156,7 @@ class WoListController extends ComponentController {
             activateSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == "T" ? true : false,
             defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
         }
-        this.woListService.getSupplierDashboard(params).then(data => {
+        this.dashboardService.getSupplierDashboard(params).then(data => {
             let self = this;
             this.allSupplierCharts = data.ratingSummary;
             this.allSupplierCharts.forEach(function(item) {
@@ -214,7 +215,7 @@ class WoListController extends ComponentController {
 
     getAllCharts() {
         this
-            .woListService
+            .dashboardService
             .getAllCharts({
                 userType: this.currentUserType
             })
@@ -281,14 +282,14 @@ class WoListController extends ComponentController {
 
         // if (this.domain.allowDashboardConfig) {
         //     this
-        //     .woListService
+        //     .dashboardService
         //     .assignChartToDashboard(params)
         //     .then(data => {
         //         $log.info('assignChartToDashboard saved successfully');
         //     });
         // } else {
             this
-            .woListService
+            .dashboardService
             .addChartToDashboard(params)
             .then(data => {
                 $log.info('addChartToDashboard saved successfully');
@@ -317,7 +318,7 @@ class WoListController extends ComponentController {
         };
         // TODO: save dashboard pref
         this
-            .woListService
+            .dashboardService
             .updateDashboardPrefs(params)
             .then(data => {
                 $log.info('Dashboard pref saved successfully');
@@ -368,14 +369,9 @@ class WoListController extends ComponentController {
         //     userType = "WEB_ADMIN";
         // }
 
-        this
-            .woListService
-            .getDashboardPreferences({
-                userType: userType
-            })
-            .then(data => {
-                this.initDashboardView(data);
-            });
+        this.dashboardService.getDashboardPreferences({ "userType": userType }).then(data => {
+            this.initDashboardView(data);
+        });
     }
 
     initDashboardView(dashboardPrefs) {
@@ -425,15 +421,12 @@ class WoListController extends ComponentController {
 
     getDataForDashboardChart(chartDetails, hideLoadPanel) {
         var params = {
-            chartId: chartDetails.chartId
+            "chartId": chartDetails.chartId
         };
         // This method can be used later on to fetch data for chart loaded up in the dashboard.
         // But for the demo during the conference, we are going to work with hard coded data.
         // return;
-        this
-            .woListService
-            .getDataForDashboardChart(params, hideLoadPanel)
-            .then(this.refreshChart.bind(this, chartDetails));
+        this.dashboardService.getDataForDashboardChart(params, hideLoadPanel).then(this.refreshChart.bind(this, chartDetails));
     }
 
     formatTimeData(chartData) {
@@ -445,9 +438,9 @@ class WoListController extends ComponentController {
         });
     }
 
-    refreshChart(chartDetails, data) {
+    refreshChart(chartDetailsArg, dataArg) {
         var self = this;
-        this.formatTimeData(data);
+        this.formatTimeData(dataArg);
         setTimeout((function (data, chartDetails) {
             return function () {
                 self.scope.$apply(function () {
@@ -463,7 +456,7 @@ class WoListController extends ComponentController {
                     }
                 });
             }
-        })(data, chartDetails), 10);
+        })(dataArg, chartDetailsArg), 10);
     }
 
     openRemoveChartModal(index) {
@@ -478,14 +471,14 @@ class WoListController extends ComponentController {
         var chartToBeRemoved = this.dashboardLayout.splice(this.currChartToBeRemoved, 1);
 
         // if (this.domain.allowDashboardConfig) {
-        //     this.woListService.removeChartFromDashboard({
+        //     this.dashboardService.removeChartFromDashboard({
         //         chartId: chartToBeRemoved[0].chartId,
         //         userType: this.currentUserType
         //     }).then(data => {
 
         //     });
         // } else {
-            this.woListService.removeChartFromDashboard({
+            this.dashboardService.removeChartFromDashboard({
                 chartId: chartToBeRemoved[0].chartId
             }).then(data => {
 
@@ -569,11 +562,11 @@ class WoListController extends ComponentController {
 
                 self.drilldownTable = {};
 
-                var data = self.allChartsData['chart' + e.model.item.chartId][0];
+                var dcdata = self.allChartsData['chart' + e.model.item.chartId][0];
                 self
-                    .woListService
+                    .dashboardService
                     .getDrillDownData({
-                        gDashboardConfigWebPk: data.key
+                        gDashboardConfigWebPk: dcdata.key
                     })
                     .then(data => {
                         self.drilldownTable.headerFieldNames = data.headers;
@@ -1000,12 +993,22 @@ class WoListController extends ComponentController {
 
     /* getAllChartsForUserType(userType) {
         this
-            .woListService
+            .dashboardService
             .getAllChartsForUserType({ "userType" :  userType })
             .then(data => {
                 this.allCharts = data.data;
             });
     } */
 
+    navToDataManager() {
+        let params = { };
+        this.$state.go('app.dashboarddataManager', params);
+    }
+
+
+    navToChartWizard() {
+        let params = { };
+        this.$state.go('app.dashboardchartWizard', params);
+    }
 }
-export default WoListController;
+export default DashboardController;

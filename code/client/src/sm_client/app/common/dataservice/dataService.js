@@ -1,4 +1,4 @@
-// LINT_TAG 6C79D8C8FD810CF342B138FC88146DED85C819879E49DB77AAED1B0A3EAC1F31
+// LINT_TAG A2D96143946D69667587AD75F2731952838E7C2703DF9F6A46971B0FF56826A3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -9,7 +9,7 @@ const USER = new WeakMap();
 const MruMap = new Map();
 
 import NonconformanceListRequestDto from './dataTransferObject/nonconformanceListRequestDto';
-import WoListRequestDto from './dataTransferObject/woListRequestDto';
+import DashboardRequestDto from './dataTransferObject/dashboardRequestDto';
 import WorkOrderSerialsRequestDTO from './dataTransferObject/workOrderSerialsRequestDTO';
 class DataService {
     constructor ( $q, $http, restService ) {
@@ -1023,10 +1023,10 @@ class DataService {
         return this.doPut( 'updateGridLayout', params, true );
     }
 
-    woListGet ( params ) {
-        console.log( "data for wolistget svc called" );
+    dashboardGet ( params ) {
+        console.log( "data for dashboardget svc called" );
         const userData = this.getUser().getUserData();
-        const request = new WoListRequestDto();
+        const request = new DashboardRequestDto();
         request.businessUnit = userData.businessUnit;
         request.partNumber = params.partNumber;
         request.workOrder = params.workOrder;
@@ -1052,15 +1052,15 @@ class DataService {
         return this.doPut( 'sfs/worklistquery', request );
     }
 
-    getWOSeriels ( params ) {
-        console.log( "Calling getWOSeriels" );
+    getDashboardSerials ( params ) {
+        console.log( "Calling getDashboardSerials" );
         const userData = this.getUser().getUserData();
         const request = new WorkOrderSerialsRequestDTO();
         request.businessUnit = userData.businessUnit;
         request.workOrder = params.workOrder;
         request.partNum = params.partNum;
         request.masterBusinessUnit = params.masterBusinessUnit;
-        console.log( "getWOSeriels request: " + request );
+        //console.log( "getDashboardSerials request: " + request );
         // return this.doPut('/workorder/getserials', request);
         return this.doPut( 'sfs/getWorkOrderSerialsAndStatus', request );
     }
@@ -3288,6 +3288,10 @@ class DataService {
 
     getUserFavorites ( params ) {
         return this.doPut( 'web/getUserFavorites', params );
+    }
+
+    getRoutingAuditList ( params ) {
+        return this.doPut( 'getRoutingAuditList', params );
     }
 
     static factory ( $q, $http, restService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG CC3AA043A91D4FCE14A001F0B3F8FB01093347C751915D759D45D417C4C2515C
+// LINT_TAG 8B4F3999FDE4E2B6E19543B5A28B8C17B66DA05287649D7F4BD30AD1FF15F0C7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -79,6 +79,9 @@ class CaIdentificationController extends CorrectiveActionController {
             self.initUISortingOptions();
             self.loadCAIdentificationData();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("CAIdentificationParentId",displayAdminPane);
 
         this.activate();
     }

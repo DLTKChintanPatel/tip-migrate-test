@@ -1,4 +1,4 @@
-// LINT_TAG 94047F73E07C4F6A1A58CC51287C5A61D1E20C7D7E4C03776FB7C215B30D38E9
+// LINT_TAG B9653251EDC8C6E607025F31DE8D93B366B5F4182AD6437207190ADEFBF83947
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -85,14 +85,31 @@ class SfeListController extends ShopFloorExecutionController {
                 self.parentScope.sfSessionVarsPromise.then( function () {
                     self.clockStatePromise.then( function () {
                         $log.info( "QUERYPOP_READY: inside thens" );
-                        let clock = self.domain.clockState;
+                        let clock = self.domain.sfeClockState;
                         if ( clock && clock.transactType === "O" ) {
                             runDefault = 'T';
-                        }
-                        if ( clock && clock.transactType === "I" ) {
+                            // override queryType pref if default query or machine query
+                            if (val[0] == 'T') {
+                                self.domain.setQueryType( "SFE_WO" );
+                            }
+                            if (val[2] == 'T' || val[1] == 'T') {
+                                self.domain.setQueryType( "SFE_TI" );
+                            }
+
+                        } else if ( clock && clock.transactType === "I" ) {
                             // Run query to get work order info and operation info and nav to instructions
                             //TODO
                             self.gotoClockedInTask( self );
+                            
+                        } else {
+                            runDefault = 'T';
+                            // override queryType pref if default query or machine query
+                            if (val[0] == 'T') {
+                                self.domain.setQueryType( "SFE_WO" );
+                            }
+                            if (val[2] == 'T' || val[1] == 'T') {
+                                self.domain.setQueryType( "SFE_TI" );
+                            }
                         }
                         defaultSFEQueryPopup( self, runDefault );
                     } );
@@ -106,7 +123,7 @@ class SfeListController extends ShopFloorExecutionController {
     }
 
     gotoClockedInTask ( self ) {
-        let clock = self.domain.clockState;
+        let clock = self.domain.sfeClockState;
         // run main query
         let params = {};
         let tempCondition = {};

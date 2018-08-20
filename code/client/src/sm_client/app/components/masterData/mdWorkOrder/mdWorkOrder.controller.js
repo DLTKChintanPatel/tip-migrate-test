@@ -1,4 +1,4 @@
-// LINT_TAG C48834A2F3EAC7AD11E470B7FCD05CFBEBD34CBB598F02B0354A0B9414F586A
+// LINT_TAG 6D245030C0753B743DFA747D4CBB136CF736D3B7B4BB596A10EC421907925141
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -32,6 +32,13 @@ class MDWorkOrderController extends MasterDataController {
             }
         });
 
+        if ( this.userData.menuAccessMap.SFEtsWOPriority834.accessType == "V" || !this.userData.menuAccessMap.SFEtsWOPriority834.accessType ) {
+            this.domain.screenIsViewOnly = true;
+            if ( !this.userData.menuAccessMap.SFEtsWOPriority834 ) {
+                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+                this.$state.go( 'error', { "data": this.warningMessage } );
+            }
+        }
     }
 
     navigateToListTab(){
@@ -178,22 +185,28 @@ class MDWorkOrderController extends MasterDataController {
     }
 
     
-    getWorkOrderData( ta ){
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            workOrder: this.domain.selectedListRow.workOrder
+    getWorkOrderData(){
+        if( this.domain.selectedListRow &&  this.domain.selectedListRow.workOrder){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                workOrder: this.domain.selectedListRow.workOrder
+            }
+             this.dataService.getWorkOrder(params).then(data => {
+                     $log.info('getWorkOrder: ', data);
+                     if (data.data.message) {
+                         this.warningMessage = this.getVariMessage(data.data.message);
+                         angular.element('#workOrderDetailsWarningModal').modal('show');
+                     } else {
+                         this.domain.selectedListRow = data.data.workOrder;
+                         this.convertDates(this.domain.selectedListRow);
+                         this.scope.$broadcast('WORK_ORDER_CHANGED');
+                     }
+                 });      
         }
-         this.dataService.getWorkOrder(params).then(data => {
-                 $log.info('getWorkOrder: ', data);
-                 if (data.data.message) {
-                     this.warningMessage = this.getVariMessage(data.data.message);
-                     angular.element('#workOrderDetailsWarningModal').modal('show');
-                 } else {
-                     this.domain.selectedListRow = data.data.workOrder;
-                     this.convertDates(this.domain.selectedListRow);
-                     this.scope.$broadcast('WORK_ORDER_CHANGED');
-                 }
-             });
+        else{
+            this.domain.selectedListRow = {}
+            this.scope.$broadcast('WORK_ORDER_CHANGED');
+        }
     }
 
     convertDates( elem ) {

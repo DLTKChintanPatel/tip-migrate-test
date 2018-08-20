@@ -1,4 +1,4 @@
-// LINT_TAG 5467F95886F9037DEB532C38508CEA340E660817B21985A17489B18FAE559C35
+// LINT_TAG 296EBF2291D7F46DF3ACBA273ECC28BDB7808BDF43F746479955F26AC2A188A1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -75,6 +75,9 @@ class ncDispositionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.process();
         } );
+
+        var displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("NCDispositionId",displayAdminPane);
     }
 
     loadData ( self ) {
@@ -1142,10 +1145,18 @@ class ncDispositionController extends NonconformanceController {
 
     clickAdd () {
         $log.info( 'clickAdd' );
-        this.validateNclinesData().then(() => {
-            angular.element( '#letterSelect' ).modal( 'show' );
-        }, () => {
-        });
+        if(this.letterList.length > 1){
+            this.validateNclinesData().then(() => {
+                angular.element( '#letterSelect' ).modal( 'show' );
+            }, () => {
+            });
+        }else{
+            this.selectedLetter  = this.letterList[0];
+            this.saveData().then(() => {
+                this.addLetter();
+            });
+        }
+
     }
 
     clickAddLetter () {
@@ -1758,6 +1769,15 @@ class ncDispositionController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            this.autoAssignSerial = false;
+                            if(self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0){
+                                this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
+                                this.moveData[0].ncLetter = "A";
+                                this.autoAssignSerial = true;
+                                this.insertNcSerialDisp( this.moveData );
+                                self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
+                                self.ncSerialMasterListBasedOnLetterForTrace = [];
+                            }
                             self.loadAllocateDeallocateAssign( self.ncSerialMasterListBasedOnLetterForAssign );
                             self.loadAllocateDeallocateTrace( self.ncSerialMasterListBasedOnLetterForTrace );
                         }
@@ -1798,6 +1818,9 @@ class ncDispositionController extends NonconformanceController {
                 } else {
                     self.getAllocatedBasedOnLetter( true );
                     self.moveData = [];
+                    if(this.autoAssignSerial){
+                        this.closeAllocateDeallocate ();
+                    }
                 }
             } );
     }
