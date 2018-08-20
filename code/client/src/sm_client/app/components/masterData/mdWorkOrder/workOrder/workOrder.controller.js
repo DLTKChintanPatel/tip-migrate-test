@@ -57,6 +57,13 @@ class WorkOrderController extends MasterDataController {
             self.activate();
         });
 
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+            if(self.domain.recordEdited){
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessWorkOrder').modal('show');   
+            }
+         })
         this.activate();
     }
 
