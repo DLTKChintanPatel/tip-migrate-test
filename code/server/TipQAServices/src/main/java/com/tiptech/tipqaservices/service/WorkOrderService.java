@@ -343,13 +343,15 @@ public class WorkOrderService {
         if ( request.isSpecificRoutingInit() ) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
             //check Part number's Route code and  Routing Template Used or Work Order Template
-            if (!isNull(gItemMaster.getRouteCodeSn())) {
+            if (!isNull(gItemMaster) && !isNull(gItemMaster.getRouteCodeSn())) {
                 if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
                     saveUpdateData(workOrderNew, response, request , businessUnits);
                 }
+            }else{
+                saveUpdateData(workOrderNew, response, request , businessUnits);
             }
         } else {
             saveUpdateData(workOrderNew, response, request , businessUnits);
@@ -390,7 +392,7 @@ public class WorkOrderService {
                 workOrderNew.setRStatus("A");
                 workOrderNew.setRouteType("S");
                 workOrderNew.setRouteRev(Long.valueOf(1));
-                if( request.isSkipSpecificRouting() == false && !isNull(gItemMaster.getRouteCodeSn())) {
+                if( request.isSkipSpecificRouting() == false && (!isNull(gItemMaster) && !isNull(gItemMaster.getRouteCodeSn())) ) {
                     RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
                     routeListDTO.setRouteCode(gItemMaster.getRouteCodeSn());
                     routeListDTO.setRoutingNumber(gItemMaster.getRouteNumber());
