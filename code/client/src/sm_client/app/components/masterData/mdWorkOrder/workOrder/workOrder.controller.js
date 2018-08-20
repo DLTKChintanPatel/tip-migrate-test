@@ -261,29 +261,29 @@ class WorkOrderController extends MasterDataController {
             partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
             workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
         }
-        this.dataService.validatePartNumAndPopulateData(params)
-            .then(data => {
-                $log.info('partValidateAndData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMessWorkOrder').modal('show');
+        this.dataService.validatePartNumAndPopulateData(params).then(data => {
+            $log.info('partValidateAndData: ', data);
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMessWorkOrder').modal('show');
+            } else {
+                if (data.data.isValid == false) {
+                    this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
+                    this.skipPartValidation = false;
+                    angular.element('#partNumYesNoModel').modal('show');
                 } else {
-                    if (data.data.isValid == false) {
-                        this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
-                        this.skipPartValidation = false;
-                        angular.element('#partNumYesNoModel').modal('show');
-                    } else {
-                        this.workOrderData.partRevision = data.data.partRevision;
-                        this.workOrderData.snPattern = data.data.snPattern;
-                        this.workOrderData.partStdCost = data.data.partStdCost;
-                        this.workOrderData.planner = data.data.partPlanner;
-                        this.workOrderData.productGroup = data.data.prodGroup;
-                        this.workOrderData.productSubgroup = data.data.productSubgroup;
-                        this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
-                        this.skipPartValidation = true;
-                    }
+                    this.workOrderData.partRevision = data.data.partRevision;
+                    this.workOrderData.snPattern = data.data.snPattern;
+                    this.workOrderData.partStdCost = data.data.partStdCost;
+                    this.workOrderData.planner = data.data.partPlanner;
+                    this.workOrderData.productGroup = data.data.prodGroup;
+                    this.workOrderData.productSubgroup = data.data.productSubgroup;
+                    this.workOrderData.routeCodeSn = data.data.routeCodeSn;
+                    this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
+                    this.skipPartValidation = true;
                 }
-            });
+            }
+        });
     }
 
     clearPartAssociatedData(){
