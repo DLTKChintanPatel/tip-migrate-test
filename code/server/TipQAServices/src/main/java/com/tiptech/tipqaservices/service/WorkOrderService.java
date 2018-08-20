@@ -418,6 +418,7 @@ public class WorkOrderService {
             workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
             response.setWorkOrder(request.getWorkOrderRecord());
             
+            //Add new Specific instructions routing
             if(request.isSkipSpecificRouting() == false){
                 AddWoOpStepRelation(workOrderNew);
             }else{
@@ -438,6 +439,10 @@ public class WorkOrderService {
     }
     
     public void AddWoOpStepRelation(GWorkOrders workOrder) throws SQLException{
+        //Remove old Records 
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrder.getBusinessUnit());
+        workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(),null, businessUnits);
+        
         Date now = dateUtils.getCurrentDBDate();
         RoutingDataRequestDTO opStepReqDTO = new RoutingDataRequestDTO();
         opStepReqDTO.setRouteCode(workOrder.getTemplateRouteCodeUsed());
@@ -495,6 +500,7 @@ public class WorkOrderService {
             response.setPartPlanner(gItemMaster.getPartPlanner());
             response.setProdGroup(gItemMaster.getProdGroup());
             response.setProductSubgroup(gItemMaster.getProductSubgroup());
+            response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
             response.setSnPattern(gItemMaster.getPatternNumber());
             if ( workOrder != null ) {
                 response.setFracasIdentifier(workOrder.getFracasIdentifier());
