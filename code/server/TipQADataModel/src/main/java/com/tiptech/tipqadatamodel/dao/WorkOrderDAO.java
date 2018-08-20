@@ -1325,4 +1325,20 @@ public class WorkOrderDAO extends BaseDAO {
         return resultList;
     }
     
+    public void deleteWoStepRelation(String workOrder, Long stepOrder, List<String> businessUnit){
+        
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" DELETE \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE WORK_ORDER = :workOrder \n ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+        
+        String sql = sb.toString();
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.executeUpdate();
+    }
+    
 }
