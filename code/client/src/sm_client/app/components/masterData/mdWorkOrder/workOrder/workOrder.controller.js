@@ -1,4 +1,4 @@
-// LINT_TAG 75DE4BF6FB8E5A7135B24425C15BD049FAD887CC33C816B6A3434683B91DAC3F
+// LINT_TAG 37FD87EB3B6CD84A7EE6C1497C3E0564E7BE1D29A35DF91D4F4870500D8CC8EF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -62,6 +62,13 @@ class WorkOrderController extends MasterDataController {
             self.dataChanged();
         }
 
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+            if(self.domain.recordEdited){
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessWorkOrder').modal('show');   
+            }
+         })
         this.activate();
     }
 
@@ -176,8 +183,8 @@ class WorkOrderController extends MasterDataController {
                         self.warningMessage = self.vari[0].WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE;
                         self.warningMessage = self.warningMessage.replace("%1%", routeCode);
                         angular.element('#createSpecificRoutingYesNo').modal('show');
-                        self.skipSpecificRouting = false;
                         self.specificRoutingInit = false;
+                        self.skipSpecificRouting = true;
                     } else {
                         self.warningMessage = self.getVariMessage(data.data.message);
                         angular.element('#warningMessWorkOrder').modal('show');
@@ -195,6 +202,7 @@ class WorkOrderController extends MasterDataController {
                     this.opStepListGridData = data.data.woOperationStepsList
                     self.domain.newRecord = false;
                     self.domain.recordEdited = false;
+                    self.skipSpecificRouting = true;
                 }
             });
         }
@@ -392,7 +400,7 @@ class WorkOrderController extends MasterDataController {
 
     productSubGroupFindFormGridClickOK(data) {
         angular.element('#productSubGroupQuery').modal('hide');
-        this.workOrderData.productSubGroup = data[0].productSubGroup;
+        this.workOrderData.productSubgroup = data[0].productSubgroup;
     }
     
     openCustomerFindForm() {
@@ -418,9 +426,12 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
         this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
         this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
+        this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
         this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
         this.workOrderData.woRoutingTemplate = "";
         this.workOrderData.woRoutingTemplateRev = "";
+        this.skipSpecificRouting = false;
+        this.domain.recordEdited = true;
     }
 
     // End Find Form
