@@ -353,9 +353,6 @@ public class WorkOrderService {
             }else{
                 saveUpdateData(workOrderNew, response, request , businessUnits);
             }
-            else{
-                saveUpdateData(workOrderNew, response, request , businessUnits);
-            }
         } else {
             saveUpdateData(workOrderNew, response, request , businessUnits);
         }
@@ -426,11 +423,13 @@ public class WorkOrderService {
             }else{
                 //Update Work Order Operation Steps
                 List<WoOpStepResultDTO> opSteps = request.getWoOperationStepsList();
-                for(WoOpStepResultDTO op : opSteps){
-                    op.setRouteRev(workOrderNew.getRouteRev());
-                    GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-                    BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
-                    workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+                if(opSteps != null && !opSteps.isEmpty()){
+                    for(WoOpStepResultDTO op : opSteps){
+                        op.setRouteRev(workOrderNew.getRouteRev());
+                        GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+                        BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
+                        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+                    }
                 }
             }
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
