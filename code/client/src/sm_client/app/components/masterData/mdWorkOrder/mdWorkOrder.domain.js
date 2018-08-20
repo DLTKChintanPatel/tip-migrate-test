@@ -1,3 +1,4 @@
+// LINT_TAG 41479C090BA21ED37F037C25E116600AD13EF970457DD5ADBED9A0B9C8A4A9BA
 'use strict';
 import $log from 'hlog';
 
@@ -7,11 +8,13 @@ class MdWorkOrderDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.woData = {};
+        this.currentWorkOrderData = {};
         this.currentGridResults = [];
         this.selectedListRow = null;
         this.workOrderNotesData = null;
         this.currentWoRecordIndex = 0;
         this.active = true;
+        this.alreadyCreated = false;
         this.memoMap = new Map();
        
     }

@@ -1,4 +1,4 @@
-// LINT_TAG C22FE9BA4FB2A81989E0DC12B3B516B67F3B0CC4E55BEB8A9CCAD994950DFE4B
+// LINT_TAG DC77EFA7FCB1A9134C6E186B586D15CE257CF05F3BE499D82047EC60F99628E1
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -242,6 +242,7 @@ class WOOpStepRelController extends MasterDataController {
                 isNew: false,
                 workOrderRecord: this.domain.selectedListRow,
                 woOperationStepsList: this.opStepListGridData,
+                skipSpecificRouting: true,
             }
             this.dataService.saveOrUpdateWorkOrderData(params)
                 .then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 37FD87EB3B6CD84A7EE6C1497C3E0564E7BE1D29A35DF91D4F4870500D8CC8EF
+// LINT_TAG AF63524A30E85373F3F8DF7C3E249C2F9F85CF8E039893B85E1FAE7411C7FAF7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -23,7 +23,9 @@ class WorkOrderController extends MasterDataController {
         this.domain = mdworkorderdomain;
         this.workOrderService = workOrderService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.workOrderData = {};
+        if (this.domain.currentWorkOrderData === undefined || this.domain.currentWorkOrderData === null) {
+            this.domain.currentWorkOrderData = {};
+        }
         let self = this;
         $scope.$on('tip:logout', () => {
             $log.info("workOrder tip:logout");
@@ -50,6 +52,7 @@ class WorkOrderController extends MasterDataController {
 
         $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
             self.domain.newRecord = false
+            self.domain.alreadyCreated = true;
             self.activate();
         });
 
@@ -59,15 +62,16 @@ class WorkOrderController extends MasterDataController {
 
         this.checkBoxValueChanged = () =>{
             self.dataChanged();
-        }
+        };
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
-            if(self.domain.recordEdited){
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessWorkOrder').modal('show');   
-            }
-         })
+            //if(self.domain.recordEdited){
+            //    event.preventDefault();
+            //    self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+            //    angular.element('#warningMessWorkOrder').modal('show');   
+            //}
+        });
+
 
 
         this.activate();
@@ -82,10 +86,18 @@ class WorkOrderController extends MasterDataController {
     }
 
     activate() {
+        console.log(`ACTIVATING!`);
         let self = this;
         this.isDataLoading = true
-        if(this.domain.selectedListRow) {
-            this.workOrderData = angular.copy(this.domain.selectedListRow);        
+        if(this.domain.selectedListRow && !this.domain.newRecord) {
+            console.log(`COPYING WORK ORDER DATA`);
+            this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);
+        } else if(this.domain.newRecord && !this.domain.alreadyCreated) {
+            console.log(`CREATING NEW WORK ORDER DATA`);
+            this.domain.currentWorkOrderData = {};
+            this.domain.alreadyCreated = true;
+        } else {
+            console.log(`REUSING WORK ORDER DATA`);
         }
         this.getWoStepRelationData();
         this.loadDefaultData();
@@ -93,11 +105,10 @@ class WorkOrderController extends MasterDataController {
         this.checkViewOnlyState();
         this.duplicateWO = false;
         this.isOrderQtyBlank = false;
-        this.specificRoutingInit = true;
+        this.skipSpecificRouting = true;
         this.isPnMessageFromSave = false;
         this.pnChanged = false
-        if(this.domain.newRecord) {
-            this.workOrderData = {};
+        if(this.domain.newRecord && !this.domain.alreadyCreated) {
             this.populateFields();
         }
         setTimeout(function(){
@@ -156,16 +167,16 @@ class WorkOrderController extends MasterDataController {
     }
 
     populateFields () {
-        if(!this.workOrderData.workOrderStatus) {
-            this.workOrderData.workOrderStatus = 'REL';
+        if(!this.domain.currentWorkOrderData.workOrderStatus) {
+            this.domain.currentWorkOrderData.workOrderStatus = 'REL';
         }
-        if(!this.workOrderData.workOrderType) {
-            this.workOrderData.workOrderType = 'P';
+        if(!this.domain.currentWorkOrderData.workOrderType) {
+            this.domain.currentWorkOrderData.workOrderType = 'P';
         }
     }
 
     saveRecord() {
-        if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
+        if ((!this.domain.currentWorkOrderData.orderQty && this.domain.currentWorkOrderData.orderQty !== 0) || this.domain.currentWorkOrderData.orderQty == 0) {
             this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
@@ -179,8 +190,8 @@ class WorkOrderController extends MasterDataController {
                 isNew: this.domain.newRecord,
                 specificRoutingInit : this.specificRoutingInit,
                 skipSpecificRouting: this.skipSpecificRouting,
-                workOrderRecord: this.workOrderData,
-                woOperationStepsList : this.opStepListGridData
+                workOrderRecord: this.domain.currentWorkOrderData,
+                woOperationStepsList : this.opStepListGridDataS
             }
             var self = this;
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
@@ -210,9 +221,10 @@ class WorkOrderController extends MasterDataController {
                         self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data.data.workOrder;
                         self.domain.selectedListRow = data.data.workOrder;
                     }
-                    this.workOrderData = angular.copy(this.domain.selectedListRow);   
+                    this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);   
                     this.opStepListGridData = data.data.woOperationStepsList
                     self.domain.newRecord = false;
+                    self.domain.alreadyCreated = true;
                     self.domain.recordEdited = false;
                     self.skipSpecificRouting = true;
                 }
@@ -256,8 +268,8 @@ class WorkOrderController extends MasterDataController {
     }
 
     validateAndPopulatePartNumData(){
-        if(this.workOrderData.partNumber){
-            this.workOrderData.partNumber = this.workOrderData.partNumber.toUpperCase();
+        if(this.domain.currentWorkOrderData.partNumber){
+            this.domain.currentWorkOrderData.partNumber = this.domain.currentWorkOrderData.partNumber.toUpperCase();
             if(!this.skipPartValidation && this.pnChanged){
                 this.validatePartNumAndPopulateData();
             }
@@ -298,11 +310,10 @@ class WorkOrderController extends MasterDataController {
     validatePartNumAndPopulateData() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
-            workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
+            partNumber: this.domain.currentWorkOrderData.partNumber? this.domain.currentWorkOrderData.partNumber.toUpperCase(): "",
+            workOrder: this.domain.currentWorkOrderData.workOrder? this.domain.currentWorkOrderData.workOrder.toUpperCase():""
         }
-        this.dataService.validatePartNumAndPopulateData(params)
-            .then(data => {
+        this.dataService.validatePartNumAndPopulateData(params).then(data => {
                 $log.info('partValidateAndData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
@@ -314,13 +325,14 @@ class WorkOrderController extends MasterDataController {
                         // this. validPnQuestionAsked = true;
                         angular.element('#partNumYesNoModel').modal('show');
                     } else {
-                        this.workOrderData.partRevision = data.data.partRevision;
-                        this.workOrderData.snPattern = data.data.snPattern;
-                        this.workOrderData.partStdCost = data.data.partStdCost;
-                        this.workOrderData.planner = data.data.partPlanner;
-                        this.workOrderData.productGroup = data.data.prodGroup;
-                        this.workOrderData.productSubgroup = data.data.productSubgroup;
-                        this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
+                        this.domain.currentWorkOrderData.partRevision = data.data.partRevision;
+                        this.domain.currentWorkOrderData.snPattern = data.data.snPattern;
+                        this.domain.currentWorkOrderData.partStdCost = data.data.partStdCost;
+                        this.domain.currentWorkOrderData.planner = data.data.partPlanner;
+                        this.domain.currentWorkOrderData.productGroup = data.data.prodGroup;
+                        this.domain.currentWorkOrderData.productSubgroup = data.data.productSubgroup;
+                    this.domain.currentWorkOrderData.routeCodeSn = data.data.routeCodeSn;
+                        this.domain.currentWorkOrderData.fracasIdentifier = data.data.fracasIdentifier;
                         this.skipPartValidation = true;
                     }
                 }
@@ -328,13 +340,13 @@ class WorkOrderController extends MasterDataController {
     }
 
     clearPartAssociatedData(){
-        this.workOrderData.partRevision = "";
-        this.workOrderData.snPattern = "";
-        this.workOrderData.partStdCost = "";
-        this.workOrderData.planner = "";
-        this.workOrderData.productGroup = "";
-        this.workOrderData.productSubgroup = "";
-        this.workOrderData.fracasIdentifier = "";
+        this.domain.currentWorkOrderData.partRevision = "";
+        this.domain.currentWorkOrderData.snPattern = "";
+        this.domain.currentWorkOrderData.partStdCost = "";
+        this.domain.currentWorkOrderData.planner = "";
+        this.domain.currentWorkOrderData.productGroup = "";
+        this.domain.currentWorkOrderData.productSubgroup = "";
+        this.domain.currentWorkOrderData.fracasIdentifier = "";
     }
 
     partNumValidateYes(){
@@ -362,12 +374,15 @@ class WorkOrderController extends MasterDataController {
         this.warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
         this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
         angular.element('#warningMessWorkOrder').modal('show');
-        this.workOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
-        this.workOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
-        this.workOrderData.templateRouteCodeUsed = "";
-        this.workOrderData.templateRouteRevUsed = "";
-        this.workOrderData.templateRouteNumberUsed = "";
-        this.workOrderData.mrpRouteRev = "";
+        this.domain.currentWorkOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
+        this.domain.currentWorkOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
+        this.domain.currentWorkOrderData.templateRoutingSeqIdUsed = data.routingSequenceId;
+        this.domain.currentWorkOrderData.currentWorkOrderData.templateRouteCodeUsed = "";
+        this.domain.currentWorkOrderData.templateRouteRevUsed = "";
+        this.domain.currentWorkOrderData.templateRouteNumberUsed = "";
+        this.domain.currentWorkOrderData.mrpRouteRev = "";
+        this.skipSpecificRouting = false;
+        this.domain.recordEdited = true;
     }
 
     insertPartNumber() {
@@ -377,7 +392,7 @@ class WorkOrderController extends MasterDataController {
 
     partNumberFindFormGridClickOK(data) {
         angular.element('#partNumberQuery').modal('hide');
-        this.workOrderData.partNumber = data[0].partNumber;
+        this.domain.currentWorkOrderData.partNumber = data[0].partNumber;
         this.validateAndPopulatePartNumData();
     }
 
@@ -388,7 +403,7 @@ class WorkOrderController extends MasterDataController {
 
     projectFindFormGridClickOK(data){
         angular.element('#projectQuery').modal('hide');
-        this.workOrderData.project = data[0].project;
+        this.domain.currentWorkOrderData.project = data[0].project;
     }
 
     openContractFindForm() {
@@ -398,7 +413,7 @@ class WorkOrderController extends MasterDataController {
 
     contractFindFormGridClickOK (data) {
         angular.element('#contractQuery').modal('hide');
-        this.workOrderData.contract = data[0].contract;
+        this.domain.currentWorkOrderData.contract = data[0].contract;
     }
     
     queryProductGroup() {
@@ -408,7 +423,7 @@ class WorkOrderController extends MasterDataController {
 
     productGroupFindFormGridClickOK(data) {
         angular.element('#productGroupQuery').modal('hide');
-        this.workOrderData.productGroup = data[0].productGroup;
+        this.domain.currentWorkOrderData.productGroup = data[0].productGroup;
     }
 
     openProductSubGroupFindForm() {
@@ -418,7 +433,7 @@ class WorkOrderController extends MasterDataController {
 
     productSubGroupFindFormGridClickOK(data) {
         angular.element('#productSubGroupQuery').modal('hide');
-        this.workOrderData.productSubgroup = data[0].productSubgroup;
+        this.domain.currentWorkOrderData.productSubgroup = data[0].productSubgroup;
     }
     
     openCustomerFindForm() {
@@ -428,7 +443,7 @@ class WorkOrderController extends MasterDataController {
 
     customerFindFormGridClickOK(data) {
         angular.element('#customerQuery').modal('hide');
-        this.workOrderData.customerId = data[0].customer;
+        this.domain.currentWorkOrderData.customerId = data[0].customer;
     }
 
     openRouteCode() {
@@ -441,13 +456,13 @@ class WorkOrderController extends MasterDataController {
         this.warningMessage = this.vari[0].ROUTING_TEMPLATE_APPLIED_WO;
         this.warningMessage = this.warningMessage.replace("%1%", routeCodeRowData.routeCode);
         angular.element('#warningMessWorkOrder').modal('show');
-        this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
-        this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
-        this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
-        this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-        this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
-        this.workOrderData.woRoutingTemplate = "";
-        this.workOrderData.woRoutingTemplateRev = "";
+        this.domain.currentWorkOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
+        this.domain.currentWorkOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
+        this.domain.currentWorkOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
+        this.domain.currentWorkOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
+        this.domain.currentWorkOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+        this.domain.currentWorkOrderData.woRoutingTemplate = "";
+        this.domain.currentWorkOrderData.woRoutingTemplateRev = "";
         this.skipSpecificRouting = false;
         this.domain.recordEdited = true;
     }
@@ -455,8 +470,8 @@ class WorkOrderController extends MasterDataController {
     // End Find Form
 
     convertDate(){
-        this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);
-    }
+        this.dateModifiedRouting = this.dateToFrmtDate(this.domain.currentWorkOrderData.dateModifiedRouting);
+}
 
     getWoStepRelationData() {
         this.opStepListGridData = []

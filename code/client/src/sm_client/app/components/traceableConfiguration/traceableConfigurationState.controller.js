@@ -1,3 +1,4 @@
+// LINT_TAG C21268CAF099B46D9C7F170FE2FB48B388B20B11F00DD2CEB388F4EB91DBE07
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from './TraceableConfiguration.controller';

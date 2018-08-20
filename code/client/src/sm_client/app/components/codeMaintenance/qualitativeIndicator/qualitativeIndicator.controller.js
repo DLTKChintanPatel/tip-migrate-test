@@ -1,3 +1,4 @@
+// LINT_TAG F801E8C2EBDB9EF048BCAE8F1469C1D29A0F75567C5DDC33C4615DC0133A7112
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -14,7 +15,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.qualitativeIndicatorService = qualitativeIndicatorService;
         this.gridInstance = null;
-        this.gridConfig = this.getGridConfig();      //Load default config from Grid Component
+        this.gridConfig = this.getGridConfig(); //Load default config from Grid Component
 
         this.insertRowData = null; //saves row for reactivate
         //Todo: Add menu item access in AC
@@ -40,23 +41,23 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
 
     getGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig['columns'] = this.qualitativeIndicatorService.getQualitativeIndicatorGridColumns(this.vari[0], this.$scope, this.$compile);
-        gridConfig['editing'] =  {
+        gridConfig.columns = this.qualitativeIndicatorService.getQualitativeIndicatorGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig.editing = {
             mode: 'row'
         }
-        gridConfig['bindingOptions'] =  {
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',  
             'editing.allowDeleting': 'vm.gridcanedit', 
             'editing.allowAdding': 'vm.gridcanedit', 
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig.onSelectionChanged = (e) => {    
             $log.info('onSelectionChanged', e);
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         }
-        gridConfig['onEditorPreparing'] = (e) => {
+        gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing',e);
             if (e.parentType == 'dataRow' && e.dataField == 'qicDesc') {
                 e.editorOptions.maxLength = 50;
@@ -66,7 +67,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 e.editorElement.addClass("uppercase"); 
             }
         }
-        gridConfig['onEditingStart'] = (e) => {
+        gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart',e);
             e.component.columnOption("qicCode", "allowEditing", false);
             if(e.data.businessUnit != this.userData.businessUnit){
@@ -75,11 +76,11 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 e.cancel = true; 
             }
         }
-        gridConfig['onRowUpdated'] = (e) => {
+        gridConfig.onRowUpdated = (e) => {
             this.saveRow(e.key);
             $log.info('onRowUpdated', e);
         }
-        gridConfig['onRowRemoving'] = (e) => {
+        gridConfig.onRowRemoving = (e) => {
             $log.info('onRowUpdated', e);
             if(e.data.businessUnit != this.userData.businessUnit){
                 e.cancel = true; 
@@ -91,16 +92,16 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 e.cancel = defer.promise();
             }
         }
-        gridConfig['onRowPrepared'] = (e) => {
+        gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
         }  
-        gridConfig['onInitNewRow'] = (e) => {
+        gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.component.columnOption("qicCode", "allowEditing", true);
             e.component.columnOption("qicDesc", "allowEditing", true);
         }
-        gridConfig['onRowUpdating'] = (e) => {
+        gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
             if(e.newData.qicDesc == ""){
                 this.warningMessage = 'Description cannot be left blank.';
@@ -108,7 +109,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 e.cancel = true;    
             }   
         }
-        gridConfig['onRowInserting'] = (e) => {
+        gridConfig.onRowInserting = (e) => {
             $log.info('onRowInserting', e);
             if (e.data.qicCode || e.data.qicCode === "" && e.data.qicCode !== ""){
                 e.data.qicCode = angular.uppercase(e.data.qicCode);
@@ -131,14 +132,14 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 e.cancel = true;
             }
         }
-        gridConfig['onRowInserted'] = (e) => {
+        gridConfig.onRowInserted = (e) => {
             $log.info('onRowInserted', e);
             var dataGrid = getGridInstance(this.gridContainer);
             var selectedRows = dataGrid.getSelectedRowsData();
             let selectedRow = selectedRows[0];
             let selectedRowIndex = this.qICCodesListGridData.indexOf(selectedRow);
             if(selectedRowIndex != -1){
-                this.qICCodesListGridData.splice(selectedRowIndex + 1, 0, e.data);    //Insert row into the grid after the selected row.  
+                this.qICCodesListGridData.splice(selectedRowIndex + 1, 0, e.data); //Insert row into the grid after the selected row.  
                 this.qICCodesListGridData.splice(this.qICCodesListGridData.length-1, 1) //Delete the last inserted row which is inserted by grid by default.
             }
         }
@@ -200,7 +201,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 }else{
                     defer.resolve();
                 }
-        });;
+        });
     }
    
     insertRow(row, defer, e){
@@ -227,7 +228,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                     defer.resolve();
                     this.loadQICCodeList();
                 }
-        });;
+        });
     }
 
     reactivate(){

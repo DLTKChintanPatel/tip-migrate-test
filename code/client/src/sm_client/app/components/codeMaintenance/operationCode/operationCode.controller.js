@@ -1,3 +1,4 @@
+// LINT_TAG 9BC2C8A5308A95F941D40BEFE8BFFF23E53472133AF381FBDE10D14D0625F2A8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,7 +53,7 @@ class OperationCodeController extends ComponentController{
         pad = "0000";
         str = "" + date.getFullYear();
         var year = pad.substring(0, pad.length - str.length) + str;
-        let frmtDate = (month + '/' + day + '/' +  year);
+        let frmtDate = (month + '/' + day + '/' + year);
         return frmtDate;
     }
 
@@ -90,7 +91,7 @@ class OperationCodeController extends ComponentController{
         if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.length - 1;
             this.setRecord(this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex], this.Scope);
-        };
+        }
     }
 
     // save data
@@ -157,11 +158,11 @@ class OperationCodeController extends ComponentController{
     }
 
     copyOperation(){
-        if((this.domain.currentSelectedOperationRecord.operationCode != this.newOperationCode) &&  (this.newOperationCode != "")){
+        if((this.domain.currentSelectedOperationRecord.operationCode != this.newOperationCode) && (this.newOperationCode != "")){
             let params = {
                 businessUnit: this.domain.currentSelectedOperationRecord.businessUnit,
                 oldOperationCode: this.domain.currentSelectedOperationRecord.operationCode,
-                newOperationCode: this.newOperationCode?  this.newOperationCode.toUpperCase(): "",
+                newOperationCode: this.newOperationCode? this.newOperationCode.toUpperCase(): "",
                 newOperationCodeDesc: this.newOperationCodeDesc
             }
             this.dataService.copyOperationCode(params).then(data =>{

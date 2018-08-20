@@ -1,4 +1,4 @@
-// LINT_TAG 899B0CF6EE87CA949B28F05C11470EB4D696CB4B7F130725F05FA105B6796EFA
+// LINT_TAG 576CB7BF2AF5EAAB3E40312C4BE071DC6EE0AC8560A50C9E8FC12173754FE8C6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -230,6 +230,8 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.ncQtyInsp = this.domain.sfeWorkOrder.orderQty;
                 if ( this.ncRecord.ncLotQty == 1 ) {
                     this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                }else{
+                    this.ncRecord.ncQtyNc = null;
                 }
 
                 this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
