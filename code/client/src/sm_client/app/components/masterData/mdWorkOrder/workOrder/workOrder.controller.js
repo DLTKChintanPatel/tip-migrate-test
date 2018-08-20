@@ -71,7 +71,9 @@ class WorkOrderController extends MasterDataController {
         if(this.domain.selectedListRow) {
             this.workOrderData = angular.copy(this.domain.selectedListRow);        
         }
+        this.getWoStepRelationData();
         this.loadDefaultData();
+        this.convertDate();
         this.checkViewOnlyState();
         this.duplicateWO = false;
         this.isOrderQtyBlank = false;
@@ -84,8 +86,6 @@ class WorkOrderController extends MasterDataController {
             self.isDataLoading =  false
         },600)
     }
-
-
 
     dataChanged(){
         if(!this.isDataLoading){
@@ -161,6 +161,7 @@ class WorkOrderController extends MasterDataController {
                 specificRoutingInit : this.specificRoutingInit,
                 skipSpecificRouting: this.skipSpecificRouting,
                 workOrderRecord: this.workOrderData,
+                woOperationStepsList : this.opStepListGridData
             }
             var self = this;
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
@@ -183,13 +184,15 @@ class WorkOrderController extends MasterDataController {
                     }
                 } else {
                     if (self.domain.newRecord == true) {
-                        self.domain.currentGridResults.push(data.data.workOrderRecord);
+                        self.domain.currentGridResults.push(data.data.workOrder);
                         self.domain.currentWoRecordIndex = (self.domain.currentGridResults.length - 1);
-                        self.domain.selectedListRow = data.data.workOrderRecord;
+                        self.domain.selectedListRow = data.data.workOrder;
                     } else {
-                        self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data.data.workOrderRecord;
-                        self.domain.selectedListRow = data.data.workOrderRecord;
+                        self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data.data.workOrder;
+                        self.domain.selectedListRow = data.data.workOrder;
                     }
+                    this.workOrderData = angular.copy(this.domain.selectedListRow);   
+                    this.opStepListGridData = data.data.woOperationStepsList
                     self.domain.newRecord = false;
                     self.domain.recordEdited = false;
                 }
@@ -421,6 +424,33 @@ class WorkOrderController extends MasterDataController {
     }
 
     // End Find Form
+
+    convertDate(){
+        this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);
+    }
+
+    getWoStepRelationData() {
+        this.opStepListGridData = []
+        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrder) {
+
+            let params = {
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            }
+
+            this.dataService.getWoOpStepRel(params)
+                .then(data => {
+                    $log.info('operationList: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMessWorkOrder').modal('show');
+                    }
+                    else {
+                        this.opStepListGridData = data.data.woOpStepList;
+                    }
+                });
+        }
+    }
 
 }
 

@@ -287,11 +287,11 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_REVISED}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.dateModifiedRouting">
+                <input type="text" class="form-control  text-uppercase input-sm" ng-disabled="true" ng-model="vm.dateModifiedRouting">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].REVISED_BY}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.whoModifiedRouting">
+                <input type="text" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.whoModifiedRouting">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
             </div>
