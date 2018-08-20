@@ -1,4 +1,4 @@
-// LINT_TAG 78D02A919F68FDEFA177796C6A366A74C597BC9FC1180F0108CA8918C8605458
+// LINT_TAG AF63524A30E85373F3F8DF7C3E249C2F9F85CF8E039893B85E1FAE7411C7FAF7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -63,23 +63,32 @@ class WorkOrderController extends MasterDataController {
 
         this.checkBoxValueChanged = () =>{
             self.dataChanged();
-        }
+        };
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
-            if(self.domain.recordEdited){
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element('#warningMessWorkOrder').modal('show');   
-            }
-         })
+            //if(self.domain.recordEdited){
+            //    event.preventDefault();
+            //    self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+            //    angular.element('#warningMessWorkOrder').modal('show');   
+            //}
+        });
+
         this.activate();
     }
 
     activate() {
+        console.log(`ACTIVATING!`);
         let self = this;
         this.isDataLoading = true
-        if(this.domain.selectedListRow) {
-            this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);        
+        if(this.domain.selectedListRow && !this.domain.newRecord) {
+            console.log(`COPYING WORK ORDER DATA`);
+            this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);
+        } else if(this.domain.newRecord && !this.domain.alreadyCreated) {
+            console.log(`CREATING NEW WORK ORDER DATA`);
+            this.domain.currentWorkOrderData = {};
+            this.domain.alreadyCreated = true;
+        } else {
+            console.log(`REUSING WORK ORDER DATA`);
         }
         this.getWoStepRelationData();
         this.loadDefaultData();
@@ -89,9 +98,7 @@ class WorkOrderController extends MasterDataController {
         this.isOrderQtyBlank = false;
         this.skipSpecificRouting = true;
         if(this.domain.newRecord && !this.domain.alreadyCreated) {
-            this.domain.currentWorkOrderData = {};
             this.populateFields();
-            this.domain.alreadyCreated = true;
         }
         setTimeout(function(){
             self.isDataLoading =  false
