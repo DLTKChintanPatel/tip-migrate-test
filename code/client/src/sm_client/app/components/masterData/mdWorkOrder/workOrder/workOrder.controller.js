@@ -1,4 +1,4 @@
-// LINT_TAG 57435B226C02D9FC50B38A5F852A0D0E5C02F8B3DE0E4B678B5DE6763F24C140
+// LINT_TAG 37FD87EB3B6CD84A7EE6C1497C3E0564E7BE1D29A35DF91D4F4870500D8CC8EF
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -157,8 +157,8 @@ class WorkOrderController extends MasterDataController {
                         self.warningMessage = self.vari[0].WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE;
                         self.warningMessage = self.warningMessage.replace("%1%", routeCode);
                         angular.element('#createSpecificRoutingYesNo').modal('show');
-                        self.skipSpecificRouting = false;
                         self.specificRoutingInit = false;
+                        self.skipSpecificRouting = true;
                     } else {
                         self.warningMessage = self.getVariMessage(data.data.message);
                         angular.element('#warningMessWorkOrder').modal('show');
@@ -174,6 +174,7 @@ class WorkOrderController extends MasterDataController {
                     }
                     self.domain.newRecord = false;
                     self.domain.recordEdited = false;
+                    self.skipSpecificRouting = true;
                 }
             });
         }
@@ -367,7 +368,7 @@ class WorkOrderController extends MasterDataController {
 
     productSubGroupFindFormGridClickOK(data) {
         angular.element('#productSubGroupQuery').modal('hide');
-        this.workOrderData.productSubGroup = data[0].productSubGroup;
+        this.workOrderData.productSubgroup = data[0].productSubgroup;
     }
     
     openCustomerFindForm() {
@@ -393,9 +394,12 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
         this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
         this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
+        this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
         this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
         this.workOrderData.woRoutingTemplate = "";
         this.workOrderData.woRoutingTemplateRev = "";
+        this.skipSpecificRouting = false;
+        this.domain.recordEdited = true;
     }
 
     // End Find Form

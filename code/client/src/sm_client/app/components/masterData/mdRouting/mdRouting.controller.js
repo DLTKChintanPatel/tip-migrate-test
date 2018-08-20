@@ -258,6 +258,7 @@ class mdRoutingController extends masterDataController {
 
     cancelRouting(){
         this.domain.recordEdited = false;
+        this.domain.newRecord = false;
         this.domain.selectedRouting = this.domain.routingList[this.domain.selectedRoutingIndex];
         this.getRouteCodeData(this.domain.selectedRouting);
     }
