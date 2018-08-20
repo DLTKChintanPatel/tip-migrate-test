@@ -353,6 +353,9 @@ public class WorkOrderService {
             }else{
                 saveUpdateData(workOrderNew, response, request , businessUnits);
             }
+            else{
+                saveUpdateData(workOrderNew, response, request , businessUnits);
+            }
         } else {
             saveUpdateData(workOrderNew, response, request , businessUnits);
         }
