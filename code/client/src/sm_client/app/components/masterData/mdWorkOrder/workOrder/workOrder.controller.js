@@ -266,30 +266,32 @@ class WorkOrderController extends MasterDataController {
     }
 
     useRoutingTemplate(){
-        this.useRoutingTemplate = true;
+        this.useRoutingTemp = true;
         this.warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
         angular.element('#createRoutingYesNo').modal('show');
     }
 
     useWorkOrderRouting(){
-        this.useWorkOrderRouting = true;
+        this.useWORouting = true;
         this.warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
         angular.element('#createRoutingYesNo').modal('show');
     }
 
     createRoutingYes(){
         angular.element('#createRoutingYesNo').modal('hide');
-        if(this.useRoutingTemplate){
+        if(this.useRoutingTemp){
             this.openRouteCode();
-            this.useRoutingTemplate = false;
-        }else if(this.useWorkOrderRouting){
-            this.queryWorkOrder();
-            this.useWorkOrderRouting = false;
+            this.useRoutingTemp = false;
+        }else if(this.useWORouting){
+            this.queryWorkOrderRouting();
+            this.useWORouting = false;
         }
     }
 
     createRoutingNo(){
         angular.element('#createRoutingYesNo').modal('hide');
+        this.useRoutingTemp = false;
+        this.useWORouting = false;
     }
 
     validatePartNumAndPopulateData() {
@@ -347,24 +349,47 @@ class WorkOrderController extends MasterDataController {
 
     //Start Find Forms
     queryWorkOrder() {
+        this.queryWO = true;
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this);
+    }
+
+    queryWorkOrderTemplateUsed(){
+        this.queryWO = false;
+        this.queryWOTemplateUsed = true;
+        angular.element('#WorkOrderFind').modal('show');
+        openWorkOrderFindForm(this);
+    }
+
+    queryWorkOrderRouting(){
+        this.queryWO = false;
+        this.queryWOTemplateUsed = false;
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
     }
 
     selectWorkOrderFind(data){
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
-        this.warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
-        this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
-        angular.element('#warningMessWorkOrder').modal('show');
-        this.domain.currentWorkOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
-        this.domain.currentWorkOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
-        this.domain.currentWorkOrderData.templateRoutingSeqIdUsed = data.routingSequenceId;
-        this.domain.currentWorkOrderData.currentWorkOrderData.templateRouteCodeUsed = "";
-        this.domain.currentWorkOrderData.templateRouteRevUsed = "";
-        this.domain.currentWorkOrderData.templateRouteNumberUsed = "";
-        this.domain.currentWorkOrderData.mrpRouteRev = "";
-        this.skipSpecificRouting = false;
-        this.domain.recordEdited = true;
+        if(this.queryWO){
+            this.domain.currentWorkOrderData.workOrder = data.workOrder;
+        }else if(this.queryWOTemplateUsed){
+            this.domain.currentWorkOrderData.woRoutingTemplate = data.workOrder;
+        }else{
+            this.warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
+            this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
+            angular.element('#warningMessWorkOrder').modal('show');
+            this.domain.currentWorkOrderData.woRoutingTemplate = data.woRoutingTemplate;
+            this.domain.currentWorkOrderData.woRoutingTemplateRev = data.woRoutingTemplateRev;
+            this.domain.currentWorkOrderData.templateRoutingSeqIdUsed = data.templateRoutingSeqIdUsed;
+            this.domain.currentWorkOrderData.templateRouteCodeUsed = "";
+            this.domain.currentWorkOrderData.templateRouteRevUsed = "";
+            this.domain.currentWorkOrderData.templateRouteNumberUsed = "";
+            this.domain.currentWorkOrderData.mrpRouteRev = "";
+            this.domain.currentWorkOrderData.routingFromHost = false;
+            this.skipSpecificRouting = false;
+            this.domain.recordEdited = true;
+        }
+
     }
 
     insertPartNumber() {
