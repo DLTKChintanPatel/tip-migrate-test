@@ -27,6 +27,7 @@ public class OpenWOWaitingOperationRoutingRecordResponseDTO {
     private String reworkStep;
     private String selected;
     private String updated;
+    private long opcodeRevision;
 
     public OpenWOWaitingOperationRoutingRecordResponseDTO() {
     }
@@ -47,6 +48,7 @@ public class OpenWOWaitingOperationRoutingRecordResponseDTO {
         this.reworkStep = (String)element[12];
         this.selected = (String)element[13];
         this.updated = (String)element[14];
+        this.opcodeRevision = (element[15] != null)?((BigDecimal)element[15]).longValueExact() : 0;
     }
 
     public String getWorkOrder() {
@@ -167,6 +169,14 @@ public class OpenWOWaitingOperationRoutingRecordResponseDTO {
 
     public void setUpdated(String updated) {
         this.updated = updated;
+    }
+
+    public long getOpcodeRevision() {
+        return opcodeRevision;
+    }
+
+    public void setOpcodeRevision(long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
     }
     
     

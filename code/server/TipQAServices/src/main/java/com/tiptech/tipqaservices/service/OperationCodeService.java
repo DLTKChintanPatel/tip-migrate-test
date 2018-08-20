@@ -118,8 +118,8 @@ public class OperationCodeService {
                     GOperation fetchedOperationRecord = operationDAO.getOperationCodeQueryResult(requestForOpeartionCodeExistInDb, businessUnits).getOperationCodeList().get(0);
                     String[] excludedProperties = {"isAttachmentGrpTemplateRevised","attachmentGrpTemplate","dateModified"};
                     boolean canSave =  false; 
-                    canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties) );
-//                       || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
+                    canSave = (PropertyHelper.isModified(fetchedOperationRecord, request.getOperationRecord(), false, excludedProperties) 
+                            || ("T".equalsIgnoreCase(request.getOperationRecord().getIsAttachmentGrpTemplateRevised())));
                     if(canSave){
                         request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
                         request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
