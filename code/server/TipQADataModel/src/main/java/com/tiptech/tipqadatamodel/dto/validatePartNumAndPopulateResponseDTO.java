@@ -19,6 +19,7 @@ public class validatePartNumAndPopulateResponseDTO extends BaseDTO {
     private String partPlanner;
     private String prodGroup;
     private String productSubgroup;
+    private String routeCodeSn;
     private String fracasIdentifier;
     private boolean isValid;
 
@@ -68,6 +69,14 @@ public class validatePartNumAndPopulateResponseDTO extends BaseDTO {
 
     public void setProductSubgroup(String productSubgroup) {
         this.productSubgroup = productSubgroup;
+    }
+
+    public String getRouteCodeSn() {
+        return routeCodeSn;
+    }
+
+    public void setRouteCodeSn(String routeCodeSn) {
+        this.routeCodeSn = routeCodeSn;
     }
 
     public String getFracasIdentifier() {
