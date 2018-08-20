@@ -50,12 +50,17 @@ class WorkOrderController extends MasterDataController {
         });
 
         $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
-            self.workOrderData = self.domain.selectedListRow;
+            self.domain.newRecord = false
+            self.activate();
         });
 
         $scope.$on('WORK_ORDER_CREATE', function (event, arg) {
             self.activate();
         });
+
+        this.checkBoxValueChanged = () =>{
+            self.dataChanged();
+        }
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
             if(self.domain.recordEdited){
@@ -68,10 +73,14 @@ class WorkOrderController extends MasterDataController {
     }
 
     activate() {
+        let self = this;
+        this.isDataLoading = true
         if(this.domain.selectedListRow) {
-            this.workOrderData = this.domain.selectedListRow        
+            this.workOrderData = angular.copy(this.domain.selectedListRow);        
         }
+        this.getWoStepRelationData();
         this.loadDefaultData();
+        this.convertDate();
         this.checkViewOnlyState();
         this.duplicateWO = false;
         this.isOrderQtyBlank = false;
@@ -79,6 +88,15 @@ class WorkOrderController extends MasterDataController {
         if(this.domain.newRecord) {
             this.workOrderData = {};
             this.populateFields();
+        }
+        setTimeout(function(){
+            self.isDataLoading =  false
+        },600)
+    }
+
+    dataChanged(){
+        if(!this.isDataLoading){
+            this.domain.recordEdited = true
         }
     }
 
@@ -136,7 +154,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     saveRecord() {
-        if (!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0 ) {
+        if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
             this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
@@ -150,6 +168,7 @@ class WorkOrderController extends MasterDataController {
                 specificRoutingInit : this.specificRoutingInit,
                 skipSpecificRouting: this.skipSpecificRouting,
                 workOrderRecord: this.workOrderData,
+                woOperationStepsList : this.opStepListGridData
             }
             var self = this;
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
@@ -172,13 +191,15 @@ class WorkOrderController extends MasterDataController {
                     }
                 } else {
                     if (self.domain.newRecord == true) {
-                        self.domain.currentGridResults.push(data.data.workOrderRecord);
+                        self.domain.currentGridResults.push(data.data.workOrder);
                         self.domain.currentWoRecordIndex = (self.domain.currentGridResults.length - 1);
-                        self.domain.selectedListRow = data.data.workOrderRecord;
+                        self.domain.selectedListRow = data.data.workOrder;
                     } else {
-                        self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data.data.workOrderRecord;
-                        self.domain.selectedListRow = data.data.workOrderRecord;
+                        self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data.data.workOrder;
+                        self.domain.selectedListRow = data.data.workOrder;
                     }
+                    this.workOrderData = angular.copy(this.domain.selectedListRow);   
+                    this.opStepListGridData = data.data.woOperationStepsList
                     self.domain.newRecord = false;
                     self.domain.recordEdited = false;
                     self.skipSpecificRouting = true;
@@ -190,21 +211,24 @@ class WorkOrderController extends MasterDataController {
 
     checkViewOnlyState() {
         this.viewOnlyState = false;
-        if (!this.domain.active || this.domain.screenIsViewOnly == true) {
+        if (!this.domain.active) {
             this.viewOnlyState = true;
         }
     }
 
     okClick() {
+        let self = this
         if (this.duplicateWO) {
-            angular.element('#warningMessWorkOrder').on('hidden.bs.modal', (e) => {
-                $('#workOrder').focus();
-            });
+            self.setFieldFocus("workOrder");
         } else if (this.isOrderQtyBlank) {
-            angular.element('#warningMessWorkOrder').on('hidden.bs.modal', (e) => {
-                $('#orderQty').focus();
-            });
+            self.setFieldFocus("orderQty");
         }
+    }
+
+    setFieldFocus(fieldId){
+        setTimeout(function(){
+            $('#'+fieldId).focus();
+        },200)
     }
 
     createSpecificRoutingYes(){
@@ -262,8 +286,7 @@ class WorkOrderController extends MasterDataController {
             partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
             workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
         }
-        this.dataService.validatePartNumAndPopulateData(params)
-            .then(data => {
+        this.dataService.validatePartNumAndPopulateData(params).then(data => {
                 $log.info('partValidateAndData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
@@ -280,6 +303,7 @@ class WorkOrderController extends MasterDataController {
                         this.workOrderData.planner = data.data.partPlanner;
                         this.workOrderData.productGroup = data.data.prodGroup;
                         this.workOrderData.productSubgroup = data.data.productSubgroup;
+                    this.workOrderData.routeCodeSn = data.data.routeCodeSn;
                         this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
                         this.skipPartValidation = true;
                     }
@@ -414,6 +438,33 @@ class WorkOrderController extends MasterDataController {
     }
 
     // End Find Form
+
+    convertDate(){
+        this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);
+}
+
+    getWoStepRelationData() {
+        this.opStepListGridData = []
+        if (this.domain.selectedListRow && this.domain.selectedListRow.workOrder) {
+
+            let params = {
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            }
+
+            this.dataService.getWoOpStepRel(params)
+                .then(data => {
+                    $log.info('operationList: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#warningMessWorkOrder').modal('show');
+                    }
+                    else {
+                        this.opStepListGridData = data.data.woOpStepList;
+                    }
+                });
+        }
+    }
 
 }
 

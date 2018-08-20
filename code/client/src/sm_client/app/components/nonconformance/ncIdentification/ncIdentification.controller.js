@@ -230,6 +230,8 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.ncQtyInsp = this.domain.sfeWorkOrder.orderQty;
                 if ( this.ncRecord.ncLotQty == 1 ) {
                     this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
+                }else{
+                    this.ncRecord.ncQtyNc = null;
                 }
 
                 this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;

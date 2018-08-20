@@ -35,7 +35,7 @@
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.selectedListRow.workOrder">
+            <input class="form-control  text-uppercase input-sm" ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="true">
         </div>
     </div>
 </div>
@@ -54,7 +54,7 @@
                 {{vm.vari[0].LIST}}
             </a>
         </li>
-        <li id="workOrder" role="presentation" ui-sref-active="active" style="max-width:10em">
+        <li id="workOrderTab" role="presentation" ui-sref-active="active" style="max-width:10em">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdworkorder.workorder"
                 aria-controls="tab_disposition" role="tab">
                 {{vm.vari[0].WORK_ORDER}}
