@@ -1,3 +1,4 @@
+// LINT_TAG C48834A2F3EAC7AD11E470B7FCD05CFBEBD34CBB598F02B0354A0B9414F586A
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -138,6 +139,7 @@ class MDWorkOrderController extends MasterDataController {
         this.domain.selectedListRow = {};
         //this.domain.currentGridResults = [];
         this.domain.newRecord = true;
+        this.domain.alreadyCreated = false;
         this.domain.recordEdited = true;
         this.scope.$broadcast('WORK_ORDER_CREATE');
         this.navigateToWorkOrderTab();
