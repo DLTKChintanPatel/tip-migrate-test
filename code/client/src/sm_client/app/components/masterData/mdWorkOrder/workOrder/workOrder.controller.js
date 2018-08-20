@@ -1,4 +1,4 @@
-// LINT_TAG E5E11BBBA7994C85AF712559268F2056DD32D2124EAD8D046CB54D517E57A523
+// LINT_TAG F832E606F8ABF99867A13CD9DBAFAA4C1FEA725B84355430501C2ACFE2A29FA0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -372,7 +372,7 @@ class WorkOrderController extends MasterDataController {
         this.domain.currentWorkOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
         this.domain.currentWorkOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
         this.domain.currentWorkOrderData.templateRoutingSeqIdUsed = data.routingSequenceId;
-        this.domain.currentWorkOrderData.currentWorkOrderData.templateRouteCodeUsed = "";
+        this.domain.currentWorkOrderData.templateRouteCodeUsed = "";
         this.domain.currentWorkOrderData.templateRouteRevUsed = "";
         this.domain.currentWorkOrderData.templateRouteNumberUsed = "";
         this.domain.currentWorkOrderData.mrpRouteRev = "";
