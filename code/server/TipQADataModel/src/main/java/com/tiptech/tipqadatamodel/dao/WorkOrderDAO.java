@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkListResults;
@@ -181,6 +182,16 @@ public class WorkOrderDAO extends BaseDAO {
 
     public void saveGWorkOrderOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps) {
         Transaction tx = null;
+        ZNextId zNextIdStepSn = null;
+        if(gWorkOrderOperationSteps.getStepSn() == 0){
+            zNextIdStepSn = getNext("G_WORK_ORDER_OPERATION_STEPS", gWorkOrderOperationSteps.getBusinessUnit(), "STEP_SN");
+            gWorkOrderOperationSteps.setStepSn(zNextIdStepSn.getNextId());
+        }
+        ZNextId zNextIdGroupId = null;
+        if(gWorkOrderOperationSteps.getGroupId()== 0){
+            zNextIdGroupId = getNext("G_WORK_ORDER_OPERATION_STEPS", gWorkOrderOperationSteps.getBusinessUnit(), "GROUP_ID");
+            gWorkOrderOperationSteps.setGroupId(zNextIdGroupId.getNextId());
+        }
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
