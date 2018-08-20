@@ -26,7 +26,7 @@ class SerialAssignController extends ComponentController {
         this.choice = "B";
         this.reassignCount = 0;
         if(!this.userData.menuAccessMap.SFEfrmGSerialAssignments822){
-            this.warningMessage = "You are not authorized to access operation Codes";
+            this.warningMessage = "You are not authorized to access serial assignment";
             this.$state.go('error', {data: this.warningMessage });
         } else if(this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E"){
             this.viewOnly = false;
@@ -799,6 +799,9 @@ class SerialAssignController extends ComponentController {
             this.reassignRevDiffFlag = false;
             this.proceedRevDiff = true;
             this.reassignApplyClick();
+        } else if ( this.assignCancelFlag ) {
+            this.assignCancelFlag = false;
+            angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
         }
     }
 
@@ -817,6 +820,7 @@ class SerialAssignController extends ComponentController {
         this.autoAssignRevDiffFlag = false;
         this.assignRevDiffFlag = false;
         this.reassignRevDiffFlag = false;
+        this.assignCancelFlag = false;
         this.doFocus();
     }
 
@@ -1059,11 +1063,12 @@ class SerialAssignController extends ComponentController {
                 "ulPartNumber": this.origWoPartNumber
             };
             this.serialAssignService.getTraceableBOMLower( params ).then ( ( data ) => {
+                $log.info("getTraceableBOMLower: ", data);
                 if ( data.message ) {
-                    self.warningMessage = data.message;
+                    self.warningMessage = self.getVariMessage(data.message);
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
-                    if ( data.snBOMLowerList != null && data.snBOMLowerList.length == 1 ) {
+                    if ( data.snBOMLowerList && data.snBOMLowerList.length > 0 ) {
                         self.headerData.phantomQty = data.snBOMLowerList[0].llQuantity;
                     }
                 }
@@ -1277,6 +1282,18 @@ class SerialAssignController extends ComponentController {
         }
     }
 
+    manualAssignCancelClick() {
+        if ( this.totalSerialAssign > 0 ) {
+            this.warningMessage = this.vari[0].SERIAL_ASSIGN_CANCEL;
+            this.assignCancelFlag = true;
+            this.focusId = "manualAssignOK";
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        } else {
+            angular.element( '#sfeSnAssignRangeModal' ).modal( 'hide' );
+        }
+    }
+
     internalCustomerOkClick () {
         if ( this.simpleValidateInternalCustomerData() ) {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'hide' );
@@ -1370,6 +1387,7 @@ class SerialAssignController extends ComponentController {
 
     serialRangeClear () {
         this.snRangeGridData = [];
+        this.totalSerialAssign = 0;
     }
 
     serialRangeAdd () {
@@ -1443,7 +1461,7 @@ class SerialAssignController extends ComponentController {
                         self.warningMessage = data.data.message;
                         break;
                 }
-                self.focusId = 'rangeStart';
+                self.focusId = 'ARM_StartSn';
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
                 self.serialNumbersToAdd = data.data.serialNumbers;

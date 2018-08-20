@@ -57,6 +57,13 @@ class WorkOrderController extends MasterDataController {
             self.activate();
         });
 
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+            if(self.domain.recordEdited){
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessWorkOrder').modal('show');   
+            }
+         })
         this.activate();
     }
 
@@ -214,6 +221,7 @@ class WorkOrderController extends MasterDataController {
 
     validateAndPopulatePartNumData(){
         if(this.workOrderData.partNumber){
+            this.workOrderData.partNumber = this.workOrderData.partNumber.toUpperCase();
             this.validatePartNumAndPopulateData();
         }else {
             this.clearPartAssociatedData();
@@ -251,8 +259,8 @@ class WorkOrderController extends MasterDataController {
     validatePartNumAndPopulateData() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            partNumber: this.workOrderData.partNumber,
-            workOrder: this.workOrderData.workOrder
+            partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
+            workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
         }
         this.dataService.validatePartNumAndPopulateData(params)
             .then(data => {

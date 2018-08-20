@@ -1100,19 +1100,12 @@ class NcTaskPlanController extends NonconformanceController {
             let rows = gridGetSelectedRowsDataAll( this.taskPlanTemplateUpperGridContainer );
             this.taskPlanTemplateLower = rows[0].ncTaskPlanTemplateLower;
         };
-        gridConfig.paging = {
-            "pageSize": 5
-        };
         return gridConfig;
     }
 
     getTaskPlanTemplateLowerGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncTaskPlanService.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
-        gridConfig.paging = {
-            "pageSize": 5
-        };
-
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
