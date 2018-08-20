@@ -184,22 +184,28 @@ class MDWorkOrderController extends MasterDataController {
     }
 
     
-    getWorkOrderData( ta ){
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            workOrder: this.domain.selectedListRow.workOrder
+    getWorkOrderData(){
+        if( this.domain.selectedListRow &&  this.domain.selectedListRow.workOrder){
+            let params = {
+                businessUnit: this.userData.businessUnit,
+                workOrder: this.domain.selectedListRow.workOrder
+            }
+             this.dataService.getWorkOrder(params).then(data => {
+                     $log.info('getWorkOrder: ', data);
+                     if (data.data.message) {
+                         this.warningMessage = this.getVariMessage(data.data.message);
+                         angular.element('#workOrderDetailsWarningModal').modal('show');
+                     } else {
+                         this.domain.selectedListRow = data.data.workOrder;
+                         this.convertDates(this.domain.selectedListRow);
+                         this.scope.$broadcast('WORK_ORDER_CHANGED');
+                     }
+                 });      
         }
-         this.dataService.getWorkOrder(params).then(data => {
-                 $log.info('getWorkOrder: ', data);
-                 if (data.data.message) {
-                     this.warningMessage = this.getVariMessage(data.data.message);
-                     angular.element('#workOrderDetailsWarningModal').modal('show');
-                 } else {
-                     this.domain.selectedListRow = data.data.workOrder;
-                     this.convertDates(this.domain.selectedListRow);
-                     this.scope.$broadcast('WORK_ORDER_CHANGED');
-                 }
-             });
+        else{
+            this.domain.selectedListRow = {}
+            this.scope.$broadcast('WORK_ORDER_CHANGED');
+        }
     }
 
     convertDates( elem ) {
