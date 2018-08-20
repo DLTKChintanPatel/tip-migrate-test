@@ -2811,3 +2811,4 @@ NOT_AUTHORIZED_ROUTING = You are not authorized to access Routing maintenance.
 DELETE_ROUTING = DELETE ROUTING?
 ROUTING_HISTORY = Routing History
 ROUTE_CODE_HISTORY = Route Code History
+SERIAL_ASSIGN_CANCEL = Canceling will lose all assignments prepared during this session. Do you wish to proceed with cancellation?

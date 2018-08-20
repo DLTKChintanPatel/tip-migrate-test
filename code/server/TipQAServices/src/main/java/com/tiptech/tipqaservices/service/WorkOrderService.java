@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -24,6 +25,9 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
+import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
@@ -51,12 +55,16 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.RoutingListResponseDTO;
+import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -103,6 +111,9 @@ public class WorkOrderService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private RoutingCodeService routingCodeService;
 
     final static Logger logger = LogManager.getLogger(WorkOrderService.class);
 
@@ -332,13 +343,15 @@ public class WorkOrderService {
         if ( request.isSpecificRoutingInit() ) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
             //check Part number's Route code and  Routing Template Used or Work Order Template
-            if (!isNull(gItemMaster.getRouteCodeSn())) {
+            if (!isNull(gItemMaster) && !isNull(gItemMaster.getRouteCodeSn())) {
                 if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
                 } else {
                     saveUpdateData(workOrderNew, response, request , businessUnits);
                 }
+            }else{
+                saveUpdateData(workOrderNew, response, request , businessUnits);
             }
             else{
                 saveUpdateData(workOrderNew, response, request , businessUnits);
@@ -351,9 +364,7 @@ public class WorkOrderService {
     }
 
     private void saveUpdateData( GWorkOrders workOrderNew, SaveWorkOrderResponseDTO response, SaveWorkOrderDataRequestDTO request, List<String> businessUnits ) throws Exception{
-        if(request.isSkipSpecificRouting()){
-            //create Specific Routing
-        }
+
         Date now = dateUtils.getCurrentDBDate();
         workOrderNew.setWhoModifiedRouting(userInfo.getLoginId());
         workOrderNew.setDateModifiedRouting(now);
@@ -365,6 +376,7 @@ public class WorkOrderService {
                 response.setMessage("DUPLICATE_WORK_ORDER");
             } else {
                 //create New Work Order
+                GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
                 if ( StringUtils.isEmpty(workOrderNew.getWorkOrderType()) ) {
                     workOrderNew.setWorkOrderType("P");
                 }
@@ -383,8 +395,25 @@ public class WorkOrderService {
                 workOrderNew.setRStatus("A");
                 workOrderNew.setRouteType("S");
                 workOrderNew.setRouteRev(Long.valueOf(1));
-                workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
-                response.setWorkOrder(request.getWorkOrderRecord());
+                if( request.isSkipSpecificRouting() == false && (!isNull(gItemMaster) && !isNull(gItemMaster.getRouteCodeSn())) ) {
+                    RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
+                    routeListDTO.setRouteCode(gItemMaster.getRouteCodeSn());
+                    routeListDTO.setRoutingNumber(gItemMaster.getRouteNumber());
+                    routeListDTO.setBusinessUnit(gItemMaster.getBusinessUnit());
+                    routeListDTO.setrStatus("A");
+                    RoutingListResponseDTO routeListResponseDTO = routingCodeService.getRoutingList(routeListDTO);
+                    if(routeListResponseDTO.getRouteList().size() > 0){
+                        workOrderNew.setTemplateRouteCodeUsed(routeListResponseDTO.getRouteList().get(0).getRouteCode());
+                        workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponseDTO.getRouteList().get(0).getRoutingSequenceId());
+                        workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getRouteRev());
+                        workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
+                        AddWoOpStepRelation(workOrderNew);
+                    }
+                }
+                workOrderDAO.saveGWorkOrders(workOrderNew);
+                response.setWorkOrder(workOrderNew);
+                List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+                response.setWoOperationStepsList(WoOpStepRelList);   
             }
         } else{
             //Update Work Order
@@ -392,17 +421,55 @@ public class WorkOrderService {
             workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
             response.setWorkOrder(request.getWorkOrderRecord());
             
-            //Update Work Order Operation Steps
-            List<WoOpStepResultDTO> opSteps = request.getWoOperationStepsList();
-            for(WoOpStepResultDTO op : opSteps){
-                op.setRouteRev(workOrderNew.getRouteRev());
-                GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-                BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+            if(request.isSkipSpecificRouting() == false){
+                AddWoOpStepRelation(workOrderNew);
+            }else{
+                //Update Work Order Operation Steps
+                List<WoOpStepResultDTO> opSteps = request.getWoOperationStepsList();
+                for(WoOpStepResultDTO op : opSteps){
+                    op.setRouteRev(workOrderNew.getRouteRev());
+                    GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+                    BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
+                    workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+                }
             }
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
             response.setWoOperationStepsList(WoOpStepRelList);
         } 
+    }
+    
+    public void AddWoOpStepRelation(GWorkOrders workOrder) throws SQLException{
+        Date now = dateUtils.getCurrentDBDate();
+        RoutingDataRequestDTO opStepReqDTO = new RoutingDataRequestDTO();
+        opStepReqDTO.setRouteCode(workOrder.getTemplateRouteCodeUsed());
+        opStepReqDTO.setRouteRev(workOrder.getTemplateRouteRevUsed());
+        opStepReqDTO.setRoutingSequenceId(workOrder.getTemplateRoutingSeqIdUsed());
+        opStepReqDTO.setBusinessUnit(workOrder.getBusinessUnit());
+        RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO);
+        for(GRouteOperationSteps opSp : opStepResponseDTO.getOperationSteps()){
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
+            BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
+            BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
+            if(StringHelper.isNullorEmpty(gWorkOrderOperationSteps.getOperationStatus())){
+                gWorkOrderOperationSteps.setOperationStatus("W");
+            }
+            if(gWorkOrderOperationSteps.getQtyAccepted() == null){
+                gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
+            }
+            if(gWorkOrderOperationSteps.getQtyScrap()== null){
+                gWorkOrderOperationSteps.setQtyScrap(BigDecimal.ZERO);
+            }
+            if(gWorkOrderOperationSteps.getQtyNcr()== null){
+                gWorkOrderOperationSteps.setQtyNcr(BigDecimal.ZERO);
+            }
+            if(gWorkOrderOperationSteps.getQtyMfg()== null){
+                gWorkOrderOperationSteps.setQtyMfg(BigDecimal.ZERO);
+            }
+            gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+            gWorkOrderOperationSteps.setDateModifiedStep(now);
+            gWorkOrderOperationSteps.setWhoModifiedStep(userInfo.getLoginId());
+            workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
+        }
     }
 
     public BaseDTO deleteWorkOrderData(WorkOrderQueryRequestDTO req) throws Exception {
