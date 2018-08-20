@@ -242,6 +242,7 @@ class WOOpStepRelController extends MasterDataController {
                 isNew: false,
                 workOrderRecord: this.domain.selectedListRow,
                 woOperationStepsList: this.opStepListGridData,
+                skipSpecificRouting: true,
             }
             this.dataService.saveOrUpdateWorkOrderData(params)
                 .then(data => {

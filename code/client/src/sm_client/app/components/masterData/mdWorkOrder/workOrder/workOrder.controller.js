@@ -322,10 +322,13 @@ class WorkOrderController extends MasterDataController {
         angular.element('#warningMessWorkOrder').modal('show');
         this.workOrderData.woRoutingTemplate = data.templateRouteCodeUsed;
         this.workOrderData.woRoutingTemplateRev = data.templateRouteRevUsed;
+        this.workOrderData.templateRoutingSeqIdUsed = data.routingSequenceId;
         this.workOrderData.workOrderData.templateRouteCodeUsed = "";
         this.workOrderData.templateRouteRevUsed = "";
         this.workOrderData.templateRouteNumberUsed = "";
         this.workOrderData.mrpRouteRev = "";
+        this.skipSpecificRouting = false;
+        this.domain.recordEdited = true;
     }
 
     insertPartNumber() {
