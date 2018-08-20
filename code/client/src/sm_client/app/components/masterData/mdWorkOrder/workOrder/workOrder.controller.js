@@ -1,4 +1,4 @@
-// LINT_TAG AF63524A30E85373F3F8DF7C3E249C2F9F85CF8E039893B85E1FAE7411C7FAF7
+// LINT_TAG E5E11BBBA7994C85AF712559268F2056DD32D2124EAD8D046CB54D517E57A523
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -77,18 +77,12 @@ class WorkOrderController extends MasterDataController {
     }
 
     activate() {
-        console.log(`ACTIVATING!`);
         let self = this;
         this.isDataLoading = true
         if(this.domain.selectedListRow && !this.domain.newRecord) {
-            console.log(`COPYING WORK ORDER DATA`);
             this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);
         } else if(this.domain.newRecord && !this.domain.alreadyCreated) {
-            console.log(`CREATING NEW WORK ORDER DATA`);
             this.domain.currentWorkOrderData = {};
-            this.domain.alreadyCreated = true;
-        } else {
-            console.log(`REUSING WORK ORDER DATA`);
         }
         this.getWoStepRelationData();
         this.loadDefaultData();
@@ -99,6 +93,7 @@ class WorkOrderController extends MasterDataController {
         this.skipSpecificRouting = true;
         if(this.domain.newRecord && !this.domain.alreadyCreated) {
             this.populateFields();
+            this.domain.alreadyCreated = true;
         }
         setTimeout(function(){
             self.isDataLoading =  false
