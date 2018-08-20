@@ -28,6 +28,7 @@ public class RouteCodeTemplateResponseDTO {
     private long stepOrderSub;
     private String reworkStep;
     private String businessUnit;
+    private long opcodeRevision;
 
     public RouteCodeTemplateResponseDTO() {
     }
@@ -49,6 +50,7 @@ public class RouteCodeTemplateResponseDTO {
         this.stepOrderSub = (element[13] != null)?((BigDecimal)element[13]).longValueExact() : 0;
         this.reworkStep = (String)element[14];
         this.businessUnit = (String)element[15];
+        this.opcodeRevision = (element[16] != null)?((BigDecimal)element[16]).longValueExact() : 0;
     }
     
     
@@ -179,6 +181,14 @@ public class RouteCodeTemplateResponseDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public long getOpcodeRevision() {
+        return opcodeRevision;
+    }
+
+    public void setOpcodeRevision(long opcodeRevision) {
+        this.opcodeRevision = opcodeRevision;
     }
     
     

@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1069,6 +1070,9 @@ public class WorkOrderDAO extends BaseDAO {
         if ( !StringHelper.isNullorEmpty( req.getWorkOrderType() ) ) {
             sb.append("AND G_WORK_ORDERS.WORK_ORDER_TYPE = :workOrderType \n ");
         }
+        if ( !(isNull(req.getPartStdCost()))) {
+            sb.append("AND G_WORK_ORDERS.PART_STD_COST = :partStdCost \n ");
+        }
         if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
             sb.append("AND G_WORK_ORDERS.PART_NUMBER ");
             sb.append( ( req.getPartNumber().contains("%") || req.getPartNumber().contains("_") ) ? "LIKE" : "=" );
@@ -1108,6 +1112,9 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if (!StringHelper.isNullorEmpty(req.getPartRevision())) {
             query.setParameter("partRevision", req.getPartRevision());
+        }
+        if (!isNull(req.getPartStdCost())) {
+            query.setParameter("partStdCost", req.getPartStdCost());
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();

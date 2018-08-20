@@ -426,8 +426,8 @@ public class WorkOrderService {
             response.setPartPlanner(gItemMaster.getPartPlanner());
             response.setProdGroup(gItemMaster.getProdGroup());
             response.setProductSubgroup(gItemMaster.getProductSubgroup());
+            response.setSnPattern(gItemMaster.getPatternNumber());
             if ( workOrder != null ) {
-                response.setSnPattern(workOrder.getSnPattern());
                 response.setFracasIdentifier(workOrder.getFracasIdentifier());
             }
         }
