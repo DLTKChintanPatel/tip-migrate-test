@@ -1,4 +1,4 @@
-// LINT_TAG AF63524A30E85373F3F8DF7C3E249C2F9F85CF8E039893B85E1FAE7411C7FAF7
+// LINT_TAG F832E606F8ABF99867A13CD9DBAFAA4C1FEA725B84355430501C2ACFE2A29FA0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -26,7 +26,6 @@ class WorkOrderController extends MasterDataController {
         if (this.domain.currentWorkOrderData === undefined || this.domain.currentWorkOrderData === null) {
             this.domain.currentWorkOrderData = {};
         }
-
         let self = this;
         $scope.$on('tip:logout', () => {
             $log.info("workOrder tip:logout");
@@ -73,22 +72,26 @@ class WorkOrderController extends MasterDataController {
             //}
         });
 
+
+
         this.activate();
+        document.getElementById("partNumber").onchange = function() {
+            if(!self.isDataLoading){
+                self.pnChanged = true
+                self.isPnMessageFromSave = false
+                self.skipPartValidation = false;
+    }
+            self.dataChanged()
+        };
     }
 
     activate() {
-        console.log(`ACTIVATING!`);
         let self = this;
         this.isDataLoading = true
         if(this.domain.selectedListRow && !this.domain.newRecord) {
-            console.log(`COPYING WORK ORDER DATA`);
             this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);
         } else if(this.domain.newRecord && !this.domain.alreadyCreated) {
-            console.log(`CREATING NEW WORK ORDER DATA`);
             this.domain.currentWorkOrderData = {};
-            this.domain.alreadyCreated = true;
-        } else {
-            console.log(`REUSING WORK ORDER DATA`);
         }
         this.getWoStepRelationData();
         this.loadDefaultData();
@@ -97,15 +100,18 @@ class WorkOrderController extends MasterDataController {
         this.duplicateWO = false;
         this.isOrderQtyBlank = false;
         this.skipSpecificRouting = true;
+        this.isPnMessageFromSave = false;
+        this.pnChanged = false
         if(this.domain.newRecord && !this.domain.alreadyCreated) {
             this.populateFields();
+            this.domain.alreadyCreated = true;
         }
         setTimeout(function(){
             self.isDataLoading =  false
         },600)
     }
 
-    dataChanged(){
+    dataChanged(evnt){
         if(!this.isDataLoading){
             this.domain.recordEdited = true
         }
@@ -169,7 +175,8 @@ class WorkOrderController extends MasterDataController {
             this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
-        }else if(!this.skipPartValidation){
+        }else if(!this.skipPartValidation && this.pnChanged && !this.isPnMessageFromSave){
+            this.isPnMessageFromSave = true
             this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
             angular.element('#partNumYesNoModel').modal('show');
         }else {
@@ -258,20 +265,23 @@ class WorkOrderController extends MasterDataController {
     validateAndPopulatePartNumData(){
         if(this.domain.currentWorkOrderData.partNumber){
             this.domain.currentWorkOrderData.partNumber = this.domain.currentWorkOrderData.partNumber.toUpperCase();
+            if(!this.skipPartValidation && this.pnChanged){
             this.validatePartNumAndPopulateData();
+            }
         }else {
             this.clearPartAssociatedData();
         }
-
     }
 
-    useRoutingTemplate(){
+    useRoutingTmplt(){
+        this.useWorkOrderRouting = false;
         this.useRoutingTemp = true;
         this.warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
         angular.element('#createRoutingYesNo').modal('show');
     }
 
-    useWorkOrderRouting(){
+    useWorkOrderRoutingTmplt(){
+        this.useRoutingTemplate = false;
         this.useWORouting = true;
         this.warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
         angular.element('#createRoutingYesNo').modal('show');
@@ -309,6 +319,7 @@ class WorkOrderController extends MasterDataController {
                     if (data.data.isValid == false) {
                         this.warningMessage = this.vari[0].YES_NO_PART_NUMBER;
                         this.skipPartValidation = false;
+                        // this. validPnQuestionAsked = true;
                         angular.element('#partNumYesNoModel').modal('show');
                     } else {
                         this.domain.currentWorkOrderData.partRevision = data.data.partRevision;
@@ -338,7 +349,9 @@ class WorkOrderController extends MasterDataController {
     partNumValidateYes(){
         angular.element('#partNumYesNoModel').modal('hide');
         this.skipPartValidation = true;
+        if(this.isPnMessageFromSave){
         this.saveRecord();
+    }
     }
 
     partNumValidateNo(){

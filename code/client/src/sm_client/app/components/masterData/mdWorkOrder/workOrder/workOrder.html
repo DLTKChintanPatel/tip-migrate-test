@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                <input id="workOrder" class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.domain.currentWorkOrderData.workOrder">
+                <input id="workOrder" class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.workOrder">
                 <span ng-click="vm.queryWorkOrder()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -94,12 +94,12 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="planner">{{vm.vari[0].PLANNER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.domain.currentWorkOrderData.planner">
+                <input class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.domain.currentWorkOrderData.planner">
                 <span ng-click="vm.drilldownPlanner()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="project">{{vm.vari[0].PROJECT}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.domain.currentWorkOrderData.project">
+                <input class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.domain.currentWorkOrderData.project">
                 <span ng-click="vm.openProjectFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -138,7 +138,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.domain.currentWorkOrderData.workSupervisor">
+                <input class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.domain.currentWorkOrderData.workSupervisor">
                 <span ng-click="vm.drilldownSupervisor()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
@@ -179,10 +179,10 @@
         <div class="grooveBorder row" style="margin-top: 10px;">
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useRoutingTemplate()" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_ROUTING_TEMPLATE}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useWorkOrderRouting()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.useWorkOrderRoutingTmplt()" type="button" name="button">{{vm.vari[0].USE_WORK_ORDER_ROUTING}}</button>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <button class="btn btn-primary btn-md"  ng-disabled="vm.viewOnlyState || vm.domain.newRecord" type="button" name="button">{{vm.vari[0].ORDER_CLOSE_VERIFICATION}}</button>
@@ -198,7 +198,8 @@
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteRevUsed">{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.templateRouteRevUsed">
+                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.currentWorkOrderData.templateRouteRevUsed">
+<!--                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.templateRouteRevUsed">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
@@ -208,11 +209,13 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteNumberUsed">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.templateRouteNumberUsed">
+                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.currentWorkOrderData.templateRouteNumberUsed">
+                    <!--<input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.templateRouteNumberUsed">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.mrpRouteRev">
+                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.currentWorkOrderData.mrpRouteRev">
+<!--                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.mrpRouteRev">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
@@ -241,7 +244,8 @@
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="woRoutingTemplateRev">{{vm.vari[0].WO_TEMPLATE_REV}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.woRoutingTemplateRev">
+                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.currentWorkOrderData.woRoutingTemplateRev">
+                    <!--<input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.domain.currentWorkOrderData.woRoutingTemplateRev">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>

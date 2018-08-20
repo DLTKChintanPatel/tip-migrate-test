@@ -1,3 +1,4 @@
+// LINT_TAG A4DA2F261FE580940C70EC35B364971327266262EB9EE91E40E207318474F3C0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -95,7 +96,7 @@ class ReassigneeFindFormController{
     getAssigneeListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = []
-        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig['columns'] = this.getAssigneeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -148,7 +149,7 @@ class ReassigneeFindFormController{
         this.viewInfoDrilldown(this.assigneeFindForm.apprGrp, this.vari[0].APPROVAL_GROUP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
-    getAssigneeListGridColumns(lang, $scope, $compile){
+    getAssigneeListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
@@ -157,7 +158,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.loginId) {
                         container.append(`${options.data.loginId} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -173,7 +174,7 @@ class ReassigneeFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.apprGrp) {
                         container.append(`${options.data.apprGrp} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownApprovalGroup(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
