@@ -1,4 +1,4 @@
-// LINT_TAG FE1896469FB5AE49D69A5145DFA6E64D31BBC00A3AFF9D12CECE357A0929B1EB
+// LINT_TAG A762ACCB316ECD2F86F718A7C778B35565DD2B26A8AA877CD8F867E8036FECC1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -349,6 +349,8 @@ public class ShopFloorService {
                         customDataFields.put("endTime", endTime); 
                         CustomDataFieldDTO elapsedTime = new CustomDataFieldDTO("elapsedTime", "Elapsed Time");
                         customDataFields.put("elapsedTime", elapsedTime); 
+                        CustomDataFieldDTO remainingTime = new CustomDataFieldDTO("remainingTime", "Remaining Time");
+                        customDataFields.put("remainingTime", remainingTime); 
                         CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
                         customDataFields.put("duration", duration);   
                     }
@@ -461,8 +463,14 @@ public class ShopFloorService {
                 operationCustomElement5.setElementValue(String.valueOf(diffInMinutes));
             }  
         }
-
         customDataSegmentsResponse.put(String.valueOf("elapsedTime"), operationCustomElement5);
+        
+        //Remaining time
+        OperationCustomElement operationCustomElement6 = new OperationCustomElement();
+        operationCustomElement6.setElementId("remainingTime");
+        operationCustomElement6.setTimeControlElementId(elementId);
+        //It is derived column and value will be calculated at client side
+        customDataSegmentsResponse.put(String.valueOf("remainingTime"), operationCustomElement6);
     }
 
     public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) {

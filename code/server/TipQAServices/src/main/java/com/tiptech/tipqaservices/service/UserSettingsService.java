@@ -1,4 +1,4 @@
-// LINT_TAG 6EBA4162AE99614EB31A104168678B4C887691E08BDA266DCCAB1FEE0667E315
+// LINT_TAG BE85F97CAAF9B32BA0AC81AD0C8663584EAF94E8F6955607A803E2CC928BF752
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 import java.sql.Clob;
@@ -139,6 +140,23 @@ public class UserSettingsService {
         boolean response;
         response = gUserSettingDAO.updateGUserSettings(loginId, settingType, genericName, specificName, lData);
             
+        return response;
+    }
+    
+    public UserSettingsResponseDTO getGUserSettings(UserSettingsGenericRequestDTO request) throws Exception{
+        UserSettingsResponseDTO response = new UserSettingsResponseDTO();
+        GUserSettings gUserSettings = gUserSettingDAO.getGUserSettings(request.getLoginId(), request.getSettingType(), request.getGenericName(), request.getSpecificName());
+        if(gUserSettings != null){
+            Clob lData = gUserSettings.getLData();
+            String s = lData.getSubString(1, (int) lData.length());
+            response.setLData(s);
+        }
+        return response;
+    }
+
+    public boolean setGUserSettings(UserSettingsGenericRequestDTO request) {
+        boolean response;
+        response = gUserSettingDAO.updateGUserSettings(request.getLoginId(), request.getSettingType(), request.getGenericName(), request.getSpecificName(), request.getlData());
         return response;
     }
     
