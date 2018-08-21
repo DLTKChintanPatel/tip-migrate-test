@@ -1,4 +1,4 @@
-// LINT_TAG 31C25D3087C325359C26DBF0EF7656F41F733247D433EC497FB3F5C514A553BD
+// LINT_TAG E1204435FBFC310DF99D4C243A08E910EF8FE9DD7B8F1E4160BC36F9932140C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3033,6 +3033,10 @@ class DataService {
 
     deleteCustomElement ( params ) {
         return this.doPut( 'dataCapture/deleteCustomElement', params );
+    }
+
+    customElementAuditTrail ( params ) {
+        return this.doPut( 'dataCapture/dataSegment/auditTrail', params );
     }
 
     getMinStepSn ( params ) {

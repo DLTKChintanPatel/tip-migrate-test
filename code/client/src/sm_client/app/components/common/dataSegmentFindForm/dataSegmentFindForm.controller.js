@@ -1,4 +1,4 @@
-// LINT_TAG D26660385DE4D3AD3720BF9F74A045168195E6FFE9F87195C44570CAA9746251
+// LINT_TAG 91CD7B2DEC518CE18B86DF5156C4E6F1E87D3B89F247E22E12805DEF7241F3FE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -10,6 +10,7 @@ class DataSegmentFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice){
         this.name = 'dataSegmentFindForm';
         this.dataService = dataService
+        this.$state = $state;
         this.dataSegmentService = datasegmentservice;
         this.dataSegmentListGridContainer = 'dataSegmentListGridContainer'
         this.userData = this.dataService.getUser().getUserData();
@@ -75,6 +76,11 @@ class DataSegmentFindFormController{
             this.dataSegmentRowData = e.data;
         }
         return gridConfig; 
+    }
+
+    addNewDataSegment() {
+        angular.element('#dataSegmentQuery').modal('hide');
+        this.$state.go('app.datasegment.datasegmentdetail', { redirectToState: this.$state.current.name });
     }
 
     getDataSegmentListGridColumns(lang){

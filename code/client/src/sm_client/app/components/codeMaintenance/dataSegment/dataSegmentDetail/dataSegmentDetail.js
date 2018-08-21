@@ -1,4 +1,4 @@
-// LINT_TAG 10D3D50FD683914ACE1F566B21F86AC51FD98499BE75FF389266F32D3437BD01
+// LINT_TAG 5BD14D61D79A0A20A9A9D0B9626579813FBA8C2E52A605C0D93FF9B71FB06612
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -19,6 +19,9 @@ let dataSegmentDetail = angular.module('dataSegmentDetail', [
         $stateProvider
             .state('app.datasegment.datasegmentdetail', {
                 url: '/datasegmentdetail',
+                params: {
+                    redirectToState: null
+                },
                 template: '<datasegmentdetail></datasegmentdetail>'
             });
     })

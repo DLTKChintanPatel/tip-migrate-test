@@ -1,4 +1,4 @@
-// LINT_TAG 96430DF5068C03D52D3AE13401AD15713B857003B8FABB7FE25543638585BEDF
+// LINT_TAG 131CA45CBB81C34F44FBC8FF9DF28E3AEA99007E01396F87A842AF375E8A12FD
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -10,15 +10,19 @@ class DataSegmentDetailController extends DataSegmentController {
         super('dataSegmentDetail', dataService, datasegmentdomain, dataSegmentDetailService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location = $location;
+        this.$state = $state;
         this.fromState = $stateParams.fromState;
         this.dataSegmentDetailService = dataSegmentDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.dataSegmentService = datasegmentservice;
         this.domain = datasegmentdomain;
+        this.dataSegmentHistoryGridContainer = this.enums.DATA_SEGMENT_HISTORY_GRID_CONTAINER;
+        this.dataSegmentHistoryGenericName = this.enums.DATA_SEGMENT_HISTORY_GENERIC_NAME;
         super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.loadData();
         this.setUserAccess();
+        this.redirectToState = $stateParams.redirectToState;
         let self = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self.vari = self.dataService.returnLanguage();
@@ -98,6 +102,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.segmentRecord.radioGroupOptions = "";
         this.segmentRecord.dropDownOptions = "";
         this.segmentRecord.mruCapable = "F";
+        this.screenIsViewOnly = false;
     }
 
     dataModified() {
@@ -202,8 +207,52 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
                 }
                 this.domain.saveDataDisable = true;
+                //Redirect to previsous state when needed
+                if( this.redirectToState ) {
+                    this.$state.go( this.redirectToState );
+                }
             }
         } );
+    }
+
+    openAuditTrailModal() {
+        this.dataSegmentHistoryGridConfig = this.auditTrailGridConfig();
+        let params = {
+            elementId : this.segmentRecord.elementId
+        }
+        this.dataSegmentHistoryData = [];
+        this.dataSegmentDetailService.customElementAuditTrail( params ).then( data => {
+            let message = data.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningModal' ).modal( 'show' );
+            } else {
+                if ( data.customElements ) {
+                    this.dataSegmentHistoryData = data.customElements;
+                    for ( let i=0; i< this.dataSegmentHistoryData.length; i++ ) {
+                        if (this.dataSegmentHistoryData[i].attributes) {
+                            let lData = JSON.parse(this.dataSegmentHistoryData[i].attributes);
+                            for (var key in lData) {
+                                this.dataSegmentHistoryData[i][key] = lData[key];
+                            }
+                        }
+                    }
+                }
+            }
+        } );
+        angular.element("#customElementAuditTrail").modal('show');
+    }
+
+    auditTrailGridConfig() {
+        let self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.dataSegmentDetailService.getHistoryGridColumns(this.vari[0], this.segmentTypeList);
+        gridConfig.height = 350;
+        gridConfig.stateStoring = initGridStateStoring(self, self.dataSegmentHistoryGridContainer, self.dataSegmentHistoryGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.dataSegmentHistoryGridContainer, self.dataSegmentHistoryGenericName, self.gridConfigList, self.vari[0]);
+        }
+        return gridConfig;
     }
 
     cleanup ( eventType, event ) {

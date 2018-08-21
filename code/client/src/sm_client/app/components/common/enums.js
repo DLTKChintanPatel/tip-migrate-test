@@ -1,4 +1,4 @@
-// LINT_TAG 763D24C79590A4F2453382A23CAD8F546B56E35327D689E17E2DEBD4E3282784
+// LINT_TAG 62C019DAFA7743BD8D81DEAA03E9A46323D6A1051AFBF68FD0DF775F2F841C7F
 'use strict';
 
 class Enums {
@@ -207,6 +207,8 @@ class Enums {
         //MasterData > Data Segment
         this.DATA_SEGMENT_LIST_GRID_CONTAINER = "dataSegmentListGridContainer";
         this.DATA_SEGMENT_LIST_GENERIC_NAME = "dataSegmentList";
+        this.DATA_SEGMENT_HISTORY_GRID_CONTAINER = "dataSegmentAuditTrailGridContainer";
+        this.DATA_SEGMENT_HISTORY_GENERIC_NAME = "dataSegmentAuditTrail";
 
         //Operation to Common Relation
         this.OPERATION_TO_COMMON_LIST_GRID_CONTAINER = "operationToCommonListGridContainer";

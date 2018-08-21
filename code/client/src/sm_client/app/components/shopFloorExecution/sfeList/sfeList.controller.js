@@ -1,4 +1,4 @@
-// LINT_TAG E084CEC9B131D8284F7C880274D9D4CFC5CF501B7EF0B62DB883EA45255E3C9F
+// LINT_TAG 5D59D46B6A768D8F77BAB8F9E0457C314CE809DC3B933929C89A415E3609AE9B
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -463,7 +463,7 @@ class SfeListController extends ShopFloorExecutionController {
         let selectedRow = this.domain.current.gridData[row];
         let customElementDataDTO = []
         let endTime = null;
-        self.performValidationForSelectedRow( selectedRow, self ).then( cont => {
+        self.performValidationForSelectedRow( selectedRow, self, true ).then( cont => {
             if(cont) {
                 //Get current db time
                 this.dataService.getCurrentDBTime().then( result => {
