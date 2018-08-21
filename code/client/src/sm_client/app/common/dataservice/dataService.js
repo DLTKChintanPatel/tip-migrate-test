@@ -1,4 +1,4 @@
-// LINT_TAG A2D96143946D69667587AD75F2731952838E7C2703DF9F6A46971B0FF56826A3
+// LINT_TAG A6956E6CDEF49CBEECC70A0CB3F09E621F774DB640F72840CA0AC0B8C494BB1E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3251,7 +3251,7 @@ class DataService {
     }
 
     updateWorkOrderNotes ( params ) {
-        return this.doPut( ' wo/updateWorkOrderNotes', params );
+        return this.doPut( 'wo/updateWorkOrderNotes', params );
     }
 
     getWoSerialNumbers ( params ) {
