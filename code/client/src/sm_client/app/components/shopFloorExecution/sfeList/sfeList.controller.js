@@ -1,4 +1,4 @@
-// LINT_TAG 5D59D46B6A768D8F77BAB8F9E0457C314CE809DC3B933929C89A415E3609AE9B
+// LINT_TAG AA2C396043F9C93E77C0F902351E10529FEC0789D1CBD08CE53A9B5992B556D9
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -503,7 +503,7 @@ class SfeListController extends ShopFloorExecutionController {
             'lessThanOrEqual': function(a, b) { return a <= b },
             'greaterThanOrEqual': function(a, b) { return a >= b },
         };
-        if ( e.rowType == 'data' && e.data.customDataSegments && e.data.customDataSegments.elapsedTime && e.data.customDataSegments.elapsedTime.elementValue && e.data.customDataSegments.duration && e.data.customDataSegments.duration.elementValue ) {
+        if ( e.rowType == 'data' && e.data.customDataSegments && e.data.customDataSegments.elapsedTime && e.data.customDataSegments.elapsedTime.elementValue && e.data.customDataSegments.duration && e.data.customDataSegments.duration.elementValue  && e.data.customDataSegments.endTime && !e.data.customDataSegments.endTime.elementValue) {
             let elapsedTimeNum = parseInt(e.data.customDataSegments.elapsedTime.elementValue);
             for( let i = 0; i < this.formattingConditions.length; i++ ) {
                 //If condition conflicts with each other than later condition will override previous condition
@@ -512,6 +512,7 @@ class SfeListController extends ShopFloorExecutionController {
                     let elapsedTimeInPercent = ( duration * this.formattingConditions[i].value ) / 100;
                     if( operators[this.formattingConditions[i].operator](elapsedTimeNum, elapsedTimeInPercent) ) {
                         e.rowElement.css( 'background', this.formattingConditions[i].color );
+                        e.rowElement.removeClass("dx-row-alt");
                     }
                 }
             }
