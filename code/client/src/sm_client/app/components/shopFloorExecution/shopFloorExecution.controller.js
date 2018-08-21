@@ -1,4 +1,4 @@
-// LINT_TAG 31693C5995045EDCA855F38FF050AD52D7BCBB4407519525D8691BFEA8DC7C02
+// LINT_TAG 3F8633F3C4D10AACBBC5FE6AF68F25379C05FD32C602D0D0AF65D41F7D841880
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -119,6 +119,12 @@ class ShopFloorExecutionController extends ComponentController {
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
             self.buildQuickEntry( self.vari[0] );
+        } );
+
+        $scope.$on( 'SELECT_OPERATION_ROW', function (event, selectedRow) {
+            self.setCurrentOperation( selectedRow, self );
+            self.changeSelectedOpRow( selectedRow );
+            $log.info( "Broadcast for SELECT_OPERATION_ROW" );
         } );
 
         this.allowQEFind = true;
@@ -974,9 +980,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    performValidationForSelectedRow ( selectedRow, parentScope ) {
+    performValidationForSelectedRow ( selectedRow, parentScope, fromSfeList ) {
         $log.info( "performValidationForSelectedRow" );
-        let self = this;
+        let self = parentScope;
         let params = {
             "operationCode":      selectedRow.operationCode,
             "businessUnit":       self.userData.businessUnit,
@@ -1008,7 +1014,7 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.currentOperationInfo.isOperationEditable = false;
                         self.domain.currentOperationInfo.isOperationReadOnly = false;
                         self.domain.userHasSkill = false;
-                        self.openSkillLevelModal( data, self, 'USER' );
+                        self.openSkillLevelModal( data, self, 'USER', fromSfeList );
                         self.disableSubMenu( self );
                         return false;
                     }
@@ -1065,10 +1071,14 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.viewTimeDisabled = !isEnabled;
     }
 
-    openSkillLevelModal ( data, thisScope, validFor ) {
+    openSkillLevelModal ( data, thisScope, validFor, fromSfeList ) {
         thisScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
         thisScope.skillLevelWarning = thisScope.skillLevelWarning.replace( "%1%", data.operationRecord.operationCode );
-        angular.element( "#skillLevelModal" ).modal( "show" );
+        if( fromSfeList ) {
+            angular.element( "#skillLevelModalSfeList" ).modal( "show" );
+        } else {
+            angular.element( "#skillLevelModal" ).modal( "show" );
+        }
         thisScope.skillLevelInfoGridData = [];
         this.opValidateSkillFor = validFor;
         if ( data.userRequiredSkillLevelAccessInfo ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8BAF525AA07DF9B58D92DEEFD2897349E6114826700B887FD72B58AF813CC6DB
+// LINT_TAG 31C25D3087C325359C26DBF0EF7656F41F733247D433EC497FB3F5C514A553BD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1268,6 +1268,14 @@ class DataService {
 
     getUserPref ( params ) {
         return this.doPut( 'web/getUserPreferences', params );
+    }
+
+    saveGUserSettings ( params ) {
+        return this.doPut( 'web/setGUserSettings', params );
+    }
+
+    getGUserSettings ( params ) {
+        return this.doPut( 'web/getGUserSettings', params );
     }
 
     getAuditTrail ( params ) {

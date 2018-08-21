@@ -1,4 +1,4 @@
-// LINT_TAG 3B8AF6EDBA277AF09DEF55F126EB327D5DAB0A890086CB0ED24FA2BDF7D22333
+// LINT_TAG E084CEC9B131D8284F7C880274D9D4CFC5CF501B7EF0B62DB883EA45255E3C9F
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -50,6 +50,12 @@ class SfeListController extends ShopFloorExecutionController {
         } );
         this.vari = this.dataService.returnLanguage();
         if ( this.vari ) {
+            this.conditionOperatorList = [
+                { "operator": 'lessThan', "name": this.vari[0].NUMERIC_LESS_THAN },
+                { "operator": 'greaterThan', "name": this.vari[0].NUMERIC_GREATER_THAN },
+                { "operator": 'lessThanOrEqual', "name": this.vari[0].NUMERIC_LESS_OR_EQUAL },
+                { "operator": 'greaterThanOrEqual', "name": this.vari[0].NUMERIC_GREATER_OR_EQUAL }
+            ];
             let origQueryType = this.domain.getQueryType();
             this.domain.setQueryType( "SFE_WO" );
             this.domain.infoWO.gridConfig = this.listGetGridConfig( this, "SFE_WO" );
@@ -58,6 +64,12 @@ class SfeListController extends ShopFloorExecutionController {
             this.domain.setQueryType( origQueryType );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
+                self.conditionOperatorList = [
+                    { "operator": 'lessThan', "name": self.vari[0].NUMERIC_LESS_THAN },
+                    { "operator": 'greaterThan', "name": self.vari[0].NUMERIC_GREATER_THAN },
+                    { "operator": 'lessThanOrEqual', "name": self.vari[0].NUMERIC_LESS_OR_EQUAL },
+                    { "operator": 'greaterThanOrEqual', "name": self.vari[0].NUMERIC_GREATER_OR_EQUAL }
+                ];
                 self.vari = self.dataService.returnLanguage();
                 let origQueryType = self.domain.getQueryType();
                 self.domain.setQueryType( "SFE_WO" );
@@ -183,6 +195,7 @@ class SfeListController extends ShopFloorExecutionController {
         };
         gridConfig.scrolling = {
             "mode": 'virtual'
+            // "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -275,6 +288,7 @@ class SfeListController extends ShopFloorExecutionController {
                     let rowData = e.key;
                     let promise1 = self.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
                     promise1.then( result => {
+                        // self.scope.$emit("SELECT_OPERATION_ROW", rowData);
                         if ( result != true ) {
                             self.navigateToInstructionTab( rowData );
                         }
@@ -285,6 +299,7 @@ class SfeListController extends ShopFloorExecutionController {
                     console.log('single');
                     if ( e.key && e.rowType != 'group' ) {
                         let rowData = e.key;
+                        // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
                         self.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
                     }
                 }, 350 );
@@ -299,6 +314,7 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
+        
         gridConfig.stateStoring = initGridStateStoring( self, self.domain.current.gridController, self.domain.current.genericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.domain.current.gridController, self.domain.current.genericName, self.domain.current.gridConfig, self.vari[0], self.qyeryButton );
@@ -318,20 +334,33 @@ class SfeListController extends ShopFloorExecutionController {
                 };
                 e.toolbarOptions.items.unshift( mr );
             }
+            //Add conditional formatting icons
+            let settings = {
+                "location": "after",
+                "widget": "dxButton",
+                "options": {
+                    "hint": self.vari[0].CONDITIONAL_FORMATTING,
+                    "icon": "fa fa-dashboard",
+                    "onClick": function () {
+                        self.openConditionalFormattingModal();
+                    }
+                }
+            }
+            e.toolbarOptions.items.unshift( settings );
             //Add checkbox for "Show route operation"
-            let mr = {
+            let routeOperationCheckbox = {
                 "location": "after",
                 "widget": "dxCheckBox",
                 "options": {
                     "value": self.domain.current.showRouteOperations ? self.domain.current.showRouteOperations : false,
-                    "text": "Show Route Operations",
+                    "text": self.vari[0].SHOW_ROUTE_OPERATIONS,
                     "onValueChanged": function( data ) {
                         self.domain.current.showRouteOperations = data.value;
                         self.refreshData();
                     }
                 }
             }
-            e.toolbarOptions.items.unshift( mr );
+            e.toolbarOptions.items.unshift( routeOperationCheckbox );
         };
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
@@ -339,6 +368,15 @@ class SfeListController extends ShopFloorExecutionController {
                 if ( e.data.partIsOnHold == 'T' ) {
                     $log.info( 'partIsOnHold', e );
                     e.rowElement.css( 'background', 'red' );
+                } else {
+                    if(!this.formattingConditions) {
+                        self.getFormattingConditionFromDb().then(data => {
+                            self.formatRows(e);
+                        });
+                    } else {
+                        self.formatRows(e);
+                    }
+                    
                 }
             }
         };
@@ -384,7 +422,8 @@ class SfeListController extends ShopFloorExecutionController {
     startStampClick( row ) {
         let self = this;
         let selectedRow = this.domain.current.gridData[row];
-        self.performValidationForSelectedRow( selectedRow, self ).then( cont => {
+        
+        self.performValidationForSelectedRow( selectedRow, self, true ).then( cont => {
             if(cont) {
                 let customElementDataDTO = []
                 let startTime = null;
@@ -424,33 +463,111 @@ class SfeListController extends ShopFloorExecutionController {
         let selectedRow = this.domain.current.gridData[row];
         let customElementDataDTO = []
         let endTime = null;
-        //Get current db time
-        this.dataService.getCurrentDBTime().then( result => {
-            //Create dto to save
-            endTime = this.frmtDateToDate( result.data.currentDate, true );
-            let data = {};
-            data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
-            data.elementValue2 = selectedRow.customDataSegments.startTime.elementValue;
-            if (endTime instanceof Date) {
-                data.elementValue3 = this.dateToFrmtDateDetailed(endTime);
-            }
-            //calculate elapsed time
-            let diff = Math.abs(this.frmtDateToDate( data.elementValue2, true ) - this.frmtDateToDate( data.elementValue3, true ));
-            data.elementValue = Math.floor((diff/1000)/60); // In minutes
+        self.performValidationForSelectedRow( selectedRow, self ).then( cont => {
+            if(cont) {
+                //Get current db time
+                this.dataService.getCurrentDBTime().then( result => {
+                    //Create dto to save
+                    endTime = this.frmtDateToDate( result.data.currentDate, true );
+                    let data = {};
+                    data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
+                    data.elementValue2 = selectedRow.customDataSegments.startTime.elementValue;
+                    if (endTime instanceof Date) {
+                        data.elementValue3 = this.dateToFrmtDateDetailed(endTime);
+                    }
+                    //calculate elapsed time
+                    let diff = Math.abs(this.frmtDateToDate( data.elementValue2, true ) - this.frmtDateToDate( data.elementValue3, true ));
+                    data.elementValue = Math.floor((diff/1000)/60); // In minutes
 
-            customElementDataDTO.push( data );
-            self.saveCustomElementData( customElementDataDTO, selectedRow.minStepSn ).then(resp => {
-                //Update the 'Start Time' in sfeList grid row
-                if(resp.success) {
-                    selectedRow.customDataSegments.endTime.elementValue = data.elementValue3;
-                    selectedRow.customDataSegments.elapsedTime.elementValue = data.elementValue;
-                    //Cancel the interval since we don't need it after clicking on 'Stop'
-                    if( selectedRow.customDataSegments.elapsedTime.timer ) {
-                        this.$interval.cancel(selectedRow.customDataSegments.elapsedTime.timer);
+                    customElementDataDTO.push( data );
+                    self.saveCustomElementData( customElementDataDTO, selectedRow.minStepSn ).then(resp => {
+                        //Update the 'Start Time' in sfeList grid row
+                        if(resp.success) {
+                            selectedRow.customDataSegments.endTime.elementValue = data.elementValue3;
+                            selectedRow.customDataSegments.elapsedTime.elementValue = data.elementValue;
+                            //Cancel the interval since we don't need it after clicking on 'Stop'
+                            if( selectedRow.customDataSegments.elapsedTime.timer ) {
+                                this.$interval.cancel(selectedRow.customDataSegments.elapsedTime.timer);
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    formatRows( e ) {
+        var operators = {
+            'lessThan': function(a, b) { return a < b },
+            'greaterThan': function(a, b) { return a > b },
+            'lessThanOrEqual': function(a, b) { return a <= b },
+            'greaterThanOrEqual': function(a, b) { return a >= b },
+        };
+        if ( e.rowType == 'data' && e.data.customDataSegments && e.data.customDataSegments.elapsedTime && e.data.customDataSegments.elapsedTime.elementValue && e.data.customDataSegments.duration && e.data.customDataSegments.duration.elementValue ) {
+            let elapsedTimeNum = parseInt(e.data.customDataSegments.elapsedTime.elementValue);
+            for( let i = 0; i < this.formattingConditions.length; i++ ) {
+                //If condition conflicts with each other than later condition will override previous condition
+                if( this.formattingConditions[i].value && this.formattingConditions[i].color ) {
+                    let duration = parseInt(e.data.customDataSegments.duration.elementValue);
+                    let elapsedTimeInPercent = ( duration * this.formattingConditions[i].value ) / 100;
+                    if( operators[this.formattingConditions[i].operator](elapsedTimeNum, elapsedTimeInPercent) ) {
+                        e.rowElement.css( 'background', this.formattingConditions[i].color );
                     }
                 }
-            });
-        });
+            }
+        }
+    }
+
+    getFormattingConditionFromDb() {
+        this.formattingConditions = [];
+        let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
+        return this.dataService.getGUserSettings( params ).then( result => {
+            if ( result.data.message ) {
+                this.warningMessage = result.data.message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else if ( result.data.ldata ) {
+                let userSettingsdata = JSON.parse( result.data.ldata );
+                this.formattingConditions = userSettingsdata.formattingConditions;
+            } else {
+                this.formattingConditions = [];
+            }
+        } );
+    }
+
+    openConditionalFormattingModal() {
+        this.getFormattingConditionFromDb();
+        angular.element( '#conditionalFormatting' ).modal( 'show' );
+    }
+
+    addEmptyCondition() {
+        this.formattingConditions.push({
+            color: "",
+            operator: "lessThan",
+            value: ""
+        })
+    }
+
+    deleteCondition(index) {
+        if( index !== -1 ) {
+            this.formattingConditions.splice(index, 1);
+        }
+    }
+
+    saveConditionalFormatting() {
+        angular.element( '#conditionalFormatting' ).modal( 'hide' );
+        let userSettings = {
+            "formattingConditions":   this.formattingConditions
+        };
+        let userSettingsString = angular.toJson( userSettings ); //Angular toJson strips out any $$ properties.
+        let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
+        params.lData = userSettingsString;
+        $log.info( "User Settings save obj:", params );
+        this.dataService.saveGUserSettings( params ).then( result =>{
+            if ( result.message ) {
+                this.warningMessage = result.message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            }
+        } );
     }
 
     saveCustomElementData ( customElementDataDTO, minStepSn ) {
@@ -510,8 +627,18 @@ class SfeListController extends ShopFloorExecutionController {
                         dataField: 'customDataSegments.'+ customDataFields[key].elementId+'.elementValue', 
                         caption: customDataFields[key].displayName
                     }
+                    //Add derived column
+                    if( key == 'remainingTime' ) {
+                        newColumn.cellTemplate = function (container, options) {
+                            if( ( options.data.customDataSegments && options.data.customDataSegments.duration && options.data.customDataSegments.duration.elementValue ) && ( options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue ) && ( options.data.customDataSegments.elapsedTime && options.data.customDataSegments.elapsedTime.elementValue != null ) ){
+                                let remainingTime = options.data.customDataSegments.duration.elementValue - options.data.customDataSegments.elapsedTime.elementValue;
+                                container[0].innerText = remainingTime < 0 ? 0 : remainingTime;
+                            }
+                        }
+                    }
                     columns.push(newColumn);
                 }
+
                 let timeDurationControl = {
                     alignment: 'center',
                     dataField: 'timeDurationControl',

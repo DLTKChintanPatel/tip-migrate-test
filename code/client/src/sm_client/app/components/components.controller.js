@@ -1,4 +1,4 @@
-// LINT_TAG 2777DA8EEB60229E553F5DE96E8577872A0A8918D6E0F1E3EBA3250176ADD65B
+// LINT_TAG 9345F39EC9BC2A1A8869DC3C817A58760CA4D1192420704EDC3CA6AB22A43FA3
 /**
  * Base controller class
  */
@@ -1183,6 +1183,15 @@ class ComponentController {
         }
     }
 
+    createGUserSettingsDTO( settingType, genericName, specificName ) {
+        let dto = {
+            "loginId": this.userData.loginId,
+            "settingType": settingType,
+            "genericName": genericName,
+            "specificName": specificName
+        };
+        return dto;
+    }
     handleBarcode ( barcode, partNumberFunc, serialNumberFunc ) {
         let matches = barcode.match( /^(.*)\|(.*)$/ );
         if ( matches.length === 3 ) {
