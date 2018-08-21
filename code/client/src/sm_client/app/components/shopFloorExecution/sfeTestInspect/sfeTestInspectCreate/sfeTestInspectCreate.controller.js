@@ -14,6 +14,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
     constructor(sfeTestInspectCreateService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, restService) {
         super('sfeTestinspectcreate', dataService, shopfloorexecutiondomain, sfeTestInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
         // this.$compile = $compile;
+        this.$scope = $scope;
         this.$state = $state;
         this.restService = restService;
         this.domain = shopfloorexecutiondomain;
@@ -954,8 +955,14 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.modalYesEvent = this.pre2DoTestInspectComplete;
                 angular.element('#warningMessYesNo').modal('show');
             } else if (!validRtn.data.validated) {
-                this.warningMessage = validRtn.data.message;
-                angular.element('#warningMess').modal('show');
+                this.warningMessage = validRtn.data.message.includes("YES_NO")? this.vari[0][validRtn.data.message] :validRtn.data.message;
+                if(this.warningMessage.includes("?")){
+                    this.modalYesEvent = this.pre2DoTestInspectComplete;
+                    angular.element('#warningMessYesNo').modal('show');
+                }
+                else{
+                    angular.element('#warningMess').modal('show');
+                }
             } else if (validRtn.data.message && validRtn.data.messageType == 'ERROR') {
                 this.warningMessage = validRtn.data.message;
                 angular.element('#warningMess').modal('show');
@@ -1220,6 +1227,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                     this.checkClockOff();
                 }
             }
+            this.$scope.$emit('UPDATE_OP_STATUS');
         });
     }
 

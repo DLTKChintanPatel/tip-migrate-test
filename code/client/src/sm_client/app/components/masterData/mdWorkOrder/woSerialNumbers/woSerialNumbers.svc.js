@@ -35,6 +35,7 @@ class woSerialNumbersService {
             {
                 alignment: 'center',
                 dataField: 'opdatetime',
+                dataType: "date",
                 caption: lang.DATE_OF_OPERATION
             },
             {
@@ -80,6 +81,7 @@ class woSerialNumbersService {
             {
                 alignment: 'center',
                 dataField: 'dateModified',
+                dataType: "date",
                 caption: lang.DATE_REVISED
             },
             {

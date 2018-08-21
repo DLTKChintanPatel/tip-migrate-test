@@ -104,6 +104,7 @@ class woBOMService {
             {
                 alignment: 'center',
                 dataField: 'llComponentReleaseDate',
+                dataType: "date",
                 caption: lang.COMPONENT_RELEASE_DATE
             },
             {
@@ -119,11 +120,13 @@ class woBOMService {
             {
                 alignment: 'center',
                 dataField: 'llEffectStartDate',
+                dataType: "date",
                 caption: lang.COMPONENT_EFFECTIVE_START_DATE
             },
             {
                 alignment: 'center',
                 dataField: 'llEffectEndDate',
+                dataType: "date",
                 caption: lang.COMPONENT_EFFECTIVE_END_DATE
             },
             {
