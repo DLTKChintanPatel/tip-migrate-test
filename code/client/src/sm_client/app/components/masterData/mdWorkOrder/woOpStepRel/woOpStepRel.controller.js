@@ -101,6 +101,8 @@ class WOOpStepRelController extends MasterDataController {
         this.newRec = 0;
         this.continueModel = [];
 
+        this.updatedOpSteps = [];
+
     }
 
     addStepRelation() {
@@ -119,6 +121,15 @@ class WOOpStepRelController extends MasterDataController {
             opControlManufacturing: 'F',
             opControlOsp: 'F',
             fromHost: 'F',
+            workOrder: this.domain.selectedListRow.workOrder,
+            reworkStep: 'F',
+            businessUnit: this.userData.businessUnit,
+            hostItemId: 0,
+            RStatus: 'A',
+            stepOrderAttachmentGrp: 0,
+            stepOrderMtsn: 0,
+            
+
         }
         this.opStepListGridData.push(params);
         this.selectedStepIndex = this.opStepListGridData.length - 1;
@@ -175,11 +186,34 @@ class WOOpStepRelController extends MasterDataController {
 
     saveStepRelation() {
         if (this.RowValidation(this.selectedStep) == true) {
-            this.opRecordedEdited = false;
-            this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
+
+            //needed for only sending over edited records moving record edited and new rec checks to this method
+            this.updateSaveStepsList(this.selectedStep);
         }
 
+    }
+
+    updateSaveStepsList(selectedStep) {
+        if(this.newRec == true){
+            this.updatedOpSteps.push(angular.copy(selectedStep));
+        }
+        else{
+            let recordAdded = false;
+            for(var i=0; i< this.updatedOpSteps.length; i++){
+                if(this.updatedOpSteps[i].groupId == selectedStep.groupId){
+                    this.updatedOpSteps[i] = angular.copy(selectedStep);
+                    recordAdded = true;
+                    break;
+                }
+            }
+            if(recordAdded == false){
+                this.updatedOpSteps.push(angular.copy(selectedStep));
+            }
+        } 
+
+        this.opRecordedEdited = false;
+        this.opNewRecord = false;
     }
 
     rowCancelChanges() {
@@ -208,6 +242,8 @@ class WOOpStepRelController extends MasterDataController {
 
     deleteStepRelation() {
         this.domain.recordEdited = true;
+        this.selectedStep.RStatus = 'I';
+        this.updateSaveStepsList(this.selectedStep);
         this.opStepListGridData.splice(this.selectedStepIndex, 1);
         if (this.opStepListGridData.length > 0) {
             if (this.selectedStepIndex == 0) {
@@ -242,7 +278,8 @@ class WOOpStepRelController extends MasterDataController {
                 businessUnit: this.userData.businessUnit,
                 isNew: false,
                 workOrderRecord: this.domain.selectedListRow,
-                woOperationStepsList: this.opStepListGridData,
+                woOperationStepsList: this.updatedOpSteps,
+                //skip adding a template
                 skipSpecificRouting: true,
             }
             this.dataService.saveOrUpdateWorkOrderData(params)
@@ -293,6 +330,7 @@ class WOOpStepRelController extends MasterDataController {
 
     cancelStepRelation() {
         this.opRecordedEdited = false;
+        this.opStepListGridData = [];
         this.cancelWorkOrder();
     }
 
