@@ -1,3 +1,4 @@
+// LINT_TAG D65F2DD128177AA053EC6C0C3EF3F947774177C06350F73B402BD0D71B5394B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +27,6 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
@@ -170,59 +170,55 @@ public class WorkOrderService {
                     }
                 }
 
-                if ("T".equals(nt.getUseSerialFromSn())) {
+                if ("T".equals(nt.getUseSerialFromSn()) && "T".equals(nt.getEnableNcHold())) {
 
-                    // sort the counts
-                    if ("T".equals(nt.getEnableNcHold())) {
+                    if ("NEW".equals(nc.getNcStatus())) {
+                        operationCnt++;
+                        continue nextNc;
+                    }
 
-                        if ("NEW".equals(nc.getNcStatus())) {
-                            operationCnt++;
-                            continue nextNc;
-                        }
-
-                        if ("CLS".equals(nc.getNcStatus())) {
-                            if (StringUtils.isNotEmpty(nc.getReworkOperationCode())
-                                    && nc.getReworkOperationCode().equals(item.getOperationCode())
-                                    && nc.getReworkStepOrder() == item.getStepOrder()
-                                    && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
-                                reworkCloseCnt++;
-                                continue nextNc;
-                            }
-                            if (StringUtils.isNotEmpty(nc.getHoldOperationCode())
-                                    && nc.getHoldOperationCode().equals(item.getOperationCode())
-                                    && nc.getHoldStepOrder() == item.getStepOrder()
-                                    && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
-                                holdCloseCnt++;
-                                continue nextNc;
-                            }
-                        }
-
+                    if ("CLS".equals(nc.getNcStatus())) {
                         if (StringUtils.isNotEmpty(nc.getReworkOperationCode())
-                                && ("WCL".equals(nc.getNcStatus())
-                                || ("WCA".equals(nc.getNcStatus()) && "T".equals(nt.getMoveCcaToCls())))) {
-
-                            if (nc.getReworkOperationCode().equals(item.getOperationCode())
-                                    && nc.getReworkStepOrder() == item.getStepOrder()
-                                    && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
-                                reworkCnt++;
-                            }
+                                && nc.getReworkOperationCode().equals(item.getOperationCode())
+                                && nc.getReworkStepOrder() == item.getStepOrder()
+                                && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
+                            reworkCloseCnt++;
                             continue nextNc;
                         }
-
                         if (StringUtils.isNotEmpty(nc.getHoldOperationCode())
-                                && ("SPR".equals(nc.getNcStatus())
-                                || "WPD".equals(nc.getNcStatus())
-                                || "WD".equals(nc.getNcStatus())
-                                || "WA".equals(nc.getNcStatus())
-                                || ("WCA".equals(nc.getNcStatus()) && !"T".equals(nt.getMoveCcaToCls())))) {
-
-                            if (nc.getHoldOperationCode().equals(item.getOperationCode())
-                                    && nc.getHoldStepOrder() == item.getStepOrder()
-                                    && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
-                                holdCnt++;
-                            }
+                                && nc.getHoldOperationCode().equals(item.getOperationCode())
+                                && nc.getHoldStepOrder() == item.getStepOrder()
+                                && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
+                            holdCloseCnt++;
                             continue nextNc;
                         }
+                    }
+
+                    if (StringUtils.isNotEmpty(nc.getReworkOperationCode())
+                            && ("WCL".equals(nc.getNcStatus())
+                            || ("WCA".equals(nc.getNcStatus()) && "T".equals(nt.getMoveCcaToCls())))) {
+
+                        if (nc.getReworkOperationCode().equals(item.getOperationCode())
+                                && nc.getReworkStepOrder() == item.getStepOrder()
+                                && nc.getReworkStepOrderSub() == item.getStepOrderSub()) {
+                            reworkCnt++;
+                        }
+                        continue nextNc;
+                    }
+
+                    if (StringUtils.isNotEmpty(nc.getHoldOperationCode())
+                            && ("SPR".equals(nc.getNcStatus())
+                            || "WPD".equals(nc.getNcStatus())
+                            || "WD".equals(nc.getNcStatus())
+                            || "WA".equals(nc.getNcStatus())
+                            || ("WCA".equals(nc.getNcStatus()) && !"T".equals(nt.getMoveCcaToCls())))) {
+
+                        if (nc.getHoldOperationCode().equals(item.getOperationCode())
+                                && nc.getHoldStepOrder() == item.getStepOrder()
+                                && nc.getHoldStepOrderSub() == item.getStepOrderSub()) {
+                            holdCnt++;
+                        }
+                        continue nextNc;
                     }
 
                 } // end of serialized
@@ -310,7 +306,6 @@ public class WorkOrderService {
 
     public WorkOrderPreQueryResponseDTO getPreWOQueryData(WorkOrderQueryRequestDTO req) throws Exception {
         WorkOrderPreQueryResponseDTO response = new WorkOrderPreQueryResponseDTO();
-        List<String> businessUnits = null;
         String busUnit = req.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(busUnit);
 
@@ -524,16 +519,19 @@ public class WorkOrderService {
         return response;
     }
     
-    public WorkOrderNotesResponseDTO updateWorkOrderNotes ( WorkOrderNotesRequestDTO req ) {
+    public WorkOrderNotesResponseDTO updateWorkOrderNotes ( WorkOrderNotesRequestDTO req ) throws Exception {
 
         WorkOrderNotesResponseDTO response = new WorkOrderNotesResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        workOrder.setAttachmentGrp(req.getAttachmentGrp());
+        workOrderDAO.saveGWorkOrders(workOrder);
         long workOrderMtsn = memoService.saveMemo( "G", userInfo.getBusinessUnit(), req.getText(), workOrder.getWorkOrderNoteMtsn() );
         workOrderDAO.updateWorkOrderMtsn( req.getWorkOrder(), workOrderMtsn, req.getBusinessUnit() );
         WorkOrderNotesRequestDTO ret = new WorkOrderNotesRequestDTO();
         ret.setWorkOrder(req.getWorkOrder());
         ret.setBusinessUnit( req.getBusinessUnit() );
+        ret.setAttachmentGrp(workOrder.getAttachmentGrp());
         response = getWorkOrderNotes( ret );
 
         return response;
