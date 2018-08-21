@@ -1,5 +1,9 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -24,11 +28,15 @@ public class GWorkOrdersPickList  implements java.io.Serializable {
      private String receiverNumber;
      private String serialNumber;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String heatCode;
      private String lowerWorkOrder;
      private String hostMrpType;
      private String hostOrganization;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String llComponentBomConfigId;
 
