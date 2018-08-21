@@ -14,6 +14,8 @@ class WOOpStepRelController extends MasterDataController {
         this.fromState = $stateParams.fromState;
         this.userData = dataService.getUser().getUserData();
         this.domain = mdworkorderdomain;
+        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+        this.maxRouteRev = this.domain.selectedListRow.routeRev;
         this.woOpStepRelService = woOpStepRelService;
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -432,9 +434,10 @@ class WOOpStepRelController extends MasterDataController {
 
 
     getRouteCodeData() {
-        if (this.domain.selectedListRow) {
+        if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev) {
             let params = {
                 "workOrder": this.domain.selectedListRow.workOrder,
+                "routeRev": this.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             }
 
