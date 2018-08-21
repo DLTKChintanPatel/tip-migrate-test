@@ -1,4 +1,4 @@
-// LINT_TAG 361171A5E25C4F50B8AF106A05FFE48898B46A86C26D8E8A9502BA4E3C0F3D5B
+// LINT_TAG 5880F94F59BDD0A290D72CDCE805D5DCD45BF51F5692358A3DC3B9AC628D9CA8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -267,7 +267,7 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         }
 
         
-        if (fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {           
+        if (thisScope.settings.maxAttachmentSize > 0 && fileRef.size > thisScope.settings.maxAttachmentSize * 1048576) {           
             
             modalSettings = getDefaultModalSettings();
 

@@ -1,3 +1,4 @@
+// LINT_TAG 4EF05CF59A62507EB7B4E08368029A1DFFC9DF0AD99564F2174F8CCDF41BCCC8
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -15,7 +16,9 @@ class WONotesController extends MasterDataController {
         this.domain = mdworkorderdomain;
         this.woNotesService = woNotesService;
         this.parentScope = $scope.$parent.$parent.vm;
+        this.changed = false;
         this.workOrderNotes = {};
+        this.isDataLoading = false;
 
         $scope.$on( 'tip:logout', () => {
             $log.info("woNotes tip:logout");
@@ -32,9 +35,9 @@ class WONotesController extends MasterDataController {
         });
 
         this.workOrderAttachSettings = {
-            "isViewOnly":          true,
+            "isViewOnly":          this.domain.screenIsViewOnly,
             "moduleType":          "G",
-            "canInsertAttachment": false,
+            "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -42,6 +45,26 @@ class WONotesController extends MasterDataController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+
+        $scope.$on('WORK_ORDER_SAVE', (event, arg) => {
+            this.saveWorkOrderNotesData();
+        });
+
+        $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
+            if(self.domain.recordEdited){
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessWorkOrder').modal('show');   
+            }
+        });
+
+        $scope.$on('WORK_ORDER_CHANGED', (event, arg) => {
+            this.activate();
+        });
+
+        $scope.$on('WO_RECORD_CHANGED', (event, arg) => {
+            this.activate();
+        });
 
         this.activate();
 
@@ -53,9 +76,20 @@ class WONotesController extends MasterDataController {
             this.getWorkOrderNotes();
     }
 
+    dataChanged(evnt){
+        if(!this.isDataLoading){
+            this.domain.recordEdited = true;
+        }
+    }
+
+    saveAttachments (attachmentGrp) {
+        this.workOrderAttachSettings.attachmentGrp = attachmentGrp;
+        this.dataChanged();
+    }
 
     getWorkOrderNotes(){
         if(this.domain.selectedListRow) {
+            this.dataLoading = true;
             let request = {
                 "workOrder": this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit
@@ -72,32 +106,38 @@ class WONotesController extends MasterDataController {
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp
                         this.domain.setWorkOrderNotesData(data);
                     }
+                    setTimeout(() => {
+                        this.isDataLoading = false;
+                    },600);
             });
         }
     }
-    
         
-    saveWorkOrderNotesData(){
+    saveWorkOrderNotesData() {
+        if (this.domain.recordEdited) {
+            this.isDataLoading = true;
+            let request = {
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "text": this.workOrderNotes.text,
+                "attachmentGrp": this.workOrderAttachSettings.attachmentGrp
+            };
 
-        let request = {
-            "workOrder": this.domain.selectedListRow.workOrder,
-            "businessUnit": this.userData.businessUnit,
-            "text": this.workOrderNotes.text
+            this.woNotesService.updateWorkOrderNotes(request)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message && data.messageType == 'ERROR') {
+                        self.$state.go('error', { data: data.message });
+                    }
+                    else {
+                        this.workOrderNotes.text = data.text;
+                        this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
+                        this.domain.setWorkOrderNotesData(data);
+                        this.domain.recordEdited = false;
+                        setTimeout(() => { this.isDataLoading = false; }, 600);
+                    }
+                });
         }
-
-        this.woNotesService.updateWorkOrderNotes(request)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message && data.messageType == 'ERROR') {
-                    self.$state.go('error', { data: data.message });
-                } 
-                else{
-                    this.workOrderNotes.text = data.text;
-                    this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
-                    this.domain.setWorkOrderNotesData(data);
-                }
-            });
-
     }
 
 

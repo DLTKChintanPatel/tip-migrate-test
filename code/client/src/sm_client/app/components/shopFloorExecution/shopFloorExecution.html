@@ -611,7 +611,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER}}</label>
-                            <input type="text" class="text-uppercase" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly">
+                            <input type="text" class="" style="width: 400px" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated || vm.recordIsViewOnly" capitalize="true">
                             <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()" ng-disabled="vm.recordIsViewOnly || vm.sfeViewOnly">Add</button>
                         </div>
                     </div>
@@ -698,11 +698,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="serialPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="serialPartNumber" ng-model="vm.partNumber" ng-readonly="true">
+                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" ng-model="vm.partNumber" ng-readonly="true" capitalize="true">
                     </div>
                     <div class="col-xs-6">
                         <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true">
+                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
@@ -969,11 +969,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="serialPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="witnessSerialPartNumber" ng-model="vm.partNumber" ng-readonly="true">
+                        <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" ng-model="vm.partNumber" ng-readonly="true" capitalize="true">
                     </div>
                     <div class="col-xs-6">
                         <label for="serialWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control text-uppercase" style="width: 250px" id="witnessSerialWorkOrder" ng-model="vm.woNumber" ng-readonly="true">
+                        <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" ng-model="vm.woNumber" ng-readonly="true" capitalize="true">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">

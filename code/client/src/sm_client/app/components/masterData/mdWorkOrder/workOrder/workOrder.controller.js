@@ -1,4 +1,4 @@
-// LINT_TAG F832E606F8ABF99867A13CD9DBAFAA4C1FEA725B84355430501C2ACFE2A29FA0
+// LINT_TAG 5F2052DC9F1A5F889F443C8F98FCEFED321C36AD31E4BD32006E1F584E418747
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -23,9 +23,7 @@ class WorkOrderController extends MasterDataController {
         this.domain = mdworkorderdomain;
         this.workOrderService = workOrderService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if (this.domain.currentWorkOrderData === undefined || this.domain.currentWorkOrderData === null) {
-            this.domain.currentWorkOrderData = {};
-        }
+        this.workOrderData = {};
         let self = this;
         $scope.$on('tip:logout', () => {
             $log.info("workOrder tip:logout");
@@ -52,7 +50,6 @@ class WorkOrderController extends MasterDataController {
 
         $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
             self.domain.newRecord = false
-            self.domain.alreadyCreated = true;
             self.activate();
         });
 
@@ -65,11 +62,11 @@ class WorkOrderController extends MasterDataController {
         };
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
-            //if(self.domain.recordEdited){
-            //    event.preventDefault();
-            //    self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-            //    angular.element('#warningMessWorkOrder').modal('show');   
-            //}
+            if(self.domain.recordEdited){
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessWorkOrder').modal('show');   
+            }
         });
 
 
@@ -89,9 +86,9 @@ class WorkOrderController extends MasterDataController {
         let self = this;
         this.isDataLoading = true
         if(this.domain.selectedListRow && !this.domain.newRecord) {
-            this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);
-        } else if(this.domain.newRecord && !this.domain.alreadyCreated) {
-            this.domain.currentWorkOrderData = {};
+            this.workOrderData = angular.copy(this.domain.selectedListRow);
+        } else if(this.domain.newRecord) {
+            this.workOrderData = {};
         }
         this.getWoStepRelationData();
         this.loadDefaultData();
@@ -102,18 +99,17 @@ class WorkOrderController extends MasterDataController {
         this.skipSpecificRouting = true;
         this.isPnMessageFromSave = false;
         this.pnChanged = false
-        if(this.domain.newRecord && !this.domain.alreadyCreated) {
+        if(this.domain.newRecord) {
             this.populateFields();
-            this.domain.alreadyCreated = true;
         }
         setTimeout(function(){
-            self.isDataLoading =  false
-        },600)
+            self.isDataLoading = false;
+        },600);
     }
 
     dataChanged(evnt){
         if(!this.isDataLoading){
-            this.domain.recordEdited = true
+            this.domain.recordEdited = true;
         }
     }
 
@@ -162,16 +158,16 @@ class WorkOrderController extends MasterDataController {
     }
 
     populateFields () {
-        if(!this.domain.currentWorkOrderData.workOrderStatus) {
-            this.domain.currentWorkOrderData.workOrderStatus = 'REL';
+        if(!this.workOrderData.workOrderStatus) {
+            this.workOrderData.workOrderStatus = 'REL';
         }
-        if(!this.domain.currentWorkOrderData.workOrderType) {
-            this.domain.currentWorkOrderData.workOrderType = 'P';
+        if(!this.workOrderData.workOrderType) {
+            this.workOrderData.workOrderType = 'P';
         }
     }
 
     saveRecord() {
-        if ((!this.domain.currentWorkOrderData.orderQty && this.domain.currentWorkOrderData.orderQty !== 0) || this.domain.currentWorkOrderData.orderQty == 0) {
+        if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
             this.warningMessage = this.vari[0].ENTER_ORDER_QTY;
             angular.element('#warningMessWorkOrder').modal('show');
             this.isOrderQtyBlank = true;
@@ -185,7 +181,7 @@ class WorkOrderController extends MasterDataController {
                 isNew: this.domain.newRecord,
                 specificRoutingInit : this.specificRoutingInit,
                 skipSpecificRouting: this.skipSpecificRouting,
-                workOrderRecord: this.domain.currentWorkOrderData,
+                workOrderRecord: this.workOrderData,
                 woOperationStepsList : this.opStepListGridDataS
             }
             var self = this;
@@ -208,6 +204,7 @@ class WorkOrderController extends MasterDataController {
                         angular.element('#warningMessWorkOrder').modal('show');
                     }
                 } else {
+                    this.isDataLoading = true;
                     if (self.domain.newRecord == true) {
                         self.domain.currentGridResults.push(data.data.workOrder);
                         self.domain.currentWoRecordIndex = (self.domain.currentGridResults.length - 1);
@@ -216,12 +213,13 @@ class WorkOrderController extends MasterDataController {
                         self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data.data.workOrder;
                         self.domain.selectedListRow = data.data.workOrder;
                     }
-                    this.domain.currentWorkOrderData = angular.copy(this.domain.selectedListRow);   
+                    this.workOrderData = angular.copy(this.domain.selectedListRow);
+                    this.convertDates(this.workOrderData);
                     this.opStepListGridData = data.data.woOperationStepsList
                     self.domain.newRecord = false;
-                    self.domain.alreadyCreated = true;
                     self.domain.recordEdited = false;
                     self.skipSpecificRouting = true;
+                    setTimeout(() => { this.isDataLoading = false; }, 600);
                 }
             });
         }
@@ -263,8 +261,8 @@ class WorkOrderController extends MasterDataController {
     }
 
     validateAndPopulatePartNumData(){
-        if(this.domain.currentWorkOrderData.partNumber){
-            this.domain.currentWorkOrderData.partNumber = this.domain.currentWorkOrderData.partNumber.toUpperCase();
+        if(this.workOrderData.partNumber){
+            this.workOrderData.partNumber = this.workOrderData.partNumber.toUpperCase();
             if(!this.skipPartValidation && this.pnChanged){
             this.validatePartNumAndPopulateData();
             }
@@ -307,8 +305,8 @@ class WorkOrderController extends MasterDataController {
     validatePartNumAndPopulateData() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            partNumber: this.domain.currentWorkOrderData.partNumber? this.domain.currentWorkOrderData.partNumber.toUpperCase(): "",
-            workOrder: this.domain.currentWorkOrderData.workOrder? this.domain.currentWorkOrderData.workOrder.toUpperCase():""
+            partNumber: this.workOrderData.partNumber? this.workOrderData.partNumber.toUpperCase(): "",
+            workOrder: this.workOrderData.workOrder? this.workOrderData.workOrder.toUpperCase():""
         }
         this.dataService.validatePartNumAndPopulateData(params).then(data => {
                 $log.info('partValidateAndData: ', data);
@@ -322,14 +320,14 @@ class WorkOrderController extends MasterDataController {
                         // this. validPnQuestionAsked = true;
                         angular.element('#partNumYesNoModel').modal('show');
                     } else {
-                        this.domain.currentWorkOrderData.partRevision = data.data.partRevision;
-                        this.domain.currentWorkOrderData.snPattern = data.data.snPattern;
-                        this.domain.currentWorkOrderData.partStdCost = data.data.partStdCost;
-                        this.domain.currentWorkOrderData.planner = data.data.partPlanner;
-                        this.domain.currentWorkOrderData.productGroup = data.data.prodGroup;
-                        this.domain.currentWorkOrderData.productSubgroup = data.data.productSubgroup;
-                    this.domain.currentWorkOrderData.routeCodeSn = data.data.routeCodeSn;
-                        this.domain.currentWorkOrderData.fracasIdentifier = data.data.fracasIdentifier;
+                        this.workOrderData.partRevision = data.data.partRevision;
+                        this.workOrderData.snPattern = data.data.snPattern;
+                        this.workOrderData.partStdCost = data.data.partStdCost;
+                        this.workOrderData.planner = data.data.partPlanner;
+                        this.workOrderData.productGroup = data.data.prodGroup;
+                        this.workOrderData.productSubgroup = data.data.productSubgroup;
+                        this.workOrderData.routeCodeSn = data.data.routeCodeSn;
+                        this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
                         this.skipPartValidation = true;
                     }
                 }
@@ -337,13 +335,13 @@ class WorkOrderController extends MasterDataController {
     }
 
     clearPartAssociatedData(){
-        this.domain.currentWorkOrderData.partRevision = "";
-        this.domain.currentWorkOrderData.snPattern = "";
-        this.domain.currentWorkOrderData.partStdCost = "";
-        this.domain.currentWorkOrderData.planner = "";
-        this.domain.currentWorkOrderData.productGroup = "";
-        this.domain.currentWorkOrderData.productSubgroup = "";
-        this.domain.currentWorkOrderData.fracasIdentifier = "";
+        this.workOrderData.partRevision = "";
+        this.workOrderData.snPattern = "";
+        this.workOrderData.partStdCost = "";
+        this.workOrderData.planner = "";
+        this.workOrderData.productGroup = "";
+        this.workOrderData.productSubgroup = "";
+        this.workOrderData.fracasIdentifier = "";
     }
 
     partNumValidateYes(){
@@ -382,27 +380,25 @@ class WorkOrderController extends MasterDataController {
     }
 
     selectWorkOrderFind(data){
-        angular.element( '#WorkOrderFind' ).modal( 'hide' );
-        if(this.queryWO){
+        angular.element('#WorkOrderFind').modal('hide');
+        if (this.queryWO) {
             this.domain.currentWorkOrderData.workOrder = data.workOrder;
-        }else if(this.queryWOTemplateUsed){
+        } else if (this.queryWOTemplateUsed) {
             this.domain.currentWorkOrderData.woRoutingTemplate = data.workOrder;
-        }else{
+        } else {
             this.warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
             this.warningMessage = this.warningMessage.replace("%1%", data.workOrder);
             angular.element('#warningMessWorkOrder').modal('show');
-            this.domain.currentWorkOrderData.woRoutingTemplate = data.woRoutingTemplate;
-            this.domain.currentWorkOrderData.woRoutingTemplateRev = data.woRoutingTemplateRev;
-            this.domain.currentWorkOrderData.templateRoutingSeqIdUsed = data.templateRoutingSeqIdUsed;
-            this.domain.currentWorkOrderData.templateRouteCodeUsed = "";
-            this.domain.currentWorkOrderData.templateRouteRevUsed = "";
-            this.domain.currentWorkOrderData.templateRouteNumberUsed = "";
-            this.domain.currentWorkOrderData.mrpRouteRev = "";
-            this.domain.currentWorkOrderData.routingFromHost = false;
+            this.workOrderData.woRoutingTemplate = data.woRoutingTemplate;
+            this.workOrderData.woRoutingTemplateRev = data.woRoutingTemplateRev;
+            this.workOrderData.templateRoutingSeqIdUsed = data.templateRoutingSeqIdUsed;
+            this.workOrderData.templateRouteCodeUsed = "";
+            this.workOrderData.templateRouteRevUsed = "";
+            this.workOrderData.templateRouteNumberUsed = "";
+            this.workOrderData.mrpRouteRev = "";
             this.skipSpecificRouting = false;
             this.domain.recordEdited = true;
         }
-
     }
 
     insertPartNumber() {
@@ -412,7 +408,7 @@ class WorkOrderController extends MasterDataController {
 
     partNumberFindFormGridClickOK(data) {
         angular.element('#partNumberQuery').modal('hide');
-        this.domain.currentWorkOrderData.partNumber = data[0].partNumber;
+        this.workOrderData.partNumber = data[0].partNumber;
         this.validateAndPopulatePartNumData();
     }
 
@@ -423,7 +419,7 @@ class WorkOrderController extends MasterDataController {
 
     projectFindFormGridClickOK(data){
         angular.element('#projectQuery').modal('hide');
-        this.domain.currentWorkOrderData.project = data[0].project;
+        this.workOrderData.project = data[0].project;
     }
 
     openContractFindForm() {
@@ -433,7 +429,7 @@ class WorkOrderController extends MasterDataController {
 
     contractFindFormGridClickOK (data) {
         angular.element('#contractQuery').modal('hide');
-        this.domain.currentWorkOrderData.contract = data[0].contract;
+        this.workOrderData.contract = data[0].contract;
     }
     
     queryProductGroup() {
@@ -443,7 +439,7 @@ class WorkOrderController extends MasterDataController {
 
     productGroupFindFormGridClickOK(data) {
         angular.element('#productGroupQuery').modal('hide');
-        this.domain.currentWorkOrderData.productGroup = data[0].productGroup;
+        this.workOrderData.productGroup = data[0].productGroup;
     }
 
     openProductSubGroupFindForm() {
@@ -453,7 +449,7 @@ class WorkOrderController extends MasterDataController {
 
     productSubGroupFindFormGridClickOK(data) {
         angular.element('#productSubGroupQuery').modal('hide');
-        this.domain.currentWorkOrderData.productSubgroup = data[0].productSubgroup;
+        this.workOrderData.productSubgroup = data[0].productSubgroup;
     }
     
     openCustomerFindForm() {
@@ -463,7 +459,7 @@ class WorkOrderController extends MasterDataController {
 
     customerFindFormGridClickOK(data) {
         angular.element('#customerQuery').modal('hide');
-        this.domain.currentWorkOrderData.customerId = data[0].customer;
+        this.workOrderData.customerId = data[0].customer;
     }
 
     openRouteCode() {
@@ -476,22 +472,43 @@ class WorkOrderController extends MasterDataController {
         this.warningMessage = this.vari[0].ROUTING_TEMPLATE_APPLIED_WO;
         this.warningMessage = this.warningMessage.replace("%1%", routeCodeRowData.routeCode);
         angular.element('#warningMessWorkOrder').modal('show');
-        this.domain.currentWorkOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
-        this.domain.currentWorkOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
-        this.domain.currentWorkOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
-        this.domain.currentWorkOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-        this.domain.currentWorkOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
-        this.domain.currentWorkOrderData.woRoutingTemplate = "";
-        this.domain.currentWorkOrderData.woRoutingTemplateRev = "";
+        this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
+        this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
+        this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
+        this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
+        this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+        this.workOrderData.woRoutingTemplate = "";
+        this.workOrderData.woRoutingTemplateRev = "";
         this.skipSpecificRouting = false;
         this.domain.recordEdited = true;
     }
 
     // End Find Form
 
+    convertDates( elem ) {
+        if ( elem.adddate ) {
+            elem.adddate = new Date(elem.adddate);
+        }
+        if ( elem.jobdate ) {
+            elem.jobdate = new Date(elem.jobdate);
+        }
+        if ( elem.schCompleteDate ) {
+            elem.schCompleteDate = new Date(elem.schCompleteDate);
+        }
+        if ( elem.configEffDate ) {
+            elem.configEffDate = new Date(elem.configEffDate);
+        }
+        if ( elem.dateModifiedRouting ) {
+            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+        }
+        if ( elem.hostLastImportDate ) {
+            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
+    }
+
     convertDate(){
-        this.dateModifiedRouting = this.dateToFrmtDate(this.domain.currentWorkOrderData.dateModifiedRouting);
-}
+        this.dateModifiedRouting = this.dateToFrmtDate(this.workOrderData.dateModifiedRouting);
+    }
 
     getWoStepRelationData() {
         this.opStepListGridData = []
@@ -499,6 +516,7 @@ class WorkOrderController extends MasterDataController {
 
             let params = {
                 "workOrder": this.domain.selectedListRow.workOrder,
+                "routeRev":   this.domain.selectedListRow.routeRev,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             }
 
