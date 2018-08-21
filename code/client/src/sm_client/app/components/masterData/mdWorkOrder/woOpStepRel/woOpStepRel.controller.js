@@ -384,13 +384,27 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
 
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length != 0) {
-                self.newRec = self.opStepListGridData.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRec);
+            // var keys = e.component.getSelectedRowKeys();
+            // if (keys.length != 0) {
+            //     self.newRec = self.opStepListGridData.indexOf(e.data);
+            //     e.component.selectRowsByIndexes(self.newRec);
+            // }
+            var index = self.opStepListGridData.indexOf( e.data );
+            if(self.opRecordedEdited == true && index != self.selectedStepIndex){
+               e.cancel = true;
             }
 
         };
+
+        gridConfig.onCellClick = ( e ) => {
+            if(self.opRecordedEdited == false){
+                self.newRec = self.opStepListGridData.indexOf( e.data );
+                e.component.selectRowsByIndexes( self.newRec );
+            }else{
+                e.cancel = true;
+            }
+            
+        }
 
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             $.each(columns, function (index, col) {
