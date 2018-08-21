@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                <input id="workOrder" class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord" ng-model="vm.workOrderData.workOrder">
+                <input id="workOrder" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || !vm.domain.newRecord" ng-model="vm.workOrderData.workOrder" capitalize="true">
                 <span ng-click="vm.queryWorkOrder()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -22,18 +22,18 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
-                <input id="partNumber" class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber">
+                <input id="partNumber" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber" capitalize="true">
                 <span ng-click="vm.insertPartNumber()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partRevision">{{vm.vari[0].PART_REVISION}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partRevision">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partRevision" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="snPattern">{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.snPattern">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.snPattern" capitalize="true">
             </div>
         </div>
 
@@ -44,11 +44,11 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="subjobNum">{{vm.vari[0].SUB_JOB_NUMBER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.subjobNum">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.subjobNum" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="customerId">{{vm.vari[0].CUSTOMER_NUM}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.customerId">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.customerId" capitalize="true">
                 <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
@@ -61,7 +61,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="orderQty">{{vm.vari[0].ORDER_QUANTITY}}</label>
-                <input id="orderQty" class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.orderQty">
+                <input id="orderQty" class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.orderQty" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_RELEASED}}</label>
@@ -76,18 +76,18 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="contract">{{vm.vari[0].CONTRACT}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.contract">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.contract" capitalize="true">
                 <span ng-click="vm.openContractFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="woPriority">{{vm.vari[0].WORK_ORDER_PRIORITY}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.woPriority">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.woPriority" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="woOffset">{{vm.vari[0].WORKORDER_OFFSET}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.woOffset">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.woOffset" capitalize="true">
             </div>
         </div>
 
@@ -106,35 +106,35 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="bomConfigId">{{vm.vari[0].BOM_CONF_ID}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.bomConfigId">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.bomConfigId" capitalize="true">
             </div>
         </div>
 
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="productGroup">{{vm.vari[0].PRODUCT_GROUP}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.productGroup">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.productGroup" capitalize="true">
                 <span ng-click="vm.queryProductGroup()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="productSubgroup">{{vm.vari[0].PROD_SUB_GROUP}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.productSubgroup">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.productSubgroup" capitalize="true">
                 <span ng-click="vm.openProductSubGroupFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="acctClassCode">{{vm.vari[0].ACCT_CLASS_CODE}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.acctClassCode">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.acctClassCode" capitalize="true">
             </div>
         </div>
 
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="repairNumber">{{vm.vari[0].REPAIR_NUMBER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.repairNumber">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.repairNumber" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="workSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
@@ -154,7 +154,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].SERIAL_NUMBER}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderDaa.serialNum">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderDaa.serialNum" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState, onValueChanged: vm.checkBoxValueChanged }" ng-model="vm.workOrderData.currentSnAssigOnly"></div>
@@ -165,15 +165,15 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="partStdCost">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partStdCost">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.partStdCost" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="actualCost">{{vm.vari[0].ACTUAL_COST}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.actualCost">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.actualCost" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="totalIncurredCost">{{vm.vari[0].TOTAL_INCUR_COST}}</label>
-                <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost">
+                <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.totalIncurredCost" capitalize="true">
             </div>
         </div>
         <div class="grooveBorder row" style="margin-top: 10px;">
@@ -191,15 +191,15 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="templateRouteCodeUsed">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.templateRouteCodeUsed">
+                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.templateRouteCodeUsed" capitalize="true">
                     <span ng-click="vm.openRouteCode()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteRevUsed">{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteRevUsed">
-<!--                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteRevUsed">-->
+                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteRevUsed" capitalize="true">
+<!--                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteRevUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <button class="btn btn-primary btn-md" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" type="button" name="button">{{vm.vari[0].COMPLETE}}</button>
@@ -209,13 +209,13 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteNumberUsed">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteNumberUsed">
-                    <!--<input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteNumberUsed">-->
+                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">
+                    <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.mrpRouteRev">
-<!--                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.mrpRouteRev">-->
+                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">
+<!--                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
@@ -237,15 +237,15 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="woRoutingTemplate">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplate">
+                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplate" capitalize="true">
                     <span class="form-control-feedback" ng-hide="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="woRoutingTemplateRev">{{vm.vari[0].WO_TEMPLATE_REV}}</label>
-                    <input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.woRoutingTemplateRev">
-                    <!--<input class="form-control  text-uppercase input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplateRev">-->
+                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.woRoutingTemplateRev" capitalize="true">
+                    <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplateRev" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
@@ -291,7 +291,7 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="date" class="form-control  text-uppercase input-sm" ng-disabled="true" ng-model="vm.dateModifiedRouting">
+                <input type="date" class="form-control   input-sm" ng-disabled="true" ng-model="vm.dateModifiedRouting" capitalize="true">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].REVISED_BY}}</label>

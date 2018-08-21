@@ -1,3 +1,4 @@
+// LINT_TAG C4FD7B3105CFA1484EEE9CD8EFA477AB1ED3CAE2DB9CF541A3149EEF2D6CB4A1
 import angular from 'angular';
 import RestServiceProvider from './dataservice/restServiceProvider';
 import DataService from './dataservice/dataService';
@@ -22,17 +23,18 @@ export default angular.module('app.common', [
             link: function(scope, element, attrs, modelCtrl) {
                 attrs.$observe('capitalize', function(value){
                     if(value){
-                        var capitalize = function(inputValue) {
+                        let capitalize = function(inputValue) {
                             if (inputValue == undefined) inputValue = '';
-                            var capitalized = inputValue.toUpperCase();
+                            let capitalized = inputValue.toUpperCase();
                             if (capitalized !== inputValue) {
                                 // see where the cursor is before the update so that we can set it back
-                                var selection = element[0].selectionStart;
+                                let selectionStart = element[0].selectionStart;
+                                let selectionEnd = element[0].selectionEnd;
                                 modelCtrl.$setViewValue(capitalized);
                                 modelCtrl.$render();
                                 // set back the cursor after rendering
-                                element[0].selectionStart = selection;
-                                element[0].selectionEnd = selection;
+                                element[0].selectionStart = selectionStart;
+                                element[0].selectionEnd = selectionEnd;
                             }
                         return capitalized;
                         }
