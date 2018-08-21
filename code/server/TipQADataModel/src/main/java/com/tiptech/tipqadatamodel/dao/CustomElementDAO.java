@@ -1,4 +1,4 @@
-// LINT_TAG 1EFEB174C06221A67402277D0E163F72999A4C4CE0DDDBEDEED6D2FAA27A47FF
+// LINT_TAG A6D401A0C17CF7DDA54BFDA3EF265460870E7C20210B42CB7BEA46C5DF1748AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,15 +30,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "CustomElementDAO")
 @Transactional
 public class CustomElementDAO extends BaseDAO {
-    
-//    public List<GUiCustomRecords> getAllCustomRecord(long moduleFk, long moduleRev) {
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-//        cr.add(Restrictions.eq("moduleFk", moduleFk));
-//        cr.add(Restrictions.le("moduleRev", moduleRev));
-//        List<GUiCustomRecords> result = cr.list();
-//        return result;
-//    }
     
     public GUiElementsData getAlreadySavedData(long elementId, long moduleSn) {
         Session session = sessionFactory.getCurrentSession();
@@ -134,14 +125,6 @@ public class CustomElementDAO extends BaseDAO {
         return customRecords;
     }
     
-//    public GUiCustomRecords getCustomRecordByPk(long customRecordsPk) {
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(GUiCustomRecords.class);
-//        cr.add(Restrictions.eq("GUiCustomRecordsPk", customRecordsPk));
-//        GUiCustomRecords result = (GUiCustomRecords) cr.uniqueResult();
-//        return result;
-//    }
-    
     public GUiElements getUiElementByPk(long elementPk) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUiElements.class);
@@ -149,31 +132,6 @@ public class CustomElementDAO extends BaseDAO {
         GUiElements result = (GUiElements) cr.uniqueResult();
         return result;
     }
-    
-//    public List<GUiElements> getAllCustomElements(List<Long> gUiCustomRecordsFk, long moduleRev) {
-//        StringBuilder sql = new StringBuilder(2048);
-//        sql.append("SELECT alpha.*\n" +
-//                    "FROM G_UI_ELEMENTS alpha\n" +
-//                    "INNER JOIN\n" +
-//                    "  (SELECT ELEMENT_ID,\n" +
-//                    "    MAX(REVISION) REVISION\n" +
-//                    "  FROM G_UI_ELEMENTS\n" +
-//                    "  WHERE G_UI_CUSTOM_RECORDS_FK IN (:gUiCustomRecordsFk)\n" +
-//                    "  GROUP BY ELEMENT_ID\n" +
-//                    "  ) beta\n" +
-//                    "ON alpha.ELEMENT_ID = beta.ELEMENT_ID\n" +
-//                    "   AND alpha.REVISION = beta.REVISION "+
-//                    "   AND alpha.R_STATUS = 'A' ");
-//            
-//        //Get current session and create query:
-//        Session session = sessionFactory.getCurrentSession();
-//        NativeQuery query = session.createNativeQuery(sql.toString());
-//        query.addEntity(GUiElements.class);
-//        query.setParameterList("gUiCustomRecordsFk", gUiCustomRecordsFk);
-//        //Execute query and get response:
-//        List<GUiElements> uiElements = query.list();
-//        return uiElements;
-//    }
     
     public List<GUiElements> getAllElementsByPk(List<Long> gUiElementsPk) {
         Session session = sessionFactory.getCurrentSession();
@@ -301,24 +259,6 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElements> result = query.list();
         return result;
     }
-//    
-//    public List<GUiElements> getCustomElement(String label, String elementType, String businessUnit) {
-//        Session session = sessionFactory.getCurrentSession();
-//        Criteria cr = session.createCriteria(GUiElements.class);
-//        if(!StringHelper.isNullorEmpty(label)){
-//           if(label.contains("%") || label.contains("_")){
-//               cr.add(Restrictions.like("label", label));
-//           }else{
-//               cr.add(Restrictions.eq("label", label));
-//           }
-//        }
-//        if(!StringHelper.isNullorEmpty(elementType)){
-//            cr.add(Restrictions.eq("elementType", elementType));
-//        }
-//        cr.add(Restrictions.eq("businessUnit", businessUnit));
-//        List<GUiElements> result = cr.list();
-//        return result;
-//    }
     
     public List<GUiRecordsToElements> getElementsByCustomRecord(long guiCustomRecordsPk) {
         Session session = sessionFactory.getCurrentSession();

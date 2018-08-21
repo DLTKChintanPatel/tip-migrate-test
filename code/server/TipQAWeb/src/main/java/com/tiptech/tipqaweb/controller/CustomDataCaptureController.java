@@ -1,4 +1,4 @@
-// LINT_TAG 73AB9E890CB3486DCC76BCAD36F7AD9C86595FB74470A93730368726E12435EA
+// LINT_TAG DE2A60E1956BB7A753EB0CCD37D1422B34345E56D91FC54044D128ED0FB547F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,6 @@ public class CustomDataCaptureController {
     @Autowired
     CustomDataCaptureService customDataCaptureService;
     
-    
     @RequestMapping(value = "/dataCapture/activationStatus", method = RequestMethod.PUT)
     public @ResponseBody CustomElementActivationResponseDTO getActivationStatus(@RequestBody CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
@@ -89,36 +88,6 @@ public class CustomDataCaptureController {
         }
         return response;
     }
-    
-//    @RequestMapping(value = "/dataCapture/updateRecordsToElementsRelation", method = RequestMethod.PUT)
-//    public @ResponseBody UpdateUiRecordsToElementsRelResponseDTO updateRecordsToElementsRelation(@RequestBody UpdateUiRecordsToElementsRelRequestDTO request) {
-//        UpdateUiRecordsToElementsRelResponseDTO response = null;
-//        try {
-//            if(request != null && request.validate()){
-//                response = customDataCaptureService.updateRecordsToElementsRelation(request);
-//            }
-//        } catch (Exception e) {
-//            response = new UpdateUiRecordsToElementsRelResponseDTO();
-//            logger.error(e.getMessage(), e);
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
-    
-//    @RequestMapping(value = "/dataCapture/deleteElement", method = RequestMethod.PUT)
-//    public @ResponseBody CustomElementDeleteResponseDTO deleteElement(@RequestBody CustomElementDeleteRequestDTO request) {
-//        CustomElementDeleteResponseDTO response = null;
-//        try {
-//            if(request != null && request.validate()){
-//                response = customDataCaptureService.deleteElement(request);
-//            }
-//        } catch (Exception e) {
-//            response = new CustomElementDeleteResponseDTO();
-//            logger.error(e.getMessage(), e);
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
     
     @RequestMapping(value = "/dataCapture/getSavedData", method = RequestMethod.PUT)
     public @ResponseBody CustomElementGetSaveDataResponseDTO getSavedData(@RequestBody CustomElementGetSaveDataRequestDTO request) {
