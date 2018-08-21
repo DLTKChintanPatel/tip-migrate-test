@@ -422,6 +422,23 @@ public class WorkOrderService {
                 if(opSteps != null && !opSteps.isEmpty()){
                     for(WoOpStepResultDTO op : opSteps){
                         op.setRouteRev(workOrderNew.getRouteRev());
+
+                        if(StringHelper.isNullorEmpty(op.getOperationStatus())){
+                            op.setOperationStatus("W");
+                        }
+                        if(op.getQtyAccepted() == null){
+                            op.setQtyAccepted(BigDecimal.ZERO);
+                        }
+                        if(op.getQtyScrap()== null){
+                            op.setQtyScrap(BigDecimal.ZERO);
+                        }
+                        if(op.getQtyNcr()== null){
+                            op.setQtyNcr(BigDecimal.ZERO);
+                        }
+                        if(op.getQtyMfg()== null){
+                            op.setQtyMfg(BigDecimal.ZERO);
+                        }
+
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
@@ -566,8 +583,7 @@ public class WorkOrderService {
         WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
         
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
-        List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrder.getRouteRev());
+        List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev());
         
         response.setWoOpStepList(WoOpStepRelList);
         return response;
