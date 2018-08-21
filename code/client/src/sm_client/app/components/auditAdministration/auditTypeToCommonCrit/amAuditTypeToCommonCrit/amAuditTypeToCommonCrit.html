@@ -66,7 +66,7 @@
                                     <label for="routeCode">Common Criteria Code</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" class="form-control input-sm uppercase" ng-model="vm.commonCritCode" />
+                                    <input type="text" class="form-control input-sm" ng-model="vm.commonCritCode" capitalize="true"/> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized; this field formerly used the class "uppercase", but that is deprecated because it does not affect the value that goes into the model. -->
                                 </div>
                             </div>
                             <div class="row ">
