@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -38,6 +39,7 @@ public class WoOpStepResultDTO {
     private String skillLevel;
     private String launchExternalType;
     private String stepOrderDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String whoModifiedStep;
     @JsonSerialize(using=JsonDateSerializer.class)
