@@ -292,13 +292,14 @@ class WOOpStepRelController extends MasterDataController {
                     else {
                         if (this.domain.newRecord == true) {
                             this.domain.currentGridResults.push(data.data.workOrder);
-                            this.domain.selectedListRow = data.data.workOrder;
+                            
                             this.domain.currentWORecordIndex = (this.domain.currentGridResults.length - 1);
                         } else {
                             this.domain.currentGridResults[this.domain.currentWORecordIndex] = data.data.workOrder;
-                            this.domain.selectedListRow = data.data.workOrder;
                         }
-
+                        this.domain.selectedListRow = data.data.workOrder;
+                        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+                        this.maxRouteRev = this.domain.selectedListRow.routeRev;
                         this.opStepListGridData = data.data.woOperationStepsList;
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
@@ -384,13 +385,27 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
 
-            var keys = e.component.getSelectedRowKeys();
-            if (keys.length != 0) {
-                self.newRec = self.opStepListGridData.indexOf(e.data);
-                e.component.selectRowsByIndexes(self.newRec);
+            // var keys = e.component.getSelectedRowKeys();
+            // if (keys.length != 0) {
+            //     self.newRec = self.opStepListGridData.indexOf(e.data);
+            //     e.component.selectRowsByIndexes(self.newRec);
+            // }
+            var index = self.opStepListGridData.indexOf( e.data );
+            if(self.opRecordedEdited == true && index != self.selectedStepIndex){
+               e.cancel = true;
             }
 
         };
+
+        gridConfig.onCellClick = ( e ) => {
+            if(self.opRecordedEdited == false){
+                self.newRec = self.opStepListGridData.indexOf( e.data );
+                e.component.selectRowsByIndexes( self.newRec );
+            }else{
+                e.cancel = true;
+            }
+            
+        }
 
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             $.each(columns, function (index, col) {
