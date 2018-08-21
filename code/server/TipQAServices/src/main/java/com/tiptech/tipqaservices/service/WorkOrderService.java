@@ -426,6 +426,23 @@ public class WorkOrderService {
                 List<WoOpStepResultDTO> opSteps = request.getWoOperationStepsList();
                 for(WoOpStepResultDTO op : opSteps){
                     op.setRouteRev(workOrderNew.getRouteRev());
+                    
+                    if(StringHelper.isNullorEmpty(op.getOperationStatus())){
+                        op.setOperationStatus("W");
+                    }
+                    if(op.getQtyAccepted() == null){
+                        op.setQtyAccepted(BigDecimal.ZERO);
+                    }
+                    if(op.getQtyScrap()== null){
+                        op.setQtyScrap(BigDecimal.ZERO);
+                    }
+                    if(op.getQtyNcr()== null){
+                        op.setQtyNcr(BigDecimal.ZERO);
+                    }
+                    if(op.getQtyMfg()== null){
+                        op.setQtyMfg(BigDecimal.ZERO);
+                    }
+                    
                     GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                     BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
                     workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
