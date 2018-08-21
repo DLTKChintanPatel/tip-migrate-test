@@ -568,8 +568,7 @@ public class WorkOrderService {
         WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
         
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GWorkOrders workOrder = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
-        List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrder.getRouteRev());
+        List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev());
         
         response.setWoOpStepList(WoOpStepRelList);
         return response;

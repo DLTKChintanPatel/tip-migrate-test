@@ -11,6 +11,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class WoOpStepRelRequestDTO extends BaseRequestDTO{
     private String workOrder;
+    private Long routeRev;
 
     public String getWorkOrder() {
         return workOrder;
@@ -18,6 +19,14 @@ public class WoOpStepRelRequestDTO extends BaseRequestDTO{
 
     public void setWorkOrder(String workOrder) {
         this.workOrder = workOrder;
+    }
+
+    public Long getRouteRev() {
+        return routeRev;
+    }
+
+    public void setRouteRev(Long routeRev) {
+        this.routeRev = routeRev;
     }
     
 }
