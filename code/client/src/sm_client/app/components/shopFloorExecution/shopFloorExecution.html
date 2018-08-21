@@ -536,8 +536,8 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="customElementsTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType != 'S' && vm.enableCustomDataCapture"  role="presentation" class="tablinks" 
-                            onclick="openTab(event, 'customElements')">
+                    <!-- <li id="customElementsTab" ng-if="vm.domain.currentOperationInfo.operation.launchExternalType != 'S' && vm.enableCustomDataCapture"  role="presentation" class="tablinks" onclick="openTab(event, 'customElements')"> -->
+                    <li id="customElementsTab" ng-if="vm.enableCustomDataCapture"  role="presentation" class="tablinks" onclick="openTab(event, 'customElements')">
                         <a id="mtffresult" ng-attr-title="{{vm.vari[0].SHOP_DATA}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].DATA_COLLECTION}}
                         </a>

@@ -1,4 +1,4 @@
-// LINT_TAG A8A073F9CBA25579331D7F26DC6C4AA94F6514E776D4AF735CA256E61F0FE97D
+// LINT_TAG B9C616F9E08BCD05F32C7376FB6670163E4B8D5E414F5959691D108BD45D0B0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -36,7 +36,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.disableStartingSN = false;
 
         this.activate();
-        this.loadCustomElements();
+        // this.loadCustomElements();
 
         let self = this;
         this.$stateParams = $stateParams;
@@ -325,11 +325,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 this.hideWorkOrderPartRev = true;
             }
         }
-        this.sortableOptionsCustomDataCaptureView = {
-            "connectWith": '#CAIdentificationParentId .tipitem',
-            'ui-floating': true,
-            'disabled': true
-        };
+        // this.sortableOptionsCustomDataCaptureView = {
+        //     "connectWith": '#CAIdentificationParentId .tipitem',
+        //     'ui-floating': true,
+        //     'disabled': true
+        // };
     }
     getGridConfiguration() {
         $log.info('getGridConfiguration');
@@ -898,7 +898,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             "snPopupType": this.dataObject.operation.snPopupType,
             "customPopupRevision": customPopupRevision,
             "itemMasterPartRev": this.dataObject.itemMasterPartRev,
-            "customElementsData": this.getCustomElementDataToSave(),
+            // "customElementsData": this.getCustomElementDataToSave(),
         };
         let fullParams = angular.merge(params, extendParms);
         this.saveTestInspect(fullParams);
@@ -908,10 +908,10 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         if (this.isMultiple) {
             getGridInstance(this.multiDefectGridContainer).saveEditData();
         }
-        if (!this.validateCustomElementData()) {
-            //Return if validation for custom elements fails
-            return;
-        }
+        // if (!this.validateCustomElementData()) {
+        //     //Return if validation for custom elements fails
+        //     return;
+        // }
         if (this.isMissingCompSNPNForFailChain()) {
             this.warningMessage = 'The selected defect code requires a fail chain.  Component serial or part numbers are missing and are required to continue.';
             angular.element('#warningMess').modal('show');

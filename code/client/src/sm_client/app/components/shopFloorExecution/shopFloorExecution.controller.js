@@ -1,4 +1,4 @@
-// LINT_TAG 3F8633F3C4D10AACBBC5FE6AF68F25379C05FD32C602D0D0AF65D41F7D841880
+// LINT_TAG F95AAAD17274045EF9CBE9DACD2B3C7883F268316AB5C86DCD4DF674259511FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -974,7 +974,7 @@ class ShopFloorExecutionController extends ComponentController {
 
             self.enableCompletion( self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive );
             self.enableClockOn( self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive );
-            self.enableShopData( self, isNotAlt && self.canInitiateOp && self.woIsActive );
+            self.enableShopData( self, self.canInitiateOp && self.woIsActive );
             self.enableSerialNumbers( self, self.woIsActive );
             self.enableViewTime( self, isNotAlt );
         }
