@@ -1,3 +1,4 @@
+// LINT_TAG 33EE56B346D6FF0D59BAB0EDF173A1BCAC76629803EDB9AD0C9F4F196098361
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -68,7 +69,7 @@ class LoginIdFindFormController{
 
     getLoginIdListGridConfig(){
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0], this.$scope, this.$compile);
+        gridConfig['columns'] = this.getLoginIdListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -93,7 +94,7 @@ class LoginIdFindFormController{
         return gridConfig; 
     }
 
-    getLoginIdListGridColumns(lang, $scope, $compile){
+    getLoginIdListGridColumns(lang){
         let columns = [
             {
                 alignment: 'center',
@@ -102,7 +103,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.loginId) {
                         container.append(`${options.data.loginId} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             }, 
@@ -143,7 +144,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.partBuyer) {
                         container.append(`${options.data.partBuyer} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownBuyer(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },
@@ -154,7 +155,7 @@ class LoginIdFindFormController{
                 cellTemplate: (container, options) => {
                     if(options.data.partPlanner) {
                         container.append(`${options.data.partPlanner} `);
-                        container.append($compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)($scope));
+                        container.append(this.$compile(`<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownPlanner(${options.rowIndex})"></i>`)(this.$scope));
                     }
                 }
             },

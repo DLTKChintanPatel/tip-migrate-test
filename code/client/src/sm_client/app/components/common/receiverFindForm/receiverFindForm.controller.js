@@ -1,3 +1,4 @@
+// LINT_TAG 79C54DD8F585A0381F4E2541FEA462541380F74C5AF714CC22AF17BBB94A3012
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -96,7 +97,7 @@ class ReceiverFindFormController {
 
     getReceiverListGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getReceiverListGridColumns( this.vari[0], this.$scope, this.$compile );
+        gridConfig.columns = this.getReceiverListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
@@ -135,7 +136,7 @@ class ReceiverFindFormController {
         this.viewInfoDrilldown( this.findForm.inspectedBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
-    getReceiverListGridColumns ( lang, $scope, $compile ) {
+    getReceiverListGridColumns ( lang ) {
         this.columns = [
             {
                 "alignment": 'center',
@@ -179,7 +180,7 @@ class ReceiverFindFormController {
                 "cellTemplate": ( container, options ) => {
                     if ( options.data.inspBy ) {
                         container.append( `${options.data.inspBy} ` );
-                        container.append( $compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>` )( $scope ) );
+                        container.append( this.$compile( `<i class="glyphicon glyphicon-info-sign" ng-click="vm.drilldownInspectedBy(${options.rowIndex})"></i>` )( this.$scope ) );
                     }
                 }
             },

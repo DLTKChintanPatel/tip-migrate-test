@@ -1,4 +1,4 @@
-// LINT_TAG 7E0219A5FDA4D528D7262110D7B9621A07C3F7791E73D7A318C566D1BF548A06
+// LINT_TAG DC77EFA7FCB1A9134C6E186B586D15CE257CF05F3BE499D82047EC60F99628E1
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -14,6 +14,8 @@ class WOOpStepRelController extends MasterDataController {
         this.fromState = $stateParams.fromState;
         this.userData = dataService.getUser().getUserData();
         this.domain = mdworkorderdomain;
+        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+        this.maxRouteRev = this.domain.selectedListRow.routeRev;
         this.woOpStepRelService = woOpStepRelService;
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -470,9 +472,10 @@ class WOOpStepRelController extends MasterDataController {
 
 
     getRouteCodeData() {
-        if (this.domain.selectedListRow) {
+        if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev) {
             let params = {
                 "workOrder": this.domain.selectedListRow.workOrder,
+                "routeRev": this.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             }
 

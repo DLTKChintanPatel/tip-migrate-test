@@ -1,3 +1,4 @@
+// LINT_TAG 5A612D8A204DB333762D99666E5DA8CF0F4A90C862B8293D9818D996DB9EA1A0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
