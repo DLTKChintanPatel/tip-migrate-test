@@ -499,6 +499,7 @@ class WorkOrderController extends MasterDataController {
 
             let params = {
                 "workOrder": this.domain.selectedListRow.workOrder,
+                "routeRev":   this.domain.selectedListRow.routeRev,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             }
 

@@ -100,6 +100,7 @@ class WorkInstructionController extends ComponentController {
     getWoStepRelation ( req ) {
         let params = {
             "workOrder":    req.workOrder,
+            "routeRev":     req.routeRev,
             "businessUnit": this.userData.businessUnit
         };
 

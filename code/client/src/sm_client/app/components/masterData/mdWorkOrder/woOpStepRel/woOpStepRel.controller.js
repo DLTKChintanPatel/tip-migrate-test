@@ -14,8 +14,6 @@ class WOOpStepRelController extends MasterDataController {
         this.fromState = $stateParams.fromState;
         this.userData = dataService.getUser().getUserData();
         this.domain = mdworkorderdomain;
-        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
-        this.maxRouteRev = this.domain.selectedListRow.routeRev;
         this.woOpStepRelService = woOpStepRelService;
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
@@ -25,7 +23,7 @@ class WOOpStepRelController extends MasterDataController {
         }
 
         var self = this;
-        $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
+        $scope.$on('WO_RECORD_CHANGED', function (event, arg) {
             self.activate();
         });
 
@@ -88,7 +86,8 @@ class WOOpStepRelController extends MasterDataController {
     }
 
     activate() {
-        
+        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+        this.maxRouteRev = this.domain.selectedListRow.routeRev;
         this.woOpStepRelGridCanEdit = this.gridCanEdit;
         this.gridListContainer = 'gridListContainer';
         this.operationCodes = [];
