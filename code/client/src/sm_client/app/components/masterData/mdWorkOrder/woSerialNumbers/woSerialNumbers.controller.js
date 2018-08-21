@@ -42,6 +42,14 @@ class WOSerialNumbersController extends MasterDataController {
             }
         });
 
+        $scope.$on('WO_RECORD_CHANGED', function () {
+            self.activate();
+        });
+
+        $scope.$on('WORK_ORDER_CHANGED', function (event, arg) {
+            self.activate();
+        });
+
         this.activate();
     }
 

@@ -129,6 +129,11 @@ class ShopFloorExecutionController extends ComponentController {
             self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
         } );
 
+        $scope.$on( 'UPDATE_OP_STATUS', function () {
+            self.startOperationIfNotStarted();
+        } );
+        
+
         this.allowQEFind = true;
 
         this.getSessionVars();
@@ -3281,9 +3286,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     startOperationIfNotStarted () {
         if ( this.domain.currentOperationInfo.woOperationStepRecord.operationStatus === 'W' ) {
-            this.shopFloorExecutionService.startWorkOrderOperation ( this.getWorkOrderStep() ).then( data => {
-                this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
-            } );
+            if(typeof this.shopFloorExecutionService.startWorkOrderOperation == "function"){
+                this.shopFloorExecutionService.startWorkOrderOperation ( this.getWorkOrderStep() ).then( data => {
+                    this.loadWoOperationsList( this.domain.selectedWorkOrderData, this );
+                } );
+            }
         }
     }
 }
