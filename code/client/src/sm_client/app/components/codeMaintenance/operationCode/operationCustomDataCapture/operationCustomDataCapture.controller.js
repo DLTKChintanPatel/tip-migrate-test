@@ -1,4 +1,4 @@
-// LINT_TAG B1A14D00A424EBD45B185CD6C5D7167507E739BF389F11F16F32907EE0F056A1
+// LINT_TAG 1243E8361A621FFD9DDA824606CDCD5884414A1E006BAF179087419385B964BF
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -141,12 +141,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
-        // element.ngClickEvent = (element) => {
-        //     this.openCustomElementEditingModal(element);
-        // };
-        // elementToView.deleteClickEvent = (element) => {
-        //     this.deleteElement(element);
-        // };
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
@@ -192,9 +186,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             { "id": 'attachmentbarWithTextarea', "name": this.vari[0].TEXT_BOX_WITH_ATTACHMENT },
             { "id": 'number', "name": this.vari[0].NUMERIC_FIELD },
             { "id": 'dropdown', "name": this.vari[0].DROPDOWN_SELECT },
-            // {id: 'lineSeparator', name: this.vari[0].LINE_SEPARATOR},   //TODO: Add
-            { "id": 'sectionHeader', "name": this.vari[0].SECTION_HEADER }, //TODO: Add
-            { "id": 'radiogroup', "name": this.vari[0].RADIO_SELECT }, //TODO: Add
+            { "id": 'sectionHeader', "name": this.vari[0].SECTION_HEADER },
+            { "id": 'radiogroup', "name": this.vari[0].RADIO_SELECT },
             { "id": 'date', "name": this.vari[0].DATE },
             { "id": 'timeControlled', "name": this.vari[0].TIME_CONTROLLED }
         ],
@@ -337,14 +330,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 if ( data.element ) {
                     newElement.guiElementsPk = data.element.guiElementsPk;
                     newElement.id = data.element.elementId;
-                    // newElement.guiCustomRecordsFk = data.element.guiCustomRecordsFk;
                 }
-                // newElement.ngClickEvent = ( element ) => {
-                //     this.openCustomElementEditingModal( element );
-                // };
-                // newElement.deleteClickEvent = ( element ) => {
-                //     this.deleteElement( element );
-                // };
                 if ( isNewElement ) {
                     // Add only if it's new
                     this.customDataCaptureView.push( newElement );

@@ -1,4 +1,4 @@
-// LINT_TAG 2676E8B5BB433C7473E64C2BE7355DEA41A17817F64BC279E76C937040EA8C6A
+// LINT_TAG A1197CB18CC406D26727072737A2005953D347388868FC0D2AEDEEE7921715B6
 'use strict';
 import $log from 'hlog';
 
@@ -504,14 +504,6 @@ class OperationCustomDataCaptureService {
     updateRecordsToElementsRelation ( params ) {
         return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
-
-    deleteElement ( params ) {
-        return this.dataService.deleteElement( params ).then( result => result.data );
-    }
-
-    // updateCustomDataCaptureActivationStatus ( params) {
-    //     return this.dataService.updateCustomDataCaptureActivationStatus( params ).then( result => result.data );
-    // }
 
     static factory ( dataService ) {
         return new OperationCustomDataCaptureService( dataService );
