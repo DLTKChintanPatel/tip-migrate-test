@@ -1,4 +1,4 @@
-// LINT_TAG C951569FB65D3C6B11D78AF5E8B1DC478334AD35ECD8FFD15FB4531E39E3B8FF
+// LINT_TAG 73AB9E890CB3486DCC76BCAD36F7AD9C86595FB74470A93730368726E12435EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
@@ -21,6 +22,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
@@ -202,6 +204,21 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new CustomElementDeleteResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dataCapture/dataSegment/auditTrail", method = RequestMethod.PUT)
+    public @ResponseBody DataSegmentAuditTrailDTO getSegmentAuditTrail(@RequestBody CustomElementAuditTrailRequestDTO request){
+        DataSegmentAuditTrailDTO response = new DataSegmentAuditTrailDTO();
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getSegmentAuditTrail(request);
+            }
+        } catch (Exception e) {
+            response = new DataSegmentAuditTrailDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

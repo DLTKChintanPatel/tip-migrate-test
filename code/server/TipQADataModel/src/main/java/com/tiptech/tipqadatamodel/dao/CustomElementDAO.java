@@ -1,4 +1,4 @@
-// LINT_TAG C6D90D8D120AB40E092F307F9BDAF816F4591E5C224051EC1A6389553EECE1F7
+// LINT_TAG 1EFEB174C06221A67402277D0E163F72999A4C4CE0DDDBEDEED6D2FAA27A47FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -324,6 +325,15 @@ public class CustomElementDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GUiRecordsToElements.class);
         cr.add(Restrictions.eq("GUiCustomRecordsPk", guiCustomRecordsPk));
         List<GUiRecordsToElements> result = cr.list();
+        return result;
+    }
+    
+    public List<GUiElements> getSegmentAuditTrail(long elementId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GUiElements.class);
+        cr.add(Restrictions.eq("elementId", elementId));
+        cr.addOrder(Order.desc("revision"));
+        List<GUiElements> result = cr.list();
         return result;
     }
     

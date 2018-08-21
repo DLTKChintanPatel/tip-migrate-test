@@ -1,4 +1,4 @@
-// LINT_TAG 12F0CAAB21E73E5DB65B42E1AA3E6ECF1FAD6A68B7BB939226FF42DDA0020B7F
+// LINT_TAG C5EB1933A62C3C91DD41DC7F1E83A32915CE574327AAFE2228908A812CB79D17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomElementActivationRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
+import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDTO;
@@ -34,6 +35,7 @@ import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementSaveRequestDto;
 import com.tiptech.tipqaservices.dto.CustomElementSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.DataSegmentAuditTrailDTO;
 import com.tiptech.tipqaservices.dto.EnableCustomDataCaptureRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
@@ -459,6 +461,25 @@ public class CustomDataCaptureService {
             boolean success = customElementDao.createCustomElement(newUiElement, null);            
             response.setSuccess(success);
         }
+        return response;
+    }
+    
+    public DataSegmentAuditTrailDTO getSegmentAuditTrail(CustomElementAuditTrailRequestDTO request) throws SQLException {
+        DataSegmentAuditTrailDTO response = new DataSegmentAuditTrailDTO();
+        List<GUiElements> customElements = customElementDao.getSegmentAuditTrail(request.getElementId());
+        List<CustomElementDTO> customElementsDto = new ArrayList<>();
+        for(GUiElements element : customElements){
+            CustomElementDTO customElement = new CustomElementDTO();
+            String[] propertiesToIgnore = {"attributes"};
+            PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
+            if(element.getAttributes() != null){
+                Clob clobObject = element.getAttributes();
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                customElement.setAttributes(clobString);
+            }
+            customElementsDto.add(customElement);
+        }
+        response.setCustomElements(customElementsDto);
         return response;
     }
 }

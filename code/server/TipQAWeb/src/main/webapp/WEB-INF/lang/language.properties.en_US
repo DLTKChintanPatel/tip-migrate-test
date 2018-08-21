@@ -1298,7 +1298,6 @@ PO_TREAT_BLANK_DATES_AS_ON_TIME = PO Treat Blank Dates as on Time
 PO_WITH_NO_DATE= PO with no Date
 PREDISPOSITION = Predisposition
 PREFERRED = Preferred
-PRESS_APPLY_UPDATES_WILL_UPDATE = Pressing Apply Updates Selected Routing Step Records to match Your parameters changes
 PREVENTIVE_ACTION = Preventive Action
 PREVENTIVE_ACTION_DESCRIPTION = Preventive Action Description
 PREVENT_CLOSURE = Prevent Closure
@@ -2065,14 +2064,15 @@ YES_NO_PART_NUMBER = The Part Number entered is not valid. Do you wish to contin
 YES_NO_SUPPLIER_SITECODE = The Supplier / Site Code entered is not valid. Do you wish to continue?
 YES_NO_VARIABLE = The %1% entered is not valid. Do you wish to continue?
 YES_NO_VARIABLE_DELETE = Are you sure you wish to remove this %1%?
-YOU_ARE_CHANGING_PARAMS_FOR_THIS_OPERATION_CODE = You are changing parameters values for this Operation Code
-YOU_ARE_CHANGING_PARAMS_WARNINIG = You have changed parameter(s) for this Operation Code. There are routing Templates and/or Open Work Orders that use this Operation Code on a Routing Step.
 YOU_HAVE_UPDATED_ROUTE_CODE_TEMPLATE_RECORDS = You have updated %1% Route Code Template Records with the Operation Code Changes.
 Y_AXIS = Y Axis
 ZIP = Postal Code
 
 #Merged master into tipweb - 5/10/18
 #All new language property goes below this line. If you change the value in any of the above line then move that line below this
+YOU_ARE_CHANGING_PARAMS_FOR_THIS_OPERATION_CODE = You are changing values for this Operation Code
+YOU_ARE_CHANGING_PARAMS_WARNINIG = This Operation Code is used in Routing Templates and/or Open Work Orders that use this Operation Code on a Routing Step.
+PRESS_APPLY_UPDATES_WILL_UPDATE = Press Apply Updates to update the selected records with your changes.
 DUPLICATE_DATA_SEGMENT_IN_OPERATION = One or more Data Segments are already added to this operation.
 DATA_SEGMENT = Data Segment
 SEGMENT_TYPE = Segment Type
