@@ -330,9 +330,11 @@ class WOOpStepRelController extends MasterDataController {
 
 
     cancelStepRelation() {
+        this.domain.recordEdited = false;
+        this.opNewRecord = false;
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
-        this.cancelWorkOrder();
+        this.activate();
     }
 
     getListGridConfigs() {
