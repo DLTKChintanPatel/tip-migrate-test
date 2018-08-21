@@ -299,6 +299,7 @@ class WOOpStepRelController extends MasterDataController {
                         }
                         this.domain.selectedListRow = data.data.workOrder;
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+                        this.maxRouteRev = this.domain.selectedListRow.routeRev;
                         this.opStepListGridData = data.data.woOperationStepsList;
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
