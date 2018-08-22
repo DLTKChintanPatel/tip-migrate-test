@@ -180,14 +180,71 @@ class mdRoutingController extends masterDataController {
     }
 
     copyRouting(){
-        this.domain.selectedRouting = null;
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
-        this.domain.routingData.routeCode.routeRev = 1;
-        this.domain.routingData.routeCode.whoModified = this.userData.loginId;
-        this.domain.routingData.routeCode.routingSequenceId = 0;
-        this.domain.routingData.routeCode.routeCode = "";
-        this.Scope.$broadcast('ROUTING_CREATE');
+        this.domain.selectedRouting = null;
+        this.copyRoute.routeRev = 1;
+        this.copyRoute.whoModified = this.userData.loginId;
+        this.copyRoute.routingSequenceId = 0;
+        this.copyRoute.routeCode = this.newRouteCode;
+        this.copyRoute.routeNumber = this.newRouteCodeNumber;
+        this.copyRoute.routeDesc = this.newRouteCodeDesc;
+        // this.domain.routingData.routeCode.routeRev = 1;
+        // this.domain.routingData.routeCode.whoModified = this.userData.loginId;
+        // this.domain.routingData.routeCode.routingSequenceId = 0;
+        // this.domain.routingData.routeCode.routeCode = this.newRouteCode;
+        // this.domain.routingData.routeCode.routeNumber = this.newRouteCodeNumber;
+        // this.domain.routingData.routeCode.routeDesc = this.newRouteCodeDesc;
+        //this.Scope.$broadcast('ROUTING_CREATE');
+        //this.navigateToRouteTab()
+        this.saveCopy();
+    }
+
+    openCopyRouting(){
+        this.newRouteCode = "";
+        this.newRouteCodeDesc = "";
+        this.newRouteCodeNumber = "";
+        this.copyRoute = angular.copy(this.domain.routingData.routeCode);
+        angular.element('#copyRouteCodeModal').modal('show');
+    }
+
+    saveCopy () {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "isNew":          true,
+            "routeCode":      this.copyRoute,
+            "operationSteps": this.domain.routingData.operationSteps,
+        };
+        this.dataService.saveUpdateRouting( params )
+            .then( data => {
+                $log.info( 'routingList: ', data );
+                if ( data.data.message ) {
+                    if ( data.data.message == "DUPLICATE_ROUTING" ) {
+                        this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                        angular.element( '#generalRoutingWarningModal' ).modal( 'show' );
+                    } else if ( data.data.message == "ROUTING_HISTORY_EXISTS" ) {
+                        this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
+                        angular.element( '#generalRoutingWarningModal' ).modal( 'show' );
+                    } else {
+                        this.warningMessage = this.getVariMessage(data.data.message);
+                        angular.element( '#generalRoutingWarningModal' ).modal( 'show' );
+                    }
+                } else {
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.routingList.push( data.data.routeCode );
+                        this.domain.selectedRouting = data.data.routeCode;
+                        this.domain.selectedRoutingIndex = ( this.domain.routingList.length - 1 );
+                    } else {
+                        this.domain.routingList[this.domain.selectedRoutingIndex] = data.data.routeCode;
+                        this.domain.selectedRouting = data.data.routeCode;
+                    }
+                    this.domain.routingData = data.data;
+                    this.domain.newRecord = false;
+                    this.domain.recordEdited = false;
+                    angular.element('#copyRouteCodeModal').modal('hide');
+                    this.Scope.$broadcast('ROUTING_CHANGED'); 
+                }
+            } );
     }
 
     createRouting(){
