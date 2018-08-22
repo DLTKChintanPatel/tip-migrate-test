@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
@@ -36,6 +39,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.domain.GUiElementsData;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
@@ -57,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
@@ -91,6 +96,10 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
+import com.tiptech.tipqaservices.dto.CustomElementDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
+import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
@@ -128,6 +137,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.enums.ToolUpdateType;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -137,12 +147,14 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 import org.apache.commons.lang3.time.DateUtils;
-//import com.tiptech.tipqadatamodel.util.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -250,7 +262,13 @@ public class ShopFloorService {
 
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private CustomDataCaptureService customDataCaptureService;
 
+    @Autowired
+    private CustomElementDAO customElementDao;
+    
     @Autowired
     private WorkOrderOperationStepsDAO workOrderOperationStepsDAO;
 
@@ -268,7 +286,7 @@ public class ShopFloorService {
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
 
         List<SFEWorkOrderDTO> res = shopFloorDAO.getWorkOrderList( userInfo.getLoginId(), buList, customer, qOptions, req.getrStatus() );
-
+            
         List<SFEWorkOrderDTO> pass = new ArrayList<>();
 
         for ( SFEWorkOrderDTO rec : res ) {
@@ -276,13 +294,192 @@ public class ShopFloorService {
                 pass.add( rec );
             }
         }
-
         // TODO handle project control here??
-        // Done, send the result
+        
         SFEWorkOrderListResponseDTO response = new SFEWorkOrderListResponseDTO();
-        response.setList( pass );
-
+        
+        if(req.isShowRouteOperations()) {
+            this.updateRouteOperation(pass, response);
+        } else {
+            // Done, send the result
+            response.setList( pass );
+        }
         return response;
+    }
+    
+    private void updateRouteOperation (List<SFEWorkOrderDTO> pass, SFEWorkOrderListResponseDTO response) throws SQLException, IOException, ParseException {
+        List<SFEWorkOrderDTO> newResponse = new ArrayList<>();
+        Map<String, CustomDataFieldDTO> customDataFields = new LinkedHashMap<>();
+        List<Long> timeControlledElements = new ArrayList<>();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());        
+        for(SFEWorkOrderDTO workOrderData : pass) {
+            List<WorkOrderOperationsResponseDTO> operationListByWo = workOrderDAO.getWorkOrderOperationsItems(workOrderData.getWorkOrder(), userInfo.getBusinessUnit(), businessUnitList, workOrderData.getRouteRev(), false);
+            for(WorkOrderOperationsResponseDTO operationData : operationListByWo) {
+                SFEWorkOrderDTO woListDto = new SFEWorkOrderDTO();
+                BeanUtils.copyProperties(workOrderData, woListDto);
+                BeanUtils.copyProperties(operationData, woListDto);
+                newResponse.add(woListDto);
+            }
+        }
+        Date currentTime = dateUtils.getCurrentDBDate();
+        //Get custom elements
+        for(SFEWorkOrderDTO row : newResponse) {
+            CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN");
+            CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
+            //Contains elements other than time controlled
+            Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
+            //Contains all elements including time controlled
+            Map<String, OperationCustomElement> customDataSegmentsResponse = new HashMap<>();
+            //Contains all custom elements for current row
+            Map<Long, CustomElementDTO> customElementsMap = new HashMap<>();
+            for(CustomElementDTO elementDto : customElementResponse.getElements()){
+                customElementsMap.put(elementDto.getElementId(), elementDto);
+            }
+            for(CustomElementDTO elementDto : customElementResponse.getElements()){                    
+                OperationCustomElement operationCustomElement = new OperationCustomElement();
+                operationCustomElement.setElementId(String.valueOf(elementDto.getElementId()));
+                customDataSegments.put(String.valueOf(elementDto.getElementId()), operationCustomElement);
+                //Create columns for custom elements
+                if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) {
+                    //if not timeControlled
+                    if(!elementDto.getElementType().equals("timeControlled") && !elementDto.getElementType().equals("sectionHeader")) {
+                        CustomDataFieldDTO customDataField = new CustomDataFieldDTO();
+                        customDataField.setElementId(String.valueOf(elementDto.getElementId()));
+                        customDataField.setDisplayName(elementDto.getLabel());
+                        customDataFields.put(String.valueOf(elementDto.getElementId()), customDataField);
+                    } else if (elementDto.getElementType().equals("timeControlled")) {
+                        //if timeControlled
+                        timeControlledElements.add(elementDto.getElementId());
+                        CustomDataFieldDTO timeDuration = new CustomDataFieldDTO("timeDuration", "Time Duration");
+                        customDataFields.put("timeDuration", timeDuration); 
+                        CustomDataFieldDTO startTime = new CustomDataFieldDTO("startTime", "Start Time");
+                        customDataFields.put("startTime", startTime); 
+                        CustomDataFieldDTO endTime = new CustomDataFieldDTO("endTime", "End Time");
+                        customDataFields.put("endTime", endTime); 
+                        CustomDataFieldDTO elapsedTime = new CustomDataFieldDTO("elapsedTime", "Elapsed Time");
+                        customDataFields.put("elapsedTime", elapsedTime); 
+                        CustomDataFieldDTO remainingTime = new CustomDataFieldDTO("remainingTime", "Remaining Time");
+                        customDataFields.put("remainingTime", remainingTime); 
+                        CustomDataFieldDTO duration = new CustomDataFieldDTO("duration", "Duration");
+                        customDataFields.put("duration", duration);   
+                    }
+                } else {
+                    if(elementDto.getElementType().equals("timeControlled")) {
+                        timeControlledElements.add(elementDto.getElementId());   
+                    }
+                }
+            }
+            //Fill row data with values of custom elements
+            List<Long> allElementsByWo = new ArrayList<>();
+            allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
+            customDataSegmentsResponse = new HashMap<>(customDataSegments);
+            //If WO routing is at revision 1 then stepSn will be minimum
+            long minStepSn = row.getRouteRev() == 1 ? row.getStepSn() : shopFloorDAO.getMinStepSn(row.getWorkOrder(), row.getOperationCode(), row.getStepOrder(), row.getStepOrderSub(), row.getBusinessUnit());                        
+            //To get data for custom datasegment, need stepSn of lowest revision of routing
+            //minStepSn will be used when we use start/stop button on sfeList grid
+            row.setMinStepSn(minStepSn);
+            if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
+                List<GUiElementsData> savedData = customElementDao.getSavedDataBySn(minStepSn, allElementsByWo);
+                Map<String, GUiElementsData> savedDataMap = new HashMap<>();
+                for (GUiElementsData dataByElement : savedData) {
+                    savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
+                }
+                for(CustomElementDTO elementDto : customElementResponse.getElements()){ 
+                    if(!timeControlledElements.contains(elementDto.getElementId())) {
+                        //Fill data for the elements other than time duration
+                        if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
+                            customDataSegmentsResponse.get(String.valueOf(elementDto.getElementId())).setElementValue(savedDataMap.get(String.valueOf(elementDto.getElementId())).getElementValue());
+                        }
+                    } else {
+                        //Fill data for Time Duration Fields
+                        if(savedDataMap.get(String.valueOf(elementDto.getElementId())) != null) {
+                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, savedDataMap.get(String.valueOf(elementDto.getElementId())), currentTime);
+                        } else {
+                            this.fillTimeDurationElementData(elementDto.getElementId(), customElementsMap, customDataSegmentsResponse, new GUiElementsData(), currentTime);
+                        }
+                    } 
+                }
+                    
+//                }
+//                if( savedData.isEmpty() ) {
+//                    for(Long timeControlledElement: timeControlledElements) {
+//                        this.fillTimeDurationElementData(timeControlledElement, customElementsMap, customDataSegmentsResponse, new GUiElementsData(), currentTime);
+//                    }
+//                }
+            }
+            //Set data of custom elements for each row
+            row.setCustomDataSegments(customDataSegmentsResponse);
+        }
+        //set columns of custom elements
+        response.setCustomDataFields(customDataFields);
+        //Done, send the result
+        response.setList( newResponse );
+    }
+    
+    private void fillTimeDurationElementData(long elementId, Map<Long, CustomElementDTO> customElementsMap,  Map<String, OperationCustomElement> customDataSegmentsResponse, GUiElementsData dataByElement, Date currentTime) throws IOException, ParseException, ParseException {
+        //Time Duration
+        OperationCustomElement operationCustomElement = new OperationCustomElement();
+        operationCustomElement.setElementId("timeDuration");
+        operationCustomElement.setTimeControlElementId(elementId);
+        operationCustomElement.setElementValue(customElementsMap.get(elementId).getLabel());
+        customDataSegmentsResponse.put(String.valueOf("timeDuration"), operationCustomElement);
+        //Duration
+        OperationCustomElement operationCustomElement2 = new OperationCustomElement();
+        operationCustomElement2.setElementId("duration");
+        operationCustomElement2.setTimeControlElementId(elementId);
+        CustomElementDTO currentElement = customElementsMap.get(elementId);
+        //Get duration from JSON object
+        long duration = 0;
+        if(!StringHelper.isNullorEmpty(currentElement.getAttributes())){
+            String jsonString = currentElement.getAttributes();
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode actualObj = mapper.readTree(jsonString);
+            JsonNode jsonNode1 = actualObj.get("duration");
+            duration = jsonNode1 != null ? jsonNode1.asLong() : 0;
+        }
+        operationCustomElement2.setElementValue(String.valueOf(duration));
+        customDataSegmentsResponse.put(String.valueOf("duration"), operationCustomElement2);
+
+        //start time
+        OperationCustomElement operationCustomElement3 = new OperationCustomElement();
+        operationCustomElement3.setElementId("startTime");
+        operationCustomElement3.setElementValue(dataByElement.getElementValue2());
+        operationCustomElement3.setTimeControlElementId(elementId);
+        customDataSegmentsResponse.put(String.valueOf("startTime"), operationCustomElement3);
+
+        //end time
+        OperationCustomElement operationCustomElement4 = new OperationCustomElement();
+        operationCustomElement4.setElementId("endTime");
+        operationCustomElement4.setElementValue(dataByElement.getElementValue3());
+        operationCustomElement4.setTimeControlElementId(elementId);
+        customDataSegmentsResponse.put(String.valueOf("endTime"), operationCustomElement4);
+
+        //elapsed time
+        OperationCustomElement operationCustomElement5 = new OperationCustomElement();
+        operationCustomElement5.setElementId("elapsedTime");
+        operationCustomElement5.setTimeControlElementId(elementId);
+        if(!StringHelper.isNullorEmpty(dataByElement.getElementValue())) {
+            //when start time and end time is not null
+            operationCustomElement5.setElementValue(dataByElement.getElementValue());
+        } else {
+            //when start time is not null and end time is null
+            //calculate elapsed time
+            if(dataByElement.getElementValue2() != null && dataByElement.getElementValue3() == null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                Date startTime = sdf.parse(dataByElement.getElementValue2());
+                long diff  = currentTime.getTime() - startTime.getTime();
+                long diffInMinutes = TimeUnit.MILLISECONDS.toMinutes(diff);
+                operationCustomElement5.setElementValue(String.valueOf(diffInMinutes));
+            }  
+        }
+        customDataSegmentsResponse.put(String.valueOf("elapsedTime"), operationCustomElement5);
+        
+        //Remaining time
+        OperationCustomElement operationCustomElement6 = new OperationCustomElement();
+        operationCustomElement6.setElementId("remainingTime");
+        operationCustomElement6.setTimeControlElementId(elementId);
+        //It is derived column and value will be calculated at client side
+        customDataSegmentsResponse.put(String.valueOf("remainingTime"), operationCustomElement6);
     }
 
     public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) {
@@ -1632,6 +1829,9 @@ public class ShopFloorService {
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
             GWorkOrderOperationSteps gWorkOrderOperationStepsNew = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(gWorkOrderOperationStepsOld, gWorkOrderOperationStepsNew);
+            if(request.getOperationRecord().getOperationCode().equals(gWorkOrderOperationStepsNew.getOperationCode())) {
+                gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+            }
             gWorkOrderOperationStepsNew.setStepSn(0);
             gWorkOrderOperationStepsNew.setRouteRev(gWorkOrderOperationStepsOld.getRouteRev() +1);
             gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());

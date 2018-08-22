@@ -1,3 +1,4 @@
+// LINT_TAG 42BBE6C087F3D40E373B8F0A21F9D416E561C6364FD7977EC1CC306B0109695A
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -12,30 +13,23 @@ public class GUiElementsData  implements java.io.Serializable {
 
      private long GUiElementsDataPk;
      private String elementValue;
+     private String elementValue2;
+     private String elementValue3;
      private String whoModified;
      private Date dateModified;
      private long revision;
      private long moduleSn;
-     private long GUiElementsFk;
+     private long elementId;
 
     public GUiElementsData() {
     }
 
 	
-    public GUiElementsData(long GUiElementsDataPk, long revision, long moduleSn, long GUiElementsFk) {
+    public GUiElementsData(long GUiElementsDataPk, long revision, long moduleSn, long elementId) {
         this.GUiElementsDataPk = GUiElementsDataPk;
         this.revision = revision;
         this.moduleSn = moduleSn;
-        this.GUiElementsFk = GUiElementsFk;
-    }
-    public GUiElementsData(long GUiElementsDataPk, String elementValue, String whoModified, Date dateModified, long revision, long moduleSn, long GUiElementsFk) {
-       this.GUiElementsDataPk = GUiElementsDataPk;
-       this.elementValue = elementValue;
-       this.whoModified = whoModified;
-       this.dateModified = dateModified;
-       this.revision = revision;
-       this.moduleSn = moduleSn;
-       this.GUiElementsFk = GUiElementsFk;
+        this.elementId = elementId;
     }
    
     public long getGUiElementsDataPk() {
@@ -80,16 +74,30 @@ public class GUiElementsData  implements java.io.Serializable {
     public void setModuleSn(long moduleSn) {
         this.moduleSn = moduleSn;
     }
-    public long getGUiElementsFk() {
-        return this.GUiElementsFk;
-    }
-    
-    public void setGUiElementsFk(long GUiElementsFk) {
-        this.GUiElementsFk = GUiElementsFk;
+
+    public long getElementId() {
+        return elementId;
     }
 
+    public void setElementId(long elementId) {
+        this.elementId = elementId;
+    }
 
+    public String getElementValue2() {
+        return elementValue2;
+    }
 
+    public void setElementValue2(String elementValue2) {
+        this.elementValue2 = elementValue2;
+    }
+
+    public String getElementValue3() {
+        return elementValue3;
+    }
+
+    public void setElementValue3(String elementValue3) {
+        this.elementValue3 = elementValue3;
+    }
 
 }
 

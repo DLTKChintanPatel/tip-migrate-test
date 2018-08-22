@@ -1,4 +1,4 @@
-// LINT_TAG F826C439964FC737EB311E9FBBDD211D937C3D484ACEA4C231D13F660051951A
+// LINT_TAG BBDD79BA97EAE18176286C0C7795EE01E5D0E3DBA42779E7A486293AB62B1BF2
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -348,12 +348,15 @@ public class OperationCodeService {
                 operationRelationDataRequest.setOperationCodeToDefectCodeList(defectCodeRelation.getDefectRelationList());
                 saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
             }
-            
+            //Pk incremented twice after saving in to he database, so we need to find the correct pk by querying the db again
+            GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(), businessUnitList);
+            newOperationRecord.setGOperationPk(tempNewOperationCode.getGOperationPk());
             //Copy custom elements
             CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
             customElementRequest.setModuleFk(oldOperationRecord.getGOperationPk());
             customElementRequest.setModuleRev(oldOperationRecord.getRevision());
-            CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getAllElements(customElementRequest);
+            customElementRequest.setModuleName("SN");
+            CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
             customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
             response.setOperationRecord(newOperationRecord);
         }

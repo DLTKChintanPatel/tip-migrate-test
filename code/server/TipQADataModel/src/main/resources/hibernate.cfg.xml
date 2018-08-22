@@ -299,6 +299,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUiElements.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUiElementsData.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GUiCustomRecords.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GUiRecordsToElements.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/CaHumanFactorCategory.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GSerialAssignAudit.hbm.xml"/>

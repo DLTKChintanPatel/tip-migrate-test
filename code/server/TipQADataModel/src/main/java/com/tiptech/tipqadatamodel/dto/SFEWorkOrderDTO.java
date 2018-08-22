@@ -1,4 +1,4 @@
-// LINT_TAG 4684C00FBE8591E096E8F061B69FDD6932C68BAB5A944722926B376185A5D8AD
+// LINT_TAG 79A9F05B100BF3FFD62E6F64D89D56A672D5049A89E82B1CEC25AD53390A7EB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,7 @@ import java.util.Date;
  *
  * @author Paul
  */
-public class SFEWorkOrderDTO {
+public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     private String workOrder;
     private String partNumber;
@@ -59,7 +59,7 @@ public class SFEWorkOrderDTO {
     private Long templateRouteNumberUsed;
     private String woRoutingTemplate;
     private Long woRoutingTemplateRev;
-    private Long routeRev;
+    private long routeRev;
     private String whoModifiedRouting;
     @JsonSerialize( using = JsonDateSerializer.class )
     @JsonDeserialize( using = JsonDateDeserializer.class )
@@ -341,11 +341,11 @@ public class SFEWorkOrderDTO {
         this.woRoutingTemplateRev = woRoutingTemplateRev;
     }
 
-    public Long getRouteRev () {
+    public long getRouteRev () {
         return routeRev;
     }
 
-    public void setRouteRev ( Long routeRev ) {
+    public void setRouteRev ( long routeRev ) {
         this.routeRev = routeRev;
     }
 

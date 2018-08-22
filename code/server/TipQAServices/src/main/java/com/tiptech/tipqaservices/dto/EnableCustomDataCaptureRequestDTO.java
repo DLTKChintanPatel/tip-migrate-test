@@ -1,3 +1,4 @@
+// LINT_TAG ED1EF6C054A417C4ED3D181EC4C1AE24F3D3D9C33A8D5E4ECD931DDB158A940E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +8,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.Map;
 
 
 public class EnableCustomDataCaptureRequestDTO {
@@ -16,6 +18,8 @@ public class EnableCustomDataCaptureRequestDTO {
     private String moduleName;
     private boolean enableDataCapture;
     private String loginId;
+    private Map<Long, String> uiElementsPks;
+    private String businessUnit;
 
     public long getModuleFk() {
         return moduleFk;
@@ -56,13 +60,30 @@ public class EnableCustomDataCaptureRequestDTO {
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
     }
+
+    public Map<Long, String> getUiElementsPks() {
+        return uiElementsPks;
+    }
+
+    public void setUiElementsPks(Map<Long, String> uiElementsPks) {
+        this.uiElementsPks = uiElementsPks;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
     
     public boolean validate() throws Exception {
         boolean result;
         if (this.getModuleFk() == 0 || this.getModuleRev() == 0 || StringHelper.isNullorEmpty(this.getModuleName())) {
             String message = "Enable Custom Data Capture request expects a value for the following : \nReceived the values :\nmoduleFk : " + getModuleFk()
                     +"\nmoduleRev : "+getModuleRev()
-                    +"\nmoduleName : "+getModuleName();
+                    +"\nmoduleName : "+getModuleName()
+                    +"\nbusinessUnit : "+getBusinessUnit();
             throw new IllegalArgumentException(message);
         } 
         result = true;

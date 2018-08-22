@@ -1,4 +1,4 @@
-// LINT_TAG E82F0CB72E56F945FE0A996692BDE1F97DE714A3194DFBA6C4E411AD272226A8
+// LINT_TAG FA69C59F800508A6297118ABF11A42D577159E31CBDE76EC69F8AF257813EEF6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -789,7 +789,7 @@ public class SnProcDAO extends BaseDAO {
         }
     }
 
-    private GOperation getOperation ( String operationCode, List<String> businessUnits ) {
+    public GOperation getOperation ( String operationCode, List<String> businessUnits ) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria( GOperation.class );

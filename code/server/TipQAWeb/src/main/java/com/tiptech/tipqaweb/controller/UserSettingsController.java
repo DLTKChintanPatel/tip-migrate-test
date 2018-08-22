@@ -1,4 +1,4 @@
-// LINT_TAG E64EF22E6F3B124BE669D69939C02181957AE5256A361B799CB17018BA2F5801
+// LINT_TAG B97AE68DEB1E31BA3C13BB1C44976B5C37A0E7E605094A962ED741FC86CDF4C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.UserSettingsGenericRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsRequestDTO;
 import com.tiptech.tipqaservices.dto.UserSettingsResponseDTO;
 import com.tiptech.tipqaservices.service.UserSettingsService;
@@ -166,6 +167,55 @@ public class UserSettingsController {
         try {
             if (req != null && req.validate()) {
                 boolean result = userSettingsService.setUserFavorites(req);
+                if (result == false) {
+                    response = new UserSettingsResponseDTO();
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    response.setMessage("The UserPreference Update was not successfull");
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new UserSettingsResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    /** 
+    * Generic API to get any kind of user settings in G_USER_SETTINGS table 
+    * Going forward only this generic API should be used for all the purpose 
+    * instead of creating separate API for different purpose.
+     * @param req
+     * @return UserSettingsResponseDTO
+    **/
+    @RequestMapping(value = "/web/getGUserSettings", method = RequestMethod.PUT)
+    public @ResponseBody UserSettingsResponseDTO getGUserSettings(@RequestBody UserSettingsGenericRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return userSettingsService.getGUserSettings(req);
+            }
+        } catch (Exception e) {
+            response = new UserSettingsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    /** 
+    * Generic API to save any kind of user settings in G_USER_SETTINGS table. 
+    * Going forward only this generic API should be used for all the purpose 
+    * instead of creating separate API for different purpose
+     * @param req
+     * @return UserSettingsResponseDTO
+    **/
+    @RequestMapping(value = "/web/setGUserSettings", method = RequestMethod.PUT)
+    public @ResponseBody UserSettingsResponseDTO setGUserSettings(@RequestBody UserSettingsGenericRequestDTO req) {
+        UserSettingsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                boolean result = userSettingsService.setGUserSettings(req);
                 if (result == false) {
                     response = new UserSettingsResponseDTO();
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

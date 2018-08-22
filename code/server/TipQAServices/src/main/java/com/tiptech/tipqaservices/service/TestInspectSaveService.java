@@ -1,3 +1,4 @@
+// LINT_TAG 425F41F783AC9EA366A93348FE6F5A40AC2F906CA643D1BB7ADB048194DF7CAA
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -19,7 +20,6 @@ import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
 import com.tiptech.tipqadatamodel.dto.TestInspectComponentsDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.OperationCustomPopupDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.SpecInstructionsDTO;
@@ -140,13 +140,13 @@ public class TestInspectSaveService {
         
         
         //Save Custom Elements Data(not traditional custom popup)
-        if(procResponse != null && procResponse.getSnTransSnDTOList() != null && !procResponse.getSnTransSnDTOList().isEmpty()){
-            List<SnTransSnDTO> snTransRecords = procResponse.getSnTransSnDTOList();
-            List<CustomElementDataDTO> customElementData = requestDTO.getCustomElementsData();
-            for(int i =0; i<snTransRecords.size(); i++){
-                customDataCaptureService.saveCustomElementData(customElementData, requestDTO.getLoginId(), snTransRecords.get(i).getSnTransHistSn());
-            }
-        }     
+//        if(procResponse != null && procResponse.getSnTransSnDTOList() != null && !procResponse.getSnTransSnDTOList().isEmpty()){
+//            List<SnTransSnDTO> snTransRecords = procResponse.getSnTransSnDTOList();
+//            List<CustomElementDataDTO> customElementData = requestDTO.getCustomElementsData();
+//            for(int i =0; i<snTransRecords.size(); i++){
+//                customDataCaptureService.saveCustomElementData(customElementData, requestDTO.getLoginId(), snTransRecords.get(i).getSnTransHistSn());
+//            }
+//        }     
         
         
 //        if (requestDTO.isIsPass() == true) {
