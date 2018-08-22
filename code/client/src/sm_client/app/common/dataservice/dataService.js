@@ -1312,6 +1312,14 @@ class DataService {
         return this.doPut( 'web/getUserPreferences', params );
     }
 
+    saveGUserSettings ( params ) {
+        return this.doPut( 'web/setGUserSettings', params );
+    }
+
+    getGUserSettings ( params ) {
+        return this.doPut( 'web/getGUserSettings', params );
+    }
+
     getAuditTrail ( params ) {
         return this.doPut( '/getAuditTrail', params );
     }
@@ -3023,10 +3031,11 @@ class DataService {
         return this.doPut( 'dataCapture/getAllElements', params );
     }
 
-    updateElement ( params ) {
-        return this.doPut( 'dataCapture/createOrUpdateElement', params );
+    updateRecordsToElementsRelation ( params ) {
+        return this.doPut( 'dataCapture/updateRecordsToElementsRelation', params );
     }
 
+    //TODO: Delete it if it's not used
     deleteElement ( params ) {
         return this.doPut( 'dataCapture/deleteElement', params );
     }
@@ -3035,9 +3044,9 @@ class DataService {
         return this.doPut( 'dataCapture/activationStatus', params );
     }
 
-    updateCustomDataCaptureActivationStatus ( params ) {
-        return this.doPut( 'dataCapture/activate', params );
-    }
+    // updateCustomDataCaptureActivationStatus ( params ) {
+    //     return this.doPut( 'dataCapture/activate', params );
+    // }
 
     getCustomElementsSavedData ( params ) {
         return this.doPut( 'dataCapture/getSavedData', params );
@@ -3045,6 +3054,27 @@ class DataService {
 
     saveCustomElemenetsData ( params ) {
         return this.doPut( 'dataCapture/saveData', params );
+    }
+
+    //Data segments
+    findCustomElement ( params ) {
+        return this.doPut( 'dataCapture/findElements', params );
+    }
+
+    getCustomElementByPk ( params ) {
+        return this.doPut( 'dataCapture/getElementByPk', params );
+    }
+
+    createOrUpdateCustomElement ( params ) {
+        return this.doPut( 'dataCapture/createOrUpdateCustomElement', params );
+    }
+
+    deleteCustomElement ( params ) {
+        return this.doPut( 'dataCapture/deleteCustomElement', params );
+    }
+
+    customElementAuditTrail ( params ) {
+        return this.doPut( 'dataCapture/dataSegment/auditTrail', params );
     }
 
     getMinStepSn ( params ) {

@@ -380,6 +380,7 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 case "PN":
                     params.queryType = "SFE_WO";
+                    // params.showRouteOperations = true;
                     tempCondition.columnValue = "166";
                     tempCondition.operationValue = op;
                     tempCondition.criteriaValue = [ this.QEValue ];
@@ -1002,13 +1003,13 @@ class ShopFloorExecutionController extends ComponentController {
 
             self.enableCompletion( self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive );
             self.enableClockOn( self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive );
-            self.enableShopData( self, isNotAlt && self.canInitiateOp && self.woIsActive );
+            self.enableShopData( self, self.canInitiateOp && self.woIsActive );
             self.enableSerialNumbers( self, self.woIsActive );
             self.enableViewTime( self, isNotAlt );
         }
     }
 
-    performValidationForSelectedRow ( selectedRow, parentScope ) {
+    performValidationForSelectedRow ( selectedRow, parentScope, fromSfeList ) {
         $log.info( "performValidationForSelectedRow" );
         let self = parentScope;
         let params = {
@@ -1020,7 +1021,7 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":          selectedRow.stepOrder ? selectedRow.stepOrder.toString() : "",
             "stepOrderSub":       selectedRow.stepOrderSub ? selectedRow.stepOrderSub.toString() : "",
         };
-        self.shopFloorExecutionService.validateUserSkillLevelForOperation( params ).then( data =>{
+        return self.shopFloorExecutionService.validateUserSkillLevelForOperation( params ).then( data =>{
             if ( data.message ) {
                 self.warningMessage = self.getVariMessage(data.message);
                 self.openWarningModel();
@@ -1030,19 +1031,21 @@ class ShopFloorExecutionController extends ComponentController {
                     self.domain.currentOperationInfo.operation = data.operationRecord;
                     self.domain.userHasSkill = true;
 
-                    if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == e.data.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == e.data.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == e.data.operationCode ) || data.hasSkills ) {
+                    if ( ( self.domain.currentOperationInfo.hasBeenOverridden && self.domain.currentOperationInfo.woOperationStepRecord.stepOrder == selectedRow.stepOrder && self.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub == selectedRow.stepOrderSub && self.domain.currentOperationInfo.woOperationStepRecord.operationCode == selectedRow.operationCode ) || data.hasSkills ) {
                         //process
                         self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                         self.domain.currentOperationInfo.isOperationEditable = ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" );
                         self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" );
+                        return true;
                     } else {
                         self.domain.currentOperationInfo.hasBeenOverridden = false;
                         self.warningMessage = self.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
                         self.domain.currentOperationInfo.isOperationEditable = false;
                         self.domain.currentOperationInfo.isOperationReadOnly = false;
                         self.domain.userHasSkill = false;
-                        self.openSkillLevelModal( data, self, 'USER' );
+                        self.openSkillLevelModal( data, self, 'USER', fromSfeList );
                         self.disableSubMenu( self );
+                        return false;
                     }
                 } else {
                     //Clocked ON
@@ -1051,6 +1054,7 @@ class ShopFloorExecutionController extends ComponentController {
                     //self.activeClockOn( self, true );
                     self.domain.currentOperationInfo.isOperationEditable = true;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    return true;
                 }
             }
             self.scope.$broadcast( 'OPERATION_CHANGED' );
@@ -1096,10 +1100,14 @@ class ShopFloorExecutionController extends ComponentController {
         thisScope.viewTimeDisabled = !isEnabled;
     }
 
-    openSkillLevelModal ( data, thisScope, validFor ) {
+    openSkillLevelModal ( data, thisScope, validFor, fromSfeList ) {
         thisScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
         thisScope.skillLevelWarning = thisScope.skillLevelWarning.replace( "%1%", data.operationRecord.operationCode );
-        angular.element( "#skillLevelModal" ).modal( "show" );
+        if( fromSfeList ) {
+            angular.element( "#skillLevelModalSfeList" ).modal( "show" );
+        } else {
+            angular.element( "#skillLevelModal" ).modal( "show" );
+        }
         thisScope.skillLevelInfoGridData = [];
         this.opValidateSkillFor = validFor;
         if ( data.userRequiredSkillLevelAccessInfo ) {
@@ -2721,8 +2729,8 @@ class ShopFloorExecutionController extends ComponentController {
             "witnessAttachmentGroup": this.witnessCommentAttachSettings.attachmentGrp
         };
         this.dataService.saveSFEWitnessData( params ).then( data =>{
-            if ( data.message ) {
-                this.warningMessage = data.messsage;
+            if ( data.data.message ) {
+                this.warningMessage = data.data.messsage;
                 this.openWarningModel();
             }
             this.clockOffWitness();
@@ -2793,7 +2801,8 @@ class ShopFloorExecutionController extends ComponentController {
         };
         let params = {
             "moduleFk":  this.domain.currentOperationInfo.operation.goperationPk,
-            "moduleRev": this.domain.currentOperationInfo.operation.revision
+            "moduleRev": this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
+            "moduleName": "SN",
         };
         this.customDataCaptureView = [];
         this.customElementData = {};
@@ -2821,9 +2830,12 @@ class ShopFloorExecutionController extends ComponentController {
                             this.customDataCaptureView[i].startStampClickEventName = 'startStampClickEvent';
                             this.customDataCaptureView[i].stopStampClickEventName = 'stopStampClickEvent';
                             this.customDataCaptureView[i].dataSourceName = 'customElementData';
-                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].guiElementsPk;
-                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].guiElementsPk + 'v2';
-                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].guiElementsPk + 'v3';
+                            if (this.customDataCaptureView[i].elementType === 'timeControlled') {
+                                this.customDataCaptureView[i].width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+                            }
+                            this.customDataCaptureView[i].bindValue = this.customDataCaptureView[i].elementId;
+                            this.customDataCaptureView[i].bindValue2 = this.customDataCaptureView[i].elementId + 'ev2';
+                            this.customDataCaptureView[i].bindValue3 = this.customDataCaptureView[i].elementId + 'ev3';
                             //Convert String to JSON object
                             if ( this.customDataCaptureView[i].attributes ) {
                                 let lData = JSON.parse( this.customDataCaptureView[i].attributes );
@@ -2848,11 +2860,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSavedElementsData () {
-        let gUiElementsFkList = [];
+        let elementIdList = [];
         if ( this.customDataCaptureView ) {
             for ( var key in this.customDataCaptureView ) {
-                if ( this.customDataCaptureView[key] && this.customDataCaptureView[key].bindValue ) {
-                    gUiElementsFkList.push( this.customDataCaptureView[key].bindValue );
+                if ( this.customDataCaptureView[key] && this.customDataCaptureView[key].elementId ) {
+                    elementIdList.push( this.customDataCaptureView[key].elementId );
                 }
             }
         }
@@ -2868,17 +2880,17 @@ class ShopFloorExecutionController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
-                    return this.getSavedElementsDataByMinStepSn ( data.stepSn, gUiElementsFkList );
+                    return this.getSavedElementsDataByMinStepSn ( data.stepSn, elementIdList );
                 }
             } );
         }
     }
 
-    getSavedElementsDataByMinStepSn ( minStepSn, gUiElementsFkList ) {
+    getSavedElementsDataByMinStepSn ( minStepSn, elementIdList ) {
         if ( minStepSn ) {
             let params = {
-                "gUiElementsFk": gUiElementsFkList,
-                "moduleSn":      minStepSn
+                "elementId": elementIdList,
+                "moduleSn":  minStepSn
             };
             return this.shopFloorExecutionService.getCustomElementsSavedData( params ).then( data => {
                 let message = data.message;
@@ -2898,13 +2910,31 @@ class ShopFloorExecutionController extends ComponentController {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let j = 0; j < this.customDataCaptureView.length; j++ ) {
-                    if ( dataFromDb[i].guiElementsFk == this.customDataCaptureView[j].guiElementsPk ) {
+                    if ( dataFromDb[i].elementId == this.customDataCaptureView[j].elementId ) {
+                        //For elementValue
                         if ( this.customDataCaptureView[j].elementType === 'number' ) {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = Number( dataFromDb[i].elementValue );
-                        } else if ( this.customDataCaptureView[j].elementType === 'date' ) {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = this.frmtDateToDate( dataFromDb[i].elementValue );
+                            this.customElementData[ dataFromDb[i].elementId ] = Number( dataFromDb[i].elementValue );
+                        } else if ( this.customDataCaptureView[j].elementType === 'date' || this.customDataCaptureView[j].elementType === 'datetime' ) {
+                            this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].elementValue );
                         } else {
-                            this.customElementData[ dataFromDb[i].guiElementsFk ] = dataFromDb[i].elementValue;
+                            this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].elementValue;
+                        }
+                        //For elementValue2
+                        if( dataFromDb[i].elementValue2 ) {
+                            //Eventually we will have more data type, not just date
+                            if ( this.customDataCaptureView[j].elementType === 'timeControlled' ) {
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].elementValue2, true );
+                            } else {
+                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = dataFromDb[i].elementValue2;
+                            }
+                        }
+                        //For elementValue3
+                        if ( dataFromDb[i].elementValue3 ) {
+                            if ( this.customDataCaptureView[j].elementType === 'timeControlled' ) {
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].elementValue3, true );
+                            } else {
+                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = dataFromDb[i].elementValue3;
+                            }
                         }
                     }
                 }
@@ -2929,33 +2959,79 @@ class ShopFloorExecutionController extends ComponentController {
         return isValid;
     }
 
+    getMinStepSn() {
+        if ( this.domain.currentOperationInfo.woOperationStepRecord.stepSn ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.shopFloorExecutionService.getMinStepSn( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                } else {
+                    return data.stepSn;
+                }
+            } );
+        }
+    }
+
     saveCustomElementsData () {
         let dataToSave = this.createCustomElemenetDataDto();
-        let params = {
-            "customElementsData": dataToSave,
-            "moduleSn":           this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
-            "loginId":            this.userData.loginId
-        };
-
-        this.shopFloorExecutionService.saveCustomElemenetsData( params ).then( data => {
-            let message = data.message;
-            if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else {
-                this.startOperationIfNotStarted();
+        this.getMinStepSn().then(minStepSn => {
+            if(minStepSn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "moduleSn":           minStepSn,
+                    "loginId":            this.userData.loginId
+                };
+                this.shopFloorExecutionService.saveCustomElemenetsData( params ).then( data => {
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    } else {
+                        this.startOperationIfNotStarted();
+                    }
+                } );
             }
-        } );
+        });
     }
 
     createCustomElemenetDataDto () {
         let customElementDataDTO = [];
         if ( this.customElementData ) {
             for ( var key in this.customElementData ) {
-                let data = {};
-                data.guiElementsFk = key;
-                data.elementValue = this.customElementData[key];
-                customElementDataDTO.push( data );
+                if( key.includes('ev2') && !this.customElementData[key.replace('ev2','')]) {
+                    let newKey = key.replace('ev2','');
+                    this.customElementData[newKey] = "";
+                }
+                if( key.includes('ev3') && !this.customElementData[key.replace('ev3','')]) {
+                    let newKey = key.replace('ev3','');
+                    this.customElementData[newKey] = "";
+                }
+            }
+            for ( var key in this.customElementData ) {
+                if(!key.includes('ev2') && !key.includes('ev3')) {
+                    let data = {};
+                    data.elementId = key;
+                    if ( typeof this.customElementData[key] == 'undefined' ) {
+                        data.elementValue = "";
+                    } else if ( this.customElementData[key] instanceof Date ) {
+                        data.elementValue = this.customElementData[key]? this.dateToFrmtDateDetailed(this.customElementData[key]) : null;
+                    }
+                    else {
+                        data.elementValue = this.customElementData[key].toString();
+                    }
+                    if (this.customElementData[key + 'ev2'] instanceof Date) {
+                        data.elementValue2 = this.customElementData[key + 'ev2']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev2']) : null;
+                    }
+                    if (this.customElementData[key + 'ev3'] instanceof Date) {
+                        data.elementValue3 = this.customElementData[key + 'ev3']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev3']) : null;
+                    }
+                    customElementDataDTO.push( data );
+                }
             }
         }
         return customElementDataDTO;
@@ -2963,7 +3039,7 @@ class ShopFloorExecutionController extends ComponentController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let operationCode = this.domain.currentOperationInfo.operation.operationCode;
-        let typeRev = this.domain.currentOperationInfo.operation.revision;
+        let typeRev = this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision;
         //let operationCode = 'OPCODE1'
         let params = {
             "loginId":      this.userData.loginId,
@@ -2992,15 +3068,43 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     startStampClickEvent ( element ) {
-        //stamp click on start
-        element.dataSource[element.bindValue2] = this.dateToFrmtDateDetailed( new Date() );
+        if( !element.dataSource[element.bindValue2] ) {
+            //Stemp
+            this.dataService.getCurrentDBTime().then( result => {
+                element.dataSource[element.bindValue2] = this.frmtDateToDate( result.data.currentDate, true );
+            } );
+        } else {
+            //Un-Stemp
+            element.dataSource[element.bindValue2] = "";
+            this.updateTimeDurationFields( element );
+        }
     }
 
     stopStampClickEvent ( element ) {
         //stamp click on stop
-        element.dataSource[element.bindValue3] = this.dateToFrmtDateDetailed( new Date() );
-        // let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
-        // element.dataSource[element.bindValue4] = Math.floor((diff/1000)/60); // In minutes
+        if( !element.dataSource[element.bindValue3] ) {
+            //Stemp
+            this.dataService.getCurrentDBTime().then( result => {
+                element.dataSource[element.bindValue3] = this.frmtDateToDate( result.data.currentDate, true );
+                this.updateTimeDurationFields( element );
+            } );
+        } else {
+            //Un-Stemp
+            element.dataSource[element.bindValue3] = "";
+            this.updateTimeDurationFields( element );
+        }
+    }
+
+    updateTimeDurationFields( element ) {
+        if( element.dataSource[element.bindValue2] && element.dataSource[element.bindValue3] ) {
+            let diff = Math.abs(element.dataSource[element.bindValue2] - element.dataSource[element.bindValue3]);
+            element.dataSource[element.bindValue] = Math.floor((diff/1000)/60); // In minutes
+        } else {
+            if( !element.dataSource[element.bindValue2] ) {
+                element.dataSource[element.bindValue3] = "";
+            }
+            element.dataSource[element.bindValue] = "";
+        }
     }
 
     openZoomMemoForm ( element ) {

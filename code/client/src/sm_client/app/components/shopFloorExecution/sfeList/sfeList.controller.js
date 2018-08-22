@@ -3,18 +3,21 @@
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
 import { hideFirstPane } from '../../splitter/splitter';
 
 class SfeListController extends ShopFloorExecutionController {
-    constructor ( sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
+    constructor ( sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, $compile, $interval ) {
         super( 'sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
         $log.info( "sfeList" );
         this.myScope = $scope;
+        this.scope = $scope;
         this.timeout = $timeout;
         this.hideSideBar();
         this.location = $location;
+        this.$compile = $compile;
+        this.$interval = $interval;
         this.fromState = $stateParams.fromState;
         this.sfeListService = sfeListService;
         angular.element(document).ready(function () {
@@ -27,7 +30,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.sfeListgridCanEdit = false;
 
         this.loadFunction = this.executeQuery;
-
+        this.clickTimer = null;
         this.domain.tab = 'LST';
         this.domain.listQuery = {
             "loadFunction":    this.executeQuery,
@@ -51,6 +54,12 @@ class SfeListController extends ShopFloorExecutionController {
         } );
         this.vari = this.dataService.returnLanguage();
         if ( this.vari ) {
+            this.conditionOperatorList = [
+                { "operator": 'lessThan', "name": this.vari[0].NUMERIC_LESS_THAN },
+                { "operator": 'greaterThan', "name": this.vari[0].NUMERIC_GREATER_THAN },
+                { "operator": 'lessThanOrEqual', "name": this.vari[0].NUMERIC_LESS_OR_EQUAL },
+                { "operator": 'greaterThanOrEqual', "name": this.vari[0].NUMERIC_GREATER_OR_EQUAL }
+            ];
             let origQueryType = this.domain.getQueryType();
             this.domain.setQueryType( "SFE_WO" );
             this.domain.infoWO.gridConfig = this.listGetGridConfig( this, "SFE_WO" );
@@ -59,6 +68,12 @@ class SfeListController extends ShopFloorExecutionController {
             this.domain.setQueryType( origQueryType );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
+                self.conditionOperatorList = [
+                    { "operator": 'lessThan', "name": self.vari[0].NUMERIC_LESS_THAN },
+                    { "operator": 'greaterThan', "name": self.vari[0].NUMERIC_GREATER_THAN },
+                    { "operator": 'lessThanOrEqual', "name": self.vari[0].NUMERIC_LESS_OR_EQUAL },
+                    { "operator": 'greaterThanOrEqual', "name": self.vari[0].NUMERIC_GREATER_OR_EQUAL }
+                ];
                 self.vari = self.dataService.returnLanguage();
                 let origQueryType = self.domain.getQueryType();
                 self.domain.setQueryType( "SFE_WO" );
@@ -185,7 +200,11 @@ class SfeListController extends ShopFloorExecutionController {
         if ( queryType === 'SFE_TI' ) {
             gridConfig.columns = self.sfeListService.getListGridColumnsTI( self.vari[0] );
         } else {
-            gridConfig.columns = self.sfeListService.getListGridColumnsWO( self.vari[0] );
+            if( self.domain.current.showRouteOperations && self.domain.current.gridColumns) {
+                gridConfig.columns = self.domain.current.gridColumns;
+            } else {
+                gridConfig.columns = self.sfeListService.getListGridColumnsWO( self.vari[0] );
+            }
         }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -197,6 +216,7 @@ class SfeListController extends ShopFloorExecutionController {
         };
         gridConfig.scrolling = {
             "mode": 'virtual'
+            // "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -297,16 +317,32 @@ class SfeListController extends ShopFloorExecutionController {
 
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'sfeList.onRowClick', e );
-
-            if ( e.key && e.rowType != 'group' ) {
-                let rowData = e.key;
-                let promise1 = super.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
-                promise1.then( result => {
-                    if ( result != true ) {
-                        self.navigateToInstructionTab( rowData );
+            if ( this.clickTimer && this.lastRowCLickedId === e.rowIndex ) {
+                clearTimeout( this.clickTimer );
+                this.clickTimer = null;
+                this.lastRowCLickedId = e.rowIndex;
+                console.log('double');
+                if ( e.key && e.rowType != 'group' ) {
+                    let rowData = e.key;
+                    let promise1 = self.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
+                    promise1.then( result => {
+                        // self.scope.$emit("SELECT_OPERATION_ROW", rowData);
+                        if ( result != true ) {
+                            self.navigateToInstructionTab( rowData );
+                        }
+                    } );
+                }
+            } else {
+                this.clickTimer = setTimeout( function () {
+                    console.log('single');
+                    if ( e.key && e.rowType != 'group' ) {
+                        let rowData = e.key;
+                        // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
+                        self.setSelectedWorkOrderData( rowData, self.parentScope, true, e.dataIndex );
                     }
-                } );
+                }, 350 );
             }
+            this.lastRowCLickedId = e.rowIndex;
         };
 
         gridConfig.onRowRemoving = ( e ) => {
@@ -316,9 +352,11 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
+        
         gridConfig.stateStoring = initGridStateStoring( self, self.domain.current.gridController, self.domain.current.genericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.domain.current.gridController, self.domain.current.genericName, self.domain.current.gridConfig, self.vari[0], self.qyeryButton );
+            //Add search button
             if ( !self.internalUserOrAdmin ) {
                 let mr = {
                     "location": "before",
@@ -334,6 +372,33 @@ class SfeListController extends ShopFloorExecutionController {
                 };
                 e.toolbarOptions.items.unshift( mr );
             }
+            //Add conditional formatting icons
+            let settings = {
+                "location": "after",
+                "widget": "dxButton",
+                "options": {
+                    "hint": self.vari[0].CONDITIONAL_FORMATTING,
+                    "icon": "fa fa-dashboard",
+                    "onClick": function () {
+                        self.openConditionalFormattingModal();
+                    }
+                }
+            }
+            e.toolbarOptions.items.unshift( settings );
+            //Add checkbox for "Show route operation"
+            let routeOperationCheckbox = {
+                "location": "after",
+                "widget": "dxCheckBox",
+                "options": {
+                    "value": self.domain.current.showRouteOperations ? self.domain.current.showRouteOperations : false,
+                    "text": self.vari[0].SHOW_ROUTE_OPERATIONS,
+                    "onValueChanged": function( data ) {
+                        self.domain.current.showRouteOperations = data.value;
+                        self.refreshData();
+                    }
+                }
+            }
+            e.toolbarOptions.items.unshift( routeOperationCheckbox );
         };
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
@@ -341,6 +406,15 @@ class SfeListController extends ShopFloorExecutionController {
                 if ( e.data.partIsOnHold == 'T' ) {
                     $log.info( 'partIsOnHold', e );
                     e.rowElement.css( 'background', 'red' );
+                } else {
+                    if(!this.formattingConditions) {
+                        self.getFormattingConditionFromDb().then(data => {
+                            self.formatRows(e);
+                        });
+                    } else {
+                        self.formatRows(e);
+                    }
+                    
                 }
             }
         };
@@ -359,6 +433,7 @@ class SfeListController extends ShopFloorExecutionController {
         super.subMenuDisableAll( this.parentScope );
         $log.info( "executeQuery: " + queryType );
         let self = this;
+        params.showRouteOperations = queryType === 'SFE_WO' ? this.domain.current.showRouteOperations : false;
         this.queryPromise = this.dataService[this.domain.current.query]( params );
         this.queryResultPromise = this.queryPromise.then( data => {
             $log.info( 'Received: ', data );
@@ -376,9 +451,293 @@ class SfeListController extends ShopFloorExecutionController {
 
                 let gridContainer = ( queryType === 'SFE_TI' ? self.domain.infoTI.gridController : self.domain.infoWO.gridController );
                 var dataGrid = getGridInstance( gridContainer );
+                self.addCustomSegmentInGrid(queryType, data.data.customDataFields, dataGrid, self);
                 dataGrid.refresh();
             }
         } );
+    }
+
+    startStampClick( row ) {
+        let self = this;
+        let selectedRow = this.domain.current.gridData[row];
+        
+        self.performValidationForSelectedRow( selectedRow, self, true ).then( cont => {
+            if(cont) {
+                let customElementDataDTO = []
+                let startTime = null;
+                //Get current db time
+                self.dataService.getCurrentDBTime().then( result => {
+                    //Create dto to save
+                    startTime = self.frmtDateToDate( result.data.currentDate, true );
+                    let data = {};
+                    data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
+                    data.elementValue = ""
+                    if (startTime instanceof Date) {
+                        data.elementValue2 = self.dateToFrmtDateDetailed(startTime);
+                    }
+                    customElementDataDTO.push( data );
+                    self.saveCustomElementData( customElementDataDTO, selectedRow.minStepSn ).then(resp => {
+                        if( resp.success ) {
+                            //Update the 'Start Time' in sfeList grid row
+                            selectedRow.customDataSegments.startTime.elementValue = data.elementValue2;
+                            selectedRow.customDataSegments.elapsedTime.elementValue = 0;
+                            //Start incrementing elapsed time every minute
+                            selectedRow.customDataSegments.elapsedTime.timer = self.$interval(function () {
+                                selectedRow.customDataSegments.elapsedTime.elementValue++;
+                            }, 60000);
+                            self.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
+                            self.startOperationIfNotStarted( selectedRow ).then(response => {
+                                selectedRow.operationStatus = 'S';
+                            });
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    stopStampClick( row ) {
+        let self = this;
+        let selectedRow = this.domain.current.gridData[row];
+        let customElementDataDTO = []
+        let endTime = null;
+        self.performValidationForSelectedRow( selectedRow, self, true ).then( cont => {
+            if(cont) {
+                //Get current db time
+                this.dataService.getCurrentDBTime().then( result => {
+                    //Create dto to save
+                    endTime = this.frmtDateToDate( result.data.currentDate, true );
+                    let data = {};
+                    data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
+                    data.elementValue2 = selectedRow.customDataSegments.startTime.elementValue;
+                    if (endTime instanceof Date) {
+                        data.elementValue3 = this.dateToFrmtDateDetailed(endTime);
+                    }
+                    //calculate elapsed time
+                    let diff = Math.abs(this.frmtDateToDate( data.elementValue2, true ) - this.frmtDateToDate( data.elementValue3, true ));
+                    data.elementValue = Math.floor((diff/1000)/60); // In minutes
+
+                    customElementDataDTO.push( data );
+                    self.saveCustomElementData( customElementDataDTO, selectedRow.minStepSn ).then(resp => {
+                        //Update the 'Start Time' in sfeList grid row
+                        if(resp.success) {
+                            selectedRow.customDataSegments.endTime.elementValue = data.elementValue3;
+                            selectedRow.customDataSegments.elapsedTime.elementValue = data.elementValue;
+                            //Cancel the interval since we don't need it after clicking on 'Stop'
+                            if( selectedRow.customDataSegments.elapsedTime.timer ) {
+                                this.$interval.cancel(selectedRow.customDataSegments.elapsedTime.timer);
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    formatRows( e ) {
+        var operators = {
+            'lessThan': function(a, b) { return a < b },
+            'greaterThan': function(a, b) { return a > b },
+            'lessThanOrEqual': function(a, b) { return a <= b },
+            'greaterThanOrEqual': function(a, b) { return a >= b },
+        };
+        if ( e.rowType == 'data' && e.data.customDataSegments && e.data.customDataSegments.elapsedTime && e.data.customDataSegments.elapsedTime.elementValue && e.data.customDataSegments.duration && e.data.customDataSegments.duration.elementValue  && e.data.customDataSegments.endTime && !e.data.customDataSegments.endTime.elementValue) {
+            let elapsedTimeNum = parseInt(e.data.customDataSegments.elapsedTime.elementValue);
+            for( let i = 0; i < this.formattingConditions.length; i++ ) {
+                //If condition conflicts with each other than later condition will override previous condition
+                if( this.formattingConditions[i].value && this.formattingConditions[i].color ) {
+                    let duration = parseInt(e.data.customDataSegments.duration.elementValue);
+                    let elapsedTimeInPercent = ( duration * this.formattingConditions[i].value ) / 100;
+                    if( operators[this.formattingConditions[i].operator](elapsedTimeNum, elapsedTimeInPercent) ) {
+                        e.rowElement.css( 'background', this.formattingConditions[i].color );
+                        e.rowElement.removeClass("dx-row-alt");
+                    }
+                }
+            }
+        }
+    }
+
+    getFormattingConditionFromDb() {
+        this.formattingConditions = [];
+        let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
+        return this.dataService.getGUserSettings( params ).then( result => {
+            if ( result.data.message ) {
+                this.warningMessage = result.data.message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else if ( result.data.ldata ) {
+                let userSettingsdata = JSON.parse( result.data.ldata );
+                this.formattingConditions = userSettingsdata.formattingConditions;
+            } else {
+                this.formattingConditions = [];
+            }
+        } );
+    }
+
+    openConditionalFormattingModal() {
+        this.getFormattingConditionFromDb();
+        angular.element( '#conditionalFormatting' ).modal( 'show' );
+    }
+
+    addEmptyCondition() {
+        this.formattingConditions.push({
+            color: "",
+            operator: "lessThan",
+            value: ""
+        })
+    }
+
+    deleteCondition(index) {
+        if( index !== -1 ) {
+            this.formattingConditions.splice(index, 1);
+        }
+    }
+
+    saveConditionalFormatting() {
+        angular.element( '#conditionalFormatting' ).modal( 'hide' );
+        let userSettings = {
+            "formattingConditions":   this.formattingConditions
+        };
+        let userSettingsString = angular.toJson( userSettings ); //Angular toJson strips out any $$ properties.
+        let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
+        params.lData = userSettingsString;
+        $log.info( "User Settings save obj:", params );
+        this.dataService.saveGUserSettings( params ).then( result =>{
+            if ( result.message ) {
+                this.warningMessage = result.message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            }
+        } );
+    }
+
+    saveCustomElementData ( customElementDataDTO, minStepSn ) {
+        //Save the data
+        let params = {
+            "customElementsData": customElementDataDTO,
+            "moduleSn":           minStepSn,
+            "loginId":            this.userData.loginId
+        };
+        return this.sfeListService.saveCustomElemenetsData( params ).then( resp => {
+            let message = resp.message;
+            if ( message ) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                return resp;
+            }
+        } );
+    }
+
+    addCustomSegmentInGrid (queryType, customDataFields, dataGrid, self) {
+        //Add custom elements as a column
+        if( !this.domain.current.intervals ) {
+            this.domain.current.intervals = [];
+        }
+        angular.forEach(this.domain.current.intervals, function(interval) {
+            self.$interval.cancel(interval);
+        });
+        this.domain.current.intervals.length = 0; 
+        if(queryType === 'SFE_WO') {
+            //Reset the columns because user may has changed value of "Show Route Operations" check box
+            if(dataGrid) {
+                dataGrid._options.columns = self.sfeListService.getListGridColumnsWO( self.vari[0] );
+            }
+            //Start incrementing elapsed time every minute
+            for( let i=0; i < self.domain.current.gridData.length; i++ ) {
+                if( self.domain.current.gridData[i].customDataSegments && self.domain.current.gridData[i].customDataSegments.elapsedTime && self.domain.current.gridData[i].customDataSegments.elapsedTime.elementValue && self.domain.current.gridData[i].customDataSegments.startTime.elementValue && !self.domain.current.gridData[i].customDataSegments.endTime.elementValue ) {
+                    self.domain.current.gridData[i].customDataSegments.elapsedTime.timer = this.$interval( function () {
+                        self.domain.current.gridData[i].customDataSegments.elapsedTime.elementValue++;
+                    }, 60000);
+                    self.domain.current.intervals.push(self.domain.current.gridData[i].customDataSegments.elapsedTime.timer);
+                }
+            }
+                    
+            if(customDataFields) {
+                var columns = self.sfeListService.getListGridColumnsWO( self.vari[0] );
+                //Add routing info columns
+                let routeOperationColumns = self.sfeListService.getRoutingOperationFields( self.vari[0] );
+                for( let i=0; i<routeOperationColumns.length; i++) {
+                    columns.push( routeOperationColumns[i] );
+                }
+                var state = dataGrid.state();
+                //Add columns for custom elements
+                for (var key in customDataFields) {
+                    let newColumn = {
+                        alignment: 'center',
+                        dataField: 'customDataSegments.'+ customDataFields[key].elementId+'.elementValue', 
+                        caption: customDataFields[key].displayName
+                    }
+                    //Add derived column
+                    if( key == 'remainingTime' ) {
+                        newColumn.cellTemplate = function (container, options) {
+                            if( ( options.data.customDataSegments && options.data.customDataSegments.duration && options.data.customDataSegments.duration.elementValue ) && ( options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue ) && ( options.data.customDataSegments.elapsedTime && options.data.customDataSegments.elapsedTime.elementValue != null ) ){
+                                let remainingTime = options.data.customDataSegments.duration.elementValue - options.data.customDataSegments.elapsedTime.elementValue;
+                                container[0].innerText = remainingTime < 0 ? 0 : remainingTime;
+                            }
+                        }
+                    }
+                    columns.push(newColumn);
+                }
+
+                let timeDurationControl = {
+                    alignment: 'center',
+                    dataField: 'timeDurationControl',
+                    cellTemplate: (container, options) => {
+                        if ( options.data.operationStatus !== "C" && options.data.customDataSegments && options.data.customDataSegments.startTime && !options.data.customDataSegments.startTime.elementValue ) {
+                            $('<button type="button" class="btn btn-sm btn-default">Start</button>').on('dxclick', function(evt) {
+                                evt.stopPropagation();
+                                self.startStampClick(options.rowIndex);
+                            }).appendTo(container);
+                        } else if ( options.data.operationStatus !== "C" && options.data.customDataSegments && options.data.customDataSegments.startTime && options.data.customDataSegments.startTime.elementValue && options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue ) {
+                            $('<button type="button" class="btn btn-sm btn-default">Stop</button>').on('dxclick', function(evt) {
+                                evt.stopPropagation();
+                                self.stopStampClick(options.rowIndex);
+                            }).appendTo(container);
+                        }
+                    }
+                }
+                columns.push(timeDurationControl);
+                //Update the column in grid
+                dataGrid.option("columns", columns);
+                //If we don't restore the state of grid then grid will loose the column order and add custom fields randomly between other columns
+                dataGrid.state(state);
+                self.domain.current.gridColumns = columns;
+            }
+        }
+    }
+
+    getWorkOrderStep () {
+        let gWorkOrderStep = {
+            "workOrder":       this.domain.selectedWorkOrderData.workOrder,
+            "operationStatus": this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
+            "whoModifiedStep": this.userData.loginId,
+            "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+            "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
+            "businessUnit":    this.userData.businessUnit,
+            "routeRev":        this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
+            "mfgQty":          null,
+            "partNumber":      this.domain.selectedWorkOrderData.partNumber
+        };
+        return gWorkOrderStep;
+    }
+
+    startOperationIfNotStarted ( selectedRow ) {
+        let self = this;
+        let gWorkOrderStep = {
+            "workOrder":       selectedRow.workOrder,
+            "operationStatus": selectedRow.operationStatus,
+            "whoModifiedStep": this.userData.loginId,
+            "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
+            "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
+            "businessUnit":    this.userData.businessUnit,
+            "routeRev":        selectedRow.routeRev ? selectedRow.routeRev : 0,
+            "mfgQty":          null,
+            "partNumber":      selectedRow.partNumber
+        };
+        if ( selectedRow.operationStatus === 'W' ) {
+            return this.sfeListService.startWorkOrderOperation ( gWorkOrderStep ).then( data => {
+                self.loadWoOperationsList( self.domain.selectedWorkOrderData, self );
+            } );
+        }
     }
 
     refreshData () {
