@@ -254,15 +254,6 @@ class OperationCodeDetailsService
         return columns;
     }
 
-    
-            {            
-                alignment: 'center',
-                dataField: 'opcodeRevision',
-                caption: lang.OPERATION_CODE_REVISION,
-                allowEditing: false,
-                visible: false
-            },
-
     static factory (dataService) {
         return new OperationCodeDetailsService(dataService);
     }
