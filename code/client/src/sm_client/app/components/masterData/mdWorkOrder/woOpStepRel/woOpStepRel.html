@@ -1,4 +1,4 @@
-<div class="white-bk">
+<div class="white-bk" style="margin-bottom: 100px">
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
@@ -44,7 +44,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes.text" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
         </div>
     </div>
     <div class="row">
