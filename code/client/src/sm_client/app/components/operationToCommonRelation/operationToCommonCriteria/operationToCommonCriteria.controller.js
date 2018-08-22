@@ -1,3 +1,4 @@
+// LINT_TAG 4E7558454A69FDE783713DD6A84D20DD807F670F134ACB65B4B1F94CC4548C1C
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -72,11 +73,13 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "allowUpdating": !this.screenIsViewOnly,
+            "allowDeleting": !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly',
-            'editing.allowDeleting': '!vm.screenIsViewOnly',
-            'editing.allowAdding':   '!vm.screenIsViewOnly',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
