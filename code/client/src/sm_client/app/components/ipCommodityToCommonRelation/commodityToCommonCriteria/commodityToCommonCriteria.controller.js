@@ -117,7 +117,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             }
             // } else {
@@ -145,7 +145,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
                 var $links = e.cellElement.find( ".dx-link" );
-                if ( e.row.data.businessUnit != this.userData.businessUnit ) {
+                if ( e.row.data.originatingBusinessUnit != this.userData.businessUnit ) {
                     $links.filter( ".dx-link-edit" ).remove();
                     $links.filter( ".dx-link-delete" ).remove();
                 }
@@ -176,7 +176,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 let defer = $.Deferred();

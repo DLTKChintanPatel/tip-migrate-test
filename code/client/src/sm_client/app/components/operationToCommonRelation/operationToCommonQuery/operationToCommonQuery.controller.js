@@ -16,7 +16,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
         this.operationCode = "";
         this.operationDesc = "";
         //this.initializeVariables();
-        this.self1 = this;
+        let self1 = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             this.self1.vari = this.self1.dataService.returnLanguage();
         } );
