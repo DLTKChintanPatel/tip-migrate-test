@@ -6,7 +6,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
-                                <input id="routeCode" type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeCode" >
+                                <input id="routeCode" capitalize="true" type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeCode">
                             </div>
                         </div>
                         <div class="row">
