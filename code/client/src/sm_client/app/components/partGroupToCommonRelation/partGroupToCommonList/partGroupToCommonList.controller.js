@@ -31,6 +31,20 @@ class PartGroupToCommonListController extends PartGroupToCommonRelationControlle
             "store":    this.domain.partGroupToCommonGridData,
             "paginate": false
         } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "pgrpToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
+        } );
     }
 
     loadData () {
