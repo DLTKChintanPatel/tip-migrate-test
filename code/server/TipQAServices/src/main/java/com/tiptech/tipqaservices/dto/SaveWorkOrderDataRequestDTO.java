@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
@@ -20,7 +21,7 @@ public class SaveWorkOrderDataRequestDTO {
     private boolean skipSpecificRouting;
     private boolean specificRoutingInit;
     private GWorkOrders workOrderRecord;
-    private List<WoOpStepResultDTO> woOperationStepsList;
+    private List<WoOpStepResultTextDTO> woOperationStepsList;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -62,13 +63,22 @@ public class SaveWorkOrderDataRequestDTO {
         this.workOrderRecord = workOrderRecord;
     }
 
-    public List<WoOpStepResultDTO> getWoOperationStepsList() {
+//    public List<WoOpStepResultDTO> getWoOperationStepsList() {
+//        return woOperationStepsList;
+//    }
+
+//    public void setWoOperationStepsList(List<WoOpStepResultDTO> woOperationStepsList) {
+//        this.woOperationStepsList = woOperationStepsList;
+//    }
+
+    public List<WoOpStepResultTextDTO> getWoOperationStepsList() {
         return woOperationStepsList;
     }
 
-    public void setWoOperationStepsList(List<WoOpStepResultDTO> woOperationStepsList) {
+    public void setWoOperationStepsList(List<WoOpStepResultTextDTO> woOperationStepsList) {
         this.woOperationStepsList = woOperationStepsList;
     }
+    
     
     public boolean validate() {
         StringBuffer message = new StringBuffer(500);

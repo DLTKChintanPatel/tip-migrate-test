@@ -463,7 +463,7 @@ public class GRouteCodeDAO {
         return response;
     }
     
-    public List<GRouteCode> getRouteCodeList (String routeCode,Long routeRev, String alternate, List<String> businessUnitList){
+    public List<GRouteCode> getRouteCodeList (String routeCode,Long routeRev, Long routeNumber, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -473,8 +473,8 @@ public class GRouteCodeDAO {
         if(routeRev != null){
            cr.add(Restrictions.eq("routeRev", routeRev));
         } 
-        if(!StringHelper.isNullorEmpty(alternate)){
-           cr.add(Restrictions.eq("alternate", alternate)); 
+        if(routeNumber != null){
+           cr.add(Restrictions.eq("routeNumber", routeNumber)); 
         }
         List<GRouteCode> response =  cr.list();   
         return response;
