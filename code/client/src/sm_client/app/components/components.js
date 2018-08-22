@@ -34,6 +34,7 @@ import './partGroupToCommonRelation/partGroupToCommonRelation';
 import './ipCommodityToCommonRelation/ipCommodityToCommonRelation';
 import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
+import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
@@ -74,6 +75,7 @@ export default angular.module( 'app.components', [
     'app.partgrouptocommonrelation',
     'app.ipcommoditytocommonrelation',
     'app.processtocommonrelation',
+    'app.datasegment',
     'app.workinstruction',
     error.name,
     'angularjs-dropdown-multiselect'

@@ -95,7 +95,6 @@ class WOOpStepRelController extends MasterDataController {
 
         this.opStepListGridData = [];
         this.getRouteCodeData();
-
         this.opRecordedEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
@@ -489,7 +488,7 @@ class WOOpStepRelController extends MasterDataController {
 
 
     getRouteCodeData() {
-        if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev) {
+        if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
             let params = {
                 "workOrder": this.domain.selectedListRow.workOrder,
                 "routeRev": this.auditTrailRouteRev,

@@ -2646,6 +2646,11 @@ class AppController extends ComponentController {
                                         "isVisible": true,//TODO: need to update
                                         "name": lang.OPERATION_CODE,
                                         "url": "app.operationcode.operationcodequery"
+                                    }, 
+                                    {
+                                        "isVisible": this.userData.isWebAdmin,
+                                        "name":        lang.DATA_SEGMENT,
+                                        "url":         "app.datasegment.datasegmentquery"
                                     }
                                 ]
                             }

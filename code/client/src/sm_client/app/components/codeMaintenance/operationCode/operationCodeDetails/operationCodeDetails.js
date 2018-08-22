@@ -1,3 +1,4 @@
+// LINT_TAG C334048C180061A48A2B755B31A0F5E6EE33030F3423A2B72239F5C6E9ED0710
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,11 +12,12 @@ import operationCodeDetailsService from './operationCodeDetails.svc';
 import 'angular-ui-sortable';
 import Grid from '../../../grid/grid';
 import RouteCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
+import OperationUpdateForm from '../../../common/operationUpdateForm/operationUpdateForm';
 // import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 // import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let operationCodeDetails = angular.module('operationcodedetails', [
-    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'routecodefindform'
+    'ui.router','dx','ngSanitize','app.common','ui.sortable', 'routecodefindform', 'operationupdateform'
     // 'adminuidrawer','tipqauicomponent'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

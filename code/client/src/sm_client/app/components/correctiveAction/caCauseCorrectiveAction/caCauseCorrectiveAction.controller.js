@@ -747,10 +747,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.updateViews();
     }
 
-    objectIsEmpty ( obj ) {
-        return Object.keys( obj ).length <= 0;
-    }
-
     updateViews () {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
@@ -967,7 +963,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     getIsStatusViewOnly () {
-        return this.isStatusViewOnly || super.objectIsEmpty( this.caRecord );
+        return this.isStatusViewOnly || this.objectIsEmpty( this.caRecord );
     }
 
     applyMenuItemAccess () {
