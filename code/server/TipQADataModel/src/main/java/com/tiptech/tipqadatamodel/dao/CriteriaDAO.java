@@ -1238,6 +1238,8 @@ public class CriteriaDAO extends BaseDAO{
         pGroupCrit.setOperationCode(request.getOperationCode());
         pGroupCrit.setBusinessUnit(request.getBusinessUnit());
         pGroupCrit.setWarehouse(request.getWarehouse());
+        pGroupCrit.setRevisedBy(request.getLoginId());
+        pGroupCrit.setDateRevised(dateUtils.getCurrentDBDate());
         
         try { 
             tx = session.beginTransaction(); 
@@ -1252,6 +1254,8 @@ public class CriteriaDAO extends BaseDAO{
                 pgCritExists.setCritCodeOrder(request.getCritCodeOrder());
                 pgCritExists.setOperationCode(request.getOperationCode());
                 pgCritExists.setWarehouse(request.getWarehouse());
+                pgCritExists.setRevisedBy(request.getLoginId());
+                pgCritExists.setDateRevised(dateUtils.getCurrentDBDate());
                 session.update(pgCritExists);
             }else{
                 session.save(pGroupCrit);
