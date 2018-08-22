@@ -19,7 +19,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.partGroupToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != "E";
+        this.screenIsViewOnly = !this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 || this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != "E";
         this.currentCriteriaRecord = {};
         this.loadData();
         this.gridClean = true;
@@ -32,7 +32,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         } );
 
         $scope.$on( 'tip:logout', () => {
-            $log.info( "partGroupToCommonCriteria tip:logout" );
+            $log.info( "pgrpToCommonCriteria tip:logout" );
             self1.removeOrAddListeners( false );
             var doLogout = self1.cleanup( "tip:logout" );
             if ( angular.isUndefined( doLogout ) ) {
@@ -134,7 +134,13 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         };
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
-            e.component.columnOption( "criteriaCode", "allowEditing", true );
+            if(this.screenIsViewOnly){
+                e.cancel = true
+            }
+            else{
+                e.component.columnOption( "criteriaCode", "allowEditing", true );
+            }
+            
         };
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
@@ -189,10 +195,15 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
             if ( data.message ) {
-                this.warningMessage = data.message;
+                
                 if ( data.message == "No Operation Exists" ) {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                     //this.warningMessage = data.message; //update for vari[0] message;                    
                 }
+                else{
+                    this.warningMessage = data.message
+                }
+                angular.element("#pgrpToCommonRelWarningModal").modal("show");
                 row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
                 row.operationCode = this.currentCriteriaRecord.operationCode;
                 defer.reject( this.warningMessage );
@@ -240,22 +251,23 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
-                    
-                    if ( data.messsage == "Part Group Relation Exists" ) {
+                    if ( data.message == "Part Group Relation Exists" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                        row.criteriaCode = "";
+                        row.criteriaCode =""
                     } else if ( data.message == "No Active Part Group Exists" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                        row.criteriaCode = "";
+                        row.criteriaCode =""
                     } else if ( data.message == "No Operation Exists" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
-                        row.operationCode = "";
-                    }else{
+                        row.operationCode = ""
+                    }
+                    else{
                         this.warningMessage = data.message;
                     }
+                    angular.element("#pgrpToCommonRelWarningModal").modal("show");
                     defer.reject( this.warningMessage );
-                    angular.element("#partGroupToCommonRelWarningModal").modal("show");
-                    e.cancel();
+                   
+                    // e.cancel();
                 } else {
                     let params2 = {
                         "partGroup":     this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
