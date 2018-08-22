@@ -1903,7 +1903,7 @@ public class InspectionDAO extends BaseDAO {
         }
 
         if ( !isNullorEmpty( request.getRevisionRequired() ) ) {
-            sb.append( "         AND (REQUIRE_REVISION = :requrieRevision)\n" );
+            sb.append( "         AND (REQUIRE_REVISION = :requireRevision)\n" );
         }
         
         if(request.getDateApproved() != null){
