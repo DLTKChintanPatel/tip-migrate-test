@@ -312,6 +312,7 @@ class WOOpStepRelController extends MasterDataController {
 
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                         this.newRec = this.selectedStepIndex;
+                        this.updatedOpSteps = [];
                     }
                 });
         }
