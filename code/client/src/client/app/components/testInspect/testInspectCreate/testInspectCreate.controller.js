@@ -857,7 +857,7 @@ class TestInspectCreateController extends TestInspectController {
     saveTestInspect(params){
         this.service.saveTestInspect(params).then( response => {
             this.dataObject.ncsn = null;  //Clear out any saved nonconformance.
-            if (response.data.messageType && response.data.messageType == "ERROR") {
+            if (response.data.message && response.data.messageType && response.data.messageType == "ERROR") {
                 this.$state.go('error', { data: response.data.message });
             } else {
             if (this.needsFailChain){  //TI record needs to generate a Fail Chain (FC)
