@@ -29,6 +29,20 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
             self1.loadOpCommonCriteriaList();
         } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "opCodeToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
+        } );
     }
 
     loadData () {
@@ -215,15 +229,20 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 "isNew":         true
             };
             this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then( data =>{
-                $log.info( 'inserting row: ', data );
+                $log.info( 'inserting row: ', e );
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    if ( data.data.messsage == "Criteria Relation Exists" ) {
+                    if ( data.data.message == "Criteria Relation Exists" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        row.critCode =""
                     } else if ( data.data.message == "No Active Criteria Exists" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                        row.critCode =""
+                    }
+                    else{
+                        this.warningMessage = data.data.message;
                     }
                     defer.reject( this.warningMessage );
+                    angular.element("#operationToCommonRelWarningModal").modal("show")
                 } else {
                     let params2 = {
                         "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
