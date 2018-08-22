@@ -30,6 +30,20 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         $scope.$on( 'PART_GROUP_RECORD_CHANGED', function ( event, arg ) {
             self1.loadPartGroupCommonCriteriaList();
         } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "partGroupToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
+        } );
     }
 
     loadData () {
@@ -226,15 +240,21 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
+                    
                     if ( data.messsage == "Part Group Relation Exists" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        row.criteriaCode = "";
                     } else if ( data.message == "No Active Part Group Exists" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                        row.criteriaCode = "";
                     } else if ( data.message == "No Operation Exists" ) {
-                        //this.warningMessage = data.message; //update for vari[0] message;
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                        row.operationCode = "";
+                    }else{
+                        this.warningMessage = data.message;
                     }
                     defer.reject( this.warningMessage );
+                    angular.element("#partGroupToCommonRelWarningModal").modal("show");
                     e.cancel();
                 } else {
                     let params2 = {
