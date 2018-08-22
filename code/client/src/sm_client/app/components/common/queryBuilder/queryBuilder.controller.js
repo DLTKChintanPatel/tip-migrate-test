@@ -946,8 +946,8 @@ class QueryBuilderController extends ComponentController {
                                 isValid = false;
                                 break validate;
                             }
-                            for ( let i = 0; i < criteriaValue.length; i++ ) {
-                                if ( !(typeof criteriaValue[i] === 'string' || criteriaValue[i] instanceof String) ) {
+                            for ( let j = 0; j < criteriaValue.length; j++ ) {
+                                if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
                                     isValid = false;
                                     break validate;
                                 }
