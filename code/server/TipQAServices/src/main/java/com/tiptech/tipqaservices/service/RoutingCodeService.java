@@ -83,7 +83,7 @@ public class RoutingCodeService {
        if(req.isIsNew()){
             GRouteCode routeNew = req.getRouteCode();
             
-            List<GRouteCode> codeList = routeCodeDAO.getRouteCodeList(routeNew.getRouteCode(), null, routeNew.getAlternate(), businessUnitList);
+            List<GRouteCode> codeList = routeCodeDAO.getRouteCodeList(routeNew.getRouteCode(), null, routeNew.getRouteNumber(), businessUnitList);
             if(codeList.size() > 0){
                 RoutingListRequestDTO query = new RoutingListRequestDTO();
                 query.setBusinessUnit(routeNew.getBusinessUnit());
