@@ -30,6 +30,20 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
             self1.loadOpCommonCriteriaList();
         } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "opCodeToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
+        } );
     }
 
     loadData () {
@@ -101,7 +115,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 e.component.columnOption( "statusCode", "allowEditing", false );
@@ -130,7 +144,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
                 var $links = e.cellElement.find( ".dx-link" );
-                if ( e.row.data.businessUnit != this.userData.businessUnit ) {
+                if ( e.row.data.originatingBusinessUnit != this.userData.businessUnit ) {
                     $links.filter( ".dx-link-edit" ).remove();
                     $links.filter( ".dx-link-delete" ).remove();
                 }
@@ -158,7 +172,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 let defer = $.Deferred();
@@ -176,7 +190,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
             "warehouse":     row.warehouse ? row.warehouse : null,
             "businessUnit":  row.businessUnit,
-            "loginId":       this.userData.businessUnit
+            "loginId":       this.userData.loginId
         };
         console.log(`SAVING: ${JSON.stringify(params)}`);
         this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then( data =>{
@@ -229,15 +243,20 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             };
             console.log(`INSERTING: ${JSON.stringify(params)}`);
             this.dataService.saveOrUpdateOperationToCommonCriteria( params ).then( data =>{
-                $log.info( 'inserting row: ', data );
+                $log.info( 'inserting row: ', e );
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
-                    if ( data.data.messsage == "Criteria Relation Exists" ) {
+                    if ( data.data.message == "Criteria Relation Exists" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        row.criteriaCode =""
                     } else if ( data.data.message == "No Active Criteria Exists" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
+                        row.criteriaCode =""
+                    }
+                    else{
+                        this.warningMessage = data.data.message;
                     }
                     defer.reject( this.warningMessage );
+                    angular.element("#operationToCommonRelWarningModal").modal("show")
                 } else {
                     let params2 = {
                         "operationCode": this.domain.currentSelectedOperationRecord.operationCode,

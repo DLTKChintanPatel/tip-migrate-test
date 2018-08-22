@@ -36,7 +36,7 @@ class woOpStepRelService {
                 dataField: 'operationDesc',
                 caption: lang.DESCRIPTION,
                 allowEditing: false,
-                cssClass:     'readonly',
+                cssClass:     'readonly'
              },
              {            
                 alignment: 'center',  //can edit
@@ -91,7 +91,7 @@ class woOpStepRelService {
             {            
                 alignment: 'center',   //can edit
                 dataField: 'opControlOsp',
-                caption: lang.OSP,
+                caption: lang.OSP
                // dataType: 'boolean',
             },
             {            
@@ -107,7 +107,7 @@ class woOpStepRelService {
             {            
                 alignment: 'center',
                 dataField: 'reworkStep', //can edit
-                caption: lang.REWORK_STEP,
+                caption: lang.REWORK_STEP
                 //dataType: 'boolean',
             },
             {            
