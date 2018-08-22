@@ -1,4 +1,4 @@
-// LINT_TAG 79DA6E117BD4F5CDAE77BB3512D7478162D56C28794F07A66D888045E4E10B3
+// LINT_TAG 239B10DCD0D37479B802E4C67332F42F113AF9D5B5C02B84A6BDE3AE271696D7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -57,9 +57,9 @@ class WOOpStepRelController extends MasterDataController {
         // }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly": true,
+            "isViewOnly": false,
             "moduleType": "G",
-            "canInsertAttachment": false,
+            "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
             "canShowProprietary": false,
@@ -67,6 +67,8 @@ class WOOpStepRelController extends MasterDataController {
             "attachmentGrp": 0,
             "viewingDoc": false
         };
+
+        this.setupAttachBars(this.stepOrderAttachSettings);
 
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");
@@ -127,6 +129,8 @@ class WOOpStepRelController extends MasterDataController {
             RStatus: 'A',
             stepOrderAttachmentGrp: 0,
             stepOrderMtsn: 0,
+            text: "",
+            textEdited: false,
             
 
         }
@@ -232,6 +236,7 @@ class WOOpStepRelController extends MasterDataController {
         } else {
             this.selectedStep = this.selectedStepCopy;
             this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+            this.getOperationNotesData(this.selectedStep);
         }
 
         this.opRecordedEdited = false;
@@ -363,6 +368,7 @@ class WOOpStepRelController extends MasterDataController {
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
             } else {
                 e.component.selectRowsByIndexes(self.selectedStepIndex);
             }
@@ -530,24 +536,46 @@ class WOOpStepRelController extends MasterDataController {
 
 
     getOperationNotesData(data) {
-        if (this.opStepListGridData) {
-            let request = {
-                "stepSn": data.stepSn,
-                "businessUnit": this.userData.businessUnit
-            }
+        // if (this.opStepListGridData) {
+        //     let request = {
+        //         "stepSn": data.stepSn,
+        //         "businessUnit": this.userData.businessUnit
+        //     }
 
-            this.woOpStepRelService.getOperationNotes(request)
-                .then(data1 => {
-                    $log.info('Received: ', data1);
-                    if (data1.message && data1.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data1.message });
-                    }
-                    else {
-                        this.operationNotes = data1;
-                        this.stepOrderAttachSettings.attachmentGrp = data1.attachmentGrp;
-                    }
-                });
+        //     this.woOpStepRelService.getOperationNotes(request)
+        //         .then(data1 => {
+        //             $log.info('Received: ', data1);
+        //             if (data1.message && data1.messageType == 'ERROR') {
+        //                 self.$state.go('error', { data: data1.message });
+        //             }
+        //             else {
+        //                 this.operationNotes = data1;
+        //                 this.stepOrderAttachSettings.attachmentGrp = data1.attachmentGrp;
+        //             }
+        //         });
+        // }
+
+        this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
+        this.operationNotes = data.text;
+    }
+
+    updateText(){
+        if (this.opRecordedEdited == false) {
+            this.selectedStepCopy = angular.copy(this.selectedStep);
         }
+        this.selectedStep.text = this.operationNotes;
+        this.selectedStep.textEdited = true;
+        this.domain.recordEdited = true;
+        this.opRecordedEdited = true;
+    }
+
+    saveAttachments(grp){
+        if (this.opRecordedEdited == false) {
+            this.selectedStepCopy = angular.copy(this.selectedStep);
+        }
+        this.selectedStep.stepOrderAttachmentGrp = grp;
+        this.domain.recordEdited = true;
+        this.opRecordedEdited = true;
     }
 }
 
