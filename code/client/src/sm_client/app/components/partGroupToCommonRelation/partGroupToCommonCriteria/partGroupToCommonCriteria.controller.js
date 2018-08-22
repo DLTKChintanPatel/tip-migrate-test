@@ -206,16 +206,16 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
                     $log.info( 'getting full row data:', data2 );
                     let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
-                        return item.criteriaCode == data2.data.criteriaCode;
+                        return item.criteriaCode == data2.criteriaCode;
                     } );
 
-                    element.criteriaCode = data2.data.criteriaCode;
-                    element.description = data2.data.description;
-                    element.critCodeOrder = data2.data.critCodeOrder;
-                    element.revisedBy = data2.data.revisedBy;
-                    element.dateRevised = data2.data.dateRevised;
-                    element.originatingBusinessUnit = data2.data.originatingBusinessUnit;
-                    element.businessUnit = data2.data.businessUnit;
+                    element.criteriaCode = data2.criteriaCode;
+                    element.description = data2.description;
+                    element.critCodeOrder = data2.critCodeOrder;
+                    element.revisedBy = data2.revisedBy;
+                    element.dateRevised = data2.dateRevised;
+                    element.originatingBusinessUnit = data2.originatingBusinessUnit;
+                    element.businessUnit = data2.businessUnit;
 
                     getGridInstance( this.partGroupToCommonCriteriaGridContainer ).refresh();
                 } );

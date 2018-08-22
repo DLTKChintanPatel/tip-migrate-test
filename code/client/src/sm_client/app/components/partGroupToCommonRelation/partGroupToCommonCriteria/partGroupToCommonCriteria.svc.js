@@ -33,6 +33,10 @@ class PartGroupToCommonCriteriaService {
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
+                cellTemplate: function (container, options) {
+                    container.addClass('uppercase');
+                    container[0].innerText = options.data.criteriaCode ? options.data.criteriaCode.toUpperCase() : options.data.criteriaCode;
+                }, 
             },
             {
                 "alignment":    'center',
