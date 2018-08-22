@@ -2763,7 +2763,7 @@ RECORD_TRACEABILITY = Record Traceability
 WARNING = Warning
 IS_THIS_ATTACHMENT_PROPRIETARY_OR_EXPORT_RESTRICTED = Is this attachment considered "Proprietary" or "Export Restricted"?
 ERROR = Error
-DUPLICATE_CRITERIA_EXISTS: A duplicate Common Criteria Relation already exists in the database. Please re-enter
+DUPLICATE_CRITERIA_EXISTS = A duplicate Common Criteria Relation already exists in the database. Please re-enter
 DUPLICATE_SPECIFIC_INSTRUCTION = A duplicate active or inactive Specific Instruction record with a matching header already exists in the database.
 SPECIFIC_INSTRUCTIONS_HISTORY = Specific Instructions History
 NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS = You are not authorized to access Specific Instructions Code maintenance.
@@ -2788,7 +2788,6 @@ WORK_ORDER_OPERATION_STEPS_NOT_FOUND = Work order operation steps not found.
 CUSTOM_FIELDS_ARE_EMPTY = One or more required Custom Data Capture fields (Data) have not been populated.
 PO_REL_NUM = PO Released Number
 PLEASE_ENTER_VALID_CRITERIA = Please enter a valid Common Criteria Code
-DUPLICATE_CRITERIA_EXISTS = A duplicate Common Criteria Relation already exists in the database. Please re-enter
 OPERATION_CODE_COMMON_RELATION = Operation Code Common Relation
 OPERATION_CODE_LIST = Operation Code List
 PART_GROUP_LIST = Part Group List
