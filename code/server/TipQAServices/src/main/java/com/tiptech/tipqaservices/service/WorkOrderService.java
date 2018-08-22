@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dto.WoBOMResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
 import com.tiptech.tipqadatamodel.dto.WoPickListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoPickListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WoSerialNumbersRequestDTO;
@@ -65,6 +66,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -404,8 +406,10 @@ public class WorkOrderService {
                 }
                 workOrderDAO.saveGWorkOrders(workOrderNew);
                 response.setWorkOrder(workOrderNew);
+                
+                
                 List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
-                response.setWoOperationStepsList(WoOpStepRelList);   
+                response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));   
             }
         } else{
             //Update Work Order
@@ -418,11 +422,16 @@ public class WorkOrderService {
                 AddWoOpStepRelation(workOrderNew);
             }else{
                 //Update Work Order Operation Steps
-                List<WoOpStepResultDTO> opSteps = request.getWoOperationStepsList();
+                List<WoOpStepResultTextDTO> opSteps = request.getWoOperationStepsList();
                 if(opSteps != null && !opSteps.isEmpty()){
-                    for(WoOpStepResultDTO op : opSteps){
+                    for(WoOpStepResultTextDTO op : opSteps){
+                        if(op.isTextEdited() == true){
+                            long mtsn = memoService.saveMemo( "G", userInfo.getBusinessUnit(), op.getText(), op.getStepOrderMtsn() );
+                            op.setStepOrderMtsn(mtsn);
+                        }
                         op.setRouteRev(workOrderNew.getRouteRev());
-
+                        op.setWhoModifiedStep(userInfo.getLoginId());
+                        op.setDateModifiedStep(now);
                         if(StringHelper.isNullorEmpty(op.getOperationStatus())){
                             op.setOperationStatus("W");
                         }
@@ -445,8 +454,9 @@ public class WorkOrderService {
                     }
                 }
             }
+            
             List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
-            response.setWoOperationStepsList(WoOpStepRelList);
+            response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
         } 
     }
     
@@ -584,9 +594,27 @@ public class WorkOrderService {
         
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev());
+        response.setWoOpStepList(getWoOpStepRelText(WoOpStepRelList));
         
-        response.setWoOpStepList(WoOpStepRelList);
         return response;
+    }
+    
+    public List<WoOpStepResultTextDTO> getWoOpStepRelText ( List<WoOpStepResultDTO> WoOpStepRelList){
+        List<WoOpStepResultTextDTO> WoOpStepRelTextList = new ArrayList<>();
+        for(WoOpStepResultDTO wo: WoOpStepRelList){
+            WoOpStepResultTextDTO step = new WoOpStepResultTextDTO();
+            BeanUtils.copyProperties(wo, step);
+            if(step.getStepOrderMtsn() != 0){
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType( "G" );
+                memoReq.setMtsn( step.getStepOrderMtsn() );
+                memoReq.setrStatus( "A" );
+                memoReq.setBusinessUnit( userInfo.getBusinessUnit() );
+                step.setText(memoService.getMemoText( memoReq, step.getBusinessUnit() ).getText());
+            }
+            WoOpStepRelTextList.add(step);
+        }
+        return WoOpStepRelTextList;
     }
     
 }

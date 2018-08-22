@@ -13,13 +13,21 @@ import java.util.List;
  */
 public class WoOpStepRelResponseDTO  extends BaseDTO{
     
-    private List<WoOpStepResultDTO> woOpStepList;
+    private List<WoOpStepResultTextDTO> woOpStepList;
 
-    public List<WoOpStepResultDTO> getWoOpStepList() {
+//    public List<WoOpStepResultDTO> getWoOpStepList() {
+//        return woOpStepList;
+//    }
+//
+//    public void setWoOpStepList(List<WoOpStepResultDTO> woOpStepList) {
+//        this.woOpStepList = woOpStepList;
+//    }
+
+    public List<WoOpStepResultTextDTO> getWoOpStepList() {
         return woOpStepList;
     }
 
-    public void setWoOpStepList(List<WoOpStepResultDTO> woOpStepList) {
+    public void setWoOpStepList(List<WoOpStepResultTextDTO> woOpStepList) {
         this.woOpStepList = woOpStepList;
     }
     

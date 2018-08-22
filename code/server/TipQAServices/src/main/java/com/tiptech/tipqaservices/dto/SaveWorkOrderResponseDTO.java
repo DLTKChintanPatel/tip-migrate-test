@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultTextDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryResult;
 import java.util.List;
 
@@ -19,7 +20,7 @@ public class SaveWorkOrderResponseDTO extends BaseDTO{
     private GWorkOrders workOrder;
     private List<WorkOrderQueryResult> workOrderQueryResult;
     private String routeCodeSn;
-    private List<WoOpStepResultDTO> woOperationStepsList;
+    private List<WoOpStepResultTextDTO> woOperationStepsList;
 
     public GWorkOrders getWorkOrder() {
         return workOrder;
@@ -45,12 +46,22 @@ public class SaveWorkOrderResponseDTO extends BaseDTO{
         this.routeCodeSn = routeCodeSn;
     }
 
-    public List<WoOpStepResultDTO> getWoOperationStepsList() {
+//    public List<WoOpStepResultDTO> getWoOperationStepsList() {
+//        return woOperationStepsList;
+//    }
+//
+//    public void setWoOperationStepsList(List<WoOpStepResultDTO> woOperationStepsList) {
+//        this.woOperationStepsList = woOperationStepsList;
+//    }
+
+    public List<WoOpStepResultTextDTO> getWoOperationStepsList() {
         return woOperationStepsList;
     }
 
-    public void setWoOperationStepsList(List<WoOpStepResultDTO> woOperationStepsList) {
+    public void setWoOperationStepsList(List<WoOpStepResultTextDTO> woOperationStepsList) {
         this.woOperationStepsList = woOperationStepsList;
     }
+    
+    
     
 }
