@@ -1,4 +1,4 @@
-// LINT_TAG 168364D44B4434AACB7A9163B455D6FA07054E36403F84B39B8EE00F9A18F61
+// LINT_TAG 75FA5447A5FE4FAC5B77E88D5847448F3EE4BF83AA402E468D52121E335F6DBE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -952,6 +952,7 @@ public class CriteriaDAO extends BaseDAO{
             opCodeComCrit.setDateRevised( (item[4] != null) ? (Date)item[4] : null);
             opCodeComCrit.setOriginatingBusinessUnit( (String) item[5] );
             opCodeComCrit.setBusinessUnit( (String) item[6] );
+            opCodeComCrit.setWarehouse( (String) item[7] );
                         
             criteriaList.add(opCodeComCrit);
         }
@@ -1015,6 +1016,8 @@ public class CriteriaDAO extends BaseDAO{
         IpOperationToCrit opCrit = new IpOperationToCrit();
         IpOperationToCritExt opCritExt = new IpOperationToCritExt();
        
+        System.out.println("WAREHOUSE: " + request.getWarehouse());
+        
         Transaction tx = null;
         Session session = sessionFactory.openSession();//change to getCurrentSession
         Boolean isSuccess = false;
@@ -1063,8 +1066,12 @@ public class CriteriaDAO extends BaseDAO{
             } 
             session.close(); 
             isSuccess = false;
+            System.out.println("CREATE/UPDATE FAILED: " + e);
             throw e; 
-        } 
+        }
+        
+        System.out.println("SUCCESSFULLY CREATED/UPDATED");
+        
         return isSuccess;
     }
     //sets extension table rStatus to "I"

@@ -1,4 +1,4 @@
-// LINT_TAG BBDD79BA97EAE18176286C0C7795EE01E5D0E3DBA42779E7A486293AB62B1BF2
+// LINT_TAG 4C800056C2714686ECC4B40DA2DB601F27D8C17361C7419C63D7C77905E59466
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -371,6 +371,7 @@ public class OperationCodeService {
         response.setCriteriaCode(ipOpToCrit.getCritCode());
         response.setDescription(ipOpToCrit.getDescription());
         response.setCritCodeOrder(ipOpToCrit.getCritCodeOrder());
+        response.setWarehouse(ipOpToCrit.getWarehouse());
         response.setRevisedBy(ipOpToCrit.getRevisedBy());
         response.setDateRevised(ipOpToCrit.getDateRevised());
         response.setOriginatingBusinessUnit(ipOpToCrit.getOriginatingBusinessUnit());

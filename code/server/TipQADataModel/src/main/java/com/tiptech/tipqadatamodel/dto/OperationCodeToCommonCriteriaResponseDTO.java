@@ -1,3 +1,4 @@
+// LINT_TAG DBE1AF3E5CF774443AF032ECA8AEA0A18109977A8DD4A5915BF351994A523A67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,7 @@ public class OperationCodeToCommonCriteriaResponseDTO extends BaseDTO {
     private String criteriaCode;
     private String description;
     private Long critCodeOrder;
+    private String warehouse;
     private String revisedBy;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
@@ -48,6 +50,14 @@ public class OperationCodeToCommonCriteriaResponseDTO extends BaseDTO {
 
     public void setCritCodeOrder(Long critCodeOrder) {
         this.critCodeOrder = critCodeOrder;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 
     public String getRevisedBy() {

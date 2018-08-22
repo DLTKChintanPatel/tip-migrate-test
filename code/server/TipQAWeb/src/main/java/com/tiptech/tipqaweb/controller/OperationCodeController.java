@@ -1,4 +1,4 @@
-// LINT_TAG C216BD73E3AF28A5B157B7F8124999A5A3257C584050C895EA2FBC2ED470174D
+// LINT_TAG 6D14D99B04B9B00125F4507E0EA7764BB4A6FC12B0791C177E0B810E921A44B8
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaweb.controller;
 
@@ -166,7 +166,7 @@ public class OperationCodeController {
     }
     //saveOperationToCommonCriteria
     @RequestMapping(value = "/createOrUpdateOperationToCommonCriteria", method = RequestMethod.PUT)
-    public BaseDTO getOperationCodeToCommonCriteriaList(@RequestBody OperationToCommonCriteriaRequestDTO request){
+    public BaseDTO createOrUpdateOperationToCommonCriteria(@RequestBody OperationToCommonCriteriaRequestDTO request){
         BaseDTO response = null;
         try {
             response = operationCodeService.createOrUpdateOperationCodeToCommonCriteria(request);
