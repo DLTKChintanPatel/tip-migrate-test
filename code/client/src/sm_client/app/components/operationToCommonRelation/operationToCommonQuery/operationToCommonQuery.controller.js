@@ -16,9 +16,23 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
         this.operationCode = "";
         this.operationDesc = "";
         //this.initializeVariables();
-        this.self1 = this;
+        let self1 = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             this.self1.vari = this.self1.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "opCodeToCommonCriteria tip:logout" );
+            self1.removeOrAddListeners( false );
+            var doLogout = self1.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self1.logout( true );
+            } else {
+                self1.springlogout();
+            }
         } );
     }
 
@@ -44,6 +58,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
+                this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0: null;
                 this.$state.go( "app.operationtocommonrelation.operationtocommonlist" );
             }
         } );

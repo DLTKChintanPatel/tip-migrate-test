@@ -68,10 +68,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.approvedBy ="";
         this.specificcriteriadomain.queryObject.completedBy = "";
         this.specificcriteriadomain.queryObject.critStatus = '';
-
-        // this.dateRevised = undefined;
-        // this.dateApproved = undefined;
-        // this.dateCompleted = undefined;
+        this.specificcriteriadomain.queryObject.dateRevised = null;
+        this.specificcriteriadomain.queryObject.dateApproved = null;
+        this.specificcriteriadomain.queryObject.dateCompleted = null;
 
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
