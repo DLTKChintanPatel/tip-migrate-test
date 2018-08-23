@@ -12,8 +12,7 @@
             <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                    <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.classCodeElementArrayList"
-                       >
+                    <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.classCodeElementArrayList">
                         <option value=""></option>
                     </select>
                 </div>

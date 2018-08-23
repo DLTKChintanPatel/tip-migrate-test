@@ -1,4 +1,4 @@
-// LINT_TAG 870CD1E4B7F898C8B066D7BA2E0B799856A7616DFBC0C3EB1E040352A91EB97B
+// LINT_TAG D9257D0EBC230E404DD003BF85E151BF13FD4CDDDA010C9E0468288ACF9F9C55
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -28,7 +28,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.ipcommoncriteriadomain.deleteDisable = true;
-        this.ipcommoncriteriadomain.createNewDisable = true;
+        this.ipcommoncriteriadomain.createNewDisable = false;
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
 

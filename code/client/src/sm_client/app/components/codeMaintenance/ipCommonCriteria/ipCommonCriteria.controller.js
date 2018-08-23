@@ -1,4 +1,4 @@
-// LINT_TAG 38A0840F55205F204F600E91A0D215C5ADE20A5125B0A3A6F214F9BF2C3B44D9
+// LINT_TAG D7444B17F6788F45C779F3608453CA87F4DE3309CD5A514B1EB8AE124F31130D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -48,7 +48,7 @@ class IpCommonCriteriaController extends ComponentController {
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = false;
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         //this.domain.createNewDisable = false;
         this.updateButtons();
         this.updateHeaderInfo( record );
@@ -139,7 +139,9 @@ class IpCommonCriteriaController extends ComponentController {
     }
 
     createNewCrit () {
+        this.domain.doCreateNew = true;
         this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+        this.$state.go('app.ipcommoncriteria.ipcommoncriteriadetail');
     }
 
     deleteRecord () {
