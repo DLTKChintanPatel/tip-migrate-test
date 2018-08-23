@@ -54,7 +54,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "critDate":          this.ipcommoncriteriadomain.query.critDate ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.critDate ) : null,
             "whoModified":       this.ipcommoncriteriadomain.query.whoModified,
             "critStatus":        this.ipcommoncriteriadomain.query.critStatus,
-            "revisionRequired":  this.ipcommoncriteriadomain.query.revisionRequired,
+            "requireRevision":  this.ipcommoncriteriadomain.query.revisionRequired,
             "approvedBy":        this.ipcommoncriteriadomain.query.approvedBy,
             "completedBy":       this.ipcommoncriteriadomain.query.completedBy,
             "dateApproved":      this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,
