@@ -1,4 +1,4 @@
-// LINT_TAG 29B13DC56211E9610DB96972DCB71DABA59C4E0C4961311B6FEEAAF2E199DD0D
+// LINT_TAG 5452A59759CD357BDCFD98CBD92D8F8FB9FF5C78DE45616801717BF812886FE0
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -691,6 +691,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.defaultPreloadDataCaptureInfo();
         this.handleTolearenceTypeSelection();
         this.updateHeaderInfo( this.critRecord );
+        this.methodDesc = "";
+        this.classificationCodeDesc = "";
+        this.skillLevelDesc = "";
         if ( this.critRecord.planCode ) {
             this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
