@@ -1,4 +1,4 @@
-// LINT_TAG F021407005F181A877A9B930F488568B6B16FE162AC05D1F60907FD5F80D1763
+// LINT_TAG D6ECCFA3506C25B9A34A2C581701CDAA55E68B08FD612F2AB767CAC2B88BA028
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -14,7 +14,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.skillLevelMRUValues = this.dataService.getMRUList( "skillLevelMRU" );
         this.defectLocationMRUValues = this.dataService.getMRUList( "defectLocationMRU" );
         this.ipcommoncriteriadomain.deleteDisable = true;
-        this.ipcommoncriteriadomain.createNewDisable = true;
+        this.ipcommoncriteriadomain.createNewDisable = false;
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
         // this.query = {
@@ -69,7 +69,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "critDate":          this.ipcommoncriteriadomain.query.critDate ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.critDate ) : null,
             "whoModified":       this.ipcommoncriteriadomain.query.whoModified,
             "critStatus":        this.ipcommoncriteriadomain.query.critStatus,
-            "revisionRequired":  this.ipcommoncriteriadomain.query.revisionRequired,
+            "requireRevision":  this.ipcommoncriteriadomain.query.revisionRequired,
             "approvedBy":        this.ipcommoncriteriadomain.query.approvedBy,
             "completedBy":       this.ipcommoncriteriadomain.query.completedBy,
             "dateApproved":      this.ipcommoncriteriadomain.query.dateApproved ? this.dateToFrmtDate( this.ipcommoncriteriadomain.query.dateApproved ) : this.ipcommoncriteriadomain.query.dateApproved,

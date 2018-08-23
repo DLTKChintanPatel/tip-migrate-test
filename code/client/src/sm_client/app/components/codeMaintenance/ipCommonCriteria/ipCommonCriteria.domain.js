@@ -1,4 +1,4 @@
-// LINT_TAG B019D404FF1BDBBAE4D411E1AEE9C72CE53EDDA7344A69005631902801321502
+// LINT_TAG 1FBBF0CDBFCE2AD67A959BB82704BAE3F967CEA34300CE0C89A7A5F00C73CCF3
 'use strict';
 import $log from 'hlog';
 
@@ -12,6 +12,8 @@ class IpCommonCriteriaDomain {
         this.deleteDisable = false;
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
+
+        this.doCreateNew = false;
 
         this.mapSource = [];
         this.criteriaGridData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG 870CD1E4B7F898C8B066D7BA2E0B799856A7616DFBC0C3EB1E040352A91EB97B
+// LINT_TAG D9257D0EBC230E404DD003BF85E151BF13FD4CDDDA010C9E0468288ACF9F9C55
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -28,7 +28,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.ipcommoncriteriadomain.deleteDisable = true;
-        this.ipcommoncriteriadomain.createNewDisable = true;
+        this.ipcommoncriteriadomain.createNewDisable = false;
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
 
@@ -331,11 +331,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'positiveTolerance',
                 "caption":   lang.POSITIVE_TOLERANCE
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'attribute',
-            //    caption: lang.ATTRIBUTE_VARIABLE
-            //},
+            {
+               alignment: 'center',
+               dataField: 'measurementType',
+               caption: lang.ATTRIBUTE_VARIABLE
+            },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceType',
@@ -378,6 +378,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'accountability',
+                "caption":   lang.ACCOUNTABILITY_TYPE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'critStatus',
                 "caption":   lang.CRITERIA_STATUS
             },
@@ -403,11 +408,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataType":  "date",
                 "caption":   lang.DATE_COMPLETED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'preloadDataCaptureGrid',
-            //    caption: lang.PRELOAD_DATA_CAPTURE_GRID
-            //},
+            {
+               alignment: 'center',
+               dataField: 'preloadQtyType',
+               caption: lang.PRELOAD_DATA_CAPTURE_GRID
+            },
             {
                 "alignment": 'center',
                 "dataField": 'numberRowsPerPiece',
@@ -423,11 +428,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'minimumNumberToolsRequired',
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'showMeasurementLimits',
-            //    caption: lang.SHOW_MEASUREMENT_LIMITS
-            //},
+            {
+               alignment: 'center',
+               dataField: 'showMeasurementLimits',
+               caption: lang.SHOW_MEASUREMENT_LIMITS
+            },
             {
                 "alignment": 'center',
                 "dataField": 'requireRevision',
