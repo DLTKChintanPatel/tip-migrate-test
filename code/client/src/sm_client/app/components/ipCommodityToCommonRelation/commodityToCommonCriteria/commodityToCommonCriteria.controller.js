@@ -367,6 +367,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             else{
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
+                return;
             }
         }
         this.commodityToCommonCriteriaService.saveMultipleIpCommToCommonCriteria( params ).then( data2 =>{
