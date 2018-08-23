@@ -87,11 +87,14 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode": 'row',
+            "allowUpdating": !this.screenIsViewOnly,
+            "allowDeleting": !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly',
-            'editing.allowDeleting': '!vm.screenIsViewOnly',
-            'editing.allowAdding':   '!vm.screenIsViewOnly',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
