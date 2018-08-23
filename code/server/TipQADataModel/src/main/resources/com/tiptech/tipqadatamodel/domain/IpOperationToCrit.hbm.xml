@@ -24,6 +24,9 @@
                 A display order of 1,2,3 for three criteria will lead their listing with criteria 1 first, criteria 2 second, etc.</comment>
       </column>
     </property>
+    <property name="warehouse" type="string">
+        <column length="8" name="WAREHOUSE"/>
+    </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">
         <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
