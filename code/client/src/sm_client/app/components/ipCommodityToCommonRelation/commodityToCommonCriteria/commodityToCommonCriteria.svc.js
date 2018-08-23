@@ -34,14 +34,8 @@ class OperationToCommonCriteriaService {
                 "dataField":    'critCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
-                //"editCellTemplate": ( container, options ) => {
-                 //   $($compile(`<i class="fa fa-ellipsis-v" ng-click="vm.openCommonCriteriaForm(true)"></i>`)($scope)).appendTo(container); 
-                //}
-                // cellTemplate: (container, options) => {
-                //     container.append(`${options.data.critCode} `);
-                //     // container.append($compile(`<input type="text" ng-model="options.data.critCode">`)($scope))
-                //     container.append($compile(`<i class="glyphicon glyphicon-search" ng-click="vm.openCommonCriteriaForm(true)"></i>`)($scope));
-                // }
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
+               
             },
             {
                 "alignment":    'center',

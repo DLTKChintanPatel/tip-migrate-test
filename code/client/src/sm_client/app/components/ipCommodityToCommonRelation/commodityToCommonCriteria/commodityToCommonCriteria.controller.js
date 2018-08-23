@@ -92,11 +92,14 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode": 'row',
+            "allowUpdating": 'vm.gridcanedit',
+            "allowDeleting": 'vm.gridcanedit',
+            "allowAdding":   'vm.gridcanedit',
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -129,6 +132,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.onRowDeleted = ( e ) => {
             this.gridClean = false;
+        };
+        gridConfig.onRowUpdating = ( e ) => {
+            e.newData.critCode = e.newData.critCode ? e.newData.critCode.toUpperCase() : null;
         };
         gridConfig.onRowUpdated = ( e ) =>{
             let defer = $.Deferred();
@@ -164,7 +170,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
             if ( e.data.critCode ) {
-                e.data.critCode = e.data.critCode.toUpperCase();
+                e.data.critCode = e.data.critCode ? e.data.critCode.toUpperCase() : null;
             }
 
             let defer = $.Deferred();
