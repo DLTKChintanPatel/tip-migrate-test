@@ -12,7 +12,9 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
         this.commodityToCommonQueryService = commodityToCommonQueryService;
         this.domain = ipcommoditytocommonrelationdomain;
         this.warningMessage = "";
-
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
         this.operationCode = "";
         this.operationDesc = "";
         //this.initializeVariables();

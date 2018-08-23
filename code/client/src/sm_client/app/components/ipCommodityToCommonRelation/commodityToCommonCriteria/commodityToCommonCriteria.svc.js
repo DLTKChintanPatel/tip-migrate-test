@@ -34,8 +34,7 @@ class OperationToCommonCriteriaService {
                 "dataField":    'critCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
-               
+                "cssClass": "uppercase"
             },
             {
                 "alignment":    'center',

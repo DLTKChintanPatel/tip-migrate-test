@@ -22,7 +22,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         this.vari = this.dataService.returnLanguage();
-        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121.accessType != 'E';
+        this.screenIsViewOnly = this.domain.accessType != 'E';
         this.gridCanEdit = !this.screenIsViewOnly;
 
         this.loadData();
@@ -369,6 +369,11 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     "loginId":      this.userData.loginId
                 };
                 params.ipCommToCritList.push( opToCrit );
+            }
+            else{
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
+                return;
             }
         }
         this.commodityToCommonCriteriaService.saveMultipleIpCommToCommonCriteria( params ).then( data2 =>{

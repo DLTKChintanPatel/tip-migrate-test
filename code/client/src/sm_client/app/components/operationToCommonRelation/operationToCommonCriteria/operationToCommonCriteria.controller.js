@@ -1,4 +1,4 @@
-// LINT_TAG E68998045558C1214BE5E881ECAC1E050CB5804103D2D5F09310FE434564B48
+// LINT_TAG CD147E6743BAE96269AD506D0B5786A8756BA65DF0041E5311CD0B78F2156432
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -120,9 +120,6 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             } else {
                 e.component.columnOption( "statusCode", "allowEditing", false );
             }
-            window.setTimeout(() => {
-                $('.dx-edit-row, .dx-edit-row input').css({'text-transform': 'uppercase'});
-            }, 0);
         };
         gridConfig.onRowInserted = ( e ) => {
             this.gridClean = false;

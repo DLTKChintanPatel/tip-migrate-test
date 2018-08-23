@@ -1,4 +1,4 @@
-// LINT_TAG 85B16B0B0EAC625A91FF7D9140B7F3362529675C0645C7AF7DFCE284C21CBFD4
+// LINT_TAG 449C64F37A8EA46864814D3346C87C8FE598FA2F0373B2E4A2C216019A723B03
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2009,9 +2009,10 @@ class AppController extends ComponentController {
                                         "url": "app.masterdata.mdrouting.mdroutingquery"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
+                                        "isVisible": this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
                                         "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmIpCommodityToCriteria827"]? this.userData.menuAccessMap["SFEfrmIpCommodityToCriteria827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommCrit827'),
@@ -2036,7 +2037,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpProcessToCrit827'),
                                         "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.auditadministration.amprocessquery"
+                                        "url": "app.processtocommonrelation.processtocommonlist"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCriteria827'),
@@ -2202,7 +2203,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmIpCommodityToCriteria121"]? this.userData.menuAccessMap["IPfrmIpCommodityToCriteria121"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCommCrit121'),

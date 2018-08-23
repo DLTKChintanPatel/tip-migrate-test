@@ -283,6 +283,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.measurementReq = "F";
+            this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
         } else {
             this.measurementReqDisable = false;
@@ -675,7 +676,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.critRecord.businessUnit = this.userData.businessUnit;
         //this.critRecord.periodType = "N";
         this.critRecord.accountability = "C";
-        this.critRecord.critStatus = this.getCritStatusBasedOnParams();
+        this.critRecord.critStatus = "N";//this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         // this.critRecord.dateExpires = null;
         // this.dateExpires = null;

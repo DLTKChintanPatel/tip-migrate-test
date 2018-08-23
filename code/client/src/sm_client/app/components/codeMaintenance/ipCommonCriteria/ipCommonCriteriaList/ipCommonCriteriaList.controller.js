@@ -1,9 +1,9 @@
-// LINT_TAG D9257D0EBC230E404DD003BF85E151BF13FD4CDDDA010C9E0468288ACF9F9C55
+// LINT_TAG 9C247C160A411DE4CFEF132DB3FB4C3A28E6892A7D6EAF5EB65C8F0AAA47E981
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -120,7 +120,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.changeSelectedRow();
                 }
 
-                this.ipcommoncriteriadomain.setCurrentGridResults( this.ipcommoncriteriadomain.criteriaGridData );
+                this.ipcommoncriteriadomain.setCurrentGridResults( angular.copy(this.ipcommoncriteriadomain.criteriaGridData) );
 
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
@@ -191,6 +191,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
+        gridConfig.onRowPrepared = (e) => {
+            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+        };
         gridConfig.stateStoring = initGridStateStoring( this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
@@ -203,18 +206,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.ipcommoncriteriadomain.currentCritRecordIndex );
+        this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+    scrollToSelectedListRow ( rowIndex ) {
         if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
+            gridScrollToRow ( this.ipCommonCriteriaListGridContainer, rowIndex );
         }
     }
 
