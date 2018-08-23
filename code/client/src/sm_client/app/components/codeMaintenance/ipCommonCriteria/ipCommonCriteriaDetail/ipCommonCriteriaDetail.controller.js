@@ -1,4 +1,4 @@
-// LINT_TAG 5452A59759CD357BDCFD98CBD92D8F8FB9FF5C78DE45616801717BF812886FE0
+// LINT_TAG 5090618CCCC50A30C611AA0FC15625E53E461F259C475440D296BDB10A8F38D7
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -329,7 +329,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
-                angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 deferred.reject();
             } else {
                 this.classCodeList = data.classCodeList;
@@ -365,7 +365,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             if ( !this.critRecord.classification || !this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
-                angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                 return;
             }
         }
@@ -538,7 +538,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipCommonCriteriaDetailService.getAqlSampleList( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
-                    angular.element( "#specCriteriaDetailWarningModal" ).modal( "show" );
+                    angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
