@@ -1,4 +1,4 @@
-// LINT_TAG F014CFF189A12B3B14749440A8305C76D325DDE8781B907F4CEB80AD8DB9E603
+// LINT_TAG 29B13DC56211E9610DB96972DCB71DABA59C4E0C4961311B6FEEAAF2E199DD0D
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -58,7 +58,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            this.loadDataOnScreen();
+            if(this.ipcommoncriteriadomain.doCreateNew) {
+                this.createNewCrit();
+            } else {
+                this.loadDataOnScreen();    
+            }
         } );
 
         this.ipcommoncriteriadomain.createNewDisable = false;
@@ -634,7 +638,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     createNewCrit () {
+        this.ipcommoncriteriadomain.doCreateNew = false;
         this.ipcommoncriteriadomain.recordCreationInProcess = true;
+        this.ipcommoncriteriadomain.saveDataDisable = false;
         this.ipcommoncriteriadomain.deleteDisable = true;
         this.ipcommoncriteriadomain.createNewDisable = true;
         this.critRecord = {};
