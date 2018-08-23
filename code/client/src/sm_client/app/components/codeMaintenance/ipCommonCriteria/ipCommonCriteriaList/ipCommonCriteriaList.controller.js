@@ -331,11 +331,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'positiveTolerance',
                 "caption":   lang.POSITIVE_TOLERANCE
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'attribute',
-            //    caption: lang.ATTRIBUTE_VARIABLE
-            //},
+            {
+               alignment: 'center',
+               dataField: 'measurementType',
+               caption: lang.ATTRIBUTE_VARIABLE
+            },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceType',
@@ -378,6 +378,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'accountability',
+                "caption":   lang.ACCOUNTABILITY_TYPE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'critStatus',
                 "caption":   lang.CRITERIA_STATUS
             },
@@ -403,11 +408,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataType":  "date",
                 "caption":   lang.DATE_COMPLETED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'preloadDataCaptureGrid',
-            //    caption: lang.PRELOAD_DATA_CAPTURE_GRID
-            //},
+            {
+               alignment: 'center',
+               dataField: 'preloadQtyType',
+               caption: lang.PRELOAD_DATA_CAPTURE_GRID
+            },
             {
                 "alignment": 'center',
                 "dataField": 'numberRowsPerPiece',
@@ -423,11 +428,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'minimumNumberToolsRequired',
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'showMeasurementLimits',
-            //    caption: lang.SHOW_MEASUREMENT_LIMITS
-            //},
+            {
+               alignment: 'center',
+               dataField: 'showMeasurementLimits',
+               caption: lang.SHOW_MEASUREMENT_LIMITS
+            },
             {
                 "alignment": 'center',
                 "dataField": 'requireRevision',
