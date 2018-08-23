@@ -20,7 +20,10 @@ let commodityToCommonQuery = angular.module('commoditytocommonquery', [
         $stateProvider
             .state('app.ipcommoditytocommonrelation.commoditytocommonquery', {
                 url: '/commoditytocommonquery',
-                template: '<commoditytocommonquery></commoditytocommonquery>'
+                template: '<commoditytocommonquery></commoditytocommonquery>',
+                params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('commoditytocommonquery', commodityToCommonQueryComponent)

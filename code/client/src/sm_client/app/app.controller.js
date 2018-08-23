@@ -2009,9 +2009,10 @@ class AppController extends ComponentController {
                                         "url": "app.masterdata.mdrouting.mdroutingquery"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
+                                        "isVisible": this.userCanViewPage('SFEfrmIpCommodityToCriteria827'),
                                         "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmIpCommodityToCriteria827"]? this.userData.menuAccessMap["SFEfrmIpCommodityToCriteria827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommCrit827'),
@@ -2202,7 +2203,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCommodityToCriteria121'),
                                         "name": "Commodity to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery"
+                                        "url": "app.ipcommoditytocommonrelation.commoditytocommonquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmIpCommodityToCriteria121"]? this.userData.menuAccessMap["IPfrmIpCommodityToCriteria121"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCommCrit121'),
