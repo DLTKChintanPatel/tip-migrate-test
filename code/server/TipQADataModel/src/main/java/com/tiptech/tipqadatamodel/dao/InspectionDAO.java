@@ -2494,6 +2494,15 @@ public class InspectionDAO extends BaseDAO {
                 tx = session.beginTransaction();
                 tx.setTimeout( 1000 );
                 session.delete( ipCommonCriteria );
+                StringBuilder sb = new StringBuilder( 256 );
+
+                sb.append( "DELETE FROM IP_COMM_CRIT_HIST WHERE CRIT_CODE = :critCode AND BUSINESS_UNIT =:businessUnit " );
+                NativeQuery query = session.createNativeQuery( sb.toString() );
+
+                query.setParameter( "businessUnit", ipCommonCriteria.getBusinessUnit() );
+                query.setParameter( "critCode", ipCommonCriteria.getCritCode() );
+                query.executeUpdate();
+                
                 tx.commit();
                 session.close();
             } catch ( IllegalArgumentException iae ) {
