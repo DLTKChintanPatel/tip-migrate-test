@@ -34,7 +34,7 @@ class IpCommonCriteriaDomain {
             "critDate":          null,
             "whoModified":       null,
             "critStatus":        null,
-            "revisionRequired":  false,
+            "revisionRequired":  undefined,
             "active":            false
         };
 

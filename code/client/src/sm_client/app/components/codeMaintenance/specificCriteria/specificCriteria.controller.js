@@ -313,7 +313,7 @@ class SpecificCriteriaController extends ComponentController {
                 } else {
                     this.domain.currentGridResults.push( data.data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
-                    this.domain.criteriaGridData.push( data.data.critRecord );
+                    // this.domain.criteriaGridData.push( data.data.critRecord );
                     // this.domain.headerDisable = false
                 }
                 // if ( params.isUpdating ) {

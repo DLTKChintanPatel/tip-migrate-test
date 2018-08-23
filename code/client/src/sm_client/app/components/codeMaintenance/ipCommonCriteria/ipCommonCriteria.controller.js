@@ -247,11 +247,12 @@ class IpCommonCriteriaController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#ipCommonCriteriaParentWarningModal" ).modal( "show" );
                     return;
-                } else if ( this.checkIfHeaderValuesEmpty() ) {
-                    this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-                    angular.element( "#ipCommonCriteriaYesNoParentWarningModal" ).modal( "show" );
-                    return;
-                }
+                } 
+                // else if ( this.checkIfHeaderValuesEmpty() ) {
+                //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+                //     angular.element( "#ipCommonCriteriaYesNoParentWarningModal" ).modal( "show" );
+                //     return;
+                // }
             }
             this.domain.userAcceptedWarnings = [];
             this.saveDataToDb();
@@ -261,7 +262,9 @@ class IpCommonCriteriaController extends ComponentController {
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
-            objToBeMergedWith[key] = objToBeMerged[key];
+            if(key != "critCode"){
+                objToBeMergedWith[key] = objToBeMerged[key];
+            }
         } );
         return objToBeMergedWith;
     }
@@ -297,7 +300,7 @@ class IpCommonCriteriaController extends ComponentController {
                     }
                     this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
                 } else {
-                    this.domain.criteriaGridData.push( data.critRecord );
+                    // this.domain.criteriaGridData.push( data.critRecord );
                     this.domain.currentGridResults.push( data.critRecord );
                     this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
                 }

@@ -17,21 +17,36 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.createNewDisable = true;
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
-        this.query = {
-            "critCode":          "",
-            "skillLevel":        "",
-            "defectLocation":    "",
-            "referenceLocation": "",
-            "critDate":          null,
-            "whoModified":       "",
-            "critStatus":        "",
-            "revisionRequired":  "",
-            "dateApproved":      null,
-            "approvedBy":        "",
-            "dateCompleted":     null,
-            "completedBy":       ""
-        };
+        // this.query = {
+        //     "critCode":          "",
+        //     "skillLevel":        "",
+        //     "defectLocation":    "",
+        //     "referenceLocation": "",
+        //     "critDate":          null,
+        //     "whoModified":       "",
+        //     "critStatus":        "",
+        //     "revisionRequired":  undefined,
+        //     "dateApproved":      null,
+        //     "approvedBy":        "",
+        //     "dateCompleted":     null,
+        //     "completedBy":       ""
+        // };
         this.critStatusArray = [ "", "N", "W", "A" ];
+
+        let self = this;
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "comminCrit tip:logout" );
+            self.removeOrAddListeners( false );
+            var doLogout = self.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                self.logout( true );
+            } else {
+                self.springlogout();
+            }
+        } );
     }
 
     activate () {
@@ -79,7 +94,7 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
     }
 
     queryClear () {
-        this.query = {
+        this.ipcommoncriteriadomain.query = {
             "critCode":          "",
             "skillLevel":        "",
             "defectLocation":    "",
@@ -87,13 +102,13 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
             "critDate":          null,
             "whoModified":       "",
             "critStatus":        "",
-            "revisionRequired":  "",
+            "revisionRequired":  undefined,
             "dateApproved":      null,
             "approvedBy":        "",
             "dateCompleted":     null,
             "completedBy":       ""
         };
-        this.ipcommoncriteriadomain.clear();
+        // this.ipcommoncriteriadomain.clear();
     }
 
     clickWarningOk () {

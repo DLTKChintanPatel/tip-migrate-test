@@ -120,7 +120,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.changeSelectedRow();
                 }
 
-                this.ipcommoncriteriadomain.setCurrentGridResults( this.ipcommoncriteriadomain.criteriaGridData );
+                this.ipcommoncriteriadomain.setCurrentGridResults( angular.copy(this.ipcommoncriteriadomain.criteriaGridData) );
 
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );

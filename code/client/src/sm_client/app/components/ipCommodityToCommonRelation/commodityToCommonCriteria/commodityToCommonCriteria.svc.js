@@ -34,6 +34,7 @@ class OperationToCommonCriteriaService {
                 "dataField":    'critCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
+                "cssClass": "uppercase"
                 //"editCellTemplate": ( container, options ) => {
                  //   $($compile(`<i class="fa fa-ellipsis-v" ng-click="vm.openCommonCriteriaForm(true)"></i>`)($scope)).appendTo(container); 
                 //}
