@@ -2838,3 +2838,4 @@ OLD_ROUTE_CODE = Old Route Code
 OLD_ROUTING_NUMBER = Old Routing Number
 NEW_ROUTE_CODE = New Route Code
 NEW_ROUTING_NUMBER = New Routing Number
+A_DUPLICATE_COMMON_CRITERIA_RELATION_ALREADY_EXISTS_IN_THE_DATABASE = A duplicate Common Criteria Relation already exists in the database. Please re-enter
