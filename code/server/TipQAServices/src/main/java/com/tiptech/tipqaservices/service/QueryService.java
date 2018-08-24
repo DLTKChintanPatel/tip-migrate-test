@@ -86,19 +86,10 @@ public class QueryService {
     
     public QuerySetupResponseDTO getQuerySetup(QuerySetupRequestDTO req) throws Exception {
         QuerySetupResponseDTO response = new QuerySetupResponseDTO();
-        Set<String> opNeeded = new HashSet<>();
-        List<QFieldDTO> temp = queryDAO.getQueryFields(req.getQueryType());
-        response.setFields(temp);
-        for ( QFieldDTO qf : temp ) {
-            opNeeded.add(qf.getqOpGroupName());
-        }
-        List<String> buList = new ArrayList<>();
-        buList.add(userInfo.getBusinessUnit());
-        if ( userInfo.getMasterBusinessUnit() != null ) {
-            buList.add(userInfo.getMasterBusinessUnit());
-        }
-        List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList);
-        response.setOperations(top);
+        
+        QuerySetupDTO temp = getQuerySetup(req.getQueryType());
+        response.setFields(temp.getFields());
+        response.setOperations(temp.getOperations());
         
         return response;
     }
