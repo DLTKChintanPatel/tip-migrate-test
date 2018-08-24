@@ -12,7 +12,9 @@ class ProcessToCommonQueryController extends ProcessToCommonRelationController {
         this.processToCommonQueryService = processToCommonQueryService;
         this.domain = processtocommonrelationdomain;
         this.warningMessage = "";
-
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
         this.process = "";
         this.processDesc = "";
         //this.initializeVariables();

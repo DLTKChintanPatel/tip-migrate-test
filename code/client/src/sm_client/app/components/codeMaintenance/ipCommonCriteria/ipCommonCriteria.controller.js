@@ -22,7 +22,7 @@ class IpCommonCriteriaController extends ComponentController {
     }
 
     getIpSetup () {
-        if ( this.objectIsEmpty(this.domain.ipSetup) ) {
+        if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
             this.dataService.getIpSetup( {} ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
