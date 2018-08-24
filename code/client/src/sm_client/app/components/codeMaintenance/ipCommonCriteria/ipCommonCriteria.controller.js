@@ -33,6 +33,7 @@ class IpCommonCriteriaController extends ComponentController {
             } );
         }
     }
+    
 
     //determineAccess() {
     //    this.domain.editAccess = this.userData.menuAccessMap.IPfrmIpInspect4 === 'E';

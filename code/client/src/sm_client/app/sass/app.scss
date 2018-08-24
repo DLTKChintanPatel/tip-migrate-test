@@ -3603,7 +3603,7 @@ div[dx-chart] {
 }
 
 .page-content.gray {
-  overflow-y: hidden;
+  overflow-y: auto; // hidden
 }
 
 #DrillDownModal {

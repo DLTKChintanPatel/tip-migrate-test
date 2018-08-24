@@ -1,4 +1,4 @@
-// LINT_TAG 85B16B0B0EAC625A91FF7D9140B7F3362529675C0645C7AF7DFCE284C21CBFD4
+// LINT_TAG 687A63F95E5F7013358132EA48DAA8BF3CE9AB878EEA249287C9FB29BFBE93EF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2042,7 +2042,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpProcessToCrit827'),
                                         "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.auditadministration.amprocessquery",
+                                        "url": "app.processtocommonrelation.processtocommonquery"
                                         "accessType":  this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"]? this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"].accessType : "N"
                                     },
                                     {
