@@ -142,13 +142,13 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/queryAuditList", method = RequestMethod.PUT)
-    public @ResponseBody AuditListResponseDTO queryAuditList(@RequestBody QueryRequestDTO req){
+    public @ResponseBody AuditListResponseDTO queryAuditList(@RequestBody QueryRequestDTO req) {
         AuditListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = auditService.queryAuditList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new AuditListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -838,7 +838,7 @@ public class AuditController {
                 recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
                 response = auditService.deleteScheduledAudit(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new AuditListResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
@@ -854,7 +854,7 @@ public class AuditController {
             if (request != null && request.validate()) {
                 response = auditService.reactivateScheduledAudit(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new AuditListResponseDTO();
             response.setMessage(e.getMessage());

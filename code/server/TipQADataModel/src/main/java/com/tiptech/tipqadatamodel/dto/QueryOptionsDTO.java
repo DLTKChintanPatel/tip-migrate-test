@@ -20,12 +20,14 @@ public class QueryOptionsDTO {
     private List<String> criteria;
     private Map<String,List> lists;
     private Map<String,Date> dates;
+    private List<SelectDTO> selects;
     
     public QueryOptionsDTO() {
-        this.joins = new ArrayList();
-        this.criteria = new ArrayList();
+        this.joins = new ArrayList<>();
+        this.criteria = new ArrayList<>();
         this.lists = new HashMap<>();
         this.dates = new HashMap<>();
+        this.selects = new ArrayList<>();
     }
     
     public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String,List> variables, Map<String,Date> dates) {
@@ -97,5 +99,12 @@ public class QueryOptionsDTO {
         this.dates = dates;
     }
 
-    
+    public List<SelectDTO> getSelects() {
+        return selects;
+    }
+
+    public void setSelects(List<SelectDTO> selects) {
+        this.selects = selects;
+    }
+
 }

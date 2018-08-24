@@ -223,7 +223,7 @@ public class NonconformanceListService {
         return response;
     }
     
-    public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Exception {
+    public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
         return queryList(qOptions, request.getIgnoreSupplierRestriction());
     }

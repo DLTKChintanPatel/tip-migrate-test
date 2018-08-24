@@ -356,17 +356,22 @@ public class QueryDAO {
         return qop;
     }
     
-    public String getJoin ( String queryType, String tableName ) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( QJoin.class );
-        cr.add( Restrictions.eq( "qType", queryType ) );
-        cr.add( Restrictions.eq( "joinTable", tableName ) );
-        QJoin join = (QJoin) cr.uniqueResult();
+    public String getJoinText ( String queryType, String tableName ) {
+        QJoin join = getJoin(queryType, tableName);
         if ( join != null ) {
             return join.getJoinText();
         } else {
             return "";
         }
+    }
+    
+    public QJoin getJoin (String queryType, String tableName ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( QJoin.class );
+        cr.add( Restrictions.eq( "qType", queryType ) );
+        cr.add( Restrictions.eq( "joinTable", tableName ) );
+        QJoin join = (QJoin) cr.uniqueResult();
+        return join;
     }
     
 }

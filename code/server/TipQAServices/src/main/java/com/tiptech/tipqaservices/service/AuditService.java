@@ -508,7 +508,7 @@ public class AuditService {
         return memoResponse;
     }
     
-    public AuditListResponseDTO queryAuditList(QueryRequestDTO req){
+    public AuditListResponseDTO queryAuditList(QueryRequestDTO req) throws Throwable {
         AuditListResponseDTO response = new AuditListResponseDTO();
         
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -1871,7 +1871,7 @@ public class AuditService {
         return response;
     }
     
-    public AuditListResponseDTO deleteScheduledAudit(AmDeleteScheduledAuditRequestDTO request){
+    public AuditListResponseDTO deleteScheduledAudit(AmDeleteScheduledAuditRequestDTO request) throws Throwable {
         auditDAO.deleteScheduledAudit(request.getAmsn(), request.getBusinessUnit());
         QueryRequestDTO query = new QueryRequestDTO();
         query.setConditions(request.getConditions());
@@ -1880,7 +1880,7 @@ public class AuditService {
         return response;
     }
     
-    public AuditListResponseDTO reactivateScheduledAudit(AmReactivateScheduledAuditRequestDTO request){
+    public AuditListResponseDTO reactivateScheduledAudit(AmReactivateScheduledAuditRequestDTO request) throws Throwable {
         auditDAO.reactivateScheduledAudit(request.getAmsn(), request.getBusinessUnit());
         QueryRequestDTO query = new QueryRequestDTO();
         query.setConditions(request.getConditions());

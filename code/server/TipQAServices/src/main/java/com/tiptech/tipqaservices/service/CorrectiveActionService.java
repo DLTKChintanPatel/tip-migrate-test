@@ -350,7 +350,7 @@ public class CorrectiveActionService {
         return response;
     }
 
-    public CaListResponseDTO queryCAList(QueryRequestDTO request) throws Exception {
+    public CaListResponseDTO queryCAList(QueryRequestDTO request) throws Throwable {
         CaListResponseDTO response = new CaListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());

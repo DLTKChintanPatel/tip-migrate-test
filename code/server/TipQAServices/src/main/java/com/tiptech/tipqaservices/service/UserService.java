@@ -173,7 +173,7 @@ public class UserService {
         return response;
     }
     
-    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath) throws Exception {
+    public UserLoginResponseDTO login(UserLoginRequestDTO userLoginRequestDTO, boolean isPortal, APPLICATION_ID applicationId, String absoluteContextPath) throws Throwable {
         logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         UserLoginResponseDTO userLoginResponseDTO = new UserLoginResponseDTO();
         

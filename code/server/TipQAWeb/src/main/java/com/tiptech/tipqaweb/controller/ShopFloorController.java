@@ -83,7 +83,7 @@ public class ShopFloorController {
         SFEWorkOrderListResponseDTO response;
         try {
             response = shopFloorService.getWorkOrderList( req );
-        } catch ( Exception e ) {
+        } catch ( Throwable e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new SFEWorkOrderListResponseDTO();
@@ -97,7 +97,7 @@ public class ShopFloorController {
         SFETraceableItemListResponseDTO response;
         try {
             response = shopFloorService.getTraceableItemList( req );
-        } catch ( Exception e ) {
+        } catch ( Throwable e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new SFETraceableItemListResponseDTO();

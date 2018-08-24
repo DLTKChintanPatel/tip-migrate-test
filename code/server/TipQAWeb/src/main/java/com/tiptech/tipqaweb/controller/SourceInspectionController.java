@@ -83,7 +83,7 @@ public class SourceInspectionController {
             if (req != null && req.validate()) {
                 response = sourceInspectionService.querySiList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new SiListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

@@ -48,4 +48,37 @@ public class QJoin implements Serializable {
         this.joinText = joinText;
     }
     
+    @Override
+    public boolean equals(Object qj2) {
+        if(qj2 == null || !(qj2 instanceof QJoin)) {
+            return false;
+        }
+        String joinTable2 = ((QJoin)qj2).getJoinTable();
+        if(joinTable == null) {
+            if(joinTable2 != null) {
+                return false;
+            }
+        } else if(!joinTable.equals(joinTable2)) {
+            return false;
+        }
+
+        String qType2 = ((QJoin)qj2).getqType();
+        if(qType == null) {
+            if(qType2 != null) {
+                return false;
+            }
+        } else if(!qType.equals(qType2)) {
+            return false;
+        }
+
+        String joinText2 = ((QJoin)qj2).getJoinText();
+        if(joinText == null) {
+            if(joinText2 != null) {
+                return false;
+            }
+        } else if(!joinText.equals(joinText2)) {
+            return false;
+        }
+        return true;
+    }
 }

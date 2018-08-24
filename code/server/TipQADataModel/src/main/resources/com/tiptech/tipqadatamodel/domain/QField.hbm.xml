@@ -40,29 +40,29 @@ made subject to such option by the copyright holder.
 Contributor(s):
 -->
 <hibernate-mapping>
-  <class mutable="false" name="com.tiptech.tipqadatamodel.domain.QField" optimistic-lock="version" table="Q_FIELD">
-    <id name="id" type="long">
-      <column name="ID" precision="10" scale="0"/>
-    </id>
-    <property name="displayKey" type="string">
-      <column length="50" name="DISPLAY_KEY" not-null="true">
-        <comment>This will key into the language property file for correct display</comment>
-      </column>
-    </property>
-    <property name="groupingKey" type="string">
-      <column length="50" name="GROUPING_KEY" not-null="false">
-        <comment>This will key into the language property file for correct display</comment>
-      </column>
-    </property>
-    <property name="qOpGroupName" type="string">
-      <column length="20" name="Q_OP_GROUP_NAME" not-null="true">
-        <comment>This will control which operations are accessible</comment>
-      </column>
-    </property>
-    <property name="dbField" type="string">
-      <column length="257" name="DB_FIELD" not-null="true">
-        <comment>table.column of db field</comment>
-      </column>
-    </property>
-  </class>
+    <class mutable="false" name="com.tiptech.tipqadatamodel.domain.QField" optimistic-lock="version" table="Q_FIELD">
+        <id name="id" type="long">
+            <column name="ID" precision="10" scale="0"/>
+        </id>
+        <property name="displayKey" type="string">
+            <column length="50" name="DISPLAY_KEY" not-null="true">
+                <comment>This will key into the language property file for correct display</comment>
+            </column>
+        </property>
+        <property name="groupingKey" type="string">
+            <column length="50" name="GROUPING_KEY" not-null="false">
+                <comment>This will key into the language property file for correct display</comment>
+            </column>
+        </property>
+        <property name="qOpGroupName" type="string">
+            <column length="20" name="Q_OP_GROUP_NAME" not-null="false">
+                <comment>This will control which operations are accessible</comment>
+            </column>
+        </property>
+        <property name="dbField" type="string">
+            <column length="257" name="DB_FIELD" not-null="true">
+                <comment>table.column of db field</comment>
+            </column>
+        </property>
+    </class>
 </hibernate-mapping>

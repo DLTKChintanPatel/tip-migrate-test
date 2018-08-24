@@ -240,7 +240,7 @@ public class SourceInspectionService {
     private SupplierStatusCodesDAO supplierStatusCodesDao;
     
     
-    public SiListResponseDTO querySiList(QueryRequestDTO request) throws Exception {
+    public SiListResponseDTO querySiList(QueryRequestDTO request) throws Throwable {
         SiListResponseDTO response = new SiListResponseDTO();
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());      
         List<RiRecordListDTO> tempSiResults = riRecordDAO.querySiRecords(userInfo.getSuppliers(), userInfo.getBusinessUnit(), userInfo.getMasterBusinessUnit(), qOptions);

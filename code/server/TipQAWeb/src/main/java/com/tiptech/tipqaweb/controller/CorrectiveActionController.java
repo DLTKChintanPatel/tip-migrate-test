@@ -115,7 +115,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 response = correctiveActionService.queryCAList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new CaListResponseDTO();
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);

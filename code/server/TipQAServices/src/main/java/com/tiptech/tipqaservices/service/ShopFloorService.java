@@ -275,7 +275,7 @@ public class ShopFloorService {
     @Autowired
     private GRouteOperationStepsDAO gRouteOperationStepsDAO;
 
-    public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
+    public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
         String customer = userInfo.getRestrictCustomer();
         List<String> buList = new ArrayList<>();
@@ -482,7 +482,7 @@ public class ShopFloorService {
         customDataSegmentsResponse.put(String.valueOf("remainingTime"), operationCustomElement6);
     }
 
-    public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) {
+    public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) throws Throwable {
         String customer = userInfo.getRestrictCustomer();
         List<String> buList = new ArrayList<>();
         buList.add( userInfo.getBusinessUnit() );

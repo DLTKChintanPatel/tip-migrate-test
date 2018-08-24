@@ -131,7 +131,7 @@ public class LoginController {
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
             addTipInfoToAuth = true;
-        }catch(Exception e){
+        }catch(Throwable e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
         }       
@@ -145,7 +145,7 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
             }            
-        } catch (Exception e) {
+        } catch (Throwable e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());
         }
@@ -192,6 +192,10 @@ public class LoginController {
             SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
+        } catch (Throwable f) {
+            logger.info("Failure in autoLogin", f);
+            response = new UserLoginResponseDTO();
+            response.setMessage(f.getMessage());
         }
         logger.info("response: "+ response);
         return response;
@@ -216,7 +220,7 @@ public class LoginController {
                 }else{
                     response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS, context.getRealPath(""));
                 }
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
             }
@@ -282,7 +286,7 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
             }            
-        } catch (Exception e) {
+        } catch (Throwable e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());
         }
@@ -307,7 +311,7 @@ public class LoginController {
             try {
                 login.setRemoteHost(request.getRemoteHost());
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
             }
@@ -348,7 +352,7 @@ public class LoginController {
             try {
                 login.setRemoteHost(request.getRemoteHost());
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
             }

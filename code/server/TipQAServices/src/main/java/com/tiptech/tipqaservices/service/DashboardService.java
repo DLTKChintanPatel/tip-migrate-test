@@ -485,7 +485,7 @@ public class DashboardService {
                 }
                 // add join if needed
                 String[] parts = colName.split("[.]");
-                String join = queryDAO.getJoin(queryType, parts[0]);
+                String join = queryDAO.getJoinText(queryType, parts[0]);
                 if ( !StringUtils.isEmpty(join) ) {
                     tj.add(join);
                 }
