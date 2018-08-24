@@ -1,3 +1,4 @@
+// LINT_TAG BDFFACE153F940AA5FDF011AE2D5A1705E58613C181295AD7291862D6A5B0412
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -18,6 +19,20 @@ class ProcessToCommonQueryController extends ProcessToCommonRelationController {
         let self1 = this;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self1.vari = self1.dataService.returnLanguage();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "comminCrit tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
         } );
     }
 

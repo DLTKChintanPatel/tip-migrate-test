@@ -1,3 +1,4 @@
+// LINT_TAG 14B5268FECA0E31301555E1D4EC78A8D75A6A445035D238BB3EEAD4717395486
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -25,6 +26,20 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
         } );
         $scope.$on( 'PROCESS_RECORD_CHANGED', function ( event, arg ) {
             self1.changeSelectedRow();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "comminCrit tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
         } );
 
         this.mapSource = new DevExpress.data.DataSource( {
