@@ -1,4 +1,4 @@
-// LINT_TAG BDFFACE153F940AA5FDF011AE2D5A1705E58613C181295AD7291862D6A5B0412
+// LINT_TAG BB9E9CAF1A2A1A810F985D78B260F8C4B07E6A6709678AA9421F2F3258B9ADA9
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -58,6 +58,7 @@ class ProcessToCommonQueryController extends ProcessToCommonRelationController {
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedProcessRecord = {};
+                this.domain.currentRecordIndex = 0;
                 this.$state.go( "app.processtocommonrelation.processtocommonlist" );
             }
         } );
