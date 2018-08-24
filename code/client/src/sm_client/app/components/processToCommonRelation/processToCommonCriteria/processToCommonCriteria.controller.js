@@ -1,4 +1,4 @@
-// LINT_TAG 667208ADD3E10F7162020BEB40B28B6589562A51FAC05BB31C9D7835A99613B
+// LINT_TAG BF6C54DE7C960CD43E296155377B77D8A9F70004ED7A35473754A357AE14A81C
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -198,10 +198,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
             if ( data.message ) {
-                this.warningMessage = data.message;
-                if ( data.message == "No Operation Exists" ) {
-                    //this.warningMessage = data.message; //update for vari[0] message;
-                }
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
                 row.operationCode = this.currentCriteriaRecord.operationCode;
                 defer.reject( this.warningMessage );
@@ -249,12 +246,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    if ( data.messsage == "Part Group Relation Exists" ) {
-                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                    } else if ( data.message == "No Active Part Group Exists" ) {
-                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                    }
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
+                    row.operationCode = this.currentCriteriaRecord.operationCode;
                     defer.reject( this.warningMessage );
                 } else {
                     let params2 = {
