@@ -28,7 +28,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.ipcommoncriteriadomain.deleteDisable = true;
-        this.ipcommoncriteriadomain.createNewDisable = false;
+        if(this.ipcommoncriteriadomain.accessType != "E"){
+            this.ipcommoncriteriadomain.createNewDisable = true;
+        }
+        else{
+            this.ipcommoncriteriadomain.createNewDisable = false;
+        }
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
 

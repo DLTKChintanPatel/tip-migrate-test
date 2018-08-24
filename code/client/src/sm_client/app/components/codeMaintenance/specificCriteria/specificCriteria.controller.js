@@ -65,7 +65,7 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     getIpSetup () {
-        if ( !this.domain.ipSetup ) {
+        if ( !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
             this.dataService.getIpSetup( {} ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -81,9 +81,9 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = false;
-        this.domain.createNewDisable = false;
-        this.domain.headerDisable = false
+        this.domain.deleteDisable = this.domain.accessType != "E" ? true: false;
+        this.domain.createNewDisable = this.domain.accessType != "E" ? true: false;
+        this.domain.headerDisable = this.domain.accessType != "E" ? true: false;
         this.updateHeaderInfo( record );
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }

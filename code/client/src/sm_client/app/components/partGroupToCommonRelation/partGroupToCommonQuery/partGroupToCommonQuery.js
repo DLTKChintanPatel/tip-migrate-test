@@ -23,7 +23,10 @@ let partGroupToCommonQuery = angular.module( 'partgrouptocommonquery', [
         $stateProvider
             .state( 'app.partgrouptocommonrelation.partgrouptocommonquery', {
                 "url":      '/partgrouptocommonquery',
-                "template": '<partgrouptocommonquery></partgrouptocommonquery>'
+                "template": '<partgrouptocommonquery></partgrouptocommonquery>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
     .directive( 'partgrouptocommonquery', partGroupToCommonQueryComponent )

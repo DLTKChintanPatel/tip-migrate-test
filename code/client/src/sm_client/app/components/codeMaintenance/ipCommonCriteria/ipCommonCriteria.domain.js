@@ -26,7 +26,7 @@ class IpCommonCriteriaDomain {
 
         this.modifiedCritRecord = null;
 
-        this.ipSetup = {};
+        this.ipSetup = null;
 
         this.query = {
             "critCode":          null,
