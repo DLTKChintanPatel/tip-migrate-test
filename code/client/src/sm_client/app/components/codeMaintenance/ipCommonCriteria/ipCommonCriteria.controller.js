@@ -22,7 +22,7 @@ class IpCommonCriteriaController extends ComponentController {
     }
 
     getIpSetup () {
-        if ( this.isEmpty(this.domain.ipSetup) ) {
+        if ( this.objectIsEmpty(this.domain.ipSetup) ) {
             this.dataService.getIpSetup( {} ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
@@ -32,14 +32,6 @@ class IpCommonCriteriaController extends ComponentController {
                 }
             } );
         }
-    }
-
-    isEmpty(obj) {
-        for(var key in obj) {
-            if(obj.hasOwnProperty(key))
-                return false;
-        }
-        return true;
     }
     
 

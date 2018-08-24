@@ -65,7 +65,7 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     getIpSetup () {
-        if ( !this.domain.ipSetup ) {
+        if ( this.objectIsEmpty(this.domain.ipSetup) ) {
             this.dataService.getIpSetup( {} ).then( data => {
                 if ( data.data.message ) {
                     this.warningMessage = data.data.message;
