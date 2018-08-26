@@ -9,10 +9,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
+import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
+import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -41,6 +44,9 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -56,7 +62,13 @@ public class QueryService {
     final static Logger logger = LogManager.getLogger(QueryService.class);
     
     @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
     private QueryDAO queryDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
     
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
@@ -65,7 +77,7 @@ public class QueryService {
     private UserInfo userInfo;
     
     @Autowired
-    private BusinessUnitService businessUnitService;
+    private ZGlobalIdDAO zGlobalIdDAO;
     
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         QuerySetupDTO response = new QuerySetupDTO();
@@ -507,5 +519,151 @@ public class QueryService {
         result.getJoins().addAll(joins.getJoins());
         
         return result;
+    }
+    
+    // API to add items to query
+    public BaseDTO createField(String dbField, String displayKey) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        // check for existing
+        QField qField = queryDAO.getCustomField(dbField);
+        if ( qField != null ) {
+            response.setMessage("QFIELD_EXISTS");
+            return response;
+        }
+        // get new ID
+        long newId = zGlobalIdDAO.getNextId("CUSTOM_QUERY_FIELD");
+        qField = new QField();
+        qField.setId(newId);
+        qField.setDbField(dbField);
+        qField.setDisplayKey(displayKey);
+        queryDAO.saveField(qField, true);
+        return new BaseDTO();
+    }
+    
+    public BaseDTO updateField(String dbField, String displayKey) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        QField qField = queryDAO.getCustomField(dbField);
+        if ( qField == null ) {
+            response.setMessage("QFIELD_NOT_FOUND");
+            return response;
+        }
+        qField.setDisplayKey(displayKey);
+        queryDAO.saveField(qField, false);
+        return new BaseDTO();
+    }
+    
+    public BaseDTO deleteField(String dbField) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        QField qField = queryDAO.getCustomField(dbField);
+        if ( qField == null ) {
+            response.setMessage("QFIELD_NOT_FOUND");
+            return response;
+        }
+        queryDAO.deleteField(qField);
+        return new BaseDTO();
+    }
+    
+    public BaseDTO addOpGroup(String name, String query, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
+        BaseDTO response = new BaseDTO();        
+        // check for dup
+        QOpGroup opGroup = queryDAO.getOpGroup(name);
+        if ( opGroup != null ) {
+            response.setMessage("QOPGROUP_EXISTS");
+            return response;
+        }
+        int increment = allowBlankSearch ? 2 : 1;
+        long newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID", increment);
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            queryDAO.saveOpGroup(opGroup, true, session);
+            //
+            // Create operations
+            QOperation op = new QOperation();
+            op.setId(Long.toString(newId));
+            op.setDisplayKey("TEXT_CONTAINED_IN_LIST");
+            op.setqOpGroupName(name);
+            op.setTemplate("col in ( snip )");
+            op.setValueType(multiChoice ? "choicemulti" : "choice");
+            op.setValueAllowed("T");
+            queryDAO.saveOperation(op, true, session);
+            
+            if ( allowBlankSearch ) {
+                newId++;
+                QOperation op2 = new QOperation();
+                op2.setId(Long.toString(newId));
+                op2.setDisplayKey("WHICH_IS_BLANK");
+                op2.setqOpGroupName(name);
+                op2.setTemplate("(col is null or col = '')");
+                op2.setValueType("text");
+                op2.setValueAllowed("F");
+                queryDAO.saveOperation(op2, true, session);
+            }
+            queryDAO.getQueryOperations(name);
+            tx.commit();
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return new BaseDTO();
+    }
+    
+    public BaseDTO updateOpGroup(String name, String query, boolean allowBlankSearch) throws Throwable {
+        BaseDTO response = new BaseDTO(); 
+        // check for dup
+        QOpGroup opGroup = queryDAO.getOpGroup(name);
+        if ( opGroup != null ) {
+            response.setMessage("QOPGROUP_NOT_FOUND");
+            return response;
+        }
+        List<QOperation> ops = queryDAO.getQueryOperations(name);
+        Long newId = null;
+        if ( allowBlankSearch && ops.size() == 1 ) {
+            newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID");
+        }
+        Transaction tx = null;
+        boolean opChange = false;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            opGroup.setQuery(query);
+            queryDAO.saveOpGroup(opGroup, false, session);
+            // handle operations
+            if ( allowBlankSearch && ops.size() == 1 ) {
+                // add blank search
+                QOperation op2 = new QOperation();
+                op2.setId(newId.toString());
+                op2.setDisplayKey("WHICH_IS_BLANK");
+                op2.setqOpGroupName(name);
+                op2.setTemplate("(col is null or col = '')");
+                op2.setValueType("text");
+                op2.setValueAllowed("F");
+                queryDAO.saveOperation(op2, true, session);
+                opChange = true;
+            }
+            if ( !allowBlankSearch ) {
+                for ( QOperation op : ops ) {
+                    if ( "WHICH_IS_BLANK".equals(op.getDisplayKey()) ) {
+                        queryDAO.deleteOperation(op, session);
+                        opChange = true;
+                    }
+                }
+            }
+            if ( opChange ) {
+                queryDAO.getQueryOperations(name);
+            }
+            tx.commit();
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return new BaseDTO();
     }
 }

@@ -46,6 +46,8 @@ public class QueryDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
+    
+    
     static Map<Long, QField> allField = new ConcurrentHashMap<>();
     static Map<String, QOperation> allOps = new ConcurrentHashMap<>();
     static Map<String, List<QFieldDTO>> fieldMap = new ConcurrentHashMap<>();
@@ -53,7 +55,7 @@ public class QueryDAO {
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
     static Map<String, QField> fieldList = new ConcurrentHashMap<>();
     
-    private void loadAllFields () {
+    private void loadAllFields() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QField.class );
         List<QField> items = (List<QField>) cr.list();
@@ -143,6 +145,22 @@ public class QueryDAO {
                 QueryDAO.opMap.put( name, temp );
             }
             response.addAll( temp );
+        }
+        return response;
+    }
+    
+    public List<QOperation> getQueryOperations(String name) throws Throwable {
+        List<QOperation> response = QueryDAO.opMap.get( name );
+        Session session = sessionFactory.getCurrentSession();
+        if ( response == null ) {
+            // get the op_group
+            Criteria cr = session.createCriteria( QOperation.class );
+            cr.add( Restrictions.eq( "qOpGroupName", name ) );
+            response = (List<QOperation>) cr.list();
+            QueryDAO.opMap.put( name, response );
+        }
+        if (response == null) {
+            response = new ArrayList<>();
         }
         return response;
     }
@@ -346,6 +364,15 @@ public class QueryDAO {
         return response;
     }
     
+    public QField getCustomField ( String dbField ) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( QField.class );
+        cr.add( Restrictions.eq( "dbField", dbField ) );
+        cr.add( Restrictions.ge( "id", 100000 ) );
+        QField qField = (QField) cr.uniqueResult();
+        return qField;
+    }
+    
     public QOperation getOpById ( String id ) {
         QOperation qop = QueryDAO.allOps.get( id );
         if ( qop == null ) {
@@ -374,4 +401,73 @@ public class QueryDAO {
         return join;
     }
     
+    // API to add items to query
+    public boolean saveField(QField qField, boolean isNew) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if (isNew) {
+                session.persist(qField);
+            } else {
+                session.update(qField);
+            }
+            tx.commit();
+            QueryDAO.allField.put( qField.getId(), qField );
+            QueryDAO.fieldList.put( qField.getDbField(), qField );
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
+    
+    public boolean deleteField(QField qField) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.delete(qField);
+            tx.commit();
+            QueryDAO.allField.remove( qField.getId() );
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
+    
+    public boolean saveOpGroup(QOpGroup opGroup, boolean isNew, Session session) throws Throwable {
+        if (isNew) {
+            session.persist(opGroup);
+        } else {
+            session.update(opGroup);
+        }
+        return true;
+    }
+    
+    public boolean deleteOpGroup(QOpGroup opGroup, Session session) throws Throwable {
+        session.delete(opGroup);
+        return true;
+    }
+    
+    public boolean saveOperation(QOperation op, boolean isNew, Session session) throws Throwable {
+        if (isNew) {
+            session.persist(op);
+        } else {
+            session.update(op);
+        }
+        return true;
+    }
+    
+    public boolean deleteOperation(QOperation op, Session session) throws Throwable {
+        session.delete(op);
+        return true;
+    }
 }
