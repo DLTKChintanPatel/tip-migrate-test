@@ -5,14 +5,14 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain) {
+    constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain) {
         super('specificCriteriaList', dataService, specificcriteriadomain,specificCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.$state = $state;
         this.specificcriteriadomain = specificcriteriadomain;
-        this.shopfloorexecutiondomain = shopfloorexecutiondomain;
+        this.workinstructiondomain = workinstructiondomain;
         this.specificCriteriaListService = specificCriteriaListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
@@ -54,7 +54,11 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.changeSelectedRow();
          });
-        if(this.$state.previousState.name == "app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionsteprelation"){
+
+        if(this.$state.previousState.name.includes("workinstruction")){
+            if($stateParams && $stateParams.accessType){
+                this.specificcriteriadomain.accessType = $stateParams.accessType
+            }
             this.domain.deleteDisable = true;
             this.domain.createNewDisable = true;
             this.domain.saveDataDisable = true;
@@ -67,8 +71,6 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.domain.deleteDisable = true;
             this.loadListData()
         }
-
-        
 
     }
 
@@ -240,17 +242,17 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     performQueryForWorkInsSpecCrit(){
         let deferred = this.$q.defer();
-        if(this.shopfloorexecutiondomain.workInstructions.selectedOperationStep){
-            let selectedOperationStep = this.shopfloorexecutiondomain.workInstructions.selectedOperationStep;
+        if(this.workinstructiondomain.workInstructions.selectedOperationStep){
+            let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
+            let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
             let params ={
                 operationCode: selectedOperationStep.operationCode,
                 stepOrderSub: selectedOperationStep.stepOrderSub,
                 stepOrder: selectedOperationStep.stepOrder,
                 businessUnit: selectedOperationStep.businessUnit,
-                partNumber: this.shopfloorexecutiondomain.workInstructions.selectedWo.partNumber,
-                partRevision: this.shopfloorexecutiondomain.workInstructions.selectedWo.partRevision
+                partNumber: currentRecord ? currentRecord.partNumber :"",
+                partRevision: currentRecord ? currentRecord.partRevision : ""
             }
-            this.updateHeaderInfo(params);
             this.dataService.getSpecificCriteriaList(params).then(data =>{
                 if(data.data.message){
                     this.warningMessage = data.data.message;

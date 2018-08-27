@@ -3,7 +3,7 @@
         <label class="section-font-size-header">{{ vm.vari[0].COMPLETION }}</label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
-                <button class="btn btn-md btn-primary" ng-click="vm.readyForApproval()" ng-disabled="vm.isScreenReadOnly || (vm.specificcriteriadomain.ipSetup.reqNewCritReadyAppr == 'F' && vm.specificcriteriadomain.ipSetup.reqCritApproval == 'T')  || !vm.critRecord || vm.critRecord.critStatus =='W' || vm.critRecord.critStatus =='A'">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.readyForApproval()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus =='W' || vm.critRecord.critStatus =='A'">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
             </div>
             <div class="col-sm-3">
                 <label >{{ vm.vari[0].DATE_COMPLETED }}</label>
