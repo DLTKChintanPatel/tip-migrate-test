@@ -465,13 +465,13 @@ public class QueryService {
         
     private int processQueryGroup(QueryOptionsDTO dto, JsonNode node, ObjectMapper mapper, JoinManager joins, int varCnt, String queryType, List<String> buList, Date today, String lastRelation) throws Throwable {
         List<String> criteria = dto.getCriteria();
-        criteria.add(lastRelation + "( \n");
+        criteria.add(lastRelation + " ( ");
         
         JsonNode newRelationNode = node.get("relation");
         String relation = null;
         if ( newRelationNode == null || newRelationNode.isNull() ) {
             // default if not present in group
-            relation = "AND ";
+            relation = "AND";
         } else {
             relation = newRelationNode.asText();
         }
@@ -488,6 +488,7 @@ public class QueryService {
                 } else {
                     QueryCriteria crit = mapper.treeToValue(nextNode, QueryCriteria.class);
                     varCnt = processCriteria(dto, crit, joins, varCnt, queryType, buList, today, relation, isFirst);
+                    isFirst = false;
                 }
             }
         }
