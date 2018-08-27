@@ -84,11 +84,11 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.isScreenReadOnly = false;
         this.ipcommoncriteriadomain.createNewDisable = false;
         this.ipcommoncriteriadomain.saveDataDisable = this.ipcommoncriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.ipcommoncriteriadomain.accessType != "E" || this.ipcommoncriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             $( '#reviewApprovalComments' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.ipcommoncriteriadomain.deleteDisable = true;
-            if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" ) {
+            if ( this.ipcommoncriteriadomain.accessType != "E" ) {
                 this.ipcommoncriteriadomain.createNewDisable = true;
             }
         }

@@ -925,8 +925,9 @@ class ComponentController {
             let minutes = pad.substring( 0, pad.length - str.length ) + str;
             str = "" + date.getSeconds();
             let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
 
-            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             return frmtDate;
         } else {
             return null;

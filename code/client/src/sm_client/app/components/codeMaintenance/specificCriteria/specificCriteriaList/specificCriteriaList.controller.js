@@ -150,6 +150,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                                 self_.specificcriteriadomain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.specificcriteriadomain.getCurrentGridResults()[self_.specificcriteriadomain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
+                                self_.specificcriteriadomain.createNewDisable = true
                             // } else {
                             //     self_.firstLoad = false;
                             }

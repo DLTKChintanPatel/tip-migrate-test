@@ -19,7 +19,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.partGroupToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = !this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 || this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != "E";
+        this.screenIsViewOnly = this.domain.accessType != "E";
         this.currentCriteriaRecord = {};
         this.loadData();
         this.gridClean = true;
