@@ -2042,7 +2042,7 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpProcessToCrit827'),
                                         "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.processtocommonrelation.processtocommonquery"
+                                        "url": "app.processtocommonrelation.processtocommonquery",
                                         "accessType":  this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"]? this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"].accessType : "N"
                                     },
                                     {
