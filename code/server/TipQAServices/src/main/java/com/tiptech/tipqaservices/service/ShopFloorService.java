@@ -86,6 +86,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
@@ -641,7 +642,26 @@ public class ShopFloorService {
 
             response.setInstructionData( inst );
         }
-
+        
+        //setting view 0
+        List<SFEInstructionDTO> instData = response.getInstructionData();
+        if(instData.size() > 1){
+           SFEInstructionConcatenatedDTO concat = new SFEInstructionConcatenatedDTO();
+           for(SFEInstructionDTO data : instData) {
+                concat.setAttatchmentGrp(data.getAttachmentGrp());
+                concat.setVisableAttatchment(data.getAttatchment());
+                if ( !StringHelper.isNullorEmpty(data.getMemoText()) ) {
+                    if(!StringHelper.isNullorEmpty(concat.getMemoText())){
+                        String memo = concat.getMemoText();
+                        memo = memo + "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>" + data.getMemoText();
+                        concat.setMemoText(memo);
+                    }else{
+                        concat.setMemoText(data.getMemoText());
+                    }
+                }   
+           }
+           response.setInstructionConcatenated(concat);
+        }
         return response;
     }
 

@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
 import java.lang.reflect.Field;
+import java.util.List;
 import static java.util.Objects.isNull;
 
 
@@ -16,6 +17,16 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     private long atSn;
     private long atRev;
     private long attachmentGrp;
+    //rjs: added for Concatenated views
+    private List<Long> attachmentGrpList;
+
+    public List<Long> getAttachmentGrpList() {
+        return attachmentGrpList;
+    }
+
+    public void setAttachmentGrpList(List<Long> attachmentGrpList) {
+        this.attachmentGrpList = attachmentGrpList;
+    }
 
     public String getModuleType() {
         return moduleType;
