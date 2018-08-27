@@ -1,4 +1,4 @@
-// LINT_TAG 5090618CCCC50A30C611AA0FC15625E53E461F259C475440D296BDB10A8F38D7
+// LINT_TAG B9A3157A3103B334A29CC028EA3A2D96EF1540DF3A33D2E91058EADC46409F7A
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -545,7 +545,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.generateElementArrayFromObjects( data.aqlSampleList, this.aqlArrayList, "aql" );
+                    this.aqlArrayList =  data.aqlSampleList;
                     deferred.resolve();
                 }
             } );
@@ -710,10 +710,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     getCritStatusBasedOnParams () {
         let critStatus = "";
-        if ( this.ipcommoncriteriadomain.ipSetup.reqCritApproval = "F" ) {
+        if ( this.ipcommoncriteriadomain.ipSetup.reqCritApproval === "F" ) {
             critStatus = "A";
         } else {
-            if ( this.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr == "F" ) {
+            if ( this.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr === "F" ) {
                 critStatus = "W";
             } else {
                 critStatus = "N";
