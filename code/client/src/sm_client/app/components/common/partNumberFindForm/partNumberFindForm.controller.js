@@ -4,6 +4,7 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var singleSelect = false;
+var currentScope = {};
 
 class PartNumberFindFormController {
     constructor ( $stateParams, $state, $q, $scope, dataService ) {
@@ -24,6 +25,7 @@ class PartNumberFindFormController {
                 self.partNumberListGridConfig = self.getPartNumberListGridConfig();
             } );
         }
+        currentScope = this;
     }
 
     initialize () {
@@ -253,6 +255,16 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
         }
     } else {
         singleSelect = false;
+    }
+    if(parentScope.pnQueryRouteCode){
+        angular.element( '#fpnumResult' ).trigger( 'click' );
+        currentScope.findForm.routeCode = parentScope.pnQueryRouteCode
+        $("#pnFindFormRouteCode").attr('readonly', true);
+        currentScope.findPartNumbers();
+    }
+    else{
+        currentScope.initialize();
+        $("#pnFindFormRouteCode").attr('readonly', false);
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

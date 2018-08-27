@@ -1973,7 +1973,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
                                         "name": lang.WORK_INSTRUCTION,
-                                        "url": "app.workinstruction.workinstructionquery"
+                                        "url": "app.workinstruction.workinstructionquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmSfeWorkInstructions822"]? this.userData.menuAccessMap["SFEfrmSfeWorkInstructions822"].accessType : "N"
                                     }
                                 ]
                             }

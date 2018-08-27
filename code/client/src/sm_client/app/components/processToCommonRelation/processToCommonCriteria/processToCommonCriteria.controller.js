@@ -121,7 +121,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 this.currentCriteriaRecord.operationCode = e.data.operationCode;
@@ -148,7 +148,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
                 var $links = e.cellElement.find( ".dx-link" );
-                if ( e.row.data.businessUnit != this.userData.businessUnit ) {
+                if ( e.row.data.originatingBusinessUnit != this.userData.businessUnit ) {
                     $links.filter( ".dx-link-edit" ).remove();
                     $links.filter( ".dx-link-delete" ).remove();
                 }
@@ -175,7 +175,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 let defer = $.Deferred();
@@ -204,7 +204,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 defer.reject( this.warningMessage );
             } else {
                 let params2 = {
-                    "process":      this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                    "processCode":      this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                     "criteriaCode": row.criteriaCode.toUpperCase(),
                     "businessUnit": this.userData.businessUnit
                 };

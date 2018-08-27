@@ -61,7 +61,10 @@ let specificCriteriaList = angular.module('workInstructionSpecCritList', [
         $stateProvider
             .state('app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritlist', {
                 url: '/workinstructionspeccritlist',
-                template: '<workinstructionspeccritlist></workinstructionspeccritlist>'
+				template: '<workinstructionspeccritlist></workinstructionspeccritlist>',
+				params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('workinstructionspeccritlist', specificCriteriaListComponent)
