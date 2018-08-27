@@ -56,6 +56,10 @@ public class IpSetup  implements java.io.Serializable {
      private String toolNumbersEntered;
      private String lockoutZCritInspLevel;
      private String reqNewCritReadyAppr;
+     private String initMinorSampLvl1916;
+     private String initMajorSampLvl1916;
+     private Long ipBadDays1916;
+     private Long ipGoodDays1916;
 
      // This transient value is used to handle special characters in the DFLT_KEY_VALUE column
      private String cleanDfltKeyValue;
@@ -89,7 +93,7 @@ public class IpSetup  implements java.io.Serializable {
         this.lockoutZCritInspLevel = lockoutZCritInspLevel;
         this.reqNewCritReadyAppr = reqNewCritReadyAppr;
     }
-    public IpSetup(long ipSetupPk, long ipsetupSn, String skipactive, String ignorePartRev, Date revisionDate, String revisedBy, String dfltKeyValue, String skipCoOfOrigin, String defUnits, String sampMthdDflt, String inspLevelDflt, BigDecimal aqlDflt, String dfltFirstarticle, String dfltLotByLot, String dfltRework, String dfltEngineering, String dfltClassification, Long ipGoodRcpts, Long ipGoodDays, Long ncBadQty, Long ncBadDays, Long dayOverrideTight, Long ipScrapRcpts, Long ipScrapDays, String ipDfltInspLevel, String ipInitAutoLevel, Date autoSampRunDate, String z14StopSampling, int z14NumStopSamp, String z14InitSampLvl, String lockoutZCritAql, Long commentsMtsn, long attachmentGrp, String businessUnit, String reqCritApproval, String reqApprovalDiff, String approvalGroup, String activateIpOffline, String pnValidate, String operationValidate, String partgroupValidate, String pcValidate, String toolNumbersEntered, String lockoutZCritInspLevel, String reqNewCritReadyAppr) {
+    public IpSetup(long ipSetupPk, long ipsetupSn, String skipactive, String ignorePartRev, Date revisionDate, String revisedBy, String dfltKeyValue, String skipCoOfOrigin, String defUnits, String sampMthdDflt, String inspLevelDflt, BigDecimal aqlDflt, String dfltFirstarticle, String dfltLotByLot, String dfltRework, String dfltEngineering, String dfltClassification, Long ipGoodRcpts, Long ipGoodDays, Long ncBadQty, Long ncBadDays, Long dayOverrideTight, Long ipScrapRcpts, Long ipScrapDays, String ipDfltInspLevel, String ipInitAutoLevel, Date autoSampRunDate, String z14StopSampling, int z14NumStopSamp, String z14InitSampLvl, String lockoutZCritAql, Long commentsMtsn, long attachmentGrp, String businessUnit, String reqCritApproval, String reqApprovalDiff, String approvalGroup, String activateIpOffline, String pnValidate, String operationValidate, String partgroupValidate, String pcValidate, String toolNumbersEntered, String lockoutZCritInspLevel, String reqNewCritReadyAppr, String initMinorSampLvl1916, String initMajorSampLvl1916, Long ipBadDays1916,Long ipGoodDays1916) {
        this.ipSetupPk = ipSetupPk;
        this.ipsetupSn = ipsetupSn;
        this.skipactive = skipactive;
@@ -135,6 +139,10 @@ public class IpSetup  implements java.io.Serializable {
        this.toolNumbersEntered = toolNumbersEntered;
        this.lockoutZCritInspLevel = lockoutZCritInspLevel;
        this.reqNewCritReadyAppr = reqNewCritReadyAppr;
+       this.initMinorSampLvl1916 = initMinorSampLvl1916;
+       this.initMajorSampLvl1916 = initMajorSampLvl1916;
+       this.ipBadDays1916 = ipBadDays1916;
+       this.ipGoodDays1916 = ipGoodDays1916;
     }
    
     public long getIpSetupPk() {
@@ -456,6 +464,39 @@ public class IpSetup  implements java.io.Serializable {
     public String getCleanDfltKeyValue() {
         return this.dfltKeyValue;
     }
+
+    public String getInitMinorSampLvl1916() {
+        return initMinorSampLvl1916;
+    }
+
+    public void setInitMinorSampLvl1916(String initMinorSampLvl1916) {
+        this.initMinorSampLvl1916 = initMinorSampLvl1916;
+    }
+
+    public String getInitMajorSampLvl1916() {
+        return initMajorSampLvl1916;
+    }
+
+    public void setInitMajorSampLvl1916(String initMajorSampLvl1916) {
+        this.initMajorSampLvl1916 = initMajorSampLvl1916;
+    }
+
+    public Long getIpBadDays1916() {
+        return ipBadDays1916;
+    }
+
+    public void setIpBadDays1916(Long ipBadDays1916) {
+        this.ipBadDays1916 = ipBadDays1916;
+    }
+
+    public Long getIpGoodDays1916() {
+        return ipGoodDays1916;
+    }
+
+    public void setIpGoodDays1916(Long ipGoodDays1916) {
+        this.ipGoodDays1916 = ipGoodDays1916;
+    }
+    
 }
 
 

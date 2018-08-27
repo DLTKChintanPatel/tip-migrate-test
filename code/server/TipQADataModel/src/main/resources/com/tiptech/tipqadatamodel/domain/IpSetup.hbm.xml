@@ -287,5 +287,23 @@
     <property name="reqNewCritReadyAppr" type="string">
       <column length="1" name="REQ_NEW_CRIT_READY_APPR" not-null="true"/>
     </property>
+    <property name="initMinorSampLvl1916" type="string">
+      <column length="8" name="INIT_MINOR_SAMP_LVL_1916">
+        <comment>Initial default sample level for MIL-STD-1916 sample method with minor criticality</comment>
+      </column>
+    </property>
+    <property name="initMajorSampLvl1916" type="string">
+      <column length="8" name="INIT_MAJOR_SAMP_LVL_1916">
+        <comment>Initial default sample level for MIL-STD-1916 sample method with major criticality</comment>
+      </column>
+    </property>
+    <property name="ipBadDays1916" type="java.lang.Long">
+      <column name="IP_BAD_DAYS_1916" precision="10" scale="0">
+      </column>
+    </property>
+    <property name="ipGoodDays1916" type="java.lang.Long">
+      <column name="IP_GOOD_DAYS_1916" precision="10" scale="0">
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
