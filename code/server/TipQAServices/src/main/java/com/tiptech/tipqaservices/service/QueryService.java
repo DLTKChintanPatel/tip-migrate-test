@@ -216,7 +216,7 @@ public class QueryService {
     }
     
     private int processCriteria(QueryOptionsDTO dto, QueryCriteria crit, JoinManager joins, int varCnt, String queryType, List<String> buList, 
-                                    Date today, String relation) throws Throwable {
+                                    Date today, String relation, boolean isFirst) throws Throwable {
         logger.debug("process.columnValue: " + crit.getColumnValue());
         
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
@@ -254,7 +254,7 @@ public class QueryService {
 
         // build criteria string
         StringBuilder newCrit = new StringBuilder(200);
-        newCrit.append(" ").append(relation).append(" ");
+        newCrit.append(" ").append(isFirst ? "" : relation).append(" ");
         template = template.replace("col", colName);
         String temp = "";
         String temp2 = "";
@@ -480,13 +480,14 @@ public class QueryService {
         JsonNode conditionNode = node.get("conditions");
         if ( conditionNode.isArray() ) {
             Iterator iter = conditionNode.iterator();
+            boolean isFirst = true;
             while ( iter.hasNext() ) {
                 JsonNode nextNode = (JsonNode) iter.next();
                 if ( nextNode.has("conditions")) {
                     varCnt = processQueryGroup(dto, nextNode, mapper, joins, varCnt, queryType, buList, today, relation);
                 } else {
-                    QueryCriteria crit = mapper.treeToValue(node, QueryCriteria.class);
-                    varCnt = processCriteria(dto, crit, joins, varCnt, queryType, buList, today, relation);
+                    QueryCriteria crit = mapper.treeToValue(nextNode, QueryCriteria.class);
+                    varCnt = processCriteria(dto, crit, joins, varCnt, queryType, buList, today, relation, isFirst);
                 }
             }
         }
