@@ -10,15 +10,19 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
+import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryDeleteResponseDTO;
@@ -58,74 +62,74 @@ import org.springframework.stereotype.Service;
 @Service(value = "QueryService")
 @Scope("singleton")
 public class QueryService {
-    
+
     final static Logger logger = LogManager.getLogger(QueryService.class);
-    
+
     @Autowired
     private BusinessUnitService businessUnitService;
-    
+
     @Autowired
     private QueryDAO queryDAO;
-    
+
     @Autowired
     private SessionFactory sessionFactory;
-    
+
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
-    
+
     @Autowired
     private UserInfo userInfo;
-    
+
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
-    
+
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         QuerySetupDTO response = new QuerySetupDTO();
         Set<String> opNeeded = new HashSet<>();
         List<QFieldDTO> temp = queryDAO.getQueryFields(qType);
         response.setFields(temp);
-        for ( QFieldDTO qf : temp ) {
+        for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
         }
         List<String> buList = new ArrayList<>();
         buList.add(userInfo.getBusinessUnit());
-        if ( userInfo.getMasterBusinessUnit() != null ) {
+        if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
         List<QueryOperationDTO> top = queryDAO.getQueryOperations(opNeeded, buList);
         response.setOperations(top);
-        
+
         return response;
     }
-    
+
     public QuerySetupResponseDTO getQuerySetup(QuerySetupRequestDTO req) throws Exception {
         QuerySetupResponseDTO response = new QuerySetupResponseDTO();
-        
+
         QuerySetupDTO temp = getQuerySetup(req.getQueryType());
         response.setFields(temp.getFields());
         response.setOperations(temp.getOperations());
-        
+
         return response;
     }
-    
+
     public QueryUserSavedResponseDTO getUserSavedQueries(QueryUserSavedRequestDTO req) throws Exception {
         QueryUserSavedResponseDTO response = new QueryUserSavedResponseDTO();
         List<QSavedQuery> tlist = queryDAO.getSavedQueries(userInfo.getLoginId(), req.getQueryType());
         response.setQueries(tlist);
         return response;
     }
-    
+
     public QSavedQuery getUserDefaultQuery(String queryType) {
         QSavedQuery temp = queryDAO.getDefaultQuery(userInfo.getLoginId(), queryType);
         return temp;
     }
-    
+
     public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-        
+
         QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions());
-        if ("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
+        if("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
             // run VNumber and put into userInfo
             QueryOptionsDTO qOptions = processQuery(sq);
             List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions);
@@ -134,76 +138,77 @@ public class QueryService {
         response.setId(sq.getId());
         return response;
     }
-    
+
     public QueryDeleteResponseDTO deleteUserQuery(QueryDeleteRequestDTO req) {
         QueryDeleteResponseDTO response = new QueryDeleteResponseDTO();
         QSavedQuery userQuery = queryDAO.getQueryById(req.getId());
         boolean result = false;
-        if ( userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType()) ) {
+        if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
         }
         response.setSuccess(result);
         return response;
     }
-    
+
     public QueryOptionsDTO processQuery(QSavedQuery sq) {
         try {
             return processQuery(sq.getqType(), sq.getConditions());
-        } catch(Throwable e) {
+        } catch (Throwable e) {
             logger.error("QueryService.processQuery", e);
             return new QueryOptionsDTO();
         }
     }
-    
+
     private class JoinManager {
+
         private Stack<String> relationStack;
         private Map<QJoin, String> qjoins;
-        
+
         public JoinManager() {
             relationStack = new Stack<>();
             qjoins = new HashMap<>();
         }
-        
+
         public void pushRelation(String relation) {
             relationStack.push(relation);
         }
-        
+
         public void popRelation() {
             relationStack.pop();
         }
-        
+
         public boolean hasRelationOr() {
             return relationStack.search("OR") > 0;
         }
-        
+
         public void addJoin(QJoin join) {
             // check for existing
             boolean hasOr = hasRelationOr();
             String current = qjoins.get(join);
-            if ( StringUtils.isNotEmpty(current) ) {
-                if ( !hasOr ) {
-                    if ( current.equals("OR") ) {
+            if(StringUtils.isNotEmpty(current)) {
+                if(!hasOr) {
+                    if(current.equals("OR")) {
                         qjoins.put(join, "AND");
                     }
                 }
                 return;
             }
-            
-            if ( hasOr ) {
+
+            if(hasOr) {
                 qjoins.put(join, "OR");
             } else {
                 qjoins.put(join, "AND");
             }
         }
-        
+
         public List<String> getJoins() {
             List<String> result = new ArrayList<>();
             Iterator it = qjoins.entrySet().iterator();
-            while (it.hasNext()) {
+            while(it.hasNext()) {
                 Map.Entry pair = (Map.Entry)it.next();
                 QJoin qj = (QJoin)pair.getKey();
                 String relate = (String)pair.getValue();
-                if ( relate.equals("AND") ) {
+                if(relate.equals("AND")) {
                     String res = "INNER " + qj.getJoinText();
                     result.add(res);
                 } else {
@@ -214,18 +219,26 @@ public class QueryService {
             return result;
         }
     }
-    
-    private int processCriteria(QueryOptionsDTO dto, QueryCriteria crit, JoinManager joins, int varCnt, String queryType, List<String> buList, 
-                                    Date today, String relation, boolean isFirst) throws Throwable {
+
+    private int processCriteria(QueryOptionsDTO dto, QueryCriteria crit, JoinManager joins, int varCnt, String queryType, List<String> buList,
+            Date today, String relation, boolean isFirst) throws Throwable {
         logger.debug("process.columnValue: " + crit.getColumnValue());
-        
+
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        
+
         List<String> criteria = dto.getCriteria();
-        Map<String,List> variables = dto.getLists();
-        Map<String,Date> dates = dto.getDates();
-        
-        QField field = queryDAO.getFieldById(new Long(crit.getColumnValue()));
+        Map<String, List> variables = dto.getLists();
+        Map<String, Date> dates = dto.getDates();
+        List<SelectDTO> selects = dto.getSelects();
+
+        Long fieldId = new Long(crit.getColumnValue());
+        QField field = queryDAO.getFieldById(fieldId);
+        if(fieldId >= 100000) {
+            SelectDTO newSelect = new SelectDTO();
+            newSelect.setDbField(field.getDbField());
+            newSelect.setDisplayKey(field.getDisplayKey());
+            selects.add(newSelect);
+        }
         String colName = field.getDbField();
         QOperation op = queryDAO.getOpById(crit.getOperationValue());
         String template = op.getTemplate();
@@ -234,15 +247,15 @@ public class QueryService {
         // add join if needed
         String[] parts = colName.split("[.]");
         QJoin join = queryDAO.getJoin(queryType, parts[0]);
-        if ( join != null ) {
+        if(join != null) {
             joins.addJoin(join);
         }
 
         // add variables
         String key = null;
-        if ( "T".equals(op.getValueAllowed()) ) {
-            if ( "listtext".equals(op.getValueType()) || 
-                 "choicemulti".equals(op.getValueType()) ) {
+        if("T".equals(op.getValueAllowed())) {
+            if("listtext".equals(op.getValueType())
+                    || "choicemulti".equals(op.getValueType())) {
                 varCnt++;
                 key = "QB" + Integer.toString(varCnt);
                 if(variables == null) {
@@ -265,17 +278,17 @@ public class QueryService {
         int shift;
         int shift2;
 
-        if ( value != null && value.size() > 0 ) {
-            if ( key != null ) {
+        if(value != null && value.size() > 0) {
+            if(key != null) {
                 temp = ":" + key;
             } else {
-                switch ( opGroup ) {
+                switch(opGroup) {
                     case "text":
-                        temp = ((String) value.get(0)).replace("'", "''");
+                        temp = ((String)value.get(0)).replace("'", "''");
                         break;
                     case "number":
                         temp = value.get(0).toString();
-                        if ( value.size() > 1 ) {
+                        if(value.size() > 1) {
                             temp2 = value.get(1).toString();
                         }
                         break;
@@ -283,14 +296,14 @@ public class QueryService {
                         if(dates == null) {
                             dates = new HashMap<>();
                         }
-                        switch ( op.getValueType() ) {
+                        switch(op.getValueType()) {
                             case "date":
                                 // opGroup: date, valueType: date
-                                switch( op.getId() ) {
+                                switch(op.getId()) {
                                     case "101":
                                         // opGroup: date, valueType: date, opId: 101
                                         ds = value.get(0).toString();
-                                        dres =  df.parse(ds);
+                                        dres = df.parse(ds);
                                         varCnt++;
                                         key = "QB" + Integer.toString(varCnt);
                                         dates.put(key, dres);
@@ -303,7 +316,7 @@ public class QueryService {
                                         break;
                                     default:
                                         ds = value.get(0).toString();
-                                        dres =  df.parse(ds);
+                                        dres = df.parse(ds);
                                         varCnt++;
                                         key = "QB" + Integer.toString(varCnt);
                                         dates.put(key, dres);
@@ -311,29 +324,29 @@ public class QueryService {
                                         break;
                                 }
                                 break;
-                            case "doubledate":   
+                            case "doubledate":
                                 // opGroup: date, valueType: doubledate
                                 ds = value.get(0).toString();
-                                dres =  df.parse(ds);
+                                dres = df.parse(ds);
                                 varCnt++;
                                 key = "QB" + Integer.toString(varCnt);
                                 dates.put(key, dres);
                                 temp = ":" + key;
                                 ds2 = value.get(1).toString();
-                                dres2 =  df.parse(ds2);
+                                dres2 = df.parse(ds2);
                                 varCnt++;
                                 key = "QB" + Integer.toString(varCnt);
                                 dates.put(key, dres2);
                                 temp2 = ":" + key;
-                                break;    
+                                break;
                             case "number":
                                 // opGroup: date, valueType: number
-                                switch( op.getId() ) {
+                                switch(op.getId()) {
                                     case "105":
                                         // opGroup: date, valueType: number, opId: 105
                                         ds = value.get(0).toString();
                                         shift = Integer.parseInt(ds);
-                                        shift = ( shift > 0 ? shift * -1 : shift );
+                                        shift = (shift > 0 ? shift * -1 : shift);
                                         dres = DateUtils.addDays(today, shift);
                                         varCnt++;
                                         key = "QB" + Integer.toString(varCnt);
@@ -349,7 +362,7 @@ public class QueryService {
                                         // opGroup: date, valueType: number, opId: 106
                                         ds = value.get(0).toString();
                                         shift = Integer.parseInt(ds);
-                                        shift = ( shift < 0 ? shift * -1 : shift );
+                                        shift = (shift < 0 ? shift * -1 : shift);
                                         dres = today;
                                         varCnt++;
                                         key = "QB" + Integer.toString(varCnt);
@@ -369,20 +382,20 @@ public class QueryService {
                                 break;
                             case "doublenumber":
                                 // opGroup: date, valueType: doublenumber
-                                switch ( op.getId() ) {
+                                switch(op.getId()) {
                                     case "107":
                                         // opGroup: date, valueType: doublenumber, opId: 107
                                         ds = value.get(0).toString();
                                         shift = Integer.parseInt(ds);
-                                        shift = ( shift > 0 ? shift * -1 : shift );
+                                        shift = (shift > 0 ? shift * -1 : shift);
                                         ds2 = value.get(1).toString();
                                         shift2 = Integer.parseInt(ds2);
-                                        shift2 = ( shift2 > 0 ? shift2 * -1 : shift2 );
-                                        if (shift2 > shift) {
+                                        shift2 = (shift2 > 0 ? shift2 * -1 : shift2);
+                                        if(shift2 > shift) {
                                             dres = DateUtils.addDays(today, shift);
                                             dres2 = DateUtils.addDays(today, shift2);
                                         } else {
-                                            dres =DateUtils.addDays(today, shift2);
+                                            dres = DateUtils.addDays(today, shift2);
                                             dres2 = DateUtils.addDays(today, shift);
                                         }
                                         varCnt++;
@@ -398,11 +411,11 @@ public class QueryService {
                                         // opGroup: date, valueType: doublenumber, opId: 108
                                         ds = value.get(0).toString();
                                         shift = Integer.parseInt(ds);
-                                        shift = ( shift < 0 ? shift * -1 : shift );
+                                        shift = (shift < 0 ? shift * -1 : shift);
                                         ds2 = value.get(1).toString();
                                         shift2 = Integer.parseInt(ds2);
-                                        shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
-                                        if (shift2 > shift) {
+                                        shift2 = (shift2 < 0 ? shift2 * -1 : shift2);
+                                        if(shift2 > shift) {
                                             dres = DateUtils.addDays(today, shift);
                                             dres2 = DateUtils.addDays(today, shift2);
                                         } else {
@@ -422,10 +435,10 @@ public class QueryService {
                                         // opGroup: date, valueType: doublenumber, opId: --
                                         ds = value.get(0).toString();
                                         shift = Integer.parseInt(ds);
-                                        shift = ( shift > 0 ? shift * -1 : shift );
+                                        shift = (shift > 0 ? shift * -1 : shift);
                                         ds2 = value.get(1).toString();
                                         shift2 = Integer.parseInt(ds2);
-                                        shift2 = ( shift2 < 0 ? shift2 * -1 : shift2 );
+                                        shift2 = (shift2 < 0 ? shift2 * -1 : shift2);
                                         dres = DateUtils.addDays(today, shift);
                                         dres2 = DateUtils.addDays(today, shift2);
                                         varCnt++;
@@ -441,7 +454,7 @@ public class QueryService {
                                 break;
                             default:
                                 ds = value.get(0).toString();
-                                dres =  df.parse(ds);
+                                dres = df.parse(ds);
                                 varCnt++;
                                 key = "QB" + Integer.toString(varCnt);
                                 dates.put(key, dres);
@@ -450,7 +463,7 @@ public class QueryService {
                         } // end of opgroup = date
                         break;
                     default:
-                        temp = ((String) value.get(0)).replace("'", "''");
+                        temp = ((String)value.get(0)).replace("'", "''");
                         break;
                 } // end of switch on opGroup 
             }
@@ -462,28 +475,28 @@ public class QueryService {
         criteria.add(newCrit.toString());
         return varCnt;
     }
-        
+
     private int processQueryGroup(QueryOptionsDTO dto, JsonNode node, ObjectMapper mapper, JoinManager joins, int varCnt, String queryType, List<String> buList, Date today, String lastRelation) throws Throwable {
         List<String> criteria = dto.getCriteria();
         criteria.add(lastRelation + " ( ");
-        
+
         JsonNode newRelationNode = node.get("relation");
         String relation = null;
-        if ( newRelationNode == null || newRelationNode.isNull() ) {
+        if(newRelationNode == null || newRelationNode.isNull()) {
             // default if not present in group
             relation = "AND";
         } else {
             relation = newRelationNode.asText();
         }
         joins.pushRelation(relation);
-        
+
         JsonNode conditionNode = node.get("conditions");
-        if ( conditionNode.isArray() ) {
+        if(conditionNode.isArray()) {
             Iterator iter = conditionNode.iterator();
             boolean isFirst = true;
-            while ( iter.hasNext() ) {
-                JsonNode nextNode = (JsonNode) iter.next();
-                if ( nextNode.has("conditions")) {
+            while(iter.hasNext()) {
+                JsonNode nextNode = (JsonNode)iter.next();
+                if(nextNode.has("conditions")) {
                     varCnt = processQueryGroup(dto, nextNode, mapper, joins, varCnt, queryType, buList, today, relation);
                 } else {
                     QueryCriteria crit = mapper.treeToValue(nextNode, QueryCriteria.class);
@@ -492,43 +505,43 @@ public class QueryService {
                 }
             }
         }
-        
+
         criteria.add(") \n");
         joins.popRelation();
         return varCnt;
     }
-    
+
     public QueryOptionsDTO processQuery(String queryType, String conditions) throws Throwable {
         logger.debug("conditions: " + conditions);
         QueryOptionsDTO result = new QueryOptionsDTO();
         JoinManager joins = new JoinManager();
-        
+
         List<String> buList = new ArrayList<>();
         buList.add(userInfo.getBusinessUnit());
-        if ( userInfo.getMasterBusinessUnit() != null ) {
+        if(userInfo.getMasterBusinessUnit() != null) {
             buList.add(userInfo.getMasterBusinessUnit());
         }
         int varCnt = 0;
         Set<String> tj = null;
-        
+
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
-        
+
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode node = objectMapper.readTree(conditions);
         varCnt = processQueryGroup(result, node, objectMapper, joins, varCnt, queryType, buList, today, "AND");
 
         result.getJoins().addAll(joins.getJoins());
-        
+
         return result;
     }
-    
+
     // API to add items to query
     public BaseDTO createField(String dbField, String displayKey) throws Throwable {
         BaseDTO response = new BaseDTO();
         // check for existing
         QField qField = queryDAO.getCustomField(dbField);
-        if ( qField != null ) {
+        if(qField != null) {
             response.setMessage("QFIELD_EXISTS");
             return response;
         }
@@ -541,11 +554,11 @@ public class QueryService {
         queryDAO.saveField(qField, true);
         return new BaseDTO();
     }
-    
+
     public BaseDTO updateField(String dbField, String displayKey) throws Throwable {
         BaseDTO response = new BaseDTO();
         QField qField = queryDAO.getCustomField(dbField);
-        if ( qField == null ) {
+        if(qField == null) {
             response.setMessage("QFIELD_NOT_FOUND");
             return response;
         }
@@ -553,32 +566,35 @@ public class QueryService {
         queryDAO.saveField(qField, false);
         return new BaseDTO();
     }
-    
+
     public BaseDTO deleteField(String dbField) throws Throwable {
         BaseDTO response = new BaseDTO();
         QField qField = queryDAO.getCustomField(dbField);
-        if ( qField == null ) {
+        if(qField == null) {
             response.setMessage("QFIELD_NOT_FOUND");
             return response;
         }
         queryDAO.deleteField(qField);
         return new BaseDTO();
     }
-    
+
     public BaseDTO addOpGroup(String name, String query, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
-        BaseDTO response = new BaseDTO();        
+        BaseDTO response = new BaseDTO();
         // check for dup
         QOpGroup opGroup = queryDAO.getOpGroup(name);
-        if ( opGroup != null ) {
+        if(opGroup != null) {
             response.setMessage("QOPGROUP_EXISTS");
             return response;
         }
+        opGroup = new QOpGroup();
+        opGroup.setName(name);
+        opGroup.setQuery(query);
         int increment = allowBlankSearch ? 2 : 1;
         long newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID", increment);
         Transaction tx = null;
-        try ( Session session = sessionFactory.openSession() ) {
+        try(Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
+            tx.setTimeout(1000);
             queryDAO.saveOpGroup(opGroup, true, session);
             //
             // Create operations
@@ -590,8 +606,8 @@ public class QueryService {
             op.setValueType(multiChoice ? "choicemulti" : "choice");
             op.setValueAllowed("T");
             queryDAO.saveOperation(op, true, session);
-            
-            if ( allowBlankSearch ) {
+
+            if(allowBlankSearch) {
                 newId++;
                 QOperation op2 = new QOperation();
                 op2.setId(Long.toString(newId));
@@ -604,38 +620,53 @@ public class QueryService {
             }
             queryDAO.getQueryOperations(name);
             tx.commit();
-        } catch(Throwable e) {
-            if ( tx != null ) {
+        } catch (Throwable e) {
+            if(tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
-            throw(e);
+            throw (e);
         }
         return new BaseDTO();
     }
-    
-    public BaseDTO updateOpGroup(String name, String query, boolean allowBlankSearch) throws Throwable {
-        BaseDTO response = new BaseDTO(); 
+
+    public BaseDTO updateOpGroup(String name, String query, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
+        BaseDTO response = new BaseDTO();
         // check for dup
         QOpGroup opGroup = queryDAO.getOpGroup(name);
-        if ( opGroup != null ) {
+        if(opGroup == null) {
             response.setMessage("QOPGROUP_NOT_FOUND");
             return response;
         }
         List<QOperation> ops = queryDAO.getQueryOperations(name);
         Long newId = null;
-        if ( allowBlankSearch && ops.size() == 1 ) {
+        if(allowBlankSearch && ops.size() == 1) {
             newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID");
         }
         Transaction tx = null;
         boolean opChange = false;
-        try ( Session session = sessionFactory.openSession() ) {
+        try(Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
-            tx.setTimeout( 1000 );
+            tx.setTimeout(1000);
             opGroup.setQuery(query);
             queryDAO.saveOpGroup(opGroup, false, session);
             // handle operations
-            if ( allowBlankSearch && ops.size() == 1 ) {
+            for(QOperation op : ops) {
+                if("TEXT_CONTAINED_IN_LIST".equals(op.getDisplayKey())) {
+                    if(multiChoice && "choice".equals(op.getValueType())) {
+                        op.setValueType("choicemulti");
+                        opChange = true;
+                        queryDAO.saveOperation(op, false, session);
+                    }
+                    if(!multiChoice && "choicemulti".equals(op.getValueType())) {
+                        op.setValueType("choice");
+                        opChange = true;
+                        queryDAO.saveOperation(op, false, session);
+                    }
+                    break;
+                }
+            }
+            if(allowBlankSearch && ops.size() == 1) {
                 // add blank search
                 QOperation op2 = new QOperation();
                 op2.setId(newId.toString());
@@ -647,25 +678,414 @@ public class QueryService {
                 queryDAO.saveOperation(op2, true, session);
                 opChange = true;
             }
-            if ( !allowBlankSearch ) {
-                for ( QOperation op : ops ) {
-                    if ( "WHICH_IS_BLANK".equals(op.getDisplayKey()) ) {
+            if(!allowBlankSearch) {
+                for(QOperation op : ops) {
+                    if("WHICH_IS_BLANK".equals(op.getDisplayKey())) {
                         queryDAO.deleteOperation(op, session);
                         opChange = true;
+                        break;
                     }
                 }
             }
-            if ( opChange ) {
+            tx.commit();
+            if(opChange) {
                 queryDAO.getQueryOperations(name);
             }
-            tx.commit();
-        } catch(Throwable e) {
-            if ( tx != null ) {
+        } catch (Throwable e) {
+            if(tx != null) {
                 tx.rollback();
             }
             logger.error(e.getMessage());
-            throw(e);
+            throw (e);
         }
         return new BaseDTO();
+    }
+
+    public BaseDTO addOpGroup(String name, List<ChoicePairDTO> choices, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        // check for dup
+        QOpGroup opGroup = queryDAO.getOpGroup(name);
+        if(opGroup != null) {
+            response.setMessage("QOPGROUP_EXISTS");
+            return response;
+        }
+        opGroup = new QOpGroup();
+        opGroup.setName(name);
+        int increment = allowBlankSearch ? 2 : 1;
+        long newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID", increment);
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            queryDAO.saveOpGroup(opGroup, true, session);
+            //
+            // Create operations
+            String choiceOpId = Long.toString(newId);
+            QOperation op = new QOperation();
+            op.setId(Long.toString(newId));
+            op.setDisplayKey("TEXT_CONTAINED_IN_LIST");
+            op.setqOpGroupName(name);
+            op.setTemplate("col in ( snip )");
+            op.setValueType(multiChoice ? "choicemulti" : "choice");
+            op.setValueAllowed("T");
+            queryDAO.saveOperation(op, true, session);
+
+            if(allowBlankSearch) {
+                newId++;
+                QOperation op2 = new QOperation();
+                op2.setId(Long.toString(newId));
+                op2.setDisplayKey("WHICH_IS_BLANK");
+                op2.setqOpGroupName(name);
+                op2.setTemplate("(col is null or col = '')");
+                op2.setValueType("text");
+                op2.setValueAllowed("F");
+                queryDAO.saveOperation(op2, true, session);
+            }
+            // build choices
+            short idx = 0;
+            for(ChoicePairDTO dto : choices) {
+                idx++;
+                QChoice newq = new QChoice();
+                newq.setOpId(choiceOpId);
+                newq.setqOrder(idx);
+                newq.setqValue(dto.getValue());
+                newq.setDisplayKey(dto.getDisplayKey());
+                queryDAO.saveChoice(newq, true, session);
+            }
+            tx.commit();
+            queryDAO.getQueryOperations(name);
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return new BaseDTO();
+    }
+
+    public BaseDTO updateOpGroup(String name, List<ChoicePairDTO> choices, boolean multiChoice, boolean allowBlankSearch) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        // check for dup
+        QOpGroup opGroup = queryDAO.getOpGroup(name);
+        if(opGroup == null) {
+            response.setMessage("QOPGROUP_NOT_FOUND");
+            return response;
+        }
+        List<QOperation> ops = queryDAO.getQueryOperations(name);
+        Long newId = null;
+        if(allowBlankSearch && ops.size() == 1) {
+            newId = zGlobalIdDAO.getNextId("CUSTOM_Q_OPERATION_ID");
+        }
+        // get choices
+        String choiceOpId = null;
+        for(QOperation op : ops) {
+            if("TEXT_CONTAINED_IN_LIST".equals(op.getDisplayKey())) {
+                choiceOpId = op.getId();
+                break;
+            }
+        }
+        List<QChoice> qchoices = queryDAO.getOperationChoices(choiceOpId);
+
+        Transaction tx = null;
+        boolean opChange = false;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            // handle operations
+            for(QOperation op : ops) {
+                if("TEXT_CONTAINED_IN_LIST".equals(op.getDisplayKey())) {
+                    if(multiChoice && "choice".equals(op.getValueType())) {
+                        op.setValueType("choicemulti");
+                        opChange = true;
+                        queryDAO.saveOperation(op, false, session);
+                    }
+                    if(!multiChoice && "choicemulti".equals(op.getValueType())) {
+                        op.setValueType("choice");
+                        opChange = true;
+                        queryDAO.saveOperation(op, false, session);
+                    }
+                    break;
+                }
+            }
+            if(allowBlankSearch && ops.size() == 1) {
+                // add blank search
+                QOperation op2 = new QOperation();
+                op2.setId(newId.toString());
+                op2.setDisplayKey("WHICH_IS_BLANK");
+                op2.setqOpGroupName(name);
+                op2.setTemplate("(col is null or col = '')");
+                op2.setValueType("text");
+                op2.setValueAllowed("F");
+                queryDAO.saveOperation(op2, true, session);
+                opChange = true;
+            }
+            if(!allowBlankSearch) {
+                for(QOperation op : ops) {
+                    if("WHICH_IS_BLANK".equals(op.getDisplayKey())) {
+                        queryDAO.deleteOperation(op, session);
+                        opChange = true;
+                        break;
+                    }
+                }
+            }
+            // check/fix choices
+            // handle deletes from db
+            Iterator iter = qchoices.iterator();
+            while(iter.hasNext()) {
+                boolean found = false;
+                QChoice dbchoice = (QChoice)iter.next();
+                for(ChoicePairDTO dto : choices) {
+                    if(dbchoice.getqValue().equals(dto.getValue())) {
+                        found = true;
+                        continue;
+                    }
+                }
+                if(!found) {
+                    queryDAO.deleteChoice(dbchoice, session);
+                    iter.remove();
+                    opChange = true;
+                }
+            }
+            // handle add/change
+            short idx = 0;
+            for(ChoicePairDTO choice : choices) {
+                idx++;
+                boolean found = false;
+                for(QChoice dbchoice : qchoices) {
+                    boolean choiceChange = false;
+                    if(choice.getValue().equals(dbchoice.getqValue())) {
+                        found = true;
+                        if(dbchoice.getDisplayKey() != null && !dbchoice.getDisplayKey().equals(choice.getDisplayKey())) {
+                            dbchoice.setDisplayKey(choice.getDisplayKey());
+                            choiceChange = true;
+                        }
+                        if(dbchoice.getDisplayKey() == null && choice.getDisplayKey() != null) {
+                            dbchoice.setDisplayKey(choice.getDisplayKey());
+                            choiceChange = true;
+                        }
+                        if(dbchoice.getqOrder() != idx) {
+                            dbchoice.setqOrder(idx);
+                            choiceChange = true;
+                        }
+                        if(choiceChange) {
+                            queryDAO.saveChoice(dbchoice, false, session);
+                            opChange = true;
+                        }
+                    }
+                }
+                if(!found) {
+                    // add new operation
+                    QChoice newq = new QChoice();
+                    newq.setOpId(choiceOpId);
+                    newq.setqOrder(idx);
+                    newq.setqValue(choice.getValue());
+                    newq.setDisplayKey(choice.getDisplayKey());
+                    queryDAO.saveChoice(newq, true, session);
+                    opChange = true;
+                }
+            }
+
+            tx.commit();
+            if(opChange) {
+                queryDAO.getQueryOperations(name);
+            }
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return new BaseDTO();
+    }
+
+    public BaseDTO deleteOpGroup(String name) throws Throwable {
+        BaseDTO response = new BaseDTO();
+        // check for dup
+        QOpGroup opGroup = queryDAO.getOpGroup(name);
+        if(opGroup == null) {
+            response.setMessage("QOPGROUP_NOT_FOUND");
+            return response;
+        }
+
+        List<QOperation> ops = queryDAO.getQueryOperations(name);
+
+        String choiceOpId = null;
+        for(QOperation op : ops) {
+            if("TEXT_CONTAINED_IN_LIST".equals(op.getDisplayKey())) {
+                choiceOpId = op.getId();
+                break;
+            }
+        }
+        List<QChoice> qchoices = queryDAO.getOperationChoices(choiceOpId);
+
+        Transaction tx = null;
+        boolean opChange = false;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            for(QChoice qc : qchoices) {
+                queryDAO.deleteChoice(qc, session);
+            }
+
+            for(QOperation op : ops) {
+                queryDAO.deleteOperation(op, session);
+            }
+
+            queryDAO.deleteOpGroup(opGroup, session);
+
+            tx.commit();
+            if(opChange) {
+                queryDAO.getQueryOperations(name);
+            }
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return response;
+    }
+
+    public BaseDTO addJoin(String qType, String tableName, String joinText) throws Throwable {
+        BaseDTO response = new BaseDTO();
+
+        QJoin join = queryDAO.getJoin(qType, tableName);
+        if(join != null) {
+            response.setMessage("QJOIN_EXISTS");
+            return response;
+        }
+        join = new QJoin();
+        join.setqType(qType);
+        join.setJoinTable(tableName);
+        join.setJoinText(joinText);
+
+        queryDAO.saveJoin(join, true);
+
+        return response;
+    }
+
+    public BaseDTO updateJoin(String qType, String tableName, String joinText) throws Throwable {
+        BaseDTO response = new BaseDTO();
+
+        QJoin join = queryDAO.getJoin(qType, tableName);
+        if(join == null) {
+            response.setMessage("QJOIN_NOT_FOUND");
+            return response;
+        }
+        join.setJoinText(joinText);
+
+        queryDAO.saveJoin(join, false);
+
+        return response;
+    }
+
+    public BaseDTO deleteJoin(String qType, String tableName) throws Throwable {
+        BaseDTO response = new BaseDTO();
+
+        QJoin join = queryDAO.getJoin(qType, tableName);
+        if(join == null) {
+            response.setMessage("QJOIN_NOT_FOUND");
+            return response;
+        }
+
+        queryDAO.deleteJoin(join);
+
+        return response;
+    }
+
+    public BaseDTO addTypeField(String dbField, String qType, String groupingKey, String qOpGroupName, Integer qOrder, String mruName) throws Throwable {
+        BaseDTO response = new BaseDTO();
+
+        QField qField = queryDAO.getCustomField(dbField);
+        if (qField == null) {
+            response.setMessage("QFIELD_NOT_FOUND");
+            return response;
+        }
+        
+        QOpGroup opGroup = queryDAO.getOpGroup(qOpGroupName);
+        if(opGroup == null) {
+            response.setMessage("QOPGROUP_NOT_FOUND");
+            return response;
+        }
+        
+        QTypeFields typeField = queryDAO.getTypeField(qType, qField.getId());
+        if ( typeField != null ) {
+            response.setMessage("QTYPEFIELD_EXISTS");
+            return response;
+        }
+        
+        typeField = new QTypeFields();
+        typeField.setqType(qType);
+        typeField.setqFieldId(qField.getId());
+        typeField.setGroupingKey(groupingKey);
+        typeField.setqOpGroupName(qOpGroupName);
+        typeField.setMruName(mruName);
+        if ( qOrder == null ) {
+            qOrder = Integer.valueOf(0);
+        }
+        typeField.setqOrder(qOrder);
+        
+        queryDAO.saveTypeField(typeField, true);
+        
+        return response;
+    }
+    
+    public BaseDTO updateTypeField(String dbField, String qType, String groupingKey, String qOpGroupName, Integer qOrder, String mruName) throws Throwable {
+        BaseDTO response = new BaseDTO();
+
+        QField qField = queryDAO.getCustomField(dbField);
+        if (qField == null) {
+            response.setMessage("QFIELD_NOT_FOUND");
+            return response;
+        }
+        
+        QOpGroup opGroup = queryDAO.getOpGroup(qOpGroupName);
+        if(opGroup == null) {
+            response.setMessage("QOPGROUP_NOT_FOUND");
+            return response;
+        }
+        
+        QTypeFields typeField = queryDAO.getTypeField(qType, qField.getId());
+        if ( typeField == null ) {
+            response.setMessage("QTYPEFIELD_NOT_FOUND");
+            return response;
+        }
+        
+        typeField.setGroupingKey(groupingKey);
+        typeField.setqOpGroupName(qOpGroupName);
+        if ( qOrder == null ) {
+            qOrder = Integer.valueOf(0);
+        }
+        typeField.setqOrder(qOrder);
+        typeField.setMruName(mruName);
+        
+        queryDAO.saveTypeField(typeField, false);
+        
+        return response;
+    }
+    
+    public BaseDTO deleteTypeField(String dbField, String qType) throws Throwable {
+        BaseDTO response = new BaseDTO();
+
+        QField qField = queryDAO.getCustomField(dbField);
+        if (qField == null) {
+            response.setMessage("QFIELD_NOT_FOUND");
+            return response;
+        }
+        
+        QTypeFields typeField = queryDAO.getTypeField(qType, qField.getId());
+        if ( typeField == null ) {
+            response.setMessage("QTYPEFIELD_NOT_FOUND");
+            return response;
+        }
+        
+        
+        queryDAO.deleteTypeField(typeField);
+        
+        return response;
     }
 }
