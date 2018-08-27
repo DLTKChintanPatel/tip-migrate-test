@@ -376,7 +376,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 response = approvalGroupService.validateApprovedGrp(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new ValidateApprovedGrpResponseDTO();
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
