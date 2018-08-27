@@ -22,7 +22,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         this.vari = this.dataService.returnLanguage();
-        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpCommodityToCriteria121.accessType != 'E';
+        this.screenIsViewOnly = this.domain.accessType != 'E';
         this.gridCanEdit = !this.screenIsViewOnly;
 
         this.loadData();
@@ -92,11 +92,14 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode": 'row',
+            "allowUpdating": 'vm.gridcanedit',
+            "allowDeleting": 'vm.gridcanedit',
+            "allowAdding":   'vm.gridcanedit',
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -129,6 +132,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.onRowDeleted = ( e ) => {
             this.gridClean = false;
+        };
+        gridConfig.onRowUpdating = ( e ) => {
+            e.newData.critCode = e.newData.critCode ? e.newData.critCode.toUpperCase() : null;
         };
         gridConfig.onRowUpdated = ( e ) =>{
             let defer = $.Deferred();
@@ -164,7 +170,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
             if ( e.data.critCode ) {
-                e.data.critCode = e.data.critCode.toUpperCase();
+                e.data.critCode = e.data.critCode ? e.data.critCode.toUpperCase() : null;
             }
 
             let defer = $.Deferred();
@@ -363,6 +369,11 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                     "loginId":      this.userData.loginId
                 };
                 params.ipCommToCritList.push( opToCrit );
+            }
+            else{
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                angular.element( "#commodityToCommonRelWarningModal" ).modal( "show" );
+                return;
             }
         }
         this.commodityToCommonCriteriaService.saveMultipleIpCommToCommonCriteria( params ).then( data2 =>{

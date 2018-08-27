@@ -20,7 +20,7 @@ let commodityToCommonList = angular.module('commoditytocommonlist', [
         $stateProvider
             .state('app.ipcommoditytocommonrelation.commoditytocommonlist', {
                 url: '/commoditytocommonlist',
-                template: '<commoditytocommonlist></commoditytocommonlist>'
+                template: '<commoditytocommonlist></commoditytocommonlist>',
             });
     })
 .directive('commoditytocommonlist', commodityToCommonListComponent)

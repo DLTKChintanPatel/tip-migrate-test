@@ -1,4 +1,4 @@
-// LINT_TAG 8E7F0B401AE4702EE9D33AF1533601D9995DFAE3B005676C43F948ED032F24E5
+// LINT_TAG CD147E6743BAE96269AD506D0B5786A8756BA65DF0041E5311CD0B78F2156432
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -19,7 +19,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.operationToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'E';
+        this.screenIsViewOnly = this.domain.accessType != 'E';
 
         this.loadData();
         this.gridClean = true;

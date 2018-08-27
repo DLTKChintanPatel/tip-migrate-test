@@ -19,7 +19,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.partGroupToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = !this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 || this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != "E";
+        this.screenIsViewOnly = this.domain.accessType != "E";
         this.currentCriteriaRecord = {};
         this.loadData();
         this.gridClean = true;
@@ -87,11 +87,14 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "mode": 'infinite'
         };
         gridConfig.height = 500;
+        gridConfig.editing = {
+            "mode": 'row',
+            "allowUpdating": !this.screenIsViewOnly,
+            "allowDeleting": !this.screenIsViewOnly,
+            "allowAdding": !this.screenIsViewOnly
+        };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.screenIsViewOnly',
-            'editing.allowDeleting': '!vm.screenIsViewOnly',
-            'editing.allowAdding':   '!vm.screenIsViewOnly',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
