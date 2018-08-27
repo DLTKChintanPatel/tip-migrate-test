@@ -545,7 +545,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.generateElementArrayFromObjects( data.aqlSampleList, this.aqlArrayList, "aql" );
+                    this.aqlArrayList =  data.aqlSampleList;
                     deferred.resolve();
                 }
             } );
