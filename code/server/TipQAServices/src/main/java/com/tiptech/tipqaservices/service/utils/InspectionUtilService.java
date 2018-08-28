@@ -71,24 +71,25 @@ public class InspectionUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                updateQtyAndStatusInWOOperationSteps(inspectionQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
+                updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
             }
         }
     }
 
     private void updateQtyAndStatusInWOOperationSteps(
+            boolean updateQty, 
             BigDecimal inspQty,
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps) {
 
-//        if (updateQty) {
+        if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
                 gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
             } else {
                 gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
             }
-//        }
+        }
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);

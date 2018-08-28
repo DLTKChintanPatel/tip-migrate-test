@@ -187,4 +187,38 @@ public class TestInspectDAO extends BaseDAO{
             throw e;
         }
     }
+    
+    public Boolean isNcLinkedSnTestInsp(String businessUnit, String serialNum, String partNumber, String workOrder, String operation, Long stepOrder, Long stepOrderSub) {
+        if (businessUnit == null || partNumber == null || workOrder == null || operation == null || stepOrder == null || stepOrderSub == null){
+            return false;
+        }
+        
+        StringBuilder sb = new StringBuilder(200);
+        sb.append("select count(*) ");
+        sb.append("from SN_TRANS_HIST ");
+        sb.append("where (BUSINESS_UNIT = :BUSINESS_UNIT) ");
+        sb.append("  and (SERIALNUM = :SERIALNUM) ");
+        sb.append("  and (PART_NUMBER = :PART_NUMBER) ");
+        sb.append("  and (WORK_ORDER = :WORK_ORDER) ");
+        sb.append("  and (OPERATION = :OPERATION) ");
+        sb.append("  and (STEP_ORDER = :STEP_ORDER) ");
+        sb.append("  and (STEP_ORDER_SUB = :STEP_ORDER_SUB) ");
+        sb.append("  and (R_STATUS = 'A') ");
+        sb.append("  and (NCSN > 0) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("SERIALNUM", serialNum);
+        query.setParameter("PART_NUMBER", partNumber);
+        query.setParameter("WORK_ORDER", workOrder);
+        query.setParameter("OPERATION", operation);
+        query.setParameter("STEP_ORDER", stepOrder);
+        query.setParameter("STEP_ORDER_SUB", stepOrderSub);
+
+        long result = ((Number) query.uniqueResult()).longValue();
+        return result > 0;
+    }
+
+    
 }
