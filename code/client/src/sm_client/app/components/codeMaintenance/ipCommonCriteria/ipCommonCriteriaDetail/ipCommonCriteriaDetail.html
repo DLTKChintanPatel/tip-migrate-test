@@ -1,8 +1,8 @@
 <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
-            <input type="text" id="critCode" ng-disabled="true" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
+            <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
+            <input type="text" id="critCode" ng-disabled="!vm.ipcommoncriteriadomain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
@@ -12,8 +12,7 @@
             <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
-                    <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.classCodeElementArrayList"
-                       >
+                    <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.classCodeElementArrayList">
                         <option value=""></option>
                     </select>
                 </div>
@@ -150,9 +149,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
-                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable">
-                            <option ng-repeat="select in vm.aqlArrayList" value="{{select}}">{{select}}</option>
-                        </select>
+                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp for temp in vm.aqlArrayList"></select>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -240,7 +237,7 @@
                         </div>                
                     </div>
                     <div class="col-sm-6" >
-                        <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                        <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
                         <input type="number" ng-model="vm.critRecord.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
                     </div>
                 </div>

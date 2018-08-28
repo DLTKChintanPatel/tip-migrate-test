@@ -29,14 +29,15 @@
                         <label>{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDate" />
                     </div>
-                    <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                    </div>
+                    <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
+                    </div> -->
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <input type="checkbox" class="input" ng-model="vm.query.revisionRequired" /><label>{{vm.vari[0].REVISION_REQUIRED}}</label>
+                        <div dx-check-box='{value: undefined}' ng-model="vm.ipcommoncriteriadomain.query.revisionRequired" ></div><label> {{vm.vari[0].REVISION_REQUIRED}}</label>
+                        <!-- <input type="checkbox" class="input" ng-model="vm.query.revisionRequired" /><label>{{vm.vari[0].REVISION_REQUIRED}}</label> -->
                     </div>
                     <div class="col-sm-12 tipitem margin-betn-divs" style="margin-left: 5px; margin-right: 5px;">
                         <div class="row">

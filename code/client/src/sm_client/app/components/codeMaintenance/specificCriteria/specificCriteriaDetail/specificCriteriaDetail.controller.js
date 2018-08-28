@@ -200,14 +200,14 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.specificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $('#ncDescription').attr('contenteditable',!this.isScreenReadOnly);
+            $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
             this.specificcriteriadomain.deleteDisable = true
-            if(this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V"){
+            if(this.specificcriteriadomain.accessType != "E"){
                 this.specificcriteriadomain.createNewDisable = true
                 this.specificcriteriadomain.deleteDisable = true
             }
@@ -546,7 +546,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.generateElementArrayFromObjects( data.aqlSampleList, this.aqlArrayList, "aql" );
+                    this.aqlArrayList =  data.aqlSampleList;
                     deferred.resolve();
                 }
             } );

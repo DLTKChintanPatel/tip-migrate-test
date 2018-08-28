@@ -1,3 +1,4 @@
+// LINT_TAG BF6C54DE7C960CD43E296155377B77D8A9F70004ED7A35473754A357AE14A81C
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -19,7 +20,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.processToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != "E";
+        this.screenIsViewOnly = this.domain.accessType != "E";
         this.currentCriteriaRecord = {};
         this.currentRowIndex = null;
         this.$compile = $compile;
@@ -34,6 +35,20 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         } );
         $scope.$on( 'PROCESS_RECORD_CHANGED', function ( event, arg ) {
             self1.loadProcessCommonCriteriaList();
+        } );
+
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "comminCrit tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
         } );
     }
 
@@ -106,7 +121,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
             
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 this.currentCriteriaRecord.operationCode = e.data.operationCode;
@@ -133,7 +148,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         gridConfig.onCellPrepared = ( e ) =>{
             if ( e.rowType == "data" && e.column.command == "edit" ) {
                 var $links = e.cellElement.find( ".dx-link" );
-                if ( e.row.data.businessUnit != this.userData.businessUnit ) {
+                if ( e.row.data.originatingBusinessUnit != this.userData.businessUnit ) {
                     $links.filter( ".dx-link-edit" ).remove();
                     $links.filter( ".dx-link-delete" ).remove();
                 }
@@ -160,7 +175,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
-            if ( e.data.businessUnit != this.userData.businessUnit ) {
+            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
                 e.cancel = true;
             } else {
                 let defer = $.Deferred();
@@ -183,16 +198,13 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
             if ( data.message ) {
-                this.warningMessage = data.message;
-                if ( data.message == "No Operation Exists" ) {
-                    //this.warningMessage = data.message; //update for vari[0] message;
-                }
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
                 row.operationCode = this.currentCriteriaRecord.operationCode;
                 defer.reject( this.warningMessage );
             } else {
                 let params2 = {
-                    "process":      this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
+                    "processCode":      this.domain.currentSelectedProcessRecord.processCode.toUpperCase(),
                     "criteriaCode": row.criteriaCode.toUpperCase(),
                     "businessUnit": this.userData.businessUnit
                 };
@@ -234,12 +246,9 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
                 $log.info( 'inserting row: ', data );
                 if ( data.message ) {
-                    this.warningMessage = data.message;
-                    if ( data.messsage == "Part Group Relation Exists" ) {
-                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                    } else if ( data.message == "No Active Part Group Exists" ) {
-                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                    }
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    row.critCodeOrder = this.currentCriteriaRecord.critCodeOrder;
+                    row.operationCode = this.currentCriteriaRecord.operationCode;
                     defer.reject( this.warningMessage );
                 } else {
                     let params2 = {

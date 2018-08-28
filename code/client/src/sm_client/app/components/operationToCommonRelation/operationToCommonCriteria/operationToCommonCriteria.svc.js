@@ -1,3 +1,4 @@
+// LINT_TAG 59B6762DF8E7CC8761CC709993E5CD3D8AE93BADCEF8036D680AF6783DE28CC4
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +34,7 @@ class OperationToCommonCriteriaService {
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
             },
             {
                 "alignment":    'center',
@@ -46,6 +48,12 @@ class OperationToCommonCriteriaService {
                 "dataField": 'critCodeOrder',
                 "caption":   lang.DISPLAY_ORDER
             },
+            //{
+            //    "alignment": 'center',
+            //    "dataField": 'warehouse',
+            //    "caption":   lang.WAREHOUSE,
+            //    "customizeText": (e) => e.value ? e.value.toUpperCase() : null
+            //},
             {
                 "alignment":    'center',
                 "dataField":    'revisedBy',

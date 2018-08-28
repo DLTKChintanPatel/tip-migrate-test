@@ -3603,7 +3603,7 @@ div[dx-chart] {
 }
 
 .page-content.gray {
-  overflow-y: hidden;
+  overflow-y: auto; // hidden
 }
 
 #DrillDownModal {
@@ -3794,6 +3794,10 @@ ul.breadcrumb li a:hover {
 
 .disabled-row.dx-selection td {
   background-color: gray !important;
+}
+
+.dx-datagrid-uppercase {
+  text-transform: uppercase !important;
 }
 
 .section-font-size-header{

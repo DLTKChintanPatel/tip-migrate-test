@@ -1,9 +1,9 @@
-// LINT_TAG 870CD1E4B7F898C8B066D7BA2E0B799856A7616DFBC0C3EB1E040352A91EB97B
+// LINT_TAG 9C247C160A411DE4CFEF132DB3FB4C3A28E6892A7D6EAF5EB65C8F0AAA47E981
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridScrollToRow } from '../../../grid/grid.controller';
 
 class IpCommonCriteriaListController extends IpCommonCriteriaController {
     constructor ( ipCommonCriteriaService, dataService, ipcommoncriteriadomain, $state, $stateParams, $q, $scope, $location, $timeout ) {
@@ -28,7 +28,12 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.repaintGrid = false;
         this.firstLoad = true;
         this.ipcommoncriteriadomain.deleteDisable = true;
-        this.ipcommoncriteriadomain.createNewDisable = true;
+        if(this.ipcommoncriteriadomain.accessType != "E"){
+            this.ipcommoncriteriadomain.createNewDisable = true;
+        }
+        else{
+            this.ipcommoncriteriadomain.createNewDisable = false;
+        }
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
 
@@ -120,7 +125,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     this.changeSelectedRow();
                 }
 
-                this.ipcommoncriteriadomain.setCurrentGridResults( this.ipcommoncriteriadomain.criteriaGridData );
+                this.ipcommoncriteriadomain.setCurrentGridResults( angular.copy(this.ipcommoncriteriadomain.criteriaGridData) );
 
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
@@ -191,6 +196,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
+        gridConfig.onRowPrepared = (e) => {
+            $(e.rowElement).attr({'data-row-index': e.rowIndex + 1});
+        };
         gridConfig.stateStoring = initGridStateStoring( this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, this, this.ipCommonCriteriaListGridContainer, this.ipCommonCriteriaListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton );
@@ -203,18 +211,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
         dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );
-        this.scrollToSelectedListRow( dataGrid, this.ipcommoncriteriadomain.currentCritRecordIndex );
+        this.scrollToSelectedListRow( this.ipcommoncriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo( this.ipcommoncriteriadomain.selectedListRow );
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page
-    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+    scrollToSelectedListRow ( rowIndex ) {
         if ( rowIndex >= 0 ) {
-            let pgSize = dataGrid.pageSize();
-            let pageIndex = Math.floor( rowIndex / pgSize );
-            if ( pageIndex !== dataGrid.pageIndex() ) {
-                dataGrid.pageIndex( pageIndex );
-            }
+            gridScrollToRow ( this.ipCommonCriteriaListGridContainer, rowIndex );
         }
     }
 
@@ -331,11 +335,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'positiveTolerance',
                 "caption":   lang.POSITIVE_TOLERANCE
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'attribute',
-            //    caption: lang.ATTRIBUTE_VARIABLE
-            //},
+            {
+               alignment: 'center',
+               dataField: 'measurementType',
+               caption: lang.ATTRIBUTE_VARIABLE
+            },
             {
                 "alignment": 'center',
                 "dataField": 'toleranceType',
@@ -378,6 +382,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'accountability',
+                "caption":   lang.ACCOUNTABILITY_TYPE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'critStatus',
                 "caption":   lang.CRITERIA_STATUS
             },
@@ -403,11 +412,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataType":  "date",
                 "caption":   lang.DATE_COMPLETED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'preloadDataCaptureGrid',
-            //    caption: lang.PRELOAD_DATA_CAPTURE_GRID
-            //},
+            {
+               alignment: 'center',
+               dataField: 'preloadQtyType',
+               caption: lang.PRELOAD_DATA_CAPTURE_GRID
+            },
             {
                 "alignment": 'center',
                 "dataField": 'numberRowsPerPiece',
@@ -423,11 +432,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "dataField": 'minimumNumberToolsRequired',
                 "caption":   lang.MINIMUM_NUM_OF_TOOL_REQUIRED
             },
-            //{
-            //    alignment: 'center',
-            //    dataField: 'showMeasurementLimits',
-            //    caption: lang.SHOW_MEASUREMENT_LIMITS
-            //},
+            {
+               alignment: 'center',
+               dataField: 'showMeasurementLimits',
+               caption: lang.SHOW_MEASUREMENT_LIMITS
+            },
             {
                 "alignment": 'center',
                 "dataField": 'requireRevision',

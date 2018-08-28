@@ -23,7 +23,10 @@ let processToCommonQuery = angular.module( 'processtocommonquery', [
         $stateProvider
             .state( 'app.processtocommonrelation.processtocommonquery', {
                 "url":      '/processtocommonquery',
-                "template": '<processtocommonquery></processtocommonquery>'
+                "template": '<processtocommonquery></processtocommonquery>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
     .directive( 'processtocommonquery', processToCommonQueryComponent )

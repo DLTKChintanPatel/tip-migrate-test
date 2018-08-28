@@ -1,4 +1,4 @@
-// LINT_TAG 4B48D4138AF8FCAB797F7F55A40ECADFC6FF5E9B39B2B77C22296674D80A6FC4
+// LINT_TAG EC0058E2E01D3CE1A8CC4E85FAA1A62B4707019041CADBAFFF0B2A748D4A6134
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -143,6 +143,19 @@ export function gridSelectFirstRow ( containerName ) {
 export function gridPageIndex ( containerName, pageNo ) {
     $log.info( 'gridPageIndex' );
     getGridInstance( containerName ).pageIndex( pageNo );
+}
+
+export function gridScrollToRow ( containerName, rowIndex ) {
+    if (rowIndex >= 0) {
+        let dataGrid = getGridInstance(containerName);
+        let scrollable = dataGrid.getScrollable();
+        let selectedRowElements = dataGrid.getCellElement(rowIndex, 0);
+        if(selectedRowElements) {
+            setTimeout(() => {
+                scrollable.scrollToElement(selectedRowElements.parent());
+            }, 0);
+        }
+    }
 }
 
 export function gridGetRowIndexByKey ( containerName, currentRow ) {

@@ -433,7 +433,7 @@
                             <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
                                 <label ng-if="ul.name">{{ul.name}}</label>
                                 <li ng-repeat="li in ul.li" ng-if="li.isVisible">
-                                    <a ui-sref="{{li.url}}" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                    <a ui-sref="{{li.url}}({ accessType: li.accessType })" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                 </li>
                             </ul>
                         </div>
@@ -470,25 +470,25 @@
     </div>
 </div>
 <!--Change language Modal-->
-<div ng-include src="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
+<div ng-include="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
 <!--Enable language Modal-->
-<div ng-include src="'./app/common/html/admin/userpref/enableLanguage.html'"></div>
+<div ng-include="'./app/common/html/admin/userpref/enableLanguage.html'"></div>
 <!--Change BU, New default BU Success, BU change faile Modal -->
-<div ng-include src="'./app/common/html/admin/businessUnit.html'"></div>
+<div ng-include="'./app/common/html/admin/businessUnit.html'"></div>
 <!-- Change password, Password Change Success, pw change failed Modal -->
-<div ng-include src="'./app/common/html/admin/passwordMgmt.html'"></div>
+<div ng-include="'./app/common/html/admin/passwordMgmt.html'"></div>
 <!-- Session timeout / logout message and redirect to home.html -->
-<div ng-include src="'./app/common/html/admin/sessionTimeoutAndLogout.html'"></div>
+<div ng-include="'./app/common/html/admin/sessionTimeoutAndLogout.html'"></div>
 <!--About Modal-->
-<div ng-include src="'./app/common/html/admin/about.html'"></div>
+<div ng-include="'./app/common/html/admin/about.html'"></div>
 <!--User Preference Modal-->
-<div ng-include src="'./app/common/html/admin/userpref/userPreference.html'"></div>
+<div ng-include="'./app/common/html/admin/userpref/userPreference.html'"></div>
 <!-- General warning modal -->
-<div ng-include src="'./app/common/html/global/warningMessage.html'"></div>
+<div ng-include="'./app/common/html/global/warningMessage.html'"></div>
 <!-- License verification message modal -->
-<div ng-include src="'./app/common/html/global/licenseVerification.html'"></div>
+<div ng-include="'./app/common/html/global/licenseVerification.html'"></div>
 <!-- Clock warning modal -->
-<div ng-include src="'./app/common/html/sfe/clockONOFFhandler.html'"></div>
+<div ng-include="'./app/common/html/sfe/clockONOFFhandler.html'"></div>
 
 <!--Operation find form-->
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>

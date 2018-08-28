@@ -17,6 +17,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain = specificcriteriadomain;
         this.specificCriteriaQueryService = specificCriteriaQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
+        if($stateParams && $stateParams.accessType){
+            this.specificcriteriadomain.accessType = $stateParams.accessType
+        }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
 
@@ -68,10 +71,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.approvedBy ="";
         this.specificcriteriadomain.queryObject.completedBy = "";
         this.specificcriteriadomain.queryObject.critStatus = '';
-
-        // this.dateRevised = undefined;
-        // this.dateApproved = undefined;
-        // this.dateCompleted = undefined;
+        this.specificcriteriadomain.queryObject.dateRevised = null;
+        this.specificcriteriadomain.queryObject.dateApproved = null;
+        this.specificcriteriadomain.queryObject.dateCompleted = null;
 
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
