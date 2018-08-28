@@ -2508,7 +2508,6 @@ NOT_WITNESSED_NONSERIAL_QTY_PREV = The current Witness Quantity is less than the
 UNCONFIRM_ROW = Unconfirm Row
 WARN_INVALID_SERIAL_NUM = The Part Number / Serial Number combination %1%/%2% is not valid. Do you wish to continue?
 PREVENT_INVALID_SERIAL_NUM = The Part Number / Serial Number combination %1%/%2% is not valid.
-NOT_WITNESSED_NONSERIAL_QTY_PREV = The Operation cannot be completed without a Witness for each listed Serial Number (%1%) as required for the Operation.
 WARNING_ENTER_VALID_OPERATION_CODE = Please enter a valid Operation Code before continuing.
 SOFT_OPERATION_CODE_YES_NO = The Operation Code entered is not valid. Do you wish to continue?
 FOLLOWING_FIELDS_ARE_INVALID = Following field(s) are invalid:
