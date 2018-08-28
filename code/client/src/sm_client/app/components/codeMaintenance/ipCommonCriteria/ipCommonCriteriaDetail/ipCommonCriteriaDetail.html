@@ -49,7 +49,7 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
-            <input type="text" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <input type="text" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" capitalize="true"/>
         </div>
         <!--<div class="col-md-3">
             <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
@@ -224,7 +224,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>
+                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
                     </div>
                 </div>          
             </div>
