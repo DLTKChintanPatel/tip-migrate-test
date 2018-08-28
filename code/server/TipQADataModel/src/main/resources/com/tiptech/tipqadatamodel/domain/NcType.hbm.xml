@@ -645,7 +645,7 @@
                 required data fields before processing to the next status.</comment>
       </column>
     </property>
-    <property name="typeIdnPopup" type="long">
+    <property name="typeIdnPopup" type="java.lang.Long">
       <column name="TYPE_IDN_POPUP" not-null="true" precision="10" scale="0">
         <comment>Pop Up for Identification: Displays the Pop up selected for the specific CA or NC Type established.</comment>
       </column>
@@ -1047,6 +1047,9 @@
     <property name="dispSnValidate" type="string">
       <column length="1" name="DISP_SN_VALIDATE" not-null="true"/>
     </property>
+    <property name="lockDispSnFld" type="string">
+      <column length="1" name="LOCK_DISP_SN_FLD" not-null="true"/>
+    </property>
     <property name="dispRefDesigValidate" type="string">
       <column length="1" name="DISP_REF_DESIG_VALIDATE" not-null="true"/>
     </property>
@@ -1205,7 +1208,7 @@
         <comment>Comments MTSN : numerical field which is used to point to the Comments memo.</comment>
       </column>
     </property>
-    <property name="attachmentGrp" type="long">
+    <property name="attachmentGrp" type="java.lang.Long">
       <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0">
         <comment>Attachment Group: A numeric value used to reference the attachment information.</comment>
       </column>

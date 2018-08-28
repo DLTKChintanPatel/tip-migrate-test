@@ -29,7 +29,7 @@ import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
@@ -1036,10 +1036,10 @@ public class NonconformanceControllerTest {
             //Arrange
             NcTypeRequestDTO req = null;
             NonconformanceController instance = new NonconformanceController();
-            NcTypesResponseDTO expResult = null;
+            NcTypeListResponseDTO expResult = null;
 
             //Act
-            NcTypesResponseDTO result = instance.getNcsTypes(req);
+            NcTypeListResponseDTO result = instance.getNcsTypes(req);
 
             //Assert
             assertEquals(expResult, result);
@@ -1061,7 +1061,7 @@ public class NonconformanceControllerTest {
             NonconformanceController instance = new NonconformanceController();
 
             //Act
-            NcTypesResponseDTO result = instance.getNcsTypes(req);
+            NcTypeListResponseDTO result = instance.getNcsTypes(req);
             resultValue = result.getMessage();
 
             //Assert

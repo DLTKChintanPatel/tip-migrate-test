@@ -47,7 +47,9 @@ import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeObjectResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
@@ -334,6 +336,58 @@ public class NonconformanceController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/maint/getNcTypeListForBU", method = RequestMethod.PUT)
+    public @ResponseBody NcTypeListResponseDTO getNcTypeList(@RequestBody NcTypeRequestDTO request) {
+        NcTypeListResponseDTO response = new NcTypeListResponseDTO();
+        try {
+                response = nonconformanceService.getNcTypeListForBU(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/maint/getNcTypeLastHist", method = RequestMethod.PUT)
+    public @ResponseBody NcTypeObjectResponseDTO getNcTypeLastHist(@RequestBody NcTypeRequestDTO request) {
+        NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
+        try {
+            response = nonconformanceService.getLastNcTypeHist(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTypeObjectResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/saveOrUpdateNcType", method= RequestMethod.PUT)
+    public @ResponseBody NcTypeObjectResponseDTO saveOrUpdateNcType(@RequestBody NcTypeSaveRequestDTO request){
+        NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
+        try{
+            response = nonconformanceService.saveOrUpdateNcType(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcTypeObjectResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/deleteNcType", method= RequestMethod.PUT)
+    public BaseDTO deleteNcType(@RequestBody NcTypeRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        try{
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
 
     @RequestMapping(value = "/Nonconformances/DefectCodes", method = RequestMethod.PUT)
     public @ResponseBody
@@ -518,14 +572,14 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/getNcTypes", method = RequestMethod.PUT)
     public @ResponseBody
-    NcTypesResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
-        NcTypesResponseDTO response = null;
+    NcTypeListResponseDTO getNcsTypes(@RequestBody NcTypeRequestDTO req) {
+        NcTypeListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = nonconformanceService.getNcTypesToCreate(req);
             }
         } catch (Exception e) {
-            response = new NcTypesResponseDTO();
+            response = new NcTypeListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

@@ -137,7 +137,9 @@ import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.NcTypesResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeObjectResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
@@ -1802,7 +1804,32 @@ public class NonconformanceService {
     public NcType getNcType(NcTypeRequestDTO aRequest) {
         return ncTypeDAO.getNcType(aRequest.getTypeCode(), aRequest.getTypeRev(), aRequest.getBusinessUnit());
     }
-
+    
+    public NcTypeListResponseDTO getNcTypeListForBU(NcTypeRequestDTO request){
+        NcTypeListResponseDTO response = new NcTypeListResponseDTO();
+        response.setNcTypeList(ncTypeDAO.getNcTypeListForBU(request.getBusinessUnit()));
+        return response;
+    }
+    
+    public NcTypeObjectResponseDTO getLastNcTypeHist(NcTypeRequestDTO request){
+        NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
+        NcTypeHist ncTypeHist = ncTypeDAO.getLatestNcTypeHistForBu(request.getTypeCode(), request.getBusinessUnit());
+        NcType ncType = new NcType();
+        BeanUtils.copyProperties(ncTypeHist, ncType);
+        response.setNcType(ncType);
+        return response;
+    }
+    public NcTypeObjectResponseDTO saveOrUpdateNcType(NcTypeSaveRequestDTO request)throws Exception{
+        NcTypeObjectResponseDTO response = new NcTypeObjectResponseDTO();
+        NcType savedNcType = ncTypeDAO.saveOrUpdateNcType(request.getNcType(), request.isNewNcType());
+        response.setNcType(savedNcType);
+        return response;        
+    }
+    
+    public boolean deleteNcType(NcTypeRequestDTO request){
+        return ncTypeDAO.deleteNcType(request.getTypeCode(), request.getBusinessUnit());
+    }
+    
     public List<DefectCodeResponseDTO> getNcDefectCodes(SimpleCodeRequestDTO aRequest) {
        List<DefectCodeResponseDTO> response = new ArrayList();
 
@@ -2390,8 +2417,8 @@ public class NonconformanceService {
         return response;
     }
 
-    public NcTypesResponseDTO getNcTypesToCreate(NcTypeRequestDTO request)throws Exception {
-        NcTypesResponseDTO response = new NcTypesResponseDTO();
+    public NcTypeListResponseDTO getNcTypesToCreate(NcTypeRequestDTO request)throws Exception {
+        NcTypeListResponseDTO response = new NcTypeListResponseDTO();
         try {
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             List<String> ncTypesToCreate = allowDenyMap.get("NCTypesCreate");

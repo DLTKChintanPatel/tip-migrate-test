@@ -16,8 +16,10 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -38,7 +40,7 @@ public class NcTypeDAO extends BaseDAO {
     
     public NcType getNcType(String aTypeCode, long aTypeRev, String aBusinessUnit) {
         NcType ncType;
-        
+
         if (aTypeRev > 0) {
             NcTypeHist ncTypeHist = getNcTypeHist(aTypeCode, aTypeRev, aBusinessUnit);
             ncType = new NcType();
@@ -51,8 +53,32 @@ public class NcTypeDAO extends BaseDAO {
             cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
             ncType = (NcType) cr.uniqueResult();
         }
-        
         return ncType;
+    }
+    
+    public List<NcType> getNcTypeListForBU(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcType.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<NcType> ncTypeList = cr.list();
+        return ncTypeList;
+    }
+
+    public NcTypeHist getLatestNcTypeHistForBu(String typeCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" SELECT * \n");
+        sb.append(" FROM NC_TYPE_HIST ");
+        sb.append(" WHERE TYPE_CODE = :typeCode ");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit");
+        sb.append(" ORDER BY TYPE_REV DESC");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString(), NcTypeHist.class);
+        query.setMaxResults(1);        
+        query.setParameter("typeCode", typeCode);
+        query.setParameter("businessUnit", businessUnit);
+        NcTypeHist ncTypeHist = (NcTypeHist) query.uniqueResult();
+        return ncTypeHist;
     }
     
     public NcTypeHist getNcTypeHist(String aTypeCode, long aTypeRev, String aBusinessUnit) {
@@ -144,5 +170,420 @@ public class NcTypeDAO extends BaseDAO {
             throw new Exception("There are no NC types configured for creation. Please verify user setup.");//BADRI : TODO from Lang
         }
         return NcTypesForNc;
+    }
+    
+    public Boolean deleteNcType(String typeCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("DELETE \n");
+        sb.append("FROM NC_TYPE \n");
+        sb.append("WHERE NC_TYPE.TYPE_CODE = :typeCode \n");
+        sb.append("AND NC_TYPE.BUSINESS_UNIT in :businessUnits \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        query.setParameter("typeCode", typeCode);
+        query.setParameter("businessUnits", businessUnit);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public NcType saveOrUpdateNcType(NcType nctype, boolean isNew) throws Exception{
+        
+        NcType saveNcType = new NcType();
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        try{
+            tx = session.beginTransaction();
+            if(isNew){
+                saveNcType = defaultNcType();            
+            }else{
+                saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
+            }
+            BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
+            saveNcType.setRevDate(dateUtils.getCurrentDBDate());
+            saveNcType.setTypeRev(saveNcType.getTypeRev() + 1);
+            NcTypeHist ncTypeHist = new NcTypeHist();
+            
+            BeanUtils.copyProperties(saveNcType, ncTypeHist);
+            session.saveOrUpdate(saveNcType);
+            session.save(ncTypeHist);
+            tx.commit();
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw e;
+        }finally{
+            session.close();
+        }
+        return saveNcType;
+    }
+    
+    private NcType defaultNcType(){
+        NcType ncType = new NcType();
+        //ncType.setNcTypePk((long 0); database autopopulates
+        ncType.setTypeCode(null);
+        ncType.setTypeRev((long) 0);
+        ncType.setTypeDesc(null);
+        ncType.setTypeOrder(null);
+        ncType.setTypeAdmin(null);
+        ncType.setTypePrePopup((long) 0);
+        ncType.setTypeDisPopup((long) 0);
+        ncType.setTypePurchPopup((long) 0);
+        ncType.setPurchPopupScreen("C"); 
+        ncType.setTypeClsPopup((long) 0);
+        ncType.setTypeCaPopup((long) 0);
+        ncType.setTypeQePre(null);
+        ncType.setTypeQeDis(null);
+        ncType.setTypeQeAppr(null);
+        ncType.setTypeSrClass("P");
+        ncType.setDfltApprGrpWpd(null);
+        ncType.setActivatePre("F");
+        ncType.setActivateNca("F");
+        ncType.setActivateDis("F");
+        ncType.setActivateApp("F");
+        ncType.setActivateCls("F");
+        ncType.setActivateSpr("F");
+        ncType.setDfltApprGrpWcl("F");
+        ncType.setTypeSrRate("F");
+        ncType.setTypeSpecTitle(null); 
+        ncType.setRevDate(null); //set using utils.getCurrentDBDate
+        ncType.setWhoModified(null); //set on client side passing in.
+        ncType.setPnValidate("O");
+        ncType.setRNmbrValidate("O");
+        ncType.setContractValidate("O");
+        ncType.setProjectValidate("O");
+        ncType.setPriorityValidate("O");
+        ncType.setSnValidate("O");
+        ncType.setWcValidate("O");
+        ncType.setWoValidate("O");
+        ncType.setLockProjectFld("F");
+        ncType.setLockContractFld("F");
+        ncType.setLockPriorityFld("F");
+        ncType.setLockDateCreFld("F");
+        ncType.setLockBuyerFld("F");
+        ncType.setLockProgramFld("F");
+        ncType.setLockPnFldSpr("F");
+        ncType.setLockPnFldGen("F");
+        ncType.setLockPoFld("F");
+        ncType.setLockSupplierFld("F");
+        ncType.setLockWorkCntrFld("F");
+        ncType.setAlwVdFromPre("T");
+        ncType.setAlwVdFromSpr("T");
+        ncType.setAlwVdFromCca("T");
+        ncType.setAlwVdFromDis("T");
+        ncType.setAlwVdFromApp("T");
+        ncType.setAlwVdFromWcl("T");
+        ncType.setAlwVdFromCls("T");
+        ncType.setFillCcSpr("F");
+        ncType.setFillDisSpr("F");
+        ncType.setFillCcWpd("F");
+        ncType.setFillDisWpd("F");
+        ncType.setHistoryDuration((long) 0);
+        ncType.setDfltSupvr(null);
+        ncType.setForceCcPre(null);
+        ncType.setForceDisPre(null);
+        ncType.setVerifyLIC(null);
+        ncType.setDfltApprGrpWca(null);
+        ncType.setNcrGenrateDflt(null);
+        ncType.setPventClsWOpnCa("F");
+        ncType.setMoveCcaToCls("F");
+        ncType.setWhoAssignBy(null);
+        ncType.setPcAsPlanCode("F");
+        ncType.setNcShowCcDesc("F");
+        ncType.setNcShowCaDesc("F");
+        ncType.setNcShowDisDesc("F");
+        ncType.setUsingCaTrace("F");
+        ncType.setAlwRvrsFromCls("F");
+        ncType.setFactryCdValidate("O");
+        ncType.setAlwVdFromNew("T");
+        ncType.setChildDocType(null);
+        ncType.setFillDefNew("F");
+        ncType.setFillDisNew("T");
+        ncType.setFillCcNew("F");
+        ncType.setFillDefWpd("F");
+        ncType.setFillDefSpr("F");
+        ncType.setFillCcWca("F");
+        ncType.setFillCaWca("F");
+        ncType.setFillCcWd("F");
+        ncType.setFillDisWd("F");
+        ncType.setLockNcLotQty("T");
+        ncType.setMultiSnCls("F");
+        ncType.setAutoProcessCls("F");
+        ncType.setRestrictCls("F");
+        ncType.setDfltApprGrpWd(null);
+        ncType.setRvrsCmntPrmpt("F");
+        ncType.setUseCcToTypeRel("F");
+        ncType.setUseFactoryToDef("F");
+        ncType.setFrcCmpltPrePop("F");
+        ncType.setFrcCmpltCaPop("F");
+        ncType.setFrcCmpltDisPop("F");
+        ncType.setFrcCmpltClsPop("F");
+        ncType.setForceDefectQty("F");
+        ncType.setFrcCmpltNewPop("F");
+        ncType.setTypeIdnPopup((long) 0);
+        ncType.setFrcCmpltIdnPop("F");
+        ncType.setFrcDsplyIdnPop("F");
+        ncType.setFrcDsplyPrePop("F");
+        ncType.setFrcDsplyCaPop("F");
+        ncType.setFrcDsplyDisPop("F");
+        ncType.setFrcDsplyClsPop("F");
+        ncType.setUseFctryStdDsp("F");
+        ncType.setMfgValidate("O");
+        ncType.setLockMfgFld("T");
+        ncType.setEscNotifyNew(null);
+        ncType.setEscOverdueNew(null);
+        ncType.setEscNotifySpr(null);
+        ncType.setEscOverdueSpr(null);
+        ncType.setEscNotifyWca(null);
+        ncType.setEscOverdueWca(null);
+        ncType.setEscNotifyWpd(null);
+        ncType.setEscOverdueWpd(null);
+        ncType.setEscNotifyWd(null);
+        ncType.setEscOverdueWd(null);
+        ncType.setEscNotifyWa(null);
+        ncType.setEscOverdueWa(null);
+        ncType.setEscNotifyWcl(null);
+        ncType.setEscOverdueWcl(null);
+        ncType.setReasCmntPrmpt("F");
+        ncType.setOperValidate("O");
+        ncType.setLockOperFld("T");
+        ncType.setNcShowDefDesc("F");
+        ncType.setLockPlannerFld("T");
+        ncType.setAppliesToAm("T");
+        ncType.setAppliesToCa("T");
+        ncType.setAppliesToGt("T");
+        ncType.setAppliesToIp("T");
+        ncType.setAppliesToNc("T");
+        ncType.setAppliesToRi("F");
+        ncType.setAppliesToSn("T");
+        ncType.setAppliesToSpc("T");
+        ncType.setProgramValidate("O");
+        ncType.setPrintIdnPop("F");
+        ncType.setPrintPrePop("F");
+        ncType.setPrintCaPop("F");
+        ncType.setPrintDisPop("F");
+        ncType.setPrintClsPop("F");
+        ncType.setPrintPurPop("F");
+        ncType.setPrintLabels("F");
+        ncType.setProcessValidate("O");
+        ncType.setLockProcessFld("T");
+        ncType.setUseDefToTypRel("F");
+        ncType.setUseDisToTypRel("F");
+        ncType.setUseSerialFromSn("F");
+        ncType.setLocationValidate("O");
+        ncType.setLockLocationFld("T");
+        ncType.setBusinessUnit(""); //set on client side passing data in.
+        ncType.setAllowZeroSplit("F");
+        ncType.setUseDefectLocRel("F");
+        ncType.setFillDefLocNew("F");
+        ncType.setFillDefLocWpd("F");
+        ncType.setFillDefLocSpr("F");
+        ncType.setDefLocValidate("O");
+        ncType.setLockDefLocFld("F");
+        ncType.setDispPnValidate("O");
+        ncType.setLockDispPnFld("T");
+        ncType.setForceNcSummary("F");
+        ncType.setAppliesToCh("F");
+        ncType.setSrUseNcTypeStatus("WCL");
+        ncType.setSrCauseCodeUsedFromTab("WCL");
+        ncType.setCustomerNumberValidate("O");
+        ncType.setLockCustomerNumber("T");
+        ncType.setResetEscIfReassign("T");
+        ncType.setAppliesToMultipleNc("F");
+        ncType.setUseContractToLocation("F");
+        ncType.setUseContractToProgram("F");
+        ncType.setAppliesToMassProcess("F");
+        ncType.setAppliesToMassReverse("F");
+        ncType.setAppliesToExternal("F");
+        ncType.setAutoAssignAuthorSpr("F");
+        ncType.setAutoAssignAuthorWca("F");
+        ncType.setAutoAssignAuthorWpd("F");
+        ncType.setAutoAssignAuthorWd("F");
+        ncType.setAutoAssignAuthorWa("F");
+        ncType.setAutoAssignAuthorWcl("F");
+        ncType.setAlwChargeSupplierCauseCode("T");
+        ncType.setBuyerValidate("O");
+        ncType.setPlannerValidate("O");
+        ncType.setDrawingNumValidate("O");
+        ncType.setDrawingRevValidate("O");
+        ncType.setLotNumValidate("O");
+        ncType.setEnditemSnValidate("O");
+        ncType.setSupplierPartValidate("O");
+        ncType.setForceSerialUse("F");
+        ncType.setUnlockWoFromSn("F");
+        ncType.setEditDefectOnCreateTab("F");
+        ncType.setEditCauseOnCreateTab("F");
+        ncType.setEditDispOnCreateTab("F");
+        ncType.setEditCauseOnCauseTab("F");
+        ncType.setEditCauseDescOnCauseTab("F");
+        ncType.setEditCauseOnDispTab("F");
+        ncType.setEditDispOnDispTab("F");
+        ncType.setEditDispInstOnDispTab("F");
+        ncType.setCommentsMtsn((long) 0);
+        ncType.setAttachmentGrp((long) 0);
+        ncType.setForceCompletedRouteSteps("F");
+        ncType.setLockDueDate("F");
+        ncType.setUseFactoryToOperation("F");
+        ncType.setEditSupplierWoReverse("F");
+        ncType.setUseTypeToCaTypeRel("F");
+        ncType.setEditNcDescOnCreateTab("F");
+        ncType.setForceProcessPre(null);
+        ncType.setFillPcNew("F");
+        ncType.setFillPcWpd("F");
+        ncType.setFillPcSpr("F");
+        ncType.setEditProcessOnCreateTab("F");
+        ncType.setForceCostOfQuality("F");
+        ncType.setPoNumberValidate("O");
+        ncType.setLockPoLineFld("T");
+        ncType.setNotifyPriorSnPnUsage("F");
+        ncType.setDfltSupvrCc(null);
+        ncType.setDfltApprGrpWcaCc(null);
+        ncType.setDfltApprGrpWpdCc(null);
+        ncType.setDfltApprGrpWdCc(null);
+        ncType.setDfltApprGrpWclCc(null);
+        ncType.setEnablePartCostEvaluation("F");
+        ncType.setRequireScrapCaAtStatus("NEW");
+        ncType.setPieceCostUsed("PP");
+        ncType.setPartCost(null);
+        ncType.setAppliesToSampling("F");
+        ncType.setAppliesToPs("F");
+        ncType.setValidateFracasIdentifier("O");
+        ncType.setUseProjectToProgram("F");
+        ncType.setMustEnterNonconformDesc("N");
+        ncType.setEditPopupWoReverseId("F");
+        ncType.setEditPopupWoReverseWpd("F");
+        ncType.setEditPopupWoReverseWca("F");
+        ncType.setEditPopupWoReverseWd("F");
+        ncType.setEditNcPriorityWoReverse("F");
+        ncType.setEditCaOnCauseTab("F");
+        ncType.setEditCaDescOnCauseTab("F");
+        ncType.setAutoAssignBuyerSpr("F");
+        ncType.setAutoAssignBuyerWca("F");
+        ncType.setAutoAssignBuyerWpd("F");
+        ncType.setAutoAssignBuyerWd("F");
+        ncType.setAutoAssignBuyerWa("F");
+        ncType.setAutoAssignBuyerWcl("F");
+        ncType.setAutoAssignPlannerSpr("F");
+        ncType.setAutoAssignPlannerWca("F");
+        ncType.setAutoAssignPlannerWpd("F");
+        ncType.setAutoAssignPlannerWd("F");
+        ncType.setAutoAssignPlannerWa("F");
+        ncType.setAutoAssignPlannerWcl("F");
+        ncType.setAllowCaAssociation("F");
+        ncType.setEditFactoryWoReverse("F");
+        ncType.setAllowConfigUpdateRr("F");
+        ncType.setAllowConfigUpdateNew("F");
+        ncType.setAllowConfigUpdateWd("F");
+        ncType.setAllowConfigUpdateWcl("F");
+        ncType.setAllowPopupPrinting("T");
+        ncType.setLockSiteCode("T");
+        ncType.setEditProcessCodeWoReverse("F");
+        ncType.setActivateTaskPlanningDis("F");
+        ncType.setSiteCodeValidate("O");
+        ncType.setHeatCodeValidate("O");
+        ncType.setTraceCodeValidate("O");
+        ncType.setCustNcNumberValidate("O");
+        ncType.setFailureChainValidate("O");
+        ncType.setRefDocValidate("O");
+        ncType.setAppliesToDm("T");
+        ncType.setForceReassignComment("F");
+        ncType.setForceReverseComment("F");
+        ncType.setForceLotCode("F");
+        ncType.setForcePartRevision("F");
+        ncType.setAllowPortalViewWoCause("F");
+        ncType.setUseDefaultIdent("T");
+        ncType.setPartCriticalityValidate("O");
+        ncType.setLockPartCriticality("T");
+        ncType.setUseProcessToDefect("F");
+        ncType.setReqTaskActionDueDate("T");
+        ncType.setStatusForTaskEmail("P");
+        ncType.setSendTaskEmailAssigned("T");
+        ncType.setSendTaskEmailApproved("F");
+        ncType.setSendTaskEmailPrior("F");
+        ncType.setTaskEscNotify(null);
+        ncType.setTaskEscOverdue(null);
+        ncType.setMustEnterClosureComment("N");
+        ncType.setClassKNcType("F");
+        ncType.setMustEnterTaskResults("N");
+        ncType.setPartFamilyValidate("O");
+        ncType.setUseRefdesigCompFromBom("F");
+        ncType.setLockWorkSupervisorFld("F");
+        ncType.setWorkSupervisorValidate("O");
+        ncType.setPromptForTraceability("T");
+        ncType.setExcessiveReworkNcType("F");
+        ncType.setExcessiveDeliddingNcType("F");
+        ncType.setForceInspectQty("F");
+        ncType.setPreventDispUseIfRework("N");
+        ncType.setPhysicalAccountability("F");
+        ncType.setPrevCloseNotCheckedIn("N");
+        ncType.setAllowConfigUpdateWo("F");
+        ncType.setManPartNumValidate("O");
+        ncType.setProductGroupValidate("O");
+        ncType.setProductSubGroupValidate("O");
+        ncType.setAutofillNcdescWithSummary("F");
+        ncType.setAutoAssignTaskplanWcl("F");
+        ncType.setAllowMultipleWorkOrders("F");
+        ncType.setAllowMultipleReceivers("F");
+        ncType.setUseProgramToProject("F");
+        ncType.setAssignAuthorAfterTaskplan("T");
+        ncType.setMslLevelValidate("O");
+        ncType.setUnitOfMeasureValidate("O");
+        ncType.setSalesOrdNumValidate("O");
+        ncType.setSalesOrdLineNumValidate("O");
+        ncType.setNotifyAuthorWhenCls("F");
+        ncType.setForceReferenceDoc("F");
+        ncType.setForceDrawingNum("F");
+        ncType.setForceDrawingRev("F");
+        ncType.setForceMatchingPart("N");
+        ncType.setAutoCloseAfterTaskPlan("F");
+        ncType.setActivateGtFieldSection("F");
+        ncType.setGageValidate("O");
+        ncType.setLockGageCode("T");
+        ncType.setForceReferenceDesig("F");
+        ncType.setEditProgramCodeWoReverse("F");
+        ncType.setRestrictTaskComplete("F");
+        ncType.setReqAssignBeforeComplete("N");
+        ncType.setApplyTaskPlanToEntireNc("F");
+        ncType.setApplyWclComntToEntireNc("F");
+        ncType.setInvokeTraceControl("N");
+        ncType.setActivateMultiWoSnInt("F");
+        ncType.setAdjustNcQtyToWoQty("F");
+        ncType.setAutoAllocateWoSn("F");
+        ncType.setActivateMultiRecTraceInt("F");
+        ncType.setAdjustNcQtyToRiQty("F");
+        ncType.setAutoAllocateRiSnTrace("F");
+        ncType.setActivateParallelEmails("F");
+        ncType.setBypassStatusWa("F");
+        ncType.setConsolidateTaskPlan("F");
+        ncType.setAllowMultiIpPopulate("F");
+        ncType.setManageNcApprovedDevice("F");
+        ncType.setEditDefectLocOnCreateTab("F");
+        ncType.setAutoAllocateSnAtWcl("T");
+        ncType.setStepOrderValidate("O");
+        ncType.setStepOrderSubValidate("O");
+        ncType.setMustEnterInvestigation("N");
+        ncType.setEditInvestOnCreateTab("F");
+        ncType.setEditInvestOnDispTab("F");
+        ncType.setEditLocationCodeWoReverse("T");
+        ncType.setEnableApprovalRelation("F");
+        ncType.setEnableNcHold("F");
+        ncType.setActivateOutboundWorkflow("F");
+        ncType.setActivateDispositionManager("F");    
+        ncType.setDfltDispMngDispCode(null);
+        ncType.setDispSnValidate("O");
+        ncType.setDispRefDesigValidate("O");
+        ncType.setSubtierSupplierValidate("N");
+        ncType.setValidateRouting("N");
+        ncType.setRequireStepOrder("F");
+        ncType.setRequireStepOrderSub("F");
+        ncType.setFilterOpcodeFindForm("F");
+        ncType.setSplitNcWithTaskPlan("A");
+        ncType.setBinLocationValidate("O");
+        ncType.setSuppressMrpDispUpdates("F");
+        ncType.setValidateOnSubassyAppliesTo("B");
+        ncType.setDispSnValidate("T");
+        return ncType;
     }
 }

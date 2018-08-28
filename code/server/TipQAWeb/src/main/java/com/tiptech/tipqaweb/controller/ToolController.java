@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
-
 @RestController(value = "ToolController")
 public class ToolController {
 
@@ -18,7 +17,7 @@ public class ToolController {
 
     @Autowired
     ValidationService validationService;
-
+    
     @RequestMapping(value = "/tools/validateToolNumberEntered", method = RequestMethod.PUT)
     public ToolNumberEnteredValidateResponseDTO validateToolNumberEntered(@RequestBody ToolNumberEnteredValidateRequestDTO requestDTO) throws Exception {
         ToolNumberEnteredValidateResponseDTO responseDTO = null;
