@@ -2842,3 +2842,7 @@ QFIELD_EXISTS = QField already exists
 QFIELD_NOT_FOUND = QField not found
 QOPGROUP_EXISTS = QOpGroup already exists
 QOPGROUP_NOT_FOUND = QOpGroup not found
+QJOIN_EXISTS = QJoin already exists
+QJOIN_NOT_FOUND = QJoin not found
+QTYPEFIELD_EXISTS = QTypeFields already exists
+QTYPEFIELD_NOT_FOUND = QTypeFields not found
