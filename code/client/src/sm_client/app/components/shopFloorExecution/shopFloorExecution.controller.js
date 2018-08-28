@@ -1,4 +1,4 @@
-// LINT_TAG 2196E93D85528D710A0FCE2B318543E9797AE06E268318FB4F55DD15F865B44F
+// LINT_TAG A8C087D514A96C77C913E1B5AAD94934285CEF160CFB03EB62E7FE191287AD3C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2105,6 +2105,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.warningMessage = data.data.message;
                             angular.element( "#warningModalParent" ).modal( "show" );
                         } else {
+                            console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
                             if ( data.data.serializedWorkOrder == true ) {
                                 // Serializes WO
                                 this.serialNumbers = [];
