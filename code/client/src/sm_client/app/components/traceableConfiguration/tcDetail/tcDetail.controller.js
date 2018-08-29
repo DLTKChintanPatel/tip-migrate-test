@@ -1595,6 +1595,7 @@ class TcDetailController extends TraceableConfigurationController {
                         self.isScreenViewOnly = true;
                         // wait to apply filter so all is prepped before we do
                         self.$timeout( self.filterChange, 1000, true, self );
+                        this.deviceApproveClick();
                     }
                 } );
             }, reason => {
