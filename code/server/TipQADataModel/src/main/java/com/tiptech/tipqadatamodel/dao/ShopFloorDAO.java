@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -1192,21 +1193,24 @@ public class ShopFloorDAO extends BaseDAO {
 
     }
 
-    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList ) {
+    public List<SnSpecInstructions> getWorkinstructionList ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        List<String> partRevList = new ArrayList<>();
+            partRevList.add(!isNullorEmpty(partRevision) ? partRevision : "NULL");
+            partRevList.add("N/A");
+        List<String> woList = new ArrayList<>();
+            woList.add(!isNullorEmpty(workOrder) ? workOrder : "NULL");
+            woList.add("N/A");
+        List<String> pnList = new ArrayList<>();
+            pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
+            pnList.add("N/A");
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         cr.add( Restrictions.eq( "RStatus", "A" ) );
         cr.add( Restrictions.eq( "operationCode", operationCode ) );
-        if ( !StringHelper.isNullorEmpty( partNumber ) ) {
-            cr.add( Restrictions.eq( "partNumber", partNumber ) );
-        }
-        if ( !StringHelper.isNullorEmpty( partRevision ) ) {
-            cr.add( Restrictions.eq( "partRevision", partRevision ) );
-        }
-        if ( !StringHelper.isNullorEmpty( workOrder ) ) {
-            cr.add( Restrictions.eq( "workOrder", workOrder ) );
-        }
+        cr.add( Restrictions.in( "partNumber", pnList ) );
+        cr.add( Restrictions.in( "partRevision", partRevList ) );
+        cr.add( Restrictions.in( "workOrder", woList ) );
         cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
         cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
         List<SnSpecInstructions> RouteCodeList = cr.list();

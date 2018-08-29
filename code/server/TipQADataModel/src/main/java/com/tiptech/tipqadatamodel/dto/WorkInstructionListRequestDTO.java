@@ -20,6 +20,7 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
     private String businessUnit;    
     private Long stepOrder;
     private Long stepOrderSub;
+    private String routeCode;
 
     public String getOperationCode() {
         return operationCode;
@@ -76,6 +77,15 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
+
+    public String getRouteCode() {
+        return routeCode;
+    }
+
+    public void setRouteCode(String routeCode) {
+        this.routeCode = routeCode;
+    }
+    
     
     
 }
