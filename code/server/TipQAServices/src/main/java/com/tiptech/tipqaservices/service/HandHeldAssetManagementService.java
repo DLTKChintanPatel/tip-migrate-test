@@ -640,7 +640,7 @@ public class HandHeldAssetManagementService {
         UserLoginRequestDTO loginObj = new UserLoginRequestDTO();
         loginObj.setBusinessUnit(businessUnit);
         loginObj.setLoginId(loginId);
-        userService.logout(loginObj, client, absoluteContexPath, APPLICATION_ID.HANDHELD_ASSET.toString());
+        userService.logout(loginObj, client, absoluteContexPath, APPLICATION_ID.HANDHELD_ASSET.toString(), false);
         return res;
     }
             

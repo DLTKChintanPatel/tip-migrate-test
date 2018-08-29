@@ -237,13 +237,6 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setSetupObj(GSetup setupObj) {
         this.setupObj = setupObj;
     }
-    
-    public int getOverageDelayInseconds() {
-        return overageDelayInSeconds;
-    }
-    public void setOverageDelayInseconds(int overageDelayInSeconds) {
-        this.overageDelayInSeconds = overageDelayInSeconds;
-    }
 
     public String getDefaultBU() {
         return defaultBU;
@@ -260,7 +253,7 @@ public class UserLoginResponseDTO extends BaseDTO {
     public void setForcePasswordChange ( String forcePasswordChange ) {
         this.forcePasswordChange = forcePasswordChange;
     }
-       
+
     public int getOverageDelayInSeconds() {
         return overageDelayInSeconds;
     }
