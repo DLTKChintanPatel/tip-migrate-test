@@ -480,15 +480,27 @@ public class GRouteCodeDAO {
         return response;
     }
     
-    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList){
+    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, long routeNumber){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("routeCode", routeCode));
         cr.add(Restrictions.eq("routeRev", routeRev));
-        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("routeNumber", routeNumber));
+//        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         List<GRouteOperationSteps> RouteStepList = cr.list();   
         return RouteStepList;
+    }
+    
+    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
+        return routeCodeObj;
     }
    
 }
