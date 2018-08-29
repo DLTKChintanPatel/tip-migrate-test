@@ -299,7 +299,7 @@ public class AssetManagementService {
                 UserLoginRequestDTO obj = new UserLoginRequestDTO();
                 obj.setLoginId(loginId);
                 obj.setBusinessUnit(businessUnit);
-                userService.logout(obj, remoteHost, absPath, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
+                userService.logout(obj, remoteHost, absPath, EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString(), false);
             }
         }
         return assetSave;

@@ -25,7 +25,7 @@
         </property>
     </bean>
     <context:property-placeholder properties-ref="configProperties" />-->
-    <context:property-placeholder location="classpath:saml.properties" />
+    <context:property-placeholder location="WEB-INF/system.properties" />
     <!-- Entry point for REST service. -->
     <bean id="restServicesEntryPoint"
         class="com.tiptech.tipqaweb.security.RestAuthenticationEntryPoint" />
@@ -139,9 +139,6 @@
                 <bean class="org.opensaml.saml2.metadata.provider.HTTPMetadataProvider">
                     <!-- URL containing the metadata -->
                     <constructor-arg>
-                        <!--<value type="java.lang.String">http://www.testshib.org/metadata/testshib-providers.xml</value>-->
-                        <!--<value type="java.lang.String">http://idp.ssocircle.com/idp-meta.xml</value>-->
-                        <!--<value type="java.lang.String">https://tiptech.oktapreview.com/app/exk8d0s6n2AApW4jC0h7/sso/saml/metadata</value>-->
                         <value type="java.lang.String">${saml.metadata.url}</value>
                     </constructor-arg> 
                     <!-- Timeout for metadata loading in ms -->

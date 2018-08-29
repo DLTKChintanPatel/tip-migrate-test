@@ -403,7 +403,7 @@ public class TraceableConfigurationController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(requestDTO.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(requestDTO.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Throwable th) {
             logger.error(th.getMessage(), th);
