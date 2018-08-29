@@ -1005,8 +1005,8 @@ class TcDetailController extends TraceableConfigurationController {
                 this.configurationComplete = true;
                 self.isScreenViewOnly = true;
                 self.gridCanEdit = self.userCanEditLower;
-                self.domain.snUpperLevel = self.snUpperLevel;
             }
+            self.domain.snUpperLevel = self.snUpperLevel;
             self.tcLowerLevelGridConfig = self.getLowerLevelGridConfig( self.vari[0] );
 
             // wait to apply filter so all is prepped before we do
