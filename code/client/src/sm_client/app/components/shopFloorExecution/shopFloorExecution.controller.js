@@ -1,4 +1,4 @@
-// LINT_TAG 2196E93D85528D710A0FCE2B318543E9797AE06E268318FB4F55DD15F865B44F
+// LINT_TAG B00E72CD0785098B0CDCA700125B853F879657FEA3BF27DFD34123DED20DA6AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2105,6 +2105,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.warningMessage = data.data.message;
                             angular.element( "#warningModalParent" ).modal( "show" );
                         } else {
+                            console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
                             if ( data.data.serializedWorkOrder == true ) {
                                 // Serializes WO
                                 this.serialNumbers = [];
@@ -2398,12 +2399,12 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.resolve();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'M' ) {
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
-                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
+                    //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityWarn" ).modal( "show" );
                     deferred.reject();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'P' ) {
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
-                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
+                    //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityPrev" ).modal( "show" );
                     deferred.reject();
                 }
