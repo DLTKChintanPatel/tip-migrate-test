@@ -1,4 +1,4 @@
-// LINT_TAG 6D3301CE5C874DFD1AC8A1F71E37FD9295E19ADEA0F599EB165B4DCE4CC1F7C1
+// LINT_TAG BE19CFD2471691C0AE94FEC636DA1B7227F50B84D5F1BFCD516C643AB4DADCCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1009,6 +1009,14 @@ public class ShopFloorService {
                 }
             }
         }
+        if (request.isAutoAssigned()) {
+            GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), buList, session);
+            List<GSerialAssignDTO> serialList = request.getSerialAssignments();
+            if (serialList.size() > 0) {
+                gItemMaster.setLastSerialNumberUsed(serialList.get(serialList.size() - 1).getSerialNum());
+                itemDAO.updateItemMaster(gItemMaster);
+            }
+        }
         return response;  
     }
 
@@ -1166,12 +1174,14 @@ public class ShopFloorService {
             }
 
             List<GSerialAssignDTO> serialList = new ArrayList<>();
-
+            //String lastSn = null;
+            
             for (String serialNum : response.getSerialNumbers() ) {
                 GSerialAssignDTO gSerialAssignDTO = new GSerialAssignDTO();
                 BeanUtils.copyProperties(request, gSerialAssignDTO);
                 gSerialAssignDTO.setSerialNum(serialNum);
                 serialList.add(gSerialAssignDTO);
+                //lastSn = serialNum;
             }
             result.setGSerialAssign(serialList);
 
