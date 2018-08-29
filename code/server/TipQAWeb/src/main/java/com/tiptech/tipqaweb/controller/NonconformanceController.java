@@ -377,7 +377,7 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/deleteNcType", method= RequestMethod.PUT)
-    public BaseDTO deleteNcType(@RequestBody NcTypeRequestDTO request){
+    public @ResponseBody BaseDTO deleteNcType(@RequestBody NcTypeRequestDTO request){
         BaseDTO response = new BaseDTO();
         try{
             response = nonconformanceService.deleteNcType(request);
