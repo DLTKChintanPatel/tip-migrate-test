@@ -149,7 +149,9 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
-                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp for temp in vm.aqlArrayList"></select>
+                        <select class="form-control" ng-model="vm.critRecord.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable">
+                            <option ng-repeat="select in vm.aqlArrayList" value="{{select}}">{{select}}</option>
+                        </select>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -221,7 +223,7 @@
                         </label> 
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
+                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.critRecord.preloadQtyType != 'S'" ng-model="vm.critRecord.numberRowsPerPiece" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"/>
                     </div>
                 </div>          
             </div>
