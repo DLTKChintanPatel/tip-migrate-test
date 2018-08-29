@@ -1906,6 +1906,7 @@ class SerialAssignController extends ComponentController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                openTab(event, 'serialAssign')
                 self.assignGridData = data.assignedSerialNumberList;
             }
         } );

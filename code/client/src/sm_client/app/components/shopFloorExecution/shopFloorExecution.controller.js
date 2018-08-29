@@ -2308,7 +2308,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.getWitnessTransQuantity();
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
         }else{
-            this.completionQty = workOrderQty - mfgQty;
+            //this.completionQty = workOrderQty - mfgQty;
+            angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
         }
     }
 
