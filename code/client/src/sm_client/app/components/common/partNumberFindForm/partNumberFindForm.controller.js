@@ -258,13 +258,12 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
     }
     if(parentScope.pnQueryRouteCode){
         angular.element( '#fpnumResult' ).trigger( 'click' );
-        currentScope.findForm.routeCode = parentScope.pnQueryRouteCode
-        $("#pnFindFormRouteCode").attr('readonly', true);
-        currentScope.findPartNumbers();
+        currentScope.partNumberQueryListGridData = [];
+        currentScope.partNumberQueryListGridData= parentScope.pnData;
+        // currentScope.findPartNumbers();
     }
     else{
         currentScope.initialize();
-        $("#pnFindFormRouteCode").attr('readonly', false);
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

@@ -7,17 +7,18 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain ) {
         super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.specificcriteriadomain = specificcriteriadomain;
-        this.shopfloorexecutiondomain = shopfloorexecutiondomain;
+        this.workinstructiondomain = workinstructiondomain;
         this.specificCriteriaDetailService = specificCriteriaDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
+        this.$state = $state
 
         var self = this;
 
@@ -932,8 +933,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     getPartNumberBasedOnState(){
         let partNumber = null;
-        if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
-            partNumber = (this.shopfloorexecutiondomain.workInstructions && this.shopfloorexecutiondomain.workInstructions.selectedOperationStep && this.shopfloorexecutiondomain.workInstructions.selectedOperationStep.partNumber)?  this.shopfloorexecutiondomain.workInstructions.selectedOperationStep.partNumber: partNumber;
+        if(this.$state.current.name.includes("workinstruction")){
+            partNumber = (this.workinstructiondomain.workInstructions.header && this.workinstructiondomain.workInstructions.header.partNumber)?  this.workinstructiondomain.workInstructions.header.partNumber : partNumber;
         }
         return partNumber;
     }

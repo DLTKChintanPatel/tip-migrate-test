@@ -62,6 +62,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.domain.deleteDisable = true;
             this.domain.createNewDisable = true;
             this.domain.saveDataDisable = true;
+            this.domain.headerData = {}
             this.performQueryForWorkInsSpecCrit().then(() =>{
                 this.loadListData()
             });
@@ -251,7 +252,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 stepOrder: selectedOperationStep.stepOrder,
                 businessUnit: selectedOperationStep.businessUnit,
                 partNumber: currentRecord ? currentRecord.partNumber :"",
-                partRevision: currentRecord ? currentRecord.partRevision : ""
+                // partRevision: currentRecord ? currentRecord.partRevision : ""
             }
             this.dataService.getSpecificCriteriaList(params).then(data =>{
                 if(data.data.message){

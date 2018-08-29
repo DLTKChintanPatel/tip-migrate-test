@@ -27,6 +27,10 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
            self.specificListGridData = [];
         });
 
+        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
+            self.changeSeletedRow();
+        });
+
         $scope.$on( 'tip:logout', () => {
             $log.info( " tip:logout" );
             self.removeOrAddListeners( false );
@@ -145,6 +149,11 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             },
         ]
         return columns;
+    }
+
+    changeSeletedRow(){
+        let dataGrid = getGridInstance(this.specificListGridContainer);
+        dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
     }
 
 

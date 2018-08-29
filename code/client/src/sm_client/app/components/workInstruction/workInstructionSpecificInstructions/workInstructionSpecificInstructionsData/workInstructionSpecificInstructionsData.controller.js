@@ -71,10 +71,10 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
         var self = this;
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
            self.setSpecificInstructionData();
-            if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
-                self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-                angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
-            }
+            // if(self.domain.workInstructions.specificInstructions && (self.domain.workInstructions.specificInstructions.partNumber == null || self.domain.workInstructions.specificInstructions.partNumber == "N/A")){
+            //     self.warningMessage = self.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+            //     angular.element('#generalWorkInstructionDataWarningModal').modal('show'); 
+            // }
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams){ 
