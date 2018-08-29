@@ -1,4 +1,4 @@
-// LINT_TAG 51E45D45631E173719F1385A61A96F6BBD0DD5B0F1EC41B5A4AA398D75F7AD57
+// LINT_TAG 68069F8657799B6541B616383326B6F02BADA67E71C97D5D4352F9967CE58AFE
 'use strict';
 import $log from 'hlog';
 
@@ -33,8 +33,8 @@ class serialAssignService {
         return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.dataService.autoAssignSerialNumbersToWO( params ).then ( data => data.data );
+    autoGenerateSerialNumbers ( params ) {
+        return this.dataService.autoGenerateSerialNumbers( params ).then ( data => data.data );
     }
 
     reassignSerialNumbersToWO ( params ) {

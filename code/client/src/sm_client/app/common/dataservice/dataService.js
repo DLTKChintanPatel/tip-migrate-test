@@ -1,4 +1,4 @@
-// LINT_TAG A6956E6CDEF49CBEECC70A0CB3F09E621F774DB640F72840CA0AC0B8C494BB1E
+// LINT_TAG 844FF772F9C7836605A017BA2A49F464DAA4EED4EBCB17F38C17BFDA0EE73CD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2734,8 +2734,8 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    autoGenerateSerialNumbers ( params ) {
+        return this.doPut( 'sf/autoGenerateSerialNumbers', params );
     }
 
     reassignSerialNumbersToWO ( params ) {
