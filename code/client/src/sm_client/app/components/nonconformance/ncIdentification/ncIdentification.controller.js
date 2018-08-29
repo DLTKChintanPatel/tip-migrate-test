@@ -1165,7 +1165,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.ncRecord.ncPo == "" ) {
             this.ncRecord.ncPn = "";
             this.ncRecord.ncSummary = "";
-            this.ncRecord.ncRecNum = "";
+            //this.ncRecord.ncRecNum = "";
             this.ncRecord.ncSupPn = "";
             this.ncRecord.ncPnDesc = "";
             this.ncRecord.mfgPartNumber = "";
@@ -1343,7 +1343,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                "stepOrder",
-            "elementType":       "input",
+            "elementType":       "number",
             "displayLabelID":    "STEP_ORDER",
             "isVisible":         true,
             "drawRedBorder":     false,
@@ -1354,7 +1354,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                "stepOrderSub",
-            "elementType":       "input",
+            "elementType":       "number",
             "displayLabelID":    "SUB_STEP_ORDER",
             "isVisible":         true,
             "drawRedBorder":     false,
@@ -2007,7 +2007,7 @@ class NcIdentificationController extends NonconformanceController {
             return;
         }
 
-        if ( this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && ( this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0 ) ) {
+        if ( this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && ( this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0 ) && (this.ncType.poNumberValidate == "V" || this.ncType.poNumberValidate == "N") ) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     ( this.ncRecord.ncPo ).toUpperCase(),
