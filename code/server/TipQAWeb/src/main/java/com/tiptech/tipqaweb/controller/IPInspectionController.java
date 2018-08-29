@@ -314,7 +314,7 @@ public class IPInspectionController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(req.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Throwable th) {
             //System.out.println(req.toString());
@@ -346,7 +346,7 @@ public class IPInspectionController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(userInfo.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
