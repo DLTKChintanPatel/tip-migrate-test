@@ -1,4 +1,4 @@
-// LINT_TAG A0FBD07C144963DCEC5C1040429F45BFD90517FE0F1AEE189B7EE5851CE56CC7
+// LINT_TAG 4EE72D79E9A2A7966C1673ACCBDA29B85E0E37B5BBA656DCC91F6F3814A73100
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -51,6 +51,7 @@ class SerialAssignController extends ComponentController {
         this.proceedNoUid = false;
         this.proceedRevDiff = false;
         this.customerData = {};
+        this.autoAssignmentInProgress = false;
 
         this.headerData = {};
         this.headerData.operator = this.userData.loginId;
@@ -775,18 +776,18 @@ class SerialAssignController extends ComponentController {
         } else if ( this.custSerialAssignFailed ) {
             this.userAcceptedWarningMsgs = true;
             this.custSerialAssignFailed = false;
-            this.processManualAssign();
+            this.processAssign();
         } else if ( this.reassignQtyExceeded ) {
             this.reassignQtyExceeded = false;
             this.applyReassignUpdate();
         } else if ( this.processManualCheck ) {
             this.processManualCheck = false;
             this.proceedNoUid = true;
-            this.processManualAssign();
+            this.processAssign();
         } else if ( this.assignRevDiffFlag ) {
             this.assignRevDiffFlag = false;
             this.proceedRevDiff = true;
-            this.processManualAssign();
+            this.processAssign();
         } else if ( this.autoAssignSerialFlag ) {
             this.autoAssignSerialFlag = false;
             this.proceedNoUid = true;
@@ -1209,6 +1210,7 @@ class SerialAssignController extends ComponentController {
     autoAssignSerials () {
         $log.info( "autoAssignSerials" );
         if ( this.getSerialQtyToAssign() > 0 ) {
+            this.autoAssignmentInProgress = true;
             let customerNum = null;
             let agencyCode = null;
             let enterpriseId = null;
@@ -1239,7 +1241,7 @@ class SerialAssignController extends ComponentController {
                 angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
                 return;
             }
-            this.autoAssignSerialNumbersToWO ( [], customerNum );
+            this.autoGenerateSerialNumbers ( [], customerNum );
         }
     }
 
@@ -1256,6 +1258,7 @@ class SerialAssignController extends ComponentController {
     }
 
     openManualAssign ( val ) {
+        this.autoAssignmentInProgress = false;
         this.snRangeGridData = [];
         this.rangePattern = "";
         this.rangeStart = "";
@@ -1278,11 +1281,12 @@ class SerialAssignController extends ComponentController {
         if ( this.itemMaster.promptCustSnInfo == 'T' && ( this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T' ) ) {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'show' );
         } else {
-            this.processManualAssign();
+            this.processAssign();
         }
     }
 
     manualAssignCancelClick() {
+        angular.autoAssignmentInProgress = false;
         if ( this.totalSerialAssign > 0 ) {
             this.warningMessage = this.vari[0].SERIAL_ASSIGN_CANCEL;
             this.assignCancelFlag = true;
@@ -1297,7 +1301,7 @@ class SerialAssignController extends ComponentController {
     internalCustomerOkClick () {
         if ( this.simpleValidateInternalCustomerData() ) {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'hide' );
-            this.processManualAssign();
+            this.processAssign();
         }
     }
 
@@ -1320,7 +1324,7 @@ class SerialAssignController extends ComponentController {
         return true;
     }
 
-    processManualAssign () {
+    processAssign () {
         let serialNumberList = [];
         let rowData = {};
         let customerNum = null;
@@ -1538,13 +1542,16 @@ class SerialAssignController extends ComponentController {
                 self.assignGridData = data.assignedSerialNumberList;
                 self.updateHeaderQtys();
                 self.enableDisableFields();
+                if(this.autoAssignmentInProgress) {
+                    this.autoOpenCreateConfig( this.assignGridData );
+                }
             }
         } );
         this.proceedNoUid = false;
         this.proceedRevDiff = false;
     }
 
-    autoAssignSerialNumbersToWO ( serialNumberList, customerNum ) {
+    autoGenerateSerialNumbers ( serialNumberList, customerNum ) {
         let self = this;
         this.proceedNoUid = false;
 
@@ -1560,17 +1567,20 @@ class SerialAssignController extends ComponentController {
             "userAcceptedAllWarnings": this.userAcceptedWarningMsgs
         };
 
-        this.serialAssignService.autoAssignSerialNumbersToWO( params ).then ( ( data ) => {
+        this.serialAssignService.autoGenerateSerialNumbers( params ).then ( ( data ) => {
             if ( data.message ) {
-                self.warningMessage = self.getVariMessage(data.message);
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
-                self.snRangeGridData = [];
-                self.workOrderData.partNumber = self.origWoPartNumber;
-                self.assignGridData = data.assignedSerialNumberList;
-                self.updateHeaderQtys();
-                self.enableDisableFields();
-                self.autoOpenCreateConfig( self.assignGridData );
+                this.snRangeGridData = data.serialAssignments;
+                for(let i = 0; i < this.snRangeGridData.length; i++) {
+                    this.snRangeGridData[i].serialNumber = this.snRangeGridData[i].serialNum;
+                }
+                if (this.itemMaster.promptCustSnInfo == 'T' && (this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T')) {
+                    angular.element('#sfeIternalCustomerModal').modal('show');
+                } else {
+                    this.processAssign();
+                }
             }
         } );
         this.proceedNoUid = false;
