@@ -1402,7 +1402,7 @@ public class NonconformanceService {
         validation = ValidationType.fromString(aType.getProjectValidate());
         resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("ncPo", validation.getText());
+            fails.put("ncProject", validation.getText());
         }
 
         // rjw 4/26/2018: WR-II-35481-0122.04
