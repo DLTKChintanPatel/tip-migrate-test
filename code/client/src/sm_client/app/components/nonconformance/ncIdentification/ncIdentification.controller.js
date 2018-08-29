@@ -22,6 +22,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
@@ -1694,7 +1695,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                "manufacturer",
-            "elementType":       "input",
+            "elementType":       "searchableinput",
             "displayLabelID":    "MANUFACTURER",
             "isVisible":         true,
             "drawRedBorder":     false,
@@ -1702,6 +1703,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "manufacturer",
             "ngChangeEventName": "dataModified",
+            "ngClickEventName":  "openManufacturerFindForm",
         },
         {
             "id":                "ncContract",
@@ -3730,6 +3732,16 @@ class NcIdentificationController extends NonconformanceController {
         if(this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T"){
             this.lookUpUIElementById["ncQtyNc"].isReadOnly =  true
         }
+    }
+
+    openManufacturerFindForm(){
+        angular.element( '#manufacturerQuery' ).modal( 'show' );
+        openManufacturerFindForm( this );
+    }
+
+    manufacturerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#manufacturerQuery' ).modal( 'hide' );
+        this.ncRecord.manufacturer = selectedRow[0].manufacturer;
     }
 }
 
