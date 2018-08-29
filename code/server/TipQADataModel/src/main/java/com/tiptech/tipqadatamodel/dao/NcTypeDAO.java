@@ -198,6 +198,8 @@ public class NcTypeDAO extends BaseDAO {
             Long typeRev = (long)0;
             if(isNew){
                 saveNcType = defaultNcType();
+                //if the new NCType is in NC_TYPE_HIST, the save call should have the last current revision in the NC_TYPE_HIST table
+                //meaning getLatestNcTypeHistForBu was called previous.
                 if(nctype.getTypeRev() > 0){
                     typeRev = nctype.getTypeRev();
                 }
