@@ -282,8 +282,8 @@ public class UserService {
             } 
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
         } else {
-            if (!applicationId.equals(EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED) || !applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) {    //will be called only when SFS Tip Authentication used
-                if(applicationId.equals(EnumTypes.APPLICATION_ID.SFS) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM)){               //will not evaluate password during iframe login
+            if (!applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || !applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) {    //will be called only when SFS Tip Authentication used
+                if(applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM)){               //will not evaluate password during iframe login
                    if (!validate(loginId, password, acIds)) {
                         System.out.println("Validating password"); 
                         userLoginResponseDTO.setLoginId(loginId);
@@ -338,9 +338,9 @@ public class UserService {
             case IFRAME:
                 licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());
                 break;
-            case SFS:
-            case SFS_AUTHENTICATED:
-                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFS.toString());
+            case SFE:
+            case SFE_AUTHENTICATED:
+                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SFE.toString());
                 break;
             default:
                 licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
@@ -356,7 +356,7 @@ public class UserService {
             //Message Type: ERROR OR Warning as INFO
             userLoginResponseDTO.setMessageType(licenseResponseDTO.getMessageType());
             userLoginResponseDTO.setMessage(resp);
-            userLoginResponseDTO.setOverageDelayInseconds(licenseResponseDTO.getOverageDelayInSeconds());
+            userLoginResponseDTO.setOverageDelayInSeconds(licenseResponseDTO.getOverageDelayInSeconds());
             logger.debug("License response message: " + resp);
 //            return userLoginResponseDTO;
         }
@@ -570,7 +570,7 @@ public class UserService {
     }
    
     //mob: Added logout to remove GAudit for a loginId
-    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId) throws Exception {
+    public UserLoginResponseDTO logout(UserLoginRequestDTO userLoginRequestDTO, String client, String absoluteContextPath, String applicationId, boolean isRestrictedSupplier) throws Exception {
         if(Objects.isNull(userLoginRequestDTO)){
             throw new IllegalArgumentException(DebugUtility.objToString(userLoginRequestDTO, UserLoginRequestDTO.class));
         }
@@ -614,18 +614,19 @@ public class UserService {
         licenseRequestDTO.setClient(client);
         licenseRequestDTO.setLoginId(loginId);
         licenseRequestDTO.setBusinessUnit(businessUnitName);
-//ToDo: Need to set ModuleId from userInfo once we add it
-        if (!Objects.isNull(userInfo)) {
-            licenseRequestDTO.setIsSupplierRestricted(userInfo.getSuppliers() != null);
-            if (userInfo.getApplicationId() == EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED) {
-                licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.SQM.toString());
-            } else {
-                licenseRequestDTO.setModuleId(userInfo.getApplicationId().toString());        
+        licenseRequestDTO.setIsSupplierRestricted(isRestrictedSupplier);
+        try {
+            //Try to override application id from UserInfo
+            if (!Objects.isNull(userInfo) && userInfo.getApplicationId() != null) {
+                applicationId = userInfo.getApplicationId().toString();
+                licenseRequestDTO.setIsSupplierRestricted(userInfo.isSupplierLogin());
             }
-        } else {
-            licenseRequestDTO.setModuleId(applicationId);
+        } catch(Exception e) {
+            //Don't overrider module id if userInfo is not available
+            //This is possible when logout is called from sessionEndedListner
+            logger.info(e.getMessage());
         }
-//         licenseRequestDTO.setModuleId(EnumTypes.APPLICATION_ID.IFRAME.toString());  		
+        licenseRequestDTO.setModuleId(applicationId);	
         licenseRequestDTO.setIsLogout(true);
 
         licenseRequestDTO.setQaVersion(TARGET_TIPQA_VERSION);
