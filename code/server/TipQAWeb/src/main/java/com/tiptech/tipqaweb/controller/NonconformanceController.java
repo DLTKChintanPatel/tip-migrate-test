@@ -380,7 +380,7 @@ public class NonconformanceController {
     public BaseDTO deleteNcType(@RequestBody NcTypeRequestDTO request){
         BaseDTO response = new BaseDTO();
         try{
-            
+            response = nonconformanceService.deleteNcType(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();

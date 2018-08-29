@@ -365,7 +365,7 @@ public class NcType  implements java.io.Serializable {
      private String activateOutboundWorkflow;
      private String activateDispositionManager;    
      private String dfltDispMngDispCode;
-     private String dispSnValidate;//350private String lockDispSnFld;
+     private String dispSnValidate;//350;
      private String lockDispSnFld;
      private String dispRefDesigValidate;
      private String subtierSupplierValidate;

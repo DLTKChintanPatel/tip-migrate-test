@@ -1826,8 +1826,11 @@ public class NonconformanceService {
         return response;        
     }
     
-    public boolean deleteNcType(NcTypeRequestDTO request){
-        return ncTypeDAO.deleteNcType(request.getTypeCode(), request.getBusinessUnit());
+    public BaseDTO deleteNcType(NcTypeRequestDTO request){
+        //returns empty BaseDTO if all goes fine.
+        BaseDTO response = new BaseDTO();
+        boolean check = ncTypeDAO.deleteNcType(request.getTypeCode(), request.getBusinessUnit());
+        return response;
     }
     
     public List<DefectCodeResponseDTO> getNcDefectCodes(SimpleCodeRequestDTO aRequest) {

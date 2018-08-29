@@ -177,13 +177,13 @@ public class NcTypeDAO extends BaseDAO {
         sb.append("DELETE \n");
         sb.append("FROM NC_TYPE \n");
         sb.append("WHERE NC_TYPE.TYPE_CODE = :typeCode \n");
-        sb.append("AND NC_TYPE.BUSINESS_UNIT in :businessUnits \n");
+        sb.append("AND NC_TYPE.BUSINESS_UNIT = :businessUnit \n");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         
         query.setParameter("typeCode", typeCode);
-        query.setParameter("businessUnits", businessUnit);
+        query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
         return true;
     }
@@ -195,14 +195,20 @@ public class NcTypeDAO extends BaseDAO {
         Transaction tx = null;
         try{
             tx = session.beginTransaction();
+            Long typeRev = (long)0;
             if(isNew){
-                saveNcType = defaultNcType();            
+                saveNcType = defaultNcType();
+                if(nctype.getTypeRev() > 0){
+                    typeRev = nctype.getTypeRev();
+                }
             }else{
                 saveNcType = getNcType(nctype.getTypeCode(), 0, nctype.getBusinessUnit());
+                typeRev = saveNcType.getTypeRev();
             }
+            String[] check = PropertyHelper.getNullPropertyNames(nctype);
             BeanUtils.copyProperties(nctype, saveNcType,PropertyHelper.getNullPropertyNames(nctype));
             saveNcType.setRevDate(dateUtils.getCurrentDBDate());
-            saveNcType.setTypeRev(saveNcType.getTypeRev() + 1);
+            saveNcType.setTypeRev(typeRev + 1);
             NcTypeHist ncTypeHist = new NcTypeHist();
             
             BeanUtils.copyProperties(saveNcType, ncTypeHist);
@@ -387,7 +393,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setForceNcSummary("F");
         ncType.setAppliesToCh("F");
         ncType.setSrUseNcTypeStatus("WCL");
-        ncType.setSrCauseCodeUsedFromTab("WCL");
+        ncType.setSrCauseCodeUsedFromTab("D");
         ncType.setCustomerNumberValidate("O");
         ncType.setLockCustomerNumber("T");
         ncType.setResetEscIfReassign("T");
@@ -573,6 +579,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setActivateDispositionManager("F");    
         ncType.setDfltDispMngDispCode(null);
         ncType.setDispSnValidate("O");
+        ncType.setLockDispSnFld("T");
         ncType.setDispRefDesigValidate("O");
         ncType.setSubtierSupplierValidate("N");
         ncType.setValidateRouting("N");
