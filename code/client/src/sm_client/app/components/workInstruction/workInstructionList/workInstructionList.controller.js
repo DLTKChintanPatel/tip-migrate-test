@@ -1,4 +1,4 @@
-// LINT_TAG 926DC5CC1238D9E4287E05792D8E794DC714B48993922E3B592DB5152E6BE5B1
+// LINT_TAG CECB16A7A64E3D978753E4669F0C518762EC837781C7AE15714AAAFC90414887
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
@@ -88,20 +88,23 @@ class WorkInstructionListController extends WorkInstructionController {
                 self.domain.workInstructions.selectedOperationStepIndex = null;
                 self.domain.workInstructions.selectedOperationStep = null;
 
-                if(this.domain.workInstructions.selectedRouting){
-                    if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
-                        this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-                        angular.element('#generalWorkInstructionListWarningModal').modal('show'); 
-                    }
-                    // else{
-                    //     this.clickOk();
-                    // }
-                }
+                // if(this.domain.workInstructions.selectedRouting){
+                //     if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
+                //         this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                //         angular.element('#generalWorkInstructionListWarningModal').modal('show'); 
+                //     }
+                //     // else{
+                //     //     this.clickOk();
+                //     // }
+                // }
                 self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
                 // else{
                 //     this.clickOk();
                 // }
                 this.setHeader();
+                if(this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.routeCode){
+                    this.findPartNumbers(this.domain.workInstructions.selectedRouting.routeCode);
+                }
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -604,6 +607,39 @@ class WorkInstructionListController extends WorkInstructionController {
             } 
         }
         return result;
+    }
+
+    findPartNumbers (routeCode) {
+        let deferred = this.$q.defer();
+        let params = {
+            "routeCode":          routeCode ? ( routeCode ).toUpperCase() : routeCode,
+            "businessUnit":       this.userData.businessUnit
+        };
+        this.dataService.getPartNumberList( params ).then( data =>{
+            if ( data.data.message ) {
+                this.warningMessage = data.data.message;
+                angular.element( '#generalWorkInstructionListWarningModal' ).modal( 'show' );
+                deferred.reject()
+            } else {
+                if(data.data.gItemMasterList && data.data.gItemMasterList.length > 1){
+                    this.openPartNumberFindForm( routeCode , data.data.gItemMasterList);
+                }
+                else if(data.data.gItemMasterList && data.data.gItemMasterList.length == 1){
+                    this.domain.workInstructions.selectedRouting.partNumber = data.data.gItemMasterList[0].partNumber;
+                    this.domain.workInstructions.selectedRouting.partRevision = data.data.gItemMasterList[0].partRevision;
+                    this.domain.workInstructions.header.partRevision = angular.copy(this.domain.workInstructions.selectedRouting.partRevision);
+                    this.domain.workInstructions.header.partNumber = angular.copy(this.domain.workInstructions.selectedRouting.partNumber);
+                }
+                else{
+                    // if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
+                        this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                        angular.element('#generalWorkInstructionListWarningModal').modal('show'); 
+                    // }
+                }
+                deferred.resolve()
+            }
+        } );
+        return deferred.promise
     }
 
 }

@@ -5,8 +5,8 @@
 <script src="./assets/layouts/layout/scripts/demo.min.js"></script>
 <!--<script src="./scripts/sortable.js"></script>-->
 <script>
-    function openTab(evt, cityName) {
-        console.log(evt, cityName);
+    function openTab(evt, idName) {
+        console.log(evt, idName);
         var i, tabcontent, tablinks;
         tabcontent = document.getElementsByClassName("tabcontent");
         for (i = 0; i < tabcontent.length; i++) {
@@ -18,11 +18,11 @@
             tablinks[i].className = tablinks[i].className.replace("active", "");
             tablinks[i].style.height = "";
         }
-        document.getElementById(cityName).style.display = "block";
+        document.getElementById(idName).style.display = "block";
 
         // if(!evt.currentTarget){
-        $("#" + cityName + "Tab").css("height", "40px");
-        $("#" + cityName + "Tab").addClass("active");
+        $("#" + idName + "Tab").css("height", "40px");
+        $("#" + idName + "Tab").addClass("active");
         // }
         // else{
         evt.target.style.height = "40px";

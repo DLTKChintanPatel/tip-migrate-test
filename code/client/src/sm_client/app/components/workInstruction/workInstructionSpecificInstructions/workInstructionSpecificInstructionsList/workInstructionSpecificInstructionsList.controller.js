@@ -1,4 +1,4 @@
-// LINT_TAG 28DB11F1B75D817F7D20B366FECCD0F0CBEEFA4F6DA80C8BFC5CE6D1A5BE8AAA
+// LINT_TAG E43B5E03FB900A0585179F8AE85625F6A21A29AB2E53578D97FA2B5B8D61048
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -25,6 +25,10 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         var self = this;
         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
            self.specificListGridData = [];
+        });
+
+        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
+            self.changeSeletedRow();
         });
 
         $scope.$on( 'tip:logout', () => {
@@ -145,6 +149,11 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             },
         ]
         return columns;
+    }
+
+    changeSeletedRow(){
+        let dataGrid = getGridInstance(this.specificListGridContainer);
+        dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
     }
 
 

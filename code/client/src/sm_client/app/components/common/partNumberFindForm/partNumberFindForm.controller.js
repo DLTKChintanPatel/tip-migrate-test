@@ -1,3 +1,4 @@
+// LINT_TAG 364407AD8ADEF574DCFF07BA464FF3CFDEA3B5BD442EAA471DC0D4744862E5A3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -258,13 +259,12 @@ export function openPartNumberFindForm ( pageScope, selectionModeSingle ) {
     }
     if(parentScope.pnQueryRouteCode){
         angular.element( '#fpnumResult' ).trigger( 'click' );
-        currentScope.findForm.routeCode = parentScope.pnQueryRouteCode
-        $("#pnFindFormRouteCode").attr('readonly', true);
-        currentScope.findPartNumbers();
+        currentScope.partNumberQueryListGridData = [];
+        currentScope.partNumberQueryListGridData= parentScope.pnData;
+        // currentScope.findPartNumbers();
     }
     else{
         currentScope.initialize();
-        $("#pnFindFormRouteCode").attr('readonly', false);
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }

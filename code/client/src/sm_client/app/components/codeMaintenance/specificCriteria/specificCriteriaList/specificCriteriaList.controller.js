@@ -1,3 +1,4 @@
+// LINT_TAG E85626EE1404D7B5BFC215BBD64F8A0F50D5F0A78364151D9C7D1A01433E8042
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -62,6 +63,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.domain.deleteDisable = true;
             this.domain.createNewDisable = true;
             this.domain.saveDataDisable = true;
+            this.domain.headerData = {}
             this.performQueryForWorkInsSpecCrit().then(() =>{
                 this.loadListData()
             });
@@ -251,7 +253,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 stepOrder: selectedOperationStep.stepOrder,
                 businessUnit: selectedOperationStep.businessUnit,
                 partNumber: currentRecord ? currentRecord.partNumber :"",
-                partRevision: currentRecord ? currentRecord.partRevision : ""
+                // partRevision: currentRecord ? currentRecord.partRevision : ""
             }
             this.dataService.getSpecificCriteriaList(params).then(data =>{
                 if(data.data.message){
