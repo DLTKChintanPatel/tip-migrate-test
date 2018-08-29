@@ -1,4 +1,4 @@
-// LINT_TAG 4EE72D79E9A2A7966C1673ACCBDA29B85E0E37B5BBA656DCC91F6F3814A73100
+// LINT_TAG 63BAAD83DAA52634384544EF253CA6C7E02B894FE52322F1A68017A3D41F7DB1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1286,7 +1286,6 @@ class SerialAssignController extends ComponentController {
     }
 
     manualAssignCancelClick() {
-        angular.autoAssignmentInProgress = false;
         if ( this.totalSerialAssign > 0 ) {
             this.warningMessage = this.vari[0].SERIAL_ASSIGN_CANCEL;
             this.assignCancelFlag = true;
