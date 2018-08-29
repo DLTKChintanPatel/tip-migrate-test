@@ -1,4 +1,4 @@
-// LINT_TAG CDE9400552CAD18373844A153E8EE6DBFAB2DC26D35D8E5A5E8CC96B768CC759
+// LINT_TAG 6D3301CE5C874DFD1AC8A1F71E37FD9295E19ADEA0F599EB165B4DCE4CC1F7C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1172,7 +1172,6 @@ public class ShopFloorService {
                 BeanUtils.copyProperties(request, gSerialAssignDTO);
                 gSerialAssignDTO.setSerialNum(serialNum);
                 serialList.add(gSerialAssignDTO);
-                lastSn = serialNum;
             }
             result.setGSerialAssign(serialList);
 
