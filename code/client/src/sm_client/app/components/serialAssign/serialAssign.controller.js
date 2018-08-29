@@ -1,4 +1,4 @@
-// LINT_TAG 63BAAD83DAA52634384544EF253CA6C7E02B894FE52322F1A68017A3D41F7DB1
+// LINT_TAG 8ACC5941CD1EF688AE38CA999289904BFCA0F276DC393CF830157A0CC2CC932F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1521,7 +1521,8 @@ class SerialAssignController extends ComponentController {
             "customerNumber":          customerNum,
             "serialAssignments":       serialNumberList,
             "lotQuantity":             serialNumberList.length,
-            "userAcceptedAllWarnings": this.userAcceptedWarningMsgs
+            "userAcceptedAllWarnings": this.userAcceptedWarningMsgs,
+            "autoAssigned":            this.autoAssignmentInProgress
         };
 
         this.serialAssignService.assignSerialNumbersToWO( params ).then ( ( data ) => {
