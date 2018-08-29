@@ -1,4 +1,4 @@
-// LINT_TAG 63BAAD83DAA52634384544EF253CA6C7E02B894FE52322F1A68017A3D41F7DB1
+// LINT_TAG F0C27DA85C3514C69E777E3297813E136D3E0C9925F577868675BAB14D25A2D8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -704,7 +704,7 @@ class SerialAssignController extends ComponentController {
             {
                 "id":             "tccReceiverNum",
                 "elementType":    "input",
-                "displayLabelID": "TRACE_CODE",
+                "displayLabelID": "RECEIVER_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
@@ -1730,11 +1730,17 @@ class SerialAssignController extends ComponentController {
         this.tccData.traceCode = '';
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
+            this.lookUpUIElementById.tccLotCode.isReadOnly = true;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = true;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = true;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
+            this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
         } else {
-            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
-            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
-            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
-            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+            this.lookUpUIElementById.tccLotCode.isReadOnly = true;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = true;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = true;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
+            this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
         }
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
@@ -1915,7 +1921,7 @@ class SerialAssignController extends ComponentController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
-                openTab(event, 'serialAssign')
+                angular.element('#serialAssign').trigger('click');
                 self.assignGridData = data.assignedSerialNumberList;
             }
         } );
