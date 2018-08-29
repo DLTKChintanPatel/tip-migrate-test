@@ -1,4 +1,4 @@
-// LINT_TAG BD0A104AA5C3355F222E0CE11389F52C5C44EE6D9FBF08BF79E5A095F3796E03
+// LINT_TAG 88F27AD72D219CFAD6E685129F77746B7F70B2EB0E29AC15D2D1B4DB90D7E1DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1305,7 +1305,7 @@ class SerialAssignController extends ComponentController {
     }
 
     simpleValidateInternalCustomerData () {
-        if ( this.snSetup.custSnValidate == "N" && this.snSetup.custSnValidate == "O" ) {
+        if ( this.snSetup.custSnValidate === "N" || this.snSetup.custSnValidate === "O" ) {
             return true; // value not required
         }
 
