@@ -1,4 +1,4 @@
-// LINT_TAG E6A1B1210F195B95454B90F13DEDBA163DDE15CC2A0FD22D4467BE95D4518862
+// LINT_TAG A6E5DAFDD0072DA03FC7863B246B2687049D896DF9B1E7A35E3F2A7754AA0E37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -263,13 +263,13 @@ class SerialAssignController extends ComponentController {
         gridConfig.columns = this.serialAssignService.getReassignListColumns( lang );
         gridConfig.height = 200;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'row',
+            "allowUpdating": true,
+            "allowDeleting": true,
+            "allowAdding": true
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            "editing.allowUpdating": 'true',
-            "editing.allowDeleting": 'true',
-            "editing.allowAdding":   'true',
+            "dataSource":            'vm.results'
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -308,7 +308,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowUpdating = ( e ) => {
             $log.info( 'onRowUpdating', e );
-            let defer = $.Deferred();
+            let defer = jQuery.Deferred();
             this.validateReassignRow( e.data, defer, e );
             e.cancel = defer.promise();
         };
@@ -318,7 +318,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
-            let defer = $.Deferred();
+            let defer = jQuery.Deferred();
             this.validateReassignRow( e.data, defer, e );
             e.cancel = defer.promise();
         };
@@ -1607,9 +1607,15 @@ class SerialAssignController extends ComponentController {
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
                     self.warningMessage = self.vari[0][data.message];
+                    if(data.messageData) {
+                        self.warningMessage = self.warningMessage.replace("%1%", data.messageData);
+                    }
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
                     self.warningMessage = data.message;
+                    if(data.messageData) {
+                        self.warningMessage = self.warningMessage.replace("%1%", data.messageData);
+                    }
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 }
             } else {
@@ -1979,6 +1985,7 @@ class SerialAssignController extends ComponentController {
     }
 
     setReassignModified () {
+        $log.info('setReassignModified');
         this.reassignModified = ( this.reassignGridData.length > 0 );
         this.reassignCount = this.reassignGridData.length;
     }
@@ -2011,7 +2018,7 @@ class SerialAssignController extends ComponentController {
                         defer.resolve();
                     }
                 } else {
-                    self.warningMessage = self.vari[0].SN_ASSIGN_NOT_FOUND;
+                    self.warningMessage = self.vari[0].PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING;
                     angular.element( "#snAssignWarnModel" ).modal( "show" );
                     defer.reject( self.warningMessage );
                 }
