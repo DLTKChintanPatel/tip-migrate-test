@@ -1,4 +1,4 @@
-// LINT_TAG E6A1B1210F195B95454B90F13DEDBA163DDE15CC2A0FD22D4467BE95D4518862
+// LINT_TAG E50A2C490A023A198D87ED4CE223C23D8772B6933ABF4C66CF1458BFA5F8AAA8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -263,13 +263,16 @@ class SerialAssignController extends ComponentController {
         gridConfig.columns = this.serialAssignService.getReassignListColumns( lang );
         gridConfig.height = 200;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'row',
+            "allowUpdating": true,
+            "allowDeleting": true,
+            "allowAdding": true
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            "editing.allowUpdating": 'true',
-            "editing.allowDeleting": 'true',
-            "editing.allowAdding":   'true',
+            "dataSource":            'vm.results'
+//            "editing.allowUpdating": 'true',
+//            "editing.allowDeleting": 'true',
+//            "editing.allowAdding":   'true',
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -308,7 +311,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowUpdating = ( e ) => {
             $log.info( 'onRowUpdating', e );
-            let defer = $.Deferred();
+            let defer = jQuery.Deferred();
             this.validateReassignRow( e.data, defer, e );
             e.cancel = defer.promise();
         };
@@ -318,7 +321,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
-            let defer = $.Deferred();
+            let defer = jQuery.Deferred();
             this.validateReassignRow( e.data, defer, e );
             e.cancel = defer.promise();
         };
@@ -1979,6 +1982,7 @@ class SerialAssignController extends ComponentController {
     }
 
     setReassignModified () {
+        $log.info('setReassignModified');
         this.reassignModified = ( this.reassignGridData.length > 0 );
         this.reassignCount = this.reassignGridData.length;
     }
