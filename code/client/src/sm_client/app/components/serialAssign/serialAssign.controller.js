@@ -1,4 +1,4 @@
-// LINT_TAG F3AF26F92D603FE19DDE4E9AA90BB83A23D5653D17E546F6659383A1BB0A43C0
+// LINT_TAG 5C789C050747A19D64C76AC5247859B01D23B447DFE962796CC6AEA0FA7A7B11
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1047,13 +1047,15 @@ class SerialAssignController extends ComponentController {
             if ( result && result.length > 0 ) {
                 for ( let i = 0; i < result.length; i++ ) {
                     if ( result[i] == this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ) {
-                        this.lookUpUIElementById.partNumber.isImportant = true;
                         this.partIsOnHold = true;
-                        this.enableDisableFields();
-                        this.focusId = 'workOrder';
-                        this.doFocus();
                     }
                 }
+            }
+            this.lookUpUIElementById.partNumber.isImportant = this.partIsOnHold;
+            this.enableDisableFields();
+            if (this.partIsOnHold) {
+                this.focusId = 'workOrder';
+                this.doFocus();
             }
         } );
     }
