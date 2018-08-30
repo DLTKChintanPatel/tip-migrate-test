@@ -66,8 +66,8 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? angular.copy( this.ipcommoncriteriadomain.modifiedCritRecord ) : angular.copy( this.ipcommoncriteriadomain.selectedListRow );
         if ( this.critRecord ) {
-            // this.dateApproved = this.frmtDateToDate(this.critRecord.dateApproved);
-            // this.dateCompleted = this.frmtDateToDate(this.critRecord.dateCompleted);
+            this.dateApproved = this.dateToFrmtDateDetailed(this.critRecord.dateApproved);
+            this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);
             if ( this.critRecord.isReviewTextRevised == 'F' ) {
                 this.loadReviewCommentMemoText();
             } else {

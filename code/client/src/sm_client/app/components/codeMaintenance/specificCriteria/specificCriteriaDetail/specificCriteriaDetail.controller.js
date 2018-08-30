@@ -107,6 +107,10 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER
         this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME
         this.specificCriteriaHistoryList = []
+
+        if(this.$state.current.name.includes("workinstruction")){
+            $("#workInstructionIpSpecificCriteria").addClass("active");
+        }
     }
 
     initAttachmentBars () {

@@ -14,6 +14,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         this.specificCriteriaReviewService = specificCriteriaReviewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.specificcriteriadomain = specificcriteriadomain;
+        this.$state = $state;
 
         var self = this;
 
@@ -59,6 +60,10 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         // this.readyForApprDisable = false;
         // this.markAsApprDisable = false;
         this.loadDataOnScreen();
+
+        if(this.$state.current.name.includes("workinstruction")){
+            $("#workInstructionIpSpecificCriteria").addClass("active")
+        }
     }
 
     loadDataOnScreen(){

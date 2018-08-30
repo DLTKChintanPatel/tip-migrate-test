@@ -53,10 +53,13 @@ class SpecificCriteriaUsageController extends SpecificCriteriaController {
             self.loadListData();
          });
 
-            this.domain.createNewDisable = true;
-            this.critRecord ={}
+        this.domain.createNewDisable = true;
+        this.critRecord ={}
         //     // this.domain.deleteDisable = true;
-            this.loadListData()
+        this.loadListData()
+        if(this.$state.current.name.includes("workinstruction")){
+            $("#workInstructionIpSpecificCriteria").addClass("active");
+        }
     }
 
     loadListData(){
