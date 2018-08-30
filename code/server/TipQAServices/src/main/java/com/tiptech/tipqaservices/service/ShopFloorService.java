@@ -1,4 +1,4 @@
-// LINT_TAG 1AEBFFC8384D13558DEFB8CFE552405190C504AB1F1DE6A1898FFCAEF2FF7141
+// LINT_TAG 86ECB2BDCADE1F8E9643FDC9A323A25467AAE7186F69A3E1867E155661AA73E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1211,7 +1211,7 @@ public class ShopFloorService {
             List<String> areExternallyManaged = new ArrayList<>();
             for(GSerialAssignDTO serialAssign : request.getSerialAssignments()) {
                 GItemMaster itemMaster = itemDAO.getItemMaster(serialAssign.getPartNumber(), buList);
-                if("T".equals(itemMaster.getExternallyManaged())) {
+                if(itemMaster != null && "T".equals(itemMaster.getExternallyManaged())) {
                     boolean inList = false;
                     for(String partNumber : areExternallyManaged) {
                         if(partNumber.equals(serialAssign.getPartNumber())) {
@@ -1256,6 +1256,13 @@ public class ShopFloorService {
                             gSerialAssign.setRawUid(resDto.getRawUid());
                             gSerialAssign.setConcatenatedUid(resDto.getConcatenatedUid());
                         }
+                        gSerialAssign.setPartNumber(partNumber);
+                        gSerialAssign.setWorkOrder(request.getWorkOrder());
+                        gSerialAssign.setLastOperation(opCode);
+                        gSerialAssign.setRevision(1);
+                    } else {
+                        gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
+                        gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
                         gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
