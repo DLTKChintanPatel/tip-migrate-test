@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class ScheduledTaskExecutorService {
     
-    private static ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+    private static ScheduledExecutorService executor = Executors.newScheduledThreadPool(20);
     
     public static ScheduledExecutorService getInstance(){
         System.out.println("ScheduledExecutor Service instance returned");

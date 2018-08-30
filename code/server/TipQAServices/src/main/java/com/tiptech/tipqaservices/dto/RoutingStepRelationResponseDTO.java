@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -15,6 +16,7 @@ import java.util.List;
  */
 public class RoutingStepRelationResponseDTO extends BaseDTO{
     private List<GRouteOperationSteps> operationSteps;
+    private GRouteCode gRouteCode;
 
     public List<GRouteOperationSteps> getOperationSteps() {
         return operationSteps;
@@ -23,4 +25,14 @@ public class RoutingStepRelationResponseDTO extends BaseDTO{
     public void setOperationSteps(List<GRouteOperationSteps> operationSteps) {
         this.operationSteps = operationSteps;
     }
+
+    public GRouteCode getgRouteCode() {
+        return gRouteCode;
+    }
+
+    public void setgRouteCode(GRouteCode gRouteCode) {
+        this.gRouteCode = gRouteCode;
+    }
+    
+    
 }

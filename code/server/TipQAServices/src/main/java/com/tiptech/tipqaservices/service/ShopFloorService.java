@@ -1,4 +1,4 @@
-// LINT_TAG 9B15E2A1D55A53F21F9CD0FCB8C7AF18092E8C218B4A1D164A321E900386C38B
+// LINT_TAG BE19CFD2471691C0AE94FEC636DA1B7227F50B84D5F1BFCD516C643AB4DADCCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,7 +88,6 @@ import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
@@ -1010,6 +1009,14 @@ public class ShopFloorService {
                 }
             }
         }
+        if (request.isAutoAssigned()) {
+            GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), buList, session);
+            List<GSerialAssignDTO> serialList = request.getSerialAssignments();
+            if (serialList.size() > 0) {
+                gItemMaster.setLastSerialNumberUsed(serialList.get(serialList.size() - 1).getSerialNum());
+                itemDAO.updateItemMaster(gItemMaster);
+            }
+        }
         return response;  
     }
 
@@ -1029,8 +1036,6 @@ public class ShopFloorService {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            
-            boolean result = false;
             
             SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());            
             
@@ -1064,39 +1069,39 @@ public class ShopFloorService {
         return response;
     }
 
-    public AssignedSerialNumberForWorkOrderResponseDTO autoAssignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
-        AssignedSerialNumberForWorkOrderResponseDTO response = null;
+    public SerialAssignResponseDTO autoGenerateSerialNumbers ( SerialAssignRequestDTO request ) throws Exception {
+        SerialAssignResponseDTO response = null;
         
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         
         try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
+            //tx = session.beginTransaction();
+            //tx.setTimeout(1000);
             
-            boolean result = false;
+            //boolean result = false;
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
             SnSetup snSetup = snSetUpDAO.getSnSetup(request.getBusinessUnit());
             String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();
             
-            SerialAssignResponseDTO serialAssignResponseDTO = setupAutoAssignSerialNumbersForWO(buList, snUniqueOrSnPn, request, session);
-            if(serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
-                response = new AssignedSerialNumberForWorkOrderResponseDTO();
-                response.setMessageType(serialAssignResponseDTO.getMessageType());
-                response.setMessage(serialAssignResponseDTO.getMessage());
-                return response;
-            }
+            response = setupAutoGenerateSerialNumbers(buList, snUniqueOrSnPn, request, session);
+            //if(serialAssignResponseDTO.getMessageType() == EnumTypes.MESSAGE_TYPE.ERROR) {
+            //    response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            //    response.setMessageType(serialAssignResponseDTO.getMessageType());
+            //    response.setMessage(serialAssignResponseDTO.getMessage());
+            //    return response;
+            //}
+            //
+            //List<GSerialAssignDTO> aList = serialAssignResponseDTO.getSerialAssignments();
+            //request.setGSerialAssign(aList);
             
-            List<GSerialAssignDTO> aList = serialAssignResponseDTO.getSerialAssignments();
-            request.setGSerialAssign(aList);
+            //response = assignSerialNumbersToWO( snSetup, request, session );
             
-            response = assignSerialNumbersToWO( snSetup, request, session );
-            
-            tx.commit();
+            //tx.commit();
 
         } catch ( Exception e ) {
-            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response = new SerialAssignResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             if ( tx != null ) {
@@ -1108,7 +1113,7 @@ public class ShopFloorService {
         return response;
     }
 
-    private SerialAssignResponseDTO setupAutoAssignSerialNumbersForWO( List<String> buList, String snUniqueOrSnPn, SerialAssignRequestDTO request, Session session) throws Exception {
+    private SerialAssignResponseDTO setupAutoGenerateSerialNumbers( List<String> buList, String snUniqueOrSnPn, SerialAssignRequestDTO request, Session session) throws Exception {
         SerialAssignResponseDTO result = new SerialAssignResponseDTO();
         result.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         GItemMaster gItemMaster = itemDAO.getItemMaster(request.getPartNumber(), buList, session);
@@ -1169,19 +1174,19 @@ public class ShopFloorService {
             }
 
             List<GSerialAssignDTO> serialList = new ArrayList<>();
-            String lastSn = startingSerial;
-
+            //String lastSn = null;
+            
             for (String serialNum : response.getSerialNumbers() ) {
                 GSerialAssignDTO gSerialAssignDTO = new GSerialAssignDTO();
                 BeanUtils.copyProperties(request, gSerialAssignDTO);
                 gSerialAssignDTO.setSerialNum(serialNum);
                 serialList.add(gSerialAssignDTO);
-                lastSn = serialNum;
+                //lastSn = serialNum;
             }
             result.setGSerialAssign(serialList);
 
-            gItemMaster.setLastSerialNumberUsed(lastSn);
-            itemDAO.updateItemMaster(gItemMaster);
+            //gItemMaster.setLastSerialNumberUsed(lastSn);
+            //itemDAO.updateItemMaster(gItemMaster);
         }
 
         return result;
@@ -2136,12 +2141,12 @@ public class ShopFloorService {
     public WorkInstructionListResponseDTO getWorkInstructionList(WorkInstructionListRequestDTO req){
        WorkInstructionListResponseDTO response = new WorkInstructionListResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList);
+       List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode());
        response.setSpecInstructionList(instructionList);
        return response;
    }
     
-   public SuccessDTO deletespecificinstructiondata(DeleteSpecificInstructionRequestDTO req){
+   public SuccessDTO deleteSpecificInstructionData(DeleteSpecificInstructionRequestDTO req){
        SuccessDTO response = new SuccessDTO();
        SnSpecInstructions instructions = req.getSpecInstructions();
        instructions.setRStatus("I");
