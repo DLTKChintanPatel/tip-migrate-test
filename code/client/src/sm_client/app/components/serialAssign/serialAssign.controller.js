@@ -1,4 +1,4 @@
-// LINT_TAG A6E5DAFDD0072DA03FC7863B246B2687049D896DF9B1E7A35E3F2A7754AA0E37
+// LINT_TAG F3AF26F92D603FE19DDE4E9AA90BB83A23D5653D17E546F6659383A1BB0A43C0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -52,6 +52,9 @@ class SerialAssignController extends ComponentController {
                 this.proceedRevDiff = false;
                 this.customerData = {};
                 this.autoAssignmentInProgress = false;
+                this.softValidateReassignRow = false;
+                this.softValidateReassignRowConfirm = false;
+                this.softValidateReassignRowFunc = null;
 
                 this.headerData = {};
                 this.headerData.operator = this.userData.loginId;
@@ -766,7 +769,11 @@ class SerialAssignController extends ComponentController {
 
     clickWarningYes () {
         angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
-        if ( this.validatingPhantomPart ) {
+        if ( this.softValidateReassignRow ) {
+            this.softValidateReassignRow = false;
+            this.softValidateReassignRowConfirm = true;
+            this.softValidateReassignRowFunc();
+        } else if ( this.validatingPhantomPart ) {
             this.assignPhantomPart();
         } else if ( this.serialAddCancel ) {
             this.assignGridData = [];
@@ -814,6 +821,10 @@ class SerialAssignController extends ComponentController {
             this.workOrderData.partNumber = this.origWoPartNumber;
         }
 
+        
+        this.softValidateReassignRow = false;
+        this.softValidateReassignRowConfirm = false;
+        this.softValidateReassignRowFunc = null;
         this.validatingPhantomPart = false;
         this.serialQtyExceeded = false;
         this.serialAddCancel = false;
@@ -2007,20 +2018,31 @@ class SerialAssignController extends ComponentController {
                 defer.reject( "Attempting to Validate Reassign record" );
                 e.cancel = true;
             } else {
-                if ( data.data.serialAssign && data.data.serialAssign.workOrder != "" ) {
+                if ( (data.data.serialAssign && data.data.serialAssign.workOrder != "") || (this.snSetup.snValidate === 'O' || (this.snSetup.snValidate === 'L' && this.softValidateReassignRowConfirm)) ) {
+                    this.softValidateReassignRowConfirm = false;
+                    this.softValidateReassignRowFunc = null;
                     let cntExceeded = ( self.getSerialQtyToAssign() <= self.reassignGridData.length );
                     if ( self.snGtrThanWoQty == "P" && cntExceeded ) {
                         self.warningMessage = self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
                         angular.element( '#snAssignWarnModel' ).modal( 'show' );
                         defer.reject( self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY );
                     } else {
-                        row.prevWorkOrder = data.data.serialAssign.workOrder;
+                        if(data.data.serialAssign && data.data.serialAssign.workOrder) {
+                            row.prevWorkOrder = data.data.serialAssign.workOrder;
+                        }
                         defer.resolve();
                     }
                 } else {
-                    self.warningMessage = self.vari[0].PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING;
-                    angular.element( "#snAssignWarnModel" ).modal( "show" );
-                    defer.reject( self.warningMessage );
+                    if(this.snSetup.snValidate === 'V') {
+                        self.warningMessage = self.vari[0].PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING;
+                        angular.element( "#snAssignWarnModel" ).modal( "show" );
+                        defer.reject( self.warningMessage );
+                    } else {
+                        this.softValidateReassignRowFunc = () => { this.validateReassignRow(row, defer, e) };
+                        this.softValidateReassignRow = true;
+                        this.warningMessage = self.vari[0].THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE;
+                        angular.element( "#sfeSnAssignYesNoModel" ).modal( "show" );
+                    }
                 }
             }
         } );
