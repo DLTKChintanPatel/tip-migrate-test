@@ -7,6 +7,17 @@ let tipSplitter = angular.module('tipSplitter', [])
 .directive('tipSplitter', splitterComponent)
 .directive('tipPane', paneComponent);
 
+
+function observeSizeChange(splitter, firstPane, secondPane, splitterGenericName) {
+    const splitterElement = document.getElementById(splitterGenericName);
+    const observerConfig = { childList: true, subtree: true };
+    const observer = new MutationObserver(() => {
+        splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
+    });
+
+    observer.observe(splitterElement, observerConfig);
+}
+
 export function hideFirstPane(splitterGenericName){
     let splitter = document.getElementById(splitterGenericName) && angular.element(document.getElementById(splitterGenericName));
     let firstPane = document.getElementById(splitterGenericName + "_pane_0") && angular.element(document.getElementById(splitterGenericName + "_pane_0"));
@@ -42,7 +53,7 @@ export function hideFirstPane(splitterGenericName){
         }
     }
   }
-  
+
 export function showFirstPane(splitterGenericName){
     let splitter = angular.element(document.getElementById(splitterGenericName));
     let firstPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
@@ -88,7 +99,10 @@ export function showFirstPane(splitterGenericName){
                 splitHandler.css("width", handlerWidth);
                 size += handlerWidth;
                 secondPane.css("left", size);
+
                 splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
+
+                observeSizeChange(splitter, firstPane, secondPane, splitterGenericName);
             }
         });
 }

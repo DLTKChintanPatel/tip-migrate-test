@@ -1,4 +1,4 @@
-// LINT_TAG B00E72CD0785098B0CDCA700125B853F879657FEA3BF27DFD34123DED20DA6AE
+// LINT_TAG 543054EA0F4149AE1F1609368E48F79391F1BB903EBBFC8E3F215FB781455FD6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1391,6 +1391,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     //Show View Clocked Time model
     getViewTimeData () {
+        this.viewTimeGridConfig = this.getViewTimeGridConfig();
         if ( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder ) {
             let params = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -1409,13 +1410,15 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             this.viewTimeGridData = [];
                         }
-                        this.viewTimeGridConfig = this.getViewTimeGridConfig();
+                        var dataGrid = getGridInstance( this.viewTimeGridContainer );
+                        setTimeout( function(){
+                            dataGrid.refresh();
+                        }, 300)
                     }
                 } );
         } else {
             angular.element( "#viewClockedTime" ).modal( "show" );
             this.viewTimeGridData = [];
-            this.viewTimeGridConfig = this.getViewTimeGridConfig();
         }
     }
 
@@ -1427,14 +1430,16 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( self.viewClockedTimeContainer );
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                this.timeClockedRowData = e.component.getSelectedRowsData( 0 )[0];
-                // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
-                if ( self.timeClockedRowData ) {
-                    this.setViewTimeHeader( self.timeClockedRowData );
+            var dataGrid = getGridInstance( self.viewTimeGridContainer );
+            if ( dataGrid ) {
+                var keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.timeClockedRowData = e.component.getSelectedRowsData( 0 )[0];
+                    // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
+                    if ( self.timeClockedRowData ) {
+                        this.setViewTimeHeader( self.timeClockedRowData );
+                    }
                 }
             }
         };
@@ -1445,7 +1450,7 @@ class ShopFloorExecutionController extends ComponentController {
                 // this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
                 // this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
                 // this.domain.setSelectedClockedListRow(rowData);
-                this.changeViewTimeSelectedRow();
+                // this.changeViewTimeSelectedRow();
                 this.setViewTimeHeader( rowData );
             }
         };
@@ -2308,9 +2313,12 @@ class ShopFloorExecutionController extends ComponentController {
         if(!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")){
             this.getWitnessTransQuantity();
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
-        }else{
-            //this.completionQty = workOrderQty - mfgQty;
+        }else if ( !completeAll ){
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
+        }
+        else{
+            this.completionQty = workOrderQty - mfgQty;
+            //angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
         }
     }
 
@@ -3021,16 +3029,16 @@ class ShopFloorExecutionController extends ComponentController {
                     if ( typeof this.customElementData[key] == 'undefined' ) {
                         data.elementValue = "";
                     } else if ( this.customElementData[key] instanceof Date ) {
-                        data.elementValue = this.customElementData[key]? this.dateToFrmtDateDetailed(this.customElementData[key]) : null;
+                        data.elementValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                     }
                     else {
                         data.elementValue = this.customElementData[key].toString();
                     }
                     if (this.customElementData[key + 'ev2'] instanceof Date) {
-                        data.elementValue2 = this.customElementData[key + 'ev2']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev2']) : null;
+                        data.elementValue2 = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                     }
                     if (this.customElementData[key + 'ev3'] instanceof Date) {
-                        data.elementValue3 = this.customElementData[key + 'ev3']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev3']) : null;
+                        data.elementValue3 = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
                     }
                     customElementDataDTO.push( data );
                 }
