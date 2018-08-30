@@ -1,4 +1,4 @@
-// LINT_TAG 276063A69D04B9422AA75E1C2A85C06AD7F239BE0CE8C3B9DFC3C652EC4F1EE9
+// LINT_TAG 78F19EC32E07385AB5E809954D4DF5DE0B931D020CE9D16660F20B0D56E95110
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -249,11 +249,11 @@ class SfeListController extends ShopFloorExecutionController {
                 if ( keys.length == 0 && lastSelectedRow == null ) {
                     e.component.selectRowsByIndexes ( 0 );
                     self.sfeRowData = e.component.getSelectedRowsData ( 0 )[0];
-                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false );
+                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false, 0 );
                 } else if ( lastSelectedRow >= 0 ) {
                     e.component.selectRowsByIndexes ( lastSelectedRow );
                     self.sfeRowData = e.component.getSelectedRowsData ( 0 )[0];
-                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false );
+                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false, 0 );
                 }
 
                 self.domain.current.mapSource.filter( filter ? filter : null );
