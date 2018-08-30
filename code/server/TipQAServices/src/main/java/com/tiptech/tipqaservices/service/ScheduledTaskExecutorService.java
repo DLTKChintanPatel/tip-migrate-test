@@ -1,3 +1,4 @@
+// LINT_TAG 7069746F27947D5B1CA3508940469A871D837A05E1BD197378E0447081510CE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import javax.annotation.PreDestroy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 /**
@@ -46,6 +48,11 @@ public class ScheduledTaskExecutorService {
         } catch (InterruptedException e) {
             throw new IllegalStateException(e);
         }
+    }
+    
+    @PreDestroy
+    public void destroy() {
+        //TODO implement
     }
     
 }
