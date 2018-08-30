@@ -1,4 +1,4 @@
-// LINT_TAG E50A2C490A023A198D87ED4CE223C23D8772B6933ABF4C66CF1458BFA5F8AAA8
+// LINT_TAG B5CF7FBAC7715E06F2E79BCF26B41B8BCA4C8E7F1CF10B5F60099F446A395967
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -270,9 +270,6 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results'
-//            "editing.allowUpdating": 'true',
-//            "editing.allowDeleting": 'true',
-//            "editing.allowAdding":   'true',
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -1610,9 +1607,15 @@ class SerialAssignController extends ComponentController {
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
                     self.warningMessage = self.vari[0][data.message];
+                    if(data.messageData) {
+                        self.warningMessage = self.warningMessage.replace("%1%", data.messageData);
+                    }
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
                     self.warningMessage = data.message;
+                    if(data.messageData) {
+                        self.warningMessage = self.warningMessage.replace("%1%", data.messageData);
+                    }
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 }
             } else {
