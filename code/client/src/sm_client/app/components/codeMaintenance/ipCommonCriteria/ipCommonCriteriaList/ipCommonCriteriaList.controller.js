@@ -30,9 +30,11 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.ipcommoncriteriadomain.deleteDisable = true;
         if(this.ipcommoncriteriadomain.accessType != "E"){
             this.ipcommoncriteriadomain.createNewDisable = true;
+            this.ipcommoncriteriadomain.deleteDisable = true;
         }
         else{
             this.ipcommoncriteriadomain.createNewDisable = false;
+            this.ipcommoncriteriadomain.deleteDisable = false;
         }
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
@@ -81,6 +83,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.repaintGrid = true;
             this.ipcommoncriteriadomain.newQueryExecuted = false;
             this.ipcommoncriteriadomain.currentRecordIndex = 0;
+        }
+        if(!this.ipCommonCriteriaList || this.ipCommonCriteriaList.length == 0){
+            this.ipcommoncriteriadomain.deleteDisable = true;
         }
     }
 

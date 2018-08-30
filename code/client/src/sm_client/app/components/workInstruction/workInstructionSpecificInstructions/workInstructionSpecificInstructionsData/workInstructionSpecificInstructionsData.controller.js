@@ -100,6 +100,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                  self.springlogout();
              }
          } );
+         $("#workInstructionSpecificInstructions").addClass("active");
 
     }
 

@@ -179,6 +179,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.enableDisableMeasurmentReq();
             this.handleTolearenceTypeSelection();
             this.methodChanged();
+            this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                 this.loadInstructionMemoText();
             } else {
@@ -700,6 +701,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.getAqlSampleListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
+            this.inspectLevelChanged();
         }
         if ( this.critRecord.classification ) {
             this.populateDescriptionField( "classificationCodeDesc", "description", "classification", this.classCodeList );

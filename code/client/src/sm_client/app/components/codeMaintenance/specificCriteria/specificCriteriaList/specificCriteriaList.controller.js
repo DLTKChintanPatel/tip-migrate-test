@@ -64,6 +64,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.domain.createNewDisable = true;
             this.domain.saveDataDisable = true;
             this.domain.headerData = {}
+            $("#workInstructionIpSpecificCriteria").addClass("active");
             this.performQueryForWorkInsSpecCrit().then(() =>{
                 this.loadListData()
             });
