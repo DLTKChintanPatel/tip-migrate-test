@@ -1346,7 +1346,7 @@ $screen-md-min: 992px !default;
 .inner-scroll
 {
   overflow-x:hidden;
-  overflow-y:scroll;
+  overflow-y:auto;
   height:calc(100vh - 8vh);
 }
 
@@ -3695,7 +3695,7 @@ div[dx-chart] {
 
 .fa-arrows-h:before {
   content: "\f07e";
-}	
+}
 
 .orgchart .node {
   width: auto !important;
@@ -3808,13 +3808,13 @@ ul.breadcrumb li a:hover {
 
 
 /* Bg Splitter */
-.split-panes 
+.split-panes
 {
   position: relative;
   height: 100%;
 }
 
-.split-panes > .split-handler 
+.split-panes > .split-handler
 {
   background: transparent;
   position: absolute;
@@ -3824,7 +3824,7 @@ ul.breadcrumb li a:hover {
   background-position: 50%;
 }
 
-/* Horizontal */ 
+/* Horizontal */
 
 .split-panes.horizontal > .split-handler
 {
@@ -3844,7 +3844,7 @@ ul.breadcrumb li a:hover {
 
 .split-panes.horizontal > .split-pane1
 {
-  width: 50%; 
+  width: 50%;
   left: 0;
 }
 
@@ -3859,7 +3859,7 @@ ul.breadcrumb li a:hover {
 .split-panes.vertical > .split-handler
 {
   height: 10px;
-  top: 50%; 
+  top: 50%;
   left: 0px;
   right: 0px;
   width: 100%;
@@ -3876,7 +3876,7 @@ ul.breadcrumb li a:hover {
 
 .split-panes.vertical > .split-pane1
 {
-  height: 50%; 
+  height: 50%;
 }
 
 .split-panes.vertical > .split-pane2
