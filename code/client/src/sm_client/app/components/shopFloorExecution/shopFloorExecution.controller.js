@@ -2313,9 +2313,12 @@ class ShopFloorExecutionController extends ComponentController {
         if(!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")){
             this.getWitnessTransQuantity();
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
-        }else{
-            //this.completionQty = workOrderQty - mfgQty;
+        }else if ( !completeAll ){
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
+        }
+        else{
+            this.completionQty = workOrderQty - mfgQty;
+            //angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
         }
     }
 
