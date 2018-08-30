@@ -749,6 +749,11 @@ public class DeviceApprovalService {
         long stepOrderSub = 0L;
         boolean sameOp;
 
+        //Process T/I exceptions only for serialized transactions
+        if (nullOrEmpty(snUpperLevel.getUlSerialNumber())) {
+            return resultList;
+        }
+            
         // rjw 10/11/2016 #32602 - Fix sorting issue, Hashmap doesn't sort, LinkedHashMap preserves order.
         //  So just add it in correct order and retrieve values by keyset order
         LinkedHashMap<Integer, String> opMap = new LinkedHashMap();

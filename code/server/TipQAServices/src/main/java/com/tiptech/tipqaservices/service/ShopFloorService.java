@@ -1,4 +1,4 @@
-// LINT_TAG BE19CFD2471691C0AE94FEC636DA1B7227F50B84D5F1BFCD516C643AB4DADCCF
+// LINT_TAG 1AEBFFC8384D13558DEFB8CFE552405190C504AB1F1DE6A1898FFCAEF2FF7141
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1208,48 +1208,70 @@ public class ShopFloorService {
             }
             
             SnSetup snSetup = snProcDAO.getSnSetup( request.getBusinessUnit() );
-            GOperation gOperation = operationDAO.getOperation(snSetup.getDfltReAsgnOpcde(), buList);
-            String opCode = "NOOP FOUND";
-
-            if (!isNull(gOperation)) {
-                opCode = gOperation.getOperationCode();
-            }
-            
-            List<GSerialAssign> gsaList = new ArrayList<>();
-            String partNumber = request.getPartNumber();
-            String partRevision = "";
-            for (GSerialAssignDTO serialAssignment: request.getSerialAssignments() ) {
-                partRevision = serialAssignment.getPartRevision();
-                GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit() );
-                if (!isNull(gSerialAssign)) {
-                    if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
-                            && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
-                                UidDTO uDto = new UidDTO();
-                                uDto.setStoredUid( gSerialAssign.getStoredUid() );
-                                uDto.setRawUid( gSerialAssign.getRawUid() );
-                                uDto.setConcatenatedUid( gSerialAssign.getConcatenatedUid() );
-                                Map<String,String> uidParts = serialService.deconstructUid( uDto );
-                                UidDTO resDto = serialService.buildUid( uidParts.get( "agencyCode" ), uidParts.get( "enterpriseId" ), partNumber, uidParts.get( "serialNumber" ) ); ;
-                                gSerialAssign.setStoredUid( resDto.getStoredUid() );
-                                gSerialAssign.setRawUid( resDto.getRawUid() );
-                                gSerialAssign.setConcatenatedUid( resDto.getConcatenatedUid() );
-                            }
-                    gSerialAssign.setPartNumber(partNumber);
-                    gSerialAssign.setWorkOrder(request.getWorkOrder());
-                    gSerialAssign.setLastOperation(opCode);
-                    gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
+            List<String> areExternallyManaged = new ArrayList<>();
+            for(GSerialAssignDTO serialAssign : request.getSerialAssignments()) {
+                GItemMaster itemMaster = itemDAO.getItemMaster(serialAssign.getPartNumber(), buList);
+                if("T".equals(itemMaster.getExternallyManaged())) {
+                    boolean inList = false;
+                    for(String partNumber : areExternallyManaged) {
+                        if(partNumber.equals(serialAssign.getPartNumber())) {
+                            inList = true;
+                            break;
+                        }
+                    }
+                    if(!inList) {
+                        areExternallyManaged.add(serialAssign.getPartNumber());
+                    }
                 }
-                gsaList.add( gSerialAssign );
             }
-            boolean result = snProcDAO.reassignSerialNumbersToWO( buList, userInfo.getBusinessUnit(), gsaList, request.getPartNumber(), partRevision, request.getWorkOrder(), gOperation );
+            if (areExternallyManaged.size() > 0 && !("T".equals(snSetup.getAllowSuppressExtParts()))) {
+                response = new AssignedSerialNumberForWorkOrderResponseDTO();
+                response.setMessage("EXTERNALLY_MANAGED_PART_NUMBERS_MAY_NOT_BE_REASSIGNED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                response.setMessageData(String.join(", ", areExternallyManaged));
+            } else {
+                GOperation gOperation = operationDAO.getOperation(snSetup.getDfltReAsgnOpcde(), buList);
+                String opCode = "NOOP FOUND";
 
-            if (result) {
-                WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
-                woRequest.setWorkOrder(request.getWorkOrder());
-                woRequest.setBusinessUnit(request.getBusinessUnit());
-                response = getAssignedSerialNumberForWO(woRequest);
+                if (!isNull(gOperation)) {
+                    opCode = gOperation.getOperationCode();
+                }
+
+                List<GSerialAssign> gsaList = new ArrayList<>();
+                String partNumber = request.getPartNumber();
+                String partRevision = "";
+                for (GSerialAssignDTO serialAssignment : request.getSerialAssignments()) {
+                    partRevision = serialAssignment.getPartRevision();
+                    GSerialAssign gSerialAssign = snProcDAO.getGSerialAssignRecord(serialAssignment.getSerialNum(), serialAssignment.getPartNumber(), request.getBusinessUnit());
+                    if (!isNull(gSerialAssign)) {
+                        if ("T".equals(updateUid) && !partNumber.equals(gSerialAssign.getPartNumber())
+                                && org.apache.commons.lang.StringUtils.isNotEmpty(gSerialAssign.getRawUid())) {
+                            UidDTO uDto = new UidDTO();
+                            uDto.setStoredUid(gSerialAssign.getStoredUid());
+                            uDto.setRawUid(gSerialAssign.getRawUid());
+                            uDto.setConcatenatedUid(gSerialAssign.getConcatenatedUid());
+                            Map<String, String> uidParts = serialService.deconstructUid(uDto);
+                            UidDTO resDto = serialService.buildUid(uidParts.get("agencyCode"), uidParts.get("enterpriseId"), partNumber, uidParts.get("serialNumber"));;
+                            gSerialAssign.setStoredUid(resDto.getStoredUid());
+                            gSerialAssign.setRawUid(resDto.getRawUid());
+                            gSerialAssign.setConcatenatedUid(resDto.getConcatenatedUid());
+                        }
+                        gSerialAssign.setPartNumber(partNumber);
+                        gSerialAssign.setWorkOrder(request.getWorkOrder());
+                        gSerialAssign.setLastOperation(opCode);
+                        gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
+                    }
+                    gsaList.add(gSerialAssign);
+                }
+                boolean result = snProcDAO.reassignSerialNumbersToWO(buList, userInfo.getBusinessUnit(), gsaList, request.getPartNumber(), partRevision, request.getWorkOrder(), gOperation);
+
+                if (result) {
+                    WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
+                    woRequest.setWorkOrder(request.getWorkOrder());
+                    woRequest.setBusinessUnit(request.getBusinessUnit());
+                    response = getAssignedSerialNumberForWO(woRequest);
+                }
             }
-
         } catch ( ParseException e ) {
             response = new AssignedSerialNumberForWorkOrderResponseDTO();
             response.setMessage(e.getMessage());
