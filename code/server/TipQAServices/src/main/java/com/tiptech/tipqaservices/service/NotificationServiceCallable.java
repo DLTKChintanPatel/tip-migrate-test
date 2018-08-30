@@ -1,4 +1,4 @@
-// LINT_TAG 2595AB177DE3009A94BA49CB0D19231C3793BC91179144016219EB3B8A8791E
+// LINT_TAG DCDB8244B0EEB1819D6A6C20D17566B54A2AACECBC014F19DCD038D101C58737
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Service;
 
-@Service(value = "SupplierRatingCallable")
+@Service(value = "NotificationServiceCallable")
 @Scope(value="prototype", proxyMode=ScopedProxyMode.TARGET_CLASS)
 public class NotificationServiceCallable implements Callable<SendNotificationResponseDTO> {
 
