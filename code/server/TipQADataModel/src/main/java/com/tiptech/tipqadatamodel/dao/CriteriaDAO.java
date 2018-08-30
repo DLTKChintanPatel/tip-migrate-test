@@ -899,10 +899,12 @@ public class CriteriaDAO extends BaseDAO{
            }
         }
         if(dateApproved != null){
-           cr.add(Restrictions.eq("dateApproved", dateApproved));
+           cr.add(Restrictions.gt("dateApproved", dateUtils.addDay(dateApproved, -1)));
+           cr.add(Restrictions.lt("dateApproved", dateUtils.addDay(dateApproved, 1)));
         }
         if(dateCompleted != null){
-           cr.add(Restrictions.eq("dateCompleted", dateCompleted));
+           cr.add(Restrictions.gt("dateCompleted", dateUtils.addDay(dateCompleted, -1)));
+           cr.add(Restrictions.lt("dateCompleted", dateUtils.addDay(dateCompleted, 1)));
         }
         if(requireRevision) {
             cr.add(Restrictions.eq("requireRevision", "T"));
