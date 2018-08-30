@@ -1,4 +1,4 @@
-// LINT_TAG B5CF7FBAC7715E06F2E79BCF26B41B8BCA4C8E7F1CF10B5F60099F446A395967
+// LINT_TAG A6E5DAFDD0072DA03FC7863B246B2687049D896DF9B1E7A35E3F2A7754AA0E37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2018,7 +2018,7 @@ class SerialAssignController extends ComponentController {
                         defer.resolve();
                     }
                 } else {
-                    self.warningMessage = self.vari[0].SN_ASSIGN_NOT_FOUND;
+                    self.warningMessage = self.vari[0].PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING;
                     angular.element( "#snAssignWarnModel" ).modal( "show" );
                     defer.reject( self.warningMessage );
                 }
