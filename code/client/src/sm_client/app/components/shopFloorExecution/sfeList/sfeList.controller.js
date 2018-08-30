@@ -1,4 +1,4 @@
-// LINT_TAG B9653251EDC8C6E607025F31DE8D93B366B5F4182AD6437207190ADEFBF83947
+// LINT_TAG 276063A69D04B9422AA75E1C2A85C06AD7F239BE0CE8C3B9DFC3C652EC4F1EE9
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -473,7 +473,7 @@ class SfeListController extends ShopFloorExecutionController {
                     data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
                     data.elementValue = ""
                     if (startTime instanceof Date) {
-                        data.elementValue2 = self.dateToFrmtDateDetailed(startTime);
+                        data.elementValue2 = self.frmtDateDetailedToDate( startTime, true );
                     }
                     customElementDataDTO.push( data );
                     self.saveCustomElementData( customElementDataDTO, selectedRow.minStepSn ).then(resp => {
@@ -511,7 +511,7 @@ class SfeListController extends ShopFloorExecutionController {
                     data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
                     data.elementValue2 = selectedRow.customDataSegments.startTime.elementValue;
                     if (endTime instanceof Date) {
-                        data.elementValue3 = this.dateToFrmtDateDetailed(endTime);
+                        data.elementValue3 = this.frmtDateDetailedToDate( endTime , true );
                     }
                     //calculate elapsed time
                     let diff = Math.abs(this.frmtDateToDate( data.elementValue2, true ) - this.frmtDateToDate( data.elementValue3, true ));

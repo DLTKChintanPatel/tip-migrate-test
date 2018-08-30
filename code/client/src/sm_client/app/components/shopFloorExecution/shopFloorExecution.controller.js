@@ -1,4 +1,4 @@
-// LINT_TAG B00E72CD0785098B0CDCA700125B853F879657FEA3BF27DFD34123DED20DA6AE
+// LINT_TAG 6DB8D37460670EFB4F4371863C373EE5AACC9E7E53B7333CFF894D2475C03F04
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3024,16 +3024,16 @@ class ShopFloorExecutionController extends ComponentController {
                     if ( typeof this.customElementData[key] == 'undefined' ) {
                         data.elementValue = "";
                     } else if ( this.customElementData[key] instanceof Date ) {
-                        data.elementValue = this.customElementData[key]? this.dateToFrmtDateDetailed(this.customElementData[key]) : null;
+                        data.elementValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                     }
                     else {
                         data.elementValue = this.customElementData[key].toString();
                     }
                     if (this.customElementData[key + 'ev2'] instanceof Date) {
-                        data.elementValue2 = this.customElementData[key + 'ev2']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev2']) : null;
+                        data.elementValue2 = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                     }
                     if (this.customElementData[key + 'ev3'] instanceof Date) {
-                        data.elementValue3 = this.customElementData[key + 'ev3']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev3']) : null;
+                        data.elementValue3 = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
                     }
                     customElementDataDTO.push( data );
                 }
