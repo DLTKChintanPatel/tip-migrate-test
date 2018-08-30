@@ -1,4 +1,4 @@
-// LINT_TAG 88F27AD72D219CFAD6E685129F77746B7F70B2EB0E29AC15D2D1B4DB90D7E1DC
+// LINT_TAG E6A1B1210F195B95454B90F13DEDBA163DDE15CC2A0FD22D4467BE95D4518862
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -21,53 +21,55 @@ class SerialAssignController extends ComponentController {
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.getSnSetup();
-        this.getPwadmin();
-        this.choice = "B";
-        this.reassignCount = 0;
-        if(!this.userData.menuAccessMap.SFEfrmGSerialAssignments822){
-            this.warningMessage = "You are not authorized to access serial assignment";
-            this.$state.go('error', {data: this.warningMessage });
-        } else if(this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E"){
-            this.viewOnly = false;
-        } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType =="V"){
-            this.viewOnly = true;
-        }
-        this.userCanEdit = !this.viewOnly;
-        
-        //this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
-        this.canEditThisPage = !this.viewOnly;
-        this.canCreateConfig = false;
-        this.canAutoAssign = false;
-        this.canUnAssign = false;
-        this.canManualAssign = false;
-        this.reassignModified = false;
-        this.buildUid = false;
-        this.serialQtyExceeded = false;
-        this.custSerialAssignFailed = false;
-        this.userAcceptedWarningMsgs = false;
-        this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ];
-        this.partIsOnHold = false;
-        this.proceedNoUid = false;
-        this.proceedRevDiff = false;
-        this.customerData = {};
-        this.autoAssignmentInProgress = false;
+        this.getSnSetup().then(() => {
+            this.getPwadmin().then(() => {
+                this.choice = "B";
+                this.reassignCount = 0;
+                if (!this.userData.menuAccessMap.SFEfrmGSerialAssignments822) {
+                    this.warningMessage = "You are not authorized to access serial assignment";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E") {
+                    this.viewOnly = false;
+                } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "V") {
+                    this.viewOnly = true;
+                }
+                this.userCanEdit = !this.viewOnly;
 
-        this.headerData = {};
-        this.headerData.operator = this.userData.loginId;
-        this.headerData.phantomQty = 1;
-        this.headerData.totAssign = 0;
-        this.headerData.totPhantomAssign = 0;
+                //this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
+                this.canEditThisPage = !this.viewOnly;
+                this.canCreateConfig = false;
+                this.canAutoAssign = false;
+                this.canUnAssign = false;
+                this.canManualAssign = false;
+                this.reassignModified = false;
+                this.buildUid = false;
+                this.serialQtyExceeded = false;
+                this.custSerialAssignFailed = false;
+                this.userAcceptedWarningMsgs = false;
+                this.partHoldChecks = [this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS];
+                this.partIsOnHold = false;
+                this.proceedNoUid = false;
+                this.proceedRevDiff = false;
+                this.customerData = {};
+                this.autoAssignmentInProgress = false;
 
-        this.tccData = {};
+                this.headerData = {};
+                this.headerData.operator = this.userData.loginId;
+                this.headerData.phantomQty = 1;
+                this.headerData.totAssign = 0;
+                this.headerData.totPhantomAssign = 0;
 
-        this.initGrids();
+                this.tccData = {};
 
-        this.workOrderData = {};
-        //this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
-        //this.woChanged();
+                this.initGrids();
 
-        this.activate();
+                this.workOrderData = {};
+                //this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
+                //this.woChanged();
+
+                this.activate();
+            });
+        });
 
         let self = this;
 
@@ -330,7 +332,7 @@ class SerialAssignController extends ComponentController {
 
     getIntCustGrid ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.serialAssignService.getIntCustListColumns( lang );
+        gridConfig.columns = this.serialAssignService.getIntCustListColumns( lang, this.snSetup.custSnValidate );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

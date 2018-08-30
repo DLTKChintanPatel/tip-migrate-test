@@ -1,4 +1,4 @@
-// LINT_TAG 68069F8657799B6541B616383326B6F02BADA67E71C97D5D4352F9967CE58AFE
+// LINT_TAG 23CD55A75B9CC2D6E1C905AEE9730D66F38DFE77C3BEF44BE3C1E3D8A0937CF6
 'use strict';
 import $log from 'hlog';
 
@@ -181,7 +181,7 @@ class serialAssignService {
         ];
     }
 
-    getIntCustListColumns ( lang ) {
+    getIntCustListColumns ( lang, custSnValidate ) {
         return [
             {
                 "alignment":    "center",
@@ -194,7 +194,14 @@ class serialAssignService {
                 "alignment":    "center",
                 "dataField":    'custSerialNumber',
                 "caption":      lang.CUSTOMER_SERIAL_NUMBER,
-                "allowEditing": true
+                "allowEditing": true,
+                headerCellTemplate: (columnHeader, headerInfo) => {
+                    if(custSnValidate === 'N' || custSnValidate === 'O') {
+                        columnHeader.append(lang.CUSTOMER_SERIAL_NUMBER);
+                    } else {
+                        columnHeader.append(`${lang.CUSTOMER_SERIAL_NUMBER}<span class="red-color">*</div>`);
+                    }
+                }
             },
             {
                 "alignment":    "center",
