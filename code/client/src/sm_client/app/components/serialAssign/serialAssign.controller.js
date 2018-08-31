@@ -1,4 +1,4 @@
-// LINT_TAG 86AF92EB8C7336AB62325401BCB8C53237569916E8077DF190D1E6DF51BA62AA
+// LINT_TAG 8B7D333C9BC5CCE2FEF8D56AD8701CC09DA5CCFD344639BBD6806A8644E9C36
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -641,7 +641,7 @@ class SerialAssignController extends ComponentController {
                 "id":             "tccSerialNumber",
                 "elementType":    "input",
                 "displayLabelID": "SERIAL_NUMBER",
-                "isVisible":      false,
+                "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
@@ -1765,8 +1765,9 @@ class SerialAssignController extends ComponentController {
         if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
             this.tccData.serialNumber = selectedRows[0].serialNum;
             this.tccData.serialNumberList.push( this.tccData.serialNumber );
-            this.lookUpUIElementById.tccSerialNumber.isVisible = true;
+            //this.lookUpUIElementById.tccSerialNumber.isVisible = true;
         } else if ( selectedRows ) {
+            this.tccData.serialNumber = "";
             for ( let key in selectedRows ) {
                 if ( selectedRows[key].serialNum ) {
                     this.tccData.serialNumberList.push( selectedRows[key].serialNum );
