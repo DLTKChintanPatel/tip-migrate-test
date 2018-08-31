@@ -7,6 +7,10 @@ class ncTypeSetupDomain{
         this.ncType = {};
         this.ncTypeHist = {};
     }
+    
+    static factory() {
+        return new ncTypeSetupDomain();
+    }
 }
 
 export default ncTypeSetupDomain;

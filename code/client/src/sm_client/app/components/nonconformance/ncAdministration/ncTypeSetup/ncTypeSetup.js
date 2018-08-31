@@ -3,22 +3,29 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
-import ncTypeSetupService from './ncTypeSetup.svc';
-import ncTypeSetupComponent from './ncTypeSetup.component';
+import nctypesetupComponent from './ncTypeSetup.component.js';
+import nctypesetupDomain from './ncTypeSetup.domain';
+import nctypesetupService from './ncTypeSetup.svc';
+import ncTypeSetupActivation from './ncTypeSetupActivation/ncTYpeSetupActivation';
+import 'angular-ui-sortable';
 
-let ncTypeSetup = angular.module('app.nctypesetup', [
+
+let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.router',
-    'ui.bootstrap'
-])
+    'ui.bootstrap',
+    ncTypeSetupActivation.name
+] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state( 'app.nctypesetup', {
-                url:      '/nctypesetup',
-                template: '<nctypesetup></nctypesetup>'
+                //"abstract": true,
+                "url":      '/nctypesetup',
+                "template": '<nctypesetup></nctypesetup>'
             } );
     } )
-    .directive( 'nctypesetup', ncTypeSetupComponent )
-    .factory( 'ncTypeSetupService', ncTypeSetupService.factory );
-export default ncTypeSetup;
+    .directive( 'nctypesetup', nctypesetupComponent )
+    .factory( 'nctypesetupdomain', nctypesetupDomain.factory )
+    .factory( 'nctypesetupservice', nctypesetupService.factory );
+export default nctypesetup;
