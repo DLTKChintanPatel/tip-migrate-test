@@ -5,11 +5,13 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncTypeSetupActivationComponent from './ncTypeSetupActivation.component';
 import ncTypeSetupActivationGeneral from './ncTypeSetupActivationGeneral/ncTypeSetupActivationGeneral';
+import ncTypeSetupActivationAutoAssign from './ncTypeSetupActivationAutoAssign/ncTypeSetupActivationAutoAssign';
 
 let nctypesetupactivation = angular.module( 'nctypesetupactivation', [
     'ui.router',
     'ui.bootstrap',
-    ncTypeSetupActivationGeneral.name
+    ncTypeSetupActivationGeneral.name,
+    ncTypeSetupActivationAutoAssign.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
