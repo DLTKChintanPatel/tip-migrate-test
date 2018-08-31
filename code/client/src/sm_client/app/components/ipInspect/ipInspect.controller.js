@@ -1,4 +1,4 @@
-// LINT_TAG 957288536D0F1C20314E652E1F7EF9A815FD412EE72B4DD3FCCC5E445E485C5
+// LINT_TAG E7C9B79E68E520D07716877DA2A96FAD7BD74FA9AE55C4358C2159085B9CB290
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -35,7 +35,8 @@ class IpInspectController extends ComponentController {
         this.inspectionProcessCodeGridData = [];
         this.disableProcessCodeDelete = true;
         this.domain.showIpInspectHeader = true;
-
+        this.savingNewIpRecord = false;
+        this.scope = $scope;
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
@@ -72,7 +73,7 @@ class IpInspectController extends ComponentController {
             } else {
                 self.domain.ipTypes = data.types;
             }
-        } );
+        });
 
         this.ipTraceGridContainer = this.enums.IP_TRACEABLE_GRID_CONTAINER;
         this.ipTraceGenericName = this.enums.IP_TRACEABLE_GRID_GENERIC_NAME;
@@ -193,7 +194,7 @@ class IpInspectController extends ComponentController {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 200;
+        gridConfig.height = 300;
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -815,34 +816,85 @@ class IpInspectController extends ComponentController {
         //this.viewlooker = this.createView;
     }
 
-    // user pushed OK on create modal
-    saveNewIpRecord () {
-        if ( this.localCreateValidate() ) {
-            let ipType = this.getIPType( this.newRec.typeCode );
-            if ( ipType ) {
-                if ( ipType.dispIpNcBthHst === "I" ) {
-                    this.displayIPInspectList = true;
-                    this.displayNCList = false;
-                } else if ( ipType.dispIpNcBthHst === "C" ) {
-                    this.displayIPInspectList = false;
-                    this.displayNCList = true;
-                } else if ( ipType.dispIpNcBthHst == "B" ) {
-                    this.displayIPInspectList = true;
-                    this.displayNCList = true;
-                } else {
-                    this.displayIPInspectList = false;
-                    this.displayNCList = false;
-                }
+    // See if history modal should be displayed
+    checkHistoryModal (record) {
+        let ipType = this.getIPType(record.typeCode);
+        if (ipType) {
+            if (ipType.dispIpNcBthHst === "I") {
+                this.displayIPInspectList = true;
+                this.displayNCList = false;
+            } else if (ipType.dispIpNcBthHst === "C") {
+                this.displayIPInspectList = false;
+                this.displayNCList = true;
+            } else if (ipType.dispIpNcBthHst == "B") {
+                this.displayIPInspectList = true;
+                this.displayNCList = true;
             } else {
                 this.displayIPInspectList = false;
                 this.displayNCList = false;
             }
+        } else {
+            this.displayIPInspectList = false;
+            this.displayNCList = false;
+        }
+    }
 
+    // Handle user selected row.
+    userSelectedIpRow () {
+        this.savingNewIpRecord = false;
+        this.checkHistoryModal(this.domain.ipSelectRow);
+        console.log(`this.domain.woInfo.partNumber: ${JSON.stringify(this.domain.woInfo.partNumber)}`);
+        this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+            this.ipInspectGridData = data.data.records;
+            this.continueUserSelectedIpRow();
+        }, data => {
+            this.ipInspectGridData = [];
+            this.continueUserSelectedIpRow();
+        } );
+    }
+
+    continueUserSelectedIpRow () {
+        this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+            this.ncGridData = data.data.nonconformanceList;
             if ( this.displayIPInspectList || this.displayNCList ) {
                 angular.element( "#historyModal" ).modal( "show" );
+                this.refreshHistoryGrids();
+            }
+        }, data => {
+            this.ncGridData = [];
+            if ( this.displayIPInspectList || this.displayNCList ) {
+                angular.element( "#historyModal" ).modal( "show" );
+                this.refreshHistoryGrids();
+            }
+        } );
+    }
+
+    refreshHistoryGrids () {
+        setTimeout(() => {
+            getGridInstance(this.ipInspectGridContainer).refresh();
+            getGridInstance(this.ncGridContainer).refresh();
+        }, 500);
+    }
+
+    // user pushed OK on create modal
+    saveNewIpRecord () {
+        if ( this.localCreateValidate() ) {
+            this.checkHistoryModal(this.newRec);
+            if ( this.displayIPInspectList || this.displayNCList ) {
+                this.savingNewIpRecord = true;
+                angular.element( "#historyModal" ).modal( "show" );
+                this.refreshHistoryGrids();
             } else {
                 this.continueSaveNewIpRecord();
             }
+        }
+    }
+
+    // Leave history modal
+    leaveHistoryModal () {
+        if(this.savingNewIpRecord) {
+            this.savingNewIpRecord = false;
+            this.continueSaveNewIpRecord();
         }
     }
 
