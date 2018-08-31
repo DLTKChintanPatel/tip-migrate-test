@@ -1,4 +1,4 @@
-// LINT_TAG DCDB8244B0EEB1819D6A6C20D17566B54A2AACECBC014F19DCD038D101C58737
+// LINT_TAG 422697616FAA52F279E7089CFA0B65718FFCA8705468D678C1D16BAC13FFF22E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,10 +34,6 @@ public class NotificationServiceCallable implements Callable<SendNotificationRes
     @Override
     public SendNotificationResponseDTO call() throws Exception {
         SendNotificationResponseDTO response = notificationService.sendNotification( this.getSendNotificationRequest() );
-        //TODO
-        //If success, then  deactivate the record in G_NOTIFICATION
-        //Else, reschedule the nofication again and increment the RETRIED_COUNT in G_NOTIFICATION
-        //notificationService.createOrUpdateNotification();
         return response;
     }
 
