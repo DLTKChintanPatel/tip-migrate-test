@@ -1822,7 +1822,7 @@ class SerialAssignController extends ComponentController {
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev );
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1", this.configurationPartRev );
                     angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
