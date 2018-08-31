@@ -56,14 +56,35 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.changeSelectedRow();
          });
 
+         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.specificcriteriadomain.headerData = {};
+            self.loadListData();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
+
         if(this.$state.previousState.name.includes("workinstruction")){
             if($stateParams && $stateParams.accessType){
                 this.specificcriteriadomain.accessType = $stateParams.accessType
             }
+            if(!this.$state.previousState.name.includes("workinstructionspecificcriteria")){
+                self.specificcriteriadomain.selectedListRow = {};
+                self.specificcriteriadomain.modifiedCritRecord = null;
+            }
             this.domain.deleteDisable = true;
             this.domain.createNewDisable = true;
             this.domain.saveDataDisable = true;
-            this.domain.headerData = {}
+            this.updateHeaderInfo();
             $("#workInstructionIpSpecificCriteria").addClass("active");
             this.performQueryForWorkInsSpecCrit().then(() =>{
                 this.loadListData()

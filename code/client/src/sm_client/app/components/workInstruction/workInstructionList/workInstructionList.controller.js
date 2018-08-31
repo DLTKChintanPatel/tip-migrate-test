@@ -321,7 +321,7 @@ class WorkInstructionListController extends WorkInstructionController {
          },
          {
              alignment: 'center',
-             dataField: 'jobDate',// find the date
+             dataField: 'jobdate',// find the date
              caption: lang.DATE_RELEASED
          },
          {
@@ -426,12 +426,12 @@ class WorkInstructionListController extends WorkInstructionController {
          },
          {
              alignment: 'center',
-             dataField: 'templateRouteCodeUsed',
+             dataField: 'woRoutingTemplate',
              caption: lang.WORK_ORDER_TEMPLATE_USED
          },
          {
              alignment: 'center',
-             dataField: 'templateRouteRevUsed',
+             dataField: 'woRoutingTemplateRev',
              caption: lang.WO_TEMPLATE_REV
          },
          {

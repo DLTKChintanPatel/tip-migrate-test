@@ -14,7 +14,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.userData = this.dataService.getUser().getUserData();
         this.$scope = $scope;
 
-        this.deviceApproved = false;
+        this.deviceApproved = this.traceableconfigurationdomain.tcSelectedRow.deviceApproved  == "T" ? true: false;
         this.isSerialized = this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber ? true: false;
         this.isCheckOpenNC = true;
         this.isCheckClosedNonAcceptedDispoNC = true;
@@ -126,20 +126,20 @@ class DeviceApprovalController extends TraceableConfigurationController {
             loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             masterBusinessUnit: this.userData.masterBusinessUnit, 
-            orderNum: this.orderNum,
-            partNumber: this.ulPartNumber,     
-            serialNumber: this.ulSerialNumber,
-            dateCode: this.ulDateCode,
-            heatCode: this.ulHeatCode, 
-            lotCode: this.ullotCode,
+            orderNum: this.traceableconfigurationdomain.snUpperLevel.workOrder,
+            partNumber: this.traceableconfigurationdomain.snUpperLevel.ulPartNumber,     
+            serialNumber: this.traceableconfigurationdomain.snUpperLevel.ulSerialNumber,
+            dateCode: this.traceableconfigurationdomain.snUpperLevel.ulDateCode,
+            heatCode: this.traceableconfigurationdomain.snUpperLevel.ulHeatCode, 
+            lotCode: this.traceableconfigurationdomain.snUpperLevel.ullotCode,
             // lotCode: this.tcdata.isSerialized? null :  this.tcdata.ulLotCode, 
-            traceCode: this.ulTraceCode,
+            traceCode: this.traceableconfigurationdomain.snUpperLevel.ulTraceCode,
             approved: !this.deviceApproved            
         };       
         this.deviceapprovalservice.getapproveDeviceApproval(param).then(response => {
             this.deviceApproved = !this.deviceApproved;
             this.exceptionTxt = response.results.join("\n");
-            // this.deviceApproved = this.deviceApproved === true ? "T" : "F";
+            this.traceableconfigurationdomain.tcSelectedRow.deviceApproved = this.deviceApproved === true ? "T" : "F";
             this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
             if (!this.deviceApproved) {
                 this.approveDeviceHistoryButtonDisabled = true;     

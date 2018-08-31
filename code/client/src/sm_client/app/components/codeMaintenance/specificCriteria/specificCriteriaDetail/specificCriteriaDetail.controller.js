@@ -59,6 +59,24 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.loadDataOnScreen();
         } );
 
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.isDataModified = false;
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.emptyDescriptionFields();
+            self.loadDataOnScreen();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
+
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
 

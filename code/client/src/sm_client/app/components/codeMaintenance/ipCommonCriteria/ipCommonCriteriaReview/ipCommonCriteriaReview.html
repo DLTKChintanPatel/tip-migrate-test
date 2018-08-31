@@ -1,6 +1,6 @@
 <div id="ipCommonCritDetailScreen" class=" white-bk" style="padding:20px">
     <div class="tipitem margin-betn-divs">
-        <label class="section-font-size-header">{{ vm.vari[0].APPROVAL }}</label>
+        <label class="section-font-size-header">{{ vm.vari[0].COMPLETION }}</label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
                 <button class="btn btn-md btn-primary" ng-click="vm.readyForApproval()" ng-disabled="vm.isScreenReadOnly || (vm.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr == 'F' && vm.ipcommoncriteriadomain.ipSetup.reqCritApproval == 'T')  || !vm.critRecord || vm.critRecord.critStatus =='W' || vm.critRecord.critStatus =='A'">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
@@ -16,7 +16,7 @@
         </div>
     </div>
     <div class="tipitem margin-betn-divs">
-        <label class="section-font-size-header">{{ vm.vari[0].COMPLETION }}</label>
+        <label class="section-font-size-header">{{ vm.vari[0].APPROVAL }}</label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
                 <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus !='W' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
