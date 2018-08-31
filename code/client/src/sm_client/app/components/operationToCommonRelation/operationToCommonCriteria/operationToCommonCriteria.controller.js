@@ -19,7 +19,14 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.operationToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = this.domain.accessType != 'E';
+        // this.screenIsViewOnly = this.domain.accessType != 'E' && !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
+        }
+
 
         this.loadData();
         this.gridClean = true;

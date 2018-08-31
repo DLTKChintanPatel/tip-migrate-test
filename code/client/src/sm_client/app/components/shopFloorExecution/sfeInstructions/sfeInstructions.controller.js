@@ -124,6 +124,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 $("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
+                if(this.instructionData.instructionConcatenated.visableAttatchment.length == 0){
+                    $("#instructionsMemo").css("height", 735);
+                    $("#panelTest").css("height", 820);
+                    $("#ShopFloorSplitter").css("height", 820);
+                }
             }
             else{
                 let thisInstruction = this.instructionData.instructionData[this.currentIndex];

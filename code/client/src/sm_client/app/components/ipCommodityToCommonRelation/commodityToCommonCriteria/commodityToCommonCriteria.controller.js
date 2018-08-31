@@ -22,7 +22,14 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         this.vari = this.dataService.returnLanguage();
-        this.screenIsViewOnly = this.domain.accessType != 'E';
+        //this.screenIsViewOnly = this.domain.accessType != 'E';
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedCommodityRecord.businessUnit);
+        }
+
         this.gridCanEdit = !this.screenIsViewOnly;
 
         this.loadData();

@@ -20,7 +20,14 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
         this.processToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = this.domain.accessType != "E";
+        //this.screenIsViewOnly = this.domain.accessType != "E";
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedProcessRecord.businessUnit);
+        }
+
         this.currentCriteriaRecord = {};
         this.currentRowIndex = null;
         this.$compile = $compile;
@@ -193,7 +200,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
             "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
             "businessUnit":  row.businessUnit,
             "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-            "loginId":       this.userData.businessUnit
+            "loginId":       this.userData.loginId
         };
         this.processToCommonCriteriaService.saveOrUpdateProcessToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
