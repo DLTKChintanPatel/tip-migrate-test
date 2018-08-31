@@ -59,6 +59,24 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.loadDataOnScreen();
         } );
 
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.isDataModified = false;
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.emptyDescriptionFields();
+            self.loadDataOnScreen();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
+
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
 
@@ -107,6 +125,10 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER
         this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME
         this.specificCriteriaHistoryList = []
+
+        if(this.$state.current.name.includes("workinstruction")){
+            $("#workInstructionIpSpecificCriteria").addClass("active");
+        }
     }
 
     initAttachmentBars () {

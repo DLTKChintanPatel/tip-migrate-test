@@ -14,6 +14,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         this.specificCriteriaReviewService = specificCriteriaReviewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.specificcriteriadomain = specificcriteriadomain;
+        this.$state = $state;
 
         var self = this;
 
@@ -51,14 +52,35 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
 
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.isDataModified = false
-            self.clear
             self.loadDataOnScreen();
         });
+
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.isDataModified = false
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.specificcriteriadomain.headerData = {};
+            self.loadDataOnScreen();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
 
         this.isDataModified = false
         // this.readyForApprDisable = false;
         // this.markAsApprDisable = false;
         this.loadDataOnScreen();
+
+        if(this.$state.current.name.includes("workinstruction")){
+            $("#workInstructionIpSpecificCriteria").addClass("active")
+        }
     }
 
     loadDataOnScreen(){

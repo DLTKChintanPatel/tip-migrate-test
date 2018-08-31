@@ -420,12 +420,12 @@ class NcIdentificationController extends NonconformanceController {
             Object.keys( errors ).forEach( key => {
                 if ( errors[key] == 'V' || errors[key] == 'N' ) {
                     this.validData = false;
-                    this.lookUpUIElementById[key].drawRedBorder = true;
                     // Have to handle FORCE_MATCHING_PART differently
                     if ( key == 'ncRcvrWoPn' ) {
                         errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
+                        this.lookUpUIElementById[key].drawRedBorder = true;
                         str = this.vari[0].ENTER_VALID_VARIABLE;
                         errorMsg += str.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] ) + '\n';
                         if ( this.focusId == "" ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 5A612D8A204DB333762D99666E5DA8CF0F4A90C862B8293D9818D996DB9EA1A0
+// LINT_TAG 6D1BE7999EAB3AB7E4764D74DC0BE64168733371D43777F99748557393323755
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -14,6 +14,7 @@ class IpInspectListController extends IpInspectController {
         $log.info( "IPInspect Constructor for[", name, "]" );
 
         this.domain = ipinspectdomain;
+        this.$scope = $scope;
 
         this.domain.preventIPInspectionCreation = false;
         this.domain.preventIPInspectionCompletion = false;
@@ -214,6 +215,7 @@ class IpInspectListController extends IpInspectController {
             if ( e.key ) {
                 self.domain.ipSelectRow = e.key;
                 self.navigateToTab();
+                this.$scope.$parent.vm.userSelectedIpRow();
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.gridContainer, this.ipListGenericName );

@@ -198,11 +198,16 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.domain.dataObject.mdRoutingTemplateRev = "";
         this.domain.dataObject.mdRoutingNum = "";
         this.domain.dataObject.mdMRPRev = "";
-        this.domain.dataObject.routingReleased = "";
-        this.domain.dataObject.fromHost = "";
         this.domain.dataObject.mdWOTemplateUsed = "";
         this.domain.dataObject.mdWOTemplateRev = "";
         this.domain.dataObject.mdRoutingType = "";
+
+        this.domain.dataObject.mdDateReleased = null;
+        this.domain.dataObject.mdSerialNumber = "";
+        this.domain.dataObject.mdCurrentSNAssignment = undefined;
+        this.domain.dataObject.routingReleased = undefined;
+        this.domain.dataObject.fromHost = undefined;
+
     }
 
     queryApply() {

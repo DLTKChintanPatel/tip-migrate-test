@@ -74,6 +74,7 @@ class SpecificCriteriaController extends ComponentController {
                     this.domain.ipSetup = data.data.ipSetup;
                 }
             } );
+            this.updateHeaderInfo();
         }
     }
 

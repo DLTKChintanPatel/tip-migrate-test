@@ -45,6 +45,7 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             }
         } );
 
+        $("#workInstructionSpecificInstructions").addClass("active");
         // $scope.$on('REFRESHED_SPECIFIC_INSTRUCTION_LIST', (event, arg) => {
         //     this.specificListGridData = this.domain.workInstructions.specificInstructionList;
         // });

@@ -3884,3 +3884,8 @@ ul.breadcrumb li a:hover {
   top: calc(50% - 10px);
   bottom: 0px;
 }
+
+.bold-red {
+  color: $tipweb-red-clr !important;
+	font-weight: bold !important;
+}
