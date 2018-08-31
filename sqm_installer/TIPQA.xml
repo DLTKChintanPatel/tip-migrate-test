@@ -286,13 +286,13 @@
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
-            <explanation>Java 8 Update 60 or higher is required to be installed.</explanation>
+            <explanation>Java 8 Update 181 or higher is required to be installed.</explanation>
             <promptUser>0</promptUser>
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
                     <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
-The application supports Java Runtime Environment (JRE) Version 1.8 [Update 60 or higher] only. Please install the supported version.
+The application supports Java Runtime Environment (JRE) Version 1.8 [Update 181 or higher] only. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
                 <exit>
@@ -303,7 +303,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 <validVersion>
                     <bitness>64</bitness>
                     <maxVersion>1.8</maxVersion>
-                    <minVersion>1.8.0_60</minVersion>
+                    <minVersion>1.8.0_181</minVersion>
                     <requireJDK>0</requireJDK>
                     <vendor>sun</vendor>
                 </validVersion>
