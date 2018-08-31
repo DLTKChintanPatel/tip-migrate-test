@@ -1,4 +1,4 @@
-// LINT_TAG 7663FEFE55C3B78247C56BC6AFAFC7C193E3C6552A6AB609118E5471F1BCC34
+// LINT_TAG C12A6288A634F8EABCFE6AEB93FCA8C23B57ABE475716E6866FD0FF6626A4D73
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -56,6 +56,7 @@ class SerialAssignController extends ComponentController {
                 this.softValidateReassignRowConfirm = false;
                 this.softValidateReassignRowFunc = null;
                 this.attemptedToAssign = false;
+                this.rejectedItemMasterControl = false;
 
                 this.headerData = {};
                 this.headerData.operator = this.userData.loginId;
@@ -825,6 +826,10 @@ class SerialAssignController extends ComponentController {
             this.workOrderData.partNumber = this.origWoPartNumber;
         }
 
+        if(this.attemptedToAssign) {
+            this.rejectedItemMasterControl = true;
+            this.enableDisableFields();
+        }
         
         this.softValidateReassignRow = false;
         this.softValidateReassignRowConfirm = false;
@@ -860,10 +865,11 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign == 'T' );
 
-        //this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
-        //this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.partIsOnHold );
-        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" );
-        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) );
+        this.canUnAssign = !this.rejectedItemMasterControl;
+        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl );
+        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl);
+        this.reassignGridCanEdit = !this.rejectedItemMasterControl;
+        this.viewOnly = this.rejectedItemMasterControl;
     }
 
     openWorkOrderFind () {
@@ -1050,6 +1056,7 @@ class SerialAssignController extends ComponentController {
     setPartHold () {
         this.lookUpUIElementById.partNumber.isImportant = false;
         this.partIsOnHold = false;
+        this.rejectedItemMasterControl = false;
         checkItemMasterControl( this, this.itemMaster.partNumber, this.partHoldChecks, false ).then( result =>{
             if ( result && result.length > 0 ) {
                 for ( let i = 0; i < result.length; i++ ) {
