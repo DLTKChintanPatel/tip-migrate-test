@@ -1,4 +1,4 @@
-// LINT_TAG 86ECB2BDCADE1F8E9643FDC9A323A25467AAE7186F69A3E1867E155661AA73E2
+// LINT_TAG 3053E2EB396708A554E50D02FE74BFAADA78643BE3FCF79FD4228A14BCD2EF4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1259,14 +1259,14 @@ public class ShopFloorService {
                         gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
-                        gSerialAssign.setRevision(1);
+                        gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
                     } else {
                         gSerialAssign = getGSerialAssignFromDTO(serialAssignment);
                         gSerialAssign.setSerialnum(serialAssignment.getSerialNum());
                         gSerialAssign.setPartNumber(partNumber);
                         gSerialAssign.setWorkOrder(request.getWorkOrder());
                         gSerialAssign.setLastOperation(opCode);
-                        gSerialAssign.setRevision(gSerialAssign.getRevision() + 1);
+                        gSerialAssign.setRevision(1);
                     }
                     gsaList.add(gSerialAssign);
                 }
