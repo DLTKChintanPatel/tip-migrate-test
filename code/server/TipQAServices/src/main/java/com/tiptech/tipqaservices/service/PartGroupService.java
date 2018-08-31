@@ -94,6 +94,10 @@ public class PartGroupService {
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
+                response.setMessage("No Operation Exists");
+                return response;
+            }
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
                 response.setMessage("No Operation Exists");

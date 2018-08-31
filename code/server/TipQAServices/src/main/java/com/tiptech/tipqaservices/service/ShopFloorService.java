@@ -648,7 +648,9 @@ public class ShopFloorService {
            SFEInstructionConcatenatedDTO concat = new SFEInstructionConcatenatedDTO();
            for(SFEInstructionDTO data : instData) {
                 concat.setAttatchmentGrp(data.getAttachmentGrp());
-                concat.setVisableAttatchment(data.getAttatchment());
+                if(data.getAttatchment() != null){
+                    concat.setVisableAttatchment(data.getAttatchment());
+                }
                 if ( !StringHelper.isNullorEmpty(data.getMemoText()) ) {
                     if(!StringHelper.isNullorEmpty(concat.getMemoText())){
                         String memo = concat.getMemoText();
