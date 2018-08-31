@@ -1,4 +1,4 @@
-// LINT_TAG E7C9B79E68E520D07716877DA2A96FAD7BD74FA9AE55C4358C2159085B9CB290
+// LINT_TAG 814DBF651BA0D10FACE32D1E5C1470447CC665DC207073062F43D4ADBDCFEC05
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -839,6 +839,32 @@ class IpInspectController extends ComponentController {
         }
     }
 
+    navigateToTab () {
+        this.domain.setIsStateFromIpUIConfig( false );
+        let ipType = null;
+        if ( this.domain.ipSelectRow.typeCode ) {
+            ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
+        }
+        // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
+        let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
+        let dest;
+        if ( ipType && ipType.dispIpNcBthHst ) {
+            switch ( ipType.dispIpNcBthHst ) {
+                case 'N':
+                    dest = base + 'ipinspectident';
+                    break;
+                case 'I':
+                case 'C':
+                case 'B':
+                    dest = base + 'ipinspectident';
+                    break;
+                default:
+                    break;
+            }
+            this.$state.go( dest );
+        }
+    }
+
     // Handle user selected row.
     userSelectedIpRow () {
         this.savingNewIpRecord = false;
@@ -859,12 +885,16 @@ class IpInspectController extends ComponentController {
             if ( this.displayIPInspectList || this.displayNCList ) {
                 angular.element( "#historyModal" ).modal( "show" );
                 this.refreshHistoryGrids();
+            } else {
+                this.navigateToTab();
             }
         }, data => {
             this.ncGridData = [];
             if ( this.displayIPInspectList || this.displayNCList ) {
                 angular.element( "#historyModal" ).modal( "show" );
                 this.refreshHistoryGrids();
+            } else {
+                this.navigateToTab();
             }
         } );
     }
@@ -895,6 +925,8 @@ class IpInspectController extends ComponentController {
         if(this.savingNewIpRecord) {
             this.savingNewIpRecord = false;
             this.continueSaveNewIpRecord();
+        } else {
+            this.navigateToTab();
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6D1BE7999EAB3AB7E4764D74DC0BE64168733371D43777F99748557393323755
+// LINT_TAG 87A0D4928CDF55C35BA2AB195E450368FC26D9460F34C77CABB3C25A1020184B
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -214,7 +214,7 @@ class IpInspectListController extends IpInspectController {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
                 self.domain.ipSelectRow = e.key;
-                self.navigateToTab();
+                //self.navigateToTab();
                 this.$scope.$parent.vm.userSelectedIpRow();
             }
         };
@@ -265,32 +265,6 @@ class IpInspectListController extends IpInspectController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.gridContainer );
         dataGrid.selectRows( [ this.domain.ipSelectRow ], false );
-    }
-
-    navigateToTab () {
-        this.domain.setIsStateFromIpUIConfig( false );
-        let ipType = null;
-        if ( this.domain.ipSelectRow.typeCode ) {
-            ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
-        }
-        // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
-        let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
-        let dest;
-        if ( ipType && ipType.dispIpNcBthHst ) {
-            switch ( ipType.dispIpNcBthHst ) {
-                case 'N':
-                    dest = base + 'ipinspectident';
-                    break;
-                case 'I':
-                case 'C':
-                case 'B':
-                    dest = base + 'ipinspectident';
-                    break;
-                default:
-                    break;
-            }
-            this.$state.go( dest );
-        }
     }
 }
 
