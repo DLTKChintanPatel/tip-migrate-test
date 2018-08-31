@@ -1,4 +1,4 @@
-// LINT_TAG 5C789C050747A19D64C76AC5247859B01D23B447DFE962796CC6AEA0FA7A7B11
+// LINT_TAG 7663FEFE55C3B78247C56BC6AFAFC7C193E3C6552A6AB609118E5471F1BCC34
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -55,6 +55,7 @@ class SerialAssignController extends ComponentController {
                 this.softValidateReassignRow = false;
                 this.softValidateReassignRowConfirm = false;
                 this.softValidateReassignRowFunc = null;
+                this.attemptedToAssign = false;
 
                 this.headerData = {};
                 this.headerData.operator = this.userData.loginId;
@@ -773,6 +774,9 @@ class SerialAssignController extends ComponentController {
             this.softValidateReassignRow = false;
             this.softValidateReassignRowConfirm = true;
             this.softValidateReassignRowFunc();
+        } else if ( this.attemptedToAssign ) {
+            this.attemptedToAssign = false;
+            checkItemMasterControl(this, this.workOrderData.partNumber, null, false);
         } else if ( this.validatingPhantomPart ) {
             this.assignPhantomPart();
         } else if ( this.serialAddCancel ) {
@@ -825,6 +829,7 @@ class SerialAssignController extends ComponentController {
         this.softValidateReassignRow = false;
         this.softValidateReassignRowConfirm = false;
         this.softValidateReassignRowFunc = null;
+        this.attemptedToAssign = false;
         this.validatingPhantomPart = false;
         this.serialQtyExceeded = false;
         this.serialAddCancel = false;
@@ -855,8 +860,10 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign == 'T' );
 
-        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
-        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.partIsOnHold );
+        //this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
+        //this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.partIsOnHold );
+        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" );
+        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) );
     }
 
     openWorkOrderFind () {
@@ -1043,7 +1050,7 @@ class SerialAssignController extends ComponentController {
     setPartHold () {
         this.lookUpUIElementById.partNumber.isImportant = false;
         this.partIsOnHold = false;
-        checkItemMasterControl( this, this.itemMaster.partNumber, this.partHoldChecks, true ).then( result =>{
+        checkItemMasterControl( this, this.itemMaster.partNumber, this.partHoldChecks, false ).then( result =>{
             if ( result && result.length > 0 ) {
                 for ( let i = 0; i < result.length; i++ ) {
                     if ( result[i] == this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ) {
@@ -1224,6 +1231,12 @@ class SerialAssignController extends ComponentController {
 
     autoAssignSerials () {
         $log.info( "autoAssignSerials" );
+        if(this.partIsOnHold) {
+            this.warningMessage = this.vari[0].CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
+            this.attemptedToAssign = true;
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        }
         if ( this.getSerialQtyToAssign() > 0 ) {
             this.autoAssignmentInProgress = true;
             let customerNum = null;
@@ -1282,6 +1295,13 @@ class SerialAssignController extends ComponentController {
         this.proceedNoUid = false;
         this.rangeLotQty = ( this.isPhantomPart ) ? ( this.headerData.phantomQty * this.workOrderData.orderQty ) : this.workOrderData.orderQty;
         this.assignableSerialLotQty = this.getSerialQtyToAssign();
+
+        if(this.partIsOnHold) {
+            this.warningMessage = this.vari[0].CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
+            this.attemptedToAssign = true;
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        }
 
         if ( this.workOrderData ) {
             this.rangePattern = this.currentSerialPattern;
