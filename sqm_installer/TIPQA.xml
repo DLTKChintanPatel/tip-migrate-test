@@ -1,17 +1,38 @@
 <project>
-    <shortName>TIPQAWeb</shortName>
-    <fullName>TIPQAWeb</fullName>
-    <version>10.0.0-SFE.01</version>
+    <shortName>TIPWEB</shortName>
+    <fullName>TIPWEB</fullName>
+    <version>10.0.0-TIPWEB.01</version>
     <splashImage>sm_installation_root/tiplogomain.png</splashImage>
     <componentList>
         <component>
-            <name>TIPQA</name>
-            <description>TIPQA</description>
+            <name>TIPWeb</name>
+            <description>TIPWeb</description>
             <canBeEdited>1</canBeEdited>
             <selected>1</selected>
             <show>1</show>
             <desktopShortcutList>
                 <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TIPWEB Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost:${sslPort}/TipQAWeb/sqm/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <negate>1</negate>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+				<linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
                     <name>TIPSFE Launcher</name>
@@ -35,6 +56,26 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
+                    <name>TIPWEB Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>https://localhost/TipQAWeb/sqm/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>443</text>
+                            <value>${sslPort}</value>
+                        </compareText>
+                        <isTrue>
+                            <value>${useHttps}</value>
+                        </isTrue>
+                    </ruleList>
+                </linkShortcut>
+				<linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
                     <name>TIPSFE Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
@@ -55,6 +96,26 @@
                 <linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
+                    <name>TIPWEB Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost/TipQAWeb/sqm/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <compareText>
+                            <logic>equals</logic>
+                            <text>80</text>
+                            <value>${tomcatPort}</value>
+                        </compareText>
+                        <isFalse>
+                            <value>${useHttps}</value>
+                        </isFalse>
+                    </ruleList>
+                </linkShortcut>
+				<linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
                     <name>TIPSFE Launcher</name>
                     <platforms>all</platforms>
                     <runAsAdmin>0</runAsAdmin>
@@ -73,6 +134,37 @@
                     </ruleList>
                 </linkShortcut>
                 <linkShortcut>
+                    <comment>Launch a web browser</comment>
+                    <icon></icon>
+                    <name>TIPWEB Launcher</name>
+                    <platforms>all</platforms>
+                    <runAsAdmin>0</runAsAdmin>
+                    <runInTerminal>0</runInTerminal>
+                    <url>http://localhost:${tomcatPort}/TipQAWeb/sqm/home.html</url>
+                    <windowsIcon></windowsIcon>
+                    <ruleList>
+                        <ruleGroup>
+                            <ruleList>
+                                <compareText>
+                                    <logic>contains</logic>
+                                    <negate>1</negate>
+                                    <text>Unknown variable</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <compareText>
+                                    <logic>equals</logic>
+                                    <negate>1</negate>
+                                    <text>80</text>
+                                    <value>${tomcatPort}</value>
+                                </compareText>
+                                <isFalse>
+                                    <value>${useHttps}</value>
+                                </isFalse>
+                            </ruleList>
+                        </ruleGroup>
+                    </ruleList>
+                </linkShortcut>
+				<linkShortcut>
                     <comment>Launch a web browser</comment>
                     <icon></icon>
                     <name>TIPSFE Launcher</name>
@@ -146,7 +238,7 @@
                             <origin>sm_installation_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
-                            <origin>sm_installation_root/TIPSFEInstallationGuide.pdf</origin>
+                            <origin>sm_installation_root/TIPWEBInstallationGuide.pdf</origin>
                         </distributionFile>
                         <distributionFile>
                             <origin>sm_installation_root/weblogic_users_READ_ME.rtf</origin>
@@ -199,7 +291,7 @@
             <selectionOrder>newest</selectionOrder>
             <onErrorActionList>
                 <showWarning>
-                    <text>Java is required to run TIPSFE.  An existing installation of Java cannot be found on this system.
+                    <text>Java is required to run TIPWEB.  An existing installation of Java cannot be found on this system.
 The application supports Java Runtime Environment (JRE) Version 1.8 [Update 60 or higher] only. Please install the supported version.
 If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </showWarning>
@@ -240,7 +332,7 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
         </setInstallerVariable>
         <showQuestion>
             <default>yes</default>
-            <text>A previous installation of TIPSFE has been detected.  It will be uninstalled before installing this version of TIPSFE.  Do you wish to continue?  No will abort this installation process.</text>
+            <text>A previous installation of TIPWEB has been detected.  It will be uninstalled before installing this version of TIPWEB.  Do you wish to continue?  No will abort this installation process.</text>
             <variable>uninstallPreviousVersion</variable>
             <ruleList>
                 <isTrue>
@@ -1426,7 +1518,7 @@ Port 80 is taken by process "${whatison80}".   Please contact your IT / Tomcat A
             <serviceName>TIPWEBAppServer</serviceName>
             <onErrorActionList>
                 <showWarning>
-                    <text>The TIPSFE windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
+                    <text>The TIPWEB windows service could not start.   Please verify the Java 8 installation is correct and the JAVA_HOME system environment variable is set correctly.  If Java is installed on a network share, have your IT administrator ensure that the "localsystem" user on this comptuer has access to the remove Java install.  Once this is corrected please retry the installer.
 
 Environment Variable JRE_HOME = ${env(JRE_HOME)}
 Environment Variable JAVA_HOME = ${env(JAVA_HOME)}
@@ -1684,9 +1776,9 @@ The installer found Java at = ${javaw_executable}</text>
     <windowsUninstallerExecutableIcon>sm_installation_root/icon/TIPQA.ico</windowsUninstallerExecutableIcon>
     <finalPageActionList>
         <showText>
-            <progressText>How to Launch TIPSFE</progressText>
-            <text>TIPSFE has been installed.  To start TIPSFE on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/sfe/home.html</text>
-            <title>Run TIPSFE</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  https://localhost:${sslPort}/TipQAWeb/sqm/home.html or https://localhost:${sslPort}/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1700,9 +1792,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPSFE</progressText>
-            <text>TIPQA Web has been installed.  To start TIPQA Web on this computer use this URL:  https://localhost/TipQAWeb/sfe/home.html</text>
-            <title>Run TIPSFE</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPQA Web has been installed.  To start TIPWEB on this computer use this URL:  https://localhost/TipQAWeb/sqm/home.html or https://localhost/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1715,9 +1807,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPSFE</progressText>
-            <text>TIPSFE has been installed.  To start TIPSFE on this computer use this URL:  http://localhost/TipQAWeb/sfe/home.html</text>
-            <title>Run TIPSFE</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost/TipQAWeb/sqm/home.html or http://localhost/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1730,9 +1822,9 @@ The installer found Java at = ${javaw_executable}</text>
             </ruleList>
         </showText>
         <showText>
-            <progressText>How to Launch TIPSFE</progressText>
-            <text>TIPSFE has been installed.  To start TIPSFE on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</text>
-            <title>Run TIPSFE</title>
+            <progressText>How to Launch TIPWEB</progressText>
+            <text>TIPWEB has been installed.  To start TIPWEB on this computer use this URL:  http://localhost:${tomcatPort}/TipQAWeb/sqm/home.html or http://localhost:${tomcatPort}/TipQAWeb/sfe/home.html</text>
+            <title>Run TIPWEB</title>
             <ruleList>
                 <compareText>
                     <logic>equals</logic>
@@ -1815,7 +1907,7 @@ The installer found Java at = ${javaw_executable}</text>
             <name>warFileAndInstructionDumpPath</name>
             <title>Select a folder</title>
             <description></description>
-            <explanation>Choose a folder to save the WAR file and TIPSFE installation instruction for existing web server</explanation>
+            <explanation>Choose a folder to save the WAR file and TIPWEB installation instruction for existing web server</explanation>
             <value></value>
             <default>${windows_folder_desktopdirectory}</default>
             <allowEmptyValue>0</allowEmptyValue>
@@ -2033,7 +2125,7 @@ The installer found Java at = ${javaw_executable}</text>
                     <name>sslKeyStorePath</name>
                     <title>Certification Key Store</title>
                     <description>Location of the Certification Key Store</description>
-                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPSFE</explanation>
+                    <explanation>The Key Store is used by Tomcat to setup SSL (HTTPS) Certificates for TIPWEB</explanation>
                     <value></value>
                     <default></default>
                     <allowEmptyValue>0</allowEmptyValue>
