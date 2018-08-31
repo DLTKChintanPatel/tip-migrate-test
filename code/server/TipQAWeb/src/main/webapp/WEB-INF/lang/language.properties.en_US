@@ -2840,3 +2840,5 @@ OPERATION_CODE_OPERATION_TYPE_NOT_SET_TO_INSPECTION_MUST_HAVE_AN_OPERATION_METHO
 EXTERNALLY_MANAGED_PART_NUMBERS_MAY_NOT_BE_REASSIGNED = Externally managed part numbers may not be reassigned. (%1%)
 PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING = Please enter a valid Serial Number / Part Number Combination before continuing
 THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE = The Serial Number / Part Number Combination entered does not exist. Do you want to continue?
+PART_NUMBER_IS_ON_HOLD = Part Number is on HOLD
+CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS = Cannot initiate a Serial Number Assignment where the Part Number is on Hold. Do you wish to view Held Part details?
