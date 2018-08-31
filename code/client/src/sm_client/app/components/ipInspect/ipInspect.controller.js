@@ -1,4 +1,4 @@
-// LINT_TAG 64A2D3F39CF1A2E565AC163036B3300EB4BBE3883A13318BB580766E65C9FACB
+// LINT_TAG 957288536D0F1C20314E652E1F7EF9A815FD412EE72B4DD3FCCC5E445E485C5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -896,7 +896,7 @@ class IpInspectController extends ComponentController {
 
                         if ( idx >= 0 ) {
                             this.domain.inspectDetails = null;
-                            this.navigateToInspTab();
+                            this.navigateToIdentTab();
                         } else {
                             // problem with adding data, should never happen
                             this.ipInspectMessage = "Problem with setting record after create. Please requery.";
