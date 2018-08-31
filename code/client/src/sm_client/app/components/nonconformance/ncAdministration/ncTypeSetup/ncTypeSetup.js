@@ -7,13 +7,15 @@ import nctypesetupComponent from './ncTypeSetup.component.js';
 import nctypesetupDomain from './ncTypeSetup.domain';
 import nctypesetupService from './ncTypeSetup.svc';
 import ncTypeSetupActivation from './ncTypeSetupActivation/ncTypeSetupActivation';
+import ncTypeSetupIntegration from './ncTypeSetupIntegration/ncTypeSetupIntegration';
 import 'angular-ui-sortable';
 
 
 let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.router',
     'ui.bootstrap',
-    ncTypeSetupActivation.name
+    ncTypeSetupActivation.name,
+    ncTypeSetupIntegration.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
