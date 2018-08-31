@@ -2842,3 +2842,5 @@ PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING = P
 THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE = The Serial Number / Part Number Combination entered does not exist. Do you want to continue?
 PART_NUMBER_IS_ON_HOLD = Part Number is on HOLD
 CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS = Cannot initiate a Serial Number Assignment where the Part Number is on Hold. Do you wish to view Held Part details?
+DISAPPROVE_DEVICE_HISTORY = Disapprove Device History
+ROUTING_HEADER_REVISED = Routing Header Revised
