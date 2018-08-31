@@ -6,7 +6,7 @@ import 'angular-sanitize';
 import nctypesetupComponent from './ncTypeSetup.component.js';
 import nctypesetupDomain from './ncTypeSetup.domain';
 import nctypesetupService from './ncTypeSetup.svc';
-import ncTypeSetupActivation from './ncTypeSetupActivation/ncTYpeSetupActivation';
+import ncTypeSetupActivation from './ncTypeSetupActivation/ncTypeSetupActivation';
 import 'angular-ui-sortable';
 
 

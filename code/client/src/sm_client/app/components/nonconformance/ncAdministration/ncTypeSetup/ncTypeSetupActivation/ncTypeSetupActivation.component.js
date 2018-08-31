@@ -1,7 +1,7 @@
 'use strict';
 
 import template from './ncTypeSetupActivation.html!text';
-import controller from './ncTypeSetupActivation.controller';
+import controller from '../ncTypeSetupState.controller';
 
 let ncTypeSetupActivationComponent = function(){
     return {
