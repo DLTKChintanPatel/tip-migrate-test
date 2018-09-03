@@ -7,14 +7,20 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -41,7 +47,10 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -55,10 +64,74 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+
 @Service(value = "CustomDataCaptureService")
 @Scope("singleton")
 public class CustomDataCaptureService {
+
+    public class AttributeClass {
+        
+        private int duration;
+
+        public int getDuration() {
+            return duration;
+        }
+
+        public void setDuration(int duration) {
+            this.duration = duration;
+        }        
+    }
     
+    public class FormattingCondition {
+        private List<Format> formattingConditions;
+
+        public List<Format> getFormattingConditions() {
+            return formattingConditions;
+        }
+
+        public void setFormattingConditions(List<Format> formattingConditions) {
+            this.formattingConditions = formattingConditions;
+        }
+    }
+    
+    public class Format {
+        private String color;
+        private String operator;
+        private String value;
+        private boolean sendNotification;
+
+        public String getColor() {
+            return color;
+        }
+
+        public String getOperator() {
+            return operator;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public boolean isSendNotification() {
+            return sendNotification;
+        }
+
+        public void setColor(String color) {
+            this.color = color;
+        }
+
+        public void setOperator(String operator) {
+            this.operator = operator;
+        }
+
+        public void setValue(String value) {
+            this.value = value;
+        }
+
+        public void setSendNotification(boolean sendNotification) {
+            this.sendNotification = sendNotification;
+        }        
+    }    
     final static Logger LOGGER = LogManager.getLogger(CustomDataCaptureService.class);
     
     @Autowired
@@ -68,10 +141,16 @@ public class CustomDataCaptureService {
     private OperationDAO operationDAO;
     
     @Autowired
+    private GUserSettingsDAO gUserSettingsDAO;
+    
+    @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private NotificationService notificationService;
     
     public CustomElementActivationResponseDTO getActivationStatus(CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
@@ -217,7 +296,7 @@ public class CustomDataCaptureService {
         return response;
     }
     
-    public CustomElementSaveResponseDTO saveElementData(CustomElementSaveRequestDto request) throws SQLException{
+    public CustomElementSaveResponseDTO saveElementData(CustomElementSaveRequestDto request) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
         if(request.getCustomElementsData() != null && !request.getCustomElementsData().isEmpty()) {
@@ -265,7 +344,7 @@ public class CustomDataCaptureService {
         uiElement.setBusinessUnit(request.getBusinessUnit());
     }
     
-    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn) throws SQLException{
+    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn) throws SQLException, Exception {
         boolean success = true;
         for(CustomElementDataDTO elementData : elementDataList){
             GUiElementsData gUiElementsDataOld = customElementDao.getAlreadySavedData(elementData.getElementId(), moduleSn);
@@ -291,6 +370,63 @@ public class CustomDataCaptureService {
             gUiElementsData.setWhoModified(whoModified);
             gUiElementsData.setDateModified(dateUtils.getCurrentDBDate()); 
             success = customElementDao.saveOrUpdateElementData(gUiElementsData);
+            
+            GUiElements gUiElement = customElementDao.getUiElementByElementId(elementData.getElementId());
+            if(gUiElement != null && gUiElement.getElementType().equals("timeControlled")) {
+                final String settingType = "4";
+                final String genericName = "GLOBAL_SETTING";
+                final String specificName = "SFE_LIST_SETTINGS";
+                
+                GUserSettings gUserSettings = gUserSettingsDAO.getGUserSettings(whoModified, settingType, genericName, specificName);
+                if(gUserSettings != null) {
+                    FormattingCondition formatConditions = new Gson().fromJson(gUserSettings.getLData().getSubString(1, (int) gUserSettings.getLData().length()), FormattingCondition.class);
+                    AttributeClass attributeClass = new Gson().fromJson(gUiElement.getAttributes().getSubString(1, (int) gUiElement.getAttributes().length()), AttributeClass.class);
+                    Date enteredDate = null;
+                    if(gUiElementsData.getElementValue2() != null) {
+                        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                        enteredDate = formatter.parse(gUiElementsData.getElementValue2());
+                    }
+                        
+                    for(Format format: formatConditions.formattingConditions) {
+                        if(format.isSendNotification()) {
+                            GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForEmail = new GNotificationCreateUpdateRequestDTO();
+                            GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForText = new GNotificationCreateUpdateRequestDTO();
+                            gNotificationCreateUpdateRequestDTOForEmail.setRecipientTo(whoModified);
+                            gNotificationCreateUpdateRequestDTOForEmail.setNotificationType("E");
+                            gNotificationCreateUpdateRequestDTOForEmail.setModuleSn(moduleSn);
+                            gNotificationCreateUpdateRequestDTOForEmail.setBusinessUnit(gUiElement.getBusinessUnit());
+                            gNotificationCreateUpdateRequestDTOForEmail.setModuleName("SN"); //As we are geeting only SN module's custom elements
+                                
+                            if(gUiElementsData.getElementValue2() != null && gUiElementsData.getElementValue3() == null) { 
+                                //TODO
+                                gNotificationCreateUpdateRequestDTOForEmail.setMessageText("TODO");
+                                gNotificationCreateUpdateRequestDTOForEmail.setEnteredDatetime(enteredDate);
+                                int percentCompleted = Integer.parseInt(format.getValue());
+                                // need to write proper condition
+                                
+                                Calendar cal = Calendar.getInstance();
+                                cal.setTime(enteredDate);
+                                cal.add(Calendar.SECOND, 60*percentCompleted*attributeClass.getDuration()/100);
+
+                                gNotificationCreateUpdateRequestDTOForEmail.setScheduledDatetime(cal.getTime());
+                                gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
+                                gNotificationCreateUpdateRequestDTOForEmail.setRStatus("A");
+                                    
+                                BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
+                                gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
+                                notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForText);
+                            } else if(gUiElementsData.getElementValue2() == null && gUiElementsData.getElementValue3() == null) {
+                                gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
+                                BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
+                                gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
+                                notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                            }
+                        }
+                    }
+                }
+            }
         }
         return success;
     }

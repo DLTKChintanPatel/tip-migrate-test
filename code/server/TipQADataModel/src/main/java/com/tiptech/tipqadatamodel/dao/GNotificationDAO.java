@@ -8,6 +8,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotification;
+import java.util.Date;
+import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -40,6 +42,15 @@ public class GNotificationDAO {
         Criteria cr = session.createCriteria(GNotification.class);
         cr.add(Restrictions.eq("GNotificationPk", GNotificationPk));
         GNotification result = (GNotification) cr.uniqueResult();
+        return result;
+    }
+    
+    public List<GNotification> getSavedNotificationRecord(Date serverTimeNow) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GNotification.class);
+        cr.add(Restrictions.gt("scheduledDatetime", serverTimeNow));
+        cr.add(Restrictions.eq("sentDatetime", null));
+        List<GNotification> result = cr.list();
         return result;
     }
     

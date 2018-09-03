@@ -19,16 +19,13 @@ import org.springframework.stereotype.Service;
 @Scope(value="prototype", proxyMode=ScopedProxyMode.TARGET_CLASS)
 public class NotificationServiceCallable implements Callable<SendNotificationResponseDTO> {
 
-    @Autowired
     NotificationService notificationService;
     
     private SendNotificationRequestDTO sendNotificationRequest;
 
-    public NotificationServiceCallable() {
-    }
-
-    public NotificationServiceCallable(SendNotificationRequestDTO sendNotificationRequest) {
+    public NotificationServiceCallable(SendNotificationRequestDTO sendNotificationRequest, NotificationService notificationService) {
         this.sendNotificationRequest = sendNotificationRequest;
+        this.notificationService = notificationService;
     }
     
     @Override
