@@ -1974,6 +1974,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
                                         "name": lang.WORK_INSTRUCTION,
                                         "url": "app.workinstruction.workinstructionquery"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": "NC Type Setup",
+                                        "url": "app.nctypesetup"
                                     }
                                 ]
                             }

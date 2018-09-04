@@ -10,14 +10,21 @@ import ncTypeSetupActivation from './ncTypeSetupActivation/ncTypeSetupActivation
 import ncTypeSetupIntegration from './ncTypeSetupIntegration/ncTypeSetupIntegration';
 import 'angular-ui-sortable';
 import ncTypeSetupCodeUsage from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage';
-
+import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
+import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation';
+import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
+import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
 
 let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.router',
     'ui.bootstrap',
     ncTypeSetupActivation.name,
     ncTypeSetupIntegration.name,
-    ncTypeSetupCodeUsage.name
+    ncTypeSetupCodeUsage.name,
+	ncTypeSetupPopup.name,
+    ncTypeSetupValidation.name,
+    ncTypeSetupVoidRevReassign.name,
+    ncTypeSetupApprovalGroup.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
