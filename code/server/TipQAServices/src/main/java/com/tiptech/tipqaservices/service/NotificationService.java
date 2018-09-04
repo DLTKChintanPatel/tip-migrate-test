@@ -168,8 +168,6 @@ public class NotificationService {
                         Properties props = new Properties();
                         props.put("mail.smtp.host", smtpHost); //SMTP Host
                         props.put("mail.smtp.port", smtpPort); //SMTP Port
-                        //props.put("mail.smtp.auth", "true"); //enable authentication
-                        //props.put("mail.smtp.starttls.enable", "true"); //enable STARTTLS
 
                         //create Authenticator object to pass in Session.getInstance argument
                         Authenticator auth = new Authenticator() {
@@ -179,7 +177,7 @@ public class NotificationService {
                                     }
                             };
                         Session session = Session.getInstance(props, auth);
-                        sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText());
+                        sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentDBDate());
                         response.setSuccess(true);
                     } catch (Exception e) {
                         logger.error("Email not sent", e);
@@ -258,16 +256,15 @@ public class NotificationService {
         return response;
     }
     
-    private static void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body){
+    private static void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate){
         try {
             MimeMessage msg = new MimeMessage(session);
-            msg.addHeader("Content-type", "text/html; charset=UTF-8");
             msg.addHeader("format", "flowed");
             msg.addHeader("Content-Transfer-Encoding", "8bit");
             msg.setFrom(new InternetAddress(fromEmail, userName));
             msg.setSubject(subject, "UTF-8");
-            msg.setContent(body, "text/html; charset=utf-8");
-            msg.setSentDate(new Date());
+            msg.setText(body);
+            msg.setSentDate(sentDate);
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
             Transport.send(msg);
         } catch (Exception e) {

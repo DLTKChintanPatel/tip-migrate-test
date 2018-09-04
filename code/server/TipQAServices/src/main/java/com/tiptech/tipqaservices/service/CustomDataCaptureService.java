@@ -57,6 +57,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.antlr.stringtemplate.StringTemplate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -301,7 +302,7 @@ public class CustomDataCaptureService {
         boolean success = true;
         if(request.getCustomElementsData() != null && !request.getCustomElementsData().isEmpty()) {
             List<CustomElementDataDTO> customElementData = request.getCustomElementsData();
-            success = this.saveCustomElementData(customElementData, request.getLoginId(), request.getModuleSn());
+            success = this.saveCustomElementData(customElementData, request.getLoginId(), request.getModuleSn(), request.getWorkOrder(), request.getOperationCode(), request.getStepOrder());
         }
         response.setSuccess(success);
         return response;
@@ -344,7 +345,7 @@ public class CustomDataCaptureService {
         uiElement.setBusinessUnit(request.getBusinessUnit());
     }
     
-    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn) throws SQLException, Exception {
+    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String operationCode, long stepOrder) throws SQLException, Exception {
         boolean success = true;
         for(CustomElementDataDTO elementData : elementDataList){
             GUiElementsData gUiElementsDataOld = customElementDao.getAlreadySavedData(elementData.getElementId(), moduleSn);
@@ -398,15 +399,32 @@ public class CustomDataCaptureService {
                             gNotificationCreateUpdateRequestDTOForEmail.setModuleName("SN"); //As we are geeting only SN module's custom elements
                                 
                             if(gUiElementsData.getElementValue2() != null && gUiElementsData.getElementValue3() == null) { 
-                                //TODO
-                                gNotificationCreateUpdateRequestDTOForEmail.setMessageText("TODO");
-                                gNotificationCreateUpdateRequestDTOForEmail.setEnteredDatetime(enteredDate);
+                                String template = "This is an alert for the following:\nWork Order: $workOrder$\nOperation Code: $operationCode$"
+                                        + "\nStep Order: $stepOrder$\n\nLabel of Time Duration element: $elementLabel$"
+                                        + "\nStart Time: $startTime$\nTotal Duration: $totalDuration$\nRemaining Time: $remainingTime$";
+                                StringTemplate notificationTemplate = new StringTemplate(template);
                                 int percentCompleted = Integer.parseInt(format.getValue());
+                                int remainingTime = 600*(100 - percentCompleted)*attributeClass.getDuration();
+                                String remainingTimeText = remainingTime/3600000 > 0 ? remainingTime/3600000 + " Hour(s) " : "";
+                                remainingTime = remainingTime/3600000 > 0 ? remainingTime%3600000 : remainingTime;
+                                remainingTimeText += remainingTime/60000 > 0 ? remainingTime/60000 + " Minute(s) " : "";
+                                remainingTime = remainingTime/60000 > 0 ? remainingTime%60000 : remainingTime;
+                                remainingTimeText += remainingTime/1000 > 0 ? remainingTime/1000 + " Second(s) " : "";
+                                remainingTimeText += remainingTime %1000 > 0 ? remainingTime%1000 + " Millisecond(s)" : "";
+                                notificationTemplate.setAttribute("workOrder", workOrder);
+                                notificationTemplate.setAttribute("operationCode", operationCode);
+                                notificationTemplate.setAttribute("stepOrder", stepOrder);
+                                notificationTemplate.setAttribute("elementLabel", gUiElement.getLabel());
+                                notificationTemplate.setAttribute("startTime", gUiElementsData.getElementValue2());
+                                notificationTemplate.setAttribute("totalDuration", attributeClass.getDuration());
+                                notificationTemplate.setAttribute("remainingTime", remainingTimeText);
+                                gNotificationCreateUpdateRequestDTOForEmail.setMessageText(notificationTemplate.toString());
+                                gNotificationCreateUpdateRequestDTOForEmail.setEnteredDatetime(enteredDate);
                                 // need to write proper condition
                                 
                                 Calendar cal = Calendar.getInstance();
                                 cal.setTime(enteredDate);
-                                cal.add(Calendar.SECOND, 60*percentCompleted*attributeClass.getDuration()/100);
+                                cal.add(Calendar.MILLISECOND, 600*percentCompleted*attributeClass.getDuration());
 
                                 gNotificationCreateUpdateRequestDTOForEmail.setScheduledDatetime(cal.getTime());
                                 gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
