@@ -38,6 +38,12 @@
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
+            <li id="partGroupToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
+                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.partgrouptocommonrelation.partgrouptocommonquery"
+                    aria-controls="tab_disposition" role="tab">
+                        {{vm.vari[0].QUERY}}
+                </a>
+            </li>
             <li id="partGroupList" role="presentation" ui-sref-active="active" style="max-width:12em">
                 <a id="op_code_list" ng-attr-title="{{vm.vari[0].LISTING}}" class="inner_tab wrap-lablel" ui-sref="app.partgrouptocommonrelation.partgrouptocommonlist"
                     aria-controls="tab_disposition" role="tab">
@@ -48,12 +54,6 @@
                 <a id="criteriaRelation" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.partgrouptocommonrelation.partgrouptocommoncriteria"
                     aria-controls="tab_disposition" role="tab">
                         {{vm.vari[0].COMMON_CRITERIA_RELATION}}
-                </a>
-            </li>
-            <li id="partGroupToCommonQuery" role="presentation" ui-sref-active="active" style="max-width:6em">
-                <a id="opCommonQuery" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.partgrouptocommonrelation.partgrouptocommonquery"
-                    aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].QUERY}}
                 </a>
             </li>
         </ul>

@@ -188,6 +188,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.updateHeaderInfo( this.critRecord );
         } else {
             this.ipcommoncriteriadomain.deleteDisable = true;
+            this.updateHeaderInfo();
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -679,7 +680,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.critRecord.businessUnit = this.userData.businessUnit;
         //this.critRecord.periodType = "N";
         this.critRecord.accountability = "C";
-        this.critRecord.critStatus = "N";//this.getCritStatusBasedOnParams();
+        this.critRecord.critStatus = this.getCritStatusBasedOnParams();
         this.critRecord.toleranceType = "T";
         // this.critRecord.dateExpires = null;
         // this.dateExpires = null;
@@ -717,6 +718,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         } else {
             if ( this.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr === "F" ) {
                 critStatus = "W";
+                this.critRecord.completedBy = this.userData.loginId;
+                this.critRecord.isCompletedByModified = "T";
             } else {
                 critStatus = "N";
             }

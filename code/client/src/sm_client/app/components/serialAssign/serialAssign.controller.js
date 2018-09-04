@@ -1,4 +1,4 @@
-// LINT_TAG C12A6288A634F8EABCFE6AEB93FCA8C23B57ABE475716E6866FD0FF6626A4D73
+// LINT_TAG 8B7D333C9BC5CCE2FEF8D56AD8701CC09DA5CCFD344639BBD6806A8644E9C36
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -641,7 +641,7 @@ class SerialAssignController extends ComponentController {
                 "id":             "tccSerialNumber",
                 "elementType":    "input",
                 "displayLabelID": "SERIAL_NUMBER",
-                "isVisible":      false,
+                "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
@@ -1584,9 +1584,9 @@ class SerialAssignController extends ComponentController {
                 self.assignGridData = data.assignedSerialNumberList;
                 self.updateHeaderQtys();
                 self.enableDisableFields();
-                if(this.autoAssignmentInProgress) {
+                //if(this.autoAssignmentInProgress) {
                     this.autoOpenCreateConfig( this.assignGridData );
-                }
+                //}
             }
         } );
         this.proceedNoUid = false;
@@ -1758,14 +1758,16 @@ class SerialAssignController extends ComponentController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
-        this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        //this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
         this.tccData.serialNumberList = [];
         //When qty = 1 and workOrdser is serialized
         if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
             this.tccData.serialNumber = selectedRows[0].serialNum;
             this.tccData.serialNumberList.push( this.tccData.serialNumber );
-            this.lookUpUIElementById.tccSerialNumber.isVisible = true;
+            //this.lookUpUIElementById.tccSerialNumber.isVisible = true;
         } else if ( selectedRows ) {
+            this.tccData.serialNumber = "";
             for ( let key in selectedRows ) {
                 if ( selectedRows[key].serialNum ) {
                     this.tccData.serialNumberList.push( selectedRows[key].serialNum );

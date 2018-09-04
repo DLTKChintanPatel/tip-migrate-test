@@ -53,6 +53,23 @@ class SpecificCriteriaUsageController extends SpecificCriteriaController {
             self.loadListData();
          });
 
+         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.specificcriteriadomain.headerData = {};
+            self.loadListData();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
+
         this.domain.createNewDisable = true;
         this.critRecord ={}
         //     // this.domain.deleteDisable = true;

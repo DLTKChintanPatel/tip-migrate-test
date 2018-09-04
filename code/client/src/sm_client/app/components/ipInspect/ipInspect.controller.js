@@ -1,4 +1,4 @@
-// LINT_TAG 64A2D3F39CF1A2E565AC163036B3300EB4BBE3883A13318BB580766E65C9FACB
+// LINT_TAG 814DBF651BA0D10FACE32D1E5C1470447CC665DC207073062F43D4ADBDCFEC05
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -35,7 +35,8 @@ class IpInspectController extends ComponentController {
         this.inspectionProcessCodeGridData = [];
         this.disableProcessCodeDelete = true;
         this.domain.showIpInspectHeader = true;
-
+        this.savingNewIpRecord = false;
+        this.scope = $scope;
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
@@ -72,7 +73,7 @@ class IpInspectController extends ComponentController {
             } else {
                 self.domain.ipTypes = data.types;
             }
-        } );
+        });
 
         this.ipTraceGridContainer = this.enums.IP_TRACEABLE_GRID_CONTAINER;
         this.ipTraceGenericName = this.enums.IP_TRACEABLE_GRID_GENERIC_NAME;
@@ -193,7 +194,7 @@ class IpInspectController extends ComponentController {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 200;
+        gridConfig.height = 300;
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -815,34 +816,117 @@ class IpInspectController extends ComponentController {
         //this.viewlooker = this.createView;
     }
 
-    // user pushed OK on create modal
-    saveNewIpRecord () {
-        if ( this.localCreateValidate() ) {
-            let ipType = this.getIPType( this.newRec.typeCode );
-            if ( ipType ) {
-                if ( ipType.dispIpNcBthHst === "I" ) {
-                    this.displayIPInspectList = true;
-                    this.displayNCList = false;
-                } else if ( ipType.dispIpNcBthHst === "C" ) {
-                    this.displayIPInspectList = false;
-                    this.displayNCList = true;
-                } else if ( ipType.dispIpNcBthHst == "B" ) {
-                    this.displayIPInspectList = true;
-                    this.displayNCList = true;
-                } else {
-                    this.displayIPInspectList = false;
-                    this.displayNCList = false;
-                }
+    // See if history modal should be displayed
+    checkHistoryModal (record) {
+        let ipType = this.getIPType(record.typeCode);
+        if (ipType) {
+            if (ipType.dispIpNcBthHst === "I") {
+                this.displayIPInspectList = true;
+                this.displayNCList = false;
+            } else if (ipType.dispIpNcBthHst === "C") {
+                this.displayIPInspectList = false;
+                this.displayNCList = true;
+            } else if (ipType.dispIpNcBthHst == "B") {
+                this.displayIPInspectList = true;
+                this.displayNCList = true;
             } else {
                 this.displayIPInspectList = false;
                 this.displayNCList = false;
             }
+        } else {
+            this.displayIPInspectList = false;
+            this.displayNCList = false;
+        }
+    }
 
+    navigateToTab () {
+        this.domain.setIsStateFromIpUIConfig( false );
+        let ipType = null;
+        if ( this.domain.ipSelectRow.typeCode ) {
+            ipType = this.getIPType( this.domain.ipSelectRow.typeCode );
+        }
+        // navigate to either app.shopfloorexecution.sfeipinspect.sfeipinspectident or app.ipinspect.ipinspectident
+        let base = this.domain.locus === 'SFE' ? 'app.shopfloorexecution.sfeipinspect.sfe' : 'app.ipinspect.';
+        let dest;
+        if ( ipType && ipType.dispIpNcBthHst ) {
+            switch ( ipType.dispIpNcBthHst ) {
+                case 'N':
+                    dest = base + 'ipinspectident';
+                    break;
+                case 'I':
+                case 'C':
+                case 'B':
+                    dest = base + 'ipinspectident';
+                    break;
+                default:
+                    break;
+            }
+            this.$state.go( dest );
+        }
+    }
+
+    // Handle user selected row.
+    userSelectedIpRow () {
+        this.savingNewIpRecord = false;
+        this.checkHistoryModal(this.domain.ipSelectRow);
+        console.log(`this.domain.woInfo.partNumber: ${JSON.stringify(this.domain.woInfo.partNumber)}`);
+        this.dataService.getIPInspectListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+            this.ipInspectGridData = data.data.records;
+            this.continueUserSelectedIpRow();
+        }, data => {
+            this.ipInspectGridData = [];
+            this.continueUserSelectedIpRow();
+        } );
+    }
+
+    continueUserSelectedIpRow () {
+        this.dataService.getNCListForPartNumber( this.domain.woInfo.partNumber ).then( data => {
+            this.ncGridData = data.data.nonconformanceList;
             if ( this.displayIPInspectList || this.displayNCList ) {
                 angular.element( "#historyModal" ).modal( "show" );
+                this.refreshHistoryGrids();
+            } else {
+                this.navigateToTab();
+            }
+        }, data => {
+            this.ncGridData = [];
+            if ( this.displayIPInspectList || this.displayNCList ) {
+                angular.element( "#historyModal" ).modal( "show" );
+                this.refreshHistoryGrids();
+            } else {
+                this.navigateToTab();
+            }
+        } );
+    }
+
+    refreshHistoryGrids () {
+        setTimeout(() => {
+            getGridInstance(this.ipInspectGridContainer).refresh();
+            getGridInstance(this.ncGridContainer).refresh();
+        }, 500);
+    }
+
+    // user pushed OK on create modal
+    saveNewIpRecord () {
+        if ( this.localCreateValidate() ) {
+            this.checkHistoryModal(this.newRec);
+            if ( this.displayIPInspectList || this.displayNCList ) {
+                this.savingNewIpRecord = true;
+                angular.element( "#historyModal" ).modal( "show" );
+                this.refreshHistoryGrids();
             } else {
                 this.continueSaveNewIpRecord();
             }
+        }
+    }
+
+    // Leave history modal
+    leaveHistoryModal () {
+        if(this.savingNewIpRecord) {
+            this.savingNewIpRecord = false;
+            this.continueSaveNewIpRecord();
+        } else {
+            this.navigateToTab();
         }
     }
 
@@ -896,7 +980,7 @@ class IpInspectController extends ComponentController {
 
                         if ( idx >= 0 ) {
                             this.domain.inspectDetails = null;
-                            this.navigateToInspTab();
+                            this.navigateToIdentTab();
                         } else {
                             // problem with adding data, should never happen
                             this.ipInspectMessage = "Problem with setting record after create. Please requery.";
