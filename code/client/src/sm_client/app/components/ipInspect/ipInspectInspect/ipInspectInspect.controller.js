@@ -459,7 +459,10 @@ class IpInspectInspectController extends IpInspectController {
         } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
             rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass;
         } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
-            rowData.row.data.operationStatus = this.ipType.dfltCritStatus;
+            //rowData.row.data.operationStatus = this.ipType.dfltCritStatus;
+
+            //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
+            rowData.row.data.operationStatus = "";
         }
     }
 

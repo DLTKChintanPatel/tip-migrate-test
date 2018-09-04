@@ -475,6 +475,20 @@ class IpInspectController extends ComponentController {
             } else {
                 item.isReadOnly = true;
             }
+            // Host order Number
+            item = luobj.hostOrderNumber;
+            if ( self.myType.hostOrderNumValidate === 'D' ) {
+                item.isReadOnly = true;
+                item.isVisible = false;
+            } else {
+                item.isReadOnly = false;
+                item.isVisible = true;
+            }
+
+            // Inspection Type
+            if ( self.myType.dfltNewInspType ) {
+                self.newRec.iptype = self.myType.dfltNewInspType
+            } 
         }
 
         if ( self.domain.locus === 'SFE' ) {
@@ -810,6 +824,18 @@ class IpInspectController extends ComponentController {
                 "dataSourceName":    "newRec",
                 "bindValue":         "reinspect",
                 "ngChangeEventName": "reinspectChanged"
+            },
+            {
+                "id":             "hostOrderNumber",
+                "elementType":    "input",
+                "displayLabelID": "HOST_ORDER_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "hostOrderNumber",
+                "maxlength":      "130"
             },
         ];
 
