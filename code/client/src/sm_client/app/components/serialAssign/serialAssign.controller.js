@@ -631,7 +631,7 @@ class SerialAssignController extends ComponentController {
                 "elementType":    "input",
                 "displayLabelID": "PART_REVISION",
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":     this.snSetup.revFromBomRecv == "N" ? false : true,
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "tccData",
