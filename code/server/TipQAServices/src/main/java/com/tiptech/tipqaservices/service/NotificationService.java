@@ -1,4 +1,4 @@
-// LINT_TAG 3B2A84BBD42422CFD12F60BDE4EE3A7EBA71ED2EDC920638AF3BFA0511A5D091
+// LINT_TAG 3F42C10837A5BDFC0F824B7134B5FC8AB6E57F89AE4E17CA39C84154D8C954CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,23 +7,56 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GNotificationDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GNotification;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Properties;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.PostConstruct;
+import javax.mail.Authenticator;
+import javax.mail.Message;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeMessage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jsmpp.InvalidResponseException;
+import org.jsmpp.PDUException;
+import org.jsmpp.bean.Alphabet;
+import org.jsmpp.bean.BindType;
+import org.jsmpp.bean.ESMClass;
+import org.jsmpp.bean.GeneralDataCoding;
+import org.jsmpp.bean.MessageClass;
+import org.jsmpp.bean.NumberingPlanIndicator;
+import org.jsmpp.bean.RegisteredDelivery;
+import org.jsmpp.bean.SMSCDeliveryReceipt;
+import org.jsmpp.bean.TypeOfNumber;
+import org.jsmpp.extra.NegativeResponseException;
+import org.jsmpp.extra.ResponseTimeoutException;
+import org.jsmpp.session.BindParameter;
+import org.jsmpp.session.SMPPSession;
+import org.jsmpp.util.AbsoluteTimeFormatter;
+import org.jsmpp.util.TimeFormatter;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -33,12 +66,10 @@ import org.springframework.stereotype.Service;
 public class NotificationService {
     
     final static Logger logger = LogManager.getLogger(NotificationService.class);
+    private static final TimeFormatter TIME_FORMATTER = new AbsoluteTimeFormatter();
     
     @Autowired
     private GNotificationDAO gNotificationDao;
-    
-    @Autowired
-    NotificationServiceCallable notificationServiceCallable;
     
     @Autowired
     ScheduledTaskExecutorService scheduledTaskExecutorService;
@@ -46,46 +77,206 @@ public class NotificationService {
     @Autowired
     DateUtils dateUtils;
     
+    @Autowired
+    BusinessUnitDAO businessUnitDao;
+    
     public final long RETRY_LIMIT = 3;
     
-    List<Future<SendNotificationResponseDTO>> futures = new ArrayList<>();
+    Map<String , Future<SendNotificationResponseDTO>> futures = new HashMap<>();
 
-    public GNotificationCreateUpdateResponseDTO createOrUpdateNotification( GNotificationCreateUpdateRequestDTO request ) throws SQLException {
-        ScheduledExecutorService executor = scheduledTaskExecutorService.getInstance();
+    public GNotificationCreateUpdateResponseDTO createOrUpdateNotification( GNotificationCreateUpdateRequestDTO request ) throws SQLException, Exception {
         GNotificationCreateUpdateResponseDTO response = new GNotificationCreateUpdateResponseDTO();
         
-        //TODO: update G_NOTIFICATION
-            
-        
-        //Schedule Thread
-        SendNotificationRequestDTO sendNotificationRequest = new SendNotificationRequestDTO();
-        //TODO: update SendNotificationRequestDTO dto
-        notificationServiceCallable.setSendNotificationRequest(sendNotificationRequest);   //njp - NotificationServiceCallable is not a singleton. My assumption is that I am getting new instance of notificationServiceCallable on every call of this function. If that doesn't happen than we need fix it when we catch that
-        Callable<SendNotificationResponseDTO> callable = notificationServiceCallable;
-        Date scheduledTime = new Date();    //TODO use actual scheduled time
+        //Create update G_NOTIFICATION table
+        GNotification gNotification = null;
+        if( request.isIsCreating() ) {
+            gNotification = new GNotification();
+            BeanUtils.copyProperties(request, gNotification);
+        } else if( request.isIsUpdating() ) {
+            gNotification = gNotificationDao.getSavedNotificationRecord(request.getModuleSn(), request.getModuleName(), request.getBusinessUnit());
+            BeanUtils.copyProperties(request, gNotification);
+        } 
+        if( gNotification == null ) {
+            response.setMessage("NOTIFICATION_RECORD_NOT_FOUND");
+            logger.error("GNotification record not found.");
+        } else {
+            gNotificationDao.createOrUpdateGNotification(gNotification);
+            response.setSuccess(true);
+        }
+         
+        if(response.isSuccess()) {
+            //First terminate running thread in case of rescheduling
+            if( request.isIsUpdating() ) {
+                Future<SendNotificationResponseDTO> notificationFuture = futures.get(String.valueOf(gNotification.getGNotificationPk()));
+                notificationFuture.cancel(true);   
+            }
+            //Schedule thread 
+            Date scheduledTime = request.getScheduledDatetime();
+            SendNotificationRequestDTO sendNotificationRequest = new SendNotificationRequestDTO();
+            BeanUtils.copyProperties(request, sendNotificationRequest);
+            sendNotificationRequest.setGNotificationPk(gNotification.getGNotificationPk());
+            this.scheduleNotificationThread(sendNotificationRequest, scheduledTime);   
+        }
+
+        return response;
+    }
+    
+    private void scheduleNotificationThread(SendNotificationRequestDTO sendNotificationRequest, Date scheduledTime) throws SQLException {
+        ScheduledExecutorService executor = scheduledTaskExecutorService.getInstance();
+        NotificationServiceCallable notificationServiceCallable = new NotificationServiceCallable(sendNotificationRequest, this);
         Date timeNow = dateUtils.getCurrentDBDate();
-        long diffInMillies = Math.abs(scheduledTime.getTime() - timeNow.getTime());
-        futures.add(executor.schedule(callable, diffInMillies, TimeUnit.MILLISECONDS));
         
+        if(scheduledTime != null && scheduledTime.compareTo(timeNow) >= 0) {
+            long diffInMillies = Math.abs(scheduledTime.getTime() - timeNow.getTime());
+            //Use GNotificationPk as key so that we can retrieve Future object later
+            futures.put(String.valueOf(sendNotificationRequest.getGNotificationPk()), executor.schedule(notificationServiceCallable, diffInMillies, TimeUnit.MILLISECONDS));
+        } else {
+            logger.error("Scheduled Time can not be null or can not be date from past.");
+        }
+    }
+    
+    public GNotificationCreateUpdateResponseDTO deleteNotification( GNotificationCreateUpdateRequestDTO request ) throws Exception {
+        GNotificationCreateUpdateResponseDTO response = new GNotificationCreateUpdateResponseDTO();
+        if( request.isIsDeleting() ) {
+            //Deactivate record in G_NOTIFICATION
+            GNotification gNotification = gNotificationDao.getSavedNotificationRecord(request.getModuleSn(), request.getModuleName(), request.getBusinessUnit());
+            if( gNotification != null ) {
+                gNotification.setRStatus("I");
+                gNotificationDao.createOrUpdateGNotification(gNotification);
+                response.setSuccess(true);
+                //Terminate running thread
+                Future<SendNotificationResponseDTO> notificationFuture = futures.get(String.valueOf(gNotification.getGNotificationPk()));
+                notificationFuture.cancel(true);
+            }
+        }
         return response;
     }
     
-    public void deleteNotification() {
-        //TODO
-    }
-    
-    public SendNotificationResponseDTO sendNotification( SendNotificationRequestDTO request ) {
+    public SendNotificationResponseDTO sendNotification( SendNotificationRequestDTO request ) throws SQLException, Exception {
         SendNotificationResponseDTO response = new SendNotificationResponseDTO();
-        //TODO send actual notification
+        AcIds loginIdObj = businessUnitDao.getAcIds(request.getRecipientTo());
+        String email = loginIdObj.getEmail();
+        String phoneNumber = loginIdObj.getPhone();
+        switch(request.getNotificationType()) {
+            case "E":
+                if(!StringHelper.isNullorEmpty(email)) {
+                    try {
+                        String smtpHost = PropertyUtil.getSystemPropertiesValue("SMTP_HOST");
+                        String smtpPort = PropertyUtil.getSystemPropertiesValue("SMTP_PORT");
+                        String smtpUserName = PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME");
+                        String smtpPassword = PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD");
+                        Properties props = new Properties();
+                        props.put("mail.smtp.host", smtpHost); //SMTP Host
+                        props.put("mail.smtp.port", smtpPort); //SMTP Port
+
+                        //create Authenticator object to pass in Session.getInstance argument
+                        Authenticator auth = new Authenticator() {
+                            //override the getPasswordAuthentication method
+                            protected PasswordAuthentication getPasswordAuthentication() {
+                                return new PasswordAuthentication(smtpUserName, smtpPassword);
+                                    }
+                            };
+                        Session session = Session.getInstance(props, auth);
+                        sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentDBDate());
+                        response.setSuccess(true);
+                    } catch (Exception e) {
+                        logger.error("Email not sent", e);
+                    }
+                } else {
+                    response.setMessage("Email not on file");
+                    response.setSuccess(false);
+                    response.setRetryAgain(false);
+                }
+                break;
+            case "T":
+                if(!StringHelper.isNullorEmpty(phoneNumber)) {
+                    SMPPSession session = new SMPPSession();
+                    try{
+                        String smppHost = PropertyUtil.getSystemPropertiesValue("SMPP_HOST");
+                        String smppPort = PropertyUtil.getSystemPropertiesValue("SMPP_PORT");
+                        String smppUserName = PropertyUtil.getSystemPropertiesValue("SMPP_USERNAME");
+                        String smppPassword = PropertyUtil.getSystemPropertiesValue("SMPP_PASSWORD");
+                        String systemId = session.connectAndBind(smppHost, Integer.parseInt(smppPort), new BindParameter(BindType.BIND_TX, smppUserName, smppPassword, "cp", TypeOfNumber.UNKNOWN, NumberingPlanIndicator.UNKNOWN, null));
+                        try {
+                        String messageId = session.submitShortMessage("CMT",
+                            TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, "1616",
+                            TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, phoneNumber,
+                            new ESMClass(), (byte)0, (byte)1,  TIME_FORMATTER.format(new Date()), null,
+                            new RegisteredDelivery(SMSCDeliveryReceipt.DEFAULT), (byte)0, new GeneralDataCoding(Alphabet.ALPHA_DEFAULT, MessageClass.CLASS1, false), (byte)0,
+                            request.getMessageText().getBytes());
+                            response.setSuccess(true);
+                        } catch( PDUException e ) {
+                            logger.error("Invalid PDU parameter", e);
+                        } catch( ResponseTimeoutException e ) {
+                            logger.error("Response timeout", e);
+                        } catch (InvalidResponseException e ) {
+                            logger.error("Receive invalid response", e);
+                        } catch( NegativeResponseException e ) {
+                            logger.error("Receive negative response, e");
+                        } catch( IOException e ) {
+                            logger.error("IO error occured", e);
+                        }
+                        } catch(IOException e) {
+                            logger.error("Failed connect and bind to host", e);
+                        }
+                } else {
+                    response.setMessage("Phone number not on file");
+                    response.setSuccess(false);
+                    response.setRetryAgain(false);
+                }
+                break;
+            default:
+                break;
+        }
+        
+        Date timeNow = dateUtils.getCurrentDBDate();
+        GNotification gNotificationRecord = gNotificationDao.getSavedNotificationRecord(request.getGNotificationPk());
+        //If success, then  deactivate the record in G_NOTIFICATION
+        //Else, reschedule the nofication again and increment the RETRIED_COUNT in G_NOTIFICATION
+        if( response.isSuccess() ) {
+            gNotificationRecord.setSentDatetime(timeNow);
+            gNotificationRecord.setRStatus("I");
+            gNotificationDao.createOrUpdateGNotification(gNotificationRecord);
+        } else {
+            if(response.isRetryAgain() && gNotificationRecord.getRetriedCount() < RETRY_LIMIT) {
+                //Retry is needed if there is any connection error with SMTP/SMPP server
+                gNotificationRecord.setRetriedCount(gNotificationRecord.getRetriedCount() + 1);
+                Date delayedTime = new Date(timeNow.getTime() + (1 * 60000));   //Retry after one minute
+                gNotificationRecord.setScheduledDatetime(delayedTime);
+                gNotificationDao.createOrUpdateGNotification(gNotificationRecord);
+                //Schedule another thread to be executed after one minute
+                this.scheduleNotificationThread(request, delayedTime);   
+            } else {    
+                //Do not need to retry if SMTP/SMPP configuration not found or Email/phone not found
+                gNotificationRecord.setRStatus("A");
+                gNotificationRecord.setComments(response.getMessage());
+                gNotificationDao.createOrUpdateGNotification(gNotificationRecord);
+            }
+        }
         return response;
     }
     
-    public void reinitializeNotifications() {
-        //TODO
+    private static void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate){
+        try {
+            MimeMessage msg = new MimeMessage(session);
+            msg.addHeader("format", "flowed");
+            msg.addHeader("Content-Transfer-Encoding", "8bit");
+            msg.setFrom(new InternetAddress(fromEmail, userName));
+            msg.setSubject(subject, "UTF-8");
+            msg.setText(body);
+            msg.setSentDate(sentDate);
+            msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
+            Transport.send(msg);
+        } catch (Exception e) {
+	    e.printStackTrace();
+	}
+    }
+    
+    public void reinitializeNotifications() throws SQLException {
     }
     
     @PostConstruct
-    public void initNotifications() {
-        //TODO
+    public void initNotifications() throws SQLException {
+        this.reinitializeNotifications();
     }
 }

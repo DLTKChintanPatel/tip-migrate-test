@@ -1,4 +1,4 @@
-// LINT_TAG 1BCB01F4127A9A1B81F46FE25E73B95D33D17483CDF34886DB74CBC0485958F0
+// LINT_TAG 6A22745B63CE6791ACF0F6046236F23F00895F18E78F2C2BE9BECF150DEECB94
 package com.tiptech.tipqadatamodel.domain;
 // Generated Aug 30, 2018 2:55:21 PM by Hibernate Tools 4.3.1
 
@@ -19,36 +19,14 @@ public class GNotification  implements java.io.Serializable {
     private Date scheduledDatetime;
     private Date sentDatetime;
     private long retriedCount;
+    private long moduleSn;
+    private String moduleName;
     private String RStatus;
     private String businessUnit;
     private String comments;
 
     public GNotification() {
-    }
-
-	
-    public GNotification(long GNotificationPk, String recipientTo, String notificationType, String messageText, long retriedCount, String RStatus, String businessUnit) {
-        this.GNotificationPk = GNotificationPk;
-        this.recipientTo = recipientTo;
-        this.notificationType = notificationType;
-        this.messageText = messageText;
-        this.retriedCount = retriedCount;
-        this.RStatus = RStatus;
-        this.businessUnit = businessUnit;
-    }
-    public GNotification(long GNotificationPk, String recipientTo, String notificationType, String messageText, String messageText2, Date enteredDatetime, Date scheduledDatetime, Date sentDatetime, long retriedCount, String RStatus, String businessUnit, String comments) {
-       this.GNotificationPk = GNotificationPk;
-       this.recipientTo = recipientTo;
-       this.notificationType = notificationType;
-       this.messageText = messageText;
-       this.messageText2 = messageText2;
-       this.enteredDatetime = enteredDatetime;
-       this.scheduledDatetime = scheduledDatetime;
-       this.sentDatetime = sentDatetime;
-       this.retriedCount = retriedCount;
-       this.RStatus = RStatus;
-       this.businessUnit = businessUnit;
-       this.comments = comments;
+        super();
     }
    
     public long getGNotificationPk() {
@@ -136,6 +114,24 @@ public class GNotification  implements java.io.Serializable {
     public void setComments(String comments) {
         this.comments = comments;
     }
+
+    public long getModuleSn() {
+        return moduleSn;
+    }
+
+    public void setModuleSn(long moduleSn) {
+        this.moduleSn = moduleSn;
+    }
+
+    public String getModuleName() {
+        return moduleName;
+    }
+
+    public void setModuleName(String moduleName) {
+        this.moduleName = moduleName;
+    }
+    
+    
 }
 
 

@@ -1,10 +1,11 @@
-// LINT_TAG 7069746F27947D5B1CA3508940469A871D837A05E1BD197378E0447081510CE8
+// LINT_TAG 17BFE0A3B29438AA793B79FBD9714148A6FB98D87842B0C63DC8B45F918F59E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.service;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -52,7 +53,8 @@ public class ScheduledTaskExecutorService {
     
     @PreDestroy
     public void destroy() {
-        //TODO implement
+        ExecutorService executor = getInstance();
+        executor.shutdownNow();
     }
     
 }

@@ -78,6 +78,10 @@ public class CriteriaService {
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
+                response.setMessage("INVALID_OPERATION");
+                return response;
+            }
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
                 response.setMessage("INVALID_OPERATION");

@@ -1,4 +1,4 @@
-// LINT_TAG D1E2A2D005662215E502CCFBDDA6EB93E94E41E3DD7895333C6C490AA82F796F
+// LINT_TAG 8742E811D92C794513B9676F31623E93ED7C685D877E646DDCEF57408971D918
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,16 @@
 package com.tiptech.tipqadatamodel.dto;
 
 
-public class GNotificationCreateUpdateResponseDTO extends BaseDTO{
+public class GNotificationCreateUpdateResponseDTO extends BaseDTO {
+    
+    private boolean success;
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
 
 }
