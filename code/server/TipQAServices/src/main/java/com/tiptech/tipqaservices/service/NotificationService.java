@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationResponseDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -80,6 +81,9 @@ public class NotificationService {
     @Autowired
     BusinessUnitDAO businessUnitDao;
     
+    @Autowired
+    private ConnectionStats connectionStats;
+    
     public final long RETRY_LIMIT = 3;
     
     Map<String , Future<SendNotificationResponseDTO>> futures = new HashMap<>();
@@ -121,7 +125,7 @@ public class NotificationService {
         return response;
     }
     
-    private void scheduleNotificationThread(SendNotificationRequestDTO sendNotificationRequest, Date scheduledTime) throws SQLException {
+    private void scheduleNotificationThread(SendNotificationRequestDTO sendNotificationRequest, Date scheduledTime) throws SQLException, Exception {
         ScheduledExecutorService executor = scheduledTaskExecutorService.getInstance();
         NotificationServiceCallable notificationServiceCallable = new NotificationServiceCallable(sendNotificationRequest, this);
         Date timeNow = dateUtils.getCurrentDBDate();
@@ -272,11 +276,31 @@ public class NotificationService {
 	}
     }
     
-    public void reinitializeNotifications() throws SQLException {
+    public void reinitializeNotifications() throws SQLException, Exception {
+        Date timeNow = dateUtils.getCurrentDBDate();
+        List<GNotification> gNotifications = gNotificationDao.getSavedNotificationRecord(timeNow);
+        if(gNotifications != null && gNotifications.size() > 0) {
+            for(GNotification gNotification : gNotifications) {
+                if(futures.containsKey(gNotification.getGNotificationPk())) {
+                    continue;
+                }
+                SendNotificationRequestDTO sendNotificationRequestDTO = new SendNotificationRequestDTO();
+                BeanUtils.copyProperties(gNotification, sendNotificationRequestDTO);
+                this.scheduleNotificationThread(sendNotificationRequestDTO, gNotification.getScheduledDatetime());
+            }
+        }
+        
+        List<GNotification> scheduledFailedGNotifications = gNotificationDao.getScheduleFailedNotificationRecord(timeNow);
+        for(GNotification gNotification: scheduledFailedGNotifications) {
+            gNotification.setRStatus("I");
+            gNotification.setComments("Failed to send notification. Updated by system.");
+            gNotificationDao.createOrUpdateGNotification(gNotification);
+        }
     }
     
     @PostConstruct
-    public void initNotifications() throws SQLException {
+    public void initNotifications() throws SQLException, Exception {
+        logger.debug("Database Connection Properties: " + connectionStats.getConnectionStats());
         this.reinitializeNotifications();
     }
 }
