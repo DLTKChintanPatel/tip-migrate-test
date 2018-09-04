@@ -14,7 +14,9 @@ import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
 import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation';
 import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
 import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
-
+import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
+import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
+import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
 let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.router',
     'ui.bootstrap',
@@ -24,7 +26,10 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
 	ncTypeSetupPopup.name,
     ncTypeSetupValidation.name,
     ncTypeSetupVoidRevReassign.name,
-    ncTypeSetupApprovalGroup.name
+    ncTypeSetupApprovalGroup.name,
+    ncTypeSetupTaskPlanTemplate.name,
+    ncTypeSetupCATypeRelation.name,
+    ncTypeSetupProcessReportTypeRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
