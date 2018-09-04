@@ -2994,7 +2994,10 @@ class ShopFloorExecutionController extends ComponentController {
                 let params = {
                     "customElementsData": dataToSave,
                     "moduleSn":           minStepSn,
-                    "loginId":            this.userData.loginId
+                    "loginId":            this.userData.loginId,
+                    "workOrder": this.domain.selectedWorkOrderData.workOrder,
+                    "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
                 };
                 this.shopFloorExecutionService.saveCustomElemenetsData( params ).then( data => {
                     let message = data.message;
