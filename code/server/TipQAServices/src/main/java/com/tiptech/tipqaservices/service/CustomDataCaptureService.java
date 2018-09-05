@@ -55,6 +55,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.antlr.stringtemplate.StringTemplate;
@@ -387,7 +388,8 @@ public class CustomDataCaptureService {
                         SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
                         enteredDate = formatter.parse(gUiElementsData.getElementValue2());
                     }
-                        
+                    
+                    boolean isDeletedExisting = false;
                     for(Format format: formatConditions.formattingConditions) {
                         if(format.isSendNotification()) {
                             GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForEmail = new GNotificationCreateUpdateRequestDTO();
@@ -405,12 +407,12 @@ public class CustomDataCaptureService {
                                 StringTemplate notificationTemplate = new StringTemplate(template);
                                 int percentCompleted = Integer.parseInt(format.getValue());
                                 int remainingTime = 600*(100 - percentCompleted)*attributeClass.getDuration();
-                                String remainingTimeText = remainingTime/3600000 > 0 ? remainingTime/3600000 + " Hour(s) " : "";
-                                remainingTime = remainingTime/3600000 > 0 ? remainingTime%3600000 : remainingTime;
-                                remainingTimeText += remainingTime/60000 > 0 ? remainingTime/60000 + " Minute(s) " : "";
-                                remainingTime = remainingTime/60000 > 0 ? remainingTime%60000 : remainingTime;
-                                remainingTimeText += remainingTime/1000 > 0 ? remainingTime/1000 + " Second(s) " : "";
-                                remainingTimeText += remainingTime %1000 > 0 ? remainingTime%1000 + " Millisecond(s)" : "";
+                                String remainingTimeText =String.format("%d:%d:%d",
+                                        TimeUnit.MILLISECONDS.toHours(remainingTime),
+                                        TimeUnit.MILLISECONDS.toMinutes(remainingTime) -  
+                                        TimeUnit.HOURS.toMinutes(TimeUnit.MILLISECONDS.toHours(remainingTime)),
+                                        TimeUnit.MILLISECONDS.toSeconds(remainingTime) - 
+                                        TimeUnit.MINUTES.toSeconds(TimeUnit.MILLISECONDS.toMinutes(remainingTime)));
                                 notificationTemplate.setAttribute("workOrder", workOrder);
                                 notificationTemplate.setAttribute("operationCode", operationCode);
                                 notificationTemplate.setAttribute("stepOrder", stepOrder);
@@ -427,19 +429,28 @@ public class CustomDataCaptureService {
                                 cal.add(Calendar.MILLISECOND, 600*percentCompleted*attributeClass.getDuration());
 
                                 gNotificationCreateUpdateRequestDTOForEmail.setScheduledDatetime(cal.getTime());
-                                gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
+                                
+                                if(!isDeletedExisting) {
+                                    gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
+                                    gNotificationCreateUpdateRequestDTOForEmail.setRStatus("I");
+                                    gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of update start time.");
+                                    notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                    isDeletedExisting = true;
+                                    gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(false);
+                                    gNotificationCreateUpdateRequestDTOForEmail.setComments(null);
+                                }
                                 gNotificationCreateUpdateRequestDTOForEmail.setRStatus("A");
-                                    
+                                gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
                                 BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
                                 gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
                                 notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForEmail);
                                 notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForText);
                             } else if(gUiElementsData.getElementValue2() == null && gUiElementsData.getElementValue3() == null) {
+                                gNotificationCreateUpdateRequestDTOForEmail.setRStatus("I");
+                                gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of Un-Stamp start time.");
                                 gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
-                                BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
-                                gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
                                 notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
-                                notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                break;
                             }
                         }
                     }
