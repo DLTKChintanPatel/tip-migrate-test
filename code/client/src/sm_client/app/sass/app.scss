@@ -3244,6 +3244,7 @@ attachmentbar .noMargin {
 .fa-eraser:before {
   content:"\f12d";
 }
+
 rotate-45deg {
   float: right;
   position: relative;
@@ -3412,6 +3413,14 @@ a.remove-chart-control {
   content: "\f067";
 }
 
+.fa-minus:before {
+  content: "\f068";
+}
+
+.fa-level-down-alt:before {
+  content: "\f3be";
+}
+
 .fa-arrow-left:before {
   content: "\f060";
 }
@@ -3430,6 +3439,26 @@ a.remove-chart-control {
 
 .fa-refresh:before {
   content: "\f021";
+}
+
+.fa-gears:before {
+  content: "\f085";
+}
+
+.fa-remove:before {
+  content: "\f00d";
+}
+
+.fa-clone:before {
+  content: "\f24d";
+}
+
+.fa-copy:before {
+  content: "\f0c5";
+}
+
+.fa-code:before {
+  content: "\f121";
 }
 
 .fa-sort-up:before, .fa-sort-asc:before {

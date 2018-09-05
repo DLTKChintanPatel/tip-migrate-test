@@ -51,6 +51,8 @@ class SupplierQueryController extends SupplierMasterController {
         this.gridCanEdit = true;
         this.activate();
 
+        this.addCol = {};
+        this.addCol.showLine = {"val":false, "display":"SHOW_LINE_DET"}
         // query builder component initialization
         this.queryArg = {
             queryType: 'SM', 
@@ -58,7 +60,8 @@ class SupplierQueryController extends SupplierMasterController {
             useDefault: true, 
             autoLoad: true,
             loadFunction: this.loadSupplierList, 
-            ctx: this
+            ctx: this,
+            addCol: this.addCol
         };
         
         this.loadUILayout();     
