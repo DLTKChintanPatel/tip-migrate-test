@@ -219,6 +219,7 @@ class WorkOrderController extends MasterDataController {
                     self.domain.newRecord = false;
                     self.domain.recordEdited = false;
                     self.skipSpecificRouting = true;
+                    self.specificRoutingInit = false;
                     setTimeout(() => { this.isDataLoading = false; }, 600);
                 }
             });
@@ -261,7 +262,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     validateAndPopulatePartNumData(){
-        if(this.workOrderData.partNumber){
+        if(this.workOrderData.partNumber && this.workOrderData.partNumber != ""){
             this.workOrderData.partNumber = this.workOrderData.partNumber.toUpperCase();
             if(!this.skipPartValidation && this.pnChanged){
             this.validatePartNumAndPopulateData();
@@ -329,6 +330,7 @@ class WorkOrderController extends MasterDataController {
                         this.workOrderData.routeCodeSn = data.data.routeCodeSn;
                         this.workOrderData.fracasIdentifier = data.data.fracasIdentifier;
                         this.skipPartValidation = true;
+                        this.specificRoutingInit = true;
                     }
                 }
             });
@@ -342,6 +344,7 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.productGroup = "";
         this.workOrderData.productSubgroup = "";
         this.workOrderData.fracasIdentifier = "";
+        this.specificRoutingInit = false;
     }
 
     partNumValidateYes(){
