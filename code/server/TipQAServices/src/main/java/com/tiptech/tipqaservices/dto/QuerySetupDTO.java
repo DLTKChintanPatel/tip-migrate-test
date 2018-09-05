@@ -16,24 +16,33 @@ import java.util.List;
 public class QuerySetupDTO {
 
     private List<QFieldDTO> fields;
+    private List<QFieldDTO> quickFields;
     private List<QueryOperationDTO> operations;
 
-    public QuerySetupDTO () {
+    public QuerySetupDTO() {
     }
 
-    public List<QFieldDTO> getFields () {
+    public List<QFieldDTO> getFields() {
         return fields;
     }
 
-    public void setFields ( List<QFieldDTO> fields ) {
+    public void setFields(List<QFieldDTO> fields) {
         this.fields = fields;
     }
 
-    public List<QueryOperationDTO> getOperations () {
+    public List<QFieldDTO> getQuickFields() {
+        return quickFields;
+    }
+
+    public void setQuickFields(List<QFieldDTO> quickFields) {
+        this.quickFields = quickFields;
+    }
+
+    public List<QueryOperationDTO> getOperations() {
         return operations;
     }
 
-    public void setOperations ( List<QueryOperationDTO> operations ) {
+    public void setOperations(List<QueryOperationDTO> operations) {
         this.operations = operations;
     }
 
