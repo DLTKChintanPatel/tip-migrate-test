@@ -96,10 +96,8 @@ public class NotificationService {
         if( request.isIsCreating() ) {
             gNotification = new GNotification();
             BeanUtils.copyProperties(request, gNotification);
-        } else if( request.isIsUpdating() ) {
-            gNotification = gNotificationDao.getSavedNotificationRecord(request.getModuleSn(), request.getModuleName(), request.getBusinessUnit());
-            BeanUtils.copyProperties(request, gNotification);
-        } 
+        }
+        
         if( gNotification == null ) {
             response.setMessage("NOTIFICATION_RECORD_NOT_FOUND");
             logger.error("GNotification record not found.");
@@ -109,11 +107,6 @@ public class NotificationService {
         }
          
         if(response.isSuccess()) {
-            //First terminate running thread in case of rescheduling
-            if( request.isIsUpdating() ) {
-                Future<SendNotificationResponseDTO> notificationFuture = futures.get(String.valueOf(gNotification.getGNotificationPk()));
-                notificationFuture.cancel(true);   
-            }
             //Schedule thread 
             Date scheduledTime = request.getScheduledDatetime();
             SendNotificationRequestDTO sendNotificationRequest = new SendNotificationRequestDTO();
@@ -143,14 +136,20 @@ public class NotificationService {
         GNotificationCreateUpdateResponseDTO response = new GNotificationCreateUpdateResponseDTO();
         if( request.isIsDeleting() ) {
             //Deactivate record in G_NOTIFICATION
-            GNotification gNotification = gNotificationDao.getSavedNotificationRecord(request.getModuleSn(), request.getModuleName(), request.getBusinessUnit());
-            if( gNotification != null ) {
-                gNotification.setRStatus("I");
-                gNotificationDao.createOrUpdateGNotification(gNotification);
-                response.setSuccess(true);
-                //Terminate running thread
-                Future<SendNotificationResponseDTO> notificationFuture = futures.get(String.valueOf(gNotification.getGNotificationPk()));
-                notificationFuture.cancel(true);
+            List<GNotification> gNotifications = gNotificationDao.getSavedNotificationRecord(request.getModuleSn(), request.getModuleName(), request.getBusinessUnit());
+            if(gNotifications != null && gNotifications.size() > 0) {
+                for(GNotification gNotification: gNotifications) {
+                    gNotification.setRStatus(request.getRStatus());
+                    gNotification.setComments(request.getComments());
+                    gNotificationDao.createOrUpdateGNotification(gNotification);
+                    response.setSuccess(true);
+                    //Terminate running thread
+                    Future<SendNotificationResponseDTO> notificationFuture = futures.get(String.valueOf(gNotification.getGNotificationPk()));
+                    if(notificationFuture != null) {
+                        notificationFuture.cancel(true);
+                        futures.remove(String.valueOf(gNotification.getGNotificationPk()));
+                    }
+                }
             }
         }
         return response;
@@ -241,6 +240,9 @@ public class NotificationService {
             gNotificationRecord.setSentDatetime(timeNow);
             gNotificationRecord.setRStatus("I");
             gNotificationDao.createOrUpdateGNotification(gNotificationRecord);
+            if(futures.containsKey(String.valueOf(gNotificationRecord.getGNotificationPk()))) {
+                futures.remove(String.valueOf(gNotificationRecord.getGNotificationPk()));
+            }
         } else {
             if(response.isRetryAgain() && gNotificationRecord.getRetriedCount() < RETRY_LIMIT) {
                 //Retry is needed if there is any connection error with SMTP/SMPP server

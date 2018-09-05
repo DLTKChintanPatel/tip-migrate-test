@@ -387,7 +387,8 @@ public class CustomDataCaptureService {
                         SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
                         enteredDate = formatter.parse(gUiElementsData.getElementValue2());
                     }
-                        
+                    
+                    boolean isDeletedExisting = false;
                     for(Format format: formatConditions.formattingConditions) {
                         if(format.isSendNotification()) {
                             GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForEmail = new GNotificationCreateUpdateRequestDTO();
@@ -427,19 +428,28 @@ public class CustomDataCaptureService {
                                 cal.add(Calendar.MILLISECOND, 600*percentCompleted*attributeClass.getDuration());
 
                                 gNotificationCreateUpdateRequestDTOForEmail.setScheduledDatetime(cal.getTime());
-                                gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
+                                
+                                if(!isDeletedExisting) {
+                                    gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
+                                    gNotificationCreateUpdateRequestDTOForEmail.setRStatus("I");
+                                    gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of update start time.");
+                                    notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                    isDeletedExisting = true;
+                                    gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(false);
+                                    gNotificationCreateUpdateRequestDTOForEmail.setComments(null);
+                                }
                                 gNotificationCreateUpdateRequestDTOForEmail.setRStatus("A");
-                                    
+                                gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
                                 BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
                                 gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
                                 notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForEmail);
                                 notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForText);
                             } else if(gUiElementsData.getElementValue2() == null && gUiElementsData.getElementValue3() == null) {
+                                gNotificationCreateUpdateRequestDTOForEmail.setRStatus("I");
+                                gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of Un-Stamp start time.");
                                 gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
-                                BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
-                                gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
                                 notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
-                                notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                break;
                             }
                         }
                     }
