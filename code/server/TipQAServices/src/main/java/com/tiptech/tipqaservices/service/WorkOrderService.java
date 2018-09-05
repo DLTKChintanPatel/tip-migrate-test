@@ -414,8 +414,8 @@ public class WorkOrderService {
         } else{
             //Update Work Order
             workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
-            workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
-            response.setWorkOrder(request.getWorkOrderRecord());
+            workOrderDAO.saveGWorkOrders(workOrderNew);
+            response.setWorkOrder(workOrderNew);
             
             //Add new Specific instructions routing
             if(request.isSkipSpecificRouting() == false){
