@@ -1,4 +1,4 @@
-// LINT_TAG 2868E141E8C6884D67853B6DB3E9677C18B0BFBF69FDCCFB0711292EE2C8D5E3
+// LINT_TAG 49766536FDDE46211513631A1F210EF07B7C8EFDE5D01C095764663F8E7F3F4D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetSelect
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
+import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 
 class IpInspectResultController extends IpInspectController {
     constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService ) {
@@ -1025,9 +1026,31 @@ class IpInspectResultController extends IpInspectController {
                     "qtyMrbNew":          0
                 };
                 this.domain.setFlagChange( false );
+                if(this.domain.locus == "SFE"){
+                   runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
+                    if ( result.clockedOff ) {
+                        this.getFinalClockState();
+                    } 
+                   }) 
+
+                }
+                
                 this.getData();
             }
         } );
+    }
+
+    getFinalClockState() {
+        let self = this;
+        this.clockStatePromise = this.dataService.getSfeClockState().then(data => {
+            $log.info('getClockState: ', data);
+            if (data.data.message) {
+                self.warningMessage = self.getVariMessage(data.data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                self.domain.externalDomain.sfeClockState = data.data.clock;
+            }
+        });
     }
 
     handleValidationErrors ( message ) {

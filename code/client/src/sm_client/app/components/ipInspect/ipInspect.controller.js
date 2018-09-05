@@ -1,4 +1,4 @@
-// LINT_TAG 814DBF651BA0D10FACE32D1E5C1470447CC665DC207073062F43D4ADBDCFEC05
+// LINT_TAG 55AC6DF9ED53CE48BDBEAFB2000A7F09B4CFFBBBFD0966C482669C68D2DF11EA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -14,6 +14,7 @@ import { openContractFindForm } from '../common/contractFindForm/contractFindFor
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCodeFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
+import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 // import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
 import Enums from '../common/enums';
 import GridController from '../grid/grid.controller';
@@ -930,6 +931,24 @@ class IpInspectController extends ComponentController {
             getGridInstance(this.ipInspectGridContainer).refresh();
             getGridInstance(this.ncGridContainer).refresh();
         }, 500);
+    }
+
+    checkSaveRecord(){
+        //check part hold sfe only atm
+        if(this.domain.locus == "SFE"){
+            if(this.domain.externalDomain.selectedWorkOrderData.partIsOnHold == 'T'){
+                checkItemMasterControl(this, this.newRec.partNumber, null, true );
+            }else{
+                this.saveNewIpRecord();
+            } 
+        }else{
+            this.saveNewIpRecord();
+        }
+
+    }
+
+    itemMasterClickOk(){
+        this.saveNewIpRecord();
     }
 
     // user pushed OK on create modal
