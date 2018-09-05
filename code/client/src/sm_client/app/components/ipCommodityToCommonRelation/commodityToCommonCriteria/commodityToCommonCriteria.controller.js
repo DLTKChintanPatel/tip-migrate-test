@@ -1,4 +1,4 @@
-// LINT_TAG BCE447977A8ACD8C9928C23486D6349E1D6C89565CA8E19BD4C2AF063B363320
+// LINT_TAG D46D4C15895573C62E599B0BC408124DCEC7C05D040DF9504872460E26A48C40
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -101,9 +101,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         gridConfig.height = 500;
         gridConfig.editing = {
             "mode": 'row',
-            "allowUpdating": 'vm.gridcanedit',
-            "allowDeleting": 'vm.gridcanedit',
-            "allowAdding":   'vm.gridcanedit',
+            "allowUpdating": this.gridCanEdit,
+            "allowDeleting": this.gridCanEdit,
+            "allowAdding":   this.gridCanEdit,
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
