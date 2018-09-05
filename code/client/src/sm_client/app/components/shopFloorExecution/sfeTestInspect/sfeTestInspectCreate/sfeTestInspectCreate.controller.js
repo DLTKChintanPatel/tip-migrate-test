@@ -35,6 +35,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         this.initMiscProperties();
         this.initMiscObjects();
         this.disableStartingSN = false;
+        this.disOkButton = false;
 
         this.activate();
         // this.loadCustomElements();
@@ -1393,7 +1394,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         } else {
                             this.dataObject.inspQty = 0;
                         }
-                        if (!this.assignedSerialNumbers) {
+                        if (this.assignedSerialNumbers.length == 0) {
                             this.disOkButton = true;
                         }
                     }
@@ -1417,6 +1418,11 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                 }
             }
             this.dataObject.inspQty = this.assignedSerialNumbers.length;
+            if(this.assignedSerialNumbers.length == 0){
+                this.disOkButton = true;
+            }else{
+                this.disOkButton = false;
+            }
         }
     }
 
