@@ -1,4 +1,4 @@
-// LINT_TAG D46D4C15895573C62E599B0BC408124DCEC7C05D040DF9504872460E26A48C40
+// LINT_TAG CF638DCE908C2CFDDD3BA71725E242E93767B1D9BF810D13A041CAA7ABFC8
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -118,10 +118,15 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'critCode' ) {
+                    e.editorElement.addClass( "uppercase" );
                     e.editorOptions.maxLength = 20;
                 }
                 if ( e.dataField == 'critCodeOrder' ) {
                     e.editorOptions.maxLength = 10;
+                }
+                if ( e.dataField == 'operationCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorElement.maxLength = 15;
                 }
             }
         };
@@ -142,6 +147,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.onRowUpdating = ( e ) => {
             e.newData.critCode = e.newData.critCode ? e.newData.critCode.toUpperCase() : null;
+            if ( e.newData.operationCode ) {
+                e.newData.operationCode = e.newData.operationCode ? e.newData.operationCode.toUpperCase() : null;
+            }
         };
         gridConfig.onRowUpdated = ( e ) =>{
             let defer = $.Deferred();
@@ -179,7 +187,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             if ( e.data.critCode ) {
                 e.data.critCode = e.data.critCode ? e.data.critCode.toUpperCase() : null;
             }
-
+            if ( e.data.operationCode ) {
+                e.data.operationCode = e.data.operationCode ? e.data.operationCode.toUpperCase() : null;
+            }
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
             e.cancel = defer.promise();
