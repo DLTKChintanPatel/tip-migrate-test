@@ -37,6 +37,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             self.getSpecificInstructions();
         } );
 
+        $scope.$on( 'SFE_RECORD_CHANGED', function ( event, arg ) {
+            $log.info( "specificInstructions OPERATION_CHANGED" );
+            self.getSpecificInstructions();
+        } );
+
         $scope.$on( 'LOAD_OPERATIONS', function ( event, arg ) {
             $log.info( "specificInstructions OPERATION_CHANGED" );
             self.getSpecificInstructions();
