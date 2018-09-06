@@ -1,7 +1,8 @@
+// LINT_TAG BE9281E2376614629B0DB97B498111E457ADE0C06A90362450BC94EB5008F10D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,7 +25,7 @@ public class InforDrilldownResponseDTO extends BaseDTO{
         this.items = items;
     }
     
-    public void setItems(LinkedHashMap<String, String> items) {
+    public void setItems(Map<String, String> items) {
         items.forEach((key,value) -> {
 //            KeyValueDTO temp = new KeyValueDTO(key, value);
 //            temp.setKey(key);

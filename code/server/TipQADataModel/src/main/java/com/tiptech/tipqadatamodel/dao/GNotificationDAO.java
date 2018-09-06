@@ -26,14 +26,14 @@ public class GNotificationDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public GNotification getSavedNotificationRecord(long moduleSn, String moduleName, String businessUnit) {
+    public List<GNotification> getSavedNotificationRecord(long moduleSn, String moduleName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GNotification.class);
         cr.add(Restrictions.eq("moduleSn", moduleSn));
         cr.add(Restrictions.eq("moduleName", moduleName));
         cr.add(Restrictions.eq("RStatus", "A"));
-        cr.add(Restrictions.eq("businessUnit", "businessUnit"));
-        GNotification result = (GNotification) cr.uniqueResult();
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<GNotification> result = cr.list();
         return result;
     }
     
@@ -49,7 +49,16 @@ public class GNotificationDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GNotification.class);
         cr.add(Restrictions.gt("scheduledDatetime", serverTimeNow));
-        cr.add(Restrictions.eq("sentDatetime", null));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GNotification> result = cr.list();
+        return result;
+    }
+    
+    public List<GNotification> getScheduleFailedNotificationRecord(Date serverTimeNow) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GNotification.class);
+        cr.add(Restrictions.lt("scheduledDatetime", serverTimeNow));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<GNotification> result = cr.list();
         return result;
     }
