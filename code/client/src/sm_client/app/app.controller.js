@@ -2426,12 +2426,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.capabilitycode"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": (!this.userData.restrictSupplier),//TODO: need to update
                                         "name": lang.QUALITATIVE_INDICATOR,
                                         "url": "app.codemaintenance.qualitativeindicator"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('SRfrmSrVendorType467'),//TODO: need to update
                                         "name": lang.SUPPLIER_TYPE,
                                         "url": "app.codemaintenance.suppliertype"
                                     },
@@ -2464,7 +2464,7 @@ class AppController extends ComponentController {
                                         "url": "app.suppliercategory"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('SRfrmSrLetterText468'),//TODO: need to update
                                         "name": lang.SUPPLIER_LETTER_TYPE,
                                         "url": "app.suppliermanagement.suppliercommadmin.letterlist"
                                     }
