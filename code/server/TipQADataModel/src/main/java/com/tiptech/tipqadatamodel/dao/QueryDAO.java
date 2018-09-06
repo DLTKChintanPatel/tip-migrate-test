@@ -54,6 +54,7 @@ public class QueryDAO {
     static Map<Long, QField> allField = new ConcurrentHashMap<>();
     static Map<String, QOperation> allOps = new ConcurrentHashMap<>();
     static Map<String, List<QFieldDTO>> fieldMap = new ConcurrentHashMap<>();
+    static Map<String, List<QFieldDTO>> quickMap = new ConcurrentHashMap<>();
     static Map<String, List<QOperation>> opMap = new ConcurrentHashMap<>();
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
     static Map<String, QField> fieldList = new ConcurrentHashMap<>();
@@ -83,6 +84,49 @@ public class QueryDAO {
                 QueryDAO.allOps.put( qop.getId(), qop );
             }
         }
+    }
+    
+    public List<QFieldDTO> getQuickFields(String queryType) throws Exception {
+        List<QFieldDTO> response = null;
+        if ( QueryDAO.quickMap != null ) {
+            response = QueryDAO.quickMap.get( queryType );
+        } else {
+            QueryDAO.fieldMap = new ConcurrentHashMap<>();
+        }
+        if ( response == null ) {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sb = new StringBuilder( 1024 );
+            sb.append( "SELECT Q_FIELD.ID, \n" );
+            sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
+            sb.append( "COALESCE(Q_TYPE_QUICKFIELD.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
+            sb.append( "Q_TYPE_QUICKFIELD.MRU_NAME, \n" );
+            sb.append( "Q_TYPE_QUICKFIELD.MODAL_NAME \n" );
+            sb.append( "FROM Q_FIELD \n" );
+            sb.append( "INNER JOIN Q_TYPE_QUICKFIELD ON Q_TYPE_QUICKFIELD.Q_FIELD_ID = Q_FIELD.ID \n" );
+            sb.append( "WHERE Q_TYPE_QUICKFIELD.Q_TYPE = :qtype \n" );
+            sb.append( "ORDER BY Q_TYPE_QUICKFIELD.Q_ORDER" );
+            
+            logger.debug( sb.toString() );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+            query.setParameter( "qtype", queryType );
+            
+            List<Object[]> qlist = query.list();
+            response = new ArrayList<>();
+            
+            for ( Object item[] : qlist ) {
+                QFieldDTO dto = new QFieldDTO();
+                dto.setId( ( (BigDecimal) item[0] ).longValue() );
+                dto.setDisplayKey( (String) item[1] );
+                dto.setqOpGroupName( (String) item[2] );
+                dto.setMruName( (String) item[3] );
+                dto.setModalName( (String) item[4] );
+                
+                response.add( dto );
+            }
+            
+            QueryDAO.quickMap.put( queryType, response );
+        }
+        return response;
     }
     
     public List<QFieldDTO> getQueryFields ( String queryType ) throws Exception {
@@ -313,6 +357,7 @@ public class QueryDAO {
             cr.add( Restrictions.eq( "qType", qType ) );
             QSavedQuery myq = (QSavedQuery) cr.uniqueResult();
             myq.setConditions( conditions );
+            myq.setName( name );
             myq.setqDefault( qDefault );
             session.save( myq );
             return myq;

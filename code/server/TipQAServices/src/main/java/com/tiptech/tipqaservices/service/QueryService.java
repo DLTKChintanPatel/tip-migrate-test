@@ -91,6 +91,11 @@ public class QueryService {
         for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
         }
+        List<QFieldDTO> t2 = queryDAO.getQuickFields(qType);
+        response.setQuickFields(t2);
+        for(QFieldDTO qf : t2) {
+            opNeeded.add(qf.getqOpGroupName());
+        }
         List<String> buList = new ArrayList<>();
         buList.add(userInfo.getBusinessUnit());
         if(userInfo.getMasterBusinessUnit() != null) {
@@ -108,6 +113,7 @@ public class QueryService {
         QuerySetupDTO temp = getQuerySetup(req.getQueryType());
         response.setFields(temp.getFields());
         response.setOperations(temp.getOperations());
+        response.setQuickFields(temp.getQuickFields());
 
         return response;
     }
@@ -478,20 +484,23 @@ public class QueryService {
 
     private int processQueryGroup(QueryOptionsDTO dto, JsonNode node, ObjectMapper mapper, JoinManager joins, int varCnt, String queryType, List<String> buList, Date today, String lastRelation) throws Throwable {
         List<String> criteria = dto.getCriteria();
-        criteria.add(lastRelation + " ( ");
-
-        JsonNode newRelationNode = node.get("relation");
-        String relation = null;
-        if(newRelationNode == null || newRelationNode.isNull()) {
-            // default if not present in group
-            relation = "AND";
-        } else {
-            relation = newRelationNode.asText();
-        }
-        joins.pushRelation(relation);
-
+        
         JsonNode conditionNode = node.get("conditions");
-        if(conditionNode.isArray()) {
+        
+        if ( conditionNode != null && conditionNode.isArray() && conditionNode.size() > 0 ) {
+        
+            criteria.add(lastRelation + " ( ");
+
+            JsonNode newRelationNode = node.get("relation");
+            String relation = null;
+            if(newRelationNode == null || newRelationNode.isNull()) {
+                // default if not present in group
+                relation = "AND";
+            } else {
+                relation = newRelationNode.asText();
+            }
+            joins.pushRelation(relation);
+
             Iterator iter = conditionNode.iterator();
             boolean isFirst = true;
             while(iter.hasNext()) {
@@ -504,10 +513,10 @@ public class QueryService {
                     isFirst = false;
                 }
             }
+            
+            criteria.add(") ");
+            joins.popRelation();
         }
-
-        criteria.add(") \n");
-        joins.popRelation();
         return varCnt;
     }
 
