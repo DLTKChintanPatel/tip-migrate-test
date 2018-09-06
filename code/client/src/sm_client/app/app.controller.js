@@ -850,7 +850,7 @@ class AppController extends ComponentController {
         // }
         this.logout = () => {
             $log.info("app.controller logout");
-            if (this.userData.menuAccessMap.SFEfrmSfeProcess822) {
+            if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
                 // check if we are clocked in
                 this.dataService.getSfeClockState().then(data => {
                     $log.info('getClockState: ', data);
