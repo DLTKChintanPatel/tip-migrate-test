@@ -11,6 +11,7 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupActivationAutoAssignService = ncTypeSetupActivationAutoAssignService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

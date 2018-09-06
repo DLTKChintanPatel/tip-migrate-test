@@ -11,6 +11,7 @@ class ncTypeSetupCodeUsageGeneralController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupCodeUsageGeneralService = ncTypeSetupCodeUsageGeneralService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

@@ -11,6 +11,7 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupCodeUsageForceService = ncTypeSetupCodeUsageForceService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

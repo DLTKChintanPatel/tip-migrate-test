@@ -11,6 +11,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupApprovalGroupService = ncTypeSetupApprovalGroupService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 
