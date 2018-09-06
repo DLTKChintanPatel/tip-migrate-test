@@ -118,6 +118,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         $("#instructionsMemo").html("");
         $("#instructionsMemo").css("height", 200);
         this.instructionAttachSettings.attachmentGrp = 0;
+        this.instructionAttachSettings.attachmentGrpList = 0;
 
         if (this.instructionData.instructionData.length > 0) {
             if(this.currentIndex == -1){

@@ -1012,6 +1012,7 @@ class ShopFloorExecutionController extends ComponentController {
     performValidationForSelectedRow ( selectedRow, parentScope, fromSfeList ) {
         $log.info( "performValidationForSelectedRow" );
         let self = parentScope;
+        let self1 = this;
         let params = {
             "operationCode":      selectedRow.operationCode,
             "businessUnit":       self.userData.businessUnit,
@@ -1036,6 +1037,8 @@ class ShopFloorExecutionController extends ComponentController {
                         self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                         self.domain.currentOperationInfo.isOperationEditable = ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" );
                         self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" );
+                        self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                         $log.info( "setCurrentOperation exit" );
                         return true;
                     } else {
                         self.domain.currentOperationInfo.hasBeenOverridden = false;
@@ -1045,6 +1048,8 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.userHasSkill = false;
                         self.openSkillLevelModal( data, self, 'USER', fromSfeList );
                         self.disableSubMenu( self );
+                        self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                        $log.info( "setCurrentOperation exit" );
                         return false;
                     }
                 } else {
@@ -1054,11 +1059,14 @@ class ShopFloorExecutionController extends ComponentController {
                     //self.activeClockOn( self, true );
                     self.domain.currentOperationInfo.isOperationEditable = true;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                    $log.info( "setCurrentOperation exit" );
                     return true;
                 }
             }
-            self.scope.$broadcast( 'OPERATION_CHANGED' );
-            $log.info( "setCurrentOperation exit" );
+            //moved because returns were causing this to never be reached
+            // self.scope.$broadcast( 'OPERATION_CHANGED' );
+            // $log.info( "setCurrentOperation exit" );
         } );
     }
 
