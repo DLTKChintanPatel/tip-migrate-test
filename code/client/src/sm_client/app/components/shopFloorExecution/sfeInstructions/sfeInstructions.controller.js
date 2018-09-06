@@ -156,6 +156,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 }
             }
         }
+        else{
+            $("#panelTest").css("height", 820);
+            $("#ShopFloorSplitter").css("height", 820);
+            $("#instructionsMemo").css("height", 735);
+        }
     }
 
     // toggleImage () {
