@@ -103,6 +103,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         this.instructionData = data;
                         if(this.instructionData.instructionData.length > 1){
                             this.currentIndex = -1;
+                        }else{
+                            this.currentIndex = 0;
                         }
                         this.domain.setSfeInstructionData( data );
                         this.setSpecificInstructions();
