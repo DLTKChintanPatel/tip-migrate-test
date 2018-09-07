@@ -142,7 +142,7 @@ class caTaskPlanService {
             {
                 "alignment": 'center',
                 "dataField": 'taskPlanTemplateUpper.templateName',
-                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
+                "caption":   lang.TASK_PLAN_TEMPLATES_NAME
             },
             {
                 "alignment": 'center',

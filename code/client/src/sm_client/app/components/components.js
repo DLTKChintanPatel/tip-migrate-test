@@ -2,6 +2,7 @@
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
+import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -44,6 +45,7 @@ import 'angularjs-dropdown-multiselect';
 export default angular.module( 'app.components', [
     'app.nonconformance',
     'app.nctypesetup',
+    'app.contracttolocationrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -53,7 +55,6 @@ export default angular.module( 'app.components', [
     'app.codemaintenance',
     'app.auditadministration',
     'app.correctiveaction',
-    'app.nonconformance',
     'app.sourceinspection',
     'app.processmonthlyresults',
     'app.suppliermaster',

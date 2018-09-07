@@ -11,6 +11,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

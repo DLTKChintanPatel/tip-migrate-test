@@ -292,7 +292,7 @@ class ncTaskPlanService {
             {            
                 alignment: 'center',
                 dataField: 'ncTaskPlanTemplateUpper.templateName',
-                caption: lang.TASK_PLAN_TEMPLATE_NAME
+                caption: lang.TASK_PLAN_TEMPLATES_NAME
             }, 
             {
                 alignment: 'center',

@@ -11,6 +11,7 @@ class ncTypeSetupPopupController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupPopupService = ncTypeSetupPopupService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

@@ -11,6 +11,7 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupTaskPlanTemplateService = ncTypeSetupTaskPlanTemplateService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 
