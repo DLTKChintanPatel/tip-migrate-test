@@ -2669,6 +2669,19 @@ $screen-md-min: 992px !default;
   border-top: 1px solid $tipweb-bg-clr-gray;
 }
 
+.dx-scrollable-scroll {
+  height: 20px !important;
+}
+.dx-scrollbar-vertical {
+  width: 20px !important;
+}
+.dx-scrollbar-horizontal {
+  height: 20px !important;
+}
+.dx-scrollbar-hoverable {
+    height: 20px !important;
+}
+
 .dx-selection td[role=gridcell].readonly {
   color: $tipweb-normal-clr;
   background-color: $tipweb-normal-bg-clr;

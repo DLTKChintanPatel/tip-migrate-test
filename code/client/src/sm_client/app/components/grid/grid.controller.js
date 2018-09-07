@@ -327,7 +327,11 @@ class GridController {
                 "enabled": false
             },
             "scrolling": {
-                "mode": "virtual"
+                "mode": "virtual",
+                "showScrollbar": "always",
+                "useNative": false,
+                "scrollByContent": true,
+                "scrollByThumb": true
             },
             "height":          500,
             "wordWrapEnabled": true,
