@@ -1,4 +1,4 @@
-// LINT_TAG 5B5B66E24726E6850E9156D8368402981955974D4AC811F861F15F48BE82AC47
+// LINT_TAG 85EBC16607B3B0BDE49442583CAD8AA8C09CB11E86C0BF35C0786A9F4A54CFA6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1363,7 +1363,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                 } else {
                                     self.domain.setNcData( ncData );
                                     self.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo( self.ncRecord, self.parentScope );
+                                    self.updateWithNcRecord(self.ncRecord);
                                     // this.eraseRedBorders();
                                     self.domain.setHighestLetter( self.scope.letterHighest );
                                     if ( self.ncRecord.ncStatus == 'SPR' || self.ncRecord.ncStatus == 'WPD' ) {

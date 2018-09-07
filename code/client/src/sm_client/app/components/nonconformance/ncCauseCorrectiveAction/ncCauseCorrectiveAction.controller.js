@@ -1,4 +1,4 @@
-// LINT_TAG EAB35AB6DBFB21ECC3CCF6DDB3DFED69920637340321D17AE01425C0106CFD9E
+// LINT_TAG B100314704E507B894992498B027516B93A034EA629270D7DA01AB74F13F4B99
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -52,6 +52,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
+//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+//            self.reverseRecord( args.newNcStatus );
+//        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
@@ -748,7 +751,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                                 } else {
                                     self.domain.setNcData( ncData );
                                     self.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo( self.ncRecord, self.parentScope );
+                                    this.updateWithNcRecord(self.ncRecord);
                                     // self.eraseRedBorders();
                                     // Based on NC status change the state
                                     self.changeState();

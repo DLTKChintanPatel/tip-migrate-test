@@ -1,4 +1,4 @@
-// LINT_TAG A6956E6CDEF49CBEECC70A0CB3F09E621F774DB640F72840CA0AC0B8C494BB1E
+// LINT_TAG 87885387F76E2BD28060F14FCC83CAD9DF59D0040E4CAD06CD2452CC522AF2D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1826,6 +1826,10 @@ class DataService {
 
     saveNcIdentification ( params ) {
         return this.doPut( 'nc/createOrUpdate', params );
+    }
+
+    reverseNc ( params ) {
+        return this.doPut( 'nc/reverse', params );
     }
 
     saveNcDiscrepancy ( params ) {

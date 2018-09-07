@@ -1,4 +1,4 @@
-// LINT_TAG D4362E2A1037F985AEB1E0BE2D5F06E06FD0EB14AE75D70BE58582179383BB88
+// LINT_TAG 4E73E011EBEBABF8F1FDE3662C7F7096FC1D9BFD65D038484AFFE4DE11B76BE4
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -109,6 +109,10 @@ class NcIdentificationController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
+
+//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+//            self.reverseRecord( args.newNcStatus );
+//        } );
 
         this.activate();
 
@@ -540,35 +544,13 @@ class NcIdentificationController extends NonconformanceController {
                     if ( this.ncRecord.ncsn ) {
                         this.domain.setNcData( ncData );
                         this.ncRecord = ncData.ncRecord;
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        this.updateWithNcRecord(this.ncRecord);
                         this.formatDate();
                     } else {
                         this.domain.setNcData( ncData );
                         this.ncRecord = ncData.ncRecord;
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        this.addNewNcRecord(this.ncRecord);
                         this.formatDate();
-                        let row = {
-                            "ncSupplier":    this.ncRecord.ncSupplier,
-                            "siteCode":      this.ncRecord.siteCode,
-                            "ncNumber":      this.ncRecord.ncnumber,
-                            "ncType":        this.ncRecord.ncType,
-                            "ncStatus":      this.ncRecord.ncStatus,
-                            "ncPartNumber":  this.ncRecord.ncPn,
-                            "ncDateCreated": this.ncRecord.ncDateCreat,
-                            "ncDateClosed":  this.ncRecord.ncDateCls,
-                            "ncSummary":     this.ncRecord.ncSummary,
-                            "ncPo":          this.ncRecord.ncPo,
-                            "ncLn":          this.ncRecord.ncLn,
-                            "releaseNum":    this.ncRecord.releaseNum,
-                            "isNcViewOnly":  false
-                        };
-
-                        let ncList = this.domain.getNcList();
-                        ncList.push( row );
-                        this.domain.setNcList( ncList );
-                        this.domain.currentNcRecordIndex = ( this.domain.getCurrentGridResults().length );
-                        this.ncRecord.isNcViewOnly = false;
-                        this.domain.setSelectedListRow( row );
                     }
                     this.disableNcQtyFldIfSerialized();
 
