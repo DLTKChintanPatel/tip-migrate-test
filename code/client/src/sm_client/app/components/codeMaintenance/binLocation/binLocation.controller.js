@@ -1,12 +1,12 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from './../../components.controller';
+import CodeMaintenanceController from '../codeMaintenance.controller';
 import GridController from './../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
-class BinLocationController extends ComponentController {
-    constructor ( name, dataService, binlocationdomain, binlocationservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+class BinLocationController extends CodeMaintenanceController {
+    constructor(binlocationservice, dataService, $state, binlocationdomain, $stateParams, $q, $scope) {
+        super('binLocation', dataService, binlocationdomain, $state, $stateParams, $q, $scope);
         this.domain = binlocationdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -40,7 +40,6 @@ class BinLocationController extends ComponentController {
 
     }
 
-    // save data
     saveData(){
         this.segmentScope.$broadcast('SAVE_DATA');
     }
@@ -50,11 +49,11 @@ class BinLocationController extends ComponentController {
     }
 
     createNewSegment(){
-        this.segmentScope.$broadcast('CREATE_SEGMENT');
+        this.segmentScope.$broadcast('CREATE_DATA');
     }
 
     deleteSegment(){
-        this.segmentScope.$broadcast('DELETE_SEGMENT');
+        this.segmentScope.$broadcast('DELETE_DATA');
     }
 
     prevRecord() {
@@ -86,8 +85,8 @@ class BinLocationController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedBinLocation = record;
-        this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
+        this.domain.currentSelectedRecord = record;
+        this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
     allowPrev () {
