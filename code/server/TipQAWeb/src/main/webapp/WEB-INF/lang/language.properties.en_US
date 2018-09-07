@@ -2913,3 +2913,6 @@ NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE = Require Task Code(s) to include Assigned to 
 NCTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC = Apply Line A Task Plan to the entire Nonconformance
 NCTYPE_CONSOLIDATE_TASK_PLAN = Consolidate Task Plan work to a single Task Plan separated by NC Letter
 SELECT_ONLY_ONE = Select only one
+NCTYPE_AUTO_ASSIGN = Login ID / Approval Group Auto Assign
+ALTERNATIVE_ASSIGNMENT = Alternative Assignment
+ASSIGNEE = Assignee
