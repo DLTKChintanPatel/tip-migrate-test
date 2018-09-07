@@ -1,4 +1,4 @@
-// LINT_TAG 576CB7BF2AF5EAAB3E40312C4BE071DC6EE0AC8560A50C9E8FC12173754FE8C6
+// LINT_TAG D4362E2A1037F985AEB1E0BE2D5F06E06FD0EB14AE75D70BE58582179383BB88
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1342,7 +1342,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                "stepOrder",
-            "elementType":       "input",
+            "elementType":       "number",
             "displayLabelID":    "STEP_ORDER",
             "isVisible":         true,
             "drawRedBorder":     false,
@@ -1353,7 +1353,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                "stepOrderSub",
-            "elementType":       "input",
+            "elementType":       "number",
             "displayLabelID":    "SUB_STEP_ORDER",
             "isVisible":         true,
             "drawRedBorder":     false,

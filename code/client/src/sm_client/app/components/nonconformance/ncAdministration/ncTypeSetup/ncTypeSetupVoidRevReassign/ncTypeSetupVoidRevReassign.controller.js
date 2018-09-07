@@ -11,6 +11,7 @@ class ncTypeSetupVoidRevReassignController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupVoidRevReassignService = ncTypeSetupVoidRevReassignService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

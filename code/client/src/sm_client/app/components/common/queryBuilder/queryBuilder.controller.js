@@ -1179,6 +1179,7 @@ class QueryBuilderController extends ComponentController {
         let isValid = true;
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
         $log.info("validate dateRegExp: " + dateRegExp);
+        let critCount = 0;
         try {   
             validate:
             for (let i = 0; i < this.rows.length; i++) {
@@ -1186,6 +1187,8 @@ class QueryBuilderController extends ComponentController {
                 if ( row.type == 'group') {
                     continue;
                 }
+
+                critCount++;
             
                 let columnValue = row.elements[0].dataSource[row.elements[0].bindValue];
                 $log.info("columnValue: " + columnValue);
@@ -1302,6 +1305,13 @@ class QueryBuilderController extends ComponentController {
             this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS']
             angular.element('#warningMess').modal('show');
         }
+
+        if ( critCount == 0 ) {
+            isValid = false;
+            this.warningMessage = this.vari[0].QUERY_CRIT_REQUIRED;
+            angular.element('#warningMess').modal('show');
+        }
+        
         return isValid;    
     }
 

@@ -10,30 +10,29 @@ import * as dx from 'DevExpress';
 import binLocationService from './binLocation.svc';
 import binLocationQuery from './binLocationQuery/binLocationQuery';
 import binLocationList from './binLocationList/binLocationList';
-import binLocationDetail from './binLocationDetail/binLocationDetail';
-/// import auditResult from './auditResult/auditResult';
+import binLocationFormView from './binLocationFormView/binLocationFormView';
 import binLocationDomain from './binLocation.domain';
 
 import 'angular-ui-sortable';
 
-let binLocation = angular.module('app.binlocation', [
+let binLocation = angular.module('binlocation', [
     'ui.router',
     'ui.bootstrap',
     binLocationQuery.name,
     binLocationList.name,
-    binLocationDetail.name
+    binLocationFormView.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.binlocation', {
-                abstract: true,
+            .state('app.codemaintenance.binlocation', {
+                abstract: false,
                 url: '/binlocation',
                 template: '<binlocation></binlocation>'
             });
     })
 .directive('binlocation', binLocationComponent)
 .factory('binlocationdomain', binLocationDomain.factory)
-.factory('binlocationservice', binLocationService.factory);
+.factory('binlocationservice', binLocationService.factory)
 export default binLocation;
