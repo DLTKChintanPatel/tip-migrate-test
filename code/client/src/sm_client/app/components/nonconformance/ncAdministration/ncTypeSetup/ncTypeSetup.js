@@ -3,12 +3,13 @@ import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import 'angular-sanitize';
+import 'angular-ui-sortable';
 import nctypesetupComponent from './ncTypeSetup.component.js';
 import nctypesetupDomain from './ncTypeSetup.domain';
 import nctypesetupService from './ncTypeSetup.svc';
+
 import ncTypeSetupActivation from './ncTypeSetupActivation/ncTypeSetupActivation';
 import ncTypeSetupIntegration from './ncTypeSetupIntegration/ncTypeSetupIntegration';
-import 'angular-ui-sortable';
 import ncTypeSetupNcTypeList from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList';
 import ncTypeSetupCodeUsage from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage';
 import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
