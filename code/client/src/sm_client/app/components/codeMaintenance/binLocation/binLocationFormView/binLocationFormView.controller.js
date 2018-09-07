@@ -29,6 +29,7 @@ class BinLocationFormViewController extends BinLocationController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -38,6 +39,7 @@ class BinLocationFormViewController extends BinLocationController {
             self.record.businessUnit = self.userData.businessUnit;
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
 
     }   

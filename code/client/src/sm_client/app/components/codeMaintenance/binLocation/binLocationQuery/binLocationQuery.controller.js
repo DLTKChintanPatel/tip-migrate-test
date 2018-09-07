@@ -17,9 +17,7 @@ class BinLocationQueryController extends BinLocationController {
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-           
+            $log.info( 'recordChanged' );
         } );
 
     } 
@@ -32,6 +30,19 @@ class BinLocationQueryController extends BinLocationController {
     queryData(){
         $log.info( 'queryData' );
         let params = this.domain.queryData;
+        this.dataService.getBinLocationList( params )
+            .then( data => {
+                $log.info( 'binLocationList: ', data );
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#generalBinLocationWarningModal' ).modal( 'show' );
+                } else {
+                    this.domain.originalGridData = data.data.binRecordList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
     }
   
 }
