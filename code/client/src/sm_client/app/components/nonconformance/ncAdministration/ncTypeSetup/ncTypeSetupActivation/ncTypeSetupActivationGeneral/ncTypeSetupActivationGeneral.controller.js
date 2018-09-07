@@ -14,39 +14,14 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.prcOptions = ['P','R','C'];
         this.nmpOptions = ['N','M','P'];
-        this.setDefaults();
+        //this.setDefaults();
         
     }
 
-    setDefaults(){
-        if(this.domain.ncType.typeSrClass == null){
-            this.domain.ncType.typeSrClass = 'P';
-        }
-        if(this.domain.ncType.prevCloseNotCheckedIn == null){
-            this.domain.ncType.prevCloseNotCheckedIn = 'N';
-        }
-        if(this.domain.ncType.allowMultipleWorkOrders == null){
-            this.domain.ncType.allowMultipleWorkOrders = 'F';
-        }
-        if(this.domain.ncType.allowMultipleReceivers == null){
-            this.domain.ncType.allowMultipleReceivers = 'F';
-        }
-        if(this.domain.ncType.reqAssignBeforeComplete == null){
-            this.domain.ncType.reqAssignBeforeComplete = 'N';
-        }
-        if(this.domain.ncType.mustEnterTaskResults == null){
-            this.domain.ncType.mustEnterTaskResults = 'N';
-        }
-        if(this.domain.ncType.reqAssignBeforeComplete == null){
-            this.domain.ncType.reqAssignBeforeComplete = 'N';
-        }
-        if(this.domain.ncType.notifyAuthorWhenCls == null){
-            this.domain.ncType.notifyAuthorWhenCls = 'N';
-        }
-    }
+    
 
     allowMultipleWorkOrdersEdit(val){
-        this.domain.setEditedNcType('allowMultipleWorkOrders', val);
+        this.domain.setEditedNcType('allowMultipleWorkOrders', val);//needed to set message
         if(val == 'T'){ //set receiver checkboxes to false
             this.domain.setNcTypeAndEditedType('allowMultipleReceivers', 'F');
             this.domain.setNcTypeAndEditedType('activateMultiRecTraceInt', 'F');
