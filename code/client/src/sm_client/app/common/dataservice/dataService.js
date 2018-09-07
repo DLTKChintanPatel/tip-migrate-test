@@ -3324,6 +3324,14 @@ class DataService {
         return this.doPut( 'getRoutingAuditList', params );
     }
 
+    getContractList ( params ) {
+        return this.doPut( 'ncGeneral/getContractList', params );
+    }
+
+    getContractLocationData ( params ) {
+        return this.doPut( 'ncGeneral/getContractLocationData', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
