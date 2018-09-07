@@ -2491,7 +2491,22 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.BIN_LOCATION,
+                                        "url": "app.codemaintenance.binlocation.binlocationquery"
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP

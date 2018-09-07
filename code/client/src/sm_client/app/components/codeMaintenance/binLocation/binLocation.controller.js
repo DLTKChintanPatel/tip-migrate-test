@@ -1,12 +1,10 @@
 'use strict';
 import $log from 'hlog';
-import ComponentController from './../../components.controller';
-import GridController from './../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
+import CodeMaintenanceController from '../codeMaintenance.controller';
 
-class BinLocationController extends ComponentController {
-    constructor ( name, dataService, binlocationdomain, binlocationservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( name, dataService, $state, $q, $scope );
+class BinLocationController extends CodeMaintenanceController {
+    constructor(binlocationservice, dataService, $state, binlocationdomain, $stateParams, $q, $scope) {
+        super('binLocation', dataService, binlocationdomain, $state, $stateParams, $q, $scope);
         this.domain = binlocationdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
@@ -40,21 +38,38 @@ class BinLocationController extends ComponentController {
 
     }
 
-    // save data
     saveData(){
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.saveCancel();
+        // move this to save 
+        // this.segmentScope.$broadcast('SAVE_DATA');
+        
     }
 
     cancelData(){
-        this.segmentScope.$broadcast('CANCEL_DATA');
+        if(this.domain.newRecord){
+            if(this.domain.currentSelectedRecord){
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+            }else{
+                this.domain.saveCancel();
+                this.navToQueryTab();
+            }
+        }else{
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('CANCEL_DATA');
+        }
+        
     }
 
     createNewSegment(){
-        this.segmentScope.$broadcast('CREATE_SEGMENT');
+        this.domain.createRecord();
+        this.navToFormViewTab();
+        this.segmentScope.$broadcast('CREATE_DATA');
     }
 
     deleteSegment(){
-        this.segmentScope.$broadcast('DELETE_SEGMENT');
+        // move this to delete call
+        // this.segmentScope.$broadcast('DELETE_DATA');
     }
 
     prevRecord() {
@@ -86,8 +101,8 @@ class BinLocationController extends ComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedBinLocation = record;
-        this.segmentScope.$broadcast('SEGMENT_RECORD_CHANGED');
+        this.domain.currentSelectedRecord = record;
+        this.segmentScope.$broadcast('RECORD_CHANGED');
     }
 
     allowPrev () {
@@ -96,6 +111,18 @@ class BinLocationController extends ComponentController {
 
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    }
+
+    navToListTab(){
+        this.$state.go('app.codemaintenance.binlocation.binlocationlist');
+    }
+
+    navToQueryTab(){
+        this.$state.go('app.codemaintenance.binlocation.binlocationquery');
+    }
+
+    navToFormViewTab(){
+        this.$state.go('app.codemaintenance.binlocation.binlocationformview');
     }
 
 
