@@ -12,30 +12,26 @@ class BinLocationQueryController extends BinLocationController {
         this.binLocationQueryService = binLocationQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.binLocationService = binlocationservice;
-        this.domain = binlocationdomain;
-       
+        this.domain = binlocationdomain;     
 
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-        } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-        } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-        } );
-        $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+           
         } );
 
     } 
 
     clearQuery(){
         $log.info( 'clearQuery' );
+        this.domain.queryData = [];
     }
 
     queryData(){
         $log.info( 'queryData' );
+        let params = this.domain.queryData;
     }
   
 }

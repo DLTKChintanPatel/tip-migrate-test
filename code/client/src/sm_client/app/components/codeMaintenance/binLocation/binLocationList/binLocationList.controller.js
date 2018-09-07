@@ -23,10 +23,6 @@ class BinLocationListController extends BinLocationController {
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
         } );
-        $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-        } );
-        $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
-        } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
@@ -44,26 +40,25 @@ class BinLocationListController extends BinLocationController {
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
-            // var keys = e.component.getSelectedRowKeys();
-            // if ( keys.length == 0 &&  self.domain.selectedRouting == null) {
-            //     e.component.selectRowsByIndexes( 0 );
-            //     self.domain.selectedRoutingIndex = 0;
-            //     self.domain.selectedRouting = (self.domain.routingList && self.domain.routingList.length > 0) ? self.domain.routingList[0]: {};
-            //     self.getRouteCodeData(self.domain.selectedRouting,false);
-            // }else{
-            //     e.component.selectRowsByIndexes(self.domain.routingList.indexOf(self.domain.selectedRouting));
-            //     self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(self.domain.selectedRouting);
-            //     self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(self.domain.selectedRouting)];
-            // }
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                e.component.selectRowsByIndexes( 0 );
+                self.domain.currentRecordIndex = 0;
+                self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
+            }else{
+                e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );  
-            // self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
-            // self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            // self.getRouteCodeData(self.domain.selectedRouting,true);  
+            self.navToFormViewTab(); 
         };
         return gridConfig;
     }

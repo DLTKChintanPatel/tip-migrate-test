@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BIN_LOCATION_CODE}}">{{vm.vari[0].BIN_LOCATION_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.record.binLocationCode">
+                <input type="text" class="form-control uppercase" ng-model="vm.record.binLocationCode" ng-change="vm.domain.recordEdited()">
             </div>
         </div>
     </div>
@@ -11,7 +11,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.binLocationCodeDesc">
+                <input type="text" class="form-control" ng-model="vm.record.binLocationCodeDesc" ng-change="vm.domain.recordEdited()">
             </div>
         </div>
     </div>

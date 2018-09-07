@@ -1,8 +1,6 @@
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
-import GridController from './../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
 class BinLocationController extends CodeMaintenanceController {
     constructor(binlocationservice, dataService, $state, binlocationdomain, $stateParams, $q, $scope) {
@@ -41,19 +39,37 @@ class BinLocationController extends CodeMaintenanceController {
     }
 
     saveData(){
-        this.segmentScope.$broadcast('SAVE_DATA');
+        this.domain.saveCancel();
+        // move this to save 
+        // this.segmentScope.$broadcast('SAVE_DATA');
+        
     }
 
     cancelData(){
-        this.segmentScope.$broadcast('CANCEL_DATA');
+        if(this.domain.newRecord){
+            if(this.domain.currentSelectedRecord){
+                this.domain.saveCancel();
+                this.segmentScope.$broadcast('CANCEL_DATA');
+            }else{
+                this.domain.saveCancel();
+                this.navToQueryTab();
+            }
+        }else{
+            this.domain.saveCancel();
+            this.segmentScope.$broadcast('CANCEL_DATA');
+        }
+        
     }
 
     createNewSegment(){
+        this.domain.createRecord();
+        this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
     deleteSegment(){
-        this.segmentScope.$broadcast('DELETE_DATA');
+        // move this to delete call
+        // this.segmentScope.$broadcast('DELETE_DATA');
     }
 
     prevRecord() {
@@ -95,6 +111,18 @@ class BinLocationController extends CodeMaintenanceController {
 
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    }
+
+    navToListTab(){
+        this.$state.go('app.codemaintenance.binlocation.binlocationlist');
+    }
+
+    navToQueryTab(){
+        this.$state.go('app.codemaintenance.binlocation.binlocationquery');
+    }
+
+    navToFormViewTab(){
+        this.$state.go('app.codemaintenance.binlocation.binlocationformview');
     }
 
 
