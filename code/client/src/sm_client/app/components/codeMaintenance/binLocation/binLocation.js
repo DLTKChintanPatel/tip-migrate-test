@@ -29,6 +29,9 @@ let binLocation = angular.module('binlocation', [
             .state('app.codemaintenance.binlocation', {
                 abstract: false,
                 url: '/binlocation',
+                params: {
+                    accessType: null,
+                },
                 template: '<binlocation></binlocation>'
             });
     })

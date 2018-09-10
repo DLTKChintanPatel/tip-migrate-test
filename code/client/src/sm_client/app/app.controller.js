@@ -1,4 +1,4 @@
-// LINT_TAG 449C64F37A8EA46864814D3346C87C8FE598FA2F0373B2E4A2C216019A723B03
+// LINT_TAG B23F82485EE3B40AD790236EED318F16405415C7C731B3452C47A8176305A207
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2499,7 +2499,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": lang.BIN_LOCATION,
-                                        "url": "app.codemaintenance.binlocation.binlocationquery"
+                                        "url": "app.codemaintenance.binlocation.binlocationquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGBinLocationCodes188"]? this.userData.menuAccessMap["NCfrmGBinLocationCodes188"].accessType : "N"
                                     },
                                 ]
                             },
