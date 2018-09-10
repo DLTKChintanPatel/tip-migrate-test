@@ -79,6 +79,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             this.getSpecificInstructions();
         }
+        this.showSideBar();
     }
 
     getSpecificInstructions () {
