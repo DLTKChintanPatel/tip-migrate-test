@@ -1,4 +1,4 @@
-// LINT_TAG 4E73E011EBEBABF8F1FDE3662C7F7096FC1D9BFD65D038484AFFE4DE11B76BE4
+// LINT_TAG 85BD6F40509D5F390481401A466ED2C6F7A2260743BC00122B54C9CCFDE59B48
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -206,10 +206,11 @@ class NcIdentificationController extends NonconformanceController {
                             "isNcViewOnly":  true
                         };
 
-                        this.domain.setNcList( [] );
-                        this.domain.currentGridResults = [];
-                        this.domain.currentNcRecordIndex = 0;
-                        this.domain.setSelectedListRow( row );
+                        // this.domain.setNcList( [] );
+                        // this.domain.currentGridResults = [];
+                        // this.domain.currentNcRecordIndex = 0;
+                        // this.domain.setSelectedListRow( row );
+                        this.updateWithNcRecord(self.ncRecord); // TESTING THIS
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
                     }
@@ -3697,6 +3698,7 @@ class NcIdentificationController extends NonconformanceController {
                         if ( ncData ) {
                             this.domain.setNcData( ncData );
                             this.ncRecord = ncData.ncRecord;
+                            this.updateWithNcRecord(this.ncRecord);
                             this.updateViews();
                         }
                         setTimeout( function () {
