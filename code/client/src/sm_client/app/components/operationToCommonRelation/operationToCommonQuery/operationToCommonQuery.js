@@ -27,7 +27,10 @@ let operationToCommonQuery = angular.module( 'operationtocommonquery', [
         $stateProvider
             .state( 'app.operationtocommonrelation.operationtocommonquery', {
                 "url":      '/operationtocommonquery',
-                "template": '<operationtocommonquery></operationtocommonquery>'
+                "template": '<operationtocommonquery></operationtocommonquery>',
+                params: {
+                    accessType : null, 
+                },
             } );
     } )
     .directive( 'operationtocommonquery', operationToCommonQueryComponent )

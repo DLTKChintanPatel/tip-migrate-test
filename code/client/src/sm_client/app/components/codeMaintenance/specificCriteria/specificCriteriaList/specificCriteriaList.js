@@ -18,7 +18,7 @@ let specificCriteriaList = angular.module('specificCriteriaList', [
         $stateProvider
             .state('app.specificcriteria.specificcriterialist', {
                 url: '/specificcriterialist',
-                template: '<specificcriterialist></specificcriterialist>'
+                template: '<specificcriterialist></specificcriterialist>',
             });
     })
 .directive('specificcriterialist', specificCriteriaListComponent)

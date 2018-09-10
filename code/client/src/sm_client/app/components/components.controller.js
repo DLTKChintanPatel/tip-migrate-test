@@ -1,4 +1,4 @@
-// LINT_TAG 24505FB955650303ECB9444F1F213B6E8E73C8A46319BBAFCDDC3436C15F0963
+// LINT_TAG 9F0B2441073554CAF713BCC76C29E819B311E82DE4628DA08078A247D4BD6539
 /**
  * Base controller class
  */
@@ -925,15 +925,16 @@ class ComponentController {
             let minutes = pad.substring( 0, pad.length - str.length ) + str;
             str = "" + date.getSeconds();
             let seconds = pad.substring( 0, pad.length - str.length ) + str;
+            let amOrPm = hours >= 12 ? ' pm' : ' am';
 
-            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             return frmtDate;
         } else {
             return null;
         }
     }
     //Convert date object/string into detailedDate string for DB saving (MM/dd/yyyy HH:mm:ss.SSS)
-    frmtDateDetailedToDate ( dateObj ) {
+    frmtDateDetailedToDate ( dateObj, ignoreMilliSeconds ) {
         if ( dateObj ) {
             let date = new Date( dateObj );
             let str = "" + ( date.getMonth() + 1 );
@@ -954,7 +955,10 @@ class ComponentController {
             str = "" + date.getMilliseconds();
             pad = "000";
             let milliseconds = pad.substring( 0, pad.length - str.length ) + str;
-            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + "." + milliseconds );
+            let frmtDate = ( month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
+            if ( !ignoreMilliSeconds ) {
+                frmtDate = frmtDate.concat("." + milliseconds);
+            }
             return frmtDate;
         } else {
             return null;

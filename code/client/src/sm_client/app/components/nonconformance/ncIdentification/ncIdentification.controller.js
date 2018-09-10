@@ -22,6 +22,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
@@ -423,12 +424,12 @@ class NcIdentificationController extends NonconformanceController {
             Object.keys( errors ).forEach( key => {
                 if ( errors[key] == 'V' || errors[key] == 'N' ) {
                     this.validData = false;
-                    this.lookUpUIElementById[key].drawRedBorder = true;
                     // Have to handle FORCE_MATCHING_PART differently
                     if ( key == 'ncRcvrWoPn' ) {
                         errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
+                        this.lookUpUIElementById[key].drawRedBorder = true;
                         str = this.vari[0].ENTER_VALID_VARIABLE;
                         errorMsg += str.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] ) + '\n';
                         if ( this.focusId == "" ) {
@@ -1146,7 +1147,7 @@ class NcIdentificationController extends NonconformanceController {
         if ( this.ncRecord.ncPo == "" ) {
             this.ncRecord.ncPn = "";
             this.ncRecord.ncSummary = "";
-            this.ncRecord.ncRecNum = "";
+            //this.ncRecord.ncRecNum = "";
             this.ncRecord.ncSupPn = "";
             this.ncRecord.ncPnDesc = "";
             this.ncRecord.mfgPartNumber = "";
@@ -1676,7 +1677,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                "manufacturer",
-            "elementType":       "input",
+            "elementType":       "searchableinput",
             "displayLabelID":    "MANUFACTURER",
             "isVisible":         true,
             "drawRedBorder":     false,
@@ -1684,6 +1685,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "manufacturer",
             "ngChangeEventName": "dataModified",
+            "ngClickEventName":  "openManufacturerFindForm",
         },
         {
             "id":                "ncContract",
@@ -1987,7 +1989,7 @@ class NcIdentificationController extends NonconformanceController {
             return;
         }
 
-        if ( this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && ( this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0 ) ) {
+        if ( this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && ( this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0 ) && (this.ncType.poNumberValidate == "V" || this.ncType.poNumberValidate == "N") ) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     ( this.ncRecord.ncPo ).toUpperCase(),
@@ -3712,6 +3714,16 @@ class NcIdentificationController extends NonconformanceController {
         if(this.ncRecord && this.ncRecord.ncsn > 0 && this.ncRecord.ncSerials == "T"){
             this.lookUpUIElementById["ncQtyNc"].isReadOnly =  true
         }
+    }
+
+    openManufacturerFindForm(){
+        angular.element( '#manufacturerQuery' ).modal( 'show' );
+        openManufacturerFindForm( this );
+    }
+
+    manufacturerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#manufacturerQuery' ).modal( 'hide' );
+        this.ncRecord.manufacturer = selectedRow[0].manufacturer;
     }
 }
 

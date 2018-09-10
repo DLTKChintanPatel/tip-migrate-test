@@ -12,7 +12,7 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision > 0">
+                    <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.operationRecord.revision > 0" capitalize="true">
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
@@ -20,7 +20,7 @@
                 </div>
                 <div class=" equal-margin has-feedback">
                     <label>{{vm.vari[0].ROUTE_CODE }}</label>
-                    <input type="text" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly" ng-change="vm.dataModified()"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                    <input type="text" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly" ng-change="vm.dataModified()"  capitalize="true"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].OPERATION_METHOD }}</label>

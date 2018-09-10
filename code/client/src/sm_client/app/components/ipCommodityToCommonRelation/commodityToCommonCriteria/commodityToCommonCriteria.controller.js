@@ -1,4 +1,4 @@
-// LINT_TAG BCE447977A8ACD8C9928C23486D6349E1D6C89565CA8E19BD4C2AF063B363320
+// LINT_TAG CF638DCE908C2CFDDD3BA71725E242E93767B1D9BF810D13A041CAA7ABFC8
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -22,7 +22,14 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         this.warningMessage = "";
         this.domain.createNewDisable = true;
         this.vari = this.dataService.returnLanguage();
-        this.screenIsViewOnly = this.domain.accessType != 'E';
+        //this.screenIsViewOnly = this.domain.accessType != 'E';
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedCommodityRecord.businessUnit);
+        }
+
         this.gridCanEdit = !this.screenIsViewOnly;
 
         this.loadData();
@@ -94,9 +101,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         gridConfig.height = 500;
         gridConfig.editing = {
             "mode": 'row',
-            "allowUpdating": 'vm.gridcanedit',
-            "allowDeleting": 'vm.gridcanedit',
-            "allowAdding":   'vm.gridcanedit',
+            "allowUpdating": this.gridCanEdit,
+            "allowDeleting": this.gridCanEdit,
+            "allowAdding":   this.gridCanEdit,
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -111,10 +118,15 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'critCode' ) {
+                    e.editorElement.addClass( "uppercase" );
                     e.editorOptions.maxLength = 20;
                 }
                 if ( e.dataField == 'critCodeOrder' ) {
                     e.editorOptions.maxLength = 10;
+                }
+                if ( e.dataField == 'operationCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorElement.maxLength = 15;
                 }
             }
         };
@@ -135,6 +147,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.onRowUpdating = ( e ) => {
             e.newData.critCode = e.newData.critCode ? e.newData.critCode.toUpperCase() : null;
+            if ( e.newData.operationCode ) {
+                e.newData.operationCode = e.newData.operationCode ? e.newData.operationCode.toUpperCase() : null;
+            }
         };
         gridConfig.onRowUpdated = ( e ) =>{
             let defer = $.Deferred();
@@ -172,7 +187,9 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             if ( e.data.critCode ) {
                 e.data.critCode = e.data.critCode ? e.data.critCode.toUpperCase() : null;
             }
-
+            if ( e.data.operationCode ) {
+                e.data.operationCode = e.data.operationCode ? e.data.operationCode.toUpperCase() : null;
+            }
             let defer = $.Deferred();
             this.insertRow( e.data, defer, e );
             e.cancel = defer.promise();
