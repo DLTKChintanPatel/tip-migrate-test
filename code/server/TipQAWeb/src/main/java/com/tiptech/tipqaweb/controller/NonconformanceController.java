@@ -1,4 +1,4 @@
-// LINT_TAG DD1D76D902650EBE0B662059CB91D040A299B86F048124683C8768DF34377901
+// LINT_TAG A11B7DA6360283D8EBEA57837E9A4826DE578E92955563D2A915BC6FED86CBFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
+import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -38,6 +39,8 @@ import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
@@ -568,7 +571,58 @@ public class NonconformanceController {
         }
         return response;        
     }
-        
+    
+    @RequestMapping(value = "/nc/checkModifyNcline", method = RequestMethod.PUT)
+    public @ResponseBody
+    CheckModifyDTO checkModifyNcline(@RequestBody NcLetterRequestDTO aRequest) {
+        CheckModifyDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.checkModifyNcline(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CheckModifyDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/checkModifyNclineC", method = RequestMethod.PUT)
+    public @ResponseBody
+    CheckModifyDTO checkModifyNclineC(@RequestBody NcLetterRequestDTO aRequest) {
+        CheckModifyDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.checkModifyNclineC(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CheckModifyDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/checkModifyNclineD", method = RequestMethod.PUT)
+    public @ResponseBody
+    CheckModifyDTO checkModifyNclineD(@RequestBody NcLetterAndLineRequestDTO aRequest) {
+        CheckModifyDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.checkModifyNclineD(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CheckModifyDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {

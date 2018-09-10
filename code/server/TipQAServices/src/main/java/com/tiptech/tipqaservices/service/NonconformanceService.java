@@ -1,4 +1,4 @@
-// LINT_TAG 7BCFA48E1FF4FC6FBB5638E73D32BBF463D84007968550FE75B7531D8989DDFF
+// LINT_TAG AFC101BBCE0420D36C520BF3187DF239D48805C61370688D37F7D9D0543D2369
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -107,6 +107,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
+import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -125,6 +126,8 @@ import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
@@ -2336,6 +2339,77 @@ public class NonconformanceService {
             ncRecord.setWhoModified(request.getLoginId());
             ncRecord.setDateModified(dateUtils.getCurrentDBDate());
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
+    }
+    
+    public CheckModifyDTO checkModifyNcline(NcLetterRequestDTO req) throws Exception {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(req.getNcsn(), req.getBusinessUnit(), req.getNcLetter());
+        if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || !("F".equals(nclineCaCo.getIsLetterDeleted())))) {
+            found = true;
+        } else {
+            List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+            for(NclineD nclineD : nclinesD) {
+                if(nclineD.getNcLetter() == req.getNcLetter() &&
+                        (nclineD.getIsLetterDeleted() == null || !("F".equals(nclineD.getIsLetterDeleted())))) {
+                    found = true;
+                    break;
+                }
+            }
+            if(!found) {
+                List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+                for(NclineCls nclineCls : nclinesCls) {
+                    if(nclineCls.getNcLetter() == req.getNcLetter() &&
+                        (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
+    public CheckModifyDTO checkModifyNclineC(NcLetterRequestDTO req) throws Exception {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+        for (NclineD nclineD : nclinesD) {
+            if (nclineD.getNcLetter() == req.getNcLetter()
+                    && (nclineD.getIsLetterDeleted() == null || !("F".equals(nclineD.getIsLetterDeleted())))) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+            for (NclineCls nclineCls : nclinesCls) {
+                if (nclineCls.getNcLetter() == req.getNcLetter() &&
+                        (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                    found = true;
+                    break;
+                }
+            }
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
+    public CheckModifyDTO checkModifyNclineD(NcLetterAndLineRequestDTO req) throws Exception {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+        for (NclineCls nclineCls : nclinesCls) {
+            if (nclineCls.getNcLetter() == req.getNcLetter() &&
+                    nclineCls.getLineNumber() == req.getLineNumber() &&
+                    (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                found = true;
+                break;
+            }
+        }
+        response.setModifiable(!found);
+        return response;
     }
 
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {

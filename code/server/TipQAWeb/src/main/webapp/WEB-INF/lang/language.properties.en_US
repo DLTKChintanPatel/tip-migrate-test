@@ -2998,3 +2998,4 @@ BIN_LOCATION_CODE = Bin Location Code
 NCTYPE_AUTO_ASSIGN = Login ID / Approval Group Auto Assign
 ALTERNATIVE_ASSIGNMENT = Alternative Assignment
 ASSIGNEE = Assignee
+DEPENDENT_RECORD_EXISTS = There exists a record which is dependent upon this record.

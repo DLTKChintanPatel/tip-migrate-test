@@ -1,3 +1,4 @@
+// LINT_TAG 8C186ACC89A3D5E3D65DD55B7DE7504C3C8A8069348CFC23057915B0E31DFA04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
@@ -35,10 +35,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
-import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -79,9 +76,6 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-
-    @Autowired
-    private SecurityDAO securityDAO;
 
     @Autowired
     private MemosDAO memosDAO;
@@ -419,27 +413,31 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     public void saveNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineCaCo(anNclineC, true);
+        writeNcLineCaCo(anNclineC); //, true);
     }
 
     public void updateNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineCaCo(anNclineC, false);
+        writeNcLineCaCo(anNclineC); //, false);
     }
 
-    private void writeNcLineCaCo(NclineC anNclineC, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+//    private void writeNcLineCaCo(NclineC anNclineC, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            System.out.println("nclineCPk: " + anNclineC.getNclineCPk());
             NclineCHist ncLineCHist = new NclineCHist();
+            anNclineC.setRevision(anNclineC.getRevision() + 1);
             BeanUtils.copyProperties(anNclineC, ncLineCHist);
-            if(isNewRecord){
-                session.save(anNclineC);
-            }
-            else{
-                session.update(anNclineC);
-            }
+            session.saveOrUpdate(anNclineC);
+//            if(isNewRecord){
+//                session.save(anNclineC);
+//            }
+//            else{
+//                session.update(anNclineC);
+//            }
             session.save(ncLineCHist);
             tx.commit();
             session.close();
@@ -1086,7 +1084,6 @@ public class NonconformanceDAO extends BaseDAO {
                 for (Object[] queryRow : queryResponse){
                     ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
                 }
-                boolean hasLocateCode = false;
                 for (NcApprovalResultDTO ncApprovalResult : ncApprovalResultList){
                     if (!isNull(ncApprovalResult.getLocateCode()) || !"".equals(ncApprovalResult.getLocateCode())){
                         //If one element contains a non empty result code, we return the queryResults.
