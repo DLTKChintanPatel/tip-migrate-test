@@ -1,4 +1,4 @@
-// LINT_TAG A6956E6CDEF49CBEECC70A0CB3F09E621F774DB640F72840CA0AC0B8C494BB1E
+// LINT_TAG 87885387F76E2BD28060F14FCC83CAD9DF59D0040E4CAD06CD2452CC522AF2D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1828,6 +1828,10 @@ class DataService {
         return this.doPut( 'nc/createOrUpdate', params );
     }
 
+    reverseNc ( params ) {
+        return this.doPut( 'nc/reverse', params );
+    }
+
     saveNcDiscrepancy ( params ) {
         return this.doPut( 'nc/saveDiscrepancy', params );
     }
@@ -2734,8 +2738,8 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    autoGenerateSerialNumbers ( params ) {
+        return this.doPut( 'sf/autoGenerateSerialNumbers', params );
     }
 
     reassignSerialNumbersToWO ( params ) {
@@ -3322,6 +3326,14 @@ class DataService {
 
     getRoutingAuditList ( params ) {
         return this.doPut( 'getRoutingAuditList', params );
+    }
+
+    getContractList ( params ) {
+        return this.doPut( 'ncGeneral/getContractList', params );
+    }
+
+    getContractLocationData ( params ) {
+        return this.doPut( 'ncGeneral/getContractLocationData', params );
     }
 
     getBinLocationList( params ) {

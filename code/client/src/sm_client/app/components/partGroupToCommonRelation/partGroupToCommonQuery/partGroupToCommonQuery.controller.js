@@ -11,7 +11,9 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
         this.partGroupToCommonQueryService = partGroupToCommonQueryService;
         this.domain = partgrouptocommonrelationdomain;
         this.warningMessage = "";
-
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
         this.partGroup = "";
         this.partGroupDesc = "";
         //this.initializeVariables();

@@ -1,4 +1,4 @@
-// LINT_TAG A5D78387E05ECBCD2FE1FFF03A2A439509D9D39E2DCC274B50F80907C05EB057
+// LINT_TAG FC5CF75DA02BAEC7AB36E3C27D20B7F927F9EA3F9A46F31645A8CB774EB04E29
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -95,10 +95,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
     setSpecificInstruction(data){
         this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex]; 
         this.domain.workInstructions.specificInstructionsHeader = angular.copy(this.domain.workInstructions.specificInstructions);
-        if(this.domain.workInstructions.specificInstructions.partNumber == null || this.domain.workInstructions.specificInstructions.partNumber == "N/A"){
-            this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
-            angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
-        }
+        // if(this.domain.workInstructions.specificInstructions.partNumber == null || this.domain.workInstructions.specificInstructions.partNumber == "N/A"){
+        //     this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+        //     angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
+        // }
         this.getInstructionText();
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED'); 
     }
@@ -146,14 +146,14 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
             partNumber: this.domain.workInstructions.header.partNumber ? this.domain.workInstructions.header.partNumber : null,
             workOrder: this.domain.workInstructions.header.workOrder ? this.domain.workInstructions.header.workOrder : null,
             partRevision: this.domain.workInstructions.header.partRevision  ? this.domain.workInstructions.header.partRevision : null,
-            attachmentGrp: 0,
-            attachmentGrpViewable: 0,
+            attachmentGrp: ( this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.attachmentGrp) ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
+            attachmentGrpViewable: ( this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable) ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
             businessUnit: this.userData.businessUnit,
             snSpecInstructionsPk: 0,
             RStatus: "A"
         }
         this.domain.workInstructions.specificInstructionsHeader = params;
-        this.domain.workInstructions.specificInstructionsHeaderText = "";
+        this.domain.workInstructions.specificInstructionsHeaderText = this.domain.workInstructions.specificInstructionsHeaderText ? this.domain.workInstructions.specificInstructionsHeaderText :"";
         this.domain.workInstructions.recordEdited = true;
 
         this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
@@ -209,7 +209,12 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
              .then(data => {
                  $log.info('workInstructionSave: ', data);
                  if (data.data.message) {
-                     this.warningMessage = data.data.message;
+                     if(data.data.message.includes("_")){
+                        this.warningMessage = this.vari[0][data.data.message];
+                     }
+                     else{
+                        this.warningMessage = data.data.message;
+                     }
                      angular.element('#generalWorkSpecInstructionWarningModal').modal('show'); 
                  } else {
                     if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0){

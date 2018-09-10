@@ -519,6 +519,14 @@ class QueryBuilderController extends ComponentController {
     runQuery(query) {
         var params = { "queryType": this.qbContext.queryType };
         params.conditions = JSON.stringify(query.details);
+        if ( this.qbContext.addCol ) {
+            if ( this.qbContext.addCol.showLine ) {
+                params.showLine = this.qbContext.addCol.showLine.val;
+            }
+            if ( this.qbContext.addCol.showTrace ) {
+                params.showTrace = this.qbContext.addCol.showTrace.val;
+            }
+        }
         this.loadData(params);
     }
 

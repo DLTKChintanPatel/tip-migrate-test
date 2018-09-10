@@ -1,4 +1,4 @@
-// LINT_TAG 296EBF2291D7F46DF3ACBA273ECC28BDB7808BDF43F746479955F26AC2A188A1
+// LINT_TAG 89BB3099C7027FCD229A8D1CB1AF068FD7730BBBF76B6358EF4E5086705BDC6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -72,6 +72,9 @@ class ncDispositionController extends NonconformanceController {
             }, () => {
             });
         } );
+//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+//            self.reverseRecord( args.newNcStatus );
+//        } );
         $scope.$on( 'NC_RECORD_PROCESS', () => {
             this.process();
         } );
@@ -942,7 +945,7 @@ class ncDispositionController extends NonconformanceController {
                                 } else {
                                     self.domain.setNcData( ncData );
                                     self.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo( self.ncRecord, self.parentScope );
+                                    this.updateWithNcRecord(self.ncRecord);
                                     if ( self.userData.restrictSupplier ) {
                                         self.getDefaultContacts();
                                     }

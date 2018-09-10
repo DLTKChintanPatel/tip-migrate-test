@@ -9,6 +9,7 @@ class mdRoutingDomain {
         this.mapSource = [];
         this.memoMap = new Map();
         this.screenIsViewOnly = false
+        this.routingList = [];
        
     }
 

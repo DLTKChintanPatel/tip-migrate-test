@@ -29,7 +29,8 @@ class woOpStepRelService {
             {            
                 alignment: 'center',  //can edit
                 dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+                caption: lang.OPERATION_CODE,
+                cssClass: 'uppercase'
             },
             {            
                 alignment: 'center',

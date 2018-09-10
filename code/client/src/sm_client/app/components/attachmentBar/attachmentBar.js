@@ -475,6 +475,10 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $scope, $http, $
         request.rStatus = "A";
         request.atSn = 0;
         request.atRev = 0;
+        //rjs: attachmentGrpList for concatenated views is view only
+        if(settings.attachmentGrpList){
+            request.attachmentGrpList = settings.attachmentGrpList;
+        }
         var jsonData = JSON.stringify( request );
         var url = API_BASE_URL + "getAttachmentList";
 

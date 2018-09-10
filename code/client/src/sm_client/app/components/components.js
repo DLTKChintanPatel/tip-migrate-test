@@ -2,6 +2,7 @@
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
+import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -36,6 +37,7 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
+import './accessControl/accessControl';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -44,6 +46,7 @@ import 'angularjs-dropdown-multiselect';
 export default angular.module( 'app.components', [
     'app.nonconformance',
     'app.nctypesetup',
+    'app.contracttolocationrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -53,7 +56,6 @@ export default angular.module( 'app.components', [
     'app.codemaintenance',
     'app.auditadministration',
     'app.correctiveaction',
-    'app.nonconformance',
     'app.sourceinspection',
     'app.processmonthlyresults',
     'app.suppliermaster',
@@ -79,6 +81,7 @@ export default angular.module( 'app.components', [
     'app.datasegment',
     'app.workinstruction',
     error.name,
-    'angularjs-dropdown-multiselect'
+    'angularjs-dropdown-multiselect',
+    'app.accessControl'
 ] )
     .controller( 'ComponentController', ComponentController );

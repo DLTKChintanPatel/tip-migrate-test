@@ -1,8 +1,9 @@
+// LINT_TAG 3320763AF7C15BCAF0B0B21540A826EB239C2DCA9F2D380D663F979C4781619E
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridScrollToRow } from '../../grid/grid.controller';
 
 class ProcessToCommonListController extends ProcessToCommonRelationController {
     constructor ( processToCommonListService, dataService, $state, processtocommonrelationdomain, $stateParams, $q, $scope, $location, $timeout ) {
@@ -27,6 +28,20 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
             self1.changeSelectedRow();
         } );
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "comminCrit tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
+
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    this.domain.processToCommonGridData,
             "paginate": false
@@ -40,6 +55,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
             this.processToCommonListGridData = [];
         }
         this.processToCommonListGridConfig = this.listGetGridConfig( this );
+        setTimeout(() => { gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex ); }, 500);
     }
 
     listGetGridConfig ( self ) {
@@ -114,6 +130,7 @@ class ProcessToCommonListController extends ProcessToCommonRelationController {
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.processToCommonListGridContainer );
         dataGrid.selectRows( this.domain.currentSelectedProcessRecord, false );
+        gridScrollToRow( this.processToCommonListGridContainer, this.domain.currentRecordIndex );
     }
 }
 
