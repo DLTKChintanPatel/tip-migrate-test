@@ -2515,7 +2515,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": true,
                                         "name": lang.BIN_LOCATION,
-                                        "url": "app.codemaintenance.binlocation.binlocationquery"
+                                        "url": "app.codemaintenance.binlocation.binlocationquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGBinLocationCodes188"]? this.userData.menuAccessMap["NCfrmGBinLocationCodes188"].accessType : "N"
                                     },
                                 ]
                             },
