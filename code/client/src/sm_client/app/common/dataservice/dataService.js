@@ -2738,8 +2738,8 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    autoGenerateSerialNumbers ( params ) {
+        return this.doPut( 'sf/autoGenerateSerialNumbers', params );
     }
 
     reassignSerialNumbersToWO ( params ) {

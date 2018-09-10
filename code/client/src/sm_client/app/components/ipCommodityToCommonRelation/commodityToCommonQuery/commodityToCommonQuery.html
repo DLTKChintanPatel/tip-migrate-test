@@ -4,7 +4,7 @@
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>    
         </div> 
         <div class="col-md-4 co-md-6">
-            <input type="text" class="form-control"  style="text-transform:uppercase" ng-model="vm.domain.queryObj.commodityCode">    
+            <input type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true">    
         </div> 
         <div class="col-md-offset-3 col-md-3 co-md-4">
             <button class="btn btn-default" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>   

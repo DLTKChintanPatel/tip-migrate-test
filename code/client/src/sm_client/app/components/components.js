@@ -37,6 +37,7 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
+import './accessControl/accessControl';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -80,6 +81,7 @@ export default angular.module( 'app.components', [
     'app.datasegment',
     'app.workinstruction',
     error.name,
-    'angularjs-dropdown-multiselect'
+    'angularjs-dropdown-multiselect',
+    'app.accessControl'
 ] )
     .controller( 'ComponentController', ComponentController );

@@ -5,25 +5,25 @@
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" />
+                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" capitalize="true"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
-                        <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" />
+                        <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" capitalize="true" />
                         <datalist id="skillLevelMRUList">
                             <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
                         </datalist>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
-                        <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" />
+                        <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true" />
                         <datalist id="defectLocationMRUList">
                             <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
                         </datalist>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].REFERENCE_LOCATION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.referenceLocation" />
+                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.referenceLocation" capitalize="true" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DATE_REVISED}}</label>

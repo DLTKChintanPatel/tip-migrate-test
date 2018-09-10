@@ -17,6 +17,9 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain = specificcriteriadomain;
         this.specificCriteriaQueryService = specificCriteriaQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
+        if($stateParams && $stateParams.accessType){
+            this.specificcriteriadomain.accessType = $stateParams.accessType
+        }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
 
