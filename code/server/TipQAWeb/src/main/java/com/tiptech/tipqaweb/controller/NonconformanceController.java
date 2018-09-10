@@ -1,3 +1,4 @@
+// LINT_TAG DD1D76D902650EBE0B662059CB91D040A299B86F048124683C8768DF34377901
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +41,7 @@ import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;
@@ -59,7 +61,6 @@ import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceLinkedCreateRequestDTO;
-import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
@@ -90,7 +91,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import static org.springframework.http.MediaType.APPLICATION_FORM_URLENCODED_VALUE;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -189,7 +189,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -230,7 +230,7 @@ public class NonconformanceController {
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
 
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -513,6 +513,22 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/reverse", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO reverseNc(@RequestBody NcReverseRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.reverseNc(req);
+            }
+        } catch (Exception e) {
+            response = new BaseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
@@ -966,12 +982,10 @@ public class NonconformanceController {
 
         //Save Identification action
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getNonconformance() != null) {
-                    NcCreateAndUpdateRequestDTO ncSaveRequest = new NcCreateAndUpdateRequestDTO();
-                    BeanUtils.copyProperties(aRequest, ncSaveRequest);
-                    nonconformanceService.createOrUpdateNc(ncSaveRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getNonconformance() != null) {
+                NcCreateAndUpdateRequestDTO ncSaveRequest = new NcCreateAndUpdateRequestDTO();
+                BeanUtils.copyProperties(aRequest, ncSaveRequest);
+                nonconformanceService.createOrUpdateNc(ncSaveRequest);
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -981,12 +995,10 @@ public class NonconformanceController {
 
         //Save discrepancy data
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getNcLineList() != null) {
-                    NclineListDTO saveDiscripanyRequest = new NclineListDTO();
-                    BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
-                    nonconformanceService.saveDiscrepancyForNc(saveDiscripanyRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineList() != null) {
+                NclineListDTO saveDiscripanyRequest = new NclineListDTO();
+                BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
+                nonconformanceService.saveDiscrepancyForNc(saveDiscripanyRequest);
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -996,12 +1008,10 @@ public class NonconformanceController {
 
         //Save cause/corrective action data
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getNcLineCList() != null) {
-                    NclineCListDTO saveCauseCaRequest = new NclineCListDTO();
-                    BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
-                    nonconformanceService.saveCaCoForNc(saveCauseCaRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineCList() != null) {
+                NclineCListDTO saveCauseCaRequest = new NclineCListDTO();
+                BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
+                nonconformanceService.saveCaCoForNc(saveCauseCaRequest);
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1011,12 +1021,10 @@ public class NonconformanceController {
 
         //Save Disposition action data
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getNcLineDList() != null) {
-                    NclineDListDTO saveDispositionRequest = new NclineDListDTO();
-                    BeanUtils.copyProperties(aRequest, saveDispositionRequest);
-                    nonconformanceService.saveNclineDForNc(saveDispositionRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineDList() != null) {
+                NclineDListDTO saveDispositionRequest = new NclineDListDTO();
+                BeanUtils.copyProperties(aRequest, saveDispositionRequest);
+                nonconformanceService.saveNclineDForNc(saveDispositionRequest);
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1026,12 +1034,10 @@ public class NonconformanceController {
 
         //Save Closure data
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getNcLineClsList() != null) {
-                    NclineClsListDTO saveClosureRequest = new NclineClsListDTO();
-                    BeanUtils.copyProperties(aRequest, saveClosureRequest);
-                    nonconformanceService.saveNclinesClsForNc(saveClosureRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getNcLineClsList() != null) {
+                NclineClsListDTO saveClosureRequest = new NclineClsListDTO();
+                BeanUtils.copyProperties(aRequest, saveClosureRequest);
+                nonconformanceService.saveNclinesClsForNc(saveClosureRequest);
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1057,7 +1063,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1138,10 +1144,8 @@ public class NonconformanceController {
     BaseDTO sortApprovals(@RequestBody NcSortApprovalRequestDTO req) {
         BaseDTO response = null;
         try {
-            if (req != null) {
-                if (req.getNcApprList() != null) {
-                    response = nonconformanceService.sortApprovals(req);
-                }
+            if (req != null && req.getNcApprList() != null) {
+                response = nonconformanceService.sortApprovals(req);
             }
         } catch (Exception e) {
             response = new BaseDTO();
@@ -1167,7 +1171,7 @@ public class NonconformanceController {
         return response;
     }
 
-    @RequestMapping(value = "/nc/getReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    @RequestMapping(value = "/nc/getReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute NcBaseDTO req) {
         ResponseEntity<byte[]> response = null;
         try {

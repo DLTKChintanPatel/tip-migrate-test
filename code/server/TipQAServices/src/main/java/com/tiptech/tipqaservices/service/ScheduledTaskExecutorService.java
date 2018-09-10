@@ -1,12 +1,15 @@
+// LINT_TAG 17BFE0A3B29438AA793B79FBD9714148A6FB98D87842B0C63DC8B45F918F59E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.service;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import javax.annotation.PreDestroy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 /**
@@ -17,7 +20,7 @@ import org.springframework.stereotype.Service;
 @Scope("singleton")
 public class ScheduledTaskExecutorService {
     
-    private static ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+    private static ScheduledExecutorService executor = Executors.newScheduledThreadPool(20);
     
     public static ScheduledExecutorService getInstance(){
         System.out.println("ScheduledExecutor Service instance returned");
@@ -46,6 +49,12 @@ public class ScheduledTaskExecutorService {
         } catch (InterruptedException e) {
             throw new IllegalStateException(e);
         }
+    }
+    
+    @PreDestroy
+    public void destroy() {
+        ExecutorService executor = getInstance();
+        executor.shutdownNow();
     }
     
 }

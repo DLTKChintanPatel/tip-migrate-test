@@ -1,3 +1,4 @@
+// LINT_TAG F0E01FC43920C5A929BABEFCD1496D23E06FCFC4585BBC8170135CA3BD13D43D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,12 +81,12 @@ public class ProcessCodeService {
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
-                response.setMessage("No Active Part Group Exists");
+                response.setMessage("PLEASE_ENTER_VALID_CRITERIA");
                 return response;
             }
             boolean processCritExists = (criteriaDAO.getIpProcessToCommonCriteria(request.getProcessCode(), request.getCriteriaCode(), businessUnitList) != null);
             if(processCritExists == true){
-                response.setMessage("Part Group Relation Exists");
+                response.setMessage("A_DUPLICATE_COMMON_CRITERIA_RELATION_ALREADY_EXISTS_IN_THE_DATABASE");
                 return response;
             }
         }

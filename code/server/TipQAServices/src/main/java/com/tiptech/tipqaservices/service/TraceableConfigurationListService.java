@@ -407,20 +407,28 @@ public class TraceableConfigurationListService {
                         response.setMessage("NO_TC_BOM_FOUND");
                         response.setPartRev(request.getPartRevision());
                     }
-                }
+                }   
             } else {
                 // When snSetup.getRevFromBomRecv() = "N" or "T"
                 if (!SnBomUpperHasNA) {
-                    if (bomUpperLevelList.size() == 1) {
-                        response.setPartRev(bomUpperLevelList.get(0).getUlPartRev());
-                        response.setMessage("SINGLE_TC_BOM_FOUND");
-                    } else if (bomUpperLevelList.size() > 1) {
-                        response.setSnBOMUpperList(bomUpperLevelList);
-                        response.setMessage("MULTIPLE_TC_BOM_FOUND");
-
-                    } else {
-                        response.setPartRev("N/A");
+                    SnBomUpper bomUpperLevel = null;
+                    bomUpperLevel = itemDAO.getsnBomUpperLevel(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());
+                    if (bomUpperLevel == null) {
+                        bomUpperLevel = itemDAO.getsnBomUpperLevel(request.getPartNumber(), "N/A", request.getBusinessUnit());
                     }
+                    if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && bomUpperLevel != null && !"N".equals(snSetup.getRevFromBomRecv())) {
+                        if (bomUpperLevelList.size() == 1) {
+                            response.setPartRev(bomUpperLevelList.get(0).getUlPartRev());
+                            response.setMessage("SINGLE_TC_BOM_FOUND");
+                        } else if (bomUpperLevelList.size() > 1) {
+                            response.setSnBOMUpperList(bomUpperLevelList);
+                            response.setMessage("MULTIPLE_TC_BOM_FOUND");
+
+                        } else {
+                            response.setPartRev("N/A");
+                        }
+                    }
+
                 } else {
                     response.setPartRev("N/A");
                 }

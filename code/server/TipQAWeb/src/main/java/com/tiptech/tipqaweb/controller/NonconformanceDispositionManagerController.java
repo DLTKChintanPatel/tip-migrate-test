@@ -139,7 +139,7 @@ public class NonconformanceDispositionManagerController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), "");
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), "", false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

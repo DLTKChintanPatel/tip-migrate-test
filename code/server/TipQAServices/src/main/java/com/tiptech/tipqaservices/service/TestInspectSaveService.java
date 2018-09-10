@@ -187,6 +187,21 @@ public class TestInspectSaveService {
             }
         }
         Date currentDBDate = dateUtils.getCurrentDBDate();
+        
+        //if not a re-inspection or
+        // a re-inspection and not an NC linked sn-test inpection exists (any record with ncn > 0 in sn_trans_hist)
+        // NC will be the owner and will update the qty in WO Operation
+        requestDTO.setRetestInsp(snProcDTO.getReinspect());
+        boolean updateQty = (requestDTO.isIsPass() && !requestDTO.getRetestInsp())
+                || (!requestDTO.isIsPass() && requestDTO.getRetestInsp())
+                || (requestDTO.isIsPass() && requestDTO.getRetestInsp() && !testInspectDAO.isNcLinkedSnTestInsp(requestDTO.getBusinessUnit(), 
+                                                        requestDTO.getSelectedSerials().get(0), 
+                                                        requestDTO.getPartNumber(), 
+                                                        requestDTO.getWorkOrder(), 
+                                                        requestDTO.getOperationCode(), 
+                                                        requestDTO.getStepOrder(), 
+                                                        requestDTO.getStepOrderSub())); 
+ 
         inspectionUtilService.updateWOAndWOOperationStepRecords(
                 requestDTO.getWorkOrder(), 
                 requestDTO.getBusinessUnit(), 
@@ -194,7 +209,7 @@ public class TestInspectSaveService {
                 requestDTO.getOperationCode(), 
                 ((requestDTO.getStepOrder() != null) ? Math.toIntExact(requestDTO.getStepOrder()): 0), 
                 ((requestDTO.getStepOrderSub() != null) ? Math.toIntExact(requestDTO.getStepOrderSub()): 0),
-                (!requestDTO.getRetestInsp() && requestDTO.isIsPass()), 
+                updateQty, 
                 inspectionQtyToAddOrRemove,
                 requestDTO.getLoginId(),
                 currentDBDate);

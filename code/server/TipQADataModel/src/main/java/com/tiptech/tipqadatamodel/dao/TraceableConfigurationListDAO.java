@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -118,9 +119,13 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
     public String checkWOasLotCode(String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select WORK_ORDER_AS_LOT_CODE from (select * from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit \n");
-        sql.append("order by BUSINESS_UNIT_REV desc) \n");
-        sql.append("where rownum = 1 \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("select WORK_ORDER_AS_LOT_CODE from (select * from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit \n");
+            sql.append("order by BUSINESS_UNIT_REV desc) \n");
+            sql.append("where rownum = 1 \n");
+        }else{
+            sql.append("select TOP 1 WORK_ORDER_AS_LOT_CODE from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit order by BUSINESS_UNIT_REV desc; ");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

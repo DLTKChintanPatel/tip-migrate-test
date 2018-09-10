@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,15 @@ import java.util.List;
 public class SFEInstructionDataResponseDTO extends BaseDTO{
     
     private List<SFEInstructionDTO> instructionData = new ArrayList<>();
+    private SFEInstructionConcatenatedDTO instructionConcatenated;
+
+    public SFEInstructionConcatenatedDTO getInstructionConcatenated() {
+        return instructionConcatenated;
+    }
+
+    public void setInstructionConcatenated(SFEInstructionConcatenatedDTO instructionConcatenated) {
+        this.instructionConcatenated = instructionConcatenated;
+    }
 
     public List<SFEInstructionDTO> getInstructionData() {
         return instructionData;
