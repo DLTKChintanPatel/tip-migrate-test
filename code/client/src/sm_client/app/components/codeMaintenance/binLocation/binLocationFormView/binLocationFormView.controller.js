@@ -30,7 +30,12 @@ class BinLocationFormViewController extends BinLocationController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            self.saveData(self.record);
+            if(self.record.binLocationCode && self.record.binLocationCode != ""){
+                self.saveData(self.record);
+            }else{
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_BIN_LOCATION);
+                angular.element('#warningMess').modal('show');
+            }
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
