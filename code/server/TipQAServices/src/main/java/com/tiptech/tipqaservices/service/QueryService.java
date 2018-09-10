@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
@@ -44,6 +45,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
+import java.util.TreeMap;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -168,11 +170,11 @@ public class QueryService {
     private class JoinManager {
 
         private Stack<String> relationStack;
-        private Map<QJoin, String> qjoins;
+        private TreeMap<QJoin, String> qjoins;
 
         public JoinManager() {
             relationStack = new Stack<>();
-            qjoins = new HashMap<>();
+            qjoins = new TreeMap<>();
         }
 
         public void pushRelation(String relation) {
@@ -209,16 +211,28 @@ public class QueryService {
 
         public List<String> getJoins() {
             List<String> result = new ArrayList<>();
+            Set<String> raw = new HashSet<>();
             Iterator it = qjoins.entrySet().iterator();
             while(it.hasNext()) {
                 Map.Entry pair = (Map.Entry)it.next();
-                QJoin qj = (QJoin)pair.getKey();
                 String relate = (String)pair.getValue();
-                if(relate.equals("AND")) {
-                    String res = "INNER " + qj.getJoinText();
-                    result.add(res);
+                String rType = relate.equals("AND") ? "INNER " : "LEFT ";
+                QJoin qj = (QJoin)pair.getKey();
+                if (raw.contains(qj.getJoinText())) {
+                    int i = -1;
+                    for ( String temp : result ) {
+                        i++;
+                        if ( temp.contains(qj.getJoinText())) {
+                            if (!temp.startsWith(rType) && "AND".equals(relate)) {
+                                String jrep = rType + qj.getJoinText();
+                                result.set(i, jrep);
+                            }
+                            break;
+                        }
+                    }
                 } else {
-                    String res = "LEFT " + qj.getJoinText();
+                    raw.add(qj.getJoinText());
+                    String res = rType + qj.getJoinText();
                     result.add(res);
                 }
             }
@@ -236,6 +250,7 @@ public class QueryService {
         Map<String, List> variables = dto.getLists();
         Map<String, Date> dates = dto.getDates();
         List<SelectDTO> selects = dto.getSelects();
+        List<QuerySpecificDTO> specialRequests = dto.getSpecialRequests();
 
         Long fieldId = new Long(crit.getColumnValue());
         QField field = queryDAO.getFieldById(fieldId);
@@ -245,16 +260,32 @@ public class QueryService {
             newSelect.setDisplayKey(field.getDisplayKey());
             selects.add(newSelect);
         }
+        
         String colName = field.getDbField();
         QOperation op = queryDAO.getOpById(crit.getOperationValue());
         String template = op.getTemplate();
         String opGroup = op.getqOpGroupName();
         List value = crit.getCriteriaValue();
-        // add join if needed
+        
+        if ( colName.startsWith("SHAND_") ) {
+            QuerySpecificDTO querySpec = new QuerySpecificDTO();
+            querySpec.setName(colName);
+            querySpec.setOp(op);
+            querySpec.setValues(value);
+            querySpec.setRelation(relation);
+            querySpec.setFirst(isFirst);
+            specialRequests.add(querySpec);
+            criteria.add(colName);
+            return varCnt;
+        }
+        
+        // add join(s) if needed
         String[] parts = colName.split("[.]");
-        QJoin join = queryDAO.getJoin(queryType, parts[0]);
-        if(join != null) {
-            joins.addJoin(join);
+        List<QJoin> jlist = queryDAO.getJoin(queryType, parts[0]);
+        if(!jlist.isEmpty()) {
+            for ( QJoin join : jlist ) {
+                joins.addJoin(join);
+            }
         }
 
         // add variables
@@ -959,35 +990,30 @@ public class QueryService {
         return response;
     }
 
-    public BaseDTO addJoin(String qType, String tableName, String joinText) throws Throwable {
+    public BaseDTO addJoin(String qType, String tableName, String joinText, Short joinLevel) throws Throwable {
         BaseDTO response = new BaseDTO();
 
-        QJoin join = queryDAO.getJoin(qType, tableName);
-        if(join != null) {
-            response.setMessage("QJOIN_EXISTS");
-            return response;
+        List<QJoin> jlist = queryDAO.getJoin(qType, tableName);
+        if ( !jlist.isEmpty() ) {
+            for ( QJoin join : jlist ) {
+                if ( joinText.equals(join.getJoinText()) ) {
+                    response.setMessage("QJOIN_EXISTS");
+                    return response;
+                }
+            }
         }
-        join = new QJoin();
+        
+        if ( joinLevel == null ) {
+            joinLevel = Short.valueOf((short)1);
+        }
+        
+        QJoin join = new QJoin();
         join.setqType(qType);
         join.setJoinTable(tableName);
         join.setJoinText(joinText);
+        join.setJoinLevel(joinLevel);
 
-        queryDAO.saveJoin(join, true);
-
-        return response;
-    }
-
-    public BaseDTO updateJoin(String qType, String tableName, String joinText) throws Throwable {
-        BaseDTO response = new BaseDTO();
-
-        QJoin join = queryDAO.getJoin(qType, tableName);
-        if(join == null) {
-            response.setMessage("QJOIN_NOT_FOUND");
-            return response;
-        }
-        join.setJoinText(joinText);
-
-        queryDAO.saveJoin(join, false);
+        queryDAO.saveJoin(join);
 
         return response;
     }
@@ -995,13 +1021,15 @@ public class QueryService {
     public BaseDTO deleteJoin(String qType, String tableName) throws Throwable {
         BaseDTO response = new BaseDTO();
 
-        QJoin join = queryDAO.getJoin(qType, tableName);
-        if(join == null) {
+        List<QJoin> jlist = queryDAO.getJoin(qType, tableName);
+        if( jlist.isEmpty() ) {
             response.setMessage("QJOIN_NOT_FOUND");
             return response;
+        } else {
+            for ( QJoin join : jlist ) {
+                queryDAO.deleteJoin(join);
+            }
         }
-
-        queryDAO.deleteJoin(join);
 
         return response;
     }

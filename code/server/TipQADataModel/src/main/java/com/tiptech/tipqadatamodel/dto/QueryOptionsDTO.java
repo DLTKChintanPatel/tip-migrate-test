@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -16,50 +17,53 @@ import java.util.Map;
  * @author pkk
  */
 public class QueryOptionsDTO {
+
     private List<String> joins;
     private List<String> criteria;
-    private Map<String,List> lists;
-    private Map<String,Date> dates;
+    private Map<String, List> lists;
+    private Map<String, Date> dates;
     private List<SelectDTO> selects;
-    
+    private List<QuerySpecificDTO> specialRequests;
+
     public QueryOptionsDTO() {
-        this.joins = new ArrayList<>();
+        this.joins = new LinkedList<>();
         this.criteria = new ArrayList<>();
         this.lists = new HashMap<>();
         this.dates = new HashMap<>();
-        this.selects = new ArrayList<>();
+        this.selects = new LinkedList<>();
+        this.specialRequests = new ArrayList<>();
     }
-    
-    public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String,List> variables, Map<String,Date> dates) {
-        if ( joins != null ) {
+
+    public QueryOptionsDTO(List<String> joins, List<String> criteria, Map<String, List> variables, Map<String, Date> dates) {
+        if(joins != null) {
             this.joins = joins;
         } else {
             this.joins = new ArrayList();
         }
-        if ( criteria != null ) {
+        if(criteria != null) {
             this.criteria = criteria;
         } else {
             this.criteria = new ArrayList();
         }
-        if ( variables != null ) {
+        if(variables != null) {
             this.lists = variables;
         } else {
             this.lists = new HashMap();
         }
-        if ( dates != null ) {
+        if(dates != null) {
             this.dates = dates;
         } else {
             this.dates = new HashMap();
         }
     }
-    
+
     public QueryOptionsDTO(List<String> joins, List<String> criteria) {
-        if ( joins != null ) {
+        if(joins != null) {
             this.joins = joins;
         } else {
             this.joins = new ArrayList();
         }
-        if ( criteria != null ) {
+        if(criteria != null) {
             this.criteria = criteria;
         } else {
             this.criteria = new ArrayList();
@@ -86,7 +90,7 @@ public class QueryOptionsDTO {
     public Map<String, List> getLists() {
         return lists;
     }
-    
+
     public void setLists(Map<String, List> lists) {
         this.lists = lists;
     }
@@ -105,6 +109,14 @@ public class QueryOptionsDTO {
 
     public void setSelects(List<SelectDTO> selects) {
         this.selects = selects;
+    }
+
+    public List<QuerySpecificDTO> getSpecialRequests() {
+        return specialRequests;
+    }
+
+    public void setSpecialRequests(List<QuerySpecificDTO> specialRequests) {
+        this.specialRequests = specialRequests;
     }
 
 }
