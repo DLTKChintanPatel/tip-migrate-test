@@ -2995,3 +2995,4 @@ BIN_LOCATION_CODE = Bin Location Code
 NCTYPE_AUTO_ASSIGN = Login ID / Approval Group Auto Assign
 ALTERNATIVE_ASSIGNMENT = Alternative Assignment
 ASSIGNEE = Assignee
+DUPLICATE_BIN_LOCATION = Duplicate Bin Location Exists

@@ -1,0 +1,65 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaweb.controller.codemaintenance;
+
+import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.service.CommonCodeMaintService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ *
+ * @author rs
+ */
+
+@RestController(value = "CommonCodeMaintController")
+public class CommonCodeMaintController {
+    
+    final static Logger logger = LogManager.getLogger(CommonCodeMaintController.class);
+    
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
+    
+    @RequestMapping(value = "/cm/getBinLocationList", method = RequestMethod.PUT)
+    public BinLocationListResponseDTO commonCriteriaLookup(@RequestBody BinLocationListRequestDTO request) {
+        BinLocationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getBinLocationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BinLocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveBinLocation", method = RequestMethod.PUT)
+    public BinLocationUpdateResponseDTO updateSaveBinLocation(@RequestBody BinLocationUpdateRequestDTO request) {
+        BinLocationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveBinLocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BinLocationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+}
