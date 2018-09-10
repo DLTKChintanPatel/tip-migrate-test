@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class SelectDTO {
 
     private String dbField;
+    private String selectAs;
     private String displayKey;
 
     public SelectDTO() {
@@ -18,6 +19,14 @@ public class SelectDTO {
 
     public void setDbField(String dbField) {
         this.dbField = dbField;
+    }
+
+    public String getSelectAs() {
+        return selectAs;
+    }
+
+    public void setSelectAs(String selectAs) {
+        this.selectAs = selectAs;
     }
 
     public String getDisplayKey() {

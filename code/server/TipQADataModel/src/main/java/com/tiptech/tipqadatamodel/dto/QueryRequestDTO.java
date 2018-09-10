@@ -16,6 +16,8 @@ public class QueryRequestDTO {
     private String rStatus;
     private boolean showRouteOperations;
     private Boolean ignoreSupplierRestriction;
+    private Boolean showLine;
+    private Boolean showTrace;
     
     public QueryRequestDTO() {
         this.ignoreSupplierRestriction = false;
@@ -66,6 +68,22 @@ public class QueryRequestDTO {
         this.showRouteOperations = showRouteOperations;
     }
     
+    public Boolean getShowLine() {
+        return showLine;
+    }
+
+    public void setShowLine(Boolean showLine) {
+        this.showLine = showLine;
+    }
+
+    public Boolean getShowTrace() {
+        return showTrace;
+    }
+
+    public void setShowTrace(Boolean showTrace) {
+        this.showTrace = showTrace;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getConditions() == null || this.getQueryType() == null) {//if (this.getBusinessUnit() == null) {
@@ -77,4 +95,5 @@ public class QueryRequestDTO {
         
         return result;
     }
+
 }

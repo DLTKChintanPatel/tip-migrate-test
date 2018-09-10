@@ -11,10 +11,11 @@ import java.io.Serializable;
  *
  * @author Paul
  */
-public class QJoin implements Serializable {
+public class QJoin implements Serializable, Comparable<QJoin> {
     private String joinTable;
     private String qType;
     private String joinText;
+    private Short joinLevel;
     
     public QJoin() {}
     
@@ -47,6 +48,14 @@ public class QJoin implements Serializable {
     public void setJoinText(String joinText) {
         this.joinText = joinText;
     }
+
+    public Short getJoinLevel() {
+        return joinLevel;
+    }
+
+    public void setJoinLevel(Short joinLevel) {
+        this.joinLevel = joinLevel;
+    }
     
     @Override
     public boolean equals(Object qj2) {
@@ -70,6 +79,15 @@ public class QJoin implements Serializable {
         } else if(!qType.equals(qType2)) {
             return false;
         }
+        
+        Short joinLevel2 = ((QJoin)qj2).getJoinLevel();
+        if (joinLevel == null) {
+            if (joinLevel2 != null) {
+                return false;
+            }
+        } else if (!joinLevel.equals(joinLevel2)) {
+            return false;
+        }
 
         String joinText2 = ((QJoin)qj2).getJoinText();
         if(joinText == null) {
@@ -80,5 +98,25 @@ public class QJoin implements Serializable {
             return false;
         }
         return true;
+    }
+    
+    @Override
+    public int compareTo(QJoin q2) {
+        int result;
+        result = this.qType.compareTo(q2.qType);
+        if ( result != 0 ) {
+            return result;
+        }
+        result = this.joinTable.compareTo(q2.joinTable);
+        if ( result != 0 ) {
+            return result;
+        }
+        result = this.joinLevel > q2.joinLevel ? 1 : (this.joinLevel < q2.joinLevel ? -1 : 0);
+        if ( result != 0 ) {
+            return result;
+        }
+        result = this.joinText.compareTo(q2.joinText);
+        
+        return result;
     }
 }
