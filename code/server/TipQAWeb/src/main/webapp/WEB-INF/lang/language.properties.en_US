@@ -3017,3 +3017,4 @@ BIN_LOCATION_CODE = Bin Location Code
 NCTYPE_AUTO_ASSIGN = Login ID / Approval Group Auto Assign
 ALTERNATIVE_ASSIGNMENT = Alternative Assignment
 DUPLICATE_BIN_LOCATION = Duplicate Bin Location Exists
+ENTER_BIN_LOCATION = Please enter a Bin Location
