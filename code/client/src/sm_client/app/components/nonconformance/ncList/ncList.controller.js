@@ -85,7 +85,7 @@ class NcListController extends NonconformanceController {
         this.queryArg = {
             "queryType":    'NC',
             "accessName":   '',
-            "useDefault":   false,
+            "useDefault":   true,
             "loadFunction": this.loadNcListGrid,
             "autoLoad":     this.domain.getNcList().length > 0 ? false : true,
             "ctx":          this,
