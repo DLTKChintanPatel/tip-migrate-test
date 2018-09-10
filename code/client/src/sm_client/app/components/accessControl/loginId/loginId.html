@@ -1,0 +1,42 @@
+<!-- Header -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-6 col-sm-6">
+            <div class="row">
+                <div class="col-md-2">
+                    <label>{{vm.vari[0].LOGIN_ID}}</label>
+                </div>    
+                <div class="col-md-5">
+                    <input type="text" class="form-control" readonly>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-6">
+            <div class="pull-right">
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewLoginId()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteLoginId()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div id="print-view-container">
+    <div class="Header-drawable-wrapper">
+        <ul class="nav nav-tabs" role="tablist">
+            <li id="query" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.loginid.loginidquery" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].QUERY}}
+                </a>
+            </li>
+        </ul>
+        <ui-view></ui-view>
+    </div>
+</div>

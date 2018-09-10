@@ -2576,7 +2576,18 @@ class AppController extends ComponentController {
                 "heading": "Access Control",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": "Login Id",
+                                        "url": "app.accesscontrol.loginid.loginidquery"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
