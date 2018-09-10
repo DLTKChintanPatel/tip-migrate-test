@@ -1,3 +1,4 @@
+// LINT_TAG A313D3F3578D7F77DBEB4E76AD93B379DE1667F0EABEDDA7017B90C5112D51C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,7 +37,8 @@ public class PoLineItemDAO extends BaseDAO{
          sql.append("RI_PO_LINE_ITEM.BUSINESS_UNIT, \n");
          sql.append("G_ITEM_MASTER.COMM_REF_NUM, \n");
          sql.append("G_ITEM_MASTER.PART_GROUP, \n");
-         sql.append("G_VENDOR.V_NAME \n");
+         sql.append("G_VENDOR.V_NAME, \n");
+         sql.append("RI_PO_LINE_ITEM.SITE_CODE \n");
          sql.append("FROM RI_PO_LINE_ITEM \n");
          sql.append("LEFT JOIN G_ITEM_MASTER \n");
          sql.append(" ON (RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n");
@@ -48,29 +50,60 @@ public class PoLineItemDAO extends BaseDAO{
          sql.append("AND RI_PO_LINE_ITEM.BUSINESS_UNIT IN ( :businessUnits ) \n");
 
          if(!StringHelper.isNullorEmpty(req.getCommodityCode())){
-                sql.append("  AND (G_ITEM_MASTER.COMM_REF_NUMBER = :commodity) \n");
-            }
+             if(req.getCommodityCode().contains("%") || req.getCommodityCode().contains("_"))  {
+                sql.append("  AND (G_ITEM_MASTER.COMM_REF_NUM LIKE :commodity) \n");
+             } else {
+                sql.append("  AND (G_ITEM_MASTER.COMM_REF_NUM = :commodity) \n");
+             }
+         }
          if(!StringHelper.isNullorEmpty(req.getPartGroup())){
+             if(req.getPartGroup().contains("%") || req.getPartGroup().contains("_"))  {
+                sql.append("  AND (G_ITEM_MASTER.PART_GROUP LIKE :partGroup) \n");
+             } else {
                 sql.append("  AND (G_ITEM_MASTER.PART_GROUP = :partGroup) \n");
-            }
+             }
+         }
          if(!StringHelper.isNullorEmpty(req.getPartNumber())){
+             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_"))  {
+                sql.append("  AND (RI_PO_LINE_ITEM.PART_NUMBER LIKE :partNumber) \n");
+             } else {
                 sql.append("  AND (RI_PO_LINE_ITEM.PART_NUMBER = :partNumber ) \n");
-            }
+             }
+         }
          if(!StringHelper.isNullorEmpty(req.getPoNumber())){
+             if(req.getPoNumber().contains("%") || req.getPoNumber().contains("_"))  {
+                sql.append("  AND (RI_PO_LINE_ITEM.PO_NUMBER LIKE :poNumber) \n");
+             } else {
                 sql.append("  AND (RI_PO_LINE_ITEM.PO_NUMBER = :poNumber) \n");
-            }
+             }
+         }
          if(!StringHelper.isNullorEmpty(req.getRouteCode())){
+             if(req.getRouteCode().contains("%") || req.getRouteCode().contains("_"))  {
+                sql.append("  AND (RI_PO_LINE_ITEM.ROUTE_CODE_SN LIKE :routeCode) \n");
+             } else {
                 sql.append("  AND (RI_PO_LINE_ITEM.ROUTE_CODE_SN = :routeCode) \n");
-            }
+             }
+         }
          if(!StringHelper.isNullorEmpty(req.getSupplier())){
+             if(req.getSupplier().contains("%") || req.getSupplier().contains("_"))  {
+                sql.append("  AND (RI_PO_LINE_ITEM.SUPPLIER LIKE :supplier) \n");
+             } else {
                 sql.append("  AND (RI_PO_LINE_ITEM.SUPPLIER = :supplier) \n");
-            }
+             }
+         }
          if(!isNull(req.getPoLineNumber()) && req.getPoLineNumber() != 0){
                 sql.append("  AND (RI_PO_LINE_ITEM.PO_LINE = :LineNumber) \n");
             }
          if(!isNull(req.getReleaseNumber()) && req.getReleaseNumber() != 0){
                 sql.append("  AND (RI_PO_LINE_ITEM.RELEASE_NUM = :releaseNum) \n");
             }
+         if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+             if(req.getSiteCode().contains("%") || req.getSiteCode().contains("_"))  {
+                 sql.append("  AND (RI_PO_LINE_ITEM.SITE_CODE LIKE :siteCode) \n");
+             } else {
+                 sql.append("  AND (RI_PO_LINE_ITEM.SITE_CODE = :siteCode) \n");
+             }
+         }
          
          Session session = sessionFactory.getCurrentSession();
          NativeQuery query = session.createNativeQuery(sql.toString());
@@ -100,6 +133,9 @@ public class PoLineItemDAO extends BaseDAO{
          if(!isNull(req.getReleaseNumber()) && req.getReleaseNumber() != 0){
                 query.setParameter("releaseNum", req.getReleaseNumber());
             }
+         if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
+             query.setParameter("siteCode", req.getSiteCode());
+         }
          
          List<Object[]> queryResponse = query.list();
          
@@ -114,6 +150,7 @@ public class PoLineItemDAO extends BaseDAO{
              temp.setBusinessUnit((String) item[6]);
              temp.setCommodity((String) item[7]);
              temp.setPartGroup((String) item[8]);
+             temp.setSiteCode((String) item[10]);
              response.add(temp);
          }
         

@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -64,8 +66,8 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private String referenceLocation;
      private String accountability;
      private String approvedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private long attachmentGrpTemplate;
@@ -87,8 +89,8 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private Long reviewCommentsMtsn;
      private String isReviewTextRevised;
      private String completedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateCompleted;
      private Long forceCompReplacementCount;
      private String hostMrpType;

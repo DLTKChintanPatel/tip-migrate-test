@@ -16,7 +16,10 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -41,7 +44,21 @@ public class AttachmentsService {
     final static Logger logger = LogManager.getLogger(AttachmentsService.class);
     
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
-        return attachmentsDAO.getAttachmentList(aRequest);
+        List<AttachmentResponseDTO> response = new ArrayList<>();
+        if(aRequest.getAttachmentGrp() > 0){
+            response = attachmentsDAO.getAttachmentList(aRequest);
+        }
+        else if (aRequest.getAttachmentGrpList() != null && aRequest.getAttachmentGrpList().size() > 0){
+            List<Long> grpList = aRequest.getAttachmentGrpList();
+            Set<AttachmentResponseDTO> tempResponse = new LinkedHashSet<>();
+            for(Long grp : grpList){
+                AttachmentRequestDTO tempReq = aRequest;
+                tempReq.setAttachmentGrp(grp);
+                tempResponse.addAll(attachmentsDAO.getAttachmentList(tempReq));
+            }
+            response = new ArrayList<>(tempResponse);
+        }
+        return response;
     }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
@@ -64,7 +81,7 @@ public class AttachmentsService {
                 
                 response = attachmentsDAO.getAttachment(tempRequest);
             } 
-        }
+        }        
         return response;
     }
     

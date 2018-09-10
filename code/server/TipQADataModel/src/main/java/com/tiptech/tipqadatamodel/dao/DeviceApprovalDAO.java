@@ -499,9 +499,10 @@ public class DeviceApprovalDAO {
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-//        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) && (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
+        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) ){
+//&& (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
             query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
-//        }
+        }
 //        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());

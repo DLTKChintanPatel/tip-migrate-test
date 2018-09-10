@@ -133,6 +133,21 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
+    public GUiElements getUiElementByElementId(long elementId) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElements.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
+        maxRevisionQuery.setProjection(proj);
+        
+        Criteria cr = session.createCriteria(GUiElements.class);
+        cr.add(Restrictions.eq("elementId", elementId));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        GUiElements result = (GUiElements) cr.uniqueResult();
+        return result;
+    }
+    
     public List<GUiElements> getAllElementsByPk(List<Long> gUiElementsPk) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUiElements.class);

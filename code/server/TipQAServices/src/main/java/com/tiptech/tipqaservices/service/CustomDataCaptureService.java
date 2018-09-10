@@ -7,14 +7,20 @@
 
 package com.tiptech.tipqaservices.service;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
+import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
+import com.tiptech.tipqadatamodel.domain.GUserSettings;
+import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -41,13 +47,18 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.antlr.stringtemplate.StringTemplate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -55,10 +66,74 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+
 @Service(value = "CustomDataCaptureService")
 @Scope("singleton")
 public class CustomDataCaptureService {
+
+    public class AttributeClass {
+        
+        private int duration;
+
+        public int getDuration() {
+            return duration;
+        }
+
+        public void setDuration(int duration) {
+            this.duration = duration;
+        }        
+    }
     
+    public class FormattingCondition {
+        private List<Format> formattingConditions;
+
+        public List<Format> getFormattingConditions() {
+            return formattingConditions;
+        }
+
+        public void setFormattingConditions(List<Format> formattingConditions) {
+            this.formattingConditions = formattingConditions;
+        }
+    }
+    
+    public class Format {
+        private String color;
+        private String operator;
+        private String value;
+        private boolean sendNotification;
+
+        public String getColor() {
+            return color;
+        }
+
+        public String getOperator() {
+            return operator;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        public boolean isSendNotification() {
+            return sendNotification;
+        }
+
+        public void setColor(String color) {
+            this.color = color;
+        }
+
+        public void setOperator(String operator) {
+            this.operator = operator;
+        }
+
+        public void setValue(String value) {
+            this.value = value;
+        }
+
+        public void setSendNotification(boolean sendNotification) {
+            this.sendNotification = sendNotification;
+        }        
+    }    
     final static Logger LOGGER = LogManager.getLogger(CustomDataCaptureService.class);
     
     @Autowired
@@ -68,10 +143,16 @@ public class CustomDataCaptureService {
     private OperationDAO operationDAO;
     
     @Autowired
+    private GUserSettingsDAO gUserSettingsDAO;
+    
+    @Autowired
     private BusinessUnitService businessUnitService;
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private NotificationService notificationService;
     
     public CustomElementActivationResponseDTO getActivationStatus(CustomElementActivationRequestDTO request){
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
@@ -217,12 +298,12 @@ public class CustomDataCaptureService {
         return response;
     }
     
-    public CustomElementSaveResponseDTO saveElementData(CustomElementSaveRequestDto request) throws SQLException{
+    public CustomElementSaveResponseDTO saveElementData(CustomElementSaveRequestDto request) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
         if(request.getCustomElementsData() != null && !request.getCustomElementsData().isEmpty()) {
             List<CustomElementDataDTO> customElementData = request.getCustomElementsData();
-            success = this.saveCustomElementData(customElementData, request.getLoginId(), request.getModuleSn());
+            success = this.saveCustomElementData(customElementData, request.getLoginId(), request.getModuleSn(), request.getWorkOrder(), request.getOperationCode(), request.getStepOrder());
         }
         response.setSuccess(success);
         return response;
@@ -265,7 +346,7 @@ public class CustomDataCaptureService {
         uiElement.setBusinessUnit(request.getBusinessUnit());
     }
     
-    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn) throws SQLException{
+    public boolean saveCustomElementData(List<CustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String operationCode, long stepOrder) throws SQLException, Exception {
         boolean success = true;
         for(CustomElementDataDTO elementData : elementDataList){
             GUiElementsData gUiElementsDataOld = customElementDao.getAlreadySavedData(elementData.getElementId(), moduleSn);
@@ -291,6 +372,90 @@ public class CustomDataCaptureService {
             gUiElementsData.setWhoModified(whoModified);
             gUiElementsData.setDateModified(dateUtils.getCurrentDBDate()); 
             success = customElementDao.saveOrUpdateElementData(gUiElementsData);
+            
+            GUiElements gUiElement = customElementDao.getUiElementByElementId(elementData.getElementId());
+            if(gUiElement != null && gUiElement.getElementType().equals("timeControlled")) {
+                final String settingType = "4";
+                final String genericName = "GLOBAL_SETTING";
+                final String specificName = "SFE_LIST_SETTINGS";
+                
+                GUserSettings gUserSettings = gUserSettingsDAO.getGUserSettings(whoModified, settingType, genericName, specificName);
+                if(gUserSettings != null) {
+                    FormattingCondition formatConditions = new Gson().fromJson(gUserSettings.getLData().getSubString(1, (int) gUserSettings.getLData().length()), FormattingCondition.class);
+                    AttributeClass attributeClass = new Gson().fromJson(gUiElement.getAttributes().getSubString(1, (int) gUiElement.getAttributes().length()), AttributeClass.class);
+                    Date enteredDate = null;
+                    if(gUiElementsData.getElementValue2() != null) {
+                        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
+                        enteredDate = formatter.parse(gUiElementsData.getElementValue2());
+                    }
+                    
+                    boolean isDeletedExisting = false;
+                    for(Format format: formatConditions.formattingConditions) {
+                        if(format.isSendNotification()) {
+                            GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForEmail = new GNotificationCreateUpdateRequestDTO();
+                            GNotificationCreateUpdateRequestDTO gNotificationCreateUpdateRequestDTOForText = new GNotificationCreateUpdateRequestDTO();
+                            gNotificationCreateUpdateRequestDTOForEmail.setRecipientTo(whoModified);
+                            gNotificationCreateUpdateRequestDTOForEmail.setNotificationType("E");
+                            gNotificationCreateUpdateRequestDTOForEmail.setModuleSn(moduleSn);
+                            gNotificationCreateUpdateRequestDTOForEmail.setBusinessUnit(gUiElement.getBusinessUnit());
+                            gNotificationCreateUpdateRequestDTOForEmail.setModuleName("SN"); //As we are geeting only SN module's custom elements
+                                
+                            if(gUiElementsData.getElementValue2() != null && gUiElementsData.getElementValue3() == null) { 
+                                String template = "This is an alert for the following:\nWork Order: $workOrder$\nOperation Code: $operationCode$"
+                                        + "\nStep Order: $stepOrder$\n\nLabel of Time Duration element: $elementLabel$"
+                                        + "\nStart Time: $startTime$\nTotal Duration: $totalDuration$\nRemaining Time: $remainingTime$";
+                                StringTemplate notificationTemplate = new StringTemplate(template);
+                                int percentCompleted = Integer.parseInt(format.getValue());
+                                int remainingTime = 600*(100 - percentCompleted)*attributeClass.getDuration();
+                                String remainingTimeText =String.format("%d:%d:%d",
+                                        TimeUnit.MILLISECONDS.toHours(remainingTime),
+                                        TimeUnit.MILLISECONDS.toMinutes(remainingTime) -  
+                                        TimeUnit.HOURS.toMinutes(TimeUnit.MILLISECONDS.toHours(remainingTime)),
+                                        TimeUnit.MILLISECONDS.toSeconds(remainingTime) - 
+                                        TimeUnit.MINUTES.toSeconds(TimeUnit.MILLISECONDS.toMinutes(remainingTime)));
+                                notificationTemplate.setAttribute("workOrder", workOrder);
+                                notificationTemplate.setAttribute("operationCode", operationCode);
+                                notificationTemplate.setAttribute("stepOrder", stepOrder);
+                                notificationTemplate.setAttribute("elementLabel", gUiElement.getLabel());
+                                notificationTemplate.setAttribute("startTime", gUiElementsData.getElementValue2());
+                                notificationTemplate.setAttribute("totalDuration", attributeClass.getDuration());
+                                notificationTemplate.setAttribute("remainingTime", remainingTimeText);
+                                gNotificationCreateUpdateRequestDTOForEmail.setMessageText(notificationTemplate.toString());
+                                gNotificationCreateUpdateRequestDTOForEmail.setEnteredDatetime(enteredDate);
+                                // need to write proper condition
+                                
+                                Calendar cal = Calendar.getInstance();
+                                cal.setTime(enteredDate);
+                                cal.add(Calendar.MILLISECOND, 600*percentCompleted*attributeClass.getDuration());
+
+                                gNotificationCreateUpdateRequestDTOForEmail.setScheduledDatetime(cal.getTime());
+                                
+                                if(!isDeletedExisting) {
+                                    gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
+                                    gNotificationCreateUpdateRequestDTOForEmail.setRStatus("I");
+                                    gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of update start time.");
+                                    notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                    isDeletedExisting = true;
+                                    gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(false);
+                                    gNotificationCreateUpdateRequestDTOForEmail.setComments(null);
+                                }
+                                gNotificationCreateUpdateRequestDTOForEmail.setRStatus("A");
+                                gNotificationCreateUpdateRequestDTOForEmail.setIsCreating(true);
+                                BeanUtils.copyProperties(gNotificationCreateUpdateRequestDTOForEmail, gNotificationCreateUpdateRequestDTOForText);
+                                gNotificationCreateUpdateRequestDTOForText.setNotificationType("T");
+                                notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                notificationService.createOrUpdateNotification(gNotificationCreateUpdateRequestDTOForText);
+                            } else if(gUiElementsData.getElementValue2() == null && gUiElementsData.getElementValue3() == null) {
+                                gNotificationCreateUpdateRequestDTOForEmail.setRStatus("I");
+                                gNotificationCreateUpdateRequestDTOForEmail.setComments("Cancel task because of Un-Stamp start time.");
+                                gNotificationCreateUpdateRequestDTOForEmail.setIsDeleting(true);
+                                notificationService.deleteNotification(gNotificationCreateUpdateRequestDTOForEmail);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
         }
         return success;
     }

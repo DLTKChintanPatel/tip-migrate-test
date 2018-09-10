@@ -11,6 +11,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -31,10 +32,12 @@ public class GAqlSampleDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GAqlSample.class);
         if(!isNullorEmpty(planCode)){
-            ca.add(Restrictions.eq("planCode",planCode));
+            ca.add(Restrictions.like("planCode",planCode +"%"));
         }
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.eq("RStatus","A"));
+        ca.add(Restrictions.isNotNull("aql"));
+        ca.setProjection(Projections.distinct(Projections.property("aql")));
         List<GAqlSample> repsonse = ca.list(); 
         return repsonse;
      }

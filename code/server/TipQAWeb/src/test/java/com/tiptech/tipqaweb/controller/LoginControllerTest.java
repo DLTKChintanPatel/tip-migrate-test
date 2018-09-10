@@ -278,7 +278,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSqmLogin() {
+    public void testSqmLogin() throws Exception, Throwable {
         try {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = null;
@@ -303,7 +303,7 @@ public class LoginControllerTest {
      */
     @Ignore
     @Test
-    public void testSqmLogin_EmptyRequest() {
+    public void testSqmLogin_EmptyRequest() throws Exception, Throwable {
         try {
             //Arrange
             UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
@@ -435,13 +435,14 @@ public class LoginControllerTest {
             //Arrange
             String username = "";
             String businessUnit = "";
+            String moduleId = "";
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
             String expResult = "";
 
             //Act
-            String result = instance.sqmCallback(username, businessUnit, request);
+            String result = instance.sqmCallback(username, businessUnit, moduleId, request);
 
             //Assert
             assertEquals(expResult, result);
@@ -461,12 +462,13 @@ public class LoginControllerTest {
             //Arrange
             String username = "";
             String businessUnit = "";
+            String moduleId = "";
             MockHttpServletRequest request = new MockHttpServletRequest();
             request.setRemoteHost("test");
             LoginController instance = new LoginController();
 
             //Act
-            String result = instance.sqmCallback(username, businessUnit, request);
+            String result = instance.sqmCallback(username, businessUnit, moduleId, request);
             //resultValue = result.getMessage();
 
             //Assert

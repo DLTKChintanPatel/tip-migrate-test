@@ -3225,7 +3225,7 @@ public class InspectionService {
         if ( StringUtils.isEmpty( businessUnit ) ) {
             businessUnit = userInfo.getBusinessUnit();
         }
-        List<String> buList = businessUnitService.getExtendedBusinessUnitList( businessUnit );
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( businessUnit );
         List<String> criteria = new ArrayList<>();
         Map<String, Object> values = new HashMap<>();
         

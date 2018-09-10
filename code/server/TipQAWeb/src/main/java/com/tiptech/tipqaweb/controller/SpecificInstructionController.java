@@ -63,7 +63,7 @@ public class SpecificInstructionController {
     public SuccessDTO deletespecificinstructiondata(@RequestBody DeleteSpecificInstructionRequestDTO request) {
         SuccessDTO response = null;
         try {
-            response = shopFloorService.deletespecificinstructiondata(request);
+            response = shopFloorService.deleteSpecificInstructionData(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();

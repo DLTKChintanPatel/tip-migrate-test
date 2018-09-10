@@ -1,3 +1,4 @@
+// LINT_TAG A84F60BC5920715E8C7434BF2860DBF08BFCB0914C7357CA7D2C0D84046F808B
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -5,7 +6,6 @@ import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindApprGrpResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPersonResponseDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
@@ -174,7 +174,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.APPLIES_TO_MODULE = :APPLIES_TO_MODULE) ");
         sql.append(" AND (G_APPR_GROUPS_TO_LOGIN_REL.BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        if (receiveEmail && !StringHelper.isNullorEmpty(module)) {
+        if (receiveEmail && !isNullorEmpty(module)) {
             sql.append(" AND (AC_IDS.RECEIVE_").append(module).append("_EMAIL = 'T') ");
         }
 
@@ -213,7 +213,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             "    FROM AC_IDS AC, AC_IDS_BUM AB LEFT JOIN G_DEPARTMENTS GD ON GD.DEPT_NUMBER = AB.DEPT_NUM AND  GD.BUSINESS_UNIT= AB.BUSINESS_UNIT\n" +
             "   WHERE (AB.LOGINID = AC.LOGINID) \n" +
             "         AND (AC.LOGINID IS NOT NULL)\n");
-        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+        if(!isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%")){
                 sql.append(" AND (AC.LOGINID like :loginid) \n" );
             }
@@ -222,7 +222,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())){
+        if(!isNullorEmpty(req.getDepartmentNumber())){
             if(req.getDepartmentNumber().contains("%")){
                 sql.append(" AND (AB.DEPT_NUM like :dept) \n"  );
             }
@@ -231,7 +231,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getFirstName())){
+        if(!isNullorEmpty(req.getFirstName())){
             if(req.getFirstName().contains("%")){
                 sql.append(" AND ( UPPER(AC.FIRSTNAME) like UPPER(:firstName)) \n");
             }
@@ -240,7 +240,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getLastName())){
+        if(!isNullorEmpty(req.getLastName())){
             if(req.getLastName().contains("%")){
                 sql.append(" AND ( UPPER(AC.LASTNAME) like UPPER(:lastName))\n" );
             }
@@ -249,7 +249,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
             }
         }
 
-        if(!StringHelper.isNullorEmpty(req.getEmail())){
+        if(!isNullorEmpty(req.getEmail())){
             if(req.getEmail().contains("%")){
                 sql.append(" AND ( UPPER(AC.EMAIL) like UPPER(:email)) \n" );
             }
@@ -443,7 +443,8 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " ac.phone_extension,\n" +
                 " acb.work_shift,\n" +
                 " acb.supervisor,\n" +
-                " gd.dept_name\n " +
+                " gd.dept_name,\n " +
+                " acb.personnel_title\n" +
                 " from ac_ids ac\n" +
                 " left join ac_ids_bum acb on acb.loginid = ac.loginid and acb.business_unit = :businessUnit\n " +
                 " left join g_departments gd on gd.dept_number = acb.dept_num and gd.business_Unit = :businessUnit\n ");

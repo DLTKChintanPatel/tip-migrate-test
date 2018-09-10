@@ -1401,7 +1401,7 @@ public class NonconformanceService {
         validation = ValidationType.fromString(aType.getProjectValidate());
         resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("ncPo", validation.getText());
+            fails.put("ncProject", validation.getText());
         }
 
         // rjw 4/26/2018: WR-II-35481-0122.04
@@ -1425,18 +1425,18 @@ public class NonconformanceService {
                 fails.put("siteCode", validation.getText());
             }
         }
-
+        
         // This shouldn't occur here, it should have been caught from client
         //  call to validateNcRcvrWoPn. But this acts as a last sanity check
         //  to ensure we don't save invalid data.
-        if (!isNcRcvrWoPnValid(aNonconformance, aType)) {
+        if (!isRcvrWoPnMatching(aNonconformance, aType)) {
             switch (aType.getForceMatchingPart()) {
                 case "M":
                     if (!userAcceptedWarnings) {
                         fails.put("ncRcvrWoPn", "L");
                     }
                     break;
-                case "N":
+                case "P":
                     fails.put("ncRcvrWoPn", "V");
                     break;
                 default:  // do nothing
@@ -1464,7 +1464,19 @@ public class NonconformanceService {
         }
         return response;
     }
-
+    
+    private boolean isRcvrWoPnMatching(Nonconform aNonconformance, NcType aType) throws Exception {
+        boolean response = true;
+        RiRecord receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit());
+        if (!isNull(receiver) && !isNull(wo)) {
+            if (!receiver.getPartNumber().equals(wo.getPartNumber())) {
+                response = false;
+            } 
+        }
+        return response;
+    }
+    
     public BaseDTO validateNcWorkFlow(BaseNonconformanceDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         Boolean valid = true;

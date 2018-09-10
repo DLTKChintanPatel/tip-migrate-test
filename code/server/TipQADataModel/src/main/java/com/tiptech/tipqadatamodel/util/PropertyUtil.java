@@ -106,6 +106,14 @@ public final class PropertyUtil {
         return translatedString;
     }
     
+    public static String getSystemPropertiesValue(String key) {
+        String propertiesValue = key;
+        if(systemProperties != null && systemProperties.containsKey(key)) {
+            propertiesValue = systemProperties.getProperty(key);
+        }
+        return propertiesValue;
+    }
+    
     public static Object getSystemPropertyObjectAsJSON(String contextPath) {
         Object propertyObjectAsJSON = "ERROR";
         if(contextPath == null || contextPath.trim().length() <= 0) {

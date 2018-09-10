@@ -16,6 +16,9 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private List<CustomElementDataDTO> customElementsData;
     private String loginId;
     private long moduleSn;
+    private String workOrder;
+    private String operationCode;
+    private long stepOrder;
 
     public List<CustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
@@ -39,6 +42,30 @@ public class CustomElementSaveRequestDto extends BaseDTO {
 
     public void setModuleSn(long moduleSn) {
         this.moduleSn = moduleSn;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public long getStepOrder() {
+        return stepOrder;
     }
     
     public boolean validate() throws Exception {
