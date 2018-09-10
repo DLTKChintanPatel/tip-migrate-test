@@ -3017,6 +3017,7 @@ FORM_VIEW = Form View
 BIN_LOCATION_CODE = Bin Location Code
 NCTYPE_AUTO_ASSIGN = Login ID / Approval Group Auto Assign
 ALTERNATIVE_ASSIGNMENT = Alternative Assignment
+DUPLICATE_BIN_LOCATION = Duplicate Bin Location Exists
 ASSIGNEE = Assignee
 SLD_NEW_NC_LETTER = NEW - Nc Letter
 SLD_NEW_LINE_QTY = NEW - Line Quantity

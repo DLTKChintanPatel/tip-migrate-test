@@ -1,9 +1,12 @@
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class GBinLocationCodes implements java.io.Serializable {
     private long gBinLocationCodesPk;
     private String binLocationCode;
     private String binLocationCodeDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
     private String fieldName;
