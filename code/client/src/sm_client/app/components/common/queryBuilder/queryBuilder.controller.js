@@ -375,7 +375,7 @@ class QueryBuilderController extends ComponentController {
                 if ( this.qbContext.autoLoad ) {
                     if ( this.qbContext.useDefault ) {
                         this.waitForDefaultQuery(this.$timeout, 1);
-                    } else {
+                    } else if (this.defaultQuery) {
                         this.runQuery(this.defaultQuery);
                     }
                 }
@@ -431,7 +431,9 @@ class QueryBuilderController extends ComponentController {
             ngEnterEvent: "quickFind"
         };
 
-        this.quickFindView.push(criteria, operation, column);
+        this.quickFindView.push(criteria)
+        this.quickFindView.push(operation);
+        this.quickFindView.push(column);
 
         this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView, this.quickFindView]);
 
@@ -519,6 +521,14 @@ class QueryBuilderController extends ComponentController {
     runQuery(query) {
         var params = { "queryType": this.qbContext.queryType };
         params.conditions = JSON.stringify(query.details);
+        if ( this.qbContext.addCol ) {
+            if ( this.qbContext.addCol.showLine ) {
+                params.showLine = this.qbContext.addCol.showLine.val;
+            }
+            if ( this.qbContext.addCol.showTrace ) {
+                params.showTrace = this.qbContext.addCol.showTrace.val;
+            }
+        }
         this.loadData(params);
     }
 
@@ -1194,8 +1204,8 @@ class QueryBuilderController extends ComponentController {
                 $log.info("columnValue: " + columnValue);
                 let operationValue = row.elements[1].dataSource[row.elements[1].bindValue];
                 $log.info("operationValue: " + operationValue);
-                let criteriaValue = row.elements[2].dataSource[row.elements[2].bindValue];
-                $log.info("criteriaValue: " + criteriaValue);
+                // let criteriaValue = row.elements[2].dataSource[row.elements[2].bindValue];
+                // $log.info("criteriaValue: " + criteriaValue);
 
                 if ( !columnValue ) {
                     isValid = false;
@@ -1206,6 +1216,8 @@ class QueryBuilderController extends ComponentController {
                     break;
                 }
                 let operation = this.getOpById(operationValue);
+                let criteriaValue = this.captureValue(row.elements[2], operation);
+                $log.info("criteriaValue: " + criteriaValue);
                 if ( operation.valAllowed == "T" ) {
                     if ( !criteriaValue || criteriaValue.length == 0 ) {
                         isValid = false;

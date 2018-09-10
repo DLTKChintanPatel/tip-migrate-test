@@ -1,4 +1,4 @@
-// LINT_TAG 5B7B9D9AB67ACC6F68BF895F40CC1B2D1E87FBCA7115931ECAB2B802421F82FB
+// LINT_TAG B0C00B862C4FAF3102E4FD80A6CD67980ED786943E2462F266A067901C9F7127
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -9,10 +9,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.instructionService = sfeInstructionsService;
 
-        this.instructionImage = null;
+        this.instructionImage = [];
         this.memoText = null;
-
-        this.zoom = 1;
 
         this.currentIndex = 0;
 
@@ -29,11 +27,17 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             "canShowProprietary":  false,
             "businessUnit":        "",
             "attachmentGrp":       0,
+            "attachmentGrpList":   null,
             "viewingDoc":          false
         };
 
         var self = this;
         $scope.$on( 'OPERATION_CHANGED', function ( event, arg ) {
+            $log.info( "specificInstructions OPERATION_CHANGED" );
+            self.getSpecificInstructions();
+        } );
+
+        $scope.$on( 'SFE_RECORD_CHANGED', function ( event, arg ) {
             $log.info( "specificInstructions OPERATION_CHANGED" );
             self.getSpecificInstructions();
         } );
@@ -67,9 +71,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     activate () {
-        $( "#sfeInstructionImageDiv" ).draggable( {
-            "handle": 'img',
-        } );
 
         if ( this.domain.getSfeInstructionData() ) {
             this.instructionData = this.domain.getSfeInstructionData();
@@ -100,6 +101,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         self.$state.go( 'error', { "data": data.message } );
                     } else {
                         this.instructionData = data;
+                        if(this.instructionData.instructionData.length > 1){
+                            this.currentIndex = -1;
+                        }else{
+                            this.currentIndex = 0;
+                        }
                         this.domain.setSfeInstructionData( data );
                         this.setSpecificInstructions();
                         this.setInstructionHeader();
@@ -109,50 +115,67 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     setSpecificInstructions() {
-        this.instructionImage = null;
+        this.instructionImage = [];
         this.memoText = null;
         $("#instructionsMemo").html("");
+        $("#instructionsMemo").css("height", 200);
         this.instructionAttachSettings.attachmentGrp = 0;
+        this.instructionAttachSettings.attachmentGrpList = 0;
 
         if (this.instructionData.instructionData.length > 0) {
-            let thisInstruction = this.instructionData.instructionData[this.currentIndex];
-            if (thisInstruction) {
-                if (thisInstruction.attatchment) {
-                    this.instructionImage = thisInstruction.attatchment.attachment;
-                }
-                this.memoText = thisInstruction.memoText;
+            if(this.currentIndex == -1){
+                this.memoText = this.instructionData.instructionConcatenated.memoText;
+                this.instructionImage = this.instructionData.instructionConcatenated.visableAttatchment;
+                this.instructionAttachSettings.attachmentGrp = 0;
+                this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
+                this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
                 $("#instructionsMemo").html(this.memoText);
-                this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
-                this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
-                this.zoom = 1;
-                $('#sfeImageDiv img').css('transform', 'scale(' + this.zoom + ')');
+                $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
+                $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
+                if(this.instructionData.instructionConcatenated.visableAttatchment.length == 0){
+                    $("#instructionsMemo").css("height", 735);
+                    $("#panelTest").css("height", 820);
+                    $("#ShopFloorSplitter").css("height", 820);
+                }
+            }
+            else{
+                let thisInstruction = this.instructionData.instructionData[this.currentIndex];
+                if (thisInstruction) {
+                    if (thisInstruction.attatchment) {
+                        this.instructionImage.push(thisInstruction.attatchment);
+                    } else {
+                        $("#instructionsMemo").css("height", 735);
+                    }
+                    this.memoText = thisInstruction.memoText;
+                    $("#instructionsMemo").html(this.memoText);
+                    this.instructionAttachSettings.attachmentGrpList = 0;
+                    this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
+                    this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
+                    $("#panelTest").css("height", 820);
+                    $("#ShopFloorSplitter").css("height", 820);
+                }
             }
         }
-
-        if (this.instructionImage == null) {
-            if (angular.element("#sfeImageDiv").is(":visible")) {
-                this.toggleImage();
-            }
-        } else {
-            if (angular.element("#sfeImageDiv").is(":hidden")) {
-                this.toggleImage();
-            }
+        else{
+            $("#panelTest").css("height", 820);
+            $("#ShopFloorSplitter").css("height", 820);
+            $("#instructionsMemo").css("height", 735);
         }
     }
 
-    toggleImage () {
-        if ( this.instructionImage != null ) {
-            angular.element( "#sfeImageDiv" ).toggle();
-            if ( angular.element( "#sfeImageDiv" ).is( ":visible" ) ) {
-                angular.element( "#instructionsMemo" ).css( 'height', '150px' );
-            } else {
-                angular.element( "#instructionsMemo" ).css( 'height', '600px' );
-            }
-        } else {
-            angular.element( "#sfeImageDiv" ).hide();
-            angular.element( "#instructionsMemo" ).css( 'height', '600px' );
-        }
-    }
+    // toggleImage () {
+    //     if ( this.instructionImage != null ) {
+    //         angular.element( "#sfeImageDiv" ).toggle();
+    //         if ( angular.element( "#sfeImageDiv" ).is( ":visible" ) ) {
+    //             angular.element( "#instructionsMemo" ).css( 'height', '150px' );
+    //         } else {
+    //             angular.element( "#instructionsMemo" ).css( 'height', '600px' );
+    //         }
+    //     } else {
+    //         angular.element( "#sfeImageDiv" ).hide();
+    //         angular.element( "#instructionsMemo" ).css( 'height', '600px' );
+    //     }
+    // }
 
     setInstructionHeader () {
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord ) {
@@ -167,15 +190,27 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     }
 
     firstSpec () {
-        this.currentIndex = 0;
+        if(this.instructionData.instructionData.length > 1){
+            this.currentIndex = -1;
+        }
+        else{
+            this.currentIndex = 0;
+        }
         this.setSpecificInstructions();
     }
 
     prevSpec () {
-        if ( this.currentIndex > 0 ) {
-            this.currentIndex--;
-            this.setSpecificInstructions();
+        if(this.instructionData.instructionData.length > 1){
+            if ( this.currentIndex > -1 ) {
+                this.currentIndex--;
+            }
         }
+        else{
+            if ( this.currentIndex > 0 ) {
+                this.currentIndex--;
+            }
+        }
+        this.setSpecificInstructions();
     }
 
     nextSpec () {
@@ -190,27 +225,39 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         this.setSpecificInstructions();
     }
 
-    zoomIn () {
-        this.zoom++;
-        $( '#sfeImageDiv img' ).css( 'transform', 'scale(' + this.zoom + ')' );
-    }
-
-    zoomOut () {
-        if ( this.zoom > 0 ) {
-            this.zoom--;
-            $( '#sfeImageDiv img' ).css( 'transform', 'scale(' + this.zoom + ')' );
+    firstSpecDisable(){
+        var ok = false;
+        if(this.instructionData && this.instructionData.instructionData.length > 1){
+            if(this.currentIndex == -1){
+                ok = true;
+            }
         }
+        else{
+            if(this.currentIndex == 0){
+                ok = true;
+            }
+        }
+        if(!this.instructionData){
+            ok = true
+        }
+        return ok;
     }
 
-    modalShowImage () {
-        angular.element( "#sfeMemotext" ).hide();
-        angular.element( "#sfeModalImage" ).show();
+
+    nextSpecDisable(){ 
+        var ok = false;
+        if(this.instructionData && this.currentIndex == this.instructionData.instructionData.length-1){
+            ok = true
+        }
+        if(!this.instructionData){
+            ok = true
+        }
+        if(this.instructionData && this.instructionData.instructionData.length == 0){
+            ok = true
+        }
+        return ok;
     }
 
-    modalShowText () {
-        angular.element( "#sfeModalImage" ).hide();
-        angular.element( "#sfeMemotext" ).show();
-    }
 }
 
 export default SfeInstructionsController;

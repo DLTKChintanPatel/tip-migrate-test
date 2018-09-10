@@ -12,7 +12,9 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
         this.warningMessage = "";
-
+        if($stateParams && $stateParams.accessType){
+            this.domain.accessType = $stateParams.accessType
+        }
         this.operationCode = "";
         this.operationDesc = "";
         //this.initializeVariables();

@@ -79,13 +79,17 @@ class NcListController extends NonconformanceController {
             }
         } );
 
+        this.addCol = {};
+        this.addCol.showLine = {"val":false, "display":"SHOW_LINE_DET"};
+        this.addCol.showTrace = {"val":false, "display":"SHOW_TRACE"};
         this.queryArg = {
             "queryType":    'NC',
             "accessName":   '',
-            "useDefault":   false,
+            "useDefault":   true,
             "loadFunction": this.loadNcListGrid,
             "autoLoad":     this.domain.getNcList().length > 0 ? false : true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         if ( this.internalUserOrAdmin && this.userData.suppliers.length == 0 ) {

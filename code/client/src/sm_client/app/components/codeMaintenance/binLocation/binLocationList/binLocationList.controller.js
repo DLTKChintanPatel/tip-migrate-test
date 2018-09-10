@@ -21,6 +21,11 @@ class BinLocationListController extends BinLocationController {
 
         let self = this;
 
+        this.routingListGridData = []
+        if(this.domain.originalGridData){
+            this.routingListGridData = this.domain.originalGridData;
+        }
+
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
         } );

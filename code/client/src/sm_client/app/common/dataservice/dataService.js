@@ -2750,8 +2750,8 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    autoGenerateSerialNumbers ( params ) {
+        return this.doPut( 'sf/autoGenerateSerialNumbers', params );
     }
 
     reassignSerialNumbersToWO ( params ) {
@@ -3346,6 +3346,14 @@ class DataService {
 
     getContractLocationData ( params ) {
         return this.doPut( 'ncGeneral/getContractLocationData', params );
+    }
+
+    getBinLocationList( params ) {
+        return this.doPut( 'cm/getBinLocationList', params );
+    }
+
+    saveUpdateBinLocation( params ) {
+        return this.doPut( 'cm/updateSaveBinLocation', params );
     }
 
     static factory ( $q, $http, restService ) {

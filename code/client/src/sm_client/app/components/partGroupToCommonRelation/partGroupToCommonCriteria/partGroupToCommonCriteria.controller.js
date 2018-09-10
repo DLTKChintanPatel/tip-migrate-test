@@ -19,7 +19,14 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         this.partGroupToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = !this.userData.menuAccessMap.IPfrmIpPgrpToCrit121 || this.userData.menuAccessMap.IPfrmIpPgrpToCrit121.accessType != "E";
+        //this.screenIsViewOnly = this.domain.accessType != "E" && this.userData.businessUnit != this.domain.currentSelectedPartGroupRecord.businessUnit;
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedPartGroupRecord.businessUnit);
+        }
+
         this.currentCriteriaRecord = {};
         this.loadData();
         this.gridClean = true;
@@ -28,6 +35,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             self1.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'PART_GROUP_RECORD_CHANGED', function ( event, arg ) {
+            self1.partGroupToCommonCriteriaGridData = [];
             self1.loadPartGroupCommonCriteriaList();
         } );
 
@@ -193,7 +201,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
             "businessUnit":  row.businessUnit,
             "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
-            "loginId":       this.userData.businessUnit
+            "loginId":       this.userData.loginId
         };
         this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria( params ).then( data =>{
             $log.info( 'Received: ', data );
@@ -238,6 +246,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
     }
 
     insertRow ( row, defer, e ) {
+        var newRow = e;
         if(!row.criteriaCode){
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
             defer.reject ( this.warningMessage);
@@ -281,10 +290,10 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                     defer.resolve();
                     this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteria( params2 ).then( data2 =>{
                         $log.info( 'getting full row data' );
-                        let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
-                            return item.criteriaCode == data2.criteriaCode;
-                        } );
-
+                        // let element = this.partGroupToCommonCriteriaGridData.find( function ( item ) {
+                        //     return item.criteriaCode == data2.criteriaCode;
+                        // } );
+                        let element = newRow.data;
                         element.criteriaCode = data2.criteriaCode;
                         element.description = data2.description;
                         element.critCodeOrder = data2.critCodeOrder;
@@ -295,6 +304,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                         element.businessUnit = data2.businessUnit;
 
                         getGridInstance( this.partGroupToCommonCriteriaGridContainer ).refresh();
+                        this.loadPartGroupCommonCriteriaList();
+
                     } );
                 }
             } );
