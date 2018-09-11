@@ -282,8 +282,8 @@ public class UserService {
             } 
             businessUnitDAO.setLoginSuccess(loginId, true); // need to update table on successful login
         } else {
-            if (!applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || !applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED) //will be called only when SFS Tip Authentication used
-                    && applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM)) {               //will not evaluate password during iframe login
+            if (!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
+                    && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
                 if (!validate(loginId, password, acIds)) {
                     System.out.println("Validating password");
                     userLoginResponseDTO.setLoginId(loginId);
