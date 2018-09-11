@@ -1674,6 +1674,10 @@ class DataService {
         return this.doPut( 'find/partCriticality', params );
     }
 
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
