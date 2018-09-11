@@ -1,7 +1,9 @@
+// LINT_TAG 35C69804DB0B01EF3D7C57A78F11A41AFF6E843254B57A6BBD42865673257F02
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
 import java.lang.reflect.Field;
+import java.util.List;
 import static java.util.Objects.isNull;
 
 
@@ -16,6 +18,16 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     private long atSn;
     private long atRev;
     private long attachmentGrp;
+    //rjs: added for Concatenated views
+    private List<Long> attachmentGrpList;
+
+    public List<Long> getAttachmentGrpList() {
+        return attachmentGrpList;
+    }
+
+    public void setAttachmentGrpList(List<Long> attachmentGrpList) {
+        this.attachmentGrpList = attachmentGrpList;
+    }
 
     public String getModuleType() {
         return moduleType;

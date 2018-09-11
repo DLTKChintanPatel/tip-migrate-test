@@ -1,4 +1,4 @@
-// LINT_TAG DD1D76D902650EBE0B662059CB91D040A299B86F048124683C8768DF34377901
+// LINT_TAG F2FA3E3FB96D4727DE98904494CCCB320AAD6CA78FAC1F3A25731C5EF5AB1471
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
+import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -38,6 +39,8 @@ import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
@@ -189,7 +192,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -230,7 +233,7 @@ public class NonconformanceController {
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
 
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -568,7 +571,58 @@ public class NonconformanceController {
         }
         return response;        
     }
-        
+    
+    @RequestMapping(value = "/nc/checkModifyNcline", method = RequestMethod.PUT)
+    public @ResponseBody
+    CheckModifyDTO checkModifyNcline(@RequestBody NcLetterRequestDTO aRequest) {
+        CheckModifyDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.checkModifyNcline(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CheckModifyDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/checkModifyNclineC", method = RequestMethod.PUT)
+    public @ResponseBody
+    CheckModifyDTO checkModifyNclineC(@RequestBody NcLetterRequestDTO aRequest) {
+        CheckModifyDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.checkModifyNclineC(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CheckModifyDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/checkModifyNclineD", method = RequestMethod.PUT)
+    public @ResponseBody
+    CheckModifyDTO checkModifyNclineD(@RequestBody NcLetterAndLineRequestDTO aRequest) {
+        CheckModifyDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.checkModifyNclineD(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CheckModifyDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/nc/get", method = RequestMethod.PUT)
     public @ResponseBody
     NonconformanceDTO getNcRecord(@RequestBody NonconformanceGetRequestDTO aRequest) {
@@ -1063,7 +1117,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

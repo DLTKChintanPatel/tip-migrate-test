@@ -1,3 +1,4 @@
+// LINT_TAG B6350CE41790A462FABE56920E6F21338881F115BE312ACAC6A564F7F3F2B822
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +13,6 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.service.InspectionService;
 import com.tiptech.tipqaservices.service.SnProcService;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -71,24 +71,25 @@ public class InspectionUtilService {
                 }
                 gWorkOrderOperationSteps.setDateModifiedStep(modifiedDate);
                 gWorkOrderOperationSteps.setWhoModifiedStep(whoModified);
-                updateQtyAndStatusInWOOperationSteps(inspectionQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
+                updateQtyAndStatusInWOOperationSteps(updateQty, inspectionQty, gWorkOrders.getOrderQty(), gWorkOrderOperationSteps);
             }
         }
     }
 
     private void updateQtyAndStatusInWOOperationSteps(
+            boolean updateQty, 
             BigDecimal inspQty,
             BigDecimal orderQty,
             GWorkOrderOperationSteps gWorkOrderOperationSteps) {
 
-//        if (updateQty) {
+        if (updateQty) {
             BigDecimal qtyInspected = ((inspQty != null) ? inspQty : BigDecimal.ZERO);
             if (gWorkOrderOperationSteps.getQtyAccepted() != null) {
                 gWorkOrderOperationSteps.setQtyAccepted(gWorkOrderOperationSteps.getQtyAccepted().add(qtyInspected));
             } else {
                 gWorkOrderOperationSteps.setQtyAccepted(qtyInspected);
             }
-//        }
+        }
         String newStatus = getNewOperationStatus(gWorkOrderOperationSteps, orderQty);
         if (!newStatus.equals(gWorkOrderOperationSteps.getOperationStatus())) {
             gWorkOrderOperationSteps.setOperationStatus(newStatus);

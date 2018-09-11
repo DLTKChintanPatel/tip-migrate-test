@@ -1,4 +1,4 @@
-// LINT_TAG 5FBBF77ED3B808D678377926B05B8FAA19E8B43F987B2CD12DEA17F8DBD7BF07
+// LINT_TAG 17B04A54123897B592F3B727EC6D41E8862207CAC528DA8E045173AE2DCDB759
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,7 +37,6 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IpCommCrit;
-import com.tiptech.tipqadatamodel.domain.IpCommCritHist;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
 import com.tiptech.tipqadatamodel.domain.IpCriteriaHist;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceipt;
@@ -654,14 +653,12 @@ public class InspectionService {
         
         GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder( reqRec.getWorkOrder(), reqRec.getBusinessUnit() );
         List<WorkOrderOperationStepDTO> opStepList = workOrderDAO.getWorkOrderOperationsList( reqRec.getWorkOrder(), gWorkOrders.getRouteRev(), buList );
-        boolean stepMatch = false;
         boolean prevMustComplete = false;
         boolean prevComplete = true;
         for ( WorkOrderOperationStepDTO step : opStepList ) {
             if ( step.getOperationCode().equals( reqRec.getOperationCode() ) &&
                     step.getStepOrder().equals( reqRec.getStepOrder() ) &&
                     step.getStepOrderSub().equals( reqRec.getStepOrderSub() ) ) {
-                stepMatch = true;
                 prevMustComplete = "T".equals( step.getPreventIfPriorIncomplete() );
                 break;
             }
@@ -3225,7 +3222,7 @@ public class InspectionService {
         if ( StringUtils.isEmpty( businessUnit ) ) {
             businessUnit = userInfo.getBusinessUnit();
         }
-        List<String> buList = businessUnitService.getExtendedBusinessUnitList( businessUnit );
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits( businessUnit );
         List<String> criteria = new ArrayList<>();
         Map<String, Object> values = new HashMap<>();
         

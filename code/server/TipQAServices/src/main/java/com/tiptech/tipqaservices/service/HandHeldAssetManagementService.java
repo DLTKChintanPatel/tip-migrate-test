@@ -1,3 +1,4 @@
+// LINT_TAG 3A1DF730F2AFC08181DF1FF4D2D8C65E23548EBCE5AC1D4B7AE67B6D5C4649C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,7 +98,8 @@ public class HandHeldAssetManagementService {
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
         LocationCodeRequestDTO locationCodeObj = new LocationCodeRequestDTO();
-        String businessUnit,loginId;
+        String businessUnit;
+        String loginId;
         Boolean isLocationCodeValid;
         
         try{
@@ -185,7 +187,8 @@ public class HandHeldAssetManagementService {
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
         LocationCodeRequestDTO locationCodeObj = new LocationCodeRequestDTO();
-        String businessUnit,loginId;
+        String businessUnit;
+        String loginId;
         Boolean isLocationCodeValid;
         try{
             if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
@@ -272,7 +275,7 @@ public class HandHeldAssetManagementService {
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
-        String businessUnit,loginId;
+        String businessUnit;
         
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             toolUsageGetOperationResponseObj.setMessage(loginUserObj.getMessage());
@@ -281,7 +284,6 @@ public class HandHeldAssetManagementService {
         }
         
         businessUnit = loginUserObj.getDefaultBU();
-        loginId = loginUserObj.getLoginId();
         
         toolUsageGetOperationResponseObj = getAssetUsageOperations(req.getWorkOrder(), businessUnit, req.getStepOrder());
         toolUsageGetOperationResponseObj.setLoginId(req.getLoginId());
@@ -466,7 +468,7 @@ public class HandHeldAssetManagementService {
         loginRequestObj.setRemoteHost(remoteHost);
         loginUserObj = validateLoginIdAndGetUserObj(loginRequestObj,absoluteContexPath);
         req.setWorkOrder(getStrippedWorkOrderId(req.getWorkOrder(), absoluteContexPath));
-        String businessUnit,loginId;
+        String businessUnit;
         
         if(!StringHelper.isNullorEmpty(loginUserObj.getMessage())){
             toolUsageOperationAndIpSnResponseListObj.setMessage(loginUserObj.getMessage());
@@ -475,7 +477,6 @@ public class HandHeldAssetManagementService {
         }
         
         businessUnit = loginUserObj.getDefaultBU();
-        loginId = loginUserObj.getLoginId();
         
         HandHeldToolUsageGetOperationResponseDTO toolUsageGetOperationResponseObj = getAssetUsageOperations(req.getWorkOrder(), businessUnit, req.getStepOrder());
         if(!StringHelper.isNullorEmpty(toolUsageGetOperationResponseObj.getMessage())){
@@ -576,7 +577,7 @@ public class HandHeldAssetManagementService {
             File[] fileList = dirObj.listFiles(new FilenameFilter() {
                 @Override
                 public boolean accept(File dirObj, String filename) {
-                    return filename.equals("parsing.properties");
+                    return "parsing.properties".equals(filename);
                 }
             });
             if (fileList != null) {
@@ -640,7 +641,7 @@ public class HandHeldAssetManagementService {
         UserLoginRequestDTO loginObj = new UserLoginRequestDTO();
         loginObj.setBusinessUnit(businessUnit);
         loginObj.setLoginId(loginId);
-        userService.logout(loginObj, client, absoluteContexPath, APPLICATION_ID.HANDHELD_ASSET.toString());
+        userService.logout(loginObj, client, absoluteContexPath, APPLICATION_ID.HANDHELD_ASSET.toString(), false);
         return res;
     }
             

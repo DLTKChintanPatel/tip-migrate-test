@@ -1,4 +1,4 @@
-// LINT_TAG D65F2DD128177AA053EC6C0C3EF3F947774177C06350F73B402BD0D71B5394B4
+// LINT_TAG E2511FBF2DEE84D977B45256258C200CB0397C9B603AA28B6C67013E4BCF75DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -414,8 +414,8 @@ public class WorkOrderService {
         } else{
             //Update Work Order
             workOrderNew.setRouteRev(request.getWorkOrderRecord().getRouteRev() + 1);
-            workOrderDAO.saveGWorkOrders(request.getWorkOrderRecord());
-            response.setWorkOrder(request.getWorkOrderRecord());
+            workOrderDAO.saveGWorkOrders(workOrderNew);
+            response.setWorkOrder(workOrderNew);
             
             //Add new Specific instructions routing
             if(request.isSkipSpecificRouting() == false){
@@ -591,9 +591,12 @@ public class WorkOrderService {
     public WoOpStepRelResponseDTO getWoOpStepRel ( WoOpStepRelRequestDTO req ) {
 
         WoOpStepRelResponseDTO response = new WoOpStepRelResponseDTO();
-        
+        List<WoOpStepResultDTO> WoOpStepRelList = new ArrayList<>();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, req.getRouteRev());
+        GWorkOrders  workOrderObj =  workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
+        if(!isNull(workOrderObj)){
+            WoOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+        }
         response.setWoOpStepList(getWoOpStepRelText(WoOpStepRelList));
         
         return response;

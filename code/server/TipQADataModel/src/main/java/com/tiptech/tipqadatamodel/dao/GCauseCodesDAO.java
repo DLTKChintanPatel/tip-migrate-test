@@ -13,6 +13,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
@@ -68,6 +69,15 @@ public class GCauseCodesDAO {
         return causeCodesForNc;
     }
      
+    public GCauseCodes getCauseCode(String causeCode, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCauseCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("causeCode", causeCode));
+        GCauseCodes response = (GCauseCodes) cr.uniqueResult();   
+        return response;
+    }
+     
      public List<GCauseCodes> getCauseCodeList(List<String> businessUnitList, String causeCode, String causeLongDesc, String moduleType){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCauseCodes.class);
@@ -110,4 +120,103 @@ public class GCauseCodesDAO {
         List<GCauseCodes> causeCodesList = cr.list();  
         return causeCodesList;
      }
+     
+    public List<GCauseCodes> getCmCauseCodeList(GCauseCodes causeCode, String RStatus, List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCauseCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+ 
+        if(!StringHelper.isNullorEmpty(causeCode.getCauseCode())){
+           if(causeCode.getCauseCode().contains("%") || causeCode.getCauseCode().contains("_")){
+               cr.add(Restrictions.like("causeCode", causeCode.getCauseCode()));
+           }else{
+               cr.add(Restrictions.eq("causeCode", causeCode.getCauseCode()));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getCauseLongDesc())){
+           if(causeCode.getCauseLongDesc().contains("%") || causeCode.getCauseLongDesc().contains("_")){
+               cr.add(Restrictions.like("causeLongDesc", causeCode.getCauseLongDesc()));
+           }else{
+               cr.add(Restrictions.eq("causeLongDesc", causeCode.getCauseLongDesc()));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getChargeV())){
+            cr.add(Restrictions.like("chargeV", causeCode.getChargeV()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getPreventClosureIfUsed())){
+            cr.add(Restrictions.like("preventClosureIfUsed", causeCode.getPreventClosureIfUsed()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getAllowPortalView())){
+            cr.add(Restrictions.like("allowPortalView", causeCode.getAllowPortalView()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getNcTrace())){
+            cr.add(Restrictions.like("ncTrace", causeCode.getNcTrace()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getNcTraceCauseScr())){
+            cr.add(Restrictions.like("ncTraceCauseScr", causeCode.getNcTraceCauseScr()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getCaTrace())){
+            cr.add(Restrictions.like("caTrace", causeCode.getCaTrace()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getChTrace())){
+            cr.add(Restrictions.like("chTrace", causeCode.getChTrace()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getAppliesToFracas())){
+            cr.add(Restrictions.like("appliesToFracas", causeCode.getAppliesToFracas()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getAppliesToSpr())){
+            cr.add(Restrictions.like("appliesToSpr", causeCode.getAppliesToSpr()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getResetSkipLot())){
+            cr.add(Restrictions.like("resetSkipLot", causeCode.getResetSkipLot()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getAppliesToSampling())){
+            cr.add(Restrictions.like("appliesToSampling", causeCode.getAppliesToSampling()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getUpdateSkipLotWca())){
+            cr.add(Restrictions.like("updateSkipLotWca", causeCode.getUpdateSkipLotWca()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getUpdateSkipLotWcl())){
+            cr.add(Restrictions.like("updateSkipLotWcl", causeCode.getUpdateSkipLotWcl()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getUpdateSkipLotCls())){
+            cr.add(Restrictions.like("updateSkipLotCls", causeCode.getUpdateSkipLotCls()));
+        }
+        if(!StringHelper.isNullorEmpty(causeCode.getCostpointDisposition())){
+            cr.add(Restrictions.like("costpointDisposition", causeCode.getCostpointDisposition()));
+        }
+        List<GCauseCodes> causeCodesList = cr.list();  
+        return causeCodesList;
+     }
+    
+    public void updateSaveCauseCode(GCauseCodes causeCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                causeCode.setRStatus("A");
+                session.save(causeCode);
+            }
+            else{
+                session.update(causeCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
 }

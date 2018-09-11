@@ -1,3 +1,4 @@
+// LINT_TAG C3063A30BD59F38D5E4B996B43E2BC316690398547FBED09DC2C27129311399C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -453,22 +454,27 @@ public class QueryDAO {
         return qop;
     }
     
-    public String getJoinText ( String queryType, String tableName ) {
-        QJoin join = getJoin(queryType, tableName);
-        if ( join != null ) {
-            return join.getJoinText();
-        } else {
-            return "";
+    public List<String> getJoinText ( String queryType, String tableName ) {
+        List<String> jlist = new ArrayList<>();
+        List<QJoin> joins = getJoin(queryType, tableName);
+        if ( !joins.isEmpty() ) {
+            for ( QJoin j : joins ) {
+                jlist.add(j.getJoinText());
+            }
         }
+        return jlist;
     }
     
-    public QJoin getJoin (String queryType, String tableName ) {
+    public List<QJoin> getJoin (String queryType, String tableName ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QJoin.class );
         cr.add( Restrictions.eq( "qType", queryType ) );
         cr.add( Restrictions.eq( "joinTable", tableName ) );
-        QJoin join = (QJoin) cr.uniqueResult();
-        return join;
+        List<QJoin> joins = (List<QJoin>) cr.list();
+        if ( joins == null ) {
+            joins = new ArrayList<>();
+        }
+        return joins;
     }
     
     // API to add items to query
@@ -555,16 +561,14 @@ public class QueryDAO {
         return true;
     }
     
-    public boolean saveJoin(QJoin join, boolean isNew) throws Throwable {
+    public boolean saveJoin(QJoin join) throws Throwable {
         Transaction tx = null;
         try ( Session session = sessionFactory.openSession() ) {
             tx = session.beginTransaction();
             tx.setTimeout( 1000 );
-            if (isNew) {
-                session.persist(join);
-            } else {
-                session.update(join);
-            }
+            
+            session.persist(join);
+            
             tx.commit();
             
         } catch(Throwable e) {

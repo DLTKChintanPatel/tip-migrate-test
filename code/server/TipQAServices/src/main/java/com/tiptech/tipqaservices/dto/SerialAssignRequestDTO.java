@@ -1,8 +1,8 @@
+// LINT_TAG 7A9DF207F396D7B5CF1A5C39BA36FDD31BB1E1EF55D22EB4FDF57DE76D3208EB
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
 import java.util.List;
-import org.apache.commons.lang3.StringUtils;
 
 /**
  *
@@ -19,6 +19,7 @@ public class SerialAssignRequestDTO extends RequestDTO {
     private Long lotQuantity;
     private boolean userAcceptedAllWarnings;
     private List<GSerialAssignDTO> serialAssignments;
+    private boolean autoAssigned;
 
     public List<GSerialAssignDTO> getSerialAssignments () {
         return serialAssignments;
@@ -100,6 +101,14 @@ public class SerialAssignRequestDTO extends RequestDTO {
 
     public void setCustomerNumber ( String customerNumber ) {
         this.customerNumber = customerNumber;
+    }
+
+    public boolean isAutoAssigned() {
+        return autoAssigned;
+    }
+
+    public void setAutoAssigned(boolean autoAssigned) {
+        this.autoAssigned = autoAssigned;
     }
 
 }

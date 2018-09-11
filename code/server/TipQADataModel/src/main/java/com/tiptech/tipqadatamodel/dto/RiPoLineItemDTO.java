@@ -1,3 +1,4 @@
+// LINT_TAG 3EF5AF4A9FA75884E6F1719FB11353E47824DCD60AB3E4C6D018CCCCE83C7EDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,7 @@ public class RiPoLineItemDTO {
     private String businessUnit;
     private String commodity;
     private String partGroup;
+    private String siteCode;
     
     
 
@@ -92,6 +94,14 @@ public class RiPoLineItemDTO {
 
     public void setPartGroup(String partGroup) {
         this.partGroup = partGroup;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
     
 }
