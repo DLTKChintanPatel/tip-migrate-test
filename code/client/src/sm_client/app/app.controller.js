@@ -2548,7 +2548,20 @@ class AppController extends ComponentController {
                         ] 
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+
+                                ]
+                            }
+                        ]
                     }
                 ]
             }

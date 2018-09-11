@@ -121,7 +121,7 @@ class QueryBuilderController extends ComponentController {
         let op = this.getOpById(condition.operationValue);
         if ( op.valAllowed == "T" ) {
             element = this.lookUpUIElementById[-1];
-            condition.criteriaValue = this.captureValue(element, op);
+            condition.criteriaValue = this.captureValue(this, element, op);
         }
         crit.conditions.push(condition);
         let query = {};
@@ -916,7 +916,7 @@ class QueryBuilderController extends ComponentController {
         return tc;
     }
 
-    captureValue(element, op) {
+    captureValue(self, element, op) {
         let result = [];
         switch ( op.valType ) {
             case "listtext":
@@ -973,7 +973,7 @@ class QueryBuilderController extends ComponentController {
                     key = "criteriaValue";
                     let op = self.getOpById(tempCondition.operationValue);
                     if ( op.valAllowed == "T" ) {
-                        tempCondition[key] = self.captureValue(element, op);
+                        tempCondition[key] = self.captureValue(self, element, op);
                     }
                     break;
                 default:
@@ -1216,7 +1216,7 @@ class QueryBuilderController extends ComponentController {
                     break;
                 }
                 let operation = this.getOpById(operationValue);
-                let criteriaValue = this.captureValue(row.elements[2], operation);
+                let criteriaValue = this.captureValue(this, row.elements[2], operation);
                 $log.info("criteriaValue: " + criteriaValue);
                 if ( operation.valAllowed == "T" ) {
                     if ( !criteriaValue || criteriaValue.length == 0 ) {

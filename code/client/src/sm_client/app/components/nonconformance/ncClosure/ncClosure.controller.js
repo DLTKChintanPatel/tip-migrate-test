@@ -1,4 +1,4 @@
-// LINT_TAG B4BCB15A9B6C9759A99AC38AD7E26A39C8DB3074695C9B7526FF0589CCB349A6
+// LINT_TAG 4EA488281A6FB8C6D9D4FC75964CFADF017F025EAC0197F3A7F70EDAF74D496B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -438,6 +438,7 @@ class ncClosureController extends NonconformanceController {
                         this.ncLineItem = this.getNCLine( this.scope.currentNumber );
                         this.ncLineItem.lineQty = this.getLineQtyFromNclineD( this.ncLineItem.letterAndLine );
                         this.domain.setNcData( this.ncData );
+                        this.updateWithNcRecord(this.ncData.ncRecord);
                         if ( !this.processClick ) {
                             this.checkFromState();
                         }
