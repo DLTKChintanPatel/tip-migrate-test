@@ -43,7 +43,9 @@ public class DMTypeDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria( DmType.class );
         ca.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        ca.add( Restrictions.in( "dmTypeCode", allowedTypes ) );
+        if(allowedTypes != null && !allowedTypes.isEmpty()) {
+            ca.add( Restrictions.in( "dmTypeCode", allowedTypes ) );
+         }
         List<DmType> dmTypeList = (List<DmType>) ca.list();
         return dmTypeList;
     }

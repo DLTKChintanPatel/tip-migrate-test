@@ -2857,3 +2857,4 @@ DEFAULT_TO_BUSINESS_UNIT = Default to Business Unit
 DATE_LAST_LOGGED_IN = Date Last Logged In
 FAILED_LOGIN_COUNT = Failed Login Count
 RESTRICT_ACCESS_TO_CUSTOMER = Restrict Access to Customer
+NO_DOC_TYPE_DEFINED = No document types have been defined for your security group.

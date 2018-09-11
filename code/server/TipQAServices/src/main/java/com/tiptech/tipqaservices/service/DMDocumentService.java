@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
@@ -126,7 +127,9 @@ public class DMDocumentService {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
-
+        if(dmTypes == null || dmTypes.isEmpty()) {
+            throw new IllegalStateException(PropertyUtil.getString("NO_DOC_TYPE_DEFINED"));        
+        }
         List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
         response.setDmTypeList( dmTypeList );
