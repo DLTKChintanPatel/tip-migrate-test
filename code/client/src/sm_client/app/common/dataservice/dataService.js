@@ -3344,6 +3344,14 @@ class DataService {
         return this.doPut( 'cm/updateSaveBinLocation', params );
     }
 
+    getCauseCodeList( params ) {
+        return this.doPut( 'cm/getCauseCodeList', params );
+    }
+
+    saveUpdateCauseCode( params ) {
+        return this.doPut( 'cm/updateSaveCauseCode', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

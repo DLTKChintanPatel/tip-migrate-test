@@ -15,6 +15,7 @@ import supplierType from './supplierType/supplierType';
 import surveyApproval from './surveyApproval/surveyApproval';
 import specificInstruction from './specificInstruction/specificInstruction';
 import binLocation from './binLocation/binLocation';
+import causeCode from './causeCode/causeCode';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -26,7 +27,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         supplierType.name,
         surveyApproval.name,
         specificInstruction.name,
-        binLocation.name
+        binLocation.name,
+        causeCode.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
