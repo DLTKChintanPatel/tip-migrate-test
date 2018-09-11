@@ -6,10 +6,14 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -58,6 +62,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BinLocationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getCauseCodeList", method = RequestMethod.PUT)
+    public CauseCodeListResponseDTO getCauseCodeList(@RequestBody CauseCodeListRequestDTO request) {
+        CauseCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCauseCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CauseCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCauseCode", method = RequestMethod.PUT)
+    public CauseCodeUpdateResponseDTO updateSaveCauseCode(@RequestBody CauseCodeUpdateRequestDTO request) {
+        CauseCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCauseCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CauseCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
