@@ -1,0 +1,47 @@
+// LINT_TAG 50838ECA1F90E38B368864D3A7CA65CBD0AE3A12797CEB96EF756E8303F96FC3
+import $log from 'hlog';
+
+const OC = new WeakMap();
+
+class MenuItemAccessDomain {
+    constructor() {
+        OC.set(this, {});
+        this.initializeDomain();
+    }
+
+    initializeDomain() {
+      this.securityGroupGridData = [];
+      this.firstLoad = true;
+      this.currentRecordIndex = 0;
+      this.currentSelectedSecurityGroupRecord = {};
+      this.currentSecurityGroupGridResults = [];
+      this.saveDataDisable = true;
+      this.isDataModified = false;
+      this.deleteDisable = true;
+      this.createNewDisable = true;
+      this.isCopyHeaderDisable = true;
+      this.reactivateDisable = true;
+      this.auditTrailDisable = true;
+      this.isCreatingNewSpecificInstruction = false;
+      this.moduleList = [{name:"AC"},{name:"AM"},{name:"CA"}];
+      this.currentSelectedModule="";
+    }
+
+    clearDomain() {
+      this.initializeDomain();
+    }
+
+    dumpToLog() {
+        $log.info('menuItemAccess', OC.get(this));
+    }
+
+    dataModified(){
+        console.log("Data Modified");
+    }
+
+    static factory() {
+        return new MenuItemAccessDomain();
+    }
+}
+
+export default MenuItemAccessDomain;

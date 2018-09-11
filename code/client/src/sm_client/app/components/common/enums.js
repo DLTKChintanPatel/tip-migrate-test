@@ -259,6 +259,10 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
 
+        //Security Group List
+        this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
+        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupListList";
+
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";

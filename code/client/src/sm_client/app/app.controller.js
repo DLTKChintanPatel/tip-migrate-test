@@ -2584,6 +2584,11 @@ class AppController extends ComponentController {
                                         "isVisible": true,
                                         "name": "Login Id",
                                         "url": "app.accesscontrol.loginid.loginidquery"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": "Menu Access Control",
+                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist"
                                     }
                                 ]
                             }
