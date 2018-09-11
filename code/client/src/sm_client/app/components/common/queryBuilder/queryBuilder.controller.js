@@ -365,6 +365,10 @@ class QueryBuilderController extends ComponentController {
                 this.ops.forEach(function(val, key, map){
                     let name = "op" + key;
                     this_.opsrc[name] = val;
+                    // if only a single operation, default it
+                    if ( val.length == 1 ) {
+                        this_.ogDefaults[key] = val[0].id;
+                    }
                 });
                 if ( this.internalUser ) {
                     this.getUserSavedQueries();
