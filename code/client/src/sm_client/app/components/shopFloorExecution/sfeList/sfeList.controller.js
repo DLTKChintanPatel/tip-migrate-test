@@ -1,4 +1,4 @@
-// LINT_TAG B9653251EDC8C6E607025F31DE8D93B366B5F4182AD6437207190ADEFBF83947
+// LINT_TAG 78F19EC32E07385AB5E809954D4DF5DE0B931D020CE9D16660F20B0D56E95110
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -249,11 +249,11 @@ class SfeListController extends ShopFloorExecutionController {
                 if ( keys.length == 0 && lastSelectedRow == null ) {
                     e.component.selectRowsByIndexes ( 0 );
                     self.sfeRowData = e.component.getSelectedRowsData ( 0 )[0];
-                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false );
+                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false, 0 );
                 } else if ( lastSelectedRow >= 0 ) {
                     e.component.selectRowsByIndexes ( lastSelectedRow );
                     self.sfeRowData = e.component.getSelectedRowsData ( 0 )[0];
-                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false );
+                    super.setSelectedWorkOrderData ( self.sfeRowData, self.parentScope, false, 0 );
                 }
 
                 self.domain.current.mapSource.filter( filter ? filter : null );
@@ -473,7 +473,7 @@ class SfeListController extends ShopFloorExecutionController {
                     data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
                     data.elementValue = ""
                     if (startTime instanceof Date) {
-                        data.elementValue2 = self.dateToFrmtDateDetailed(startTime);
+                        data.elementValue2 = self.frmtDateDetailedToDate( startTime, true );
                     }
                     customElementDataDTO.push( data );
                     self.saveCustomElementData( customElementDataDTO, selectedRow.minStepSn ).then(resp => {
@@ -511,7 +511,7 @@ class SfeListController extends ShopFloorExecutionController {
                     data.elementId = selectedRow.customDataSegments.endTime.timeControlElementId;
                     data.elementValue2 = selectedRow.customDataSegments.startTime.elementValue;
                     if (endTime instanceof Date) {
-                        data.elementValue3 = this.dateToFrmtDateDetailed(endTime);
+                        data.elementValue3 = this.frmtDateDetailedToDate( endTime , true );
                     }
                     //calculate elapsed time
                     let diff = Math.abs(this.frmtDateToDate( data.elementValue2, true ) - this.frmtDateToDate( data.elementValue3, true ));

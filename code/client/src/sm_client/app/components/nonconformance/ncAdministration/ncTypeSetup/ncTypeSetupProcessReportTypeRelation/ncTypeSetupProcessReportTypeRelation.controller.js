@@ -11,6 +11,7 @@ class ncTypeSetupProcessReportTypeRelationController extends ncTypeSetupControll
         this.domain = nctypesetupdomain;
         this.ncTypeSetupProcessReportTypeRelationService = ncTypeSetupProcessReportTypeRelationService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

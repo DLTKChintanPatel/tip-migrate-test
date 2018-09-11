@@ -11,6 +11,7 @@ class ncTypeSetupCATypeRelationController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupCATypeRelationService = ncTypeSetupCATypeRelationService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

@@ -3,7 +3,7 @@ import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
-
+var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class ContractFindFormController{
@@ -68,7 +68,12 @@ class ContractFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.contractListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.contractListGridContainer ).option( 'selection.mode', 'single' );
+            } 
             var dataGrid = getGridInstance(this.contractListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -142,8 +147,19 @@ class ContractFindFormController{
 
 }
 
-export function openContractFindForm(pageScope, type){
+export function openContractFindForm(pageScope, selectionModeMultiple){
     angular.element('#fndContQuery').trigger('click');
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+
     parentScope = pageScope;
     openTab(event, 'findContractQuery');
 }

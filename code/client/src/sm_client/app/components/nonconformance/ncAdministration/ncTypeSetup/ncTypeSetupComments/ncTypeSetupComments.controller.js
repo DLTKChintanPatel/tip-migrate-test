@@ -11,6 +11,7 @@ class ncTypeSetupCommentsController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupCommentsService = ncTypeSetupCommentsService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

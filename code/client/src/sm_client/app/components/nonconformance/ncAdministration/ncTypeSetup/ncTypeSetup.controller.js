@@ -12,7 +12,8 @@ class NcTypeSetupController extends ComponentController {
         this.dataService = dataService;
         this.ncscope = $scope;
         this.Scope = $scope.vm;
-        this.vari = this.dataService.returnLanguage();        
+        this.vari = this.dataService.returnLanguage();
+        
     }
 }
 

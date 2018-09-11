@@ -14,6 +14,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         this.specificCriteriaReviewService = specificCriteriaReviewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.specificcriteriadomain = specificcriteriadomain;
+        this.$state = $state;
 
         var self = this;
 
@@ -51,14 +52,35 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
 
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
             self.isDataModified = false
-            self.clear
             self.loadDataOnScreen();
         });
+
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.isDataModified = false
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.specificcriteriadomain.headerData = {};
+            self.loadDataOnScreen();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
 
         this.isDataModified = false
         // this.readyForApprDisable = false;
         // this.markAsApprDisable = false;
         this.loadDataOnScreen();
+
+        if(this.$state.current.name.includes("workinstruction")){
+            $("#workInstructionIpSpecificCriteria").addClass("active")
+        }
     }
 
     loadDataOnScreen(){
@@ -66,15 +88,14 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         this.dataLoading = true;
         this.critRecord = this.specificcriteriadomain.modifiedCritRecord ? angular.copy(this.specificcriteriadomain.modifiedCritRecord) : angular.copy(this.specificcriteriadomain.selectedListRow);
         if(this.critRecord){
-            // this.dateApproved = this.frmtDateToDate(this.critRecord.dateApproved);
-            // this.dateCompleted = this.frmtDateToDate(this.critRecord.dateCompleted);
+            this.dateApproved = this.dateToFrmtDateDetailed(this.critRecord.dateApproved);
+            this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);
             if(this.critRecord.isReviewTextRevised == 'F'){
                 this.loadReviewCommentMemoText();
             }
             else{
                 $("#reviewApprovalComments").html(this.critRecord.reviewText);
             }
-
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -86,11 +107,11 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         this.isScreenReadOnly = false;
         this.specificcriteriadomain.createNewDisable = true
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord? false: true;
-        if(this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)){
+        if(this.specificcriteriadomain.accessType != "E" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)){
             this.isScreenReadOnly = true;
             $('#reviewApprovalComments').attr('contenteditable',!this.isScreenReadOnly);
             this.specificcriteriadomain.deleteDisable = true
-            if(this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V"){
+            if(this.specificcriteriadomain.accessType != "E"){
                 this.specificcriteriadomain.createNewDisable = true
             }
         }

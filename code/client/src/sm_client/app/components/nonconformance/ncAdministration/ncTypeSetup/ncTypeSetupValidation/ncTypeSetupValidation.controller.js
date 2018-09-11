@@ -11,6 +11,7 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupValidationService = ncTypeSetupValidationService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

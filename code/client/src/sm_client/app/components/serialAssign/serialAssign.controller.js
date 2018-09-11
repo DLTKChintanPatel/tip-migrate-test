@@ -1,4 +1,4 @@
-// LINT_TAG A0FBD07C144963DCEC5C1040429F45BFD90517FE0F1AEE189B7EE5851CE56CC7
+// LINT_TAG 8B7D333C9BC5CCE2FEF8D56AD8701CC09DA5CCFD344639BBD6806A8644E9C36
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -21,52 +21,60 @@ class SerialAssignController extends ComponentController {
 
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.getSnSetup();
-        this.getPwadmin();
-        this.choice = "B";
-        this.reassignCount = 0;
-        if(!this.userData.menuAccessMap.SFEfrmGSerialAssignments822){
-            this.warningMessage = "You are not authorized to access serial assignment";
-            this.$state.go('error', {data: this.warningMessage });
-        } else if(this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E"){
-            this.viewOnly = false;
-        } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType =="V"){
-            this.viewOnly = true;
-        }
-        this.userCanEdit = !this.viewOnly;
-        
-        //this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
-        this.canEditThisPage = !this.viewOnly;
-        this.canCreateConfig = false;
-        this.canAutoAssign = false;
-        this.canUnAssign = false;
-        this.canManualAssign = false;
-        this.reassignModified = false;
-        this.buildUid = false;
-        this.serialQtyExceeded = false;
-        this.custSerialAssignFailed = false;
-        this.userAcceptedWarningMsgs = false;
-        this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ];
-        this.partIsOnHold = false;
-        this.proceedNoUid = false;
-        this.proceedRevDiff = false;
-        this.customerData = {};
+        this.getSnSetup().then(() => {
+            this.getPwadmin().then(() => {
+                this.choice = "B";
+                this.reassignCount = 0;
+                if (!this.userData.menuAccessMap.SFEfrmGSerialAssignments822) {
+                    this.warningMessage = "You are not authorized to access serial assignment";
+                    this.$state.go('error', { data: this.warningMessage });
+                } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "E") {
+                    this.viewOnly = false;
+                } else if (this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType == "V") {
+                    this.viewOnly = true;
+                }
+                this.userCanEdit = !this.viewOnly;
 
-        this.headerData = {};
-        this.headerData.operator = this.userData.loginId;
-        this.headerData.phantomQty = 1;
-        this.headerData.totAssign = 0;
-        this.headerData.totPhantomAssign = 0;
+                //this.snGtrThanWoQty = this.snSetup.snGtrThanWoQty;
+                this.canEditThisPage = !this.viewOnly;
+                this.canCreateConfig = false;
+                this.canAutoAssign = false;
+                this.canUnAssign = false;
+                this.canManualAssign = false;
+                this.reassignModified = false;
+                this.buildUid = false;
+                this.serialQtyExceeded = false;
+                this.custSerialAssignFailed = false;
+                this.userAcceptedWarningMsgs = false;
+                this.partHoldChecks = [this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS];
+                this.partIsOnHold = false;
+                this.proceedNoUid = false;
+                this.proceedRevDiff = false;
+                this.customerData = {};
+                this.autoAssignmentInProgress = false;
+                this.softValidateReassignRow = false;
+                this.softValidateReassignRowConfirm = false;
+                this.softValidateReassignRowFunc = null;
+                this.attemptedToAssign = false;
+                this.rejectedItemMasterControl = false;
 
-        this.tccData = {};
+                this.headerData = {};
+                this.headerData.operator = this.userData.loginId;
+                this.headerData.phantomQty = 1;
+                this.headerData.totAssign = 0;
+                this.headerData.totPhantomAssign = 0;
 
-        this.initGrids();
+                this.tccData = {};
 
-        this.workOrderData = {};
-        //this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
-        //this.woChanged();
+                this.initGrids();
 
-        this.activate();
+                this.workOrderData = {};
+                //this.workOrderData.workOrder = this.domain.selectedWorkOrderData.workOrder;
+                //this.woChanged();
+
+                this.activate();
+            });
+        });
 
         let self = this;
 
@@ -260,13 +268,13 @@ class SerialAssignController extends ComponentController {
         gridConfig.columns = this.serialAssignService.getReassignListColumns( lang );
         gridConfig.height = 200;
         gridConfig.editing = {
-            "mode": 'row'
+            "mode": 'row',
+            "allowUpdating": true,
+            "allowDeleting": true,
+            "allowAdding": true
         };
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            "editing.allowUpdating": 'true',
-            "editing.allowDeleting": 'true',
-            "editing.allowAdding":   'true',
+            "dataSource":            'vm.results'
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
@@ -305,7 +313,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowUpdating = ( e ) => {
             $log.info( 'onRowUpdating', e );
-            let defer = $.Deferred();
+            let defer = jQuery.Deferred();
             this.validateReassignRow( e.data, defer, e );
             e.cancel = defer.promise();
         };
@@ -315,7 +323,7 @@ class SerialAssignController extends ComponentController {
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
-            let defer = $.Deferred();
+            let defer = jQuery.Deferred();
             this.validateReassignRow( e.data, defer, e );
             e.cancel = defer.promise();
         };
@@ -329,7 +337,7 @@ class SerialAssignController extends ComponentController {
 
     getIntCustGrid ( lang ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.serialAssignService.getIntCustListColumns( lang );
+        gridConfig.columns = this.serialAssignService.getIntCustListColumns( lang, this.snSetup.custSnValidate );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -623,7 +631,7 @@ class SerialAssignController extends ComponentController {
                 "elementType":    "input",
                 "displayLabelID": "PART_REVISION",
                 "isVisible":      true,
-                "isReadOnly":     true,
+                "isReadOnly":     this.snSetup.revFromBomRecv == "N" ? false : true,
                 "isRequired":     true,
                 "drawRedBorder":  false,
                 "dataSourceName": "tccData",
@@ -633,7 +641,7 @@ class SerialAssignController extends ComponentController {
                 "id":             "tccSerialNumber",
                 "elementType":    "input",
                 "displayLabelID": "SERIAL_NUMBER",
-                "isVisible":      false,
+                "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
@@ -703,7 +711,7 @@ class SerialAssignController extends ComponentController {
             {
                 "id":             "tccReceiverNum",
                 "elementType":    "input",
-                "displayLabelID": "TRACE_CODE",
+                "displayLabelID": "RECEIVER_NUMBER",
                 "isVisible":      true,
                 "isReadOnly":     true,
                 "isRequired":     false,
@@ -763,7 +771,14 @@ class SerialAssignController extends ComponentController {
 
     clickWarningYes () {
         angular.element( '#sfeSnAssignYesNoModel' ).modal( 'hide' );
-        if ( this.validatingPhantomPart ) {
+        if ( this.softValidateReassignRow ) {
+            this.softValidateReassignRow = false;
+            this.softValidateReassignRowConfirm = true;
+            this.softValidateReassignRowFunc();
+        } else if ( this.attemptedToAssign ) {
+            this.attemptedToAssign = false;
+            checkItemMasterControl(this, this.workOrderData.partNumber, null, false);
+        } else if ( this.validatingPhantomPart ) {
             this.assignPhantomPart();
         } else if ( this.serialAddCancel ) {
             this.assignGridData = [];
@@ -775,18 +790,18 @@ class SerialAssignController extends ComponentController {
         } else if ( this.custSerialAssignFailed ) {
             this.userAcceptedWarningMsgs = true;
             this.custSerialAssignFailed = false;
-            this.processManualAssign();
+            this.processAssign();
         } else if ( this.reassignQtyExceeded ) {
             this.reassignQtyExceeded = false;
             this.applyReassignUpdate();
         } else if ( this.processManualCheck ) {
             this.processManualCheck = false;
             this.proceedNoUid = true;
-            this.processManualAssign();
+            this.processAssign();
         } else if ( this.assignRevDiffFlag ) {
             this.assignRevDiffFlag = false;
             this.proceedRevDiff = true;
-            this.processManualAssign();
+            this.processAssign();
         } else if ( this.autoAssignSerialFlag ) {
             this.autoAssignSerialFlag = false;
             this.proceedNoUid = true;
@@ -811,6 +826,15 @@ class SerialAssignController extends ComponentController {
             this.workOrderData.partNumber = this.origWoPartNumber;
         }
 
+        if(this.attemptedToAssign) {
+            this.rejectedItemMasterControl = true;
+            this.enableDisableFields();
+        }
+        
+        this.softValidateReassignRow = false;
+        this.softValidateReassignRowConfirm = false;
+        this.softValidateReassignRowFunc = null;
+        this.attemptedToAssign = false;
         this.validatingPhantomPart = false;
         this.serialQtyExceeded = false;
         this.serialAddCancel = false;
@@ -841,8 +865,11 @@ class SerialAssignController extends ComponentController {
         this.lookUpUIElementById.partRevision.isReadOnly = this.snSetup.revFromBomRecv == "N" ? false : true;
         this.lookUpUIElementById.totPhantomAssign.isVisible = ( this.snSetup.allowPhantomSnAssign == 'T' );
 
-        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.partIsOnHold );
-        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.partIsOnHold );
+        this.canUnAssign = !this.rejectedItemMasterControl;
+        this.canAutoAssign = ( this.canEditThisPage && this.itemMaster.autoGenSerialNumber == "S" && this.workOrderType && this.workOrderType.autoAssignSerialNumbers == "T" && !this.rejectedItemMasterControl );
+        this.canManualAssign = ( this.canEditThisPage && ( this.itemMaster.autoGenSerialNumber == "O" || this.snPwadmin.allowManualSnAssign == "T" ) && !this.rejectedItemMasterControl);
+        this.reassignGridCanEdit = !this.rejectedItemMasterControl;
+        this.viewOnly = this.rejectedItemMasterControl;
     }
 
     openWorkOrderFind () {
@@ -1029,17 +1056,20 @@ class SerialAssignController extends ComponentController {
     setPartHold () {
         this.lookUpUIElementById.partNumber.isImportant = false;
         this.partIsOnHold = false;
-        checkItemMasterControl( this, this.itemMaster.partNumber, this.partHoldChecks, true ).then( result =>{
+        this.rejectedItemMasterControl = false;
+        checkItemMasterControl( this, this.itemMaster.partNumber, this.partHoldChecks, false ).then( result =>{
             if ( result && result.length > 0 ) {
                 for ( let i = 0; i < result.length; i++ ) {
                     if ( result[i] == this.enums.ITEM_MASTER_HOLD.ASSIGNSERIALS ) {
-                        this.lookUpUIElementById.partNumber.isImportant = true;
                         this.partIsOnHold = true;
-                        this.enableDisableFields();
-                        this.focusId = 'workOrder';
-                        this.doFocus();
                     }
                 }
+            }
+            this.lookUpUIElementById.partNumber.isImportant = this.partIsOnHold;
+            this.enableDisableFields();
+            if (this.partIsOnHold) {
+                this.focusId = 'workOrder';
+                this.doFocus();
             }
         } );
     }
@@ -1208,7 +1238,14 @@ class SerialAssignController extends ComponentController {
 
     autoAssignSerials () {
         $log.info( "autoAssignSerials" );
+        if(this.partIsOnHold) {
+            this.warningMessage = this.vari[0].CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
+            this.attemptedToAssign = true;
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        }
         if ( this.getSerialQtyToAssign() > 0 ) {
+            this.autoAssignmentInProgress = true;
             let customerNum = null;
             let agencyCode = null;
             let enterpriseId = null;
@@ -1239,7 +1276,7 @@ class SerialAssignController extends ComponentController {
                 angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
                 return;
             }
-            this.autoAssignSerialNumbersToWO ( [], customerNum );
+            this.autoGenerateSerialNumbers ( [], customerNum );
         }
     }
 
@@ -1256,6 +1293,7 @@ class SerialAssignController extends ComponentController {
     }
 
     openManualAssign ( val ) {
+        this.autoAssignmentInProgress = false;
         this.snRangeGridData = [];
         this.rangePattern = "";
         this.rangeStart = "";
@@ -1264,6 +1302,13 @@ class SerialAssignController extends ComponentController {
         this.proceedNoUid = false;
         this.rangeLotQty = ( this.isPhantomPart ) ? ( this.headerData.phantomQty * this.workOrderData.orderQty ) : this.workOrderData.orderQty;
         this.assignableSerialLotQty = this.getSerialQtyToAssign();
+
+        if(this.partIsOnHold) {
+            this.warningMessage = this.vari[0].CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
+            this.attemptedToAssign = true;
+            angular.element( '#sfeSnAssignYesNoModel' ).modal( 'show' );
+            return;
+        }
 
         if ( this.workOrderData ) {
             this.rangePattern = this.currentSerialPattern;
@@ -1278,7 +1323,7 @@ class SerialAssignController extends ComponentController {
         if ( this.itemMaster.promptCustSnInfo == 'T' && ( this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T' ) ) {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'show' );
         } else {
-            this.processManualAssign();
+            this.processAssign();
         }
     }
 
@@ -1297,12 +1342,12 @@ class SerialAssignController extends ComponentController {
     internalCustomerOkClick () {
         if ( this.simpleValidateInternalCustomerData() ) {
             angular.element( '#sfeIternalCustomerModal' ).modal( 'hide' );
-            this.processManualAssign();
+            this.processAssign();
         }
     }
 
     simpleValidateInternalCustomerData () {
-        if ( this.snSetup.custSnValidate == "N" && this.snSetup.custSnValidate == "O" ) {
+        if ( this.snSetup.custSnValidate === "N" || this.snSetup.custSnValidate === "O" ) {
             return true; // value not required
         }
 
@@ -1320,7 +1365,7 @@ class SerialAssignController extends ComponentController {
         return true;
     }
 
-    processManualAssign () {
+    processAssign () {
         let serialNumberList = [];
         let rowData = {};
         let customerNum = null;
@@ -1518,7 +1563,8 @@ class SerialAssignController extends ComponentController {
             "customerNumber":          customerNum,
             "serialAssignments":       serialNumberList,
             "lotQuantity":             serialNumberList.length,
-            "userAcceptedAllWarnings": this.userAcceptedWarningMsgs
+            "userAcceptedAllWarnings": this.userAcceptedWarningMsgs,
+            "autoAssigned":            this.autoAssignmentInProgress
         };
 
         this.serialAssignService.assignSerialNumbersToWO( params ).then ( ( data ) => {
@@ -1538,13 +1584,16 @@ class SerialAssignController extends ComponentController {
                 self.assignGridData = data.assignedSerialNumberList;
                 self.updateHeaderQtys();
                 self.enableDisableFields();
+                //if(this.autoAssignmentInProgress) {
+                    this.autoOpenCreateConfig( this.assignGridData );
+                //}
             }
         } );
         this.proceedNoUid = false;
         this.proceedRevDiff = false;
     }
 
-    autoAssignSerialNumbersToWO ( serialNumberList, customerNum ) {
+    autoGenerateSerialNumbers ( serialNumberList, customerNum ) {
         let self = this;
         this.proceedNoUid = false;
 
@@ -1560,17 +1609,20 @@ class SerialAssignController extends ComponentController {
             "userAcceptedAllWarnings": this.userAcceptedWarningMsgs
         };
 
-        this.serialAssignService.autoAssignSerialNumbersToWO( params ).then ( ( data ) => {
+        this.serialAssignService.autoGenerateSerialNumbers( params ).then ( ( data ) => {
             if ( data.message ) {
-                self.warningMessage = self.getVariMessage(data.message);
+                this.warningMessage = this.getVariMessage(data.message);
                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
-                self.snRangeGridData = [];
-                self.workOrderData.partNumber = self.origWoPartNumber;
-                self.assignGridData = data.assignedSerialNumberList;
-                self.updateHeaderQtys();
-                self.enableDisableFields();
-                self.autoOpenCreateConfig( self.assignGridData );
+                this.snRangeGridData = data.serialAssignments;
+                for(let i = 0; i < this.snRangeGridData.length; i++) {
+                    this.snRangeGridData[i].serialNumber = this.snRangeGridData[i].serialNum;
+                }
+                if (this.itemMaster.promptCustSnInfo == 'T' && (this.workOrderData.orderQty == 1 || this.itemMaster.allowQtyGreaterThanOne == 'T')) {
+                    angular.element('#sfeIternalCustomerModal').modal('show');
+                } else {
+                    this.processAssign();
+                }
             }
         } );
         this.proceedNoUid = false;
@@ -1595,9 +1647,15 @@ class SerialAssignController extends ComponentController {
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
                     self.warningMessage = self.vari[0][data.message];
+                    if(data.messageData) {
+                        self.warningMessage = self.warningMessage.replace("%1%", data.messageData);
+                    }
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 } else {
                     self.warningMessage = data.message;
+                    if(data.messageData) {
+                        self.warningMessage = self.warningMessage.replace("%1%", data.messageData);
+                    }
                     angular.element( '#snAssignWarnModel' ).modal( 'show' );
                 }
             } else {
@@ -1700,14 +1758,16 @@ class SerialAssignController extends ComponentController {
         let selectedRows = this.createConfigRowsData;
         this.tccData.workOrder = this.workOrderData.workOrder;
         this.tccData.partNumber = this.workOrderData.partNumber;
-        this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        //this.tccData.partRevision = this.configurationPartRev ? this.configurationPartRev : 'N/A';
+        this.tccData.partRevision = this.workOrderData.partRevision ? this.workOrderData.partRevision : 'N/A';
         this.tccData.serialNumberList = [];
         //When qty = 1 and workOrdser is serialized
         if ( this.workOrderData.orderQty == 1 && selectedRows.length == 1 && selectedRows[0].serialNum ) {
             this.tccData.serialNumber = selectedRows[0].serialNum;
             this.tccData.serialNumberList.push( this.tccData.serialNumber );
-            this.lookUpUIElementById.tccSerialNumber.isVisible = true;
+            //this.lookUpUIElementById.tccSerialNumber.isVisible = true;
         } else if ( selectedRows ) {
+            this.tccData.serialNumber = "";
             for ( let key in selectedRows ) {
                 if ( selectedRows[key].serialNum ) {
                     this.tccData.serialNumberList.push( selectedRows[key].serialNum );
@@ -1721,11 +1781,17 @@ class SerialAssignController extends ComponentController {
         this.tccData.traceCode = '';
         if ( this.snSetup && this.snSetup.activateTraceItemConfig == 'T' ) {
             //TODO enable this in future sprint as per req WR-III-35482-0107.15
+            this.lookUpUIElementById.tccLotCode.isReadOnly = true;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = true;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = true;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
+            this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
         } else {
-            this.lookUpUIElementById.tccLotCode.isReadOnly = false;
-            this.lookUpUIElementById.tccDateCode.isReadOnly = false;
-            this.lookUpUIElementById.tccHeatCode.isReadOnly = false;
-            this.lookUpUIElementById.tccTraceCode.isReadOnly = false;
+            this.lookUpUIElementById.tccLotCode.isReadOnly = true;
+            this.lookUpUIElementById.tccDateCode.isReadOnly = true;
+            this.lookUpUIElementById.tccHeatCode.isReadOnly = true;
+            this.lookUpUIElementById.tccTraceCode.isReadOnly = true;
+            this.lookUpUIElementById.tccReceiverNum.isReadOnly = true;
         }
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'F';
@@ -1758,7 +1824,7 @@ class SerialAssignController extends ComponentController {
                     angular.element( '#noTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "SINGLE_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = partRevWarningMessage.replace( "%1", this.configurationPartRev );
+                    this.partRevWarningMessage = this.partRevWarningMessage.replace( "%1", this.configurationPartRev );
                     angular.element( '#singleTcBomWarningMessYesNo' ).modal( 'show' );
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
@@ -1906,6 +1972,7 @@ class SerialAssignController extends ComponentController {
                 }
             } else {
                 angular.element( '#sfeSnCreateConfigModal' ).modal( 'hide' );
+                angular.element('#serialAssign').trigger('click');
                 self.assignGridData = data.assignedSerialNumberList;
             }
         } );
@@ -1960,6 +2027,7 @@ class SerialAssignController extends ComponentController {
     }
 
     setReassignModified () {
+        $log.info('setReassignModified');
         this.reassignModified = ( this.reassignGridData.length > 0 );
         this.reassignCount = this.reassignGridData.length;
     }
@@ -1981,20 +2049,31 @@ class SerialAssignController extends ComponentController {
                 defer.reject( "Attempting to Validate Reassign record" );
                 e.cancel = true;
             } else {
-                if ( data.data.serialAssign && data.data.serialAssign.workOrder != "" ) {
+                if ( (data.data.serialAssign && data.data.serialAssign.workOrder != "") || (this.snSetup.snValidate === 'O' || (this.snSetup.snValidate === 'L' && this.softValidateReassignRowConfirm)) ) {
+                    this.softValidateReassignRowConfirm = false;
+                    this.softValidateReassignRowFunc = null;
                     let cntExceeded = ( self.getSerialQtyToAssign() <= self.reassignGridData.length );
                     if ( self.snGtrThanWoQty == "P" && cntExceeded ) {
                         self.warningMessage = self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY;
                         angular.element( '#snAssignWarnModel' ).modal( 'show' );
                         defer.reject( self.vari[0].SERIAL_QTY_MUST_BE_LESS_THAN_WO_QTY );
                     } else {
-                        row.prevWorkOrder = data.data.serialAssign.workOrder;
+                        if(data.data.serialAssign && data.data.serialAssign.workOrder) {
+                            row.prevWorkOrder = data.data.serialAssign.workOrder;
+                        }
                         defer.resolve();
                     }
                 } else {
-                    self.warningMessage = self.vari[0].SN_ASSIGN_NOT_FOUND;
-                    angular.element( "#snAssignWarnModel" ).modal( "show" );
-                    defer.reject( self.warningMessage );
+                    if(this.snSetup.snValidate === 'V') {
+                        self.warningMessage = self.vari[0].PLEASE_ENTER_A_VALID_SERIAL_NUMBER_PART_NUMBER_COMBINATION_BEFORE_CONTINUING;
+                        angular.element( "#snAssignWarnModel" ).modal( "show" );
+                        defer.reject( self.warningMessage );
+                    } else {
+                        this.softValidateReassignRowFunc = () => { this.validateReassignRow(row, defer, e) };
+                        this.softValidateReassignRow = true;
+                        this.warningMessage = self.vari[0].THE_SERIAL_NUMBER_PART_NUMBER_COMBINATION_ENTERED_DOES_NOT_EXIST_DO_YOU_WANT_TO_CONTINUE;
+                        angular.element( "#sfeSnAssignYesNoModel" ).modal( "show" );
+                    }
                 }
             }
         } );

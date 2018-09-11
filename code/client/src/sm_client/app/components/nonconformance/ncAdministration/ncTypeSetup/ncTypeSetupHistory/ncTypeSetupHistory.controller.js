@@ -11,6 +11,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupHistoryService = ncTypeSetupHistoryService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 

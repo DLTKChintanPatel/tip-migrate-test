@@ -11,6 +11,7 @@ class ncTypeSetupEscalationController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupEscalationService = ncTypeSetupEscalationService;
         this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
     }
 }
 
