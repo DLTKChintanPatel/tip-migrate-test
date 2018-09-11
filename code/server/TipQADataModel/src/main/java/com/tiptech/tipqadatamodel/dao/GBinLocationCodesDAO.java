@@ -1,3 +1,4 @@
+// LINT_TAG C7497DCBC915597C42D23E8B6E5D635D2831312DAD9CBFECC4D656D4ED6B0FE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
@@ -8,7 +9,6 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;

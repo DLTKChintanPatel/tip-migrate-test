@@ -1,10 +1,10 @@
+// LINT_TAG 15D088E49023DB5DE89C867D28793AB6A563EF686FE64E660918265E0D0CCF6F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
@@ -181,10 +181,6 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(auth);
                 setSessionTimeout(response, request);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
@@ -228,10 +224,6 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(auth);
                 setSessionTimeout(response, request);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
@@ -324,10 +316,6 @@ public class LoginController {
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 return response.getMessage();
 //                throw new UsernameNotFoundException(message);
             }
@@ -368,10 +356,6 @@ public class LoginController {
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 return response.getMessage();
             }
         } catch (Exception e) {

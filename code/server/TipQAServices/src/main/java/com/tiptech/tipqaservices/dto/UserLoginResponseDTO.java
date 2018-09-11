@@ -1,3 +1,4 @@
+// LINT_TAG 4BCB3FA50FE805483282943DC6DF148EA5BB484A92CD8BE9E199A137E9BCC529
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;

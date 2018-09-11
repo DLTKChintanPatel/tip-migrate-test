@@ -1,3 +1,4 @@
+// LINT_TAG EEB5D36C8255DA3197E2C62884FF707DD780D1C1EB01A10DB10F8935C025B6AF
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;

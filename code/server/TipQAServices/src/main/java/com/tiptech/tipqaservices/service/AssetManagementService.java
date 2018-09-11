@@ -1,3 +1,4 @@
+// LINT_TAG 935BCBC7B41EC79D2A535CAD6F446CD86C732B4036D9A060FA0D01F81BD671CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactionAuditDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
@@ -33,7 +33,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.ASSET_TRANSACTION_TYPE;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AssetUsageIpCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.AssetUsageIpCriteriaResponseListDTO;
@@ -48,8 +47,6 @@ import com.tiptech.tipqaservices.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseListDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageRequestDTO;
-import com.tiptech.tipqaservices.dto.IpToolUsageResponseDTO;
-import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.StockRoomLocationRequestDTO;
@@ -114,9 +111,6 @@ public class AssetManagementService {
     private IpToolUsageService ipToolUsageService;
     
     @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
-    @Autowired
     private BusinessUnitService businessUnitService;
 
     /**
@@ -140,14 +134,12 @@ public class AssetManagementService {
             validationResult = String.format("Tool number %s doesn't exist in GT Master.", req.getToolNum());
             doContinue = false;
         } else {
-            if (tool.getCalDueDate() != null) {
-                if (currentDate.after(tool.getCalDueDate())) {
-                    validationResult = String.format("Calibration on tool %s is due. Cannot Check Out/Record Tool Usage.", req.getToolNum());
-                }
+            if (tool.getCalDueDate() != null && currentDate.after(tool.getCalDueDate())) {
+                validationResult = String.format("Calibration on tool %s is due. Cannot Check Out/Record Tool Usage.", req.getToolNum());
             }
-            if (StringHelper.isNullorEmpty(validationResult)) {
+            if (isNullorEmpty(validationResult)) {
                 validationResult = validationService.validateAsset(req, tool);
-                if(!StringHelper.isNullorEmpty(validationResult)){
+                if(!isNullorEmpty(validationResult)){
                     doContinue = false;
                 }  
             }
@@ -263,8 +255,9 @@ public class AssetManagementService {
 
     public AssetSaveResponseDTO checkInAssets(AssetSaveRequestListDTO req, String calledFrom, String remoteHost, String absPath) throws Exception {
         AssetSaveResponseDTO assetSave = new AssetSaveResponseDTO();
-
-        String loginId, businessUnit;
+        String loginId;
+        String businessUnit;
+        
         loginId = req.getSaveRequests().get(0).getLoginId();
         businessUnit = req.getSaveRequests().get(0).getBusinessUnit();
         try {
@@ -277,21 +270,18 @@ public class AssetManagementService {
              * if any during save.
              */
             assetSave.setIsAssetUpdated(Boolean.TRUE);
-            if (assetSave.getIsAssetUpdated() && !StringHelper.isNullorEmpty(calledFrom)) {
-                if (calledFrom.equals("HANDHELD_ASSET")) {
-                    GTransactionAudit gTransactionAuditObj = new GTransactionAudit();
-                    gTransactionAuditObj.setLoginId(loginId);
-                    gTransactionAuditObj.setApplicationId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
-                    gTransactionAuditObj.setBusinessUnit(businessUnit);
-                    gTransactionAuditObj.setTransactionType(EnumTypes.HANDHELD_ASSET_TRANSACTION_TYPE.TOOL_CHECK_IN.toString());
-                    gTransactionAuditObj.setTransactionQuantity(req.getSaveRequests().size());
-                    gTransactionAuditObj.setMachine(remoteHost);
-                    gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
-                    Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
-                    if (!isInsertedInGTransactionAudit) {
-                        assetSave.setMessage("Entry in G Transaction Audit was failed.");
-                    }
-
+            if (assetSave.getIsAssetUpdated() && !isNullorEmpty(calledFrom) && "HANDHELD_ASSET".equals(calledFrom)) {
+                GTransactionAudit gTransactionAuditObj = new GTransactionAudit();
+                gTransactionAuditObj.setLoginId(loginId);
+                gTransactionAuditObj.setApplicationId(EnumTypes.APPLICATION_ID.HANDHELD_ASSET.toString());
+                gTransactionAuditObj.setBusinessUnit(businessUnit);
+                gTransactionAuditObj.setTransactionType(EnumTypes.HANDHELD_ASSET_TRANSACTION_TYPE.TOOL_CHECK_IN.toString());
+                gTransactionAuditObj.setTransactionQuantity(req.getSaveRequests().size());
+                gTransactionAuditObj.setMachine(remoteHost);
+                gTransactionAuditObj.setServerName(InetAddress.getLocalHost().getHostName());
+                Boolean isInsertedInGTransactionAudit = gTransactionAuditDAO.insertIntoGTransactionAudit(gTransactionAuditObj);
+                if (!isInsertedInGTransactionAudit) {
+                    assetSave.setMessage("Entry in G Transaction Audit was failed.");
                 }
             }
         } finally {
@@ -401,15 +391,14 @@ public class AssetManagementService {
 
     public AssetSaveResponseDTO updateAssetUsageIPs(AssetUsageSaveRequestListDTO req) throws Exception {
         AssetSaveResponseDTO saveUsageResponse = new AssetSaveResponseDTO();
-        RecordToolUsageResponseDTO usageResp;
-
-        Boolean result = false;
+        
+        //Boolean result = false;
         for (RecordToolUsageRequestDTO usageReq : req.getAssetUsages()) {
             IpToolUsageRequestDTO ipToolUsageReq = new IpToolUsageRequestDTO();
             ipToolUsageReq.setBusinessUnit(usageReq.getBusinessUnit());
             ipToolUsageReq.setIpsn(usageReq.getModuleSn());
 
-            IpToolUsageResponseDTO ipToolUsageResp = ipToolUsageService.getIpToolUsage(ipToolUsageReq);
+            ipToolUsageService.getIpToolUsage(ipToolUsageReq);
 
             //if (!ipToolUsageResp.getIpToolUsage().isEmpty()) {
             IpToolUsageDTO dto = new IpToolUsageDTO();
@@ -424,7 +413,7 @@ public class AssetManagementService {
             dto.setToolNum(usageReq.getToolNum());
             //dto.setToolNumDesc(usageReq.getToolNumDesc());
 
-            IpToolUsageSaveResponseDTO saveToolResp = ipToolUsageService.saveTool(dto);
+            ipToolUsageService.saveTool(dto);
             //}
 
 //            usageResp = toolUsageService.updateToolUsageIP(usageReq);
@@ -571,6 +560,7 @@ public class AssetManagementService {
     }
 
     private Date calculateToolDueDate(AssetSaveRequestDTO asset, GtMaster gtMaster, GtType gtType) throws SQLException {
+        if(gtMaster == null){}
         int defaultNumDays = 0;
         Date dueDate = null;
         Date currentDate = dateUtils.getCurrentDBDate();
@@ -660,10 +650,9 @@ public class AssetManagementService {
         Date currentDBDate = dateUtils.getCurrentDBDate();
         Date resultDueDate = pm.getPmDueDate();
 
-        if (pm.getIntervalsQtyToDate().compareTo(pm.getPmIntervalFrequency().add(pm.getPmLastIntervalCompleted())) >= 0) {
-            if (isNull(resultDueDate) || resultDueDate.after(currentDBDate)) {
-                resultDueDate = currentDBDate;
-            }
+        if (pm.getIntervalsQtyToDate().compareTo(pm.getPmIntervalFrequency().add(pm.getPmLastIntervalCompleted())) >= 0 &&
+                isNull(resultDueDate) || resultDueDate.after(currentDBDate)) {
+            resultDueDate = currentDBDate;
         }
 
         return resultDueDate;

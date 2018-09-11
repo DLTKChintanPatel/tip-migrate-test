@@ -5,7 +5,17 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
+import com.tiptech.tipqaservices.service.ItemMasterService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -15,4 +25,25 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ItemMasterCodeMaintController")
 public class ItemMasterCodeMaintController {
     
+    final static Logger logger = LogManager.getLogger(ItemMasterCodeMaintController.class);
+    
+    @Autowired
+    private ItemMasterService itemMasterService;
+
+    @RequestMapping(value = "itemMaster/getItemMasterList", method = RequestMethod.PUT)
+    public @ResponseBody GetItemMasterQueryResponseDTO getItemMasterQueryResult(@RequestBody GetItemMasterQueryRequestDTO req) {
+        GetItemMasterQueryResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = itemMasterService.getItemMasterQueryResult(req);
+            }
+        } catch (Throwable e) {
+            response = new GetItemMasterQueryResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

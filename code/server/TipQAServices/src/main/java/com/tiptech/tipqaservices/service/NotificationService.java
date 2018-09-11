@@ -1,4 +1,4 @@
-// LINT_TAG 3F42C10837A5BDFC0F824B7134B5FC8AB6E57F89AE4E17CA39C84154D8C954CD
+// LINT_TAG 59E1E17183B812DA51074A31AEC0D5A53385AEB8FFE8A2F821466DE56443524E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -199,9 +198,9 @@ public class NotificationService {
                         String smppPort = PropertyUtil.getSystemPropertiesValue("SMPP_PORT");
                         String smppUserName = PropertyUtil.getSystemPropertiesValue("SMPP_USERNAME");
                         String smppPassword = PropertyUtil.getSystemPropertiesValue("SMPP_PASSWORD");
-                        String systemId = session.connectAndBind(smppHost, Integer.parseInt(smppPort), new BindParameter(BindType.BIND_TX, smppUserName, smppPassword, "cp", TypeOfNumber.UNKNOWN, NumberingPlanIndicator.UNKNOWN, null));
+                        session.connectAndBind(smppHost, Integer.parseInt(smppPort), new BindParameter(BindType.BIND_TX, smppUserName, smppPassword, "cp", TypeOfNumber.UNKNOWN, NumberingPlanIndicator.UNKNOWN, null));
                         try {
-                        String messageId = session.submitShortMessage("CMT",
+                        session.submitShortMessage("CMT",
                             TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, "1616",
                             TypeOfNumber.INTERNATIONAL, NumberingPlanIndicator.UNKNOWN, phoneNumber,
                             new ESMClass(), (byte)0, (byte)1,  TIME_FORMATTER.format(new Date()), null,

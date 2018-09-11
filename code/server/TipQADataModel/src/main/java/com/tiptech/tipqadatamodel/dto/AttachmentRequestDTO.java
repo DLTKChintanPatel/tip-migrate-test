@@ -1,3 +1,4 @@
+// LINT_TAG 35C69804DB0B01EF3D7C57A78F11A41AFF6E843254B57A6BBD42865673257F02
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;

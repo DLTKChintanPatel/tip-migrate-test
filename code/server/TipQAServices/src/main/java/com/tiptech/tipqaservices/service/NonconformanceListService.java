@@ -1,3 +1,4 @@
+// LINT_TAG 4678ADE005544E2F3FDD74679D2F803B14116F7F98D5759CE7D0086E13D9D19C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -22,10 +24,12 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.time.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -75,19 +79,32 @@ public class NonconformanceListService {
         String partNum = request.getPartNum();
         List<String> serialsList = request.getSerialsList();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
         if (businessUnit != null) {
             businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         }
         
-        if ("".equals(orderNum)) orderNum = null;
-        if ("".equals(operation)) operation = null;
-        if ("".equals(stepOrder)) stepOrder = null;
-        if ("".equals(subStepOrder)) subStepOrder = null;
-        if ("".equals(partNum)) partNum = null;
-        if (serialsList != null){
-            if (serialsList.isEmpty()) serialsList = null;
-        }        
+        if ("".equals(orderNum)) {
+            orderNum = null;
+        }
+        if ("".equals(operation)) {
+            operation = null;
+        }
+        if ("".equals(stepOrder)) {
+            stepOrder = null;
+        }
+        if ("".equals(subStepOrder)) {
+            subStepOrder = null;
+        }
+        if ("".equals(partNum)) {
+            partNum = null;
+        }
+        if (serialsList != null && serialsList.isEmpty()) {
+            serialsList = null;
+        }
+        
         //Convert serialsList to string format expected by DAO:
         String serials = "";
         if (serialsList != null){    
@@ -118,14 +135,17 @@ public class NonconformanceListService {
         if(isNull(request)){
             throw new IllegalArgumentException(objToString(request, NonconformanceListRequestDTO.class));
         }
-        Long ipsn = request.getIpsn();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
         String serialNumber = request.getSerialNumber();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(orderNum)) orderNum = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
+        if ("".equals(orderNum)) {
+            orderNum = null;
+        }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
         response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(businessUnit, masterBusinessUnit, orderNum, serialNumber));
         return response;
@@ -425,7 +445,7 @@ public class NonconformanceListService {
         }
     }
 
-    private void addShowTrace(QueryOptionsDTO qOptions) {
+    private void addShowTrace() {
         // TODO waiting on spec
 
         // add fields to select
@@ -452,12 +472,72 @@ public class NonconformanceListService {
                     }
                     break;
                 case "SHAND_CAUSE_CODE":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE ")) {
+                        String join = "LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_C ")) {
+                        String join = "LEFT JOIN NCLINE_C NCLINE_C ON NCLINE.NCSN = NCLINE_C.NCSN AND NCLINE.NC_LETTER = NCLINE_C.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D ")) {
+                        String join = "LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
                     break;
                 case "SHAND_NDATE":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NONCONFORM_HIST ")) {
+                        String join = "LEFT JOIN NONCONFORM_HIST ON NONCONFORM_HIST.NCSN = NONCONFORM.NCSN AND NONCONFORM_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NC_TASK_PLAN_HIST ")) {
+                        String join = "LEFT JOIN NC_TASK_PLAN_HIST ON NC_TASK_PLAN_HIST.NCSN = NONCONFORM.NCSN AND NC_TASK_PLAN_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_HIST ON NCLINE_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_D_HIST ON NCLINE_D_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_D_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_C_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_C_HIST ON NCLINE_C_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_C_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_CLS_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_CLS_HIST ON NCLINE_CLS_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_CLS_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
                     break;
                 case "SHAND_REF_DESIGNATOR":
                     break;
                 case "SHAND_WHO_MODIFIED":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NONCONFORM_HIST ")) {
+                        String join = "LEFT JOIN NONCONFORM_HIST ON NONCONFORM_HIST.NCSN = NONCONFORM.NCSN AND NONCONFORM_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NC_TASK_PLAN_HIST ")) {
+                        String join = "LEFT JOIN NC_TASK_PLAN_HIST ON NC_TASK_PLAN_HIST.NCSN = NONCONFORM.NCSN AND NC_TASK_PLAN_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_HIST ON NCLINE_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_D_HIST ON NCLINE_D_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_D_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_C_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_C_HIST ON NCLINE_C_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_C_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_CLS_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_CLS_HIST ON NCLINE_CLS_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_CLS_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(0, join);
+                    }
                     break;
                 case "SHAND_DISP_PN":
                     break;
@@ -519,8 +599,98 @@ public class NonconformanceListService {
             isFirst = false;
         }
     }
+    
+    private void causeCode(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NCLINE.CAUSE_CODE");
+        columns.add("NCLINE_D.CAUSE_CODE");
+        columns.add("NCLINE_C.CA_CODE");
+        String template = curr.getOp().getTemplate();
+        List vals = curr.getValues();
+        String temp = vals.get(0).toString();
+        boolean isFirst = true;
+        if("listtext".equals(curr.getOp().getValueType())) {
+            String key = "QBNCcauseCode";
+            temp = ":" + key;
+            variables.put(key, vals);
+        }
+        for(String col : columns) {
+            String crit = template.replace("col", col);
+            crit = crit.replace("snip", temp);
+            if(!isFirst) {
+                sql.append("\n OR ");
+            }
+            sql.append("(").append(crit).append(")");
+            isFirst = false;
+        }
+    }
+    
+    private void auditDateMod(StringBuilder sql, QuerySpecificDTO curr, Map<String, Date> dates) throws Throwable {
+        List<String> columns = new ArrayList<>();
+        columns.add("NONCONFORM_HIST.DATE_MODIFIED");
+        columns.add("NC_TASK_PLAN_HIST.DATE_MODIFIED");
+        columns.add("NCLINE_HIST.NDATE");
+        columns.add("NCLINE_D_HIST.NDATE");
+        columns.add("NCLINE_C_HIST.NDATE");
+        columns.add("NCLINE_CLS_HIST.NDATE");
+        String template = curr.getOp().getTemplate();
+        List vals = curr.getValues();
+        Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+        List<String> dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBNCdateMod", 0 );
+        //
+        String temp = "";
+        String temp2 = "";
+        switch ( dateres.size() ) {
+            case 2:
+                temp2 = dateres.get(1);
+            case 1:
+                temp = dateres.get(0);
+            default:
+                break;
+        }
+        //
+        boolean isFirst = true;
+        for(String col : columns) {
+            String crit = template.replace("col", col);
+            crit = crit.replace("snip2", temp2);
+            crit = crit.replace("snip", temp);
+            if(!isFirst) {
+                sql.append("\n OR ");
+            }
+            sql.append("(").append(crit).append(")");
+            isFirst = false;
+        }
+    }
+    
+    private void auditWhoMod(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NONCONFORM_HIST.WHO_MODIFIED");
+        columns.add("NC_TASK_PLAN_HIST.WHO_MODIFIED");
+        columns.add("NCLINE_HIST.LOGINID");
+        columns.add("NCLINE_D_HIST.LOGINID");
+        columns.add("NCLINE_C_HIST.LOGINID");
+        columns.add("NCLINE_CLS_HIST.LOGINID");
+        String template = curr.getOp().getTemplate();
+        List vals = curr.getValues();
+        String temp = vals.get(0).toString();
+        boolean isFirst = true;
+        if("listtext".equals(curr.getOp().getValueType())) {
+            String key = "QBNCauditWhoMod";
+            temp = ":" + key;
+            variables.put(key, vals);
+        }
+        for(String col : columns) {
+            String crit = template.replace("col", col);
+            crit = crit.replace("snip", temp);
+            if(!isFirst) {
+                sql.append("\n OR ");
+            }
+            sql.append("(").append(crit).append(")");
+            isFirst = false;
+        }
+    }
 
-    private void specialHandling(QueryOptionsDTO qOptions) {
+    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
@@ -552,12 +722,36 @@ public class NonconformanceListService {
                     criteria.set(critIdx, sql.toString());
                     break;
                 case "SHAND_CAUSE_CODE":
+                    if(!curr.isFirst()) {
+                        sql.append(curr.getRelation());
+                        sql.append(" ");
+                    }
+                    sql.append("(");
+                    causeCode(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
                     break;
                 case "SHAND_NDATE":
+                    if(!curr.isFirst()) {
+                        sql.append(curr.getRelation());
+                        sql.append(" ");
+                    }
+                    sql.append("(");
+                    auditDateMod(sql, curr, qOptions.getDates());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
                     break;
                 case "SHAND_REF_DESIGNATOR":
                     break;
                 case "SHAND_WHO_MODIFIED":
+                    if(!curr.isFirst()) {
+                        sql.append(curr.getRelation());
+                        sql.append(" ");
+                    }
+                    sql.append("(");
+                    auditWhoMod(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
                     break;
                 case "SHAND_DISP_PN":
                     break;
@@ -574,7 +768,7 @@ public class NonconformanceListService {
         }
     }
 
-    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace) throws Exception {
+    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace) throws Throwable {
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -585,7 +779,7 @@ public class NonconformanceListService {
         if(showLine != null && showLine.booleanValue()) {
             // handle showTrace
             if(showTrace != null && showTrace.booleanValue()) {
-                addShowTrace(qOptions);
+                addShowTrace();
             }
             addShowLine(qOptions);
         }
@@ -594,12 +788,7 @@ public class NonconformanceListService {
             specialHandling(qOptions);
         }
 
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);
-        List<String> suppliers = new ArrayList<String>(); 
-        if (ignoreSupplierRestriction == null || !ignoreSupplierRestriction) {
-            suppliers = userInfo.getSuppliers();
-        }
-        
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
         List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
@@ -688,7 +877,7 @@ public class NonconformanceListService {
     }
     
     // TODO Remove
-    public NcSQMListResponseDTO getListNc() throws Exception {
+    public NcSQMListResponseDTO getListNc() throws Throwable {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         return queryList(qOptions, false, false, false);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 7BCFA48E1FF4FC6FBB5638E73D32BBF463D84007968550FE75B7531D8989DDFF
+// LINT_TAG 5736579522CD200ECBE0CAF73A3E1E00F1804AE8D4291FB911640925C6DE4697
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -107,6 +107,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
+import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
@@ -125,6 +126,8 @@ import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
+import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
@@ -1429,7 +1432,7 @@ public class NonconformanceService {
         // This shouldn't occur here, it should have been caught from client
         //  call to validateNcRcvrWoPn. But this acts as a last sanity check
         //  to ensure we don't save invalid data.
-        if (!isRcvrWoPnMatching(aNonconformance, aType)) {
+        if (!isRcvrWoPnMatching(aNonconformance)) {
             switch (aType.getForceMatchingPart()) {
                 case "M":
                     if (!userAcceptedWarnings) {
@@ -1465,14 +1468,12 @@ public class NonconformanceService {
         return response;
     }
     
-    private boolean isRcvrWoPnMatching(Nonconform aNonconformance, NcType aType) throws Exception {
+    private boolean isRcvrWoPnMatching(Nonconform aNonconformance) throws Exception {
         boolean response = true;
         RiRecord receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
         GWorkOrders wo = workOrderDAO.getGWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit());
-        if (!isNull(receiver) && !isNull(wo)) {
-            if (!receiver.getPartNumber().equals(wo.getPartNumber())) {
-                response = false;
-            } 
+        if (!isNull(receiver) && !isNull(wo) && !receiver.getPartNumber().equals(wo.getPartNumber())) {
+            response = false;
         }
         return response;
     }
@@ -2348,6 +2349,77 @@ public class NonconformanceService {
             ncRecord.setWhoModified(request.getLoginId());
             ncRecord.setDateModified(dateUtils.getCurrentDBDate());
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
+    }
+    
+    public CheckModifyDTO checkModifyNcline(NcLetterRequestDTO req) throws Exception {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(req.getNcsn(), req.getBusinessUnit(), req.getNcLetter());
+        if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || !("F".equals(nclineCaCo.getIsLetterDeleted())))) {
+            found = true;
+        } else {
+            List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+            for(NclineD nclineD : nclinesD) {
+                if(nclineD.getNcLetter() == req.getNcLetter() &&
+                        (nclineD.getIsLetterDeleted() == null || !("F".equals(nclineD.getIsLetterDeleted())))) {
+                    found = true;
+                    break;
+                }
+            }
+            if(!found) {
+                List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+                for(NclineCls nclineCls : nclinesCls) {
+                    if(nclineCls.getNcLetter() == req.getNcLetter() &&
+                        (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
+    public CheckModifyDTO checkModifyNclineC(NcLetterRequestDTO req) throws Exception {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
+        for (NclineD nclineD : nclinesD) {
+            if (nclineD.getNcLetter() == req.getNcLetter()
+                    && (nclineD.getIsLetterDeleted() == null || !("F".equals(nclineD.getIsLetterDeleted())))) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+            for (NclineCls nclineCls : nclinesCls) {
+                if (nclineCls.getNcLetter() == req.getNcLetter() &&
+                        (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                    found = true;
+                    break;
+                }
+            }
+        }
+        response.setModifiable(!found);
+        return response;
+    }
+    
+    public CheckModifyDTO checkModifyNclineD(NcLetterAndLineRequestDTO req) throws Exception {
+        CheckModifyDTO response = new CheckModifyDTO();
+        boolean found = false;
+        List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+        for (NclineCls nclineCls : nclinesCls) {
+            if (nclineCls.getNcLetter() == req.getNcLetter() &&
+                    nclineCls.getLineNumber() == req.getLineNumber() &&
+                    (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                found = true;
+                break;
+            }
+        }
+        response.setModifiable(!found);
+        return response;
     }
 
     public NonconformanceDTO getNcRecord(NonconformanceGetRequestDTO aRequest) throws Exception {

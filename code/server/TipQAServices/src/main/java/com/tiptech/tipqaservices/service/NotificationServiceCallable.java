@@ -1,4 +1,4 @@
-// LINT_TAG 422697616FAA52F279E7089CFA0B65718FFCA8705468D678C1D16BAC13FFF22E
+// LINT_TAG A9A89ACFEF1B9C97A172FD305C34E840E1780C9C475376959BF0DD7D0D44BF6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SendNotificationResponseDTO;
 import java.util.concurrent.Callable;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
 import org.springframework.stereotype.Service;

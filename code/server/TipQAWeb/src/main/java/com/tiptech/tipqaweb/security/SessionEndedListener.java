@@ -1,3 +1,4 @@
+// LINT_TAG 5FA870F249122C8B67995B768F1A7B3AFEAB3CE22F5C49E2F28C16E96077E09
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqaweb.security;
 
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import javax.servlet.ServletContext;
