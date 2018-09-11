@@ -1,4 +1,4 @@
-// LINT_TAG 53A56FDAC3654E09C7E7F4BFA9D29DD8ABAFE65D6B7C011D64E4A68897F6C3B6
+// LINT_TAG CA373C43BDAAED502CCB09982AADCC4A0D2C917A8D1888911A7EBB1CCDFDB8E2
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -46,8 +46,12 @@ public class CriteriaService {
         String businessUnit = request.getBusinessUnit();
         String critCode = request.getCritCode();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(critCode)) critCode = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
+        if ("".equals(critCode)) {
+            critCode = null;
+        }
         SingleCommonCriteriaLookupDTO singleCriteria = criteriaDAO.lookupSingleCommonCriteria(businessUnit, critCode, request.getCritRev());
         BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(singleCriteria.getPlanCode(), singleCriteria.getPercentQty(), request.getLotQty());
         SingleCommonCriteriaLookupResponseDTO response = new SingleCommonCriteriaLookupResponseDTO(singleCriteria, sampleSize);
@@ -78,6 +82,10 @@ public class CriteriaService {
             }
         }
         if(!StringHelper.isNullorEmpty(request.getOperationCode())){
+            if(request.getOperationCode().contains("%") || request.getOperationCode().contains("_")){
+                response.setMessage("INVALID_OPERATION");
+                return response;
+            }
             boolean opCodeExists = operationCodeService.doesOperationCodeExist(request.getOperationCode(), businessUnitList);
             if(!opCodeExists){
                 response.setMessage("INVALID_OPERATION");

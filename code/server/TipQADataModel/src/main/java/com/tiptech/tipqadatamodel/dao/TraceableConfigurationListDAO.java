@@ -1,4 +1,4 @@
-// LINT_TAG 4425A5A00C88E8A05F39AD1F1A0B639F2583857854B559A2AB8C70B415EF8EF
+// LINT_TAG 628CD8AEA093A2A848CED2312E1A0199A893B27430041D66460FD5A7F528F5C4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TraceableConfigurationListDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -118,9 +119,13 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 
     public String checkWOasLotCode(String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("select WORK_ORDER_AS_LOT_CODE from (select * from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit \n");
-        sql.append("order by BUSINESS_UNIT_REV desc) \n");
-        sql.append("where rownum = 1 \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append("select WORK_ORDER_AS_LOT_CODE from (select * from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit \n");
+            sql.append("order by BUSINESS_UNIT_REV desc) \n");
+            sql.append("where rownum = 1 \n");
+        }else{
+            sql.append("select TOP 1 WORK_ORDER_AS_LOT_CODE from G_BUSINESS_UNIT where BUSINESS_UNIT = :businessUnit order by BUSINESS_UNIT_REV desc; ");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

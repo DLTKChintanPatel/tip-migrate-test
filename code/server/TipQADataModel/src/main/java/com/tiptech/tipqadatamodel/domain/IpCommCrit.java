@@ -1,4 +1,4 @@
-// LINT_TAG 36BE1447911DA7C4A039BD0B4899554D112CFAF08325F3AF5282C72049C16242
+// LINT_TAG 660913962D59EAC27131F5070FFCDAE76226C167000647337FF97EBE97A54BCE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -7,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCommCritIntfc;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -48,8 +50,8 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
      private String referenceLocation;
      private String accountability;
      private String approvedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private long attachmentGrpTemplate;
@@ -70,8 +72,8 @@ public class IpCommCrit  implements java.io.Serializable, IpCommCritIntfc {
      private Long reviewCommentsMtsn;
      private String isReviewTextRevised;
      private String completedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateCompleted;
      private String prvntIfPriorCritIncmp;
      private Long critCodeOrder;

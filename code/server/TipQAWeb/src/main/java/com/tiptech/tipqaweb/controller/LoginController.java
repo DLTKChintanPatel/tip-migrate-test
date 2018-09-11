@@ -1,10 +1,10 @@
+// LINT_TAG 15D088E49023DB5DE89C867D28793AB6A563EF686FE64E660918265E0D0CCF6F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
@@ -140,7 +140,7 @@ public class LoginController {
             response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);     
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
@@ -175,16 +175,12 @@ public class LoginController {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
                 //We do not need to worry about password because user is already authenticated by third party
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), grantedAuths);     
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
                 setSessionTimeout(response, request);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
@@ -202,8 +198,8 @@ public class LoginController {
    }
     
     @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
-        UserLoginResponseDTO response = null;
+    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
+        UserLoginResponseDTO response = new UserLoginResponseDTO();
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
             String username = userLoginRequestDTO.getLoginId();
@@ -211,33 +207,23 @@ public class LoginController {
             logger.info("Username: "+ username + ", Sessionid: "+ request.getSession().getId());
             login.setLoginId(username);
             login.setPassword(password); 
-            
-            try {
                 login.setRemoteHost(request.getRemoteHost());
-                //Todo: Change appplication id when we finalize it for Supplier Management // Using SFS for now
-                if(StringHelper.isNullorEmpty(userLoginRequestDTO.getModuleId())){
-                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""));
-                }else{
-                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS, context.getRealPath(""));
-                }
-            } catch (Throwable e) {
-                e.printStackTrace();
-                throw new AuthenticationServiceException(e.getMessage());
+            //If module id doesn't work in request then default it to SQM for now
+            if(userLoginRequestDTO.getModuleId() != null && "SFE".equals(userLoginRequestDTO.getModuleId())) {
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""));
+            } else {
+                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM, context.getRealPath(""));
             }
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
                 //We do not need to worry about password because user is already authenticated by third party
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, password, response.getIsSupplier(), response.getModuleId(), grantedAuths);     
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
                 setSessionTimeout(response, request);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
@@ -253,35 +239,40 @@ public class LoginController {
    @RequestMapping(value = "/sqm/getUser", method = RequestMethod.PUT)
     public UserLoginResponseDTO sqmGetUser(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        UserLoginResponseDTO response = null;
+        UserLoginResponseDTO response = new UserLoginResponseDTO();
         logger.info("sessionId :"+request.getSession().getId());
         logger.info("authentication.getName :"+authentication.getName());
         UserLoginRequestDTO requestDTO = new UserLoginRequestDTO();
         boolean addTipInfoToAuth = false; 
+        String applicationId = null;
         try{
             SAMLCredential credential = (SAMLCredential)authentication.getCredentials();
             logger.info("credential:"+ credential); 
             logger.info("credential attribute:"+ credential.getAttributes().toString()); 
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
+            requestDTO.setModuleId(credential.getAttributeAsString("moduleId"));
+            applicationId = credential.getAttributeAsString("moduleId");
             addTipInfoToAuth = true;
         }catch(Exception e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
+            applicationId = userInfo.getApplicationId().toString();
             if(!isNull(userLoginRequestDTO) && !isNullorEmpty(userLoginRequestDTO.getBusinessUnit())){
                 requestDTO.setBusinessUnit(userLoginRequestDTO.getBusinessUnit());
             }
         }       
         try {
             requestDTO.setRemoteHost(request.getRemoteHost());
-            if(EnumTypes.APPLICATION_ID.SFS == userInfo.getApplicationId()){
-                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
-            }else{
+            //If module id doesn't work in request then default it to SQM for now
+            if(applicationId != null && "SFE".equals(applicationId)) {
+                response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""));
+            } else {
                 response = userService.login(requestDTO, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
             }
             if (addTipInfoToAuth) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", grantedAuths);     
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), requestDTO.getLoginId(), "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);     
                 authentication = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
@@ -320,15 +311,11 @@ public class LoginController {
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
 //                final UserDetails principal = new User(username, password, grantedAuths);
 //                final Authentication auth = new UsernamePasswordAuthenticationToken(principal, password, grantedAuths);
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 return response.getMessage();
 //                throw new UsernameNotFoundException(message);
             }
@@ -342,16 +329,21 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/sqm/callback", method = RequestMethod.POST)
-    public String sqmCallback(String username, String businessUnit, HttpServletRequest request){
+    public String sqmCallback(String username, String businessUnit, String moduleId, HttpServletRequest request){
          try {
           
             UserLoginRequestDTO login = new UserLoginRequestDTO();
             login.setLoginId(username);
             login.setBusinessUnit(businessUnit); 
+            login.setModuleId(moduleId);
             UserLoginResponseDTO response = null;
             try {
                 login.setRemoteHost(request.getRemoteHost());
-                response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
+                if("SFE".equals(moduleId)) {
+                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED, context.getRealPath(""));
+                } else {
+                    response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
+                }
             } catch (Throwable e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
@@ -359,15 +351,11 @@ public class LoginController {
             if (Objects.nonNull(response) && response.isIsAuthenticated()) {
                 final List<GrantedAuthority> grantedAuths = new ArrayList<>();
                 grantedAuths.add(new SimpleGrantedAuthority("ROLE_USER"));
-                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
+                final UserDetails principal = new TipUser(response.getBusinessUnit(), request.getRemoteHost(), username, "none", response.getIsSupplier(), response.getModuleId(), grantedAuths);  //We do not need to worry about password because user is already authenticated by third party
                 final Authentication auth = new UsernamePasswordAuthenticationToken(principal, "none", grantedAuths);
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 return response.getMessage();
             }
         } catch (Exception e) {
@@ -390,7 +378,7 @@ public class LoginController {
         UserLoginResponseDTO response = null;
         try {
             if (userLoginRequestDTO != null && userLoginRequestDTO.validate()) {
-                response = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.IFRAME.toString());
+                response = userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.IFRAME.toString(), false);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);

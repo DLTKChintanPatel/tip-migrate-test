@@ -1,3 +1,4 @@
+// LINT_TAG 62AADC662CC2FFF1534D8C6A542E1E5135F8DBD66FF43D490A5AC2C9D5D54ECB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,7 +23,6 @@ import com.tiptech.tipqaservices.dto.SiIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.SiIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateRequestDTO;
 import com.tiptech.tipqaservices.dto.SiInitiateResponseDTO;
-import com.tiptech.tipqaservices.dto.SiListRequestDTO;
 import com.tiptech.tipqaservices.dto.SiListResponseDTO;
 import com.tiptech.tipqaservices.dto.SiPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SiRecordsRequestDTO;
@@ -228,7 +228,7 @@ public class SourceInspectionController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(req.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Throwable th) {
             response = new SaveSourceInspectionRowRequestDTO();
@@ -293,7 +293,7 @@ public class SourceInspectionController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getWhoModified());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
