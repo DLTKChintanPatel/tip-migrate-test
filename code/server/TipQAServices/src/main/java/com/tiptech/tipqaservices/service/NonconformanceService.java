@@ -1,4 +1,4 @@
-// LINT_TAG AFC101BBCE0420D36C520BF3187DF239D48805C61370688D37F7D9D0543D2369
+// LINT_TAG 5736579522CD200ECBE0CAF73A3E1E00F1804AE8D4291FB911640925C6DE4697
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1404,7 +1404,7 @@ public class NonconformanceService {
         validation = ValidationType.fromString(aType.getProjectValidate());
         resultPair = validationService.validateProject(aNonconformance.getNcProject(), aNonconformance.getBusinessUnit(), validation, aType.getUseProgramToProject(), aNonconformance.getNcProgramcode());
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("ncPo", validation.getText());
+            fails.put("ncProject", validation.getText());
         }
 
         // rjw 4/26/2018: WR-II-35481-0122.04
@@ -1428,18 +1428,18 @@ public class NonconformanceService {
                 fails.put("siteCode", validation.getText());
             }
         }
-
+        
         // This shouldn't occur here, it should have been caught from client
         //  call to validateNcRcvrWoPn. But this acts as a last sanity check
         //  to ensure we don't save invalid data.
-        if (!isNcRcvrWoPnValid(aNonconformance, aType)) {
+        if (!isRcvrWoPnMatching(aNonconformance)) {
             switch (aType.getForceMatchingPart()) {
                 case "M":
                     if (!userAcceptedWarnings) {
                         fails.put("ncRcvrWoPn", "L");
                     }
                     break;
-                case "N":
+                case "P":
                     fails.put("ncRcvrWoPn", "V");
                     break;
                 default:  // do nothing
@@ -1467,7 +1467,17 @@ public class NonconformanceService {
         }
         return response;
     }
-
+    
+    private boolean isRcvrWoPnMatching(Nonconform aNonconformance) throws Exception {
+        boolean response = true;
+        RiRecord receiver = receivingDAO.getRiRecord(aNonconformance.getBusinessUnit(), 0L, aNonconformance.getNcRecNum());
+        GWorkOrders wo = workOrderDAO.getGWorkOrder(aNonconformance.getWorkOrder(), aNonconformance.getBusinessUnit());
+        if (!isNull(receiver) && !isNull(wo) && !receiver.getPartNumber().equals(wo.getPartNumber())) {
+            response = false;
+        }
+        return response;
+    }
+    
     public BaseDTO validateNcWorkFlow(BaseNonconformanceDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         Boolean valid = true;

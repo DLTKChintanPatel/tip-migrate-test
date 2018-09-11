@@ -1,9 +1,13 @@
+// LINT_TAG EEB5D36C8255DA3197E2C62884FF707DD780D1C1EB01A10DB10F8935C025B6AF
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class GBinLocationCodes implements java.io.Serializable {
     private long gBinLocationCodesPk;
     private String binLocationCode;
     private String binLocationCodeDesc;
+    @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
     private String fieldName;

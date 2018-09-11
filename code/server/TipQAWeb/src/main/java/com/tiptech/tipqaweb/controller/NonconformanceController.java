@@ -1,4 +1,4 @@
-// LINT_TAG A11B7DA6360283D8EBEA57837E9A4826DE578E92955563D2A915BC6FED86CBFC
+// LINT_TAG F2FA3E3FB96D4727DE98904494CCCB320AAD6CA78FAC1F3A25731C5EF5AB1471
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -192,7 +192,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -233,7 +233,7 @@ public class NonconformanceController {
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
 
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1117,7 +1117,7 @@ public class NonconformanceController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

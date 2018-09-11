@@ -1,3 +1,4 @@
+// LINT_TAG 7C5736D69672EDE42BA9ADD1FAD411F567745A6D1E5838D2CC930D9F0CC7E127
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,6 +7,8 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.facade.IpCriteriaIntfc;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -64,8 +67,8 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private String referenceLocation;
      private String accountability;
      private String approvedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateApproved;
      private String critStatus;
      private long attachmentGrpTemplate;
@@ -87,8 +90,8 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
      private Long reviewCommentsMtsn;
      private String isReviewTextRevised;
      private String completedBy;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateCompleted;
      private Long forceCompReplacementCount;
      private String hostMrpType;
@@ -560,7 +563,7 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     }
     public BigDecimal getQuantity() {
         if (this.quantity == null) {
-            return new BigDecimal("0");
+            return BigDecimal.ZERO;
         }
         return this.quantity;
     }
@@ -584,7 +587,7 @@ public class IpCriteria implements java.io.Serializable, IpCriteriaIntfc {
     }
     public BigDecimal getQuantityCount() {
         if (this.quantityCount == null) {
-            return new BigDecimal("0");
+            return BigDecimal.ZERO;
         }
         return this.quantityCount;
     }

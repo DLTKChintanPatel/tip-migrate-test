@@ -1,4 +1,4 @@
-// LINT_TAG D82BF5929AC28EFE104745112C293FEB57AF7ED768F72F3E66F8F2EC77789FB
+// LINT_TAG D290CC0275AC2A26D05BC06DD0732781BC30B516E8C587CC49F43CD9A55E2CB3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,21 @@ public class CustomElementDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUiElements.class);
         cr.add(Restrictions.eq("GUiElementsPk", elementPk));
+        GUiElements result = (GUiElements) cr.uniqueResult();
+        return result;
+    }
+    
+    public GUiElements getUiElementByElementId(long elementId) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(GUiElements.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
+        maxRevisionQuery.setProjection(proj);
+        
+        Criteria cr = session.createCriteria(GUiElements.class);
+        cr.add(Restrictions.eq("elementId", elementId));
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         GUiElements result = (GUiElements) cr.uniqueResult();
         return result;
     }

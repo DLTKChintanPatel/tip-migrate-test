@@ -1,4 +1,4 @@
-// LINT_TAG AE407F17AF38F9A556815845F077000BA5685A2A6D200D35A1C650DA40D47C49
+// LINT_TAG BD6A796C636CA144F907AE4ACEE2B5A9EF63675E4B210774185C242297969749
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -407,20 +407,28 @@ public class TraceableConfigurationListService {
                         response.setMessage("NO_TC_BOM_FOUND");
                         response.setPartRev(request.getPartRevision());
                     }
-                }
+                }   
             } else {
                 // When snSetup.getRevFromBomRecv() = "N" or "T"
                 if (!SnBomUpperHasNA) {
-                    if (bomUpperLevelList.size() == 1) {
-                        response.setPartRev(bomUpperLevelList.get(0).getUlPartRev());
-                        response.setMessage("SINGLE_TC_BOM_FOUND");
-                    } else if (bomUpperLevelList.size() > 1) {
-                        response.setSnBOMUpperList(bomUpperLevelList);
-                        response.setMessage("MULTIPLE_TC_BOM_FOUND");
-
-                    } else {
-                        response.setPartRev("N/A");
+                    SnBomUpper bomUpperLevel = null;
+                    bomUpperLevel = itemDAO.getsnBomUpperLevel(request.getPartNumber(), request.getWorkOrder(), request.getBusinessUnit());
+                    if (bomUpperLevel == null) {
+                        bomUpperLevel = itemDAO.getsnBomUpperLevel(request.getPartNumber(), "N/A", request.getBusinessUnit());
                     }
+                    if ("T".equals(snSetup.getUseAllRevsWhenUsingBom()) && bomUpperLevel != null && !"N".equals(snSetup.getRevFromBomRecv())) {
+                        if (bomUpperLevelList.size() == 1) {
+                            response.setPartRev(bomUpperLevelList.get(0).getUlPartRev());
+                            response.setMessage("SINGLE_TC_BOM_FOUND");
+                        } else if (bomUpperLevelList.size() > 1) {
+                            response.setSnBOMUpperList(bomUpperLevelList);
+                            response.setMessage("MULTIPLE_TC_BOM_FOUND");
+
+                        } else {
+                            response.setPartRev("N/A");
+                        }
+                    }
+
                 } else {
                     response.setPartRev("N/A");
                 }

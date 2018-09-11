@@ -1,4 +1,4 @@
-// LINT_TAG 7E2BDB7C9A62CD2862E0B70992B777B5F41F302BA821684A31BA3669ECB12062
+// LINT_TAG 86EBB072B51E36F2D09988097CF37B04D8406B5880D5AA16DE10D4D18B77CF11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,9 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private List<CustomElementDataDTO> customElementsData;
     private String loginId;
     private long moduleSn;
+    private String workOrder;
+    private String operationCode;
+    private long stepOrder;
 
     public List<CustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
@@ -39,6 +42,30 @@ public class CustomElementSaveRequestDto extends BaseDTO {
 
     public void setModuleSn(long moduleSn) {
         this.moduleSn = moduleSn;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public String getOperationCode() {
+        return operationCode;
+    }
+
+    public long getStepOrder() {
+        return stepOrder;
     }
     
     public boolean validate() throws Exception {

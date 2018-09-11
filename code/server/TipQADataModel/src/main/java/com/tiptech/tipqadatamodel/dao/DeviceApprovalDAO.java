@@ -1,3 +1,4 @@
+// LINT_TAG AA0D4DF4EDA109C3A9732B4ACDD9A362045798958E1DF82F40CBD9A44E79C965
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -426,7 +427,6 @@ public class DeviceApprovalDAO {
     public List<DeviceApprovalCorrectDTO> getCorrectInfo(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder(200);
-        String response = "";
         sb.append("select c.canumber, c.ca_status, c.ca_who_resp, c.business_unit ");
         sb.append("from correct c, ncline nc ");
         sb.append("where nc.ncsn = :NCSN and nc.business_unit = :BUSINESS_UNIT ");
@@ -499,9 +499,10 @@ public class DeviceApprovalDAO {
 
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", snUpperLevel.getBusinessUnit());
-//        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) && (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
+        if (!nullOrEmpty(snUpperLevel.getUlSerialNumber()) ){
+//&& (isNullorEmpty(snSetup.getAlwDvaprSerialAccept()) || snSetup.getAlwDvaprSerialAccept().equals("T"))) {
             query.setParameter("BEGINNING_SN", snUpperLevel.getUlSerialNumber());
-//        }
+        }
 //        if(isNullorEmpty(snSetup.getShowAllNonUniqTraceByRi()) || snSetup.getShowAllNonUniqTraceByRi().equals("T")){
             if (!nullOrEmpty(snUpperLevel.getUlLotCode())) {
                 query.setParameter("LOT_CODE", snUpperLevel.getUlLotCode());
