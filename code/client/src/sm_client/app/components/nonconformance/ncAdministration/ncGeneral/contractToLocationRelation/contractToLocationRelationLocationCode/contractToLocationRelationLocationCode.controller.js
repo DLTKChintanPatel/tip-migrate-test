@@ -1,228 +1,383 @@
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
-import { openContractFindForm } from '../../../../../common/contractFindForm/contractFindForm.controller';
+import { openLocationFindForm } from '../../../../../common/locationFindForm/locationFindForm.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
 class contractToLocationRelationLocationCodeController extends contractToLocationRelationController {
-    constructor(contractToLocationRelationLocationCodeService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $timeout) {
+    constructor(contractToLocationRelationLocationCodeService, dataService, $state, contracttolocationrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('contractToLocationRelationLocationCode', dataService, contracttolocationrelationdomain, contractToLocationRelationLocationCodeService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
         this.scope = $scope;
+        this.$compile = $compile;
         this.domain = contracttolocationrelationdomain;
         this.contractToLocationRelationLocationCodeService = contractToLocationRelationLocationCodeService;
         this.userData = this.dataService.getUser().getUserData();
 
-        this.loadData();
+        this.contractToLocationRelationGridData = [];
+        this.gridListContainer = 'gridListContainer';
+        this.gridListConfig = this.getListGridConfigs();
+
+        if (this.domain.contractLocationData) {
+            this.contractToLocationRelationGridData = this.domain.contractLocationData;
+        }
+
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.disableDeleteButton = false;
+        this.multiSelectLocationFindForm = false;
+        this.newRec = 0;
+        this.continueModel = [];
+
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
 
         var self = this;
         $scope.$on('CONTRACT_CHANGED', function (event, arg) {
-            this.loadContractLocationRelList();
-            // self.locationCodeRelListGridData = self.domain.contractLocationData;
-            // if(self.locationCodeRelListGridData.length > 0){
-            //     self.selectedStepIndex = 0;
-            //     self.selectedStep = self.locationCodeRelListGridData[self.selectedStepIndex];
-            //     let dataGrid = getGridInstance( self.gridListContainer );
-            //     dataGrid.selectRows(self.selectedStep, false );
-            // }
-            // self.opRecordedEdited = false;
+            self.loadContractToLocationData();
+            self.contractToLocationRelationGridData = self.domain.contractLocationData;
+            if (self.contractToLocationRelationGridData.length > 0) {
+                self.selectedRelationIndex = 0;
+                self.selectedRelation = self.contractToLocationRelationGridData[self.selectedRelationIndex];
+                let dataGrid = getGridInstance(self.gridListContainer);
+                dataGrid.selectRows(self.selectedRelation, false);
+            }
+            self.relationDataEdited = false;
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.relationDataEdited) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#contractToLocationRelWarningModal').modal('show');
+            }
+        })
+
+        $scope.$on('tip:logout', () => {
+            $log.info("contractToLocationRelationLocationCode tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
         });
     }
 
-    loadData() {
-        this.loadContractLocationRelList();
-        this.contractToLocationRelationGridConfig = this.contractToLocationRelationSetGridConfig(this);
-    }
-
-    loadContractLocationRelList() {
-        if (this.domain.selectedContract) {
-            let params = {
-                businessUnit: this.domain.selectedContract.businessUnit,
-                contract: this.domain.selectedContract.contract,
-            }
-            this.dataService.getContractLocationData(params)
-                .then(data => {
-                    $log.info('contractLocationData: ', data);
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#contractToLocationRelWarningModal').modal('show');
-                    } else {
-                        if (data.data.contractLocationData) {
-                            this.contractToLocationRelationGridData = data.data.contractLocationData;
-                            this.originalContractToLocationRelationGridData = angular.copy(this.contractToLocationRelationGridData);
-                        } else {
-                            this.originalContractToLocationRelationGridData = angular.copy(this.contractToLocationRelationGridData);
-                        }
-                    }
-                });
+    loadContractToLocationData() {
+        let params = {
+            businessUnit: this.userData.businessUnit,
+            contract: this.domain.selectedContract.contract,
         }
+        this.dataService.getContractLocationData(params)
+            .then(data => {
+                $log.info('contractLocationData: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#contractToLocationRelWarningModal').modal('show');
+                }
+                else {
+                    this.domain.contractLocationData = data.data.contractLocationData;
+                }
+            });
     }
 
-    contractToLocationRelationSetGridConfig(self) {
-        let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.contractToLocationRelationLocationCodeService.getCriteriaGridColumns(this.vari[0]);
+    addLocationCodeRelation() {
+        var self = this;
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
+        let params = {
+            origBusinessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit,
+            GContractLocationRelPk: 0
+        }
+        this.contractToLocationRelationGridData.push(params);
+        this.selectedRelationIndex = this.contractToLocationRelationGridData.length - 1;
+        this.selectedRelation = this.contractToLocationRelationGridData[this.selectedRelationIndex];
+        this.newRec = this.selectedRelationIndex;
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+    }
+
+    deleteLocationCodeRelation() {
+        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        angular.element('#yesNoLocationRelWarningModal').modal('show');
+    }
+
+    modelClickYes() {
+        this.deleteRelation();
+    }
+
+    deleteRelation() {
+        let params = {
+            "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
+            "contract": this.domain.selectedContract.contract
+        };
+        this.dataService.deleteContractToLocationCode(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#contractToLocationRelWarningModal').modal('show');
+            } else {
+                this.contractToLocationRelationGridData.splice(this.selectedRelationIndex, 1);
+                if (this.contractToLocationRelationGridData.length > 0) {
+                    if (this.selectedRelationIndex == 0) {
+                        this.selectedRelation = this.contractToLocationRelationGridData[this.selectedRelationIndex];
+                    } else {
+                        this.selectedRelationIndex--;
+                        this.newRec = this.selectedRelationIndex;
+                        this.selectedRelation = this.contractToLocationRelationGridData[this.selectedRelationIndex];
+                    }
+                    let dataGrid = getGridInstance(this.gridListContainer);
+                    dataGrid.selectRows(this.selectedRelation, false);
+                }
+                this.contractToLocationRelationGridData = data.data.contractLocationData;
+                getGridInstance(this.gridListContainer).refresh();
+            }
+        });
+    }
+
+    saveLocationDataRelation() {
+        let data = [];
+        let param = {
+            "GContractLocationRelPk": 0,
+            "locateCode": this.selectedRelation.locateCode.toUpperCase(),
+            "businessUnit": this.userData.businessUnit
+        };
+        data.push(param);
+        this.saveContractToLocationRel(data);
+    }
+
+    rowCancelChanges() {
+        if (this.relationNewRecord == true) {
+            this.contractToLocationRelationGridData.splice(this.selectedRelationIndex, 1);
+            if (this.contractToLocationRelationGridData.length > 0) {
+                if (this.selectedRelationIndex == 0) {
+                    this.selectedRelation = this.contractToLocationRelationGridData[this.selectedRelationIndex];
+                } else {
+                    this.selectedRelationIndex--;
+                    this.newRec = this.selectedRelationIndex;
+                    this.selectedRelation = this.contractToLocationRelationGridData[this.selectedRelationIndex];
+                }
+                let dataGrid = getGridInstance(this.gridListContainer);
+                dataGrid.selectRows(this.selectedRelation, false);
+            }
+        } else {
+            this.selectedRelation = this.selectedRelationCopy;
+            this.contractToLocationRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
+        }
+
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+    }
+
+    getListGridConfigs() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = self.contractToLocationRelationLocationCodeService.getListGridColumns(this.vari[0], this.userData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editable = false;
-        gridConfig.export = {
-            "enabled": true
-        };
-        gridConfig.enableAppearanceFocusedRow = false;
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
-        gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'row',
-            "allowUpdating": !this.screenIsViewOnly,
-            "allowDeleting": !this.screenIsViewOnly,
-            "allowAdding": !this.screenIsViewOnly
+            "mode": 'cell',
+            "allowUpdating": true,
         };
-        gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
-        };
-        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
-            superOnContentReady(e);
-            e.component.selectRowsByIndexes(0);
-        };
-        gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
-            if (e.parentType == 'dataRow') {
-                if (e.dataField == 'locateCode') {
-                    e.editorOptions.maxLength = 20;
-                }
+            $log.info('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && !self.newRec) {
+                e.component.selectRowsByIndexes(0);
+                self.selectedRelationIndex = 0;
+                self.selectedRelation = self.contractToLocationRelationGridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.newRec);
             }
         };
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (self.relationDataEdited == false) {
+                self.selectedRelationIndex = self.contractToLocationRelationGridData.indexOf(e.selectedRowsData[0]);
+                self.selectedRelation = self.contractToLocationRelationGridData[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
+
+        };
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if (e.data.businessUnit != self.userData.businessUnit) {
+                // self.disableDeleteButton = true;
+                // e.component.columnOption("locateCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+            }
+            if (self.relationDataEdited == false) {
+                self.newRec = self.contractToLocationRelationGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRec);
+            } else {
+                e.cancel = true;
+            }
+            self.selectedRelationCopy = angular.copy(self.selectedRelation);
+
+        }
+
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if (e.data.origBusinessUnit != this.userData.businessUnit) {
+            var index = self.contractToLocationRelationGridData.indexOf(e.data);
+            if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
-            } else {
-                // e.component.columnOption( "statusCode", "allowEditing", false );
             }
         };
-        gridConfig.onRowInserted = (e) => {
-            this.gridClean = false;
-        };
-        gridConfig.onRowDeleted = (e) => {
-            this.gridClean = false;
-        };
-        gridConfig.onRowUpdating = (e) => {
-            e.newData.locateCode = e.newData.locateCode ? e.newData.locateCode.toUpperCase() : null;
-        };
-        gridConfig.onRowUpdated = (e) => {
-            let defer = $.Deferred();
-            this.saveRow(e.key, defer, e);
-            e.cancel = defer.promise();
-            this.gridClean = false;
-        };
-        gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
-            e.component.columnOption("locateCode", "allowEditing", true);
-        };
-        gridConfig.onCellPrepared = (e) => {
-            if (e.rowType == "data" && e.column.command == "edit") {
-                var $links = e.cellElement.find(".dx-link");
-                if (e.row.data.origBusinessUnit != this.userData.businessUnit) {
-                    $links.filter(".dx-link-edit").remove();
-                    $links.filter(".dx-link-delete").remove();
+
+        gridConfig.customizeColumns = (columns, index) => {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'locateCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.locateCode) {
+                            container.append(`${options.data.locateCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    };
                 }
-            }
+            });
+        };
 
-            if (e.rowType != "data" || !e.row.isEditing) {
-                return;
-            }
-            if (e.column.dataField === 'locateCode' && !e.row.inserted) {
-                //e.component.columnOption( "locateCode", "cssClass", 'readonly' );
-                e.component.columnOption("locateCode", "allowEditing", false);
-            }
-        };
-        gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
-            e.data.locateCode = e.data.locateCode ? e.data.locateCode.toUpperCase() : null;
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
 
-            let defer = $.Deferred();
-            this.insertRow(e.data, defer, e);
-            e.cancel = defer.promise();
-        };
-        gridConfig.onRowInserted = (e) => {
-            e.component.columnOption("locateCode", "allowEditing", false);
-        };
-        gridConfig.onRowRemoving = (e) => {
-            $log.info('onRowRemoving', e);
-            if (e.data.origBusinessUnit != this.userData.businessUnit) {
-                e.cancel = true;
-            } else {
-                let defer = $.Deferred();
-                this.deleteRow(e.data, defer);
-                e.cancel = defer.promise();
+            if (e.dataField == "locateCode") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.locateCode = args.value;
+                    self.relationDataEdited = true;
+                };
             }
         };
+
+
         return gridConfig;
     }
 
-    saveCriteria() {
-        this.loadContractLocationRelList();
-        this.gridClean = true;
-    }
-
-    cancelCriteria() {
-        this.contractToLocationRelationGridData = angular.copy(this.originalContractToLocationRelationGridData);
-        this.gridClean = true;
-    }
-
     //Find Form Start
+    openGridLocationFindForm(index) {
 
-    openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this, true);
+        let datagrid = getGridInstance(this.gridListContainer);
+        this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+
+        let findFormParams = {};
+        findFormParams.moduleType = "NC";
+
+        this.multiSelectLocationFindForm = false;
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this, findFormParams, false);
     }
 
-    contractFindFormGridClickOK(selectedRow) {
+    openLocationFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "NC";
 
-        this.queryData.contract = selectedRow[0].contract;
+        this.multiSelectLocationFindForm = true;
+        openLocationFindForm(this, findFormParams, true);
     }
 
-    contractFindFormGridClickOK(data) {
-        angular.element('#contractQuery').modal('hide');
+    locationFindFormGridClickOK(data) {
+        angular.element('#locationQuery').modal('hide');
+        if (this.multiSelectLocationFindForm) {
+            this.saveContractToLocationRel(data);
+        } else {
+            this.LocationGridkey.locateCode = data[0].locateCode;
+            this.LocationGridkey.description = data[0].locateCodeDesc;
+            this.LocationGridkey.revisedBy = this.userData.loginId;
+            this.LocationGridkey.dateRevised = this.getCurrentDate();
+        }
+
+    }
+    //Find Form End
+
+    saveContractToLocationRel(data) {
+        this.relationDataEdited = false;
+        this.relationNewRecord = false;
+        this.newRec = this.selectedRelationIndex;
+
         let params = {
-            "opToCritList": []
+            "gContractLocationRel": [],
+            "contract": null
         };
         for (var i = 0; i < data.length; i++) {
-            let exists = false;
+            var exists = false;
             for (var j = 0; j < this.contractToLocationRelationGridData.length; j++) {
                 exists = false;
-                if (this.contractToLocationRelationGridData[j].contract == data[i].contract) {
+                if (!this.multiSelectLocationFindForm && j == this.contractToLocationRelationGridData.length - 1) {
+                    break;
+                } else if (this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
                     exists = true;
                     break;
                 }
             }
-            //     if ( !exists ) {
-            //         let param = {
-            //             "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-            //             "locateCode":  data[i].locateCode,
-            //             "businessUnit":  this.userData.businessUnit,
-            //             "loginId":       this.userData.loginId
-            //         };
-            //         params.opToCritList.push( param );
-            //     }
-            // }
-            // this.dataService.saveMultipleContractToLocationRelation( params ).then( data2 =>{
-            //     if ( data2.message ) {
-            //         this.warningMessage = data2.message;
-            //     } else {
-            //         this.loadContractLocationRelList();
-            //         getGridInstance( this.contractToLocationRelationGridContainer ).refresh();
-            //     }
-            // } );
+            if (!exists) {
+                var ContractLocationRel = {
+                    "GContractLocationRelPk": 0,
+                    "contract": this.domain.selectedContract.contract,
+                    "locateCode": data[i].locateCode,
+                    "revisedBy": this.userData.loginId,
+                    "dateRevised": this.getCurrentDate(),
+                    "businessUnit": data[i].businessUnit,
+                    "origBusinessUnit": data[i].businessUnit,
+                };
+                params.gContractLocationRel.push(ContractLocationRel);
+            } else {
+                if (data[i].GContractLocationRelPk == 0) {
+                    this.warningMessage = this.vari[0].ENTER_VALID_LOCATION_CODE;
+                    angular.element('#contractToLocationRelWarningModal').modal('show');
+                    this.relationDataEdited = true;
+                    this.relationNewRecord = true;
+                   // this.contractToLocationRelationGridData = this.selectedRelationCopy;
+
+                } else {
+                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST
+                    angular.element('#contractToLocationRelWarningModal').modal('show');
+                }
+
+            }
+            params.contract = this.domain.selectedContract.contract;
+        }
+        if (!exists) {
+            this.dataService.saveContractToLocationCode(params).then(data => {
+                if (data.data.message) {
+                    if (data.data.message == "ENTER_VALID_LOCATION_CODE") {
+                        this.warningMessage = this.vari[0].ENTER_VALID_LOCATION_CODE;
+                        angular.element('#contractToLocationRelWarningModal').modal('show');
+                        this.loadContractToLocationData();
+                    } else {
+                        this.warningMessage = data.data.message;
+                        angular.element('#contractToLocationRelWarningModal').modal('show');
+                    }
+
+                } else {
+                    this.contractToLocationRelationGridData = data.data.contractLocationData;
+                    getGridInstance(this.gridListContainer).refresh();
+                }
+            });
         }
     }
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        return currentDate;
+    }
 
-    //Find Form End
 }
 
 export default contractToLocationRelationLocationCodeController;

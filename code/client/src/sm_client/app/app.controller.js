@@ -2679,7 +2679,18 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  true, //TODO: need to update
+                                        "name":        lang.CONTRACT_TO_LOCATION_REL,
+                                        "url":         "app.contracttolocationrelation.contracttolocationrelationquery"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": "Master Data",//TODO: need to cahange as lang.Server_Menu_Key_Name

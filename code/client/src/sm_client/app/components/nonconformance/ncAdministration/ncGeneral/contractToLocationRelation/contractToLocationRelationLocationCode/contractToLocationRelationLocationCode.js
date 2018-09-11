@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import contractToLocationRelationLocationCodeComponent from './contractToLocationRelationLocationCode.component';
 import contractToLocationRelationLocationCodeService from './contractToLocationRelationLocationCode.svc';
-import ContractFindForm from '../../../../../common/contractFindForm/contractFindForm';
+import LocationFindForm from '../../../../../common/locationFindForm/locationFindForm';
 
 let contracttolocationrelationlocationcode = angular.module( 'contracttolocationrelationlocationcode', [
     'ui.router',
