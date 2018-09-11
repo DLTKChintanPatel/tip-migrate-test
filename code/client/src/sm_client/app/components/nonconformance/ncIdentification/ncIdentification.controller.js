@@ -25,7 +25,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
+    constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
         super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.$state = $state;
@@ -64,6 +64,13 @@ class NcIdentificationController extends NonconformanceController {
         this.addNewReceiversFlag = false;
         // this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            nctypesetupdomain.ncType.typeCode = 'PD';
+            nctypesetupdomain.ncType.typeRev = 3;
+            this.domain.setNcType( nctypesetupdomain.ncType );
+        }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
@@ -996,9 +1003,8 @@ class NcIdentificationController extends NonconformanceController {
             let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
 
-            if ( this.domain.getIsStateFromNcUIConfig() == true ) {
+            if ( this.isFromNcUIConfig ) {
                 this.setIsStatusViewOnly( true );
-                this.isFromNcUIConfig = true;
             } else {
                 let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && ( this.domain.isNcCreating || !this.ncData.recordAlreadyLocked ) );
                 this.canEditWithoutReverse = false;

@@ -9,7 +9,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
         super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.name = 'ncCauseCorrectiveAction';
@@ -25,6 +25,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            nctypesetupdomain.ncType.typeCode = 'PD';
+            nctypesetupdomain.ncType.typeRev = 3;
+            this.domain.setNcType( nctypesetupdomain.ncType );
+        }
         this.defaultContacts = [];
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.setIsStatusViewOnly( false );
@@ -74,7 +81,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.getDefaultContacts();
         }
 
-        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
+        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.isFromNcUIConfig ) {
             self.activate();
         } else {
             self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
@@ -815,9 +822,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
             super.setHeaderInfo( this.ncRecord, this.parentScope );
-            if ( this.domain.getIsStateFromNcUIConfig() == true ) {
+            if ( this.isFromNcUIConfig ) {
                 this.setIsStatusViewOnly( true );
-                this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             } else {
                 let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );

@@ -7,7 +7,7 @@ import { getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncClosureController extends NonconformanceController {
-    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncClosureService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
         super( 'ncClosure', dataService, nonconformancedomain, ncClosureService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         // this.siState = this.domain.getSiStateData();
@@ -30,6 +30,13 @@ class ncClosureController extends NonconformanceController {
         this.isFirstLoad = false;
         this.isTaskPlanEnable = false;
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            nctypesetupdomain.ncType.typeCode = 'PD';
+            nctypesetupdomain.ncType.typeRev = 3;
+            this.domain.setNcType( nctypesetupdomain.ncType );
+        }
         this.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
@@ -91,7 +98,7 @@ class ncClosureController extends NonconformanceController {
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
-        if ( ( this.ncRecord && this.ncRecord.ncsn ) || this.domain.getIsStateFromNcUIConfig() == true ) {
+        if ( ( this.ncRecord && this.ncRecord.ncsn ) || this.isFromNcUIConfig ) {
             this.activate();
         }
         setTimeout( function () {
@@ -184,7 +191,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     checkIfTaskPlanExist () {
-        if ( this.domain.getIsStateFromNcUIConfig() == false && this.ncData && ( ( this.ncType.activateDis == 'F' && this.ncData.nclines ) || ( this.ncType.activateDis == 'T' && this.ncData.nclinesD ) ) ) {
+        if ( !this.isFromNcUIConfig && this.ncData && ( ( this.ncType.activateDis == 'F' && this.ncData.nclines ) || ( this.ncType.activateDis == 'T' && this.ncData.nclinesD ) ) ) {
             if ( this.ncType.activateDispositionManager == 'T' ) {
                 this.isTaskPlanEnable = false;
             } else {
@@ -323,7 +330,7 @@ class ncClosureController extends NonconformanceController {
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen () {
-        if ( this.domain.getIsStateFromNcUIConfig() == false && this.ncRecord ) {
+        if ( !this.isFromNcUIConfig && this.ncRecord ) {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
@@ -768,14 +775,13 @@ class ncClosureController extends NonconformanceController {
             this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
             let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            if ( this.isNullOrEmpty( this.ncData.nclinesD ) && ( this.domain.getIsStateFromNcUIConfig() == false ) ) {
+            if ( this.isNullOrEmpty( this.ncData.nclinesD ) && !this.isFromNcUIConfig ) {
                 this.setScreenViewOnly();
                 this.isFirstLoad = true;
             }
             super.setHeaderInfo( this.ncRecord, this.parentScope );
-            if ( this.domain.getIsStateFromNcUIConfig() == true ) {
+            if ( this.isFromNcUIConfig ) {
                 this.setIsStatusViewOnly( true );
-                this.isFromNcUIConfig = true;
             } else if ( !this.userData.restrictSupplier ) {
                 if ( this.ncRecord && this.ncRecord.ncStatus ) {
                     if ( !this.domain.userHasEditAccess || this.ncRecord.ncStatus != 'WCL' || this.ncData.recordAlreadyLocked == true ) {

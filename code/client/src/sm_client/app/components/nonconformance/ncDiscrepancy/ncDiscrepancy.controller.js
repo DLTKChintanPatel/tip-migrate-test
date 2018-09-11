@@ -10,7 +10,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
-    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
         super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
@@ -41,6 +41,13 @@ class ncDiscrepancyController extends NonconformanceController {
         this.processClick = false;
         // this.isProcessVisible = true;
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            nctypesetupdomain.ncType.typeCode = 'PD';
+            nctypesetupdomain.ncType.typeRev = 3;
+            this.domain.setNcType( nctypesetupdomain.ncType );
+        }
         this.creatingNC = false;
         this.caChanged = new Set();
         this.oldCaValues = new Map();
@@ -128,7 +135,7 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
-        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
+        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.isFromNcUIConfig ) {
             self.activate();
         }
         setTimeout( function () {
@@ -591,7 +598,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
     bindDataToScreen () {
-        if ( this.domain.getIsStateFromNcUIConfig() == false ) {
+        if ( this.isFromNcUIConfig == false ) {
             // this.ncDiscrepancyData = this.domain.getNcData();
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
@@ -767,63 +774,66 @@ class ncDiscrepancyController extends NonconformanceController {
 
         // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
         // however a line qty is ALWAYS required
-        this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
-        let lineQtyReadOnly = this.isNcNonTraceable == false ? "T" : "F";
-        this.setElementState( "lineQty", lineQtyReadOnly, "O", "F" );
-        this.lookUpUIElementById.lineQty.isRequired = true;
+        if( this.ncRecord ) {
 
-        let validate = "O";
-        validate = ( this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T' ) ? "O" : "D";
-        if(this.ncRecord.ncStatus == "WD"){
-            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", "D", "F" );
-        }else{
-            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", validate, "F" );
-        }
-        
-        if ( validate == "O" ) {
-            this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
-        }
-
-        let readOnly = ( this.ncPwAdmin.allowEditInvestigation == "1" ) ? "T" : "F";
-        validate = ( this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2" ) ? "O" : "D";
-        this.setElementState( "ncInvestigation", readOnly, validate, ( this.ncType.mustEnterInvestigation == "P" ) ? "T" : "F", this.ncType.editInvestOnCreateTab );
-
-        if ( ( this.ncRecord.ncStatus != 'WCL' ) && ( this.ncRecord.ncStatus != 'CLS' ) ) {
-            let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
-            this.setElementState( "canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F' );
-            this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
-            this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
-        }
-
-        switch ( this.ncRecord.ncStatus ) {
-            case "NEW":
-                this.setElementState( "causeCode", "F", "O", this.ncType.fillCcNew, this.ncType.editCauseOnCreateTab );
-                this.setElementState( "defectCode", "F", "O", this.ncType.fillDefNew, this.ncType.editDefectOnCreateTab );
-                this.setElementState( "disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab );
-                this.setElementState( "processCode", "F", "O", this.ncType.fillPcNew, this.ncType.editProcessOnCreateTab );
-                this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab );
-                break;
-            case "SPR":
-                this.setElementState( "causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab );
-                this.setElementState( "defectCode", "F", "O", this.ncType.fillDefSpr, this.ncType.editDefectOnCreateTab );
-                this.setElementState( "disposition", "F", "O", this.ncType.fillDisSpr, this.ncType.editDispOnCreateTab );
-                this.setElementState( "processCode", "F", "O", this.ncType.fillPcSpr, this.ncType.editProcessOnCreateTab );
-                this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocSpr, this.ncType.editDefectLocOnCreateTab );
-                break;
-            // case "WPD":
-            default:
-                this.setElementState( "causeCode", "F", "O", this.ncType.fillCcWpd, this.ncType.editCauseOnCreateTab );
-                this.setElementState( "defectCode", "F", "O", this.ncType.fillDefWpd, this.ncType.editDefectOnCreateTab );
-                this.setElementState( "disposition", "F", "O", this.ncType.fillDisWpd, this.ncType.editDispOnCreateTab );
-                this.setElementState( "processCode", "F", "O", this.ncType.fillPcWpd, this.ncType.editProcessOnCreateTab );
-                this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocWpd, this.ncType.editDefectLocOnCreateTab );
-                break;
-            // default:
-            //     this.setElementState("causeCode", "T", "O", "F");
-            //     this.setElementState("defectCode", "T", "O", "F");
-            //     this.setElementState("disposition", "T", "O", "F");
-            //     this.setElementState("processCode", "T", "O", "F");
-            //     break;
+            this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
+            let lineQtyReadOnly = this.isNcNonTraceable == false ? "T" : "F";
+            this.setElementState( "lineQty", lineQtyReadOnly, "O", "F" );
+            this.lookUpUIElementById.lineQty.isRequired = true;
+    
+            let validate = "O";
+            validate = ( this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T' ) ? "O" : "D";
+            if(this.ncRecord.ncStatus == "WD"){
+                this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", "D", "F" );
+            }else{
+                this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", validate, "F" );
+            }
+            
+            if ( validate == "O" ) {
+                this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+            }
+    
+            let readOnly = ( this.ncPwAdmin.allowEditInvestigation == "1" ) ? "T" : "F";
+            validate = ( this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2" ) ? "O" : "D";
+            this.setElementState( "ncInvestigation", readOnly, validate, ( this.ncType.mustEnterInvestigation == "P" ) ? "T" : "F", this.ncType.editInvestOnCreateTab );
+    
+            if ( ( this.ncRecord.ncStatus != 'WCL' ) && ( this.ncRecord.ncStatus != 'CLS' ) ) {
+                let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
+                this.setElementState( "canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F' );
+                this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
+                this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
+            }
+    
+            switch ( this.ncRecord.ncStatus ) {
+                case "NEW":
+                    this.setElementState( "causeCode", "F", "O", this.ncType.fillCcNew, this.ncType.editCauseOnCreateTab );
+                    this.setElementState( "defectCode", "F", "O", this.ncType.fillDefNew, this.ncType.editDefectOnCreateTab );
+                    this.setElementState( "disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab );
+                    this.setElementState( "processCode", "F", "O", this.ncType.fillPcNew, this.ncType.editProcessOnCreateTab );
+                    this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab );
+                    break;
+                case "SPR":
+                    this.setElementState( "causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab );
+                    this.setElementState( "defectCode", "F", "O", this.ncType.fillDefSpr, this.ncType.editDefectOnCreateTab );
+                    this.setElementState( "disposition", "F", "O", this.ncType.fillDisSpr, this.ncType.editDispOnCreateTab );
+                    this.setElementState( "processCode", "F", "O", this.ncType.fillPcSpr, this.ncType.editProcessOnCreateTab );
+                    this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocSpr, this.ncType.editDefectLocOnCreateTab );
+                    break;
+                // case "WPD":
+                default:
+                    this.setElementState( "causeCode", "F", "O", this.ncType.fillCcWpd, this.ncType.editCauseOnCreateTab );
+                    this.setElementState( "defectCode", "F", "O", this.ncType.fillDefWpd, this.ncType.editDefectOnCreateTab );
+                    this.setElementState( "disposition", "F", "O", this.ncType.fillDisWpd, this.ncType.editDispOnCreateTab );
+                    this.setElementState( "processCode", "F", "O", this.ncType.fillPcWpd, this.ncType.editProcessOnCreateTab );
+                    this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocWpd, this.ncType.editDefectLocOnCreateTab );
+                    break;
+                // default:
+                //     this.setElementState("causeCode", "T", "O", "F");
+                //     this.setElementState("defectCode", "T", "O", "F");
+                //     this.setElementState("disposition", "T", "O", "F");
+                //     this.setElementState("processCode", "T", "O", "F");
+                //     break;
+            }
         }
     }
 
@@ -1853,9 +1863,8 @@ class ncDiscrepancyController extends NonconformanceController {
             let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
             super.setHeaderInfo( this.ncRecord, this.parentScope );
-            if ( this.domain.getIsStateFromNcUIConfig() == true ) {
+            if ( this.isFromNcUIConfig ) {
                 this.setIsStatusViewOnly( true );
-                this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             } else {
                 let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
