@@ -1674,6 +1674,10 @@ class DataService {
         return this.doPut( 'find/partCriticality', params );
     }
 
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
@@ -3354,6 +3358,14 @@ class DataService {
 
     saveUpdateBinLocation( params ) {
         return this.doPut( 'cm/updateSaveBinLocation', params );
+    }
+
+    getCauseCodeList( params ) {
+        return this.doPut( 'cm/getCauseCodeList', params );
+    }
+
+    saveUpdateCauseCode( params ) {
+        return this.doPut( 'cm/updateSaveCauseCode', params );
     }
 
     static factory ( $q, $http, restService ) {
