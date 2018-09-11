@@ -2,8 +2,8 @@
 
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import java.util.List;
 
 /**
@@ -12,13 +12,13 @@ import java.util.List;
  */
 public class ContractLocationDataResponseDTO extends BaseDTO{
     
-    private List<GContractLocationRel> contractLocationData;
+    private List<ContractLocationRelDTO> contractLocationData;
 
-    public List<GContractLocationRel> getContractLocationData() {
+    public List<ContractLocationRelDTO> getContractLocationData() {
         return contractLocationData;
     }
 
-    public void setContractLocationData(List<GContractLocationRel> contractLocationData) {
+    public void setContractLocationData(List<ContractLocationRelDTO> contractLocationData) {
         this.contractLocationData = contractLocationData;
     }
     

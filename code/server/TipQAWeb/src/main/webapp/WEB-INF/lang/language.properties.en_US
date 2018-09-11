@@ -2998,3 +2998,9 @@ BIN_LOCATION_CODE = Bin Location Code
 NCTYPE_AUTO_ASSIGN = Login ID / Approval Group Auto Assign
 ALTERNATIVE_ASSIGNMENT = Alternative Assignment
 ASSIGNEE = Assignee
+LOCATION_CODE_REL = Location Code Relation
+DELETE_REC_YES_NO = Delete Record?
+DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST = A duplicate Contract to Location Code Relation exist. Please re-enter.
+ENTER_VALID_LOCATION_CODE = Please enter a Valid Location Code
+
+
