@@ -7,9 +7,10 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import sfeInstructionsComponent from './sfeInstructions.component';
 import sfeInstructionsService from './sfeInstructions.svc';
+import zoomImage from '../../common/zoomImage/zoomImage'
 
 let sfeInstructions = angular.module('sfeInstructions', [
-	'ui.router','dx','ngSanitize','app.common', 
+	'ui.router','dx','ngSanitize','app.common', zoomImage.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

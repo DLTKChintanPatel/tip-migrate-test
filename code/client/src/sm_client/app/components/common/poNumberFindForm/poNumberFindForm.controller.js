@@ -1,3 +1,4 @@
+// LINT_TAG 329851DF6DE6C27623C8450BB985E28D063F3713DD99091DC88CF498C463697B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +25,15 @@ class PoNumberFindFormController {
         if ( this.userData.restrictSupplier ) {
             this.findForm.supplier = this.userData.restrictSupplier;
         }
+
+        this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
+        this.releaseNumberMRUValues = this.dataService.getMRUList('releaseNumbersMRU');
+        this.poLineNumberMRUValues = this.dataService.getMRUList('poLineNumberMRU');
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        this.supplierMRUValues = this.dataService.getMRUList('supplierMRU');
+        this.partGroupMRUValues = this.dataService.getMRUList('partGroupMRU');
+        this.commodityCodeMRUValues = this.dataService.getMRUList('commodityCodeMRU');
+        this.siteCodeMRUValues = this.dataService.getMRUList('siteCodeMRU');
     }
 
     isNullOrEmpty ( field ) {
@@ -36,6 +46,30 @@ class PoNumberFindFormController {
     findPoNumberCodes () {
         angular.element( '#fponumResult' ).trigger( 'click' );
         this.poNumberListGridData = [];
+        if(this.findForm.poNumber) {
+            this.dataService.addMRUEntry('poNumberMRU', this.findForm.poNumber);
+        }
+        if(this.findForm.releaseNumber) {
+            this.dataService.addMRUEntry('releaseNumbersMRU', this.findForm.releaseNumber);
+        }
+        if(this.findForm.poLineNumber) {
+            this.dataService.addMRUEntry('poLineNumberMRU', this.findForm.poLineNumber);
+        }
+        if(this.findForm.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.findForm.partNumber);
+        }
+        if(this.findForm.supplier) {
+            this.dataService.addMRUEntry('supplierMRU', this.findForm.supplier);
+        }
+        if(this.findForm.partGroup) {
+            this.dataService.addMRUEntry('partGroupMRU', this.findForm.partGroup);
+        }
+        if(this.findForm.commodityCode) {
+            this.dataService.addMRUEntry('commodityCodeMRU', this.findForm.commodityCode);
+        }
+        if(this.findForm.siteCode) {
+            this.dataService.addMRUEntry('siteCodeMRU', this.findForm.siteCode);
+        }
         if ( this.userData.restrictSupplier ) {
             this.findForm.supplier = this.userData.restrictSupplier;
         }
@@ -47,14 +81,14 @@ class PoNumberFindFormController {
             "supplier":      this.findForm.supplier,
             "partGroup":     this.findForm.partGroup,
             "commodityCode": this.findForm.commodityCode,
-            "routeCode":     this.findForm.routeCode,
+            "siteCode":      this.findForm.siteCode,
             "businessUnit":  this.userData.businessUnit,
         };
         this.dataService.getPoNumberList( params ).then( data =>{
             if ( data.data.message ) {
                 this.warningMessage = data.data.message;
                 angular.element( '#poNumberQuery' ).modal( 'hide' );
-                angular.element( '#warningMess' ).modal( 'show' );
+                angular.element( '#poNumberFindFormWarningMess' ).modal( 'show' );
             } else {
                 this.poNumberListGridData = data.data.poLineItemList;
                 this.isOKDisabled = ( !this.poNumberListGridData || !( this.poNumberListGridData.length > 0 ) );
@@ -89,52 +123,52 @@ class PoNumberFindFormController {
         return gridConfig;
     }
 
-    getPoNumberListGridColumns () {
+    getPoNumberListGridColumns ( lang ) {
         let columns = [
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   'PO Number'
+                "caption":   lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "caption":   'Release Number'
+                "caption":   lang.RELEASE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption":   'PO Line Number'
+                "caption":   lang.PO_LINE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   'Part Number'
+                "caption":   lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   'Supplier'
+                "caption":   lang.SUPPLIER
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeCode',
-                "caption":   'Route Code'
+                "dataField": 'siteCode',
+                "caption":   lang.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'commodity',
-                "caption":   'Commodity Code'
+                "caption":   lang.COMMODITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   'Part Group'
+                "caption":   lang.PART_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   'Business Unit'
+                "caption":   lang.BUSINESS_UNIT
             },
 
         ];

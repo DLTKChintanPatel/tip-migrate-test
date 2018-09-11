@@ -14,13 +14,14 @@ import './codeMaintenance/operationCode/operationCode';
 import './codeMaintenance/specificInstruction/specificInstruction';
 import './codeMaintenance/specificCriteria/specificCriteria';
 import './codeMaintenance/ipCommonCriteria/ipCommonCriteria';
+import './codeMaintenance/itemMaster/itemMaster';
 import './auditAdministration/auditAdministration';
 import './correctiveAction/correctiveAction';
 import './sourceInspection/sourceInspection';
 import './processMonthlyResults/processMonthlyResults';
 import './supplierMaster/supplierMaster';
 import './shopFloorExecution/shopFloorExecution';
-import './supplierManagement/supplierManagement';
+import './supplierManagement/supplierManagement'
 // import './deviceApproval/deviceApproval'
 import './dashboard/dataManager/dataManager';
 import './dashboard/chartWizard/chartWizard';
@@ -37,6 +38,7 @@ import './processToCommonRelation/processToCommonRelation';
 import './serialAssign/serialAssign';
 import './codeMaintenance/dataSegment/dataSegment';
 import './workInstruction/workInstruction';
+import './accessControl/accessControl';
 import DataService from '../common/dataservice/dataService';
 import error from './error/error';
 import ComponentController from './components.controller';
@@ -79,7 +81,9 @@ export default angular.module( 'app.components', [
     'app.processtocommonrelation',
     'app.datasegment',
     'app.workinstruction',
+    'app.itemmaster',
     error.name,
-    'angularjs-dropdown-multiselect'
+    'angularjs-dropdown-multiselect',
+    'app.accessControl'
 ] )
     .controller( 'ComponentController', ComponentController );

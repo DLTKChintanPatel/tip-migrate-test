@@ -1,4 +1,4 @@
-// LINT_TAG 87885387F76E2BD28060F14FCC83CAD9DF59D0040E4CAD06CD2452CC522AF2D1
+// LINT_TAG 74CFB3CA1021645341E18AAD256CC8D83002BFC7F510639D38BE1FB007B02872
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1674,6 +1674,10 @@ class DataService {
         return this.doPut( 'find/partCriticality', params );
     }
 
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
@@ -1830,6 +1834,18 @@ class DataService {
 
     reverseNc ( params ) {
         return this.doPut( 'nc/reverse', params );
+    }
+
+    checkModifyNcline ( params ) {
+        return this.doPut( 'nc/checkModifyNcline', params );
+    }
+
+    checkModifyNclineC ( params ) {
+        return this.doPut( 'nc/checkModifyNclineC', params );
+    }
+
+    checkModifyNclineD ( params ) {
+        return this.doPut( 'nc/checkModifyNclineD', params );
     }
 
     saveNcDiscrepancy ( params ) {
@@ -2738,8 +2754,8 @@ class DataService {
         return this.doPut( 'sf/assignSerialNumbersToWO', params );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.doPut( 'sf/autoAssignSerialNumbersToWO', params );
+    autoGenerateSerialNumbers ( params ) {
+        return this.doPut( 'sf/autoGenerateSerialNumbers', params );
     }
 
     reassignSerialNumbersToWO ( params ) {
@@ -3336,7 +3352,7 @@ class DataService {
         return this.doPut( 'ncGeneral/getContractLocationData', params );
     }
 
-    saveContractToLocationCode ( params ) {
+	saveContractToLocationCode ( params ) {
         return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
     }
 
@@ -3344,6 +3360,21 @@ class DataService {
         return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
     }
 
+    getBinLocationList( params ) {
+        return this.doPut( 'cm/getBinLocationList', params );
+    }
+
+    saveUpdateBinLocation( params ) {
+        return this.doPut( 'cm/updateSaveBinLocation', params );
+    }
+
+    getCauseCodeList( params ) {
+        return this.doPut( 'cm/getCauseCodeList', params );
+    }
+
+    saveUpdateCauseCode( params ) {
+        return this.doPut( 'cm/updateSaveCauseCode', params );
+    }
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

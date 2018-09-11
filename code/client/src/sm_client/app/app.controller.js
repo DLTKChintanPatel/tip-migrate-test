@@ -1,4 +1,4 @@
-// LINT_TAG 449C64F37A8EA46864814D3346C87C8FE598FA2F0373B2E4A2C216019A723B03
+// LINT_TAG 16687567047EFF99D00B181626DFA7AC254680188F270DBA2C399CA95FAEE152
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -850,7 +850,7 @@ class AppController extends ComponentController {
         // }
         this.logout = () => {
             $log.info("app.controller logout");
-            if (this.userData.menuAccessMap.SFEfrmSfeProcess822) {
+            if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
                 // check if we are clocked in
                 this.dataService.getSfeClockState().then(data => {
                     $log.info('getClockState: ', data);
@@ -1973,7 +1973,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSfeWorkInstructions822'),
                                         "name": lang.WORK_INSTRUCTION,
-                                        "url": "app.workinstruction.workinstructionquery"
+                                        "url": "app.workinstruction.workinstructionquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmSfeWorkInstructions822"]? this.userData.menuAccessMap["SFEfrmSfeWorkInstructions822"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,
@@ -1996,12 +1997,14 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmSnSpecInstruct828'),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
-                                        "url": "app.codemaintenance.specificinstruction.specificinstructionquery"
+                                        "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmSnSpecInstruct828"]? this.userData.menuAccessMap["SFEfrmSnSpecInstruct828"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmGOperation828'),
                                         "name": lang.OPERATION_CODE,
-                                        "url": "app.operationcode.operationcodequery"
+                                        "url": "app.operationcode.operationcodequery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmGOperation828"]? this.userData.menuAccessMap["SFEfrmGOperation828"].accessType : "N"
                                     }
                                 ]
                             },
@@ -2022,7 +2025,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCommCrit827'),
                                         "name": lang.COMMON_CRITERIA,
-                                        "url": "app.ipcommoncriteria.ipcommoncriteriaquery"
+                                        "url": "app.ipcommoncriteria.ipcommoncriteriaquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmIpCommCrit827"]? this.userData.menuAccessMap["SFEfrmIpCommCrit827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpFirstReceipt827'),
@@ -2032,22 +2036,27 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpOperationToCrit827'),
                                         "name": lang.OPERATION_COMMON_RELATION,
-                                        "url": "app.operationtocommonrelation.operationtocommonquery"
+                                        "url": "app.operationtocommonrelation.operationtocommonquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmIpOperationToCrit827"]? this.userData.menuAccessMap["SFEfrmIpOperationToCrit827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpPgrpToCrit827'),
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
-                                        "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
+                                        "url": "app.partgrouptocommonrelation.partgrouptocommonquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmIpPgrpToCrit827"]? this.userData.menuAccessMap["SFEfrmIpPgrpToCrit827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpProcessToCrit827'),
                                         "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.processtocommonrelation.processtocommonlist"
+                                        "url": "app.processtocommonrelation.processtocommonquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"]? this.userData.menuAccessMap["SFEfrmIpProcessToCrit827"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEfrmIpCriteria827'),
                                         "name": lang.SPECIFIC_CRITERIA,
-                                        "url": "app.specificcriteria.specificcriteriaquery"
+                                        "url": "app.specificcriteria.specificcriteriaquery",
+                                        "accessType":  this.userData.menuAccessMap["SFEfrmIpCriteria827"]? this.userData.menuAccessMap["SFEfrmIpCriteria827"].accessType : "N"
+
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('SFEtsWOPriority834'),
@@ -2114,7 +2123,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('SNfrmSnSpecInstruct218'),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
-                                        "url": "app.codemaintenance.specificinstruction.specificinstructionquery"
+                                        "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
+                                        "accessType":  this.userData.menuAccessMap["SNfrmSnSpecInstruct218"]? this.userData.menuAccessMap["SNfrmSnSpecInstruct218"].accessType : "N"
                                     }
                                 ]
                             },
@@ -2214,7 +2224,8 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCommCrit121'),
                                         "name": lang.COMMON_CRITERIA,
-                                        "url": "app.ipcommoncriteria.ipcommoncriteriaquery"
+                                        "url": "app.ipcommoncriteria.ipcommoncriteriaquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmIpCommCrit121"]? this.userData.menuAccessMap["IPfrmIpCommCrit121"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpFirstReceipt121'),
@@ -2224,22 +2235,27 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpOperationToCrit121'),
                                         "name": lang.OPERATION_COMMON_RELATION,
-                                        "url": "app.operationtocommonrelation.operationtocommonquery"
+                                        "url": "app.operationtocommonrelation.operationtocommonquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmIpOperationToCrit121"]? this.userData.menuAccessMap["IPfrmIpOperationToCrit121"].accessType : "N"
+
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpPgrpToCrit121'),
                                         "name": lang.PART_GROUP_TO_COMMON_RELATION,
-                                        "url": "app.partgrouptocommonrelation.partgrouptocommonquery"
+                                        "url": "app.partgrouptocommonrelation.partgrouptocommonquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmIpPgrpToCrit121"]? this.userData.menuAccessMap["IPfrmIpPgrpToCrit121"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpProcessToCrit121'),
                                         "name": "Process to Common Relation",//TODO: need to cahange as lang.Server_Menu_Key_Name
-                                        "url": "app.processtocommonrelation.processtocommonquery"
+                                        "url": "app.processtocommonrelation.processtocommonquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmIpProcessToCrit121"]? this.userData.menuAccessMap["IPfrmIpProcessToCrit121"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('IPfrmIpCriteria121'),
                                         "name": lang.SPECIFIC_CRITERIA,
-                                        "url": "app.specificcriteria.specificcriteriaquery"
+                                        "url": "app.specificcriteria.specificcriteriaquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmIpCriteria121"]? this.userData.menuAccessMap["IPfrmIpCriteria121"].accessType : "N"
                                     }
                                 ]
                             }
@@ -2322,7 +2338,23 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be changed when spc is added to mapping 
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   "E" //needs to be changed when spc is added to mapping 
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2415,12 +2447,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.capabilitycode"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": (!this.userData.restrictSupplier),//TODO: need to update
                                         "name": lang.QUALITATIVE_INDICATOR,
                                         "url": "app.codemaintenance.qualitativeindicator"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('SRfrmSrVendorType467'),//TODO: need to update
                                         "name": lang.SUPPLIER_TYPE,
                                         "url": "app.codemaintenance.suppliertype"
                                     },
@@ -2453,7 +2485,7 @@ class AppController extends ComponentController {
                                         "url": "app.suppliercategory"
                                     },
                                     {
-                                        "isVisible": true,//TODO: need to update
+                                        "isVisible": this.userCanViewPage('SRfrmSrLetterText468'),//TODO: need to update
                                         "name": lang.SUPPLIER_LETTER_TYPE,
                                         "url": "app.suppliermanagement.suppliercommadmin.letterlist"
                                     }
@@ -2497,9 +2529,16 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('NCfrmGBinLocationCodes188'),
                                         "name": lang.BIN_LOCATION,
-                                        "url": "app.codemaintenance.binlocation.binlocationquery"
+                                        "url": "app.codemaintenance.binlocation.binlocationquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGBinLocationCodes188"]? this.userData.menuAccessMap["NCfrmGBinLocationCodes188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCauseCodes188'),
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGCauseCodes188"]? this.userData.menuAccessMap["NCfrmGCauseCodes188"].accessType : "N"
                                     },
                                 ]
                             },
@@ -2509,7 +2548,20 @@ class AppController extends ComponentController {
                         ] 
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+
+                                ]
+                            }
+                        ]
                     }
                 ]
             }
@@ -2540,7 +2592,23 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGCauseCodes168'),
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGCauseCodes168"]? this.userData.menuAccessMap["CAfrmGCauseCodes168"].accessType : "N"
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2580,7 +2648,18 @@ class AppController extends ComponentController {
                 "heading": "Access Control",//TODO: need to cahange as lang.Server_Menu_Key_Name
                 "menuItem": [
                     {
-                        "menuName": "Process"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "Process",//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": true,
+                                        "name": "Login Id",
+                                        "url": "app.accesscontrol.loginid.loginidquery"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
@@ -2609,7 +2688,23 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be changed 
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping 
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP

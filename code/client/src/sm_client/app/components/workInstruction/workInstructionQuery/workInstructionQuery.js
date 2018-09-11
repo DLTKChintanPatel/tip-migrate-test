@@ -41,7 +41,10 @@ let workInstructionQuery = angular.module('workinstructionquery', [
             .state('app.workinstruction.workinstructionquery', {
                 //abstract: true,
                 url: '/workinstructionquery',
-                template: '<workinstructionquery></workinstructionquery>'
+                template: '<workinstructionquery></workinstructionquery>',
+                params: {
+                    accessType : null, 
+                },
             });
     })
 .directive('workinstructionquery', workInstructionQueryComponent)

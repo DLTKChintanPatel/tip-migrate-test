@@ -1,3 +1,4 @@
+// LINT_TAG 49CF08880FF8AD2771CBC6E4272D771F986D4B2618B0131DC0BCFD9CCA7CCF85
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,7 +65,6 @@ export function showInfoDrilldown(pageScope, caption, params){
 
     return pageScope.dataService.getInfoDrilldownData(params).then(data =>{
         let result = [];
-        console.log(`DRILLDOWN SUCCESS: ${JSON.stringify(data)}`);
 
         if(data.data.message){
             warningMessage = data.data.message;
@@ -78,7 +78,6 @@ export function showInfoDrilldown(pageScope, caption, params){
             return result;
         }
     }, data => {
-        console.log(`DRILLDOWN ERROR: ${JSON.stringify(data)}`);
     });
 }
 

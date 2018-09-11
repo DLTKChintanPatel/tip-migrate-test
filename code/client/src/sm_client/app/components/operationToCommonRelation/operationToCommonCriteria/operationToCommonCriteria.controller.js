@@ -19,7 +19,14 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.operationToCommonCriteriaGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = true;
-        this.screenIsViewOnly = this.userData.menuAccessMap.IPfrmIpOperationToCrit121.accessType != 'E';
+        // this.screenIsViewOnly = this.domain.accessType != 'E' && !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
+        if(this.domain.accessType != 'E'){
+            this.screenIsViewOnly = true;
+        }
+        else{
+            this.screenIsViewOnly = !(this.userData.businessUnit == this.domain.currentSelectedOperationRecord.businessUnit);
+        }
+
 
         this.loadData();
         this.gridClean = true;
@@ -197,6 +204,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             $log.info( 'Received: ', data );
             if ( data.message ) {
                 this.warningMessage = data.message;
+                angular.element("#operationToCommonRelWarningModal").modal("show")
                 defer.reject( this.warningMessage );
             } else {
                 let params2 = {
@@ -341,6 +349,10 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     "loginId":       this.userData.loginId
                 };
                 params.opToCritList.push( opToCrit );
+            }
+            else {
+                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                angular.element("#operationToCommonRelWarningModal").modal("show")
             }
         }
         this.dataService.saveMultipleOperationToCommonCriteria( params ).then( data2 =>{

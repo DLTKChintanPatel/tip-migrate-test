@@ -124,6 +124,8 @@ class WOQueryController extends MasterDataController {
 
     queryApply() {
         this.domain.active = this.dataObject.mdActive;
+        this.domain.currentWoRecordIndex = 0;
+        this.domain.selectedListRow = null;
         let params = this.setBaseParams();
         var self = this;
         this.woQueryService.getWOQueryResult( params ).then( data => {

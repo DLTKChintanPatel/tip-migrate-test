@@ -87,6 +87,9 @@ class FaiListController extends FaiController {
                 e.component.selectRowsByIndexes( [ 0 ] );
                 if ( e.component.getSelectedRowsData( 0 )[0] ) {
                     self.domain.setSelectedListRow( e.component.getSelectedRowsData( 0 )[0] );
+                    self.domain.faiListIdx = 0;
+                    self.domain.selectedRow = e.component.getSelectedRowsData( 0 )[0];
+                    self.setCurrentRecordFromSelected();
                 }
             } else if ( lastSelectedRow ) {
                 self.domain.faiListIdx = e.component.getRowIndexByKey( lastSelectedRow );

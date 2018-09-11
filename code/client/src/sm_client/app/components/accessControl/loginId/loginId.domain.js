@@ -1,0 +1,25 @@
+'use strict';
+import $log from 'hlog';
+
+const AP = new WeakMap();
+class LoginIdDomain {
+    constructor () {
+        AP.set( this, {} );
+        // this.mapSource = [];
+        // this.memoMap = new Map();
+    }
+
+    clear () {
+        AP.set( this, {} );
+    }
+
+    dumpToLog () {
+        $log.info( 'loginiddomain ', AP.get( this ) );
+    }
+
+    static factory () {
+        return new LoginIdDomain();
+    }
+}
+
+export default LoginIdDomain;

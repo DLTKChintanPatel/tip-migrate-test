@@ -1,4 +1,4 @@
-// LINT_TAG FEEE389A769F1701769C048FD52CBE660909799D56940830A2703FC254BD38CF
+// LINT_TAG D1E8331DF856A31C58E3F1C314799FE4FF97C1DC4011804C69F5A29F85E19987
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -424,6 +424,16 @@ class SFEClockController extends ComponentController {
 
     setUserId(id) {
         this.userId = id;
+    }
+
+    openNcNumberFindForm() {
+        angular.element('#nonconformanceQuery').modal('show');
+        openNonconformanceFindForm(this);
+    }
+
+    nonconformanceFindFormGridClickOK(rowData){
+        angular.element('#nonconformanceQuery').modal('hide');
+        this.ncNumber = rowData.ncnumber;
     }
 
     clockOn() {

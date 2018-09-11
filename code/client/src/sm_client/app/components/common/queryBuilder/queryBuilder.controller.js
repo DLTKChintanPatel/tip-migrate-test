@@ -121,7 +121,7 @@ class QueryBuilderController extends ComponentController {
         let op = this.getOpById(condition.operationValue);
         if ( op.valAllowed == "T" ) {
             element = this.lookUpUIElementById[-1];
-            condition.criteriaValue = this.captureValue(element, op);
+            condition.criteriaValue = this.captureValue(this, element, op);
         }
         crit.conditions.push(condition);
         let query = {};
@@ -365,6 +365,10 @@ class QueryBuilderController extends ComponentController {
                 this.ops.forEach(function(val, key, map){
                     let name = "op" + key;
                     this_.opsrc[name] = val;
+                    // if only a single operation, default it
+                    if ( val.length == 1 ) {
+                        this_.ogDefaults[key] = val[0].id;
+                    }
                 });
                 if ( this.internalUser ) {
                     this.getUserSavedQueries();
@@ -375,7 +379,7 @@ class QueryBuilderController extends ComponentController {
                 if ( this.qbContext.autoLoad ) {
                     if ( this.qbContext.useDefault ) {
                         this.waitForDefaultQuery(this.$timeout, 1);
-                    } else {
+                    } else if (this.defaultQuery) {
                         this.runQuery(this.defaultQuery);
                     }
                 }
@@ -431,7 +435,9 @@ class QueryBuilderController extends ComponentController {
             ngEnterEvent: "quickFind"
         };
 
-        this.quickFindView.push(criteria, operation, column);
+        this.quickFindView.push(criteria)
+        this.quickFindView.push(operation);
+        this.quickFindView.push(column);
 
         this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView, this.quickFindView]);
 
@@ -519,6 +525,14 @@ class QueryBuilderController extends ComponentController {
     runQuery(query) {
         var params = { "queryType": this.qbContext.queryType };
         params.conditions = JSON.stringify(query.details);
+        if ( this.qbContext.addCol ) {
+            if ( this.qbContext.addCol.showLine ) {
+                params.showLine = this.qbContext.addCol.showLine.val;
+            }
+            if ( this.qbContext.addCol.showTrace ) {
+                params.showTrace = this.qbContext.addCol.showTrace.val;
+            }
+        }
         this.loadData(params);
     }
 
@@ -906,7 +920,7 @@ class QueryBuilderController extends ComponentController {
         return tc;
     }
 
-    captureValue(element, op) {
+    captureValue(self, element, op) {
         let result = [];
         switch ( op.valType ) {
             case "listtext":
@@ -963,7 +977,7 @@ class QueryBuilderController extends ComponentController {
                     key = "criteriaValue";
                     let op = self.getOpById(tempCondition.operationValue);
                     if ( op.valAllowed == "T" ) {
-                        tempCondition[key] = self.captureValue(element, op);
+                        tempCondition[key] = self.captureValue(self, element, op);
                     }
                     break;
                 default:
@@ -1194,8 +1208,8 @@ class QueryBuilderController extends ComponentController {
                 $log.info("columnValue: " + columnValue);
                 let operationValue = row.elements[1].dataSource[row.elements[1].bindValue];
                 $log.info("operationValue: " + operationValue);
-                let criteriaValue = row.elements[2].dataSource[row.elements[2].bindValue];
-                $log.info("criteriaValue: " + criteriaValue);
+                // let criteriaValue = row.elements[2].dataSource[row.elements[2].bindValue];
+                // $log.info("criteriaValue: " + criteriaValue);
 
                 if ( !columnValue ) {
                     isValid = false;
@@ -1206,6 +1220,8 @@ class QueryBuilderController extends ComponentController {
                     break;
                 }
                 let operation = this.getOpById(operationValue);
+                let criteriaValue = this.captureValue(this, row.elements[2], operation);
+                $log.info("criteriaValue: " + criteriaValue);
                 if ( operation.valAllowed == "T" ) {
                     if ( !criteriaValue || criteriaValue.length == 0 ) {
                         isValid = false;
