@@ -9,6 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import loginIdService from './loginId.svc';
 import loginIdQuery from './loginIdQuery/loginIdQuery';
+import loginIdList from './loginIdList/loginIdList';
 import loginIdDomain from './loginId.domain';
 
 import 'angular-ui-sortable';
@@ -16,7 +17,8 @@ import 'angular-ui-sortable';
 let loginId = angular.module('app.accessControl.loginId', [
     'ui.router',
     'ui.bootstrap',
-    loginIdQuery.name
+    loginIdQuery.name,
+    loginIdList.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
