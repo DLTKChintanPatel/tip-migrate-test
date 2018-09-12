@@ -1,4 +1,4 @@
-// LINT_TAG F6A94F1C09EC9B7E829643ACD7284B4A83FF2872291DD76691412C286E509E43
+// LINT_TAG 47163C999AD0DD0FF52BBAE250904760C4696BF5E31A0A8DCF220426D8D23482
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -594,53 +594,60 @@ class NonconformanceController extends ComponentController {
     }
 
     updateWithNcRecord ( ncRecord ) {
-        this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
-        let row = {
-            "ncSupplier": ncRecord.ncSupplier,
-            "siteCode": ncRecord.siteCode,
-            "ncNumber": ncRecord.ncnumber,
-            "ncType": ncRecord.ncType,
-            "ncStatus": ncRecord.ncStatus,
-            "ncPartNumber": ncRecord.ncPn,
-            "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate( ncRecord.ncDateCreat ) : null,
-            "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate( ncRecord.ncDateCls ) : null,
-            "ncSummary": ncRecord.ncSummary,
-            "ncPo": ncRecord.ncPo,
-            "ncLn": ncRecord.ncLn,
-            "releaseNum": ncRecord.releaseNum,
-            "isNcViewOnly": false
-        };
-        let ncList = this.domain.getNcList();
-        ncList[this.domain.currentNcRecordIndex] = row;
-        this.domain.setNcList(ncList);
-        this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
-        this.domain.setSelectedListRow(row);
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
+            let row = {
+                "ncsn": ncRecord.ncsn,
+                "businessUnit": ncRecord.businessUnit,
+                "ncSupplier": ncRecord.ncSupplier,
+                "siteCode": ncRecord.siteCode,
+                "ncNumber": ncRecord.ncnumber,
+                "ncType": ncRecord.ncType,
+                "ncStatus": ncRecord.ncStatus,
+                "ncPartNumber": ncRecord.ncPn,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary": ncRecord.ncSummary,
+                "ncPo": ncRecord.ncPo,
+                "ncLn": ncRecord.ncLn,
+                "releaseNum": ncRecord.releaseNum,
+                "isNcViewOnly": false
+            };
+            let ncList = this.domain.getNcList();
+            ncList[this.domain.currentNcRecordIndex] = row;
+            this.domain.setNcList(ncList);
+            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
+            this.domain.setSelectedListRow(row);
+        }
     }
 
     addNewNcRecord ( ncRecord ) {
-        console.log(`GOT ncStatus: ${ncRecord.ncStatus}`);
-        this.setHeaderInfo(ncRecord, this);
-        let row = {
-            "ncSupplier": ncRecord.ncSupplier,
-            "siteCode": ncRecord.siteCode,
-            "ncNumber": ncRecord.ncnumber,
-            "ncType": ncRecord.ncType,
-            "ncStatus": ncRecord.ncStatus,
-            "ncPartNumber": ncRecord.ncPn,
-            "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate( ncRecord.ncDateCreat ) : null,
-            "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate( ncRecord.ncDateCls ) : null,
-            "ncSummary": ncRecord.ncSummary,
-            "ncPo": ncRecord.ncPo,
-            "ncLn": ncRecord.ncLn,
-            "releaseNum": ncRecord.releaseNum,
-            "isNcViewOnly": false
-        };
-        let ncList = this.domain.getNcList();
-        ncList.push(row);
-        this.domain.setNcList(ncList);
-        this.domain.currentGridResults.push(row);
-        this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
-        this.domain.setSelectedListRow(row);
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
+            let row = {
+                "ncsn": ncRecord.ncsn,
+                "businessUnit": ncRecord.businessUnit,
+                "ncSupplier": ncRecord.ncSupplier,
+                "siteCode": ncRecord.siteCode,
+                "ncNumber": ncRecord.ncnumber,
+                "ncType": ncRecord.ncType,
+                "ncStatus": ncRecord.ncStatus,
+                "ncPartNumber": ncRecord.ncPn,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary": ncRecord.ncSummary,
+                "ncPo": ncRecord.ncPo,
+                "ncLn": ncRecord.ncLn,
+                "releaseNum": ncRecord.releaseNum,
+                "isNcViewOnly": false
+            };
+            let ncList = this.domain.getNcList();
+            ncList.push(row);
+            this.domain.setNcList(ncList);
+            this.domain.currentGridResults.push(row);
+            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            this.domain.setSelectedListRow(row);
+        }
     }
 
     getNcTypeListGridConfigs () {
