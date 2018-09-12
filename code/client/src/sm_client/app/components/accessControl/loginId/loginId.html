@@ -36,6 +36,12 @@
                     {{vm.vari[0].QUERY}}
                 </a>
             </li>
+            <li id="details" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].CURRENT_BUSINESS_UNIT}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.currentbusinessunit" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].CURRENT_BUSINESS_UNIT}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>

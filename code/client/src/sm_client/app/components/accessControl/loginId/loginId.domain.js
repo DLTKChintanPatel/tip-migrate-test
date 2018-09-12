@@ -7,6 +7,7 @@ class LoginIdDomain {
         AP.set( this, {} );
         // this.mapSource = [];
         // this.memoMap = new Map();
+        this.workShifts = [{'id': 1, 'name': 'Day'}]
     }
 
     clear () {
