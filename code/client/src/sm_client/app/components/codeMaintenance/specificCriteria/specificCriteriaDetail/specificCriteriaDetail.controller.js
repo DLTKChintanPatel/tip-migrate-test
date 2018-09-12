@@ -7,7 +7,7 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
-class SpecificCriteriaListController extends SpecificCriteriaController {
+class SpecificCriteriaDetailController extends SpecificCriteriaController {
     constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain ) {
         super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
@@ -964,4 +964,4 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
 }
 
-export default SpecificCriteriaListController;
+export default SpecificCriteriaDetailController;

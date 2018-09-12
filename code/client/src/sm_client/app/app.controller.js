@@ -2871,6 +2871,11 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('NCfrmContractToLocation199'),
                                         "name":        lang.CONTRACT_TO_LOCATION_REL,
                                         "url":         "app.contracttolocationrelation.contracttolocationrelationquery"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmContractToProgram199'),
+                                        "name":        lang.CONTRACT_TO_PROGRAM_REL,
+                                        "url":         "app.contracttoprogramrelation.contracttoprogramrelationquery"
                                     }
                                 ]
                             }

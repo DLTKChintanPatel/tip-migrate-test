@@ -8,7 +8,7 @@
                     <label >{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-4">
-                    <input type="text"  ng-modal="vm.headerData.partNumber" class="form-control" readonly>
+                    <input type="text"  ng-model="vm.domain.headerData.partNumber" class="form-control" readonly>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -16,7 +16,7 @@
                     <label >{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-4">
-                    <input type="text"  ng-modal="vm.headerData.description" class="form-control" readonly>
+                    <input type="text"  ng-model="vm.domain.headerData.partDesc" class="form-control" readonly>
                 </div>
             </div>      
         </div>
@@ -48,7 +48,7 @@
                 {{vm.vari[0].LIST}}
             </a>
         </li>
-        <li id="itemMasPn" role="presentation" ui-sref-active="active" style="max-width:10em">
+        <li id="itemMasPn" role="presentation" ui-sref-active="active" style="max-width:14em">
             <a id="tab_2" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasterpartnumber" 
                 role="tab">
                 {{vm.vari[0].PART_NUMBER}}

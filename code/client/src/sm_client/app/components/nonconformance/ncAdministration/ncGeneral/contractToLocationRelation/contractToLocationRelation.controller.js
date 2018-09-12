@@ -14,7 +14,7 @@ class ContractToLocationRelationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if ( this.userData.menuAccessMap.NCfrmContractToLocation199.accessType == "V" || !this.userData.menuAccessMap.SFEtsWORouting834.accessType ) {
+        if ( this.userData.menuAccessMap.NCfrmContractToLocation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmContractToLocation199.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
     }
