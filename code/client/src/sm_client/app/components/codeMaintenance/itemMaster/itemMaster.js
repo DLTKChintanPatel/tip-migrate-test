@@ -9,6 +9,8 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import itemMasterService from './itemMaster.svc';
 import itemMasterQuery from './itemMasterQuery/itemMasterQuery';
+import itemMasterList from './itemMasterList/itemMasterList';
+import itemMasterPartNumber from './itemMasterPartNumber/itemMasterPartNumber';
 import itemMasterDomain from './itemMaster.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
@@ -23,6 +25,8 @@ let itemMaster = angular.module('app.itemmaster', [
     'operationfindform','processcodefindform',
     'partnumberfindform','customerfindform',
     itemMasterQuery.name,
+    itemMasterList.name,
+    itemMasterPartNumber.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

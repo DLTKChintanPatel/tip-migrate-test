@@ -15,12 +15,12 @@ class ItemMasterDomain {
         this.mapSource = [];  
         this.itemMasterGridData = []
         this.selectedListRow = null
-        this.currentCritRecordIndex = 0
+        this.currentItemMasterRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
         this.headerDisable = false
 
-        this.modifiedCritRecord = null
+        this.modifiedItemMasterRecord = null
 
         this.headerData = {}
         // this.isFromSfeWorkIns = false
@@ -32,7 +32,7 @@ class ItemMasterDomain {
         this.mapSource = [];  
         this.itemMasterGridData = []
         this.selectedListRow = null
-        this.currentCritRecordIndex = 0
+        this.currentItemMasterRecordIndex = 0
         this.currentRecordIndex = 0
         this.currentGridResults = []
     }

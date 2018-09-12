@@ -7,6 +7,7 @@
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>
         </div>
+    </div>
     <div class="row margin-btn-rows">
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
@@ -56,7 +57,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.productSubgroup" capitalize="true"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.productSubgroup" capitalize="true"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -69,7 +70,7 @@
                             <label>{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL }} </label> 
                             <span>
                                 <select class="form-control" ng-model="vm.itemmasterdomain.queryObj.mslLevel">
-                                    <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
+                                    <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
                                 </select> 
                             </span>
                         </div>
@@ -104,7 +105,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
-                                <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label> <span><input type="number" class="form-control" ng-modal="vm.itemmasterdomain.queryObj.lifeCycleDuration"></span>
+                                <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label> <span><input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.lifeCycleDuration"></span>
                             </div>
                         </div>
                     </div>
@@ -116,12 +117,12 @@
                 <span style="padding:0 !important">{{vm.vari[0].REVISION}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-10">
-                        <label>{{vm.vari[0].REVISED_BY }} </label> <span><input type="text" class="form-control" ng-modal="vm.itemmasterdomain.queryObj.whoModified"></span>
+                        <label>{{vm.vari[0].REVISED_BY }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.whoModified"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-10">
-                        <label>{{vm.vari[0].DATE_REVISED }} </label> <span><input type="date" class="form-control" ng-modal="vm.itemmasterdomain.queryObj.dateModified"></span>
+                        <label>{{vm.vari[0].DATE_REVISED }} </label> <span><input type="date" class="form-control" ng-model="vm.itemmasterdomain.queryObj.dateModified"></span>
                     </div>
                 </div>
             </div>
@@ -183,13 +184,13 @@
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partGroup"></span>
+                        <div class="col-md-12 col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partGroup"><span ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
-                        <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.factoryCode"></span>
+                        <div class="col-md-12 col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.factoryCode"><span ng-click="vm.openFactoryForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                 </div>
@@ -258,8 +259,8 @@
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.routeCodeSn" capitalize="true"></span>
+                <div class="col-md-12 col-sm-12 has-feedback">
+                    <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.routeCodeSn" capitalize="true"><span ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -412,8 +413,8 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.partFamily" capitalize="true"></span>
+                    <div class="col-md-12 col-sm-12 has-feedback">
+                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.partFamily" capitalize="true"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
