@@ -7,6 +7,8 @@
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -14,6 +16,12 @@ import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
+import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
+import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -99,4 +107,69 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getCorrectiveActionCodeList", method = RequestMethod.PUT)
+    public CorrectiveActionCodeListResponseDTO getCorrectiveActionCodeList(@RequestBody CorrectiveActionCodeListRequestDTO request) {
+        CorrectiveActionCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCorrectiveActionCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CorrectiveActionCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCorrectiveActionCode", method = RequestMethod.PUT)
+    public CorrectiveActionCodeUpdateResponseDTO updateSaveCorrectiveActionCode(@RequestBody CorrectiveActionCodeUpdateRequestDTO request) {
+        CorrectiveActionCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCorrectiveActionCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CorrectiveActionCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getDesignAuthorityList", method = RequestMethod.PUT)
+    public DesignAuthorityListResponseDTO getDesignAuthorityList(@RequestBody DesignAuthorityListRequestDTO request) {
+        DesignAuthorityListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getDesignAuthorityList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DesignAuthorityListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveDesignAuthority", method = RequestMethod.PUT)
+    public DesignAuthorityUpdateResponseDTO updateSaveDesignAuthority(@RequestBody DesignAuthorityUpdateRequestDTO request) {
+        DesignAuthorityUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveDesignAuthority(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DesignAuthorityUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
 }
