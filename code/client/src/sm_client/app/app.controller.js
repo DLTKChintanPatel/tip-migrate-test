@@ -2540,6 +2540,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.causecode.causecodequery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmGCauseCodes188"]? this.userData.menuAccessMap["NCfrmGCauseCodes188"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCaCode188'),
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGCaCode188"]? this.userData.menuAccessMap["NCfrmGCaCode188"].accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -2602,6 +2608,12 @@ class AppController extends ComponentController {
                                         "name": lang.CAUSE_CODE,
                                         "url": "app.codemaintenance.causecode.causecodequery",
                                         "accessType":   this.userData.menuAccessMap["CAfrmGCauseCodes168"]? this.userData.menuAccessMap["CAfrmGCauseCodes168"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGCACode168'),
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGCACode168"]? this.userData.menuAccessMap["CAfrmGCACode168"].accessType : "N"
                                     },
                                 ]
                             },
@@ -2698,6 +2710,12 @@ class AppController extends ComponentController {
                                         "name": lang.CAUSE_CODE,
                                         "url": "app.codemaintenance.causecode.causecodequery",
                                         "accessType":   "E" //needs to be changed when CH is added to mapping 
+                                    },
+                                    {
+                                        "isVisible": false, //needs to be changed
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping
                                     },
                                 ]
                             },
