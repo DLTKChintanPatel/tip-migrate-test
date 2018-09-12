@@ -16,6 +16,8 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
+import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentInsertRequestDTO;
@@ -1011,4 +1013,104 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CaAppr> caApprovals = (List<CaAppr>) cr.list();
         return caApprovals;
     }
+        
+        public List<GCaCode> getCorrectiveActionCodeList(String correctCode, String correctLongDesc, String ncTrace, String caTrace, String chTrace, String appliesToFracas, String appliesToSpr, String RStatus, List<String> businessUnitList){
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(GCaCode.class);
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
+
+            if(!StringHelper.isNullorEmpty(RStatus)){
+                cr.add(Restrictions.eq("RStatus", RStatus));
+            }else{
+                cr.add(Restrictions.eq("RStatus", "A"));
+            }
+
+            if(!StringHelper.isNullorEmpty(correctCode)){
+                if(correctCode.contains("%") || correctCode.contains("_")){
+                    cr.add(Restrictions.like("correctCode", correctCode));
+                }else{
+                    cr.add(Restrictions.eq("correctCode", correctCode));
+                }
+            }
+            if(!StringHelper.isNullorEmpty(correctLongDesc)){
+                if(correctLongDesc.contains("%") || correctLongDesc.contains("_")){
+                    cr.add(Restrictions.like("correctLongDesc", correctLongDesc));
+                }else{
+                    cr.add(Restrictions.eq("correctLongDesc", correctLongDesc));
+                }
+            }
+            if(!StringHelper.isNullorEmpty(ncTrace)){
+                if(ncTrace.contains("%") || ncTrace.contains("_")){
+                    cr.add(Restrictions.like("ncTrace", ncTrace));
+                }else{
+                    cr.add(Restrictions.eq("ncTrace", ncTrace));
+                }
+            }
+            if(!StringHelper.isNullorEmpty(caTrace)){
+                if(caTrace.contains("%") || caTrace.contains("_")){
+                    cr.add(Restrictions.like("caTrace", caTrace));
+                }else{
+                    cr.add(Restrictions.eq("caTrace", caTrace));
+                }
+            }
+            if(!StringHelper.isNullorEmpty(chTrace)){
+                if(chTrace.contains("%") || chTrace.contains("_")){
+                    cr.add(Restrictions.like("chTrace", chTrace));
+                }else{
+                    cr.add(Restrictions.eq("chTrace", chTrace));
+                }
+            }
+            if(!StringHelper.isNullorEmpty(appliesToFracas)){
+                if(appliesToFracas.contains("%") || appliesToFracas.contains("_")){
+                    cr.add(Restrictions.like("appliesToFracas", appliesToFracas));
+                }else{
+                    cr.add(Restrictions.eq("appliesToFracas", appliesToFracas));
+                }
+            }
+            if(!StringHelper.isNullorEmpty(appliesToSpr)){
+                if(appliesToSpr.contains("%") || appliesToSpr.contains("_")){
+                    cr.add(Restrictions.like("appliesToSpr", appliesToSpr));
+                }else{
+                    cr.add(Restrictions.eq("appliesToSpr", appliesToSpr));
+                }
+            }
+            List<GCaCode> response = cr.list();
+        
+            return response;
+        }
+        
+        public GCaCode getCorrectiveActionCode(String correctiveActionCode, List<String> businessUnitList){
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(GCaCode.class);
+            cr.add(Restrictions.in("businessUnit", businessUnitList));
+            cr.add(Restrictions.eq("correctCode", correctiveActionCode));
+            GCaCode response = (GCaCode) cr.uniqueResult();   
+            return response;
+        }
+        
+        public void updateSaveCorrectiveActionCode(GCaCode correctiveActionCode, Boolean isNewRecord) throws Exception{
+            Transaction tx = null;
+            Session session = sessionFactory.openSession();
+            try {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+
+                if(isNewRecord){
+                    correctiveActionCode.setRStatus("A");
+                    session.save(correctiveActionCode);
+                }
+                else{
+                    session.update(correctiveActionCode);
+                }
+
+                tx.commit();
+                session.close();
+            } catch (Exception e) {
+                if (tx != null) {
+                    tx.rollback();
+                }
+                session.close();
+                throw e;
+            }
+        }
 }
