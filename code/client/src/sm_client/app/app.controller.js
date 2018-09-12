@@ -2338,7 +2338,23 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be changed when spc is added to mapping 
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   "E" //needs to be changed when spc is added to mapping 
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2513,10 +2529,16 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('NCfrmGBinLocationCodes188'),
                                         "name": lang.BIN_LOCATION,
                                         "url": "app.codemaintenance.binlocation.binlocationquery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmGBinLocationCodes188"]? this.userData.menuAccessMap["NCfrmGBinLocationCodes188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCauseCodes188'),
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGCauseCodes188"]? this.userData.menuAccessMap["NCfrmGCauseCodes188"].accessType : "N"
                                     },
                                 ]
                             },
@@ -2526,7 +2548,20 @@ class AppController extends ComponentController {
                         ] 
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+
+                                ]
+                            }
+                        ]
                     }
                 ]
             }
@@ -2557,7 +2592,23 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGCauseCodes168'),
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGCauseCodes168"]? this.userData.menuAccessMap["CAfrmGCauseCodes168"].accessType : "N"
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2637,7 +2688,23 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be changed 
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping 
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2707,7 +2774,18 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  true, //TODO: need to update
+                                        "name":        lang.CONTRACT_TO_LOCATION_REL,
+                                        "url":         "app.contracttolocationrelation.contracttolocationrelationquery"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": "Master Data",//TODO: need to cahange as lang.Server_Menu_Key_Name

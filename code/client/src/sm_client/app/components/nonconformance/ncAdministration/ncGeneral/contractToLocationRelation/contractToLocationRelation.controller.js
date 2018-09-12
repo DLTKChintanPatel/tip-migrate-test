@@ -10,6 +10,7 @@ class ContractToLocationRelationController extends ComponentController {
         this.domain = contracttolocationrelationdomain;
         this.contracttolocationrelationservice = contracttolocationrelationservice;
         this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
     }

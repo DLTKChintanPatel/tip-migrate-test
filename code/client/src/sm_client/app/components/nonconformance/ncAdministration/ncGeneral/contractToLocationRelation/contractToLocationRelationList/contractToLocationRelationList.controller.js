@@ -23,6 +23,20 @@ class contractToLocationRelationListController extends contractToLocationRelatio
             self.updateGridRow();
         });
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info("contractToLocationRelationList tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
         this.activate();
     }
 

@@ -2618,11 +2618,12 @@ $screen-md-min: 992px !default;
     float: right;
     color: grey;
 }
+
 .panel-heading a.collapsed:after {
     content:"\e114";
 }
 
-.tipitem.margin-betn-divs{
+.margin-betn-divs{
   border: 2px solid #ebebe0;
   margin: 5px 0;
   padding: 5px;
@@ -3925,6 +3926,16 @@ ul.breadcrumb li a:hover {
 {
   top: calc(50% - 10px);
   bottom: 0px;
+}
+
+#itemMasterQuery label {
+  float: left
+}
+
+#itemMasterQuery span {
+  display: block;
+  overflow: hidden;
+  padding: 0 1px 0 10px
 }
 
 .bold-red {
