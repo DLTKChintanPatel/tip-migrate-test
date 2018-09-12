@@ -1,4 +1,4 @@
-// LINT_TAG 732698260CE232F711D78EEA87309DF36302C76A7417B227735276291097CD6D
+// LINT_TAG 46592A50204BB7BBEF0B693B6AFB72A23598006CAFB6659570136A3EFE030181
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1019,41 +1019,49 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( index < this.ncData.nclines.length ) {
             this.scope.currentNumber = index;
             this.ncLineItem = this.getNCLine( index );
-            this.checkModifiedNcline();
 
             if ( this.isRequired( "causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "defectCode", this.ncLineItem.defectCode, this.vari[0].DEFECT_CODE_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "processCode", this.ncLineItem.processCode, this.vari[0].PROCESS_CODE_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "defectLocation", this.ncLineItem.defectLocation, this.vari[0].DEFECT_LOC_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "dispPn", this.ncLineItem.dispPn, this.vari[0].PART_NUMBER ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequiredQty( "lineQty", this.ncLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequiredQty( "defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
@@ -1063,6 +1071,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.ncLineItem.ncLetter;
                 this.focusId = "defectQty";
                 angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                this.checkModifyNcline();
                 this.checkViewUpdate();
                 deferred.reject( "nclines validation failed" );
                 return;
@@ -1078,6 +1087,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.currentLineIndex = index;
                     this.focusId = "ncDesc";
                     angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
+                    this.checkModifyNcline();
                     this.checkViewUpdate();
                     deferred.reject( "nclines validation failed" );
                     return;
@@ -1095,6 +1105,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
                         angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
+                        this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
                         return;
@@ -1116,6 +1127,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.ncLineItem.ncLetter;
                         this.focusId = "canumber";
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
                         return;
@@ -1124,6 +1136,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.ncLineItem.ncLetter;
                         this.focusId = "canumber";
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
                         return;
@@ -1606,6 +1619,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.hasDependency = !data.modifiable;
                 this.enableDisableFields();
             });
+        } else {
+            setTimeout(() => checkModifyNcline(), 0);
         }
     }
 

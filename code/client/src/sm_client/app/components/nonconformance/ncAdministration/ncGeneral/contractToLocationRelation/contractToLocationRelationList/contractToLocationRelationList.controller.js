@@ -23,6 +23,20 @@ class contractToLocationRelationListController extends contractToLocationRelatio
             self.updateGridRow();
         });
 
+        $scope.$on('tip:logout', () => {
+            $log.info("contractToLocationRelationList tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
         this.activate();
     }
 
@@ -55,9 +69,12 @@ class contractToLocationRelationListController extends contractToLocationRelatio
                 self.domain.selectedContract = (self.domain.contractList && self.domain.contractList.length > 0) ? self.domain.contractList[0] : {};
                 self.getContractData(self.domain.selectedContract, false);
             } else {
-                e.component.selectRowsByIndexes(self.domain.contractList.indexOf(self.domain.selectedContract));
-                self.domain.selectedContractIndex = self.domain.contractList.indexOf(self.domain.selectedContract);
-                self.domain.selectedContract = self.domain.contractList[self.domain.contractList.indexOf(self.domain.selectedContract)];
+               // if (self.domain.contractList.length > 0) {
+                    e.component.selectRowsByIndexes(self.domain.contractList.indexOf(self.domain.selectedContract));
+                    self.domain.selectedContractIndex = self.domain.contractList.indexOf(self.domain.selectedContract);
+                    self.domain.selectedContract = self.domain.contractList[self.domain.contractList.indexOf(self.domain.selectedContract)];
+                //}
+
             }
         };
         gridConfig.onSelectionChanged = (e) => {

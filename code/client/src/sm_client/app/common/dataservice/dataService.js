@@ -3352,6 +3352,14 @@ class DataService {
         return this.doPut( 'ncGeneral/getContractLocationData', params );
     }
 
+	saveContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+    }
+
+    deleteContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    }
+
     getBinLocationList( params ) {
         return this.doPut( 'cm/getBinLocationList', params );
     }

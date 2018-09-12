@@ -1,4 +1,4 @@
-// LINT_TAG 87016528305F8151EB4BE46492EC1530BFED2CCAD3B63E1B73DC20EB044EC4FE
+// LINT_TAG E1C0DE383C40E2FDC41397B0506A3ED0AEA058E98076C06C36BCB0938CD23E92
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -472,6 +472,7 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
+            this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesD && this.ncData.nclinesD.length > 0 ) {
                 this.scope.highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].lineNumber;
@@ -699,21 +700,25 @@ class ncDispositionController extends NonconformanceController {
         for (let i = 0; i < this.ncData.nclinesD.length; i++) {
             this.scope.currentNumber = i;
             this.ncLineItem = this.getNCLine(i);
-            this.checkModifyNclineD();
 
             if (this.isRequired("causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED)) {
+                this.checkModifyNclineD();
                 return false;
             }
             if (this.isRequired("disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED)) {
+                this.checkModifyNclineD();
                 return false;
             }
             if (this.isRequired("costOfQuality", this.ncLineItem.costOfQuality, this.vari[0].COST_OF_QUALITY_REQUIRED)) {
+                this.checkModifyNclineD();
                 return false;
             }
             if (this.isRequired("referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED)) {
+                this.checkModifyNclineD();
                 return false;
             }
             if (this.isRequired("dispDescription", this.ncLineItem.ncDesc, this.vari[0].NC_DISP_DESC_REQ)) {
+                this.checkModifyNclineD();
                 return false;
             }
 
@@ -721,12 +726,14 @@ class ncDispositionController extends NonconformanceController {
                 this.lookUpUIElementById.lineQty.drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.ncData.nclinesD[i].letterAndLine;
                 angular.element('#warningMessNcDisp').modal('show');
+                this.checkModifyNclineD();
                 this.checkViewUpdate();
                 return false;
             }
 
             if (this.lookUpUIElementById.ncInvestigation.isVisible) {
                 if (this.isRequired("ncInvestigation", this.ncLineItem.ncInvestigation, this.vari[0].NC_INVEST_REQUIRED)) {
+                    this.checkModifyNclineD();
                     return false;
                 } else if (this.ncType.mustEnterInvestigation == "M" && this.isNullOrEmpty(this.ncLineItem.ncInvestigation)) {
                     if (!this.userClickedOkayForNcInvestWarning.includes(i)) {
@@ -735,6 +742,7 @@ class ncDispositionController extends NonconformanceController {
                         this.currentLineIndex = i;
                         this.focusId = "ncInvestigation";
                         angular.element('#warningMessYesNoNcDisp').modal('show');
+                        this.checkModifyNclineD();
                         this.checkViewUpdate();
                         return false;
                     }
@@ -1278,7 +1286,7 @@ class ncDispositionController extends NonconformanceController {
                 ncLetter: this.ncLineItem.ncLetter,
                 lineNumber: this.ncLineItem.lineNumber
             };
-            this.ncDiscrepancyService.checkModifyNclineD(params).then(data => {
+            this.ncDispositionService.checkModifyNclineD(params).then(data => {
                 this.hasDependency = !data.modifiable;
                 this.enableDisableFields();
             });

@@ -1,4 +1,4 @@
-// LINT_TAG 61C6992BDCE86F808EB57EBB10C59FCBA45294A70D9AB65C3058A74BE951D2C3
+// LINT_TAG DC3E56E146A4292D8360ED0E69C4FDE75737ECDCCC610DE873CB3E2E37CABA77
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -67,12 +67,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     loadData ( self ) {
         // No need to check where it came from, ncList always loads current record
         self.dataLoading = true;
-        this.ncData = this.domain.getNcData();
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        this.ncPwAdmin = this.domain.getPwadmin();
-        if ( this.userData.restrictSupplier ) {
-            this.getDefaultContacts();
+        self.ncData = self.domain.getNcData();
+        self.ncRecord = self.ncData.ncRecord;
+        self.ncType = self.ncData.ncTypeObject ? self.ncData.ncTypeObject : self.domain.getNcType();
+        self.ncPwAdmin = self.domain.getPwadmin();
+        if ( self.userData.restrictSupplier ) {
+            self.getDefaultContacts();
         }
 
         if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
@@ -302,6 +302,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.scope.letterHighest = this.getHighestNCLine( this.ncDomainData.nclinesCaCo ).ncLetter;
             this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         }
+        this.updateWithNcRecord(this.ncDomainData.ncRecord);
         this.checkModifyNclineC();
         this.loadUILayout();
     }
@@ -407,16 +408,14 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setActiveRecord ( index ) {
+        this.scope.currentNumber = index;
+        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
-            this.scope.currentNumber = index;
-            this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
             this.checkModifyNclineC();
             this.updateViews();
         } else {
-            this.saveData().then( function () {
-                this.scope.currentNumber = index;
-                this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.saveData().then( () => {
                 this.checkModifyNclineC();
                 this.updateViews();
             } );
@@ -612,11 +611,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     process () {
-        let self = this;
         this.processClick = true;
-        this.saveData().then( function () {
-            if ( self.validateNcLinesCaCo() ) {
-                self.processToNextNcStatus();
+        this.saveData().then( () => {
+            if ( this.validateNcLinesCaCo() ) {
+                this.processToNextNcStatus();
             }
         } );
     }
@@ -657,18 +655,24 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             if ( this.scope.currentNumber != i ) {
                 this.scope.currentNumber = i;
                 this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
-                this.checkModifyNclineC();
             }
 
             if ( this.isRequired( "caCode", this.ncLineItem.caCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
+                this.checkModifyNclineC();
                 return false;
             }
             if ( this.isRequired( "corrCode", this.ncLineItem.corrCode, this.vari[0].CORRECTIVE_ACTION_REQUIRED ) ) {
+                this.checkModifyNclineC();
                 return false;
             }
             if ( this.isRequired( "subtierSupplier", this.ncLineItem.subtierSupplier, this.vari[0].ENTER_SUBTIER_SUPPLIER_REQUIRED ) ) {
+                this.checkModifyNclineC();
                 return false;
             }
+        }
+        if ( this.scope.currentNumber != this.origIdx ) {
+            this.scope.currentNumber = this.origIdx;
+            this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
         }
         return true;
     }
@@ -882,7 +886,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     enableDisableFields () {
-        if (this.lookupUIElementById) {
+        if (this.lookUpUIElementById) {
             this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
             this.setElementState("caCode", "F", "O", this.ncType.fillCcWca, this.ncType.editCauseOnCauseTab);
             this.setElementState("causeDescription", "F", "O", "F", this.ncType.editCauseDescOnCauseTab);

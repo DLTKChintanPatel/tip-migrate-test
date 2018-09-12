@@ -1,4 +1,4 @@
-// LINT_TAG 85BD6F40509D5F390481401A466ED2C6F7A2260743BC00122B54C9CCFDE59B48
+// LINT_TAG 63D539759C9A71AA589D9E6DFBA19197D215774319B1017331B3EF692C938198
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1278,7 +1278,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "workSupervisor",
-            "elementType":             "input",
+            "elementType":             "mixedcaseinput",
             "displayLabelID":          "WORK_SUPERVISOR",
             "isVisible":               true,
             "isReadOnly":              false,
@@ -1967,13 +1967,17 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.partCriticalityList = [ "" ];
 
         if ( !super.objectIsEmpty( this.ncData ) ) {
-            this.ncData.gfracasIdentifierList.forEach( function ( code ) {
-                self.ncRecord.fracasIdentifierList.push( code.fracasIdentifier );
-            } );
+            if (this.ncData.gfracasIdentifierList) {
+                this.ncData.gfracasIdentifierList.forEach(function (code) {
+                    self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
+                });
+            }
 
-            this.ncData.gpartCriticalityList.forEach( function ( code ) {
-                self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
-            } );
+            if (this.ncData.gpartCriticalityList) {
+                this.ncData.gpartCriticalityList.forEach( function ( code ) {
+                    self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
+                } );
+            }
         }
         this.updateSiteCode( lookUpArrayIsReady );
     }
