@@ -1,4 +1,4 @@
-// LINT_TAG 3BE46BC558C0113E6DF69C739BD7347AFA11B4E774968379030AC23F7E44D1A9
+// LINT_TAG DC3E56E146A4292D8360ED0E69C4FDE75737ECDCCC610DE873CB3E2E37CABA77
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -670,8 +670,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 return false;
             }
         }
-        if ( this.scope.currentNumber != origIdx ) {
-            this.scope.currentNumber = origIdx;
+        if ( this.scope.currentNumber != this.origIdx ) {
+            this.scope.currentNumber = this.origIdx;
             this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
         }
         return true;
