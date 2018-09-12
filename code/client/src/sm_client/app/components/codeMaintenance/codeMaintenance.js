@@ -17,6 +17,7 @@ import specificInstruction from './specificInstruction/specificInstruction';
 import binLocation from './binLocation/binLocation';
 import causeCode from './causeCode/causeCode';
 import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
+import designAuthority from './designAuthority/designAuthority';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -30,7 +31,8 @@ let codemaintenance = angular.module('app.codemaintenance', [
         specificInstruction.name,
         binLocation.name,
         causeCode.name,
-        correctiveActionCode.name
+        correctiveActionCode.name,
+        designAuthority.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

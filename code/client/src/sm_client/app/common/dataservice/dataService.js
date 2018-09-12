@@ -3384,6 +3384,14 @@ class DataService {
         return this.doPut( 'cm/getCorrectiveActionCodeList', params );
     }
 
+    saveUpdateDesignAuthority( params ){
+        return this.doPut( 'cm/updateSaveDesignAuthority', params );
+    }
+
+    getDesignAuthorityList( params ){
+        return this.doPut( 'cm/getDesignAuthorityList', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
