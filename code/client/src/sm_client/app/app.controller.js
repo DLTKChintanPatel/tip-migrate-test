@@ -2779,7 +2779,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  true, //TODO: need to update
+                                        "isVisible":  this.userCanViewPage('NCfrmContractToLocation199'),
                                         "name":        lang.CONTRACT_TO_LOCATION_REL,
                                         "url":         "app.contracttolocationrelation.contracttolocationrelationquery"
                                     }
