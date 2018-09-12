@@ -42,6 +42,12 @@
                     {{vm.vari[0].LIST}}
                 </a>
             </li>
+	<li id="details" role="presentation" ui-sref-active="active" style="max-width:7em">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].LOGINS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginiddetails" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].LOGINS}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>
