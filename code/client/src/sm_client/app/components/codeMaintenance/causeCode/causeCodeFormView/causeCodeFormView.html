@@ -1,6 +1,6 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-md-6 col-sm-12">
+        <div class="col-md-1 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CAUSE_CODE}}">{{vm.vari[0].CAUSE_CODE}}</label>
                 <input type="text" maxlength="3" class="form-control uppercase" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.causeCode" ng-change="vm.domain.recordIsEdited()" capitalize="true">
@@ -156,25 +156,27 @@
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="tipitem margin-betn-divs">
-                            <p>{{vm.vari[0].DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</p>
-                            <div style="text-align:center">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <label>{{vm.vari[0].CREDIT_DUE}}</label>
-                                        <input type="radio" value="C" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.costpointDisposition"/>
-                                        <label>{{vm.vari[0].PAY_ANYWAY}}</label>
-                                        <input type="radio" value="P" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.costpointDisposition"/>
-                                        <label>{{vm.vari[0].REPAIR_REPLACE}}</label>
-                                        <input type="radio" value="R" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.costpointDisposition"/> 
+                <fieldset ng-hide="vm.userData.businessUnitObj.interfaceType != 'DELTEK'">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="tipitem margin-betn-divs">
+                                <p>{{vm.vari[0].DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION}}</p>
+                                <div style="text-align:center">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label>{{vm.vari[0].CREDIT_DUE}}</label>
+                                            <input type="radio" value="C" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.costpointDisposition"/>
+                                            <label>{{vm.vari[0].PAY_ANYWAY}}</label>
+                                            <input type="radio" value="P" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.costpointDisposition"/>
+                                            <label>{{vm.vari[0].REPAIR_REPLACE}}</label>
+                                            <input type="radio" value="R" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.costpointDisposition"/> 
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </fieldset>
             </div>
         </div>
     </fieldset>
