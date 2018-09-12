@@ -13,6 +13,10 @@ class ContractToLocationRelationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
+
+        if ( this.userData.menuAccessMap.NCfrmContractToLocation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmContractToLocation199.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     getContractData(contractData, onClick) {

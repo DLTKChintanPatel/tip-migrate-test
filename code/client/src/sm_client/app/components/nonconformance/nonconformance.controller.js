@@ -1,4 +1,4 @@
-// LINT_TAG 47163C999AD0DD0FF52BBAE250904760C4696BF5E31A0A8DCF220426D8D23482
+// LINT_TAG 6D7CDE12516B0976D6EC702B95AF88516B355D1DAC8F93BB55CEC8BF0FC40859
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -530,8 +530,8 @@ class NonconformanceController extends ComponentController {
         }
     }
 
-    documentReversalClickRefresh () {
-        $('documentReversalComments').html('');
+    documentReversalClickRestore () {
+        $('#documentReversalComments').html('');
     }
 
     documentReversalClickOk () {

@@ -148,7 +148,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         let data = [];
         let param = {
             "GContractLocationRelPk": 0,
-            "locateCode": this.selectedRelation.locateCode.toUpperCase(),
+            "locateCode": this.selectedRelation.locateCode ? this.selectedRelation.locateCode.toUpperCase() : null,
             "businessUnit": this.userData.businessUnit
         };
         data.push(param);
@@ -207,6 +207,11 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
+            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
 
         };
         gridConfig.onRowClick = (e) => {
@@ -214,11 +219,12 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data.businessUnit != self.userData.businessUnit) {
-                // self.disableDeleteButton = true;
-                // e.component.columnOption("locateCode", "allowEditing", false);
+            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("locateCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
+                e.component.columnOption("locateCode", "allowEditing", true);
             }
             if (self.relationDataEdited == false) {
                 self.newRec = self.contractToLocationRelationGridData.indexOf(e.data);
@@ -247,8 +253,16 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridLocationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
                     };
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self.vari[0].ENTER_VALID_LOCATION_CODE
+                        },
+                    ];
                 }
             });
         };
@@ -302,6 +316,8 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             this.LocationGridkey.revisedBy = this.userData.loginId;
             this.LocationGridkey.dateRevised = this.getCurrentDate();
         }
+        this.relationDataEdited = true;
+        this.relationNewRecord = true;
 
     }
     //Find Form End
@@ -343,7 +359,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     angular.element('#contractToLocationRelWarningModal').modal('show');
                     this.relationDataEdited = true;
                     this.relationNewRecord = true;
-                   // this.contractToLocationRelationGridData = this.selectedRelationCopy;
+                    // this.contractToLocationRelationGridData = this.selectedRelationCopy;
 
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST

@@ -3376,6 +3376,34 @@ class DataService {
         return this.doPut( 'cm/updateSaveCauseCode', params );
     }
 
+    saveUpdateCorrectiveActionCode( params ){
+        return this.doPut( 'cm/updateSaveCorrectiveActionCode', params );
+    }
+
+    getCorrectiveActionCodeList( params ){
+        return this.doPut( 'cm/getCorrectiveActionCodeList', params );
+    }
+
+    saveUpdateDesignAuthority( params ){
+        return this.doPut( 'cm/updateSaveDesignAuthority', params );
+    }
+
+    getDesignAuthorityList( params ){
+        return this.doPut( 'cm/getDesignAuthorityList', params );
+    }
+
+	getContractProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getContractProgramData', params );
+    }
+
+    deleteContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToProgramCode', params );
+    }
+
+    saveContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToProgramCode', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
