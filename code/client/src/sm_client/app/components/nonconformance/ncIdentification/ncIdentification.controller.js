@@ -1,4 +1,4 @@
-// LINT_TAG 63D539759C9A71AA589D9E6DFBA19197D215774319B1017331B3EF692C938198
+// LINT_TAG 88A4F338F8A6F2972FB4BEF98538FEBB974480569A6234379A2CF1AB4CE823F9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -82,6 +82,7 @@ class NcIdentificationController extends NonconformanceController {
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
         this.serialsAlreadyAssigned = false;
+        this.hasDependency = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -190,7 +191,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        //super.setHeaderInfo( this.ncRecord, this.parentScope );
                         let row = {
                             "ncSupplier":    this.ncRecord.ncSupplier,
                             "siteCode":      this.ncRecord.siteCode,
@@ -1931,7 +1932,6 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.isWorkflowEnabled = ( this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T" ) ? true : false;
         this.isWorkflowReadOnly = !( this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess );
-        
     }
 
     /** Convert all string date into javascript object to display in UI*/
