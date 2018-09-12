@@ -2,12 +2,15 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
+import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -89,6 +92,55 @@ public class NonconformanceGeneralController {
             response = nonconformanceGeneralService.deleteContractToLocationCode(req);
         } catch (Exception e) {
             response = new ContractLocationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getContractProgramData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ContractProgramDataResponseDTO getContractProgramDatagetContractProgramData(@RequestBody ContractListRequestDTO req) {
+        ContractProgramDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getContractProgramData(req);
+            }
+        } catch (Exception e) {
+            response = new ContractProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveContractToProgramCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ContractProgramDataResponseDTO saveUpdateContractProgramData(@RequestBody ContractProgramRelSaveRequestDTO req) {
+        ContractProgramDataResponseDTO response = null;
+        try {
+            if (req.getgContractProgramRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateContractProgramData(req);
+            }
+        } catch (Exception e) {
+            response = new ContractProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteContractToProgramCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ContractProgramDataResponseDTO deleteContractToProgramCode(@RequestBody ContractProgramRelDeleteRequestDTO req) {
+        ContractProgramDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteContractToProgramCode(req);
+        } catch (Exception e) {
+            response = new ContractProgramDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

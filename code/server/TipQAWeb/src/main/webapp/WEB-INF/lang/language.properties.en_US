@@ -3089,3 +3089,6 @@ DELETE_REC_YES_NO = Delete Record?
 DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST = A duplicate Contract to Location Code Relation exist. Please re-enter.
 ENTER_VALID_LOCATION_CODE = Please enter a Valid Location Code
 CONTRACT_TO_LOCATION_REL = Contract To Location Relation
+ENTER_VALID_PROGRAM_CODE = Please enter a Valid Program Code
+DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST = A duplicate Contract to Program Code Location Relation exist. Please re-enter
+CONTRACT_TO_PROGRAM_REL = Contract To Program Relation
