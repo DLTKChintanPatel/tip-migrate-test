@@ -1,11 +1,13 @@
 // LINT_TAG 6297AC9EBB6549E62C164933185617B6759998C24DF572EB6A7F3A4E730E8E93
-
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,18 +22,17 @@ import org.springframework.web.bind.annotation.ResponseBody;
  *
  * @author Anand
  */
-
 @Controller(value = "NonconformanceGeneralController")
 public class NonconformanceGeneralController {
-    
+
     final static Logger logger = LogManager.getLogger(NonconformanceController.class);
-    
+
     @Autowired
     private NonconformanceGeneralService nonconformanceGeneralService;
-    
-    
+
     @RequestMapping(value = "/ncGeneral/getContractList", method = RequestMethod.PUT)
-    public @ResponseBody ContractListResponseDTO getNonconformList(@RequestBody ContractListRequestDTO req) {
+    public @ResponseBody
+    ContractListResponseDTO getNonconformList(@RequestBody ContractListRequestDTO req) {
         ContractListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -43,11 +44,12 @@ public class NonconformanceGeneralController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
     @RequestMapping(value = "/ncGeneral/getContractLocationData", method = RequestMethod.PUT)
-    public @ResponseBody ContractLocationDataResponseDTO getContractLocationData(@RequestBody ContractListRequestDTO req) {
+    public @ResponseBody
+    ContractLocationDataResponseDTO getContractLocationData(@RequestBody ContractListRequestDTO req) {
         ContractLocationDataResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -59,7 +61,39 @@ public class NonconformanceGeneralController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
         }
-        return response;        
+        return response;
     }
-    
+
+    @RequestMapping(value = "/ncGeneral/saveContractToLocationCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ContractLocationDataResponseDTO saveUpdateContractLocationData(@RequestBody ContractLocationRelSaveRequestDTO req) {
+        ContractLocationDataResponseDTO response = null;
+        try {
+            if (req.getgContractLocationRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateContractLocationData(req);
+            }
+        } catch (Exception e) {
+            response = new ContractLocationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteContractToLocationCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ContractLocationDataResponseDTO deleteContractToLocationCode(@RequestBody ContractLocationRelDeleteRequestDTO req) {
+        ContractLocationDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteContractToLocationCode(req);
+        } catch (Exception e) {
+            response = new ContractLocationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

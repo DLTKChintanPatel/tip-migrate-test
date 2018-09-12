@@ -2,6 +2,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -10,6 +12,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -65,4 +68,48 @@ public class NonconformanceGeneralDAO {
         List<GContractLocationRel> contractLocationData = cr.list();
         return contractLocationData;
     }
+
+    public GLocationCodes getLocationCodeData(String locateCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GLocationCodes.class);
+        cr.add(Restrictions.in("locateCode", locateCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GLocationCodes contractLocationData = (GLocationCodes) cr.uniqueResult();
+        return contractLocationData;
+    }
+
+    public Boolean deleteContractLocationData (Long gContractLocationRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CONTRACT_LOCATION_REL \n"
+                + "WHERE G_CONTRACT_LOCATION_REL_PK = :G_CONTRACT_LOCATION_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CONTRACT_LOCATION_REL_PK", gContractLocationRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateContractLocationData(GContractLocationRel gContractLocationRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gContractLocationRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
 }

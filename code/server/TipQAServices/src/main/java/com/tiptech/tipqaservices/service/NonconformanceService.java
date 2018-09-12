@@ -1,4 +1,4 @@
-// LINT_TAG 5736579522CD200ECBE0CAF73A3E1E00F1804AE8D4291FB911640925C6DE4697
+// LINT_TAG B27B3F8610F5F787EDE3428E1E2822A1F34FAC979D8B278C5B0AA84597D82368
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2351,17 +2351,17 @@ public class NonconformanceService {
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
     }
     
-    public CheckModifyDTO checkModifyNcline(NcLetterRequestDTO req) throws Exception {
+    public CheckModifyDTO checkModifyNcline(NcLetterRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
         NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(req.getNcsn(), req.getBusinessUnit(), req.getNcLetter());
-        if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || !("F".equals(nclineCaCo.getIsLetterDeleted())))) {
+        if(nclineCaCo != null && (nclineCaCo.getIsLetterDeleted() == null || "F".equals(nclineCaCo.getIsLetterDeleted()))) {
             found = true;
         } else {
             List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
             for(NclineD nclineD : nclinesD) {
-                if(nclineD.getNcLetter() == req.getNcLetter() &&
-                        (nclineD.getIsLetterDeleted() == null || !("F".equals(nclineD.getIsLetterDeleted())))) {
+                if(nclineD.getNcLetter().equals(req.getNcLetter()) &&
+                        (nclineD.getIsLetterDeleted() == null || "F".equals(nclineD.getIsLetterDeleted()))) {
                     found = true;
                     break;
                 }
@@ -2369,8 +2369,8 @@ public class NonconformanceService {
             if(!found) {
                 List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
                 for(NclineCls nclineCls : nclinesCls) {
-                    if(nclineCls.getNcLetter() == req.getNcLetter() &&
-                        (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                    if(nclineCls.getNcLetter().equals(req.getNcLetter()) &&
+                        (nclineCls.getIsLetterDeleted() == null || "F".equals(nclineCls.getIsLetterDeleted()))) {
                         found = true;
                         break;
                     }
@@ -2381,13 +2381,13 @@ public class NonconformanceService {
         return response;
     }
     
-    public CheckModifyDTO checkModifyNclineC(NcLetterRequestDTO req) throws Exception {
+    public CheckModifyDTO checkModifyNclineC(NcLetterRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
         List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(req.getNcsn(), req.getBusinessUnit());
         for (NclineD nclineD : nclinesD) {
-            if (nclineD.getNcLetter() == req.getNcLetter()
-                    && (nclineD.getIsLetterDeleted() == null || !("F".equals(nclineD.getIsLetterDeleted())))) {
+            if (nclineD.getNcLetter().equals(req.getNcLetter()) &&
+                    (nclineD.getIsLetterDeleted() == null || "F".equals(nclineD.getIsLetterDeleted()))) {
                 found = true;
                 break;
             }
@@ -2395,8 +2395,8 @@ public class NonconformanceService {
         if (!found) {
             List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
             for (NclineCls nclineCls : nclinesCls) {
-                if (nclineCls.getNcLetter() == req.getNcLetter() &&
-                        (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                if (nclineCls.getNcLetter().equals(req.getNcLetter()) &&
+                        (nclineCls.getIsLetterDeleted() == null || "F".equals(nclineCls.getIsLetterDeleted()))) {
                     found = true;
                     break;
                 }
@@ -2406,14 +2406,14 @@ public class NonconformanceService {
         return response;
     }
     
-    public CheckModifyDTO checkModifyNclineD(NcLetterAndLineRequestDTO req) throws Exception {
+    public CheckModifyDTO checkModifyNclineD(NcLetterAndLineRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
         for (NclineCls nclineCls : nclinesCls) {
-            if (nclineCls.getNcLetter() == req.getNcLetter() &&
+            if (nclineCls.getNcLetter().equals(req.getNcLetter()) &&
                     nclineCls.getLineNumber() == req.getLineNumber() &&
-                    (nclineCls.getIsLetterDeleted() == null || !("F".equals(nclineCls.getIsLetterDeleted())))) {
+                    (nclineCls.getIsLetterDeleted() == null || "F".equals(nclineCls.getIsLetterDeleted()))) {
                 found = true;
                 break;
             }
@@ -3465,27 +3465,40 @@ public class NonconformanceService {
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
         if(nclineDList == null || nclineDList.isEmpty()){
             for(Ncline ncline: nclineList){
-                NclineD nclineD =  new NclineD();
-                insertIntoNclineDFromNcline(nclineD, ncline);
-                NclineC nclineC = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
-                if(!isNullorEmpty(nclineC.getCaCode())){
-                    nclineD.setCauseCode(nclineC.getCaCode());
+                NcLetterRequestDTO req = new NcLetterRequestDTO();
+                req.setNcsn(ncline.getNcsn());
+                req.setBusinessUnit(ncline.getBusinessUnit());
+                req.setNcLetter(ncline.getNcLetter());
+                if (checkModifyNcline(req).isModifiable()) {
+                    NclineD nclineD = new NclineD();
+                    insertIntoNclineDFromNcline(nclineD, ncline);
+                    NclineC nclineC = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
+                    if (!isNullorEmpty(nclineC.getCaCode())) {
+                        nclineD.setCauseCode(nclineC.getCaCode());
+                    }
+                    nonconformanceDAO.saveNcLineD(nclineD);
+                    nclineDList.add(nclineD);
                 }
-                nonconformanceDAO.saveNcLineD(nclineD);
-                nclineDList.add(nclineD);
             }
             //Insert into NcSerialCreate
             List<NcSerialCreate> ncSerialCreateList = nonconformanceDAO.getNcSerialCreates(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
             for(NcSerialCreate tempObj: ncSerialCreateList){
-                NcSerialDisp record = new NcSerialDisp();
-                record.setBusinessUnit(tempObj.getBusinessUnit());
-                record.setNcLetter(tempObj.getNcLetter());
-                record.setNcsn(tempObj.getNcsn());
-                record.setNcTransactSn(tempObj.getNcTransactSn());
-                record.setQuantity(tempObj.getQuantity());
-                record.setLineNumber(1);    //Alsways 1 if WD status is not enabled
-                nonconformanceDAO.saveNcSerialDisp(record);
-        }
+                NcLetterAndLineRequestDTO req = new NcLetterAndLineRequestDTO();
+                req.setNcsn(tempObj.getNcsn());
+                req.setBusinessUnit(tempObj.getBusinessUnit());
+                req.setNcLetter(tempObj.getNcLetter());
+                req.setLineNumber(1);
+                if (checkModifyNclineD(req).isModifiable()) {
+                    NcSerialDisp record = new NcSerialDisp();
+                    record.setBusinessUnit(tempObj.getBusinessUnit());
+                    record.setNcLetter(tempObj.getNcLetter());
+                    record.setNcsn(tempObj.getNcsn());
+                    record.setNcTransactSn(tempObj.getNcTransactSn());
+                    record.setQuantity(tempObj.getQuantity());
+                    record.setLineNumber(1);    //Alsways 1 if WD status is not enabled
+                    nonconformanceDAO.saveNcSerialDisp(record);
+                }
+            }
         }
 
         List<NclineCls> nclineClsList = nonconformanceDAO.getNclinesCls(aNonconformance.getNcsn(), aNonconformance.getBusinessUnit());
@@ -3496,9 +3509,15 @@ public class NonconformanceService {
 
     private void insertIntoNclineCFromNcline(List<Ncline> nclineList) throws SQLException, IllegalAccessException, InvocationTargetException{
         for(Ncline ncline: nclineList){
-            NclineC nclineCTemp = new NclineC();
-            setFildsInNclineC(nclineCTemp, ncline);
-            nonconformanceDAO.saveNcLineCaCo(nclineCTemp);
+            NcLetterRequestDTO req = new NcLetterRequestDTO();
+            req.setNcsn(ncline.getNcsn());
+            req.setBusinessUnit(ncline.getBusinessUnit());
+            req.setNcLetter(ncline.getNcLetter());
+            if(checkModifyNcline(req).isModifiable()) {
+                NclineC nclineCTemp = new NclineC();
+                setFildsInNclineC(nclineCTemp, ncline);
+                nonconformanceDAO.saveNcLineCaCo(nclineCTemp);
+            }
         }
     }
 
@@ -3507,26 +3526,40 @@ public class NonconformanceService {
         long ncsn = 0;
         String businessUnit = null;
         for(NclineD nclineD: nclineDList){
-            NclineCls nclineCls = new NclineCls();
-            setFildsInNclineCls(nclineCls, nclineD);
-            nonconformanceDAO.saveNcLineCls(nclineCls);
-            hasDisposition = true;
-            ncsn = nclineD.getNcsn();
-            businessUnit = nclineD.getBusinessUnit();
+            NcLetterAndLineRequestDTO req = new NcLetterAndLineRequestDTO();
+            req.setNcsn(nclineD.getNcsn());
+            req.setBusinessUnit(nclineD.getBusinessUnit());
+            req.setNcLetter(nclineD.getNcLetter());
+            req.setLineNumber(nclineD.getLineNumber());
+            if(checkModifyNclineD(req).isModifiable()) {
+                NclineCls nclineCls = new NclineCls();
+                setFildsInNclineCls(nclineCls, nclineD);
+                nonconformanceDAO.saveNcLineCls(nclineCls);
+                hasDisposition = true;
+                ncsn = nclineD.getNcsn();
+                businessUnit = nclineD.getBusinessUnit();
+            }
         }
         //Insert into NcSerialCls
-        if(hasDisposition && insertNcSerialCls){
+        if (hasDisposition && insertNcSerialCls) {
             List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncsn, businessUnit);
-            for(NcSerialDisp ncSerialDisp: ncSerialDispList){
-                NcSerialCls record = new NcSerialCls();
-                record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
-                record.setLineNumber(ncSerialDisp.getLineNumber());
-                record.setNcLetter(ncSerialDisp.getNcLetter());
-                record.setNcTransactSn(ncSerialDisp.getNcTransactSn());
-                record.setNcsn(ncSerialDisp.getNcsn());
-                record.setQuantity(ncSerialDisp.getQuantity());
-                nonconformanceDAO.saveNcSerialCls(record);
-    }
+            for (NcSerialDisp ncSerialDisp : ncSerialDispList) {
+                NcLetterAndLineRequestDTO req = new NcLetterAndLineRequestDTO();
+                req.setNcsn(ncSerialDisp.getNcsn());
+                req.setBusinessUnit(ncSerialDisp.getBusinessUnit());
+                req.setNcLetter(ncSerialDisp.getNcLetter());
+                req.setLineNumber(ncSerialDisp.getLineNumber());
+                if (checkModifyNclineD(req).isModifiable()) {
+                    NcSerialCls record = new NcSerialCls();
+                    record.setBusinessUnit(ncSerialDisp.getBusinessUnit());
+                    record.setLineNumber(ncSerialDisp.getLineNumber());
+                    record.setNcLetter(ncSerialDisp.getNcLetter());
+                    record.setNcTransactSn(ncSerialDisp.getNcTransactSn());
+                    record.setNcsn(ncSerialDisp.getNcsn());
+                    record.setQuantity(ncSerialDisp.getQuantity());
+                    nonconformanceDAO.saveNcSerialCls(record);
+                }
+            }
         }
     }
 
