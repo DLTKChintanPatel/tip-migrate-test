@@ -1,4 +1,4 @@
-// LINT_TAG E1C0DE383C40E2FDC41397B0506A3ED0AEA058E98076C06C36BCB0938CD23E92
+// LINT_TAG C138596E1A1882CA155C00C739480ED4EA1A216058690918D445FC6C21982620
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -531,7 +531,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
-        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.hasDependency ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );

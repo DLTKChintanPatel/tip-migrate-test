@@ -2125,7 +2125,14 @@ class AppController extends ComponentController {
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
                                         "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
                                         "accessType":  this.userData.menuAccessMap["SNfrmSnSpecInstruct218"]? this.userData.menuAccessMap["SNfrmSnSpecInstruct218"].accessType : "N"
-                                    }
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmGDesignAuthority218'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["SNfrmGDesignAuthority218"]? this.userData.menuAccessMap["SNfrmGDesignAuthority218"].accessType : "N"
+                                    },
+                                    
                                 ]
                             },
                             {
@@ -2183,7 +2190,19 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGDesignAuthority92'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["RIfrmGDesignAuthority92"]? this.userData.menuAccessMap["RIfrmGDesignAuthority92"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2209,7 +2228,15 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
-                                "name": lang.CODE_MAINTENANCE
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmGDesignAuthority136'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmGDesignAuthority136"]? this.userData.menuAccessMap["IPfrmGDesignAuthority136"].accessType : "N"
+                                    },
+                                ]
                             },
                             {
                                 "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
@@ -2540,6 +2567,18 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.causecode.causecodequery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmGCauseCodes188"]? this.userData.menuAccessMap["NCfrmGCauseCodes188"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCaCode188'),
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGCaCode188"]? this.userData.menuAccessMap["NCfrmGCaCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGDesignAuthority188'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGDesignAuthority188"]? this.userData.menuAccessMap["NCfrmGDesignAuthority188"].accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -2603,6 +2642,18 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.causecode.causecodequery",
                                         "accessType":   this.userData.menuAccessMap["CAfrmGCauseCodes168"]? this.userData.menuAccessMap["CAfrmGCauseCodes168"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGCACode168'),
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGCACode168"]? this.userData.menuAccessMap["CAfrmGCACode168"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGDesignAuthority168'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGDesignAuthority168"]? this.userData.menuAccessMap["CAfrmGDesignAuthority168"].accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -2631,7 +2682,20 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be updated when GT gets added too server menu
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":  "E", //needs to be updated when GT gets added too server menu
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2699,6 +2763,18 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.causecode.causecodequery",
                                         "accessType":   "E" //needs to be changed when CH is added to mapping 
                                     },
+                                    {
+                                        "isVisible": false, //needs to be changed
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping
+                                    },
+                                    {
+                                        "isVisible": false, //needs to be changed when CH is added to mapping
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":  "E", //needs to be changed when CH is added to mapping
+                                    },
                                 ]
                             },
                             {
@@ -2738,7 +2814,20 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmGDesignAuthority398'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["AMfrmGDesignAuthority398"]? this.userData.menuAccessMap["AMfrmGDesignAuthority398"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP

@@ -1,3 +1,4 @@
+// LINT_TAG D5205ADC232531EB004CEED602FC0C2B4240736382B2912261340B9235EB7581
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller'
@@ -20,7 +21,24 @@ class CauseCodeFormViewController extends CauseCodeController {
         }
 
         if(this.domain.recordEdited){
-            this.record.businessUnit = this.userData.businessUnit;
+            this.record = {
+                businessUnit: this.userData.businessUnit,
+                chargeV: 'F',
+                allowPortalView: 'F',
+                ncTrace: 'F',
+                ncTraceCauseScr: 'F',
+                caTrace: 'F',
+                chTrace: 'F',
+                appliesToFracas: 'F',
+                appliesToSpr: 'F',
+                resetSkipLot: 'F',
+                appliesToSampling: 'F',
+                updateSkipLotWca: 'F',
+                updateSkipLotWcl: 'F',
+                updateSkipLotCls: 'F',
+                costpointDisposition: 'C',
+                preventClosureIfUsed: 'N',
+            }
         }
 
 

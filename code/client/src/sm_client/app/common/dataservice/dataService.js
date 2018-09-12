@@ -3376,7 +3376,23 @@ class DataService {
         return this.doPut( 'cm/updateSaveCauseCode', params );
     }
 
-    getContractProgramData ( params ) {
+    saveUpdateCorrectiveActionCode( params ){
+        return this.doPut( 'cm/updateSaveCorrectiveActionCode', params );
+    }
+
+    getCorrectiveActionCodeList( params ){
+        return this.doPut( 'cm/getCorrectiveActionCodeList', params );
+    }
+
+    saveUpdateDesignAuthority( params ){
+        return this.doPut( 'cm/updateSaveDesignAuthority', params );
+    }
+
+    getDesignAuthorityList( params ){
+        return this.doPut( 'cm/getDesignAuthorityList', params );
+    }
+
+	getContractProgramData ( params ) {
         return this.doPut( 'ncGeneral/getContractProgramData', params );
     }
 
