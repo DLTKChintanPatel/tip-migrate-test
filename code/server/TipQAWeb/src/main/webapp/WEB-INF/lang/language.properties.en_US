@@ -3084,3 +3084,6 @@ RESET_SKIP_LOT = Reset Skip Lot
 SAMPLING_AND_SKIP_LOT = Sampling and Skip Lot
 RESET_SKIP_LOT_AT_NC_STATUS = Reset Skip Lot at NC Status
 DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION = Deltek Interface - Costpoint Order / Payment Disposition
+CH = Complaint Handling 
+ENTER_CORRECTIVE_CATION_CODE = Enter Corrective Action Code
+DUPLICATE_CORRECTIVE_ACTION_CODE = Duplicate Corrective Action Code Exists

@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -14,6 +15,9 @@ import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -99,4 +103,37 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/getCorrectiveActionCodeList", method = RequestMethod.PUT)
+    public CorrectiveActionCodeListResponseDTO getCorrectiveActionCodeList(@RequestBody CorrectiveActionCodeListRequestDTO request) {
+        CorrectiveActionCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getCorrectiveActionCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CorrectiveActionCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveCorrectiveActionCode", method = RequestMethod.PUT)
+    public CorrectiveActionCodeUpdateResponseDTO updateSaveCorrectiveActionCode(@RequestBody CorrectiveActionCodeUpdateRequestDTO request) {
+        CorrectiveActionCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveCorrectiveActionCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CorrectiveActionCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
 }
