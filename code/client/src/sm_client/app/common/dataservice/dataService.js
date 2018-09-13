@@ -1,4 +1,4 @@
-// LINT_TAG 87885387F76E2BD28060F14FCC83CAD9DF59D0040E4CAD06CD2452CC522AF2D1
+// LINT_TAG 9976BB7557FB710400B298390D46F956940C51A03276214ADF15B6B5D97C066D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1818,6 +1818,10 @@ class DataService {
 
     getNcTypeList ( params ) {
         return this.doPut( 'nc/getNcTypes', params );
+    }
+
+    getNcTypeListForCodeMaintenance ( params ) {
+        return this.doPut( 'maint/getNcTypeListForBU', params );
     }
 
     findSupplierList ( params ) {

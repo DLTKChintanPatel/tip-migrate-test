@@ -1,4 +1,4 @@
-// LINT_TAG 89BB3099C7027FCD229A8D1CB1AF068FD7730BBBF76B6358EF4E5086705BDC6
+// LINT_TAG 144255D35F51E4489093FA5A0F5F68F6B10795CB1ED1A0AF9FCD11B4306E9431
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -38,8 +38,6 @@ class ncDispositionController extends NonconformanceController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
-            nctypesetupdomain.ncType.typeCode = 'PD';
-            nctypesetupdomain.ncType.typeRev = 3;
             this.domain.setNcType( nctypesetupdomain.ncType );
         }
         this.defaultContacts = [];

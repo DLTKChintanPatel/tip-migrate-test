@@ -1,4 +1,4 @@
-// LINT_TAG 16687567047EFF99D00B181626DFA7AC254680188F270DBA2C399CA95FAEE152
+// LINT_TAG 8D55B657A485EE1EE7AF39F17EFF3B70A846DAD614E0F91031C16A6078E9452E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1978,8 +1978,8 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": true,
-                                        "name": "NC Type Setup",
-                                        "url": "app.nctypesetup"
+                                        "name": lang.NC_TYPE_SETUP,
+                                        "url": "app.nctypesetup.nctypesetupnctypelist"
                                     }
                                 ]
                             }

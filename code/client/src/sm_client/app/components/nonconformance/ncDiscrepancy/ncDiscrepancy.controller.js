@@ -1,4 +1,4 @@
-// LINT_TAG 85EBC16607B3B0BDE49442583CAD8AA8C09CB11E86C0BF35C0786A9F4A54CFA6
+// LINT_TAG C1ED752F5BAA716C730DDE100A3B24A007182B81F4F4DCBE4E334AEE68070F30
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -44,8 +44,6 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
             this.isFromNcUIConfig = true;
             this.domain.clear();
-            nctypesetupdomain.ncType.typeCode = 'PD';
-            nctypesetupdomain.ncType.typeRev = 3;
             this.domain.setNcType( nctypesetupdomain.ncType );
         }
         this.creatingNC = false;

@@ -2719,6 +2719,10 @@ tipqaui .well-sm {
     padding: 5px;
 }
 
+i.active {
+    color: red;
+}
+
 //adminUIDrawer
 tipadminuidrawer .white-bg{
     background-color: white;
@@ -3256,6 +3260,26 @@ attachmentbar .noMargin {
 }
 .fa-eraser:before {
   content:"\f12d";
+}
+
+.fa-shield:before {
+  content:"\f132";
+}
+
+.fa-eye:before {
+  content:"\f06e"
+}
+
+.fa-check-circle-o:before {
+  content:"\f05d"
+}
+
+.fa-registered:before {
+  content:"\f25d"
+}
+
+.fa-lock:before {
+  content:"\f023"
 }
 
 rotate-45deg {
