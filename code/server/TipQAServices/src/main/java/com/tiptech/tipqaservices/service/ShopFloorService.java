@@ -96,6 +96,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -760,7 +761,7 @@ public class ShopFloorService {
                 }
                 
                 if ( !isSuccessWoSteps ) {
-                    response.setMessage( "SAVE_FAILED" );
+                    response.setMessage( PropertyUtil.getString("SAVE_FAILED"));
                 }
             }
         } catch ( Exception e ) {
