@@ -1,0 +1,36 @@
+// LINT_TAG DCD3DB218341A72FDD544CCEA7732E72B9BE6E9CFF3479295160DB346FE19C7C
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.service;
+
+import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+/**
+ *
+ * @author munawar
+ */
+@Service( value = "AccessService" )
+@Scope( "singleton" )
+public class AccessService {
+
+    final static Logger logger = LogManager.getLogger( AccessService.class );
+    
+    @Autowired
+    private SecurityDAO securityDAO;
+    
+    public SecurityGroupListResponseDTO getSecurityGroupList(SecurityGroupListRequestDTO request) {
+        SecurityGroupListResponseDTO response = new SecurityGroupListResponseDTO();
+        response.setSecurityGroupList(securityDAO.getSecurityGroups(request.getBusinessUnit()));
+        return response;
+    }
+}

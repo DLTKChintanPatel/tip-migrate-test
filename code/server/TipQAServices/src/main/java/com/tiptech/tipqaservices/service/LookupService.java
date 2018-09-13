@@ -1,4 +1,4 @@
-// LINT_TAG 316C1F84444DFBB2C38C2E6FA8829766EBF49D62BAB0559F42341983BE0186DE
+// LINT_TAG CF4A6241B6CAD73121ED4BC3D37FDEDF4507BA4F7A67D827D29AF5D271A9CFB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -663,7 +663,7 @@ public class LookupService {
     public FindFormDispositionResponseDTO getDispositionCodeList(FindFormDispositionCodeRequestDTO req){
         FindFormDispositionResponseDTO response = new FindFormDispositionResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GDispCodes> dispositionCodeList = dispositionCodesDAO.getDispositionCodeList(businessUnits, req.getDisCode(), req.getDisLongDesc(),req.getMrpDisCode(), req.getForceFailChain(), req.getForcePopupComplete(), req.getPromptForConfigUpdate(), req.getDeviceHistoryCheck(), req.getUseForRework(), req.getMarkNoNaAppr());
+        List<GDispCodes> dispositionCodeList = dispositionCodesDAO.getDispositionCodeList(businessUnits, req.getDisCode(), req.getDisLongDesc(),req.getMrpDisCode(), req.getForceFailChain(), req.getForcePopupComplete(), req.getPromptForConfigUpdate(), req.getDeviceHistoryCheck(), req.getUseForRework(), req.getMarkNoNaAppr(), req.getrStatus());
         response.setDispositionCodeList(dispositionCodeList);
         return response;
     }
@@ -744,6 +744,8 @@ public class LookupService {
                     break;
                 case "APPLIES_TO_SPC":
                     opRequest.setAppliesToSpc("T");
+                    break;
+                default:
                     break;
             };
         });

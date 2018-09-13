@@ -1,3 +1,4 @@
+// LINT_TAG 11E314A65CE90317D5C42781E4501C723DB6C5C235CED89ACE5BB85C037FBF79
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -323,6 +324,11 @@ public class GRouteOperationSteps  implements java.io.Serializable {
     
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
+    }
+
+    @Override
+    public String toString() {
+        return "GRouteOperationSteps{" + "GRouteOperationStepsPk=" + GRouteOperationStepsPk + ", routeCode=" + routeCode + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", routeRev=" + routeRev + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", hostItemid=" + hostItemid + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeNumber=" + routeNumber + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", routingSequenceId=" + routingSequenceId + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", opcodeRevision=" + opcodeRevision + '}';
     }
 
 

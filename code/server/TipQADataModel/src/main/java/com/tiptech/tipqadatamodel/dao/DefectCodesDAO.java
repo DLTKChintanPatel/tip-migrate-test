@@ -1,3 +1,4 @@
+// LINT_TAG 8674965FF80581DB1F809D56195B839923486F6F8EF9BB41B43B52777DD4F5A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
@@ -21,6 +21,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -225,14 +226,14 @@ public class DefectCodesDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if(!StringHelper.isNullorEmpty(request.getDefectCode())){
+        if(!isNullorEmpty(request.getDefectCode())){
             if(request.getDefectCode().contains("%") || request.getDefectCode().contains("_")){
                 cr.add(Restrictions.like("defectCode", request.getDefectCode()));
             }else{
                 cr.add(Restrictions.eq("defectCode", request.getDefectCode()));
             }
         }
-        if(!StringHelper.isNullorEmpty(request.getDefLongDesc())){
+        if(!isNullorEmpty(request.getDefLongDesc())){
             if(request.getDefLongDesc().contains("%") || request.getDefLongDesc().contains("_")){
                 cr.add(Restrictions.like("defLongDesc", request.getDefLongDesc()));
             }else{
@@ -295,9 +296,50 @@ public class DefectCodesDAO {
         if(!isNullorEmpty(request.getAppliesToNc())){
             cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
         }
-        cr.add(Restrictions.eq("RStatus", "A")); 
+        
+        if(!isNullorEmpty(request.getrStatus())){
+            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+         
         
         List<GDefectCodes> result = cr.list();
         return result;
+    }
+    
+    public GDefectCodes getDefectCode(String defectCode, List<String> businessUnits) { 
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        return (GDefectCodes) cr.uniqueResult();
+    }
+    
+    public void updateSaveDefectCode(GDefectCodes defectCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                defectCode.setRStatus("A");
+                session.save(defectCode);
+            }
+            else{
+                session.update(defectCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

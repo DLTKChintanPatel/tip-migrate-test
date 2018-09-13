@@ -1,10 +1,14 @@
-// LINT_TAG D6D892792EACC34A864E8E42377952B6C7C1E8232DDA0A31DB8F69013983A3BE
+// LINT_TAG 72F527FCD1AE80F9B06C96EDBF3096CD7DD65A0EC1EAABDBB5B01000C2BA57E6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
+import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,7 +68,7 @@ public class NonconformanceGeneralDAO {
         Criteria cr = session.createCriteria(GContractLocationRel.class);
         cr.add(Restrictions.in("contract", contract));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.addOrder(Order.asc("locateCode"));
+//        cr.addOrder(Order.asc("locateCode"));
         List<GContractLocationRel> contractLocationData = cr.list();
         return contractLocationData;
     }
@@ -78,7 +82,7 @@ public class NonconformanceGeneralDAO {
         return contractLocationData;
     }
 
-    public Boolean deleteContractLocationData (Long gContractLocationRelPk) {
+    public Boolean deleteContractLocationData(Long gContractLocationRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
@@ -99,6 +103,142 @@ public class NonconformanceGeneralDAO {
             tx.setTimeout(1000);
 
             session.saveOrUpdate(gContractLocationRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
+    public List<GContractProgramRel> getContractProgramData(String contract, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContractProgramRel.class);
+        cr.add(Restrictions.in("contract", contract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("programCode"));
+        List<GContractProgramRel> contractProgramData = cr.list();
+        return contractProgramData;
+    }
+
+    public GProgramCode getProgramCodeData(String programCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProgramCode.class);
+        cr.add(Restrictions.in("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GProgramCode contractProgramData = (GProgramCode) cr.uniqueResult();
+        return contractProgramData;
+    }
+
+    public Boolean deleteContractToProgramCode(Long gContractProgramRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CONTRACT_PROGRAM_REL \n"
+                + "WHERE G_CONTRACT_PROGRAM_REL_PK = :G_CONTRACT_PROGRAM_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CONTRACT_PROGRAM_REL_PK", gContractProgramRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateContractProgramData(GContractProgramRel gContractProgramRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gContractProgramRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
+    public List<NcGeneralDefectLocationDataDTO> getDefectLocationList(String defectLocation, List<String> businessUnits) {
+        List<NcGeneralDefectLocationDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT DEFECT_LOCATION, BUSINESS_UNIT \n");
+        sql.append(" FROM G_DEFECT_LOCATION \n");
+        if (!StringHelper.isNullorEmpty(defectLocation)) {
+            sql.append(" WHERE DEFECT_LOCATION = :defectLocation \n");
+        } else {
+            sql.append(" WHERE DEFECT_LOCATION IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" ORDER BY DEFECT_LOCATION \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(defectLocation)) {
+            query.setParameter("defectLocation", defectLocation);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralDefectLocationDataDTO temp = new NcGeneralDefectLocationDataDTO();
+            temp.setDefectLocation((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
+    public List<GDefectLocRel> getDefectLocationDefectData(String defectLocation, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectLocRel.class);
+        cr.add(Restrictions.in("defectLocation", defectLocation));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("defectCode"));
+        List<GDefectLocRel> defectLocationDefectData = cr.list();
+        return defectLocationDefectData;
+    }
+    
+    public GDefectCodes getDefectCodeData(String defectCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.in("defectCode", defectCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
+        return gDefectCodes;
+    }
+    
+    
+    public Boolean deleteDefectLocationDefectData(Long gContractLocationRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_DEFECT_LOC_REL \n"
+                + "WHERE G_DEFECT_LOC_REL_PK = :G_DEFECT_LOC_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_DEFECT_LOC_REL_PK", gContractLocationRelPk);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public void saveUpdateDefectLocationDefectData(GDefectLocRel gDefectLocRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gDefectLocRel);
             tx.commit();
             session.close();
 

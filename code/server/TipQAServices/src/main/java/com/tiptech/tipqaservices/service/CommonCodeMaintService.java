@@ -1,4 +1,4 @@
-// LINT_TAG 3BDD9EC079048C83797833677180FB9A7E52DC167E3483DF676B01DB08895960
+// LINT_TAG E70386DD38623F30A2909F9B413E053D1C3A989918A31BC2E32828E90F75372C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,24 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -18,6 +31,13 @@ import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
+import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
+import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -38,6 +58,18 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GCauseCodesDAO gCauseCodesDAO;
+    
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+    
+    @Autowired
+    private DesignAuthorityDAO designAuthorityDAO;
+    
+    @Autowired
+    private DefectCodesDAO defectCodesDAO;
+    
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -78,6 +110,74 @@ public class CommonCodeMaintService {
             response.setCauseRecord(gCauseCodesDAO.getCauseCode(request.getCauseRecord().getCauseCode(), businessUnits));
         }
         
+        return response;
+    }
+    
+    public CorrectiveActionCodeListResponseDTO getCorrectiveActionCodeList(CorrectiveActionCodeListRequestDTO request){
+        CorrectiveActionCodeListResponseDTO response = new CorrectiveActionCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setCorrectiveRecordList(correctiveActionDAO.getCorrectiveActionCodeList(request.getCorrectCode(), request.getCorrectLongDesc(), request.getNcTrace(), request.getCaTrace(), request.getChTrace(), request.getAppliesToFracas(), request.getAppliesToSpr(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public CorrectiveActionCodeUpdateResponseDTO updateSaveCorrectiveActionCode(CorrectiveActionCodeUpdateRequestDTO request) throws Exception{
+        CorrectiveActionCodeUpdateResponseDTO response = new CorrectiveActionCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GCaCode correctiveActionCode = correctiveActionDAO.getCorrectiveActionCode(request.getCorrectiveRecord().getCorrectCode(), businessUnits);
+        if(correctiveActionCode != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE");
+        }else{
+            correctiveActionDAO.updateSaveCorrectiveActionCode(request.getCorrectiveRecord(), request.isIsNew());
+            response.setCorrectiveRecord(correctiveActionDAO.getCorrectiveActionCode(request.getCorrectiveRecord().getCorrectCode(), businessUnits));
+        }
+        
+        return response;
+    }
+    
+    public DesignAuthorityListResponseDTO getDesignAuthorityList(DesignAuthorityListRequestDTO request){
+        DesignAuthorityListResponseDTO response = new DesignAuthorityListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setDesignAuthorityList(designAuthorityDAO.getBinLocationCodes(request.getDesignAuthority(), request.getDescription(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public DesignAuthorityUpdateResponseDTO updateSaveDesignAuthority(DesignAuthorityUpdateRequestDTO request) throws Exception{
+        DesignAuthorityUpdateResponseDTO response = new DesignAuthorityUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GDesignAuthority designAuthority = designAuthorityDAO.getBinLocationCode(request.getDesignRecord().getDesignAuthority(), businessUnits);
+        if(designAuthority != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_DESIGN_AUTHORITY");
+        }else{
+            designAuthorityDAO.updateSaveBinLocation(request.getDesignRecord(), request.isIsNew());
+            response.setDesignRecord(designAuthorityDAO.getBinLocationCode(request.getDesignRecord().getDesignAuthority(), businessUnits));
+        }
+        
+        return response;
+    }
+    
+    public DefectCodeUpdateResponseDTO updateSaveDefectCode(DefectCodeUpdateRequestDTO request) throws Exception{
+        DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GDefectCodes defectCode = defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits);
+        if(defectCode != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_DEFECT_CODE");
+        }else{
+           defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
+           response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits));
+        }
+        return response;
+    }
+    
+    public DispositionCodeUpdateResponseDTO updateSaveDispositionCode(DispositionCodeUpdateRequestDTO request) throws Exception{
+        DispositionCodeUpdateResponseDTO response = new DispositionCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GDispCodes dispositionCode = dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits);
+         if(dispositionCode != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_DEFECT_CODE");
+        }else{
+             dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(),request.isIsNew());
+             response.setDispositionRecord(dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits));
+        }
         return response;
     }
     

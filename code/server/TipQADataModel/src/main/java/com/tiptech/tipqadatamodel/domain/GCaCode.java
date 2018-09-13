@@ -1,5 +1,9 @@
+// LINT_TAG EB40C52FE6657E900042716E11C9362CEC1F7FFFEE9292D1CAAE16D3AE3B8239
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -14,6 +18,7 @@ public class GCaCode  implements java.io.Serializable {
      private String correctLongDesc;
      private String ncTrace;
      private String caTrace;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
      private String chTrace;

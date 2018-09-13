@@ -1,5 +1,9 @@
+// LINT_TAG 5DD5924098F3211D520A306F76038156DFB7F651F206A2C702FF877E9335525
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 
 
 
@@ -12,6 +16,7 @@ public class GDesignAuthority  implements java.io.Serializable {
      private long GDesignAuthorityPk;
      private String designAuthority;
      private String description;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
 
