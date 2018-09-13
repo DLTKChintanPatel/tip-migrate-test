@@ -11,6 +11,8 @@ import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -185,6 +187,22 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DefectCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveDispositionCode", method = RequestMethod.PUT)
+    public DispositionCodeUpdateResponseDTO updateSaveDispositionCode(@RequestBody DispositionCodeUpdateRequestDTO request) {
+        DispositionCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveDispositionCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DispositionCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
