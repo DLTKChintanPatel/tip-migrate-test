@@ -444,7 +444,7 @@ public class NonconformanceClosureService {
                     isPass = true;
                 }
 
-                BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                     ipInspection.getWorkOrder(),
                     ipInspection.getOperationCode(),
                     ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0),
@@ -706,7 +706,7 @@ public class NonconformanceClosureService {
                 }
 
                 if(isAcceptOrScrap){
-                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                         nonconform.getWorkOrder(),
                         nonconform.getOperationCode(),
                         ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0),
@@ -811,7 +811,7 @@ public class NonconformanceClosureService {
                 }
 
                 if(isAcceptOrScrap){
-                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                         nonconform.getWorkOrder(),
                         nonconform.getOperationCode(),
                         ((nonconform.getStepOrder() != null) ? nonconform.getStepOrder(): 0),

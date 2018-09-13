@@ -250,7 +250,7 @@ public class InspectionUtilService {
                 }
 
                 if(isAcceptOrScrap){
-                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                         ipInspection.getWorkOrder(),
                         ipInspection.getOperationCode(),
                         ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0),
