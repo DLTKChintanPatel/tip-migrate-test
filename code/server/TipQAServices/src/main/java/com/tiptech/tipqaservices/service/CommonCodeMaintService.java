@@ -7,15 +7,18 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
@@ -27,6 +30,7 @@ import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
@@ -56,6 +60,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private DesignAuthorityDAO designAuthorityDAO;
+    
+    @Autowired
+    private DefectCodesDAO defectCodesDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -138,6 +145,19 @@ public class CommonCodeMaintService {
             response.setDesignRecord(designAuthorityDAO.getBinLocationCode(request.getDesignRecord().getDesignAuthority(), businessUnits));
         }
         
+        return response;
+    }
+    
+    public DefectCodeUpdateResponseDTO updateSaveDefectCode(DefectCodeUpdateRequestDTO request) throws Exception{
+        DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GDefectCodes defectCode = defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits);
+        if(defectCode != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_DEFECT_CODE");
+        }else{
+           defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
+           response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits));
+        }
         return response;
     }
     

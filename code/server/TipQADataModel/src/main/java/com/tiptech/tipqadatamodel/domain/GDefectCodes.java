@@ -1,6 +1,7 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 
 
@@ -15,6 +16,7 @@ public class GDefectCodes  implements java.io.Serializable {
      private long GDefectCodesPk;
      private String defectCode;
      private String defLongDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String excludeFromDpm;
      private String businessUnit;

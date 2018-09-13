@@ -3095,3 +3095,6 @@ ENTER_VALID_LOCATION_CODE = Please enter a Valid Location Code
 CONTRACT_TO_LOCATION_REL = Contract To Location Relation
 ENTER_DESIGN_AUTHORITY = Enter Design Authority
 DUPLICATE_DESIGN_AUTHORITY = Duplicate Design Authority
+ENTER_DEFECT_CODE = Enter Defect Code
+DUPLICATE_DEFECT_CODE = Duplicate Defect Code
+NC_SPECIFIC = NC Specific
