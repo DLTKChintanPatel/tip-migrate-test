@@ -11,6 +11,11 @@ import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectLocationDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -35,7 +40,7 @@ public class NonconformanceGeneralController {
 
     @RequestMapping(value = "/ncGeneral/getContractList", method = RequestMethod.PUT)
     public @ResponseBody
-    ContractListResponseDTO getNonconformList(@RequestBody ContractListRequestDTO req) {
+    ContractListResponseDTO getContractList(@RequestBody ContractListRequestDTO req) {
         ContractListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
@@ -98,7 +103,7 @@ public class NonconformanceGeneralController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/ncGeneral/getContractProgramData", method = RequestMethod.PUT)
     public @ResponseBody
     ContractProgramDataResponseDTO getContractProgramDatagetContractProgramData(@RequestBody ContractListRequestDTO req) {
@@ -141,6 +146,72 @@ public class NonconformanceGeneralController {
             response = nonconformanceGeneralService.deleteContractToProgramCode(req);
         } catch (Exception e) {
             response = new ContractProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getDefectLocationList", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectLocationListResponseDTO getDefectLocationList(@RequestBody DefectLocationListRequestDTO req) {
+        DefectLocationListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getDefectLocationList(req);
+            }
+        } catch (Exception e) {
+            response = new DefectLocationListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getDefectLocationDefectData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectLocationDefectDataResponseDTO getDefectLocationDefectData(@RequestBody DefectLocationListRequestDTO req) {
+        DefectLocationDefectDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getDefectLocationDefectData(req);
+            }
+        } catch (Exception e) {
+            response = new DefectLocationDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveDefectLocationToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectLocationDefectDataResponseDTO saveUpdateDefectLocationDefectData(@RequestBody DefectLocationDefectRelSaveRequestDTO req) {
+        DefectLocationDefectDataResponseDTO response = null;
+        try {
+            if (req.getgDefectLocationDefectRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateDefectLocationDefectData(req);
+            }
+        } catch (Exception e) {
+            response = new DefectLocationDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteDefectLocationToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectLocationDefectDataResponseDTO deleteDefectLocationToDefectCode(@RequestBody DefectLocationDefectRelDeleteRequestDTO req) {
+        DefectLocationDefectDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteDefectLocationToDefectCode(req);
+        } catch (Exception e) {
+            response = new DefectLocationDefectDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

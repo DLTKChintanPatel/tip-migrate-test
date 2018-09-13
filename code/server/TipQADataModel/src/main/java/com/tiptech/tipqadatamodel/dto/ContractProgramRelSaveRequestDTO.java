@@ -11,6 +11,7 @@ import java.util.List;
 public class ContractProgramRelSaveRequestDTO extends BaseRequestDTO{
     private List<GContractProgramRel> gContractProgramRel;
     private String contract;
+    private long oldRecordKey;
 
     public List<GContractProgramRel> getgContractProgramRel() {
         return gContractProgramRel;
@@ -28,4 +29,12 @@ public class ContractProgramRelSaveRequestDTO extends BaseRequestDTO{
         this.contract = contract;
     }
 
+    public long getOldRecordKey() {
+        return oldRecordKey;
+    }
+
+    public void setOldRecordKey(long oldRecordKey) {
+        this.oldRecordKey = oldRecordKey;
+    }
+    
 }

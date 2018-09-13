@@ -12,6 +12,7 @@ public class ContractLocationRelSaveRequestDTO extends BaseRequestDTO {
 
     private List<GContractLocationRel> gContractLocationRel;
     private String contract;
+    private long oldRecordKey;
 
     public List<GContractLocationRel> getgContractLocationRel() {
         return gContractLocationRel;
@@ -30,4 +31,12 @@ public class ContractLocationRelSaveRequestDTO extends BaseRequestDTO {
         this.contract = contract;
     }
 
+    public long getOldRecordKey() {
+        return oldRecordKey;
+    }
+
+    public void setOldRecordKey(long oldRecordKey) {
+        this.oldRecordKey = oldRecordKey;
+    }
+    
 }

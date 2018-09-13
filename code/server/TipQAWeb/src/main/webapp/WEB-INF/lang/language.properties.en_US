@@ -3097,4 +3097,10 @@ ENTER_DESIGN_AUTHORITY = Enter Design Authority
 DUPLICATE_DESIGN_AUTHORITY = Duplicate Design Authority
 ENTER_VALID_PROGRAM_CODE = Please enter a Valid Program Code
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST = A duplicate Contract to Program Code Location Relation exist. Please re-enter
-CONTRACT_TO_PROGRAM_REL = Contract To Program Relation
+CONTRACT_TO_PROGRAM_REL = Contract to Program Relation
+PROGRAM_CODE_REL = Program Code Relation
+DEFECT_CODE_REL = Defect Code Relation
+DEFECT_LOCATION_TO_DEFECT_REL = Defect Location to Defect Relation
+ENTER_VALID_DEFECT_CODE = Please enter a valid Defect Code
+DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST = A duplicate Defect Location to Defect Code Location Relation exist. Please re-enter
+
