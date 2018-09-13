@@ -3129,3 +3129,6 @@ PASSWORD_REVALIDATION_TIME = Password Revalidation Time(seconds)
 UI_ADMINISTRATOR = UI Administrator
 BUSINESS_UNIT_COMMENTS = Business Unit Comments
 LOGINS = Logins
+MODULE = Module
+SECURITY_GROUP_LIST = Security Group List
+MENU_ITEM_ACCESS = Menu Item Access
