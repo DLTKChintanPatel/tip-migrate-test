@@ -1,4 +1,4 @@
-// LINT_TAG C4DA16232BEA7B508945124F6147F7FF61F18BB41053650ABC5BCEDEA06AD3C3
+// LINT_TAG C4B2677AA878E13C55C90AB8508DB98BA2BFE1F9AC321514FF97DE39B451A2A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -364,6 +364,10 @@ class NonconformanceController extends ComponentController {
             return true;
         }
         return false;
+    }
+
+    allowSubscription () {
+        return this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
     }
 
     checkCurrentPage ( pageName ) {
@@ -877,6 +881,10 @@ class NonconformanceController extends ComponentController {
                 self.domain.externalDomain.sfeClockState = data.data.clock;
             }
         });
+    }
+
+    showSubscription () {
+
     }
 
     drilldownAssignedTo() {
