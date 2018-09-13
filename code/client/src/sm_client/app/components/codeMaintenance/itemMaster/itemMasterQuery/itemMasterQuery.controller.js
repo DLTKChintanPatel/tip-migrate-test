@@ -55,7 +55,7 @@ class ItemMasterQueryController extends ItemMasterController {
         //     "S": this.vari[0].SIMPLE_TEST_INSPECTION,
         //     "N": this.vari[0].NORMAL_MANUFACTURING,
         // };
-        // this.critStatusArray =['','A','W','N'];
+        this.mslLevelArray =['','1','2','3','3a','4','5','5a','6'];
         this.activeDeactive = true;
 
         this.itemmasterdomain.queryObj.partNumber ="";
@@ -150,7 +150,7 @@ class ItemMasterQueryController extends ItemMasterController {
 
     performQuery(){
         let params ={
-            itemMasterQueryObj: this.itemmasterdomain.queryObj
+            itemMasterQueryObj: angular.copy(this.itemmasterdomain.queryObj)
         }
         params.itemMasterQueryObj.dateModified = this.itemmasterdomain.queryObj.dateModified? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModified) : this.itemmasterdomain.queryObj.dateModified;
         this.convertCheckBoxToValues(params.itemMasterQueryObj);
@@ -161,11 +161,11 @@ class ItemMasterQueryController extends ItemMasterController {
             }
             else{
                 this.itemmasterdomain.clear();
-                this.itemmasterdomain.criteriaGridData = data.ipCriteriaList;
+                this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
                 this.itemmasterdomain.newQueryExecuted = true
                 this.itemmasterdomain.modifiedCritRecord = null;
                 // this.itemmasterdomain.clear();
-                // this.$state.go( 'app.specificcriteria.specificcriterialist' );
+                this.$state.go( 'app.itemmaster.itemmasterlist' );
             }
         })
     }

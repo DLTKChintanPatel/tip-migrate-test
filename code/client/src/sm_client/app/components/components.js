@@ -3,6 +3,7 @@
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
+import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -48,6 +49,7 @@ export default angular.module( 'app.components', [
     'app.nonconformance',
     'app.nctypesetup',
     'app.contracttolocationrelation',
+    'app.contracttoprogramrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',

@@ -1,4 +1,4 @@
-// LINT_TAG 51CF8E9FC33B61C5F2C94E6B4F6B855A847764E789BA3F28222BE57E3C0E2CDD
+// LINT_TAG 77934912BA133B0E0938CAA0F35D52AF1A5E287F2C7800D093ACDB6DC963714
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -431,6 +431,7 @@ class NcListController extends NonconformanceController {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         self.domain.setNcData( data.data );
                         super.setHeaderInfo( data.data.ncRecord, this.parentScope );
+                        this.domain.setNcType(data.data.ncRecord.ncType);
                         if ( navigateToPage ) {
                             self.navigateToIdentificationTab( rowData );
                         }
@@ -457,6 +458,7 @@ class NcListController extends NonconformanceController {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         this.domain.setNcData( data.data );
                         super.setHeaderInfo( data.data.ncRecord, this.parentScope );
+                        this.domain.setNcType(data.data.ncRecord.ncType);
                     }
                 } );
         }

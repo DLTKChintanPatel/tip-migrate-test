@@ -1,0 +1,301 @@
+<div id="itemMasterPartNumber" class="white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-9 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-12">
+                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" class="form-control" ng-model="vm.itemMasterRecord.partNumber" capitalize="true"/></span>
+                </div>  
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-3">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.partRevision" capitalize="true"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].ON_HOLD}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.partisOnHo;d" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].BUYER}} </label> <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.partBuyer" capitalize="true"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12">
+                            <label>{{vm.vari[0].PLANNER}} </label> <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.partPlanner" capitalize="true"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-12">
+                        <label>{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" cols="3" rows="5" ng-model="vm.itemMasterRecord.partDesc"></textarea>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.prodGroup" capitalize="true"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.productSubgroup" capitalize="true"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.drawingNumber" capitalize="true"></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL }} </label> 
+                            <span>
+                                <select class="form-control" ng-model="vm.itemMasterRecord.mslLevel">
+                                    <option ng-repeat="select in vm.mslLevelArray" value="{{select}}">{{select}}</option>
+                                </select> 
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-6 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" class="form-control"  ng-model="vm.itemMasterRecord.partCriticalityCode" capitalize="true"></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.commRefNum" capitalize="true"></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" class="form-control"  ng-model="vm.itemMasterRecord.recevingOpportunityCount"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="margin-betn-divs">
+                        <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12 col-md-12">
+                                <label>{{vm.vari[0].TIME_CONTROLLED_ITEM}} <span> <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.timeControlledItem" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-10">
+                                <label>{{vm.vari[0].LIFE_CYCLE_DURATION }}  <span><input type="number" class="form-control" ng-model="vm.itemMasterRecord.lifeCycleDuration"></span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-12">
+            <div class="margin-betn-divs">
+                <span style="padding:0 !important">{{vm.vari[0].REVISION}}</span>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10">
+                        <label>{{vm.vari[0].REVISED_BY }}  <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.whoModified" readonly></span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10">
+                        <label>{{vm.vari[0].DATE_REVISED }}  <span><input type="text" class="form-control" ng-model="vm.dateModified" readonly></span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-10">
+                        <label>{{vm.vari[0].BUSINESS_UNIT }}  <span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.businessUnit" readonly></span></label>
+                    </div>
+                </div>
+            </div>
+            <div class="margin-betn-divs">
+                <span style="padding:0 !important">{{vm.vari[0].TRACE_BY}}</span>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].SERIAL_NUMBER}} <span> <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" ></span> </label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].HEAT_CODE}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByHeatCode" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].LOT_CODE}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByLotCode" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].TRACE_CODE}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByTraceCode" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].DATE_CODE}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByDateCode" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].WORK_ORDER}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByWorkOrder" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].RECEIVER_NUMBER}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByReceiverNumber" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].UID}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByUid" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].SHELF_LIFE}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.traceByShelfLife" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><span><input type="number" class="form-control"  ng-model="vm.itemMasterRecord.shelfLife"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                    <label>{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text" class="form-control"  ng-model="vm.itemMasterRecord.modelNumber"></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-7 col-sm-12">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.classCode"></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.invCode"></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.partGroup"><span ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12 has-feedback">
+                            <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.factoryCode"><span ng-click="vm.openFactoryForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12 has-feedback">
+                    <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.routeCodeSn" capitalize="true"><span ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                    <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input type="text" class="form-control" ng-model="vm.itemMasterRecord.routeNumber" capitalize="true"></span>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-12 col-sm-12">
+                    <label>{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text" class="form-control"  ng-model="vm.itemMasterRecord.nationalStockNumber" capitalize="true"></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-sm-12">
+            <div class="margin-betn-divs">
+                <span style="padding:0 !important">{{vm.vari[0].ITEM_TYPE }}</span>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label>{{vm.vari[0].ENGINEERING}} <span><input type="radio" ng-value="E" ng-model="vm.itemMasterRecord.itemType" ></span></label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <label>{{vm.vari[0].MANUFACTURING}} <span><input type="radio" ng-value="M" ng-model="vm.itemMasterRecord.itemType" ></span></label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <label>{{vm.vari[0].PHANTOM}} <span><input type="radio" ng-value="P" ng-model="vm.itemMasterRecord.itemType" ></span></label>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <label>{{vm.vari[0].REPAIR}} <span><input type="radio" ng-value="R" ng-model="vm.itemMasterRecord.itemType" ></span></label>
+                    </div>
+                </div>
+            </div>
+            <div class="margin-betn-divs">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-6">
+                        <label>{{vm.vari[0].APPLIES_TO_FRACAS}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.appliesToFracas" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <label>{{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.configurationRequired" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <label>{{vm.vari[0].LINE_REPLACEABLE_UNIT}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.lineReplaceableUnit" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <label>{{vm.vari[0].HAZMAT_CONTROLLED}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.hazmatControlled" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <label>{{vm.vari[0].MSDS_NUMBER}} <span><input type="text" class="form-control"  ng-model="vm.itemMasterRecord.msdsNumber" capitalize="true"></span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <label>{{vm.vari[0].COTS_ITEM}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.cotsItem" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-6">
+                        <label>{{vm.vari[0].SOFTWARE_REQUIRED}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.softwareRequired" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="margin-betn-divs">
+                            <span style="padding:0 !important">{{vm.vari[0].SOFTWARE_TYPE}}</span>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-3 col-sm-3">
+                                    <label>{{vm.vari[0].N_A}} <span><input type="radio" ng-value="N" ng-model="vm.itemMasterRecord.softwareType" ></span></label>
+                                </div>
+                                <div class="col-md-3 col-sm-3">
+                                    <label>{{vm.vari[0].CSC}} <span><input type="radio" ng-value="C" ng-model="vm.itemMasterRecord.softwareType" ></span></label>
+                                </div>
+                                <div class="col-md-3 col-sm-3">
+                                    <label>{{vm.vari[0].CSCI}} <span><input type="radio" ng-value="I" ng-model="vm.itemMasterRecord.softwareType" ></span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Warning Modal -->
+<div class="modal fade" id="itemMasterPnWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipproductgroupfindform>
+
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipproductsubgroupfindform>
+
+<tiproutecodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiproutecodefindform>
+
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartgroupfindform>
+
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipfactoryfindform>

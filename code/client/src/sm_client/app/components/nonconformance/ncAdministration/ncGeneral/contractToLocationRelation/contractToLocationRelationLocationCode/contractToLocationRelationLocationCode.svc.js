@@ -12,7 +12,7 @@ class contractToLocationRelationLocationCodeService {
                 "alignment":    'center',
                 "dataField":    'locateCode',
                 "caption":      lang.LOCATION_CODE,
-                "validationRules": [{ type: "required" }],
+                //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {

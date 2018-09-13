@@ -1,4 +1,4 @@
-// LINT_TAG 85BD6F40509D5F390481401A466ED2C6F7A2260743BC00122B54C9CCFDE59B48
+// LINT_TAG 88A4F338F8A6F2972FB4BEF98538FEBB974480569A6234379A2CF1AB4CE823F9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -82,6 +82,7 @@ class NcIdentificationController extends NonconformanceController {
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
         this.serialsAlreadyAssigned = false;
+        this.hasDependency = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -190,7 +191,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        //super.setHeaderInfo( this.ncRecord, this.parentScope );
                         let row = {
                             "ncSupplier":    this.ncRecord.ncSupplier,
                             "siteCode":      this.ncRecord.siteCode,
@@ -1278,7 +1279,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "workSupervisor",
-            "elementType":             "input",
+            "elementType":             "mixedcaseinput",
             "displayLabelID":          "WORK_SUPERVISOR",
             "isVisible":               true,
             "isReadOnly":              false,
@@ -1931,7 +1932,6 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.isWorkflowEnabled = ( this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T" ) ? true : false;
         this.isWorkflowReadOnly = !( this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess );
-        
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -1967,13 +1967,17 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.partCriticalityList = [ "" ];
 
         if ( !super.objectIsEmpty( this.ncData ) ) {
-            this.ncData.gfracasIdentifierList.forEach( function ( code ) {
-                self.ncRecord.fracasIdentifierList.push( code.fracasIdentifier );
-            } );
+            if (this.ncData.gfracasIdentifierList) {
+                this.ncData.gfracasIdentifierList.forEach(function (code) {
+                    self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
+                });
+            }
 
-            this.ncData.gpartCriticalityList.forEach( function ( code ) {
-                self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
-            } );
+            if (this.ncData.gpartCriticalityList) {
+                this.ncData.gpartCriticalityList.forEach( function ( code ) {
+                    self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
+                } );
+            }
         }
         this.updateSiteCode( lookUpArrayIsReady );
     }
