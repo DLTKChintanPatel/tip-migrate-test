@@ -381,7 +381,7 @@
       <column name="ALLOW_DUP_LL_FOR_QTY" precision="10" scale="0"/>
     </property>
     <property name="receivingOpportunityCount" type="java.lang.Long">
-      <column name="RECEIVING_OPPORNITY_COUNT" precision="4" scale="0"/>
+      <column name="RECEIVING_OPPORTUNITY_COUNT" precision="4" scale="0"/>
     </property>
   </class>
 </hibernate-mapping>

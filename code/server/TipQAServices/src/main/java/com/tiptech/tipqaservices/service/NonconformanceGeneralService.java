@@ -3,8 +3,13 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
+import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
+import com.tiptech.tipqadatamodel.dto.ContractProgramRelDTO;
+import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
@@ -12,6 +17,7 @@ import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -93,6 +99,53 @@ public class NonconformanceGeneralService {
         ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
         contractListRequestDTO.setContract(request.getContract());
         response = getContractLocationData(contractListRequestDTO);
+
+        return response;
+    }
+
+    public ContractProgramDataResponseDTO getContractProgramData(ContractListRequestDTO request) {
+        ContractProgramDataResponseDTO response = new ContractProgramDataResponseDTO();
+        List<ContractProgramRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GContractProgramRel> contractProgramData = nonconformanceGeneralDAO.getContractProgramData(request.getContract(), businessUnits);
+
+        for (int i = 0; i < contractProgramData.size(); i++) {
+            ContractProgramRelDTO obj = new ContractProgramRelDTO();
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(contractProgramData.get(i).getProgramCode(), contractProgramData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(contractProgramData.get(i), obj);
+            obj.setProgramDesc(programCodeData.getProgramDesc());
+            res.add(obj);
+        }
+        response.setContractProgramData(res);
+
+        return response;
+    }
+
+    public ContractProgramDataResponseDTO saveUpdateContractProgramData(ContractProgramRelSaveRequestDTO request) {
+        ContractProgramDataResponseDTO response = new ContractProgramDataResponseDTO();
+
+        for (int i = 0; i < request.getgContractProgramRel().size(); i++) {
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgContractProgramRel().get(i).getProgramCode(), request.getgContractProgramRel().get(i).getBusinessUnit());
+            if (!isNull(programCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateContractProgramData(request.getgContractProgramRel().get(i));
+                ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
+                contractListRequestDTO.setContract(request.getContract());
+                response = getContractProgramData(contractListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_PROGRAM_CODE");
+            }
+        }
+        return response;
+    }
+
+    public ContractProgramDataResponseDTO deleteContractToProgramCode(ContractProgramRelDeleteRequestDTO request) {
+        ContractProgramDataResponseDTO response = new ContractProgramDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteContractToProgramCode(request.getGContractProgramRelPk());
+        ContractListRequestDTO contractListRequestDTO = new ContractListRequestDTO();
+        contractListRequestDTO.setContract(request.getContract());
+        response = getContractProgramData(contractListRequestDTO);
 
         return response;
     }
