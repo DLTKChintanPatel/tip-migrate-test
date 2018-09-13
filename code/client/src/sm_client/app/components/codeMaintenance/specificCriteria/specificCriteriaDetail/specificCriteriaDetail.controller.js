@@ -1,3 +1,4 @@
+// LINT_TAG 7ECC489B86BF9274BA1D8FBC8B9D12CB79DE24A261B714A4E141384B85C5006D
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -6,18 +7,19 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
-class SpecificCriteriaListController extends SpecificCriteriaController {
-    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain ) {
+class SpecificCriteriaDetailController extends SpecificCriteriaController {
+    constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain ) {
         super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.specificcriteriadomain = specificcriteriadomain;
-        this.shopfloorexecutiondomain = shopfloorexecutiondomain;
+        this.workinstructiondomain = workinstructiondomain;
         this.specificCriteriaDetailService = specificCriteriaDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
+        this.$state = $state
 
         var self = this;
 
@@ -56,6 +58,24 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
+
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+            self.isDataModified = false;
+            self.specificcriteriadomain.criteriaGridData = [];
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.specificcriteriadomain.deleteDisable = true;
+            self.specificcriteriadomain.createNewDisable = true;
+            self.specificcriteriadomain.saveDataDisable = true;
+            self.emptyDescriptionFields();
+            self.loadDataOnScreen();
+         });
+
+         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+            self.specificcriteriadomain.selectedListRow = {};
+            self.specificcriteriadomain.modifiedCritRecord = null;
+            self.updateHeaderInfo();
+         });
 
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
         this.qtyTypeList = [ "", "P", "L" ];
@@ -105,6 +125,10 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.specificCriteriaHistoryListGridContainer = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GRID_CONTAINER
         this.specificCriteriaHistoryListGenericName = this.enums.SPECIFIC_CRITERIA_HISTORY_LIST_GENERIC_NAME
         this.specificCriteriaHistoryList = []
+
+        if(this.$state.current.name.includes("workinstruction")){
+            $("#workInstructionIpSpecificCriteria").addClass("active");
+        }
     }
 
     initAttachmentBars () {
@@ -200,14 +224,14 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
+        if ( this.specificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $('#ncDescription').attr('contenteditable',!this.isScreenReadOnly);
+            $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
             this.specificcriteriadomain.deleteDisable = true
-            if(this.userData.menuAccessMap.IPfrmIpCriteria121.accessType == "V"){
+            if(this.specificcriteriadomain.accessType != "E"){
                 this.specificcriteriadomain.createNewDisable = true
                 this.specificcriteriadomain.deleteDisable = true
             }
@@ -546,7 +570,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     deferred.reject();
                 } else {
                     this.aqlArrayList = [];
-                    this.generateElementArrayFromObjects( data.aqlSampleList, this.aqlArrayList, "aql" );
+                    this.aqlArrayList =  data.aqlSampleList;
                     deferred.resolve();
                 }
             } );
@@ -932,12 +956,12 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
     getPartNumberBasedOnState(){
         let partNumber = null;
-        if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
-            partNumber = (this.shopfloorexecutiondomain.workInstructions && this.shopfloorexecutiondomain.workInstructions.selectedOperationStep && this.shopfloorexecutiondomain.workInstructions.selectedOperationStep.partNumber)?  this.shopfloorexecutiondomain.workInstructions.selectedOperationStep.partNumber: partNumber;
+        if(this.$state.current.name.includes("workinstruction")){
+            partNumber = (this.workinstructiondomain.workInstructions.header && this.workinstructiondomain.workInstructions.header.partNumber)?  this.workinstructiondomain.workInstructions.header.partNumber : partNumber;
         }
         return partNumber;
     }
 
 }
 
-export default SpecificCriteriaListController;
+export default SpecificCriteriaDetailController;

@@ -1,4 +1,4 @@
-// LINT_TAG 2FDDCFA4E36281610BB42D8D6E6D854B8447606D811A622FF5B6466BE070B8C7
+// LINT_TAG C4DA16232BEA7B508945124F6147F7FF61F18BB41053650ABC5BCEDEA06AD3C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,6 +22,7 @@ class NonconformanceController extends ComponentController {
         this.getPwadmin();
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncTypeListGridData = [];
+        this.focusId = null;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -321,6 +322,54 @@ class NonconformanceController extends ComponentController {
         return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentNcRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
+    allowReverse () {
+        let row = this.domain.getSelectedListRow();
+        if ( !row ) {
+            return false;
+        }
+        if ( row.ncStatus === 'NEW' || row.ncStatus === 'VD' ) {
+            return false;
+        }
+        if ( this.checkCurrentPage('discrepancy') ) {
+            return false; // MISSED REQUIREMENT IN SCRUM V REQUIREMENTS!!!!!!
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsCls !== 'T' && row.ncStatus === 'CLS' ) {
+            return false;
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCL' &&
+             !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WA' &&
+             !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WD' &&
+             !(this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.ncStatus === 'WCA' &&
+             !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
+               this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && (row.ncStatus === 'SPR' || row.ncStatus === 'WPD') &&
+             !(this.checkCurrentPage('discrepancy') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals') ||
+               this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+            return true;
+        }
+        if ( this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.ncStatus === 'CLS' &&
+             !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
+             this.domain.getNcType() && this.domain.getNcType().alwRvrsFromCls === 'T' ) {
+            return true;
+        }
+        return false;
+    }
+
+    checkCurrentPage ( pageName ) {
+        return this.$state.current.name.indexOf(pageName) != -1;
+    }
+
     canDelete () {
         return false;
     }
@@ -447,6 +496,167 @@ class NonconformanceController extends ComponentController {
                         angular.element( '#NcTypeSelect' ).modal( 'show' );
                     }
                 } );
+        }
+    }
+
+    targetNcStatusForPage () {
+        if ( this.checkCurrentPage('identification') ) {
+            return 'NEW';
+        } else if ( this.checkCurrentPage('discrepancy') ) {
+            return null; // MISSED REQUIREMENT OUT OF SCRUM V REQUIREMENTS!!!
+        } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
+            return 'WCA';
+        } else if ( this.checkCurrentPage('disposition') ) {
+            return 'WD';
+        } else if ( this.checkCurrentPage('approvals') ) {
+            return 'WA';
+        } else if ( this.checkCurrentPage('closure') ) {
+            return 'WCL';
+        } else {
+            return null;
+        }
+    }
+
+    reverseNc () {
+        if(this.isEditingRecord()) {
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            angular.element('#warningMessNc').modal('show');
+            return;
+        }
+        this.documentReversalNcStatus = this.targetNcStatusForPage();
+        if ( this.documentReversalNcStatus ) {
+            $('#documentReversalComments').html('');
+            this.documentReversalAskComments = this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T';
+            angular.element('#documentReversalMess').modal('show');
+        }
+    }
+
+    warningClickOk () {
+        if(this.focusId) {
+            let focusId = this.focusId;
+            setTimeout(() => { $('#' + focusId).focus(); }, 0);
+            this.focusId = null;
+        }
+    }
+
+    documentReversalClickRestore () {
+        $('#documentReversalComments').html('');
+    }
+
+    documentReversalClickOk () {
+        let comments = $('#documentReversalComments').html();
+        if ( this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T' ) {
+            if ( this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '' ) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
+                this.focusId = 'documentReversalComments';
+                angular.element('#warningMessNc').modal('show');
+                return;
+            } else {
+                angular.element('#documentReversalMess').modal('hide');
+            }
+        } else {
+            angular.element('#documentReversalMess').modal('hide');
+        }
+        this.doReverseNc(comments);
+    }
+
+    documentReversalClickCancel () {
+    }
+
+    doReverseNc ( comments ) {
+        let documentReversalNcStatus = this.targetNcStatusForPage();
+        if ( documentReversalNcStatus ) {
+            let selectedListRow = this.domain.getSelectedListRow();
+            console.log(`selectedListRow.ncsn: ${selectedListRow.ncsn} selectedListRow.businessUnit: ${selectedListRow.businessUnit}`);
+            let params = {
+                ncsn: selectedListRow.ncsn,
+                businessUnit: selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                newNcStatus: documentReversalNcStatus,
+                comments: comments
+            }
+            this.nonconformanceservice.reverseNc( params ).then( data => {
+                if( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessNc').modal('show');
+                } else {
+                    let params1 = {
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "ncsn": this.ncsn,
+                        "securityGroups": this.userData.securityGroups,
+                    };
+                    this.dataService.getNcRecord(params1).then(data1 => {
+                        if (data1.data.message) {
+                            this.warningMemssage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                            angular.element('#warningMessNc').modal('show');
+                        } else {
+                            this.domain.setNcData(data1.data);
+                            let ncData = this.domain.getNcData();
+                            this.updateWithNcRecord(ncData.ncRecord);
+                        }
+                    });
+                    selectedListRow.ncStatus = documentReversalNcStatus;
+                    this.ncStatus = documentReversalNcStatus;
+                }
+            } );
+        }
+    }
+
+    updateWithNcRecord ( ncRecord ) {
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
+            let row = {
+                "ncsn": ncRecord.ncsn,
+                "businessUnit": ncRecord.businessUnit,
+                "ncSupplier": ncRecord.ncSupplier,
+                "siteCode": ncRecord.siteCode,
+                "ncNumber": ncRecord.ncnumber,
+                "ncType": ncRecord.ncType,
+                "ncStatus": ncRecord.ncStatus,
+                "ncPartNumber": ncRecord.ncPn,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary": ncRecord.ncSummary,
+                "ncPo": ncRecord.ncPo,
+                "ncLn": ncRecord.ncLn,
+                "releaseNum": ncRecord.releaseNum,
+                "isNcViewOnly": false
+            };
+            let ncList = this.domain.getNcList();
+            ncList[this.domain.currentNcRecordIndex] = row;
+            this.domain.setNcList(ncList);
+            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
+            this.domain.setSelectedListRow(row);
+        }
+    }
+
+    addNewNcRecord ( ncRecord ) {
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
+            let row = {
+                "ncsn": ncRecord.ncsn,
+                "businessUnit": ncRecord.businessUnit,
+                "ncSupplier": ncRecord.ncSupplier,
+                "siteCode": ncRecord.siteCode,
+                "ncNumber": ncRecord.ncnumber,
+                "ncType": ncRecord.ncType,
+                "ncStatus": ncRecord.ncStatus,
+                "ncPartNumber": ncRecord.ncPn,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary": ncRecord.ncSummary,
+                "ncPo": ncRecord.ncPo,
+                "ncLn": ncRecord.ncLn,
+                "releaseNum": ncRecord.releaseNum,
+                "isNcViewOnly": false
+            };
+            let ncList = this.domain.getNcList();
+            ncList.push(row);
+            this.domain.setNcList(ncList);
+            this.domain.currentGridResults.push(row);
+            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            this.domain.setSelectedListRow(row);
         }
     }
 

@@ -1,0 +1,16 @@
+<div ng-hide="vm.isVisable = false" style="width:100%; border: 1px solid #ccc; border-bottom-style: hidden; margin-top: 10px; height: 31px">
+    <div class="pull-right">
+        <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.zoomOut()" ng-disabled="vm.zoom == 1">
+            <i class="fa fa-search-minus noMargin"></i>
+        </button>
+        <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.zoomIn()">
+            <i class="fa fa-search-plus noMargin"></i>
+        </button>
+    </div>
+</div>
+<div ng-hide="vm.isVisable = false" id="sfeImageDiv{{vm.fieldname}}" style='height:500px; overflow: hidden; width:100%; border: 1px solid #ccc;'>
+    <div id='sfeInstructionImageDiv' style='display:inline-block;width:100%; height:inherit'>
+        <img ng-src="data:image/*;base64,{{vm.visableimage}}" id="sfeInstructionImage" style="height:inherit;display: block; margin-left: auto;margin-right: auto;"
+        />
+    </div>
+</div>

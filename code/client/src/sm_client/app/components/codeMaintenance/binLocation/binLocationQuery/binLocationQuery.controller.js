@@ -1,3 +1,4 @@
+// LINT_TAG 335EAF37C16C121E4B83E73363DB2F6894FF81DF2E4CEF00F952F8BB03BAB4F1
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller'
@@ -17,9 +18,7 @@ class BinLocationQueryController extends BinLocationController {
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
-           
+            $log.info( 'recordChanged' );
         } );
 
     } 
@@ -31,7 +30,25 @@ class BinLocationQueryController extends BinLocationController {
 
     queryData(){
         $log.info( 'queryData' );
-        let params = this.domain.queryData;
+        let params = {
+            binLocationCode: this.domain.queryData.binLocationCode,
+            binLocationCodeDesc: this.domain.queryData.binLocationCodeDesc,
+            rStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getBinLocationList( params )
+            .then( data => {
+                $log.info( 'binLocationList: ', data );
+                if ( data.data.message ) {
+                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData = data.data.binRecordList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
     }
   
 }

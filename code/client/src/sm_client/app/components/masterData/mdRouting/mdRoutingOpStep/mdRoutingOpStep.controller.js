@@ -1,4 +1,4 @@
-// LINT_TAG 58619F6D4F187BCA28D1968745D5C9C2194DCBCFB7774A23FC2D71EE017A9885
+// LINT_TAG FD3D626AE81BB3FD49F6C261BC2FAA1D2A3024EEBCA1149434A5B450B97AE9C
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -62,6 +62,20 @@ class mdRoutingOpStepController extends mdRoutingController {
             // transitionTo() promise will be rejected with 
             // a 'transition prevented' error
          })
+
+         $scope.$on( 'tip:logout', () => {
+            $log.info("mdRoutingOpStep tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
 
     }
 
@@ -403,6 +417,91 @@ class mdRoutingOpStepController extends mdRoutingController {
             
         };
 
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            if ( e.parentType == 'dataRow' ) {
+                if ( e.dataField == 'operationCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    //e.editorOptions.maxLength = 20;
+                } else if ( e.dataField == 'launchExternalType' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'deptCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'workCenter' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'reworkType' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'operationHours' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'altOperation' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'priorityOverrideType' ) {
+                    e.editorElement.addClass( "uppercase" );
+                } else if ( e.dataField == 'routingSequenceId' ) {
+                    e.editorElement.addClass( "uppercase" );
+                }
+            }
+        };
+
+        gridConfig.onRowUpdating = ( e ) => {
+            if ( e.newData.operationCode ) {
+                e.newData.operationCode = e.newData.operationCode ? e.newData.operationCode.toUpperCase() : null;
+            }
+            if ( e.newData.launchExternalType ) {
+                e.newData.launchExternalType = e.newData.launchExternalType ? e.newData.launchExternalType.toUpperCase() : null;
+            }
+            if ( e.newData.deptCode ) {
+                e.newData.deptCode = e.newData.deptCode ? e.newData.deptCode.toUpperCase() : null;
+            }
+            if ( e.newData.workCenter ) {
+                e.newData.workCenter = e.newData.workCenter ? e.newData.workCenter.toUpperCase() : null;
+            }
+            if ( e.newData.reworkType ) {
+                e.newData.reworkType = e.newData.reworkType ? e.newData.reworkType.toUpperCase() : null;
+            }
+            if ( e.newData.operationHours ) {
+                e.newData.operationHours = e.newData.operationHours ? e.newData.operationHours.toUpperCase() : null;
+            }
+            if ( e.newData.altOperation ) {
+                e.newData.altOperation = e.newData.altOperation ? e.newData.altOperation.toUpperCase() : null;
+            }
+            if ( e.newData.priorityOverrideType ) {
+                e.newData.priorityOverrideType = e.newData.priorityOverrideType ? e.newData.priorityOverrideType.toUpperCase() : null;
+            }
+            if ( e.newData.routingSequenceId ) {
+                e.newData.routingSequenceId = e.newData.routingSequenceId ? e.newData.routingSequenceId.toUpperCase() : null;
+            }
+        };
+
+        gridConfig.onRowInserting = ( e ) => {
+            if ( e.data.operationCode ) {
+                e.data.operationCode = e.data.operationCode ? e.data.operationCode.toUpperCase() : null;
+            }
+            if ( e.data.launchExternalType ) {
+                e.data.launchExternalType = e.data.launchExternalType ? e.data.launchExternalType.toUpperCase() : null;
+            }
+            if ( e.data.deptCode ) {
+                e.data.deptCode = e.data.deptCode ? e.data.deptCode.toUpperCase() : null;
+            }
+            if ( e.data.workCenter ) {
+                e.data.workCenter = e.data.workCenter ? e.data.workCenter.toUpperCase() : null;
+            }
+            if ( e.data.reworkType ) {
+                e.data.reworkType = e.data.reworkType ? e.data.reworkType.toUpperCase() : null;
+            }
+            if ( e.data.operationHours ) {
+                e.data.operationHours = e.data.operationHours ? e.data.operationHours.toUpperCase() : null;
+            }
+            if ( e.data.altOperation ) {
+                e.data.altOperation = e.data.altOperation ? e.data.altOperation.toUpperCase() : null;
+            }
+            if ( e.data.priorityOverrideType ) {
+                e.data.priorityOverrideType = e.data.priorityOverrideType ? e.data.priorityOverrideType.toUpperCase() : null;
+            }
+            if ( e.data.routingSequenceId ) {
+                e.data.routingSequenceId = e.data.routingSequenceId ? e.data.routingSequenceId.toUpperCase() : null;
+            }
+        };
 
         return gridConfig;
     }

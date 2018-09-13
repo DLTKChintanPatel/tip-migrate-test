@@ -1,4 +1,4 @@
-// LINT_TAG 51E45D45631E173719F1385A61A96F6BBD0DD5B0F1EC41B5A4AA398D75F7AD57
+// LINT_TAG 23CD55A75B9CC2D6E1C905AEE9730D66F38DFE77C3BEF44BE3C1E3D8A0937CF6
 'use strict';
 import $log from 'hlog';
 
@@ -33,8 +33,8 @@ class serialAssignService {
         return this.dataService.assignSerialNumbersToWO( params ).then ( data => data.data );
     }
 
-    autoAssignSerialNumbersToWO ( params ) {
-        return this.dataService.autoAssignSerialNumbersToWO( params ).then ( data => data.data );
+    autoGenerateSerialNumbers ( params ) {
+        return this.dataService.autoGenerateSerialNumbers( params ).then ( data => data.data );
     }
 
     reassignSerialNumbersToWO ( params ) {
@@ -181,7 +181,7 @@ class serialAssignService {
         ];
     }
 
-    getIntCustListColumns ( lang ) {
+    getIntCustListColumns ( lang, custSnValidate ) {
         return [
             {
                 "alignment":    "center",
@@ -194,7 +194,14 @@ class serialAssignService {
                 "alignment":    "center",
                 "dataField":    'custSerialNumber',
                 "caption":      lang.CUSTOMER_SERIAL_NUMBER,
-                "allowEditing": true
+                "allowEditing": true,
+                headerCellTemplate: (columnHeader, headerInfo) => {
+                    if(custSnValidate === 'N' || custSnValidate === 'O') {
+                        columnHeader.append(lang.CUSTOMER_SERIAL_NUMBER);
+                    } else {
+                        columnHeader.append(`${lang.CUSTOMER_SERIAL_NUMBER}<span class="red-color">*</div>`);
+                    }
+                }
             },
             {
                 "alignment":    "center",

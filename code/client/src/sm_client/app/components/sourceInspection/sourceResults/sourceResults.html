@@ -1,7 +1,7 @@
 <div class="container-fluid white-bk" id="ip-inspection-container" style="margin-bottom: 60px">
     <!--inspection status -->
     <!-- <div ng-hide="vm.upper"> -->
-        <div class="row" style="margin-bottom:50px">
+        <div class="row">
             <div ng-hide="vm.upper">
                     <div class="col-sm-3">
                     <!-- <div role="tabpanel" class="tab-pane active" id="tab_identification">
@@ -95,7 +95,7 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].INSTRUCTIONS}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.instElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea id="instructionsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="3"
+                            <textarea id="instructionsMemo" ng-click="vm.getCursorPosition()" class="form-control textarea-smaller" rows="6"
                                 ng-class="{'required-field': vm.validations.resultRemarks.required}" ng-disabled="vm.recordIsViewOnly" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
                         </div>
                     </div>

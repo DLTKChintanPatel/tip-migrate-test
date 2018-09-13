@@ -109,9 +109,7 @@ class PartGroupFindFormController{
     clearFields(){
         this.findForm ={}
         this.partGroupRowData = {}
-    }
-
-    
+    }   
 
 }
 

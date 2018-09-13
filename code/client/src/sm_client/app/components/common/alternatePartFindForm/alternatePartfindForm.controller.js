@@ -1,3 +1,4 @@
+// LINT_TAG F3CBD7F7B0B7BC252CB7340F1C5378FC32E6FA412A96FDCB32C33D0AD2EDC35A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -64,7 +65,7 @@ class AlternatePartFindFormController{
         }
 
         this.alternatePartListGridData = [];
-        let params ={
+        let findParams ={
             partNumber: this.findForm.partNumber,
             preferredPart: this.findForm.preferred,
             supplier: this.findForm.supplier,
@@ -76,7 +77,7 @@ class AlternatePartFindFormController{
             businessUnit: this.userData.businessUnit
         }
 
-        this.dataService.findAlternatePartList(params).then(data =>{
+        this.dataService.findAlternatePartList(findParams).then(data =>{
             if(data.data.message){
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
@@ -90,16 +91,16 @@ class AlternatePartFindFormController{
     }
 
     getAlternatePartListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getAlternatePartListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getAlternatePartListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig.height = 320
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e); 
             var dataGrid = getGridInstance(this.alternatePartListGridContainer);
@@ -109,7 +110,7 @@ class AlternatePartFindFormController{
                 this.alternatePartRowData = e.component.getSelectedRowsData(0)[0];
             }
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.alternatePartRowData = e.data;
         }
@@ -131,7 +132,7 @@ class AlternatePartFindFormController{
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
+                caption: lang.PN,
             },
             {
                 alignment: 'center',
@@ -140,18 +141,18 @@ class AlternatePartFindFormController{
             },
             {
                 alignment: 'center',
-                dataField: 'preferredPart',
-                caption: lang.PREFERRED,
-            },
-            {
-                alignment: 'center',
                 dataField: 'supplier',
                 caption: lang.SUPPLIER,
             },
             {
                 alignment: 'center',
+                dataField: 'preferredPart',
+                caption: lang.PREFERRED,
+            },
+            {
+                alignment: 'center',
                 dataField: 'supplierPartNumber',
-                caption: lang.SUPPLIER_PART_NUMBER,
+                caption: lang.SUPPLIER_PN,
             },
             {
                 alignment: 'center',
@@ -161,7 +162,7 @@ class AlternatePartFindFormController{
             {
                 alignment: 'center',
                 dataField: 'mfgPartNumber',
-                caption: lang.MANUFACTURER_PART_NUMBER,
+                caption: lang.MANUFACTURER_PN,
             },
             {
                 alignment: 'center',
@@ -177,6 +178,7 @@ class AlternatePartFindFormController{
                 alignment: 'center',
                 dataField: 'hostLastImportDate',
                 caption: lang.HOST_LAST_IMPORT_DATE,
+                customizeText: cellInfo => this.dateToFrmtDate(cellInfo.value)
             },
             {
                 alignment: 'center',
@@ -193,6 +195,7 @@ class AlternatePartFindFormController{
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
+                customizeText: cellInfo => this.dateToFrmtDate(cellInfo.value)
             },
             {
                 alignment: 'center',
@@ -205,8 +208,27 @@ class AlternatePartFindFormController{
         return this.columns;
     }
 
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate ( dateObj ) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            let frmtDate = ( month + '/' + day + '/' + year );
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
     alternatePartGridClickOK(){
-        parentScope.alternatePartGridClickOK(this.alternatePartRowData);;
+        parentScope.alternatePartGridClickOK(this.alternatePartRowData);
     }
 
     alternatePartGridClickCancel(){

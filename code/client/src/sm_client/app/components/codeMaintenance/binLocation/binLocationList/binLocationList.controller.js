@@ -21,14 +21,24 @@ class BinLocationListController extends BinLocationController {
 
         let self = this;
 
+        this.routingListGridData = []
+        if(this.domain.originalGridData){
+            this.routingListGridData = this.domain.originalGridData;
+        }
+
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-        } );
-        $scope.$on( 'CREATE_DATA', function ( event, arg ) {
+            self.updateGridRow();
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.updateGridRow();
         } );
 
     } 
+
+    updateGridRow(){
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+    }
 
     getListGridConfigs (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -41,14 +51,16 @@ class BinLocationListController extends BinLocationController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e ); 
             var keys = e.component.getSelectedRowKeys();
-            if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                e.component.selectRowsByIndexes( 0 );
-                self.domain.currentRecordIndex = 0;
-                self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-            }else{
-                e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+            if(self.domain.originalGridData.length > 0){
+                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
+                    e.component.selectRowsByIndexes( 0 );
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
+                }else{
+                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {

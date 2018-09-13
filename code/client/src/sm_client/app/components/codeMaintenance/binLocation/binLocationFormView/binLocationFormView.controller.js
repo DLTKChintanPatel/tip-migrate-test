@@ -1,3 +1,4 @@
+// LINT_TAG 7BD188D21BF993033645A64DC88A2E8B5958593995BB633FA7C5F774B1A32201
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller'
@@ -14,7 +15,7 @@ class BinLocationFormViewController extends BinLocationController {
         this.binLocationService = binlocationservice;
         this.domain = binlocationdomain;
 
-        this.record = [];
+        this.record = {};
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
@@ -29,17 +30,35 @@ class BinLocationFormViewController extends BinLocationController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+            if(self.record.binLocationCode && self.record.binLocationCode != ""){
+                self.saveData(self.record);
+            }else{
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_BIN_LOCATION);
+                angular.element('#warningMess').modal('show');
+            }
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.record = [];
-            self.record.businessUnit = self.userData.businessUnit;
+            self.record = {
+                businessUnit: self.userData.businessUnit,
+            }
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
+            self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-
+        
+        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
+            if ( self.domain.recordEdited ) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
     }   
 }
 

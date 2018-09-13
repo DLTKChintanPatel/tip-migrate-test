@@ -1,3 +1,4 @@
+// LINT_TAG 3D96089AB55DDF23D8048D938CC21D4F13EA26352CA099DDE5D7E27312EEAA5C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -8,7 +9,6 @@ class BinLocationController extends CodeMaintenanceController {
         this.domain = binlocationdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
-        // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.binLocationService = binlocationservice;
@@ -16,6 +16,12 @@ class BinLocationController extends CodeMaintenanceController {
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+
+        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+            this.domain.viewOnly = false;
+        }else{
+            this.domain.viewOnly = true;
         }
         
         let self = this;
@@ -38,10 +44,41 @@ class BinLocationController extends CodeMaintenanceController {
 
     }
 
-    saveData(){
-        this.domain.saveCancel();
-        // move this to save 
-        // this.segmentScope.$broadcast('SAVE_DATA');
+    triggerSave(){
+        this.segmentScope.$broadcast('SAVE_DATA');
+    }
+
+    saveData(record){
+
+        let params = {
+            isNew: this.domain.newRecord,
+            binRecord: record,
+            businessUnit: this.userData.businessUnit
+        }
+
+        this.dataService.saveUpdateBinLocation( params )
+            .then( data => {
+                $log.info( 'binLocation: ', data );
+                if ( data.data.message ) {
+                    if ( data.data.message == "DUPLICATE_BIN_LOCATION" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_BIN_LOCATION);
+                        angular.element('#warningMess').modal('show');
+                    }else{
+                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                        angular.element('#warningMess').modal('show');
+                    }
+                } else {
+                    this.domain.currentSelectedRecord = data.data.binRecord;
+                    if ( this.domain.newRecord == true ) {
+                        this.domain.originalGridData.push( data.data.binRecord );
+                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                    } else {
+                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.binRecord;
+                    }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('RECORD_CHANGED');
+                }
+            } );
         
     }
 
@@ -67,9 +104,79 @@ class BinLocationController extends CodeMaintenanceController {
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
+    triggerDelete(){
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#cmWarningDelete').modal('show');
+    }
+
     deleteSegment(){
-        // move this to delete call
-        // this.segmentScope.$broadcast('DELETE_DATA');
+
+        let params = {
+            isNew: false,
+            binRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+        params.binRecord.RStatus = "I";
+
+        this.dataService.saveUpdateBinLocation( params )
+            .then( data => {
+                $log.info( 'binLocation: ', data );
+                if ( data.data.message ) {
+                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
+                    if(this.domain.originalGridData.length > 0){
+                        if(this.domain.currentRecordIndex == 0){
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }else{
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('DELETE_DATA');
+                    }else{
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            } );
+    }
+
+    reactivateSegment(){
+
+        let params = {
+            isNew: false,
+            binRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit
+        }
+        params.binRecord.RStatus = "A";
+
+        this.dataService.saveUpdateBinLocation( params )
+            .then( data => {
+                $log.info( 'binLocation: ', data );
+                if ( data.data.message ) {
+                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
+                    if(this.domain.originalGridData.length > 0){
+                        if(this.domain.currentRecordIndex == 0){
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }else{
+                            this.domain.currentRecordIndex--;
+                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                        }
+                        this.domain.saveCancel();
+                        this.segmentScope.$broadcast('DELETE_DATA');
+                    }else{
+                        this.domain.currentSelectedRecord = null;
+                        this.domain.saveCancel();
+                        this.navToQueryTab();
+                    }
+                }
+            } );
     }
 
     prevRecord() {

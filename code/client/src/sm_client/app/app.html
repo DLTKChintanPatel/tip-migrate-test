@@ -5,8 +5,8 @@
 <script src="./assets/layouts/layout/scripts/demo.min.js"></script>
 <!--<script src="./scripts/sortable.js"></script>-->
 <script>
-    function openTab(evt, cityName) {
-        console.log(evt, cityName);
+    function openTab(evt, idName) {
+        console.log(evt, idName);
         var i, tabcontent, tablinks;
         tabcontent = document.getElementsByClassName("tabcontent");
         for (i = 0; i < tabcontent.length; i++) {
@@ -18,11 +18,11 @@
             tablinks[i].className = tablinks[i].className.replace("active", "");
             tablinks[i].style.height = "";
         }
-        document.getElementById(cityName).style.display = "block";
+        document.getElementById(idName).style.display = "block";
 
         // if(!evt.currentTarget){
-        $("#" + cityName + "Tab").css("height", "40px");
-        $("#" + cityName + "Tab").addClass("active");
+        $("#" + idName + "Tab").css("height", "40px");
+        $("#" + idName + "Tab").addClass("active");
         // }
         // else{
         evt.target.style.height = "40px";
@@ -470,25 +470,25 @@
     </div>
 </div>
 <!--Change language Modal-->
-<div ng-include src="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
+<div ng-include="'./app/common/html/admin/userpref/changeLanguage.html'"></div>
 <!--Enable language Modal-->
-<div ng-include src="'./app/common/html/admin/userpref/enableLanguage.html'"></div>
+<div ng-include="'./app/common/html/admin/userpref/enableLanguage.html'"></div>
 <!--Change BU, New default BU Success, BU change faile Modal -->
-<div ng-include src="'./app/common/html/admin/businessUnit.html'"></div>
+<div ng-include="'./app/common/html/admin/businessUnit.html'"></div>
 <!-- Change password, Password Change Success, pw change failed Modal -->
-<div ng-include src="'./app/common/html/admin/passwordMgmt.html'"></div>
+<div ng-include="'./app/common/html/admin/passwordMgmt.html'"></div>
 <!-- Session timeout / logout message and redirect to home.html -->
-<div ng-include src="'./app/common/html/admin/sessionTimeoutAndLogout.html'"></div>
+<div ng-include="'./app/common/html/admin/sessionTimeoutAndLogout.html'"></div>
 <!--About Modal-->
-<div ng-include src="'./app/common/html/admin/about.html'"></div>
+<div ng-include="'./app/common/html/admin/about.html'"></div>
 <!--User Preference Modal-->
-<div ng-include src="'./app/common/html/admin/userpref/userPreference.html'"></div>
+<div ng-include="'./app/common/html/admin/userpref/userPreference.html'"></div>
 <!-- General warning modal -->
-<div ng-include src="'./app/common/html/global/warningMessage.html'"></div>
+<div ng-include="'./app/common/html/global/warningMessage.html'"></div>
 <!-- License verification message modal -->
-<div ng-include src="'./app/common/html/global/licenseVerification.html'"></div>
+<div ng-include="'./app/common/html/global/licenseVerification.html'"></div>
 <!-- Clock warning modal -->
-<div ng-include src="'./app/common/html/sfe/clockONOFFhandler.html'"></div>
+<div ng-include="'./app/common/html/sfe/clockONOFFhandler.html'"></div>
 
 <!--Operation find form-->
 <tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>

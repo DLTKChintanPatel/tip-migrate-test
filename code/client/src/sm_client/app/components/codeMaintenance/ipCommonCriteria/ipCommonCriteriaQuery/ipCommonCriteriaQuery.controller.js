@@ -11,10 +11,18 @@ class IpCommonCriteriaQueryController extends IpCommonCriteriaController {
         this.ipCommonCriteriaService = ipCommonCriteriaService;
         this.userData = this.dataService.getUser().getUserData();
         this.scope = $scope;
+        if($stateParams && $stateParams.accessType){
+            this.ipcommoncriteriadomain.accessType = $stateParams.accessType
+        }
         this.skillLevelMRUValues = this.dataService.getMRUList( "skillLevelMRU" );
         this.defectLocationMRUValues = this.dataService.getMRUList( "defectLocationMRU" );
         this.ipcommoncriteriadomain.deleteDisable = true;
-        this.ipcommoncriteriadomain.createNewDisable = false;
+        if(this.ipcommoncriteriadomain.accessType != "E"){
+            this.ipcommoncriteriadomain.createNewDisable = true;
+        }
+        else{
+            this.ipcommoncriteriadomain.createNewDisable = false;
+        }
         this.ipcommoncriteriadomain.saveDataDisable = true;
         this.updateButtons();
         // this.query = {

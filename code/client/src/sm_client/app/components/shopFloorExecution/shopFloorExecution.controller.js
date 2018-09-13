@@ -1,4 +1,4 @@
-// LINT_TAG 2196E93D85528D710A0FCE2B318543E9797AE06E268318FB4F55DD15F865B44F
+// LINT_TAG 543054EA0F4149AE1F1609368E48F79391F1BB903EBBFC8E3F215FB781455FD6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1012,6 +1012,7 @@ class ShopFloorExecutionController extends ComponentController {
     performValidationForSelectedRow ( selectedRow, parentScope, fromSfeList ) {
         $log.info( "performValidationForSelectedRow" );
         let self = parentScope;
+        let self1 = this;
         let params = {
             "operationCode":      selectedRow.operationCode,
             "businessUnit":       self.userData.businessUnit,
@@ -1036,6 +1037,8 @@ class ShopFloorExecutionController extends ComponentController {
                         self.enableDisableSubmenuElementsBasedOnSelectedRow( selectedRow, self );
                         self.domain.currentOperationInfo.isOperationEditable = ( selectedRow.operationStatus != "C" && self.domain.selectedWorkOrderData.rstatus != "I" );
                         self.domain.currentOperationInfo.isOperationReadOnly = ( selectedRow.operationStatus == "C" || self.domain.selectedWorkOrderData.rstatus == "I" );
+                        self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                         $log.info( "setCurrentOperation exit" );
                         return true;
                     } else {
                         self.domain.currentOperationInfo.hasBeenOverridden = false;
@@ -1045,6 +1048,8 @@ class ShopFloorExecutionController extends ComponentController {
                         self.domain.userHasSkill = false;
                         self.openSkillLevelModal( data, self, 'USER', fromSfeList );
                         self.disableSubMenu( self );
+                        self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                        $log.info( "setCurrentOperation exit" );
                         return false;
                     }
                 } else {
@@ -1054,11 +1059,14 @@ class ShopFloorExecutionController extends ComponentController {
                     //self.activeClockOn( self, true );
                     self.domain.currentOperationInfo.isOperationEditable = true;
                     self.domain.currentOperationInfo.isOperationReadOnly = false;
+                    self1.scope.$broadcast( 'OPERATION_CHANGED' );
+                    $log.info( "setCurrentOperation exit" );
                     return true;
                 }
             }
-            self.scope.$broadcast( 'OPERATION_CHANGED' );
-            $log.info( "setCurrentOperation exit" );
+            //moved because returns were causing this to never be reached
+            // self.scope.$broadcast( 'OPERATION_CHANGED' );
+            // $log.info( "setCurrentOperation exit" );
         } );
     }
 
@@ -1391,6 +1399,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     //Show View Clocked Time model
     getViewTimeData () {
+        this.viewTimeGridConfig = this.getViewTimeGridConfig();
         if ( this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder ) {
             let params = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -1409,13 +1418,15 @@ class ShopFloorExecutionController extends ComponentController {
                         } else {
                             this.viewTimeGridData = [];
                         }
-                        this.viewTimeGridConfig = this.getViewTimeGridConfig();
+                        var dataGrid = getGridInstance( this.viewTimeGridContainer );
+                        setTimeout( function(){
+                            dataGrid.refresh();
+                        }, 300)
                     }
                 } );
         } else {
             angular.element( "#viewClockedTime" ).modal( "show" );
             this.viewTimeGridData = [];
-            this.viewTimeGridConfig = this.getViewTimeGridConfig();
         }
     }
 
@@ -1427,14 +1438,16 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( self.viewClockedTimeContainer );
-            var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
-                this.timeClockedRowData = e.component.getSelectedRowsData( 0 )[0];
-                // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
-                if ( self.timeClockedRowData ) {
-                    this.setViewTimeHeader( self.timeClockedRowData );
+            var dataGrid = getGridInstance( self.viewTimeGridContainer );
+            if ( dataGrid ) {
+                var keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes( 0 );
+                    this.timeClockedRowData = e.component.getSelectedRowsData( 0 )[0];
+                    // this.domain.setSelectedClockedListRow(self.timeClockedRowData);
+                    if ( self.timeClockedRowData ) {
+                        this.setViewTimeHeader( self.timeClockedRowData );
+                    }
                 }
             }
         };
@@ -1445,7 +1458,7 @@ class ShopFloorExecutionController extends ComponentController {
                 // this.domain.currentClockedRecordIndex = this.domain.clockedGridResults.indexOf(e.data);
                 // this.domain.selectedClockedListRow = this.domain.clockedGridResults[this.domain.currentClockedRecordIndex];
                 // this.domain.setSelectedClockedListRow(rowData);
-                this.changeViewTimeSelectedRow();
+                // this.changeViewTimeSelectedRow();
                 this.setViewTimeHeader( rowData );
             }
         };
@@ -2105,6 +2118,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.warningMessage = data.data.message;
                             angular.element( "#warningModalParent" ).modal( "show" );
                         } else {
+                            console.log(`data.data.serializedWorkOrder: ${JSON.stringify(data.data.serializedWorkOrder)}`);
                             if ( data.data.serializedWorkOrder == true ) {
                                 // Serializes WO
                                 this.serialNumbers = [];
@@ -2307,8 +2321,12 @@ class ShopFloorExecutionController extends ComponentController {
         if(!completeAll && (this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "P" || this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == "M")){
             this.getWitnessTransQuantity();
             angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
-        }else{
+        }else if ( !completeAll ){
+            angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
+        }
+        else{
             this.completionQty = workOrderQty - mfgQty;
+            //angular.element( "#nonSerializedCompletionModal" ).modal( "show" );
         }
     }
 
@@ -2397,12 +2415,12 @@ class ShopFloorExecutionController extends ComponentController {
                     deferred.resolve();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'M' ) {
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
-                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
+                    //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityWarn" ).modal( "show" );
                     deferred.reject();
                 } else if ( this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'P' ) {
                     let warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
-                    this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
+                    //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     angular.element( "#notWitnessedQuantityPrev" ).modal( "show" );
                     deferred.reject();
                 }
@@ -2984,7 +3002,10 @@ class ShopFloorExecutionController extends ComponentController {
                 let params = {
                     "customElementsData": dataToSave,
                     "moduleSn":           minStepSn,
-                    "loginId":            this.userData.loginId
+                    "loginId":            this.userData.loginId,
+                    "workOrder": this.domain.selectedWorkOrderData.workOrder,
+                    "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                    "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
                 };
                 this.shopFloorExecutionService.saveCustomElemenetsData( params ).then( data => {
                     let message = data.message;
@@ -3019,16 +3040,16 @@ class ShopFloorExecutionController extends ComponentController {
                     if ( typeof this.customElementData[key] == 'undefined' ) {
                         data.elementValue = "";
                     } else if ( this.customElementData[key] instanceof Date ) {
-                        data.elementValue = this.customElementData[key]? this.dateToFrmtDateDetailed(this.customElementData[key]) : null;
+                        data.elementValue = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                     }
                     else {
                         data.elementValue = this.customElementData[key].toString();
                     }
                     if (this.customElementData[key + 'ev2'] instanceof Date) {
-                        data.elementValue2 = this.customElementData[key + 'ev2']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev2']) : null;
+                        data.elementValue2 = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                     }
                     if (this.customElementData[key + 'ev3'] instanceof Date) {
-                        data.elementValue3 = this.customElementData[key + 'ev3']? this.dateToFrmtDateDetailed(this.customElementData[key + 'ev3']) : null;
+                        data.elementValue3 = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
                     }
                     customElementDataDTO.push( data );
                 }

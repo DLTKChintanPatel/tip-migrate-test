@@ -101,7 +101,7 @@
                         <button class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                     </div>
                     <div class="col-sm-2">
-                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.saveNewIpRecord()" ng-disabled="!vm.newRec.lotQty">{{vm.vari[0].OK}}</button>
+                        <button class="btn btn-md btn-sm btn-primary" ng-click="vm.checkSaveRecord()" ng-disabled="!vm.newRec.lotQty">{{vm.vari[0].OK}}</button>
                     </div>
                 </div>
             </div>
@@ -219,10 +219,15 @@
 
 <!-- IP/NC History -->
 <div class="modal" id="historyModal" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+    <div class="modal-dialog" role="document" style="margin-top: 100px; margin-bottom: 5px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
+                <div class="row">
+                    <h5 class="modal-title text-center">{{vm.vari[0].IP_NC_HISTORY}}</h5>
+                </div>
+                <div class="row pull-right">
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.leaveHistoryModal()" data-dismiss="modal" ng-disable="false" style="margin-right: 15px;">{{vm.vari[0].OK}}</button>
+                </div>
             </div>
             <div class="modal-body">
                 <div class="row" ng-if="vm.displayIPInspectList">
@@ -235,9 +240,6 @@
                         <tipgrid gridcontainer="vm.ncGridContainer" gridconfig="vm.ncGridConfig" results="vm.ncGridData" gridcanedit="false"></tipgrid>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" ng-click="vm.continueSaveNewIpRecord()" data-dismiss="modal" ng-disable="false">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

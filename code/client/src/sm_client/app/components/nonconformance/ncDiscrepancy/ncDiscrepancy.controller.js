@@ -1,4 +1,4 @@
-// LINT_TAG 5B5B66E24726E6850E9156D8368402981955974D4AC811F861F15F48BE82AC47
+// LINT_TAG CEE5AE5C1A5C9F0CB5A069ECB0766341672661B851504A3F83D88E2E9292E028
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -52,6 +52,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.textLoadedSet = new Set();
         this.investTextLoadedSet = new Set();
+        this.hasDependency = true;
         this.initAttachmentBars();
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.domain.setNcData( this.dataService.getNcData() );
@@ -597,6 +598,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.loadSerialAssignGridWithData();
             }
             this.ncLineItem = this.getNCLine( 0 );
+            this.checkModifyNcline();
             // this.formatDate();
             if ( !this.objectIsEmpty( this.ncLineItem ) ) {
                 this.scope.currentNumber = 0;
@@ -746,84 +748,88 @@ class ncDiscrepancyController extends NonconformanceController {
         }
     }
 
-    setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
+    setElementState(element, readOnlyValue, validateValue, forceRequired, editWoRevValue) {
         // this.lookUpUIElementById[element].isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
-        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
+        if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
-            this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
+            this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
+        this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
     }
 
-    enableDisableFields () {
-        this.setElementState( "defectQty", "F", "O", this.ncType.forceDefectQty );
-        this.setElementState( "defectLocation", "F", this.ncType.defLocValidate, "F" );
-        this.setElementState( "dispPn", "F", this.ncType.dispPnValidate, "F" );
-        this.setElementState( "dispPnSn", "F", this.ncType.dispSnValidate, "F" );
-        this.setElementState( "referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig );
-        this.setElementState( "ncDesc", "F", "O", ( this.ncType.mustEnterNonconformDesc == "P" ) ? "T" : "F", this.ncType.editNcDescOnCreateTab );
+    enableDisableFields() {
+        if (this.lookUpUIElementById) {
+            this.setElementState("defectQty", "F", "O", this.ncType.forceDefectQty);
+            this.setElementState("defectLocation", "F", this.ncType.defLocValidate, "F");
+            this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
+            this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
+            this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
+            this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
-        // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
-        // however a line qty is ALWAYS required
-        this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
-        let lineQtyReadOnly = this.isNcNonTraceable == false ? "T" : "F";
-        this.setElementState( "lineQty", lineQtyReadOnly, "O", "F" );
-        this.lookUpUIElementById.lineQty.isRequired = true;
+            // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen
+            // however a line qty is ALWAYS required
+            this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
+            let lineQtyReadOnly = this.isNcNonTraceable == false ? "T" : "F";
+            this.setElementState("lineQty", lineQtyReadOnly, "O", "F");
+            this.lookUpUIElementById.lineQty.isRequired = true;
 
-        let validate = "O";
-        validate = ( this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T' ) ? "O" : "D";
-        if(this.ncRecord.ncStatus == "WD"){
-            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", "D", "F" );
-        }else{
-            this.setElementState( "detailTaskPlanReq", ( this.ncPwAdmin.allowEditTaskPlanReq == 'F' ) ? "T" : "F", validate, "F" );
-        }
-        
-        if ( validate == "O" ) {
-            this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
-        }
+            let validate = "O";
+            validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
+            if (this.ncRecord.ncStatus == "WD") {
+                this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", "D", "F");
+            } else {
+                this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
+            }
 
-        let readOnly = ( this.ncPwAdmin.allowEditInvestigation == "1" ) ? "T" : "F";
-        validate = ( this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2" ) ? "O" : "D";
-        this.setElementState( "ncInvestigation", readOnly, validate, ( this.ncType.mustEnterInvestigation == "P" ) ? "T" : "F", this.ncType.editInvestOnCreateTab );
+            if (validate == "O") {
+                this.lookUpUIElementById.detailTaskPlanReq.detailTaskPlanReq = this.ncType.activateTaskPlanningDis;
+            }
 
-        if ( ( this.ncRecord.ncStatus != 'WCL' ) && ( this.ncRecord.ncStatus != 'CLS' ) ) {
-            let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
-            this.setElementState( "canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F' );
-            this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
-            this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
-        }
+            let readOnly = (this.ncPwAdmin.allowEditInvestigation == "1") ? "T" : "F";
+            validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
+            this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnCreateTab);
 
-        switch ( this.ncRecord.ncStatus ) {
-            case "NEW":
-                this.setElementState( "causeCode", "F", "O", this.ncType.fillCcNew, this.ncType.editCauseOnCreateTab );
-                this.setElementState( "defectCode", "F", "O", this.ncType.fillDefNew, this.ncType.editDefectOnCreateTab );
-                this.setElementState( "disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab );
-                this.setElementState( "processCode", "F", "O", this.ncType.fillPcNew, this.ncType.editProcessOnCreateTab );
-                this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab );
-                break;
-            case "SPR":
-                this.setElementState( "causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab );
-                this.setElementState( "defectCode", "F", "O", this.ncType.fillDefSpr, this.ncType.editDefectOnCreateTab );
-                this.setElementState( "disposition", "F", "O", this.ncType.fillDisSpr, this.ncType.editDispOnCreateTab );
-                this.setElementState( "processCode", "F", "O", this.ncType.fillPcSpr, this.ncType.editProcessOnCreateTab );
-                this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocSpr, this.ncType.editDefectLocOnCreateTab );
-                break;
-            // case "WPD":
-            default:
-                this.setElementState( "causeCode", "F", "O", this.ncType.fillCcWpd, this.ncType.editCauseOnCreateTab );
-                this.setElementState( "defectCode", "F", "O", this.ncType.fillDefWpd, this.ncType.editDefectOnCreateTab );
-                this.setElementState( "disposition", "F", "O", this.ncType.fillDisWpd, this.ncType.editDispOnCreateTab );
-                this.setElementState( "processCode", "F", "O", this.ncType.fillPcWpd, this.ncType.editProcessOnCreateTab );
-                this.setElementState( "defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocWpd, this.ncType.editDefectLocOnCreateTab );
-                break;
-            // default:
-            //     this.setElementState("causeCode", "T", "O", "F");
-            //     this.setElementState("defectCode", "T", "O", "F");
-            //     this.setElementState("disposition", "T", "O", "F");
-            //     this.setElementState("processCode", "T", "O", "F");
-            //     break;
+            if ((this.ncRecord.ncStatus != 'WCL') && (this.ncRecord.ncStatus != 'CLS')) {
+                let allowCaNumberEdit = this.ncType.allowCaAssociation === 'T';
+                this.setElementState("canumber", allowCaNumberEdit ? 'F' : 'T', 'O', 'F');
+                this.lookUpUIElementById.canumber.showSearch = !this.lookUpUIElementById.canumber.isReadOnly;
+                this.lookUpUIElementById.canumber.showRemove = allowCaNumberEdit && this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked;
+            }
+
+            switch (this.ncRecord.ncStatus) {
+                case "NEW":
+                    this.setElementState("causeCode", "F", "O", this.ncType.fillCcNew, this.ncType.editCauseOnCreateTab);
+                    this.setElementState("defectCode", "F", "O", this.ncType.fillDefNew, this.ncType.editDefectOnCreateTab);
+                    this.setElementState("disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab);
+                    this.setElementState("processCode", "F", "O", this.ncType.fillPcNew, this.ncType.editProcessOnCreateTab);
+                    this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab);
+                    break;
+                case "SPR":
+                    this.setElementState("causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab);
+                    this.setElementState("defectCode", "F", "O", this.ncType.fillDefSpr, this.ncType.editDefectOnCreateTab);
+                    this.setElementState("disposition", "F", "O", this.ncType.fillDisSpr, this.ncType.editDispOnCreateTab);
+                    this.setElementState("processCode", "F", "O", this.ncType.fillPcSpr, this.ncType.editProcessOnCreateTab);
+                    this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocSpr, this.ncType.editDefectLocOnCreateTab);
+                    break;
+                // case "WPD":
+                default:
+                    this.setElementState("causeCode", "F", "O", this.ncType.fillCcWpd, this.ncType.editCauseOnCreateTab);
+                    this.setElementState("defectCode", "F", "O", this.ncType.fillDefWpd, this.ncType.editDefectOnCreateTab);
+                    this.setElementState("disposition", "F", "O", this.ncType.fillDisWpd, this.ncType.editDispOnCreateTab);
+                    this.setElementState("processCode", "F", "O", this.ncType.fillPcWpd, this.ncType.editProcessOnCreateTab);
+                    this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocWpd, this.ncType.editDefectLocOnCreateTab);
+                    break;
+                // default:
+                //     this.setElementState("causeCode", "T", "O", "F");
+                //     this.setElementState("defectCode", "T", "O", "F");
+                //     this.setElementState("disposition", "T", "O", "F");
+                //     this.setElementState("processCode", "T", "O", "F");
+                //     break;
+            }
+        } else {
+            setTimeout(() => this.enableDisableFields());
         }
     }
 
@@ -1015,38 +1021,47 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncLineItem = this.getNCLine( index );
 
             if ( this.isRequired( "causeCode", this.ncLineItem.causeCode, this.vari[0].CAUSE_CODE_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "defectCode", this.ncLineItem.defectCode, this.vari[0].DEFECT_CODE_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "processCode", this.ncLineItem.processCode, this.vari[0].PROCESS_CODE_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "defectLocation", this.ncLineItem.defectLocation, this.vari[0].DEFECT_LOC_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "dispPn", this.ncLineItem.dispPn, this.vari[0].PART_NUMBER ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequired( "referenceDesignator", this.ncLineItem.referenceDesignator, this.vari[0].REFERENCE_DESIGNATOR_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequiredQty( "lineQty", this.ncLineItem.lineQty, this.vari[0].QUANTITY_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
             if ( this.isRequiredQty( "defectQty", this.ncLineItem.defectQty, this.vari[0].DEFECT_QTY_REQUIRED ) ) {
+                this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
             }
@@ -1056,6 +1071,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.warningMessage = this.vari[0].DEFECT_QTY_MUST_BE_MORE_EQUAL_TO_LINE + ": " + this.ncLineItem.ncLetter;
                 this.focusId = "defectQty";
                 angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                this.checkModifyNcline();
                 this.checkViewUpdate();
                 deferred.reject( "nclines validation failed" );
                 return;
@@ -1071,6 +1087,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.currentLineIndex = index;
                     this.focusId = "ncDesc";
                     angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
+                    this.checkModifyNcline();
                     this.checkViewUpdate();
                     deferred.reject( "nclines validation failed" );
                     return;
@@ -1088,6 +1105,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.currentLineIndex = index;
                         this.focusId = "ncInvestigation";
                         angular.element( '#warningMessYesNoNcDiscrep' ).modal( 'show' );
+                        this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
                         return;
@@ -1109,6 +1127,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.warningMessage = this.vari[0].CA_NUMBER_NOT_FOUND + ": " + this.ncLineItem.ncLetter;
                         this.focusId = "canumber";
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
                         return;
@@ -1117,6 +1136,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.warningMessage = this.vari[0].CA_TYPE_FOR_CA_NUMBER_NOT_IN_REL + ": " + this.ncLineItem.ncLetter;
                         this.focusId = "canumber";
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                        this.checkModifyNcline();
                         this.checkViewUpdate();
                         deferred.reject( "nclines validation failed" );
                         return;
@@ -1130,6 +1150,7 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             this.scope.currentNumber = this.origIdx;
             this.ncLineItem = this.getNCLine( this.scope.currentNumber );
+            this.checkModifyNcline();
             this.updateViews();
             deferred.resolve( [] );
         }
@@ -1207,6 +1228,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             self.ncData.nclines = data.ncLineList;
                             self.ncLineItem = self.getNCLine( self.scope.currentNumber );
                             super.ncDataWasSaved();
+                            this.checkModifyNcline();
                             this.caChanged.forEach( index => {
                                 if ( index < self.ncData.nclines.length ) {
                                     let line = self.ncData.nclines[index];
@@ -1363,7 +1385,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                 } else {
                                     self.domain.setNcData( ncData );
                                     self.ncRecord = ncData.ncRecord;
-                                    super.setHeaderInfo( self.ncRecord, self.parentScope );
+                                    this.updateWithNcRecord(this.ncRecord);
                                     // this.eraseRedBorders();
                                     self.domain.setHighestLetter( self.scope.letterHighest );
                                     if ( self.ncRecord.ncStatus == 'SPR' || self.ncRecord.ncStatus == 'WPD' ) {
@@ -1409,12 +1431,14 @@ class ncDiscrepancyController extends NonconformanceController {
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.ncLineItem = this.getNCLine( index );
+            this.checkModifyNcline();
             this.getAllocatedBasedOnLetter();
         } else {
             // this.saveDataWhenNavigateLatters().then(data => {
             this.validateNclinesData( () => {
                 this.saveData().then( () => {
-                    self.ncLineItem = this.getNCLine( index );
+                    this.ncLineItem = this.getNCLine( index );
+                    this.checkModifyNcline();
                     this.getAllocatedBasedOnLetter();
                 } );
             }, () => {
@@ -1477,7 +1501,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     canDeleteLetter () {
-        return this.canEditThisStatus && this.scope.currentNumber > -1;
+        return this.canEditThisStatus && this.scope.currentNumber > -1 && !this.hasDependency;
     }
 
     addLine () {
@@ -1540,6 +1564,7 @@ class ncDiscrepancyController extends NonconformanceController {
         }
         this.ncData.nclines.push( this.ncLineItem );
         this.scope.letterHighest = this.ncLineItem.ncLetter;
+        this.checkModifyNcline();
         this.getAllocatedBasedOnLetter();
         this.updateViews();
         this.creatingNc = false;
@@ -1566,6 +1591,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             this.ncLineItem = this.getNCLine( this.scope.currentNumber );
             this.scope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
+            this.checkModifyNcline();
             this.updateViews();
             this.saveData();
             this.getAllocatedBasedOnLetter();
@@ -1576,7 +1602,26 @@ class ncDiscrepancyController extends NonconformanceController {
     clickCancel () {
         $log.info( 'clickCancel' );
         this.ncLineItem = this.ncData.nclines[this.scope.currentNumber] = jQuery.extend( true, {}, this.ncLineItemOrig );
+        this.checkModifyNcline();
         this.updateViews();
+    }
+    
+    checkModifyNcline() {
+        if (this.ncLineItem) {
+            this.hasDependency = true;
+            this.enableDisableFields();
+            let params = {
+                ncsn: this.ncRecord.ncsn,
+                businessUnit: this.ncRecord.businessUnit,
+                ncLetter: this.ncLineItem.ncLetter
+            };
+            this.ncDiscrepancyService.checkModifyNcline(params).then(data => {
+                this.hasDependency = !data.modifiable;
+                this.enableDisableFields();
+            });
+        } else {
+            setTimeout(() => checkModifyNcline(), 0);
+        }
     }
 
     getNCLine ( index ) {

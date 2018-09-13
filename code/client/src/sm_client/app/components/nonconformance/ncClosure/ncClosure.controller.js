@@ -1,4 +1,4 @@
-// LINT_TAG E4F150F47664F6AA0ABABC47CF41E4683D6BA710F0FF234233A152779DB4F930
+// LINT_TAG 619D87E28476FF47347E9BBE5011DE7CB5DD035C3256F31BD071E5CBBF58ABEB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -63,6 +63,9 @@ class ncClosureController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
+//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+//            self.reverseRecord( args.newNcStatus );
+//        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
@@ -324,6 +327,7 @@ class ncClosureController extends NonconformanceController {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
+            this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
                 this.ncLineItem = this.getNCLine( 0 );
                 this.ncLineItem.lineQty = this.getLineQtyFromNclineD( this.ncLineItem.letterAndLine );
@@ -435,6 +439,7 @@ class ncClosureController extends NonconformanceController {
                         this.ncLineItem = this.getNCLine( this.scope.currentNumber );
                         this.ncLineItem.lineQty = this.getLineQtyFromNclineD( this.ncLineItem.letterAndLine );
                         this.domain.setNcData( this.ncData );
+                        this.updateWithNcRecord(this.ncData.ncRecord);
                         if ( !this.processClick ) {
                             this.checkFromState();
                         }
@@ -541,7 +546,7 @@ class ncClosureController extends NonconformanceController {
                             } else {
                                 this.domain.setNcData( ncData );
                                 this.ncRecord = ncData.ncRecord;
-                                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                                this.updateWithNcRecord(this.ncRecord);
                                 if ( this.userData.restrictSupplier ) {
                                     this.getDefaultContacts();
                                 }

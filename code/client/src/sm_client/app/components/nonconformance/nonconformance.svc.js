@@ -1,3 +1,4 @@
+// LINT_TAG 324E8D6D1F3419E38B3A15457208783E9BA3C3FC883B3F8C02BE3D7A4A17DE79
 'use strict';
 
 class NonconformanceService {
@@ -13,6 +14,10 @@ class NonconformanceService {
             "typeSrClass":  typeSrClass ? typeSrClass : "",
         };
         return this.dataService.getNcTypeList( request ).then( result => result.data );
+    }
+
+    reverseNc ( params ) {
+        return this.dataService.reverseNc( params ).then( result => result.data );
     }
 
     getNcTypeListGridColumns ( lang ) {
