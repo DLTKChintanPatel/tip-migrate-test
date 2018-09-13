@@ -9,7 +9,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6 col-sm-12">
+        <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
                 <input type="text" maxlength="8" class="form-control uppercase" ng-model="vm.domain.queryData.defectCode" capitalize="true">
@@ -118,7 +118,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useForExcessiveRework"></div>
+                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveRework"></div>
                                 </div>
                             </div>
                         </div>
@@ -126,7 +126,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useForExcessiveDelidding"></div>
+                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveDelidding"></div>
                                 </div>
                             </div>
                         </div>
@@ -134,7 +134,7 @@
                             <div class="col-md-12"> 
                                 <div class="pull-right">
                                     <label>{{vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
-                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceCompDetails"></div>
+                                    <div dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.forceCompDetails"></div>
                                 </div>
                             </div>
                         </div>
