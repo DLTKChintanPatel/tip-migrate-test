@@ -117,9 +117,7 @@ class CaListController extends CorrectiveActionController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
-        gridConfig.paging = {
-            "pageSize": 10
-        };
+        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e );
