@@ -1,0 +1,169 @@
+// LINT_TAG D6D892792EACC34A864E8E42377952B6C7C1E8232DDA0A31DB8F69013983A3BE
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
+import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
+import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
+import java.util.List;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Anand
+ */
+@Repository(value = "NonconformanceGeneralDAO")
+@Transactional
+public class NonconformanceGeneralDAO {
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<NcGeneralContractDataDTO> getContractList(String contract, List<String> businessUnits) {
+        List<NcGeneralContractDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT CONTRACT, BUSINESS_UNIT \n");
+        sql.append(" FROM G_CONTRACT \n");
+        if (!StringHelper.isNullorEmpty(contract)) {
+            sql.append(" WHERE CONTRACT = :contract \n");
+        } else {
+            sql.append(" WHERE CONTRACT IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" ORDER BY contract \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(contract)) {
+            query.setParameter("contract", contract);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralContractDataDTO temp = new NcGeneralContractDataDTO();
+            temp.setContract((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
+    public List<GContractLocationRel> getContractLocationData(String contract, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContractLocationRel.class);
+        cr.add(Restrictions.in("contract", contract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("locateCode"));
+        List<GContractLocationRel> contractLocationData = cr.list();
+        return contractLocationData;
+    }
+
+    public GLocationCodes getLocationCodeData(String locateCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GLocationCodes.class);
+        cr.add(Restrictions.in("locateCode", locateCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GLocationCodes contractLocationData = (GLocationCodes) cr.uniqueResult();
+        return contractLocationData;
+    }
+
+    public Boolean deleteContractLocationData(Long gContractLocationRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CONTRACT_LOCATION_REL \n"
+                + "WHERE G_CONTRACT_LOCATION_REL_PK = :G_CONTRACT_LOCATION_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CONTRACT_LOCATION_REL_PK", gContractLocationRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateContractLocationData(GContractLocationRel gContractLocationRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gContractLocationRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
+    public List<GContractProgramRel> getContractProgramData(String contract, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContractProgramRel.class);
+        cr.add(Restrictions.in("contract", contract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("programCode"));
+        List<GContractProgramRel> contractProgramData = cr.list();
+        return contractProgramData;
+    }
+
+    public GProgramCode getProgramCodeData(String programCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProgramCode.class);
+        cr.add(Restrictions.in("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GProgramCode contractProgramData = (GProgramCode) cr.uniqueResult();
+        return contractProgramData;
+    }
+
+    public Boolean deleteContractToProgramCode(Long gContractProgramRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CONTRACT_PROGRAM_REL \n"
+                + "WHERE G_CONTRACT_PROGRAM_REL_PK = :G_CONTRACT_PROGRAM_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CONTRACT_PROGRAM_REL_PK", gContractProgramRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateContractProgramData(GContractProgramRel gContractProgramRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gContractProgramRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
+}

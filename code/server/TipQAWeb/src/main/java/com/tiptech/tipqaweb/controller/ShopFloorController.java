@@ -1,4 +1,4 @@
-// LINT_TAG 265D3BF41FBE4F83218F327199ACAA2DF781098148DA8501815154B98834FACE
+// LINT_TAG 4045476C02615E07480A5978CC925776C81A565C7F54905AB3A906969125C31F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqaservices.dto.SFEWorkOrderListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignGetResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialAssignRequestDTO;
+import com.tiptech.tipqaservices.dto.SerialAssignResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SnTransactionsResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
@@ -150,17 +151,17 @@ public class ShopFloorController {
         return response;        
     }
 
-    @RequestMapping( value = "sf/autoAssignSerialNumbersToWO", method = RequestMethod.PUT )
-    public AssignedSerialNumberForWorkOrderResponseDTO autoAssignSerialNumbersToWO ( @RequestBody SerialAssignRequestDTO request ) {
-        AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+    @RequestMapping( value = "sf/autoGenerateSerialNumbers", method = RequestMethod.PUT )
+    public SerialAssignResponseDTO autoGenerateSerialNumbers ( @RequestBody SerialAssignRequestDTO request ) {
+        SerialAssignResponseDTO response = new SerialAssignResponseDTO();
         try {
             if (request != null && request.validate()) {
-                response = shopFloorService.autoAssignSerialNumbersToWO( request );
+                response = shopFloorService.autoGenerateSerialNumbers( request );
             }
         } catch ( Exception e ) {
             System.out.println( request.toString() );
             logger.error( e.getMessage(), e );
-            response = new AssignedSerialNumberForWorkOrderResponseDTO();
+            response = new SerialAssignResponseDTO();
             response.setMessage( "Service failed due to unexpected exception." + e.getMessage() );
         }
         return response;        

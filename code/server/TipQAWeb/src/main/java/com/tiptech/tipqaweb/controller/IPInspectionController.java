@@ -1,4 +1,4 @@
-// LINT_TAG 3FC1BD24934C4B86510BC6D035E92500AE4D7EA3BF0B5F844B4FEFCD50BB833F
+// LINT_TAG 9AB3DEF8FF64BE1EC5B3053BC4F47F5C520BF4A39EBDD3F701FE101FEF1D633E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -314,7 +314,7 @@ public class IPInspectionController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(req.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(req.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SFS.toString(), false);
             }
         } catch (Throwable th) {
             //System.out.println(req.toString());
@@ -346,7 +346,7 @@ public class IPInspectionController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(userInfo.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(userInfo.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString());
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), EnumTypes.APPLICATION_ID.SQM.toString(), false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

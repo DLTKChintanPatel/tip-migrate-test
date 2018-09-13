@@ -1,3 +1,4 @@
+// LINT_TAG B6237A2F31F18A6C4E56046BA846531EAEB593CDC4F1DC6217E5994DECF4956E
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
@@ -6,10 +7,9 @@ import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.EnumTypes.INFO_DRILLDOWN_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.APPROVAL_GROUP_LOGIN_REL;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -47,13 +47,13 @@ public class InfoDrilldownService {
                 response.setItems(getAssignToInfo(request, buList));
                 break;
             case BUYER:
-                response.setItems(getBuyerInfo(request, buList));
+                response.setItems(getBuyerInfo(request));
                 break;
             case PLANNER:
-                response.setItems(getPlannerInfo(request, buList));
+                response.setItems(getPlannerInfo(request));
                 break;
             case SUPERVISOR:
-                response.setItems(getSupervisorInfo(request, buList));
+                response.setItems(getSupervisorInfo(request));
                 break;
 //            case ITEMMASTER:
 //                break;               
@@ -66,15 +66,15 @@ public class InfoDrilldownService {
         return response;            
     }
     
-    private LinkedHashMap<String, String> getAssignToInfo(InfoDrilldownRequestDTO request, List<String> businessUnitList) {
-        LinkedHashMap<String,String> response = new LinkedHashMap();
+    private Map<String, String> getAssignToInfo(InfoDrilldownRequestDTO request, List<String> businessUnitList) {
+        Map<String,String> response = new LinkedHashMap();
         FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
         req.setBusinessUnit(request.getBusinessUnit());
         
         if (request.getDrilldownValue().equals(request.getDrilldownValue().toLowerCase())) {
             req.setLoginId(request.getDrilldownValue());
 
-            LinkedHashMap<String, String> info = getLoginAndResponse(req, businessUnitList);
+            Map<String, String> info = getLoginAndResponse(req);
             Set<String> keys = info.keySet();
             keys.forEach((k) -> {
                 response.put(k, info.get(k));
@@ -124,15 +124,15 @@ public class InfoDrilldownService {
         return response;
     }
     
-    private LinkedHashMap<String, String> getBuyerInfo(InfoDrilldownRequestDTO request, List<String> businessUnitList) {
-        LinkedHashMap<String,String> response = new LinkedHashMap();
+    private Map<String, String> getBuyerInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
         FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
 
         req.setBusinessUnit(request.getBusinessUnit());
         req.setBuyer(request.getDrilldownValue());
         response.put("PART_BUYER", request.getDrilldownValue());
         
-        LinkedHashMap<String, String> info = getLoginAndResponse(req, businessUnitList);
+        Map<String, String> info = getLoginAndResponse(req);
         Set<String> keys = info.keySet();
         keys.forEach((k) -> {
             response.put(k, info.get(k));
@@ -141,15 +141,15 @@ public class InfoDrilldownService {
         return response;
     }
 
-    private LinkedHashMap<String, String> getPlannerInfo(InfoDrilldownRequestDTO request, List<String> businessUnitList) {
-        LinkedHashMap<String,String> response = new LinkedHashMap();
+    private Map<String, String> getPlannerInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
         FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
 
         req.setBusinessUnit(request.getBusinessUnit());
         req.setPlanner(request.getDrilldownValue());
         response.put("PART_PLANNER", request.getDrilldownValue());
 
-        LinkedHashMap<String, String> info = getLoginAndResponse(req, businessUnitList);
+        Map<String, String> info = getLoginAndResponse(req);
         Set<String> keys = info.keySet();
         keys.forEach((k) -> {
             response.put(k, info.get(k));
@@ -158,15 +158,15 @@ public class InfoDrilldownService {
         return response;
     }
     
-    private LinkedHashMap<String, String> getSupervisorInfo(InfoDrilldownRequestDTO request, List<String> businessUnitList) {
-        LinkedHashMap<String,String> response = new LinkedHashMap();
+    private Map<String, String> getSupervisorInfo(InfoDrilldownRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
         FindAssigneeRequestDTO req =  new FindAssigneeRequestDTO();
 
         req.setBusinessUnit(request.getBusinessUnit());
         req.setBuyer(request.getDrilldownValue());
         response.put("WORK_SUPERVISOR", request.getDrilldownValue());
         
-        LinkedHashMap<String, String> info = getLoginAndResponse(req, businessUnitList);
+        Map<String, String> info = getLoginAndResponse(req);
         Set<String> keys = info.keySet();
         keys.forEach((k) -> {
             response.put(k, info.get(k));
@@ -175,8 +175,8 @@ public class InfoDrilldownService {
         return response;
     }
     
-    private LinkedHashMap<String, String> getLoginAndResponse(FindAssigneeRequestDTO request, List<String> businessUnitList) {
-        LinkedHashMap<String,String> response = new LinkedHashMap();
+    private Map<String, String> getLoginAndResponse(FindAssigneeRequestDTO request) {
+        Map<String,String> response = new LinkedHashMap();
         Object[] temp = findpersonOrApprGrpDAO.getDrilldownForLogin(request);
             
         if (temp == null) {
@@ -184,15 +184,16 @@ public class InfoDrilldownService {
         } else {
             response.put("LOGIN_ID", (String) temp[0]);
             response.put("LOGIN_NAME", (String) temp[1] + " " + (String) temp[2]);
-            response.put("EMAIL", (String) temp[3]);
-            response.put("INSPECTION_STAMP", (String) temp[4]);
-            response.put("BUYER", (String) temp[5]);
-            response.put("PLANNER", (String) temp[6]);
+            response.put("DEPARTMENT", (String) temp[11]);
             response.put("PHONE_NUMBER", (String) temp[7]);
             response.put("PHONE_EXTENSION", (String) temp[8]);
+            response.put("TITLE", (String) temp[12]);
             response.put("WORK_SHIFT", (String) temp[9]);
             response.put("SUPERVISOR", (String) temp[10]);
-            response.put("DEPARTMENT", (String) temp[11]);
+            response.put("EMAIL", (String) temp[3]);
+            response.put("BUYER", (String) temp[5]);
+            response.put("PLANNER", (String) temp[6]);
+            response.put("INSPECTION_STAMP", (String) temp[4]);
         }
         return response;
     }            

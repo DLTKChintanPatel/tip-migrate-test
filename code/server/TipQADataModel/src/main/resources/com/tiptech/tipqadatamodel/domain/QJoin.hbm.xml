@@ -40,21 +40,24 @@ made subject to such option by the copyright holder.
 Contributor(s):
 -->
 <hibernate-mapping>
-  <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QJoin" optimistic-lock="version" table="Q_JOIN">
-    <composite-id>
-      <key-property name="joinTable" type="string">
-        <column length="128" name="JOIN_TABLE" not-null="true" />
-      </key-property>
-      <key-property name="qType" type="string">
-        <column length="20" name="Q_TYPE" not-null="true">
-          <comment>This is the qType used by all query pieces to indicate a particular query type</comment>
-        </column>
-      </key-property>
-    </composite-id>
-    <property name="joinText" type="string">
-      <column length="4000" name="JOIN_TEXT" not-null="false">
-        <comment>This will be a join string for this qType/table</comment>
-      </column>
-    </property>
-  </class>
+    <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QJoin" optimistic-lock="version" table="Q_JOIN">
+        <composite-id>
+            <key-property name="joinTable" type="string">
+                <column length="128" name="JOIN_TABLE" not-null="true" />
+            </key-property>
+            <key-property name="qType" type="string">
+                <column length="20" name="Q_TYPE" not-null="true">
+                    <comment>This is the qType used by all query pieces to indicate a particular query type</comment>
+                </column>
+            </key-property>
+            <key-property name="joinText" type="string">
+                <column length="4000" name="JOIN_TEXT" not-null="false">
+                    <comment>This will be a join string for this qType/table</comment>
+                </column>
+            </key-property>
+        </composite-id>
+        <property name="joinLevel" type="java.lang.Short">
+            <column name="JOIN_LEVEL" not-null="true" precision="2" scale="0"/>
+        </property>
+    </class>
 </hibernate-mapping>

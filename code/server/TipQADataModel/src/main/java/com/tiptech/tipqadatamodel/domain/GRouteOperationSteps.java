@@ -325,6 +325,11 @@ public class GRouteOperationSteps  implements java.io.Serializable {
         this.opcodeRevision = opcodeRevision;
     }
 
+    @Override
+    public String toString() {
+        return "GRouteOperationSteps{" + "GRouteOperationStepsPk=" + GRouteOperationStepsPk + ", routeCode=" + routeCode + ", operationCode=" + operationCode + ", stepOrder=" + stepOrder + ", routeRev=" + routeRev + ", altOperation=" + altOperation + ", operationHours=" + operationHours + ", businessUnit=" + businessUnit + ", workCenter=" + workCenter + ", operationStatus=" + operationStatus + ", deptCode=" + deptCode + ", reworkType=" + reworkType + ", processCode=" + processCode + ", toolNum=" + toolNum + ", priorityOverrideType=" + priorityOverrideType + ", skillLevel=" + skillLevel + ", launchExternalType=" + launchExternalType + ", stepOrderDesc=" + stepOrderDesc + ", hostItemid=" + hostItemid + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeNumber=" + routeNumber + ", stepOrderSub=" + stepOrderSub + ", fromHost=" + fromHost + ", reworkStep=" + reworkStep + ", routingSequenceId=" + routingSequenceId + ", opControlInspection=" + opControlInspection + ", opControlManufacturing=" + opControlManufacturing + ", opControlOsp=" + opControlOsp + ", opcodeRevision=" + opcodeRevision + '}';
+    }
+
 
 
 

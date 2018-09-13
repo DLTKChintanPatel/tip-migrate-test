@@ -1,3 +1,4 @@
+// LINT_TAG 858BBED4BD484E34CC2C4D78E91A1796C78E45679BF9F5787A5C4352610CB621
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,7 +64,7 @@ public class SpecificInstructionController {
     public SuccessDTO deletespecificinstructiondata(@RequestBody DeleteSpecificInstructionRequestDTO request) {
         SuccessDTO response = null;
         try {
-            response = shopFloorService.deletespecificinstructiondata(request);
+            response = shopFloorService.deleteSpecificInstructionData(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();

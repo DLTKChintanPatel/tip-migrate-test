@@ -1,3 +1,4 @@
+// LINT_TAG 62B7465C081A12E42BB867F3032103C7B7E9371066A55159FC5BB45F63CB4B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +20,7 @@ public class FindFormPoListRequestDTO extends BaseRequestDTO {
     private String partGroup;
     private String commodityCode;
     private String routeCode;
+    private String siteCode;
 
     public String getPoNumber() {
         return poNumber;
@@ -90,6 +92,14 @@ public class FindFormPoListRequestDTO extends BaseRequestDTO {
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
     }
 
     @Override

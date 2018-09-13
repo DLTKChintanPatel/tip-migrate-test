@@ -334,7 +334,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpCommToCritExt.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpProcessToCrit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/IpProcessToCritExt.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GNotification.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/ZGlobalId.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QChoice.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GDesignAuthority.hbm.xml"/>
   </session-factory>
 </hibernate-configuration>

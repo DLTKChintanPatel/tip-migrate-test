@@ -21,6 +21,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -295,9 +296,50 @@ public class DefectCodesDAO {
         if(!isNullorEmpty(request.getAppliesToNc())){
             cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
         }
-        cr.add(Restrictions.eq("RStatus", "A")); 
+        
+        if(!StringHelper.isNullorEmpty(request.getrStatus())){
+            cr.add(Restrictions.eq("RStatus", request.getrStatus()));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+         
         
         List<GDefectCodes> result = cr.list();
         return result;
+    }
+    
+    public GDefectCodes getDefectCode(String defectCode, List<String> businessUnits) { 
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        return (GDefectCodes) cr.uniqueResult();
+    }
+    
+    public void updateSaveDefectCode(GDefectCodes defectCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                defectCode.setRStatus("A");
+                session.save(defectCode);
+            }
+            else{
+                session.update(defectCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

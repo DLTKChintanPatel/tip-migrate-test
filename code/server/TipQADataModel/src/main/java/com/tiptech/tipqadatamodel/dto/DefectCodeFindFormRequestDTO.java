@@ -9,7 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author Dhaivat
  */
-public class DefectCodeFindFormRequestDTO {
+public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
     private String defectCode;
     private String defLongDesc;
     private String businessUnit;

@@ -1,10 +1,13 @@
+// LINT_TAG DB6CB17BC2CE274C4D7A6109DFD69C24F396A43DD1E658FBA3D45F33BC709910
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -469,11 +472,13 @@ public class NonconformanceListDAO extends BaseDAO {
         }
         return response;
     }
+    
 
     public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions) {
 
         List<NcSQMListDTO> response = new ArrayList<>();
-        
+        List<SelectDTO> selects = qOptions.getSelects();
+
         if (businessUnit != null && ncTypes != null) {
             StringBuilder sql = new StringBuilder(512);
             sql.append("SELECT DISTINCT NONCONFORM.SITE_CODE, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, \n");
@@ -518,10 +523,19 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("  NONCONFORM.CHECKED_OUT_BY, NONCONFORM.DATE_CHECKED_OUT, \n");
             sql.append("  NONCONFORM.RELEASED_BY, NONCONFORM.DATE_RELEASED, \n");
             sql.append("  NONCONFORM.CHECKED_STATUS, \n");
-            sql.append("(select PHYSICAL_ACCOUNTABILITY from NC_TYPE_HIST nt \n");
-            sql.append(" where nt.type_code = nonconform.nc_type \n");
-            sql.append(" and nt.type_rev = nonconform.nc_type_rev \n");
-            sql.append(" and nt.business_unit = nonconform.business_unit) as PHYSICAL_ACCOUNTABILITY \n");            
+            sql.append("(SELECT PHYSICAL_ACCOUNTABILITY FROM NC_TYPE_HIST NT \n");
+            sql.append(" WHERE NT.TYPE_CODE = NONCONFORM.NC_TYPE \n");
+            sql.append(" AND NT.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
+            sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY");  
+            // handle selection additions here
+            for ( SelectDTO s : selects ) {
+                sql.append(", \n");
+                sql.append(s.getDbField());
+                sql.append(" AS ");
+                sql.append(s.getSelectAs());
+            }
+            sql.append(" \n");
+            
             sql.append("FROM NONCONFORM \n");
             for (String join : qOptions.getJoins()) {
                 sql.append(join);
@@ -533,7 +547,7 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("        AND (G_VENDOR.BUSINESS_UNIT IN (NONCONFORM.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_CUSTOMER ON (NONCONFORM.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (NONCONFORM.BUSINESS_UNIT, '')) \n");
-            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList) \n" );
+            sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) \n" );
             
             sql.append("WHERE  (NONCONFORM.nc_status <> 'VD') AND (NONCONFORM.BUSINESS_UNIT =  :businessUnit ) \n");
             sql.append("AND  (NONCONFORM.NC_TYPE IN (:ncTypes)) \n");
@@ -545,9 +559,11 @@ public class NonconformanceListDAO extends BaseDAO {
                 sql.append("\n");
             }
             sql.append("ORDER BY NONCONFORM.NCSN");
+            
+            logger.debug( "getListNc: " + sql.toString() );
 
             Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sql.toString());
+            NativeQuery query = session.createNativeQuery(sql.toString());
             if (suppliers != null && !suppliers.isEmpty()) {
                 query.setParameterList("supplier", suppliers);
             }
@@ -556,7 +572,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
             query.setParameterList("ncTypes", ncTypes);
             query.setParameter("businessUnit", businessUnit);
-            query.setParameterList("businessUnitList", businessUnitList);
+            query.setParameterList("buList", businessUnitList);
             Map<String, List> vars = qOptions.getLists();
             for (String key : vars.keySet()) {
                 query.setParameterList(key, vars.get(key));
@@ -567,7 +583,7 @@ public class NonconformanceListDAO extends BaseDAO {
             }
 
             List<Object[]> queryResponse = query.list();
-
+            
             for (Object item[] : queryResponse) {
                 NcSQMListDTO ncRecord = new NcSQMListDTO();
                 ncRecord.setSiteCode((String) item[0]);
@@ -631,6 +647,20 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setCheckedStatus((String) item[56]);
                 String physAcct = ((String) item[57]);
                 ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
+                // additional fields?
+                List<CustomDataDTO> addFields = new ArrayList<>();
+                if ( selects.size() > 0 ) {
+                    int i = 57;
+                    for ( SelectDTO s : selects ) {
+                        i++;
+                        CustomDataDTO data = new CustomDataDTO();
+                        data.setName(s.getSelectAs());
+                        data.setDisplayName(s.getDisplayKey());
+                        data.setCustomValue(item[i]);
+                        addFields.add(data);
+                    }
+                }
+                ncRecord.setAdditionalFields(addFields);
                 response.add(ncRecord);
             }
         }

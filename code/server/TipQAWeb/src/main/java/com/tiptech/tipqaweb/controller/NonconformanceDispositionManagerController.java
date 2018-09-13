@@ -1,3 +1,4 @@
+// LINT_TAG 5015C82DD5B93A9270CB74900D68D80936C6B7AEB7BB952A58AE70F7D8BE7B41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,10 +123,8 @@ public class NonconformanceDispositionManagerController {
         List<NonconformanceDispositionManagerDTO> response = null;
         //if (aRequest.getActionCompletedBy() != null) {
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getActionCompletedBy() != null) {
-                    response = nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getActionCompletedBy() != null) {
+                response = nonconformanceDispositionManagerService.saveDispositionManagerData(aRequest);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -139,7 +138,7 @@ public class NonconformanceDispositionManagerController {
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(aRequest.getLoginId());
                 userLoginRequestDTO.setBusinessUnit(aRequest.getBusinessUnit());
-                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), "");
+                userService.logout(userLoginRequestDTO, request.getRemoteHost(), context.getRealPath(""), "", false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
