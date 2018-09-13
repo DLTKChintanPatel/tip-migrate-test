@@ -1,0 +1,136 @@
+'use strict';
+import $log from 'hlog';
+import ncTypeSetupController from '../../ncTypeSetup.controller';
+
+class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
+    constructor(ncTypeSetupActivationAutoAssignService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+        super('ncTypeSetupActivationAutoAssign', dataService, nctypesetupdomain, ncTypeSetupActivationAutoAssignService, $state, $stateParams, $q, $scope, $timeout);
+        // super.activate();
+        this.dataService = dataService;
+        this.scope = $scope;
+        this.domain = nctypesetupdomain;
+        this.ncTypeSetupActivationAutoAssignService = ncTypeSetupActivationAutoAssignService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+    }
+
+    autoAssignAuthorSprEdit(val){
+        this.domain.setEditedNcType('autoAssignAuthorSpr', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltSupvr', '');
+            this.domain.setNcTypeAndEditedType('dfltSupvrCc', '');
+        }
+    }
+    autoAssignBuyerSprEdit(val){
+        this.domain.setEditedNcType('autoAssignBuyerSpr', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltSupvr', '');
+            this.domain.setNcTypeAndEditedType('dfltSupvrCc', '');
+        }
+    }
+    autoAssignPlannerSprEdit(val){
+        this.domain.setEditedNcType('autoAssignPlannerSpr', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltSupvr', '');
+            this.domain.setNcTypeAndEditedType('dfltSupvrCc', '');
+        }
+    }
+
+    autoAssignAuthorWcaEdit(val){
+        this.domain.setEditedNcType('autoAssignAuthorWca', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWca', '');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcaCc', '');
+        }
+    }
+    autoAssignBuyerWcaEdit(val){
+        this.domain.setEditedNcType('autoAssignBuyerWca', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWca', '');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcaCc', '');
+        }
+    }
+    autoAssignPlannerWcaEdit(val){
+        this.domain.setEditedNcType('autoAssignPlannerWca', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWca', '');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcaCc', '');
+        }
+    }
+
+    autoAssignAuthorWpdEdit(val){
+        this.domain.setEditedNcType('autoAssignAuthorWpd', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
+        }
+    }
+    autoAssignBuyerWpdEdit(val){
+        this.domain.setEditedNcType('autoAssignBuyerWpd', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
+        }
+    }
+    autoAssignPlannerWpdEdit(val){
+        this.domain.setEditedNcType('autoAssignPlannerWpd', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
+        }
+    }
+
+    autoAssignAuthorWdEdit(val){
+        this.domain.setEditedNcType('autoAssignAuthorWd', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
+        }
+    }
+    autoAssignBuyerWdEdit(val){
+        this.domain.setEditedNcType('autoAssignBuyerWd', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
+        }
+    }
+    autoAssignPlannerWdEdit(val){
+        this.domain.setEditedNcType('autoAssignPlannerWd', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
+        }
+    }
+
+    autoAssignAuthorWclEdit(val){
+        this.domain.setEditedNcType('autoAssignAuthorWcl', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
+        }
+    }
+    autoAssignBuyerWclEdit(val){
+        this.domain.setEditedNcType('autoAssignBuyerWcl', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
+        }
+    }
+    autoAssignPlannerWclEdit(val){
+        this.domain.setEditedNcType('autoAssignPlanner', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
+        }
+    }
+    autoAssignTaskplanWclEdit(val){
+        this.domain.setEditedNcType('autoAssignTaskplan', val);
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
+        }
+    }
+
+}
+
+export default ncTypeSetupActivationAutoAssignController;

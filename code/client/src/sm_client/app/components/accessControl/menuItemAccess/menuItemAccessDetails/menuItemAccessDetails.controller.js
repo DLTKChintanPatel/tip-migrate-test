@@ -4,8 +4,8 @@ import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
-    constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, timeout) {
-        super('menuItemAccessDetails', dataService, $state, $q, $scope);
+    constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout) {
+        super('menuItemAccessDetails', dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout);
         super.activate();
         this.dataService = dataService;
         this.menuItemAccessDetailsScope = $scope;
@@ -16,12 +16,6 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        // if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218) {
-        //     this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-        //     this.$state.go('error', {
-        //         data: this.warningMessage
-        //     });
-        // }
     }
 
 }

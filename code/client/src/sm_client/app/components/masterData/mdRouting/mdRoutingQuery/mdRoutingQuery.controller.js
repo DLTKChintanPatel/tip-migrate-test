@@ -28,6 +28,20 @@ class mdRoutingQueryController extends mdRoutingController {
 
         var self = this;
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info("mdRoutingQuery tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+
         $scope.$on('ROUTING_CREATE', function(event,arg){
             self.navigateToRouteTab();
         });

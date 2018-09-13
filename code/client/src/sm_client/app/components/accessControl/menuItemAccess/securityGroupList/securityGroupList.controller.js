@@ -35,16 +35,36 @@ class SecurityGroupListController extends MenuItemAccessController {
         $scope.$on('SECURITY_GROUP_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         });
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.securityGroupGridData.slice(),
-            paginate: false
-        });
     }
 
     loadData(){
-        this.securityGroupListService.getSecurityGroupList().then(data => {
-            this.domain.securityGroupGridData = data;
-            this.securityGroupGridData = this.domain.securityGroupGridData;
+        let params = {
+            businessUnit: this.userData.businessUnit
+        };
+        this.securityGroupListService.getSecurityGroupList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                // angular.element("#specificInstructionQueryWarningModal").modal("show");
+            } else {
+                if (data.securityGroupList) {
+                    this.domain.securityGroupGridData = data.securityGroupList;
+                    this.securityGroupGridData = this.domain.securityGroupGridData;
+                    this.mapSource = new DevExpress.data.DataSource({
+                        store: this.domain.securityGroupGridData.slice(),
+                        paginate: false
+                    });
+                } else {
+                    this.domain.specificInstructionGridData = [];
+                }
+                this.domain.firstLoad = true;
+                // if (this.domain.securityGroupGridData.length == 1) {
+                //     this.domain.currentSelectedSpecificInstructionRecord = this.domain.securityGroupGridData[0];
+                //     this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
+                // } else {
+                //     this.domain.currentSelectedSpecificInstructionRecord = {};
+                //     this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
+                // }
+            }
         });
         this.securityGroupListGridConfig = this.listGetGridConfig(this);
     }
@@ -119,6 +139,7 @@ class SecurityGroupListController extends MenuItemAccessController {
             $log.info('onRowClick', e);
             this.domain.currentSelectedSecurityGroupRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentSecurityGroupGridResults.indexOf(e.data);
+            console.log(this.domain);
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.securityGroupListGridContainer, self.securityGroupListGenericName);

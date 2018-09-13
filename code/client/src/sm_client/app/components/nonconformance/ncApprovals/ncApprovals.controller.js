@@ -1,4 +1,4 @@
-// LINT_TAG DF045786C75A0A9FC0999780F839BE8C0B9882A166145FD2C6E62C8D18424295
+// LINT_TAG 52944146AADF5BC82B3B2BE6C8000B5374A2D762906B485309ADFE00C3400CC6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -59,6 +59,9 @@ class NcApprovalsController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
+//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+//            self.reverseRecord( args.newNcStatus );
+//        } );
         $scope.$on( 'NC_RECORD_PROCESS', function () {
             self.process();
         } );
@@ -91,6 +94,7 @@ class NcApprovalsController extends NonconformanceController {
         if ( this.ncRecord ) {
             this.loadNCApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
+            this.updateWithNcRecord(this.ncRecord);
         }
         this.addApprovalGrp = false;
         if ( this.ncRecord ) {
@@ -392,7 +396,7 @@ class NcApprovalsController extends NonconformanceController {
                             } else {
                                 this.domain.setNcData( ncData );
                                 this.ncRecord = ncData.ncRecord;
-                                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                                this.updateWithNcRecord(this.ncRecord);
                                 // this.eraseRedBorders();
                                 // Based on NC status change the state
                                 this.changeState();

@@ -1,0 +1,235 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-7 col-md-7">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>    
+                    </div>
+                    <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="col-sm-2 col-md-2 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
+                    </div>
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control" >
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                    </div>
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control">             
+                    </div>
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MIDDLE_INITIAL}}">{{vm.vari[0].MIDDLE_INITIAL}}</label>
+                    </div>
+                    <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                        <input type="text" class="form-control">                       
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                    </div>
+                    <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_NUMBER}}">{{vm.vari[0].PHONE_NUMBER}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHONE_EXTENSION}}">{{vm.vari[0].PHONE_EXTENSION}}</label>
+                    </div>
+                    <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
+                    </div>
+                    <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
+                    </div>
+                    <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-5 col-md-5 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
+                    </div>
+                    <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                        <input type="text" class="form-control" >
+                    </div>
+                    <div class="col-sm-3 col-md-3 text-right">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
+                    </div>
+                    <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                        <input type="text" class="form-control" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-5 col-md-5">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}">{{vm.vari[0].COUNTRY_CODE}}</label>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="pull-right">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.countryCodeAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                            <button class="btn" title="New" ng-click="vm.createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="Delete" ng-click="vm.deleteCountryCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button class="btn" title="Save" ng-click="vm.saveCountryCodeData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-click="vm.cancelCountryCodeData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="equal-margin">
+                            <tipgrid 
+                                gridcontainer="vm.loginIdCountryCodeListGridContainer" 
+                                gridconfig="vm.loginIdCountryCodeGridConfig" 
+                                results="vm.loginIdCountryCodeGridData"
+                                gridcanedit="vm.loginIdCountryCodeGridCanEdit"
+                                stategenericname="vm.loginIdCountryCodeListGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdCountryCodeListGridContainer]"
+                                lang="vm.vari[0]"
+                                securitygroups= "vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick"
+                                deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm">
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-5 col-md-5">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].PART}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <label>{{vm.vari[0].BUYER}}</label>
+                    </div>    
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <label>{{vm.vari[0].PLANNER}}</label>
+                    </div>    
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-8 text-right">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" >{{vm.vari[0].AUDIT_TRAIL}}</button>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <label>{{vm.vari[0].DATE_REVISED}}</label>
+                    </div>    
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <label>{{vm.vari[0].REVISED_BY}}</label>
+                    </div>    
+                    <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}">{{vm.vari[0].RECEIVE_DOCUMENT_ASSIGNMENT_EMAILS_FROM_MODULE}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-10 col-md-10">
+                        <label>AM</label><div dx-check-box='{value: false}' ></div>
+                        <label>CA</label><div dx-check-box='{value: false}' ></div>
+                        <label>CH</label><div dx-check-box='{value: false}' ></div>
+                        <label>DM</label><div dx-check-box='{value: false}' ></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-7 col-md-7">
+                        <label>NC</label><div dx-check-box='{value: false}' ></div>
+                        <label>RI</label><div dx-check-box='{value: false}' ></div>
+                        <label>SPR</label><div dx-check-box='{value: false}' ></div>
+                        <label>TM</label><div dx-check-box='{value: false}' ></div>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3">
+                        <label>GT</label><div dx-check-box='{value: false}' ></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-5 col-md-5">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].USER_ACCESS_CONTROL}}">{{vm.vari[0].USER_ACCESS_CONTROL}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-3 col-md-3">
+                        <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
+                    </div>
+                    <div class="col-sm-2 col-md-2">
+                        <input type="text" class="form-control" readonly>
+                    </div>
+                    <div class="col-sm-6 col-md-6 text-right">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}">{{vm.vari[0].CLEAR_FAILED_LOGIN_COUNT}}</button>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-7 col-md-7">
+                        <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}">{{vm.vari[0].FORCE_CHANGE_NEXT_LOGIN}}</label><div dx-check-box='{value: false}' ></div> 
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].MODIFY_PASSWORD}}">{{vm.vari[0].MODIFY_PASSWORD}}</button>
+                    </div>
+                </div>
+            </div>
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DIGITAL_SIGNATURE}}">{{vm.vari[0].DIGITAL_SIGNATURE}}</label>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 col-md-12">
+                        <button class="btn" ng-attr-title="{{vm.vari[0].GET_IMAGE}}">{{vm.vari[0].GET_IMAGE}}</button>
+                        <button class="btn" ng-attr-title="{{vm.vari[0].REMOVE_IMAGE}}">{{vm.vari[0].REMOVE_IMAGE}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].LOGIN_ID_COMMENTS}}">{{vm.vari[0].LOGIN_ID_COMMENTS}}</label>
+                <textarea id="" class="form-control" rows="15"></textarea>
+            </div>
+        </div>
+    </div>
+</div>

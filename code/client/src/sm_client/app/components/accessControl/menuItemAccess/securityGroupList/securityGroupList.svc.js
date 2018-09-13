@@ -14,27 +14,15 @@ class SecurityGroupListService {
             },
             {
                 alignment: 'center',
-                dataField: 'description',
+                dataField: 'securityDesc',
                 caption: lang.DESCRIPTION
             },
         ];
         return columns;
     }
 
-    getSecurityGroupList(){
-        let dummyList = [
-            {
-                securityGroup: 'ADMIN',
-                description: 'admin description'
-            },
-            {
-                securityGroup: 'PKK',
-                description: 'PKK description'
-            }
-        ];
-        return new Promise((resolve, reject) => {
-            resolve(dummyList);
-        });
+    getSecurityGroupList(params){
+        return this.dataService.getSecurityGroupList(params).then(result => result.data);
     }
 
     static factory(dataService) {

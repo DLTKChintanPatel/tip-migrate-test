@@ -1,4 +1,4 @@
-// LINT_TAG 3318EE0CE7D10D73574F16EA23F0D14D8141034681EC2CF5B74B135BA06AFC72
+// LINT_TAG 70A54ED15CF5B0FA96928716CE998B3BDEC7A5FB1644EF168C959029B745B4BB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -544,6 +544,7 @@ class NcTaskPlanController extends NonconformanceController {
                         };
                         this.ncTaskPlanService.getNcData( params ).then( result =>{
                             this.domain.setNcData( result );
+                            this.updateWithNcRecord(result.ncRecord);
                             // this.$state.go('app.nonconformance.ncclosure');
                             super.navigateToPage( 'ncclosure' );
                         } );
@@ -702,6 +703,7 @@ class NcTaskPlanController extends NonconformanceController {
                         this.ncRecord = data.ncRecord;
                         this.ncDomainData.ncRecord = data.ncRecord;
                         this.domain.setNcData( this.ncDomainData );
+                        this.updateWithNcRecord(this.ncRecord);
                         if ( this.ncRecord.ncStatus == 'CLS' ) {
                             this.recordIsViewOnly = true;
                             this.addDeleteDisable = true;

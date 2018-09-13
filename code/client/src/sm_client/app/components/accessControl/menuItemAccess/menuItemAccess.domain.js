@@ -23,7 +23,7 @@ class MenuItemAccessDomain {
       this.reactivateDisable = true;
       this.auditTrailDisable = true;
       this.isCreatingNewSpecificInstruction = false;
-      this.moduleList = [{name:"AC"},{name:"AM"},{name:"CA"}];
+      this.moduleList = ["AC","AM","CA","CH","DM","GT","IP","NC","RI","SFE","SN","SPC","SR","TM","MD"];
       this.currentSelectedModule="";
     }
 

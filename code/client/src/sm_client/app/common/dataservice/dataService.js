@@ -1,4 +1,4 @@
-// LINT_TAG 844FF772F9C7836605A017BA2A49F464DAA4EED4EBCB17F38C17BFDA0EE73CD4
+// LINT_TAG 74CFB3CA1021645341E18AAD256CC8D83002BFC7F510639D38BE1FB007B02872
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1674,6 +1674,10 @@ class DataService {
         return this.doPut( 'find/partCriticality', params );
     }
 
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
@@ -1826,6 +1830,22 @@ class DataService {
 
     saveNcIdentification ( params ) {
         return this.doPut( 'nc/createOrUpdate', params );
+    }
+
+    reverseNc ( params ) {
+        return this.doPut( 'nc/reverse', params );
+    }
+
+    checkModifyNcline ( params ) {
+        return this.doPut( 'nc/checkModifyNcline', params );
+    }
+
+    checkModifyNclineC ( params ) {
+        return this.doPut( 'nc/checkModifyNclineC', params );
+    }
+
+    checkModifyNclineD ( params ) {
+        return this.doPut( 'nc/checkModifyNclineD', params );
     }
 
     saveNcDiscrepancy ( params ) {
@@ -3324,6 +3344,70 @@ class DataService {
         return this.doPut( 'getRoutingAuditList', params );
     }
 
+    getContractList ( params ) {
+        return this.doPut( 'ncGeneral/getContractList', params );
+    }
+
+    getContractLocationData ( params ) {
+        return this.doPut( 'ncGeneral/getContractLocationData', params );
+    }
+
+	saveContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+    }
+
+    deleteContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    }
+
+    getBinLocationList( params ) {
+        return this.doPut( 'cm/getBinLocationList', params );
+    }
+
+    saveUpdateBinLocation( params ) {
+        return this.doPut( 'cm/updateSaveBinLocation', params );
+    }
+
+    getCauseCodeList( params ) {
+        return this.doPut( 'cm/getCauseCodeList', params );
+    }
+
+    saveUpdateCauseCode( params ) {
+        return this.doPut( 'cm/updateSaveCauseCode', params );
+    }
+
+    saveUpdateCorrectiveActionCode( params ){
+        return this.doPut( 'cm/updateSaveCorrectiveActionCode', params );
+    }
+
+    getCorrectiveActionCodeList( params ){
+        return this.doPut( 'cm/getCorrectiveActionCodeList', params );
+    }
+
+    saveUpdateDesignAuthority( params ){
+        return this.doPut( 'cm/updateSaveDesignAuthority', params );
+    }
+
+    getDesignAuthorityList( params ){
+        return this.doPut( 'cm/getDesignAuthorityList', params );
+    }
+
+	getContractProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getContractProgramData', params );
+    }
+
+    deleteContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToProgramCode', params );
+    }
+
+    saveContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToProgramCode', params );
+    }
+
+// Security Group List
+    getSecurityGroupList(params) {
+        return this.doPut('getsecuritygrouplist', params);
+    }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

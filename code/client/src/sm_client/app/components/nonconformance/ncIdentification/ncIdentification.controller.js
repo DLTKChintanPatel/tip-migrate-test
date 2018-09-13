@@ -1,4 +1,4 @@
-// LINT_TAG 576CB7BF2AF5EAAB3E40312C4BE071DC6EE0AC8560A50C9E8FC12173754FE8C6
+// LINT_TAG 88A4F338F8A6F2972FB4BEF98538FEBB974480569A6234379A2CF1AB4CE823F9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -82,6 +82,7 @@ class NcIdentificationController extends NonconformanceController {
         this.canEditWithoutReverse = false;
         this.canEditThisStatus = false;
         this.serialsAlreadyAssigned = false;
+        this.hasDependency = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -110,6 +111,10 @@ class NcIdentificationController extends NonconformanceController {
         $scope.$on( 'NC_RECORD_SAVE', function () {
             self.saveData();
         } );
+
+//        $scope.$on( 'NC_RECORD_REVERSE', ( event, args ) => {
+//            self.reverseRecord( args.newNcStatus );
+//        } );
 
         this.activate();
 
@@ -186,7 +191,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.ncRecord = this.ncData.ncRecord;
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        //super.setHeaderInfo( this.ncRecord, this.parentScope );
                         let row = {
                             "ncSupplier":    this.ncRecord.ncSupplier,
                             "siteCode":      this.ncRecord.siteCode,
@@ -203,10 +208,11 @@ class NcIdentificationController extends NonconformanceController {
                             "isNcViewOnly":  true
                         };
 
-                        this.domain.setNcList( [] );
-                        this.domain.currentGridResults = [];
-                        this.domain.currentNcRecordIndex = 0;
-                        this.domain.setSelectedListRow( row );
+                        // this.domain.setNcList( [] );
+                        // this.domain.currentGridResults = [];
+                        // this.domain.currentNcRecordIndex = 0;
+                        // this.domain.setSelectedListRow( row );
+                        this.updateWithNcRecord(self.ncRecord); // TESTING THIS
                         this.initUISortingOptions();
                         this.loadNcIdentificationData();
                     }
@@ -541,35 +547,13 @@ class NcIdentificationController extends NonconformanceController {
                     if ( this.ncRecord.ncsn ) {
                         this.domain.setNcData( ncData );
                         this.ncRecord = ncData.ncRecord;
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        this.updateWithNcRecord(this.ncRecord);
                         this.formatDate();
                     } else {
                         this.domain.setNcData( ncData );
                         this.ncRecord = ncData.ncRecord;
-                        super.setHeaderInfo( this.ncRecord, this.parentScope );
+                        this.addNewNcRecord(this.ncRecord);
                         this.formatDate();
-                        let row = {
-                            "ncSupplier":    this.ncRecord.ncSupplier,
-                            "siteCode":      this.ncRecord.siteCode,
-                            "ncNumber":      this.ncRecord.ncnumber,
-                            "ncType":        this.ncRecord.ncType,
-                            "ncStatus":      this.ncRecord.ncStatus,
-                            "ncPartNumber":  this.ncRecord.ncPn,
-                            "ncDateCreated": this.ncRecord.ncDateCreat,
-                            "ncDateClosed":  this.ncRecord.ncDateCls,
-                            "ncSummary":     this.ncRecord.ncSummary,
-                            "ncPo":          this.ncRecord.ncPo,
-                            "ncLn":          this.ncRecord.ncLn,
-                            "releaseNum":    this.ncRecord.releaseNum,
-                            "isNcViewOnly":  false
-                        };
-
-                        let ncList = this.domain.getNcList();
-                        ncList.push( row );
-                        this.domain.setNcList( ncList );
-                        this.domain.currentNcRecordIndex = ( this.domain.getCurrentGridResults().length );
-                        this.ncRecord.isNcViewOnly = false;
-                        this.domain.setSelectedListRow( row );
                     }
                     this.disableNcQtyFldIfSerialized();
 
@@ -1295,7 +1279,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "workSupervisor",
-            "elementType":             "input",
+            "elementType":             "mixedcaseinput",
             "displayLabelID":          "WORK_SUPERVISOR",
             "isVisible":               true,
             "isReadOnly":              false,
@@ -1948,7 +1932,6 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.isWorkflowEnabled = ( this.ncType.enableNcHold == "T" || this.ncType.activateOutboundWorkflow == "T" ) ? true : false;
         this.isWorkflowReadOnly = !( this.isWorkflowEnabled && this.ncRecord.ncStatus == "WD" && this.domain.userHasEditAccess );
-        
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -1984,13 +1967,17 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.partCriticalityList = [ "" ];
 
         if ( !super.objectIsEmpty( this.ncData ) ) {
-            this.ncData.gfracasIdentifierList.forEach( function ( code ) {
-                self.ncRecord.fracasIdentifierList.push( code.fracasIdentifier );
-            } );
+            if (this.ncData.gfracasIdentifierList) {
+                this.ncData.gfracasIdentifierList.forEach(function (code) {
+                    self.ncRecord.fracasIdentifierList.push(code.fracasIdentifier);
+                });
+            }
 
-            this.ncData.gpartCriticalityList.forEach( function ( code ) {
-                self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
-            } );
+            if (this.ncData.gpartCriticalityList) {
+                this.ncData.gpartCriticalityList.forEach( function ( code ) {
+                    self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
+                } );
+            }
         }
         this.updateSiteCode( lookUpArrayIsReady );
     }
@@ -3717,6 +3704,7 @@ class NcIdentificationController extends NonconformanceController {
                         if ( ncData ) {
                             this.domain.setNcData( ncData );
                             this.ncRecord = ncData.ncRecord;
+                            this.updateWithNcRecord(this.ncRecord);
                             this.updateViews();
                         }
                         setTimeout( function () {

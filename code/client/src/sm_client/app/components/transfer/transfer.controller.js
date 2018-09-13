@@ -209,7 +209,7 @@ class TransferController extends ComponentController {
             } else {
                 let messageMap = self.vari[0];
                 if(message){
-                    self.error =  messageMap[message];
+                    self.error = messageMap[message];
                 }
                 angular.element('#forcePassword').modal('hide');
                 angular.element('#forceChangeFailed').modal('show');

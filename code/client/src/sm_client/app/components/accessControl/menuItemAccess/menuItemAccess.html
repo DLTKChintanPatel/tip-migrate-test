@@ -6,7 +6,7 @@
             <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityGroup"
                 class="form-control" ng-readonly="true" />
             <label>{{ vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSecurityGroupRecord.description"
+            <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityDesc"
                 class="form-control" ng-readonly="true" />
         </div>
         <div class="col-md-4 col-sm-4">
@@ -23,7 +23,7 @@
                     <label>{{vm.vari[0].MODULE}}</label>
                 </div>
                 <div class="col-md-4">
-                    <select class="form-control" ng-model="vm.domain.currentSelectedModule" ng-options="module.name for module in vm.domain.moduleList"
+                    <select class="form-control" ng-model="vm.domain.currentSelectedModule" ng-options="module for module in vm.domain.moduleList"
                         ng-change="vm.domain.dataModified()"></select>
                 </div>
             </div>
