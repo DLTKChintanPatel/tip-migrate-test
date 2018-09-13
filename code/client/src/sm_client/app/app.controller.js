@@ -1,4 +1,4 @@
-// LINT_TAG 8D55B657A485EE1EE7AF39F17EFF3B70A846DAD614E0F91031C16A6078E9452E
+// LINT_TAG 6B0E4D5C9AD1D6D267309773E17BF228ABBC452D498DF33D526020E1C759E9F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1995,6 +1995,12 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('SFEfrmGDefectCodes828'),
+                                        "name": lang.DEFECT_CODE,
+                                        "url": "app.codemaintenance.defectcode.defectcodequery",
+                                        "accessType":   this.userData.menuAccessMap["SFEfrmGDefectCodes828"]? this.userData.menuAccessMap["SFEfrmGDefectCodes828"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SFEfrmSnSpecInstruct828'),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
                                         "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
@@ -2121,11 +2127,24 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('SNfrmGDefectCodes218'),
+                                        "name": lang.DEFECT_CODE,
+                                        "url": "app.codemaintenance.defectcode.defectcodequery",
+                                        "accessType":   this.userData.menuAccessMap["SNfrmGDefectCodes218"]? this.userData.menuAccessMap["SNfrmGDefectCodes218"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('SNfrmGDesignAuthority218'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["SNfrmGDesignAuthority218"]? this.userData.menuAccessMap["SNfrmGDesignAuthority218"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('SNfrmSnSpecInstruct218'),
                                         "name": lang.SPECIFIC_INSTRUCTIONS,
                                         "url": "app.codemaintenance.specificinstruction.specificinstructionquery",
                                         "accessType":  this.userData.menuAccessMap["SNfrmSnSpecInstruct218"]? this.userData.menuAccessMap["SNfrmSnSpecInstruct218"].accessType : "N"
-                                    }
+                                    },
+                                    
                                 ]
                             },
                             {
@@ -2183,7 +2202,25 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGDefectCodes92'),
+                                        "name": lang.DEFECT_CODE,
+                                        "url": "app.codemaintenance.defectcode.defectcodequery",
+                                        "accessType":   this.userData.menuAccessMap["RIfrmGDefectCodes92"]? this.userData.menuAccessMap["RIfrmGDefectCodes92"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('RIfrmGDesignAuthority92'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["RIfrmGDesignAuthority92"]? this.userData.menuAccessMap["RIfrmGDesignAuthority92"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2209,7 +2246,21 @@ class AppController extends ComponentController {
                         "menuName": lang.ADMINISTRATION,
                         "ul": [
                             {
-                                "name": lang.CODE_MAINTENANCE
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmGDefectCodes136'),
+                                        "name": lang.DEFECT_CODE,
+                                        "url": "app.codemaintenance.defectcode.defectcodequery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmGDefectCodes136"]? this.userData.menuAccessMap["IPfrmGDefectCodes136"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('IPfrmGDesignAuthority136'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["IPfrmGDesignAuthority136"]? this.userData.menuAccessMap["IPfrmGDesignAuthority136"].accessType : "N"
+                                    },
+                                ]
                             },
                             {
                                 "name": "General",//TODO: need to cahange as lang.Server_Menu_Key_Name
@@ -2338,7 +2389,23 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be changed when spc is added to mapping 
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   "E" //needs to be changed when spc is added to mapping 
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2513,9 +2580,34 @@ class AppController extends ComponentController {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
                                     {
-                                        "isVisible": true,
+                                        "isVisible": this.userCanViewPage('NCfrmGBinLocationCodes188'),
                                         "name": lang.BIN_LOCATION,
-                                        "url": "app.codemaintenance.binlocation.binlocationquery"
+                                        "url": "app.codemaintenance.binlocation.binlocationquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGBinLocationCodes188"]? this.userData.menuAccessMap["NCfrmGBinLocationCodes188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCauseCodes188'),
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGCauseCodes188"]? this.userData.menuAccessMap["NCfrmGCauseCodes188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGCaCode188'),
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGCaCode188"]? this.userData.menuAccessMap["NCfrmGCaCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGDefectCodes188'),
+                                        "name": lang.DEFECT_CODE,
+                                        "url": "app.codemaintenance.defectcode.defectcodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGDefectCodes188"]? this.userData.menuAccessMap["NCfrmGDefectCodes188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGDesignAuthority188'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGDesignAuthority188"]? this.userData.menuAccessMap["NCfrmGDesignAuthority188"].accessType : "N"
                                     },
                                 ]
                             },
@@ -2525,7 +2617,20 @@ class AppController extends ComponentController {
                         ] 
                     },
                     {
-                        "menuName": lang.SET_UP
+                        "menuName": lang.SET_UP,
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+
+                                ]
+                            }
+                        ]
                     }
                 ]
             }
@@ -2556,7 +2661,35 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGCauseCodes168'),
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGCauseCodes168"]? this.userData.menuAccessMap["CAfrmGCauseCodes168"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGCACode168'),
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGCACode168"]? this.userData.menuAccessMap["CAfrmGCACode168"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('CAfrmGDesignAuthority168'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["CAfrmGDesignAuthority168"]? this.userData.menuAccessMap["CAfrmGDesignAuthority168"].accessType : "N"
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2579,7 +2712,20 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be updated when GT gets added too server menu
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":  "E", //needs to be updated when GT gets added too server menu
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2604,6 +2750,11 @@ class AppController extends ComponentController {
                                         "isVisible": true,
                                         "name": "Login Id",
                                         "url": "app.accesscontrol.loginid.loginidquery"
+                                    },
+                                    {
+                                        "isVisible": true,
+                                        "name": "Menu Access Control",
+                                        "url": "app.accesscontrol.menuitemaccess.securitygrouplist"
                                     }
                                 ]
                             }
@@ -2636,7 +2787,41 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": false, //needs to be changed 
+                                        "name": lang.CAUSE_CODE,
+                                        "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping 
+                                    },
+                                    {
+                                        "isVisible": false, //needs to be changed
+                                        "name": lang.CORRECTIVE_ACTION,
+                                        "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping
+                                    },
+                                    {
+                                        "isVisible": false, //needs to be changed
+                                        "name": lang.DEFECT_CODE,
+                                        "url": "app.codemaintenance.defectcode.defectcodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping
+                                    },
+                                    {
+                                        "isVisible": false, //needs to be changed when CH is added to mapping
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":  "E", //needs to be changed when CH is added to mapping
+                                    },
+                                ]
+                            },
+                            {
+                                "name": "General"
+                            }
+                        ] 
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2670,7 +2855,20 @@ class AppController extends ComponentController {
                         "menuName": "Reports"//TODO: need to cahange as lang.Server_Menu_Key_Name
                     },
                     {
-                        "menuName": lang.ADMINISTRATION
+                        "menuName": lang.ADMINISTRATION,
+                        "ul": [
+                            {
+                                "name": lang.CODE_MAINTENANCE,
+                                "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('AMfrmGDesignAuthority398'),
+                                        "name": lang.DESIGN_AUTHORITY,
+                                        "url": "app.codemaintenance.designauthority.designauthorityquery",
+                                        "accessType":   this.userData.menuAccessMap["AMfrmGDesignAuthority398"]? this.userData.menuAccessMap["AMfrmGDesignAuthority398"].accessType : "N"
+                                    },
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": lang.SET_UP
@@ -2706,7 +2904,23 @@ class AppController extends ComponentController {
                         ]
                     },
                     {
-                        "menuName": "General"//TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "menuName": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
+                        "ul": [
+                            {
+                                "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmContractToLocation199'),
+                                        "name":        lang.CONTRACT_TO_LOCATION_REL,
+                                        "url":         "app.contracttolocationrelation.contracttolocationrelationquery"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmContractToProgram199'),
+                                        "name":        lang.CONTRACT_TO_PROGRAM_REL,
+                                        "url":         "app.contracttoprogramrelation.contracttoprogramrelationquery"
+                                    }
+                                ]
+                            }
+                        ]
                     },
                     {
                         "menuName": "Master Data",//TODO: need to cahange as lang.Server_Menu_Key_Name

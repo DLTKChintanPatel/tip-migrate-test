@@ -1,3 +1,4 @@
+// LINT_TAG 8D174650F51B024D0CE00BCAA7E14B49B0DDA7C2CA6CBBBC7D6D255FCFDBAA27
 'use strict';
 import $log from 'hlog';
 
@@ -6,32 +7,32 @@ class contractToLocationRelationLocationCodeService {
         this.dataService = dataService;
     }
 
-    getCriteriaGridColumns ( lang ) {
+    getListGridColumns ( lang, userData) {
         let columns = [
             {
                 "alignment":    'center',
                 "dataField":    'locateCode',
-                "allowEditing": false,
                 "caption":      lang.LOCATION_CODE,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
+                //"validationRules": [{ type: "required" }],
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'description',
+                "dataField":    'locateCodeDesc' ? 'locateCodeDesc' : null,
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'revisedBy',
+                "dataField":    'revisedBy' ? 'revisedBy' : null,
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateRevised',
+                "dataField":    'dateRevised' ? 'dateRevised' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

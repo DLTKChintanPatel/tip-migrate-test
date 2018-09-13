@@ -1,4 +1,4 @@
-// LINT_TAG 5C5B1E4D40429A200C88554A8759384B7DE52CF4903C2850CD2E086CB4D8B3E2
+// LINT_TAG 6AA90BE3751AA77F03882B4A8BDCEF9573FD252AC43E4D99E32BC36A650FEEB
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -94,6 +94,7 @@ class NcApprovalsController extends NonconformanceController {
         if ( this.ncRecord ) {
             this.loadNCApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.ncRecord.attachGrpAppr;
+            this.updateWithNcRecord(this.ncRecord);
         }
         this.addApprovalGrp = false;
         if ( this.ncRecord ) {

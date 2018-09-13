@@ -1,3 +1,4 @@
+// LINT_TAG A3B19C0DDC3D58F7675C8FFCEA46D27092944B5EF0E9531E7410E9CFD594E0BF
 'use strict';
 import $log from 'hlog';
 
@@ -36,6 +37,10 @@ class ncCauseCorrectiveActionService {
 
     getNextStatusAssignTo(request){
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
+    }
+
+    checkModifyNclineC(request) {
+        return this.dataService.checkModifyNclineC(request).then(result => result.data);
     }
 
     getLoginIdGridColumns(lang){

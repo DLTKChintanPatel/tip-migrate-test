@@ -1,4 +1,4 @@
-// LINT_TAG 9976BB7557FB710400B298390D46F956940C51A03276214ADF15B6B5D97C066D
+// LINT_TAG 6A2CEE665E87CC118B528266AD7074ECA8251838EE9527DDF2CF642C83FBD84B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1674,6 +1674,10 @@ class DataService {
         return this.doPut( 'find/partCriticality', params );
     }
 
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
@@ -1834,6 +1838,18 @@ class DataService {
 
     reverseNc ( params ) {
         return this.doPut( 'nc/reverse', params );
+    }
+
+    checkModifyNcline ( params ) {
+        return this.doPut( 'nc/checkModifyNcline', params );
+    }
+
+    checkModifyNclineC ( params ) {
+        return this.doPut( 'nc/checkModifyNclineC', params );
+    }
+
+    checkModifyNclineD ( params ) {
+        return this.doPut( 'nc/checkModifyNclineD', params );
     }
 
     saveNcDiscrepancy ( params ) {
@@ -3338,6 +3354,67 @@ class DataService {
 
     getContractLocationData ( params ) {
         return this.doPut( 'ncGeneral/getContractLocationData', params );
+    }
+
+	saveContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+    }
+
+    deleteContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    }
+
+    getBinLocationList( params ) {
+        return this.doPut( 'cm/getBinLocationList', params );
+    }
+
+    saveUpdateBinLocation( params ) {
+        return this.doPut( 'cm/updateSaveBinLocation', params );
+    }
+
+    getCauseCodeList( params ) {
+        return this.doPut( 'cm/getCauseCodeList', params );
+    }
+
+    saveUpdateCauseCode( params ) {
+        return this.doPut( 'cm/updateSaveCauseCode', params );
+    }
+
+    saveUpdateCorrectiveActionCode( params ){
+        return this.doPut( 'cm/updateSaveCorrectiveActionCode', params );
+    }
+
+    getCorrectiveActionCodeList( params ){
+        return this.doPut( 'cm/getCorrectiveActionCodeList', params );
+    }
+
+    saveUpdateDesignAuthority( params ){
+        return this.doPut( 'cm/updateSaveDesignAuthority', params );
+    }
+
+    getDesignAuthorityList( params ){
+        return this.doPut( 'cm/getDesignAuthorityList', params );
+    }
+
+	getContractProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getContractProgramData', params );
+    }
+
+    deleteContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToProgramCode', params );
+    }
+
+    saveContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToProgramCode', params );
+    }
+
+// Security Group List
+    getSecurityGroupList(params) {
+        return this.doPut('getsecuritygrouplist', params);
+    }
+
+    saveUpdateDefectCode( params ){
+        return this.doPut( 'cm/updateSaveDefectCode', params );
     }
 
     static factory ( $q, $http, restService ) {

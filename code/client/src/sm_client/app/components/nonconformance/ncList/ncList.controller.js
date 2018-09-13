@@ -1,4 +1,4 @@
-// LINT_TAG 51CF8E9FC33B61C5F2C94E6B4F6B855A847764E789BA3F28222BE57E3C0E2CDD
+// LINT_TAG F3B077BAF2EC01E9B774F5AF9FFB5CA0D8BE863C9EEB575ED72FEE3D59F246A7
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -79,13 +79,17 @@ class NcListController extends NonconformanceController {
             }
         } );
 
+        this.addCol = {};
+        this.addCol.showLine = {"val":false, "display":"SHOW_LINE_DET"};
+        this.addCol.showTrace = {"val":false, "display":"SHOW_TRACE"};
         this.queryArg = {
             "queryType":    'NC',
             "accessName":   '',
-            "useDefault":   false,
+            "useDefault":   true,
             "loadFunction": this.loadNcListGrid,
             "autoLoad":     this.domain.getNcList().length > 0 ? false : true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
         };
 
         if ( this.internalUserOrAdmin && this.userData.suppliers.length == 0 ) {
@@ -190,9 +194,37 @@ class NcListController extends NonconformanceController {
         return s1[1];
     }
 
+    clearGridColumnsToBase(dataGrid) {
+        if ( this.ncListGridConfig && this.ncListGridConfig.columns ) {
+            for ( let i = (this.ncListGridConfig.columns.length -1) ; i >= this.baseColumnCount ; i-- ) {
+                dataGrid.deleteColumn(i);
+            }
+        }
+    }
+
+    buildAdditionalGridColumns(self) {
+        let dataGrid = getGridInstance( self.ncListGridContainer );
+        self.clearGridColumnsToBase(dataGrid);
+
+        let addon = [];
+        if ( self.ncListGridData && self.ncListGridData[0] && self.ncListGridData[0].additionalFields ) {
+            addon = self.ncListGridData[0].additionalFields;
+        }
+        for ( let i = 0; i < addon.length; i++ ) {
+            let field = "additionalFields[" + i + "].customValue";
+            let display = self.vari[0][addon[i].displayName];
+            dataGrid.addColumn({
+                "alignment": 'center',
+                "dataField": field,
+                "caption":   display
+            });
+        }
+    }
+
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncListService.getListGridColumns( this.vari[0], this.$scope, this.$compile );
+        self.baseColumnCount = gridConfig.columns.length;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -342,11 +374,12 @@ class NcListController extends NonconformanceController {
         var self = this;
         this.ncListGridData = this.dataService.queryNcList( params )
             .then( data => {
-                $log.info( 'Received: ', data );
+                $log.info( 'loadNcListGrid Received: ', data );
                 if ( data.data.message ) {
                     self.$state.go( 'error', { "data": data.data.message } );
                 } else {
                     self.ncListGridData = data.data.ncList;
+                    self.buildAdditionalGridColumns(self);
                     self.pivotGridConfig = updatePivotGridConfig( self.ncListGridData );
                     self.mapSource = new DevExpress.data.DataSource( {
                         "store":    self.ncListGridData,
@@ -398,6 +431,7 @@ class NcListController extends NonconformanceController {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         self.domain.setNcData( data.data );
                         super.setHeaderInfo( data.data.ncRecord, this.parentScope );
+                        this.domain.setNcType(data.data.ncRecord.ncType);
                         if ( navigateToPage ) {
                             self.navigateToIdentificationTab( rowData );
                         }
@@ -424,6 +458,7 @@ class NcListController extends NonconformanceController {
                     if ( !data.message || data.messageType === 'INFO' ) {
                         this.domain.setNcData( data.data );
                         super.setHeaderInfo( data.data.ncRecord, this.parentScope );
+                        this.domain.setNcType(data.data.ncRecord.ncType);
                     }
                 } );
         }

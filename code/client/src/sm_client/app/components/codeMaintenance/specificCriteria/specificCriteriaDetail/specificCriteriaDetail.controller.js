@@ -1,4 +1,4 @@
-// LINT_TAG 7ECC489B86BF9274BA1D8FBC8B9D12CB79DE24A261B714A4E141384B85C5006D
+// LINT_TAG 7276149350A3D9A1028C21EE918671F661D08214309279E1EC605F9E3FBB8FB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -7,7 +7,7 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
-class SpecificCriteriaListController extends SpecificCriteriaController {
+class SpecificCriteriaDetailController extends SpecificCriteriaController {
     constructor ( specificCriteriaDetailService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain ) {
         super( 'specificCriteriaDetail', dataService, specificcriteriadomain, specificCriteriaDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
@@ -964,4 +964,4 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
 
 }
 
-export default SpecificCriteriaListController;
+export default SpecificCriteriaDetailController;

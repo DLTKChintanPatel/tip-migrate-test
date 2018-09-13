@@ -1,4 +1,4 @@
-// LINT_TAG F6A94F1C09EC9B7E829643ACD7284B4A83FF2872291DD76691412C286E509E43
+// LINT_TAG 147E3AA348A6D7445973F477552701D685D8CAC56E0067A36957952AC4FBFF12
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,6 +22,7 @@ class NonconformanceController extends ComponentController {
         this.getPwadmin();
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncTypeListGridData = [];
+        this.focusId = null;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -518,27 +519,36 @@ class NonconformanceController extends ComponentController {
 
     reverseNc () {
         if(this.isEditingRecord()) {
-            this.warningMessage = 'Save or cancel prior to reversing record';
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#warningMessNc').modal('show');
             return;
         }
         this.documentReversalNcStatus = this.targetNcStatusForPage();
         if ( this.documentReversalNcStatus ) {
             $('#documentReversalComments').html('');
-            this.documentReversalAskComments = true; // this.domain.getNcType() && this.domain.getNcType().rvrsCmntPrmpt === 'T';
+            this.documentReversalAskComments = this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T';
             angular.element('#documentReversalMess').modal('show');
         }
     }
 
-    documentReversalClickRefresh () {
-        $('documentReversalComments').html('');
+    warningClickOk () {
+        if(this.focusId) {
+            let focusId = this.focusId;
+            setTimeout(() => { $('#' + focusId).focus(); }, 0);
+            this.focusId = null;
+        }
+    }
+
+    documentReversalClickRestore () {
+        $('#documentReversalComments').html('');
     }
 
     documentReversalClickOk () {
         let comments = $('#documentReversalComments').html();
-        if ( this.domain.getNcType() && this.domain.getNcType().rvrsCmntPrmpt === 'T' ) {
-            if ( this.domain.getNcType().forceReverseComment === 'T' && comments.trim() === '' ) {
+        if ( this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T' ) {
+            if ( this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
+                this.focusId = 'documentReversalComments';
                 angular.element('#warningMessNc').modal('show');
                 return;
             } else {
@@ -594,53 +604,60 @@ class NonconformanceController extends ComponentController {
     }
 
     updateWithNcRecord ( ncRecord ) {
-        this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
-        let row = {
-            "ncSupplier": ncRecord.ncSupplier,
-            "siteCode": ncRecord.siteCode,
-            "ncNumber": ncRecord.ncnumber,
-            "ncType": ncRecord.ncType,
-            "ncStatus": ncRecord.ncStatus,
-            "ncPartNumber": ncRecord.ncPn,
-            "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate( ncRecord.ncDateCreat ) : null,
-            "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate( ncRecord.ncDateCls ) : null,
-            "ncSummary": ncRecord.ncSummary,
-            "ncPo": ncRecord.ncPo,
-            "ncLn": ncRecord.ncLn,
-            "releaseNum": ncRecord.releaseNum,
-            "isNcViewOnly": false
-        };
-        let ncList = this.domain.getNcList();
-        ncList[this.domain.currentNcRecordIndex] = row;
-        this.domain.setNcList(ncList);
-        this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
-        this.domain.setSelectedListRow(row);
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
+            let row = {
+                "ncsn": ncRecord.ncsn,
+                "businessUnit": ncRecord.businessUnit,
+                "ncSupplier": ncRecord.ncSupplier,
+                "siteCode": ncRecord.siteCode,
+                "ncNumber": ncRecord.ncnumber,
+                "ncType": ncRecord.ncType,
+                "ncStatus": ncRecord.ncStatus,
+                "ncPartNumber": ncRecord.ncPn,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary": ncRecord.ncSummary,
+                "ncPo": ncRecord.ncPo,
+                "ncLn": ncRecord.ncLn,
+                "releaseNum": ncRecord.releaseNum,
+                "isNcViewOnly": false
+            };
+            let ncList = this.domain.getNcList();
+            ncList[this.domain.currentNcRecordIndex] = row;
+            this.domain.setNcList(ncList);
+            this.domain.currentGridResults[this.domain.currentNcRecordIndex] = row;
+            this.domain.setSelectedListRow(row);
+        }
     }
 
     addNewNcRecord ( ncRecord ) {
-        console.log(`GOT ncStatus: ${ncRecord.ncStatus}`);
-        this.setHeaderInfo(ncRecord, this);
-        let row = {
-            "ncSupplier": ncRecord.ncSupplier,
-            "siteCode": ncRecord.siteCode,
-            "ncNumber": ncRecord.ncnumber,
-            "ncType": ncRecord.ncType,
-            "ncStatus": ncRecord.ncStatus,
-            "ncPartNumber": ncRecord.ncPn,
-            "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate( ncRecord.ncDateCreat ) : null,
-            "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate( ncRecord.ncDateCls ) : null,
-            "ncSummary": ncRecord.ncSummary,
-            "ncPo": ncRecord.ncPo,
-            "ncLn": ncRecord.ncLn,
-            "releaseNum": ncRecord.releaseNum,
-            "isNcViewOnly": false
-        };
-        let ncList = this.domain.getNcList();
-        ncList.push(row);
-        this.domain.setNcList(ncList);
-        this.domain.currentGridResults.push(row);
-        this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
-        this.domain.setSelectedListRow(row);
+        if (ncRecord) {
+            this.setHeaderInfo(ncRecord, this.ncscope.$parent.vm);
+            let row = {
+                "ncsn": ncRecord.ncsn,
+                "businessUnit": ncRecord.businessUnit,
+                "ncSupplier": ncRecord.ncSupplier,
+                "siteCode": ncRecord.siteCode,
+                "ncNumber": ncRecord.ncnumber,
+                "ncType": ncRecord.ncType,
+                "ncStatus": ncRecord.ncStatus,
+                "ncPartNumber": ncRecord.ncPn,
+                "ncDateCreated": ncRecord.ncDateCreat ? this.frmtDateToDate(ncRecord.ncDateCreat) : null,
+                "ncDateClosed": ncRecord.ncDateCls ? this.frmtDateToDate(ncRecord.ncDateCls) : null,
+                "ncSummary": ncRecord.ncSummary,
+                "ncPo": ncRecord.ncPo,
+                "ncLn": ncRecord.ncLn,
+                "releaseNum": ncRecord.releaseNum,
+                "isNcViewOnly": false
+            };
+            let ncList = this.domain.getNcList();
+            ncList.push(row);
+            this.domain.setNcList(ncList);
+            this.domain.currentGridResults.push(row);
+            this.domain.currentNcRecordIndex = this.domain.currentGridResults.length - 1;
+            this.domain.setSelectedListRow(row);
+        }
     }
 
     getNcTypeListGridConfigs () {

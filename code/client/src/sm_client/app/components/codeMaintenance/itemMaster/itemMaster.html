@@ -1,0 +1,126 @@
+
+<div class="white-bk">
+    <h4>{{ vm.vari[0].ITEM_MASTER}}</h4>
+    <div class="row margin-btn-rows">
+        <div class="col-md-7 col-sm-6">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-3">
+                    <label >{{vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-md-5 col-sm-4">
+                    <input type="text"  ng-model="vm.domain.headerData.partNumber" class="form-control" readonly>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-3">
+                    <label >{{vm.vari[0].DESCRIPTION}}</label>
+                </div>
+                <div class="col-md-5 col-sm-4">
+                    <input type="text"  ng-model="vm.domain.headerData.partDesc" class="form-control" readonly>
+                </div>
+            </div>      
+        </div>
+        <div class="col-md-5 col-sm-6">
+            <div id="navBar">
+                <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+            </div>
+        </div>
+    </div>
+</div>
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="itemMasQuery" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasterquery" 
+                role="tab">
+                {{vm.vari[0].QUERY}}
+            </a>
+        </li>
+        <li id="itemMasList" role="presentation" ui-sref-active="active" style="max-width:7em">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasterlist" 
+                role="tab">
+                {{vm.vari[0].LIST}}
+            </a>
+        </li>
+        <li id="itemMasPn" role="presentation" ui-sref-active="active" style="max-width:14em">
+            <a id="tab_2" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasterpartnumber" 
+                role="tab">
+                {{vm.vari[0].PART_NUMBER}}
+            </a>
+        </li>
+        <li  role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER_CONTROL}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster." 
+                role="tab">
+                {{vm.vari[0].SERIAL_NUMBER_CONTROL}}
+            </a>
+        </li>
+        <li  role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster." 
+                role="tab">
+                {{vm.vari[0].INTEGRATION}}
+            </a>
+        </li>
+        <li  role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster."
+                role="tab">
+                {{vm.vari[0].OPPORTUNITY_COUNT}}
+            </a>
+        </li>
+        <li  role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_6" ng-attr-title="{{vm.vari[0].ALTERNATE_PARTS}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster." 
+                role="tab">
+                {{vm.vari[0].ALTERNATE_PARTS}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>
+
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipoperationfindform>
+
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"  style="z-index: 1070;"></tipprocesscodefindform>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
+
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
+
+
+<!-- Warning Modal -->
+<div class="modal2 fade" id="itemMasterParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yes/No Modal -->
+<div class="modal2 fade" id="itemMasterYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+

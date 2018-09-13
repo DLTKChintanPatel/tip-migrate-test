@@ -1,3 +1,4 @@
+// LINT_TAG CF0167DF592B84E15446437FF879B3B5A16187B0571980F874752B137696FD30
 'use strict';
 import $log from 'hlog';
 
@@ -72,6 +73,10 @@ class ncDiscrepancyService {
 
     getNextStatusAssignTo(request){
         return this.dataService.getNextStatusAssignTo(request).then(result => result.data);
+    }
+
+    checkModifyNcline(request) {
+        return this.dataService.checkModifyNcline(request).then(result => result.data);
     }
 
     getSerialAssignGridColumns(lang){

@@ -1,3 +1,4 @@
+// LINT_TAG 1A8F3C53326D5FEC508EDC3A9892E0DF20DA84C6BBF6B26A7FD6DC1EB2D35127
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10,8 +11,13 @@ class ContractToLocationRelationController extends ComponentController {
         this.domain = contracttolocationrelationdomain;
         this.contracttolocationrelationservice = contracttolocationrelationservice;
         this.dataService = dataService;
+        this.userData = this.dataService.getUser().getUserData();
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
+
+        if ( this.userData.menuAccessMap.NCfrmContractToLocation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmContractToLocation199.accessType ) {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     getContractData(contractData, onClick) {

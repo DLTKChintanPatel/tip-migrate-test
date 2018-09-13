@@ -14,7 +14,7 @@
                 <button class="btn btn-default" ng-click="vm.clickLast()">
                 <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly">
+                <button class="btn btn-default" ng-click="vm.clickCancel()" ng-disabled="vm.isStatusViewOnly || vm.hasDependency">
                 <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>

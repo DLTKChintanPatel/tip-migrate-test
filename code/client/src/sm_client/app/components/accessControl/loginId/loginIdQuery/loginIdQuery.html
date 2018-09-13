@@ -1,8 +1,12 @@
-<div id="reporting" class=" white-bk" style="padding:20px">
+<div id="reporting" class="white-bk">
     <div class="row">   
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                <input type="text" class="form-control" >
+            </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PERSONEL_ID}}">{{vm.vari[0].PERSONEL_ID}}</label>
                 <input type="text" class="form-control" >
             </div>
             <div class="equal-margin">
@@ -48,7 +52,7 @@
                 <input type="text" class="form-control">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_TO_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_TO_BUSINESS_UNIT}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control">
             </div>
             <div class="equal-margin">
@@ -59,13 +63,16 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
                 <input type="text" class="form-control">
             </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                <input type="text" class="form-control">
-            </div>
-            <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                <input type="text" class="form-control">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}">{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}</label>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE}}">{{vm.vari[0].SITE}}</label>
+                    <input type="text" class="form-control">
+                </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>

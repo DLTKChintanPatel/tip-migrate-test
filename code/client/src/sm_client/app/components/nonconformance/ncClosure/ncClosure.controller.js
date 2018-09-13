@@ -1,4 +1,4 @@
-// LINT_TAG B4DDB6DB510958A5FA0817ABE674BCD418F852A4F86997067D9F4AAAF012C3BD
+// LINT_TAG 7A36805D5D0B48B1AD22EDAF8A55A9F269EF27DCE039577E1110CEDF9B3D91B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -332,6 +332,7 @@ class ncClosureController extends NonconformanceController {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
+            this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
                 this.ncLineItem = this.getNCLine( 0 );
                 this.ncLineItem.lineQty = this.getLineQtyFromNclineD( this.ncLineItem.letterAndLine );
@@ -443,6 +444,7 @@ class ncClosureController extends NonconformanceController {
                         this.ncLineItem = this.getNCLine( this.scope.currentNumber );
                         this.ncLineItem.lineQty = this.getLineQtyFromNclineD( this.ncLineItem.letterAndLine );
                         this.domain.setNcData( this.ncData );
+                        this.updateWithNcRecord(this.ncData.ncRecord);
                         if ( !this.processClick ) {
                             this.checkFromState();
                         }

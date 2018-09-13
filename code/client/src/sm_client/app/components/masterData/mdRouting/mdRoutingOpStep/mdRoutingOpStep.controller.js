@@ -1,4 +1,4 @@
-// LINT_TAG FD3D626AE81BB3FD49F6C261BC2FAA1D2A3024EEBCA1149434A5B450B97AE9C
+// LINT_TAG 390E9FA2FBE6F58007D17BC52720D8325D50C97726A06D3F58C108D1367B83B
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -62,6 +62,20 @@ class mdRoutingOpStepController extends mdRoutingController {
             // transitionTo() promise will be rejected with 
             // a 'transition prevented' error
          })
+
+         $scope.$on( 'tip:logout', () => {
+            $log.info("mdRoutingOpStep tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if ( angular.isUndefined(doLogout) ) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
 
     }
 

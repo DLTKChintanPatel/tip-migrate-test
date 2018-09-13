@@ -1,3 +1,4 @@
+// LINT_TAG 6545766749FE7CD27E95E5D1746B34DFB603DF31640EC5CFE98D9EF73AFFB911
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -21,6 +22,20 @@ class contractToLocationRelationListController extends contractToLocationRelatio
         var self = this;
         $scope.$on('CONTRACT_CHANGED', function (event, arg) {
             self.updateGridRow();
+        });
+
+        $scope.$on('tip:logout', () => {
+            $log.info("contractToLocationRelationList tip:logout");
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
         });
 
         this.activate();
@@ -55,9 +70,12 @@ class contractToLocationRelationListController extends contractToLocationRelatio
                 self.domain.selectedContract = (self.domain.contractList && self.domain.contractList.length > 0) ? self.domain.contractList[0] : {};
                 self.getContractData(self.domain.selectedContract, false);
             } else {
-                e.component.selectRowsByIndexes(self.domain.contractList.indexOf(self.domain.selectedContract));
-                self.domain.selectedContractIndex = self.domain.contractList.indexOf(self.domain.selectedContract);
-                self.domain.selectedContract = self.domain.contractList[self.domain.contractList.indexOf(self.domain.selectedContract)];
+               // if (self.domain.contractList.length > 0) {
+                    e.component.selectRowsByIndexes(self.domain.contractList.indexOf(self.domain.selectedContract));
+                    self.domain.selectedContractIndex = self.domain.contractList.indexOf(self.domain.selectedContract);
+                    self.domain.selectedContract = self.domain.contractList[self.domain.contractList.indexOf(self.domain.selectedContract)];
+                //}
+
             }
         };
         gridConfig.onSelectionChanged = (e) => {

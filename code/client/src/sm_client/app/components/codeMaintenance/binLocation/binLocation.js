@@ -1,3 +1,4 @@
+// LINT_TAG EA40CE3DB60D48DC6CEA47689721B26259FF2937345C14409CFDF74B07D4B71F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -29,6 +30,9 @@ let binLocation = angular.module('binlocation', [
             .state('app.codemaintenance.binlocation', {
                 abstract: false,
                 url: '/binlocation',
+                params: {
+                    accessType: null,
+                },
                 template: '<binlocation></binlocation>'
             });
     })
