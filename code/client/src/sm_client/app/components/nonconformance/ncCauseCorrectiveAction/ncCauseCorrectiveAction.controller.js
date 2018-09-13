@@ -1,4 +1,4 @@
-// LINT_TAG DC3E56E146A4292D8360ED0E69C4FDE75737ECDCCC610DE873CB3E2E37CABA77
+// LINT_TAG 9BF54D2619780FB5560C3DD3B717AF2B00D943246FB525EFFDEFB886895DD996
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -876,7 +876,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
-        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.hasDependency ) {
+        if ( readOnlyValue == 'T' || this.getIsStatusViewOnly() ) {
             this.lookUpUIElementById[element].isReadOnly = true;
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
@@ -1062,7 +1062,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     angular.element( '#findAssigneeModel' ).modal( 'hide' );
                     self.ncRecord = data.ncRecord;
                     self.ncData.ncRecord = data.ncRecord;
-                    super.setHeaderInfo( self.ncRecord, self.parentScope );
+                    this.updateWithNcRecord(self.ncRecord);
                     // self.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
                     super.navigateToPage( 'ncapprovals', {}, true );
                 }

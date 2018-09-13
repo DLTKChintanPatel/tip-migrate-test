@@ -1,4 +1,4 @@
-// LINT_TAG 47163C999AD0DD0FF52BBAE250904760C4696BF5E31A0A8DCF220426D8D23482
+// LINT_TAG C4DA16232BEA7B508945124F6147F7FF61F18BB41053650ABC5BCEDEA06AD3C3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,6 +22,7 @@ class NonconformanceController extends ComponentController {
         this.getPwadmin();
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncTypeListGridData = [];
+        this.focusId = null;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -518,27 +519,36 @@ class NonconformanceController extends ComponentController {
 
     reverseNc () {
         if(this.isEditingRecord()) {
-            this.warningMessage = 'Save or cancel prior to reversing record';
+            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#warningMessNc').modal('show');
             return;
         }
         this.documentReversalNcStatus = this.targetNcStatusForPage();
         if ( this.documentReversalNcStatus ) {
             $('#documentReversalComments').html('');
-            this.documentReversalAskComments = true; // this.domain.getNcType() && this.domain.getNcType().rvrsCmntPrmpt === 'T';
+            this.documentReversalAskComments = this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T';
             angular.element('#documentReversalMess').modal('show');
         }
     }
 
-    documentReversalClickRefresh () {
-        $('documentReversalComments').html('');
+    warningClickOk () {
+        if(this.focusId) {
+            let focusId = this.focusId;
+            setTimeout(() => { $('#' + focusId).focus(); }, 0);
+            this.focusId = null;
+        }
+    }
+
+    documentReversalClickRestore () {
+        $('#documentReversalComments').html('');
     }
 
     documentReversalClickOk () {
         let comments = $('#documentReversalComments').html();
-        if ( this.domain.getNcType() && this.domain.getNcType().rvrsCmntPrmpt === 'T' ) {
-            if ( this.domain.getNcType().forceReverseComment === 'T' && comments.trim() === '' ) {
+        if ( this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.rvrsCmntPrmpt === 'T' ) {
+            if ( this.domain.getNcData().ncTypeObject.forceReverseComment === 'T' && comments.trim() === '' ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
+                this.focusId = 'documentReversalComments';
                 angular.element('#warningMessNc').modal('show');
                 return;
             } else {

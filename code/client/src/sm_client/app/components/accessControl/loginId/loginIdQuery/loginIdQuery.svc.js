@@ -5,7 +5,9 @@ class loginIdQueryService {
         this.dataService = dataService;
     }
 
-    
+    getSpecificInstructionQueryResult(params) {
+        return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new loginIdQueryService( dataService );

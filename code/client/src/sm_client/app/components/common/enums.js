@@ -259,12 +259,23 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
 
+        //LoginId
+        this.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer";
+        this.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList";
+
+        //Security Group List
+        this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
+        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupListList";
+
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
-        
+
+        //Item Master
+        this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
+        this.ITEM_MASTER_LIST_GENERIC_NAME = "itemMasterListGenericName";
     }
 }
 

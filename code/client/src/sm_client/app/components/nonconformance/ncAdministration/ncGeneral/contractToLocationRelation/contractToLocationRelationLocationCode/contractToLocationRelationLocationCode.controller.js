@@ -207,6 +207,11 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
+            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+                self.disableDeleteButton = true;
+            } else {
+                self.disableDeleteButton = false;
+            }
 
         };
         gridConfig.onRowClick = (e) => {

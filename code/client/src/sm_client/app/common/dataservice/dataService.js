@@ -3392,6 +3392,23 @@ class DataService {
         return this.doPut( 'cm/getDesignAuthorityList', params );
     }
 
+	getContractProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getContractProgramData', params );
+    }
+
+    deleteContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToProgramCode', params );
+    }
+
+    saveContractToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToProgramCode', params );
+    }
+
+// Security Group List
+    getSecurityGroupList(params) {
+        return this.doPut('getsecuritygrouplist', params);
+    }
+
     saveUpdateDefectCode( params ){
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }

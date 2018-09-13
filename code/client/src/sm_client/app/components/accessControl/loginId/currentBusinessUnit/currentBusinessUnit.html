@@ -1,0 +1,208 @@
+<div id="reporting" class="white-bk">
+    <div class="row">
+        <div class="col-sm-4 col-md-4">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <div class="row">
+                    <div class="col-sm-3 col-md-3">
+                        <input type="text" class="form-control" readonly>
+                    </div>
+                    <div class="col-sm-9 col-md-9">
+                        <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label><div dx-check-box='{value: false}' ></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-3 col-md-3">
+            <button class="btn" ng-attr-title="{{vm.vari[0].CHANGE_BUSINESS_UNIT}}" ng-click="vm.changeBusinessUnit()">{{vm.vari[0].CHANGE_BUSINESS_UNIT}}</button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.currentBusinessUnitAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+        </div>
+        <div class="col-sm-1 col-md-1 text-right">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+        </div>
+        <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+            <input type="text" class="form-control" readonly>
+        </div>
+        <div class="col-sm-1 col-md-1 text-right">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+        </div>
+        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+            <input type="text" class="form-control" readonly>
+        </div>
+    </div>
+    <div style="border: 1px solid #e2e0e1; padding: 10px;">
+        <label class="wrap-lablel equal-margin">{{vm.vari[0].CURRENT_BUSINESS_UNIT}}</label>
+        <div class="row">
+            <div class="col-sm-8 col-md-8">
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                    <label class="wrap-lablel equal-margin">Menu Item Access</label>
+                    <label class="wrap-lablel equal-margin">Allow user to Maintain Security Access to the following modules as checked: </label>
+                    <div class="row">
+                        <div class="col-sm-2 col-md-2">
+                            <label>AC</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>CA</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>GT</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>NC</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>SN</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>SR</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-2 col-md-2">
+                            <label>AM</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>CH</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>IP</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>RI</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>SPC</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>SPR</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-2 col-md-2">
+                            <label>TM</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>DS</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>PS</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-2 col-md-2">
+                            <label>SFE</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4 col-md-4">
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].PART}}">{{vm.vari[0].PART}}</label>
+                    <div class="row">
+                        <div class="col-sm-8 col-md-8 text-right">
+                            <label>{{vm.vari[0].WHEN_VIEWING_A_SCREEN}}</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                        <div class="col-sm-8 col-md-8 text-right">
+                            <label>{{vm.vari[0].WHEN_PRINTING_A_REPORT}}</label><div dx-check-box='{value: false}' ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
+                        </div>
+                        <div class="col-sm-9 col-md-9" style="padding-left: 0;">
+                            <input type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="col-sm-1 col-md-1 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                            <input type="text" class="form-control">             
+                        </div>
+                        <div class="col-sm-1 col-md-1 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                            <input type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                        </div>
+                        <div class="col-sm-4 col-md-4" style="padding-left: 0;">
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="col-sm-5 col-md-5" style="padding-left: 0;">
+                            <input type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <select ng-model="vm.domain.workShift" class="form-control" ng-change="vm.changeWorkShift()" ng-options="temp.id as temp.name for temp in vm.domain.workShifts" style="margin:0 -10pm"></select>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
+                        </div>
+                        <div class="col-sm-3 col-md-3" style="padding-left: 0;">
+                            <input type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                            <input type="text" class="form-control" readonly>
+                        </div>
+                        <div class="col-sm-2 col-md-2 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                        </div>
+                        <div class="col-sm-2 col-md-2" style="padding-left: 0;">
+                            <input type="text" class="form-control" readonly>
+                        </div>
+                    </div>
+                    <div class="row equal-margin">
+                        <div class="col-sm-3 col-md-3 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}">{{vm.vari[0].PASSWORD_REVALIDATION_TIME}}</label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                            <input type="text" class="form-control">
+                        </div>
+                        <div class="col-sm-2 col-md-2 text-right">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].UI_ADMINISTRATOR}}">{{vm.vari[0].UI_ADMINISTRATOR}}</label>
+                        </div>
+                        <div class="col-sm-1 col-md-1" style="padding-left: 0;">
+                            <div dx-check-box='{value: false}' ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}">{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}</label>
+                <textarea id="" class="form-control" rows="15"></textarea>
+            </div>
+        </div>
+    </div>
+
+</div>

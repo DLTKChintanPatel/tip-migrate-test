@@ -3928,11 +3928,11 @@ ul.breadcrumb li a:hover {
   bottom: 0px;
 }
 
-#itemMasterQuery label {
+#itemMasterQuery label, #itemMasterPartNumber label {
   float: left
 }
 
-#itemMasterQuery span {
+#itemMasterQuery span,  #itemMasterPartNumber span {
   display: block;
   overflow: hidden;
   padding: 0 1px 0 10px
