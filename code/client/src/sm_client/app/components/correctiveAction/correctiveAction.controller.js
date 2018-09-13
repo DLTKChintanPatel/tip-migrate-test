@@ -652,6 +652,12 @@ class CorrectiveActionController extends ComponentController {
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
     }
+
+    setRecord(record, scope) {
+        this.setHeaderInfo(record, scope);
+        this.domain.setCaType([]);
+        this.domain.setSelectedListRow(record);
+    }
 }
 
 export default CorrectiveActionController;
