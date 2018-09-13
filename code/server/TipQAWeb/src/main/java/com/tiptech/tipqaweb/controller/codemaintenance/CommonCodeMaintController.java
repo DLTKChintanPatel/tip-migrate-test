@@ -8,7 +8,11 @@ package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -19,6 +23,7 @@ import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
@@ -172,4 +177,35 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/updateSaveDefectCode", method = RequestMethod.PUT)
+    public DefectCodeUpdateResponseDTO updateSaveDefectCode(@RequestBody DefectCodeUpdateRequestDTO request) {
+        DefectCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveDefectCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DefectCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveDispositionCode", method = RequestMethod.PUT)
+    public DispositionCodeUpdateResponseDTO updateSaveDispositionCode(@RequestBody DispositionCodeUpdateRequestDTO request) {
+        DispositionCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveDispositionCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DispositionCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
 }

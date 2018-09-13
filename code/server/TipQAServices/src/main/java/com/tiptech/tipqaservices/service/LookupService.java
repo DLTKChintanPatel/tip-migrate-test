@@ -663,7 +663,7 @@ public class LookupService {
     public FindFormDispositionResponseDTO getDispositionCodeList(FindFormDispositionCodeRequestDTO req){
         FindFormDispositionResponseDTO response = new FindFormDispositionResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<GDispCodes> dispositionCodeList = dispositionCodesDAO.getDispositionCodeList(businessUnits, req.getDisCode(), req.getDisLongDesc(),req.getMrpDisCode(), req.getForceFailChain(), req.getForcePopupComplete(), req.getPromptForConfigUpdate(), req.getDeviceHistoryCheck(), req.getUseForRework(), req.getMarkNoNaAppr());
+        List<GDispCodes> dispositionCodeList = dispositionCodesDAO.getDispositionCodeList(businessUnits, req.getDisCode(), req.getDisLongDesc(),req.getMrpDisCode(), req.getForceFailChain(), req.getForcePopupComplete(), req.getPromptForConfigUpdate(), req.getDeviceHistoryCheck(), req.getUseForRework(), req.getMarkNoNaAppr(), req.getrStatus());
         response.setDispositionCodeList(dispositionCodeList);
         return response;
     }

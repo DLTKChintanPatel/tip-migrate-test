@@ -1,0 +1,44 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.AccessService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+@RestController(value = "AccessController")
+public class AccessController {
+    
+    final static Logger logger = LogManager.getLogger(AccessController.class);
+    
+    @Autowired
+    private AccessService accessService;
+    
+    @RequestMapping(value = "/getsecuritygrouplist", method = RequestMethod.PUT)
+    public SecurityGroupListResponseDTO getSecurityGroupList(@RequestBody SecurityGroupListRequestDTO request) {
+        SecurityGroupListResponseDTO response = null;
+        
+        try{
+            response = accessService.getSecurityGroupList(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecurityGroupListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+}

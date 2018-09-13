@@ -19,6 +19,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -148,6 +149,15 @@ public class DispositionCodesDAO {
         return gDispositionCode;
     }
     
+    public GDispCodes getDisposition(String disCode, List<String> businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDispCodes.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.in("disCode", disCode));
+        GDispCodes gDispositionCode = (GDispCodes) cr.uniqueResult();
+        return gDispositionCode;
+    }
+    
     public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, List<String> mrpList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( GDispCodes.class );
@@ -158,11 +168,16 @@ public class DispositionCodesDAO {
         return dispositionCodeList;
     }
     
-    public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, String disCode, String disLongDesc, String mrpDisCode, String forceFailChain, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework, String markNoNaAppr){
+    public List<GDispCodes> getDispositionCodeList(List<String> businessUnits, String disCode, String disLongDesc, String mrpDisCode, String forceFailChain, String forcePopupComplete, String promptForConfigUpdate, String deviceHistoryCheck, String useForRework, String markNoNaAppr, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDispCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
         if(!StringHelper.isNullorEmpty(disCode)){
            if(disCode.contains("%") || disCode.contains("_")){
                cr.add(Restrictions.like("disCode", disCode));
@@ -228,5 +243,31 @@ public class DispositionCodesDAO {
         }
         List<GDispCodes> dispositionCodeList = cr.list();
         return dispositionCodeList;
+    }
+    
+    public void updateSaveDispositionCode(GDispCodes dispositionCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                dispositionCode.setRStatus("A");
+                session.save(dispositionCode);
+            }
+            else{
+                session.update(dispositionCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }
