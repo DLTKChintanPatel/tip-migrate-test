@@ -63,7 +63,7 @@ public class NonconformanceListController {
             if (request != null && request.validate()) {
                 response = nonconformanceListService.queryListNc(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new NcSQMListResponseDTO();
             response.setMessage(e.getMessage());
@@ -78,7 +78,7 @@ public class NonconformanceListController {
         NcSQMListResponseDTO response = null;
         try {
             response = nonconformanceListService.getListNc();
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new NcSQMListResponseDTO();
             response.setMessage(e.getMessage());

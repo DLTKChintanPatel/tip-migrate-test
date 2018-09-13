@@ -1,3 +1,4 @@
+// LINT_TAG 460DD8FF84256D50663B55D60FFB7C4BC8739AD7B655C803C0B088925024C2D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -99,6 +101,7 @@ public class NcSQMListDTO {
     private String releasedBy;
     private String checkedStatus;
     private Boolean physicalAccountability;
+    private List<CustomDataDTO> additionalFields;
 
     public String getNcSupplier() {
         return ncSupplier;
@@ -554,4 +557,13 @@ public class NcSQMListDTO {
     public void setPartOnHold(String partOnHold) {
         this.partOnHold = partOnHold;
     }
+
+    public List<CustomDataDTO> getAdditionalFields() {
+        return additionalFields;
+    }
+
+    public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
+        this.additionalFields = additionalFields;
+    }
+
 }

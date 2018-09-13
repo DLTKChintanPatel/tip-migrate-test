@@ -290,7 +290,7 @@ public class SupplierMasterService {
     @Autowired
     ZNextIdDAO zNextIdDAO;
 
-    public SupplierListResponseDTO getSupplierList ( QueryRequestDTO req ) {
+    public SupplierListResponseDTO getSupplierList ( QueryRequestDTO req ) throws Throwable {
 
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( userInfo.getBusinessUnit() );
         QueryOptionsDTO qop = queryService.processQuery( req.getQueryType(), req.getConditions() );
@@ -327,14 +327,14 @@ public class SupplierMasterService {
         return response;
     }
 
-    public List<String> getVNumbers ( QueryRequestDTO req ) {
+    public List<String> getVNumbers ( QueryRequestDTO req ) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery( req.getQueryType(), req.getConditions() );
         List<String> businesUnits = businessUnitService.getBusinessUnitList( userInfo.getBusinessUnit() );
         List<String> temp = supplierMasterDAO.getVNumbers( businesUnits, qOptions );
         return temp;
     }
 
-    public SupplierDefaultResponseDTO getDefaultVNumbers () throws Exception {
+    public SupplierDefaultResponseDTO getDefaultVNumbers () throws Throwable {
         String queryType = "SM";
         QSavedQuery query = queryService.getUserDefaultQuery( queryType );
         SupplierDefaultResponseDTO response = new SupplierDefaultResponseDTO();

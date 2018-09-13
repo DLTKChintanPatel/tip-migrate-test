@@ -1,10 +1,10 @@
+// LINT_TAG 15D088E49023DB5DE89C867D28793AB6A563EF686FE64E660918265E0D0CCF6F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SQMDashboardPrefsDTO;
 import com.tiptech.tipqadatamodel.dto.UserSavedQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.BusinessUnitDTO;
 import com.tiptech.tipqaservices.dto.ChangeBURequestDTO;
@@ -131,7 +131,7 @@ public class LoginController {
             logger.info("credential loginid:"+ credential.getAttributeAsString("loginId"));
             requestDTO.setLoginId(credential.getAttributeAsString("loginId"));
             addTipInfoToAuth = true;
-        }catch(Exception e){
+        }catch(Throwable e){
             logger.info(e.getMessage());
             requestDTO.setLoginId(authentication.getName());
         }       
@@ -145,7 +145,7 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
             }            
-        } catch (Exception e) {
+        } catch (Throwable e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());
         }
@@ -181,10 +181,6 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(auth);
                 setSessionTimeout(response, request);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
@@ -192,13 +188,17 @@ public class LoginController {
             SecurityContextHolder.getContext().setAuthentication(null);
             logger.info("Failure in autoLogin", e);
             return response;
+        } catch (Throwable f) {
+            logger.info("Failure in autoLogin", f);
+            response = new UserLoginResponseDTO();
+            response.setMessage(f.getMessage());
         }
         logger.info("response: "+ response);
         return response;
    }
     
     @RequestMapping(value = "/sm/login", method = RequestMethod.PUT)
-    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception {
+    public UserLoginResponseDTO sqmLogin(@RequestBody UserLoginRequestDTO userLoginRequestDTO, HttpServletRequest request) throws Exception, Throwable {
         UserLoginResponseDTO response = new UserLoginResponseDTO();
         try {
             UserLoginRequestDTO login = new UserLoginRequestDTO();
@@ -207,7 +207,7 @@ public class LoginController {
             logger.info("Username: "+ username + ", Sessionid: "+ request.getSession().getId());
             login.setLoginId(username);
             login.setPassword(password); 
-            login.setRemoteHost(request.getRemoteHost());
+                login.setRemoteHost(request.getRemoteHost());
             //If module id doesn't work in request then default it to SQM for now
             if(userLoginRequestDTO.getModuleId() != null && "SFE".equals(userLoginRequestDTO.getModuleId())) {
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFE, context.getRealPath(""));
@@ -224,10 +224,6 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(auth);
                 setSessionTimeout(response, request);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 SecurityContextHolder.getContext().setAuthentication(null);
             }
         } catch (UsernameNotFoundException e) {
@@ -281,7 +277,7 @@ public class LoginController {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 setSessionTimeout(response, request);
             }            
-        } catch (Exception e) {
+        } catch (Throwable e) {
             e.printStackTrace();
             throw new AuthenticationServiceException(e.getMessage());
         }
@@ -306,7 +302,7 @@ public class LoginController {
             try {
                 login.setRemoteHost(request.getRemoteHost());
                 response = userService.login(login, false, EnumTypes.APPLICATION_ID.SFS_AUTHENTICATED, context.getRealPath(""));
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
             }
@@ -320,10 +316,6 @@ public class LoginController {
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 return response.getMessage();
 //                throw new UsernameNotFoundException(message);
             }
@@ -352,7 +344,7 @@ public class LoginController {
                 } else {
                     response = userService.login(login, false, EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED, context.getRealPath(""));
                 }
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 e.printStackTrace();
                 throw new AuthenticationServiceException(e.getMessage());
             }
@@ -364,10 +356,6 @@ public class LoginController {
                 logger.info("Logging in with [{}]", auth.getPrincipal());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } else { 
-                String message = "An unspecified error occured while logging in.";
-                if (Objects.nonNull(response)) {
-                    message = response.getMessage();
-                }
                 return response.getMessage();
             }
         } catch (Exception e) {

@@ -1,3 +1,4 @@
+// LINT_TAG C3063A30BD59F38D5E4B996B43E2BC316690398547FBED09DC2C27129311399C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
@@ -25,6 +28,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -46,14 +50,17 @@ public class QueryDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
+    
+    
     static Map<Long, QField> allField = new ConcurrentHashMap<>();
     static Map<String, QOperation> allOps = new ConcurrentHashMap<>();
     static Map<String, List<QFieldDTO>> fieldMap = new ConcurrentHashMap<>();
+    static Map<String, List<QFieldDTO>> quickMap = new ConcurrentHashMap<>();
     static Map<String, List<QOperation>> opMap = new ConcurrentHashMap<>();
     static Map<String, QOpGroup> groupMap = new ConcurrentHashMap<>();
     static Map<String, QField> fieldList = new ConcurrentHashMap<>();
     
-    private void loadAllFields () {
+    private void loadAllFields() {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QField.class );
         List<QField> items = (List<QField>) cr.list();
@@ -78,6 +85,49 @@ public class QueryDAO {
                 QueryDAO.allOps.put( qop.getId(), qop );
             }
         }
+    }
+    
+    public List<QFieldDTO> getQuickFields(String queryType) throws Exception {
+        List<QFieldDTO> response = null;
+        if ( QueryDAO.quickMap != null ) {
+            response = QueryDAO.quickMap.get( queryType );
+        } else {
+            QueryDAO.fieldMap = new ConcurrentHashMap<>();
+        }
+        if ( response == null ) {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sb = new StringBuilder( 1024 );
+            sb.append( "SELECT Q_FIELD.ID, \n" );
+            sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
+            sb.append( "COALESCE(Q_TYPE_QUICKFIELD.Q_OP_GROUP_NAME, Q_FIELD.Q_OP_GROUP_NAME) Q_OP_GROUP_NAME, \n" );
+            sb.append( "Q_TYPE_QUICKFIELD.MRU_NAME, \n" );
+            sb.append( "Q_TYPE_QUICKFIELD.MODAL_NAME \n" );
+            sb.append( "FROM Q_FIELD \n" );
+            sb.append( "INNER JOIN Q_TYPE_QUICKFIELD ON Q_TYPE_QUICKFIELD.Q_FIELD_ID = Q_FIELD.ID \n" );
+            sb.append( "WHERE Q_TYPE_QUICKFIELD.Q_TYPE = :qtype \n" );
+            sb.append( "ORDER BY Q_TYPE_QUICKFIELD.Q_ORDER" );
+            
+            logger.debug( sb.toString() );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+            query.setParameter( "qtype", queryType );
+            
+            List<Object[]> qlist = query.list();
+            response = new ArrayList<>();
+            
+            for ( Object item[] : qlist ) {
+                QFieldDTO dto = new QFieldDTO();
+                dto.setId( ( (BigDecimal) item[0] ).longValue() );
+                dto.setDisplayKey( (String) item[1] );
+                dto.setqOpGroupName( (String) item[2] );
+                dto.setMruName( (String) item[3] );
+                dto.setModalName( (String) item[4] );
+                
+                response.add( dto );
+            }
+            
+            QueryDAO.quickMap.put( queryType, response );
+        }
+        return response;
     }
     
     public List<QFieldDTO> getQueryFields ( String queryType ) throws Exception {
@@ -143,6 +193,22 @@ public class QueryDAO {
                 QueryDAO.opMap.put( name, temp );
             }
             response.addAll( temp );
+        }
+        return response;
+    }
+    
+    public List<QOperation> getQueryOperations(String name) throws Throwable {
+        List<QOperation> response = QueryDAO.opMap.get( name );
+        Session session = sessionFactory.getCurrentSession();
+        if ( response == null ) {
+            // get the op_group
+            Criteria cr = session.createCriteria( QOperation.class );
+            cr.add( Restrictions.eq( "qOpGroupName", name ) );
+            response = (List<QOperation>) cr.list();
+            QueryDAO.opMap.put( name, response );
+        }
+        if (response == null) {
+            response = new ArrayList<>();
         }
         return response;
     }
@@ -292,6 +358,7 @@ public class QueryDAO {
             cr.add( Restrictions.eq( "qType", qType ) );
             QSavedQuery myq = (QSavedQuery) cr.uniqueResult();
             myq.setConditions( conditions );
+            myq.setName( name );
             myq.setqDefault( qDefault );
             session.save( myq );
             return myq;
@@ -346,6 +413,37 @@ public class QueryDAO {
         return response;
     }
     
+    public QField getCustomField ( String dbField ) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( QField.class );
+        cr.add( Restrictions.eq( "dbField", dbField ) );
+        cr.add( Restrictions.ge( "id", 100000 ) );
+        QField qField = (QField) cr.uniqueResult();
+        return qField;
+    }
+    
+    public QTypeFields getTypeField ( String qType, Long fieldId ) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( QTypeFields.class );
+        cr.add( Restrictions.eq( "qType", qType ) );
+        cr.add( Restrictions.ge( "qFieldId", fieldId ) );
+        QTypeFields qTypeField = (QTypeFields) cr.uniqueResult();
+        return qTypeField;
+    }
+    
+    public List<QChoice> getOperationChoices(String opId) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( QChoice.class );
+        cr.add( Restrictions.eq( "opId", opId ) );
+        cr.addOrder( Order.asc("qOrder") );
+        cr.addOrder( Order.asc("qValue") );
+        List<QChoice> choices = cr.list();
+        if ( choices == null ) {
+            choices = new ArrayList<>();
+        }
+        return choices;
+    }
+    
     public QOperation getOpById ( String id ) {
         QOperation qop = QueryDAO.allOps.get( id );
         if ( qop == null ) {
@@ -356,17 +454,187 @@ public class QueryDAO {
         return qop;
     }
     
-    public String getJoin ( String queryType, String tableName ) {
+    public List<String> getJoinText ( String queryType, String tableName ) {
+        List<String> jlist = new ArrayList<>();
+        List<QJoin> joins = getJoin(queryType, tableName);
+        if ( !joins.isEmpty() ) {
+            for ( QJoin j : joins ) {
+                jlist.add(j.getJoinText());
+            }
+        }
+        return jlist;
+    }
+    
+    public List<QJoin> getJoin (String queryType, String tableName ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria( QJoin.class );
         cr.add( Restrictions.eq( "qType", queryType ) );
         cr.add( Restrictions.eq( "joinTable", tableName ) );
-        QJoin join = (QJoin) cr.uniqueResult();
-        if ( join != null ) {
-            return join.getJoinText();
-        } else {
-            return "";
+        List<QJoin> joins = (List<QJoin>) cr.list();
+        if ( joins == null ) {
+            joins = new ArrayList<>();
         }
+        return joins;
     }
     
+    // API to add items to query
+    public boolean saveField(QField qField, boolean isNew) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if (isNew) {
+                session.persist(qField);
+            } else {
+                session.update(qField);
+            }
+            tx.commit();
+            QueryDAO.allField.put( qField.getId(), qField );
+            QueryDAO.fieldList.put( qField.getDbField(), qField );
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
+    
+    public boolean deleteField(QField qField) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.delete(qField);
+            tx.commit();
+            QueryDAO.allField.remove( qField.getId() );
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
+    
+    public boolean saveOpGroup(QOpGroup opGroup, boolean isNew, Session session) throws Throwable {
+        if (isNew) {
+            session.persist(opGroup);
+        } else {
+            session.update(opGroup);
+        }
+        return true;
+    }
+    
+    public boolean deleteOpGroup(QOpGroup opGroup, Session session) throws Throwable {
+        session.delete(opGroup);
+        return true;
+    }
+    
+    public boolean saveOperation(QOperation op, boolean isNew, Session session) throws Throwable {
+        if (isNew) {
+            session.persist(op);
+        } else {
+            session.update(op);
+        }
+        return true;
+    }
+    
+    public boolean deleteOperation(QOperation op, Session session) throws Throwable {
+        session.delete(op);
+        return true;
+    }
+    
+    public boolean saveChoice(QChoice choice, boolean isNew, Session session) throws Throwable {
+        if ( isNew ) {
+            session.persist(choice);
+        } else {
+            session.update(choice);
+        }
+        return true;
+    }
+    
+    public boolean deleteChoice(QChoice choice, Session session) throws Throwable {
+        session.delete(choice);
+        return true;
+    }
+    
+    public boolean saveJoin(QJoin join) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            
+            session.persist(join);
+            
+            tx.commit();
+            
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
+    
+    public boolean deleteJoin(QJoin join) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.delete(join);
+            tx.commit();
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
+    
+    public boolean saveTypeField(QTypeFields typeField, boolean isNew) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            if (isNew) {
+                session.persist(typeField);
+            } else {
+                session.update(typeField);
+            }
+            tx.commit();
+            
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
+    
+    public boolean deleteTypeField(QTypeFields typeField) throws Throwable {
+        Transaction tx = null;
+        try ( Session session = sessionFactory.openSession() ) {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            session.delete(typeField);
+            tx.commit();
+            
+        } catch(Throwable e) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw(e);
+        }
+        return true;
+    }
 }

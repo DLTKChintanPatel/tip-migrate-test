@@ -51,7 +51,7 @@ public class ApprovalGroupService {
     @Autowired
     private GApprGroupsToLoginRelDAO gApprGroupsToLoginRelDAO;
 
-    public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Exception {
+    public ValidateApprovedGrpResponseDTO validateApprovedGrp ( ValidateApprovedGrpRequestDTO req ) throws Throwable {
         ValidateApprovedGrpResponseDTO response = new ValidateApprovedGrpResponseDTO();
 
         if ( req.getLoginid().equals( req.getResponsibleForAppr() ) ) {
@@ -77,7 +77,7 @@ public class ApprovalGroupService {
         return response;
     }
 
-    private ValidateApprovedGrpResponseDTO validateLoginIdAndPassword ( ValidateApprovedGrpRequestDTO req, ValidateApprovedGrpResponseDTO response ) throws SQLException {
+    private ValidateApprovedGrpResponseDTO validateLoginIdAndPassword ( ValidateApprovedGrpRequestDTO req, ValidateApprovedGrpResponseDTO response ) throws Throwable {
         //Validate login id and password when approving as another user
         AcIds acIds = businessUnitDAO.getAcIds( req.getLoginid() );
 //                if (acIds == null || !req.getLoginid().equals(req.getResponsibleForAppr())) {

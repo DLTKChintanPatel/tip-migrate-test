@@ -1,3 +1,4 @@
+// LINT_TAG C198CFCA5B0F68CDD22EB75069E0F1375A3521FD651081338BE2315799AB3890
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,10 +12,11 @@ import java.io.Serializable;
  *
  * @author Paul
  */
-public class QJoin implements Serializable {
+public class QJoin implements Serializable, Comparable<QJoin> {
     private String joinTable;
     private String qType;
     private String joinText;
+    private Short joinLevel;
     
     public QJoin() {}
     
@@ -47,5 +49,75 @@ public class QJoin implements Serializable {
     public void setJoinText(String joinText) {
         this.joinText = joinText;
     }
+
+    public Short getJoinLevel() {
+        return joinLevel;
+    }
+
+    public void setJoinLevel(Short joinLevel) {
+        this.joinLevel = joinLevel;
+    }
     
+    @Override
+    public boolean equals(Object qj2) {
+        if(qj2 == null || !(qj2 instanceof QJoin)) {
+            return false;
+        }
+        String joinTable2 = ((QJoin)qj2).getJoinTable();
+        if(joinTable == null) {
+            if(joinTable2 != null) {
+                return false;
+            }
+        } else if(!joinTable.equals(joinTable2)) {
+            return false;
+        }
+
+        String qType2 = ((QJoin)qj2).getqType();
+        if(qType == null) {
+            if(qType2 != null) {
+                return false;
+            }
+        } else if(!qType.equals(qType2)) {
+            return false;
+        }
+        
+        Short joinLevel2 = ((QJoin)qj2).getJoinLevel();
+        if (joinLevel == null) {
+            if (joinLevel2 != null) {
+                return false;
+            }
+        } else if (!joinLevel.equals(joinLevel2)) {
+            return false;
+        }
+
+        String joinText2 = ((QJoin)qj2).getJoinText();
+        if(joinText == null) {
+            if(joinText2 != null) {
+                return false;
+            }
+        } else if(!joinText.equals(joinText2)) {
+            return false;
+        }
+        return true;
+    }
+    
+    @Override
+    public int compareTo(QJoin q2) {
+        int result;
+        result = this.qType.compareTo(q2.qType);
+        if ( result != 0 ) {
+            return result;
+        }
+        result = this.joinTable.compareTo(q2.joinTable);
+        if ( result != 0 ) {
+            return result;
+        }
+        result = this.joinLevel > q2.joinLevel ? 1 : (this.joinLevel < q2.joinLevel ? -1 : 0);
+        if ( result != 0 ) {
+            return result;
+        }
+        result = this.joinText.compareTo(q2.joinText);
+        
+        return result;
+    }
 }

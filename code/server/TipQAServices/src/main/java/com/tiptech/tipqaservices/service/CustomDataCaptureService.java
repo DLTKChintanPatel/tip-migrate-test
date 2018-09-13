@@ -1,4 +1,4 @@
-// LINT_TAG F4DA6812303F3CF43CA8F73EA19D41137B009489FC0C2CD442887570ECB99D9A
+// LINT_TAG DBB525A6A0C481F3417B1C13783A2ADC66C6CCBB7421E0C478C05A8FCB4BBC7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -20,7 +19,6 @@ import com.tiptech.tipqadatamodel.domain.GUiElementsData;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.GNotificationCreateUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -47,7 +45,6 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import java.sql.Clob;
 import java.sql.SQLException;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;

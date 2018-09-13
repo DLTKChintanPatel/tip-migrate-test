@@ -1,3 +1,4 @@
+// LINT_TAG 5F345E4A21B4D0C5A87C0DC88A75B21A9F105948A79376473A124882740ADE81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -204,11 +204,9 @@ public class GRouteCodeDAO {
             sql.append(" , G_ROUTE_OPERATION_STEPS op ");
         }
         
-        if(!StringHelper.isNullorEmpty(req.getrStatus())){
-            if(req.getrStatus().equals("I")){
-                 sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
-                 sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
-            }
+        if (!StringHelper.isNullorEmpty(req.getrStatus()) && req.getrStatus().equals("I")) {
+            sql.append(" inner join ( select ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
+            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
         }
         
         sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");

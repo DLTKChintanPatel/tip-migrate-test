@@ -1,0 +1,35 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.domain.NcType;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
+/**
+ *
+ * @author aef
+ */
+public class NcTypeSaveRequestDTO extends BaseDTO {
+    boolean newNcType;
+    NcType ncType;
+
+    public boolean isNewNcType() {
+        return newNcType;
+    }
+
+    public void setNewNcType(boolean newNcType) {
+        this.newNcType = newNcType;
+    }
+
+    public NcType getNcType() {
+        return ncType;
+    }
+
+    public void setNcType(NcType ncType) {
+        this.ncType = ncType;
+    }
+    
+}

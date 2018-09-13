@@ -1,4 +1,4 @@
-// LINT_TAG 3053E2EB396708A554E50D02FE74BFAADA78643BE3FCF79FD4228A14BCD2EF4D
+// LINT_TAG 3D50CDB270AB15D31E510DC38F65378B995A22616D8E764284727C5D25181DAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -275,7 +275,7 @@ public class ShopFloorService {
     @Autowired
     private GRouteOperationStepsDAO gRouteOperationStepsDAO;
 
-    public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Exception {
+    public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
         String customer = userInfo.getRestrictCustomer();
         List<String> buList = new ArrayList<>();
@@ -482,7 +482,7 @@ public class ShopFloorService {
         customDataSegmentsResponse.put(String.valueOf("remainingTime"), operationCustomElement6);
     }
 
-    public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) {
+    public SFETraceableItemListResponseDTO getTraceableItemList ( QueryRequestDTO req ) throws Throwable {
         String customer = userInfo.getRestrictCustomer();
         List<String> buList = new ArrayList<>();
         buList.add( userInfo.getBusinessUnit() );

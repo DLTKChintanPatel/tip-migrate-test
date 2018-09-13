@@ -146,7 +146,7 @@ public class SupplierMasterController {
             if ( req != null && req.validate() ) {
                 response = supplierMasterService.getSupplierList( req );
             }
-        } catch ( Exception e ) {
+        } catch ( Throwable e ) {
             logger.error( e.getMessage(), e );
             response = new SupplierListResponseDTO();
             response.setMessage( e.getMessage() );
@@ -160,7 +160,7 @@ public class SupplierMasterController {
         SupplierDefaultResponseDTO response = null;
         try {
             response = supplierMasterService.getDefaultVNumbers();
-        } catch ( Exception e ) {
+        } catch ( Throwable e ) {
             response = new SupplierDefaultResponseDTO();
             logger.error( e.getMessage(), e );
             response.setMessage( e.getMessage() );

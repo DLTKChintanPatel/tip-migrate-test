@@ -1,3 +1,4 @@
+// LINT_TAG 4678ADE005544E2F3FDD74679D2F803B14116F7F98D5759CE7D0086E13D9D19C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -18,12 +20,18 @@ import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.time.DateUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -31,6 +39,8 @@ import org.springframework.stereotype.Service;
 @Service(value = "NonconformanceListService")
 @Scope("singleton")
 public class NonconformanceListService {
+    
+    final static Logger logger = LogManager.getLogger(NonconformanceListService.class);
     
     @Autowired
     private NonconformanceListDAO nonconformanceListDAO;
@@ -73,19 +83,32 @@ public class NonconformanceListService {
         String partNum = request.getPartNum();
         List<String> serialsList = request.getSerialsList();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
         if (businessUnit != null) {
             businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         }
         
-        if ("".equals(orderNum)) orderNum = null;
-        if ("".equals(operation)) operation = null;
-        if ("".equals(stepOrder)) stepOrder = null;
-        if ("".equals(subStepOrder)) subStepOrder = null;
-        if ("".equals(partNum)) partNum = null;
-        if (serialsList != null){
-            if (serialsList.isEmpty()) serialsList = null;
-        }        
+        if ("".equals(orderNum)) {
+            orderNum = null;
+        }
+        if ("".equals(operation)) {
+            operation = null;
+        }
+        if ("".equals(stepOrder)) {
+            stepOrder = null;
+        }
+        if ("".equals(subStepOrder)) {
+            subStepOrder = null;
+        }
+        if ("".equals(partNum)) {
+            partNum = null;
+        }
+        if (serialsList != null && serialsList.isEmpty()) {
+            serialsList = null;
+        }
+        
         //Convert serialsList to string format expected by DAO:
         String serials = "";
         if (serialsList != null){    
@@ -116,31 +139,767 @@ public class NonconformanceListService {
         if(isNull(request)){
             throw new IllegalArgumentException(objToString(request, NonconformanceListRequestDTO.class));
         }
-        Long ipsn = request.getIpsn();
         String businessUnit = request.getBusinessUnit();
         String masterBusinessUnit = request.getMasterBusinessUnit();
         String orderNum = request.getOrderNum();
         String serialNumber = request.getSerialNumber();
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(orderNum)) orderNum = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
+        if ("".equals(orderNum)) {
+            orderNum = null;
+        }
         NonconformanceListResponseDTO response = new NonconformanceListResponseDTO();
         response.setNonconformanceList(nonconformanceListDAO.getOpenNcData(businessUnit, masterBusinessUnit, orderNum, serialNumber));
         return response;
     }
+
+    private boolean hasJoin(List<String> list, String findStr) {
+        for(String str : list) {
+            if(str.contains(findStr)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void addShowLine(QueryOptionsDTO qOptions) {
+        List<SelectDTO> selects = qOptions.getSelects();
+        SelectDTO dto;
+        // add fields to select
+        // We'll be inserting starting at the beginning
+
+        //NCLINE
+        int i = 0;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.NC_LETTER");
+        dto.setSelectAs("NEW_NC_LETTER");
+        dto.setDisplayKey("SLD_NEW_NC_LETTER");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.LINE_QTY");
+        dto.setSelectAs("NEW_LINE_QTY");
+        dto.setDisplayKey("SLD_NEW_LINE_QTY");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.DEFECT_QTY");
+        dto.setSelectAs("NEW_DEFECT_QTY");
+        dto.setDisplayKey("SLD_NEW_DEF_QTY");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.CAUSE_CODE");
+        dto.setSelectAs("NEW_CAUSE_CODE");
+        dto.setDisplayKey("SLD_NEW_CAUSECODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.DISPOSITION");
+        dto.setSelectAs("NEW_DISPOSITION");
+        dto.setDisplayKey("SLD_NEW_DISPCODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.DEFECT_CODE");
+        dto.setSelectAs("NEW_DEFECT_CODE");
+        dto.setDisplayKey("SLD_NEW_DEFCODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("(SELECT DISTINCT DEF_LONG_DESC FROM G_DEFECT_CODES WHERE NCLINE.DEFECT_CODE = G_DEFECT_CODES.DEFECT_CODE AND (G_DEFECT_CODES.R_STATUS = 'A') AND (G_DEFECT_CODES.BUSINESS_UNIT IN ( :buList )))");
+        dto.setSelectAs("NEW_DEFECT_DESC");
+        dto.setDisplayKey("SLD_NEW_DEFDESC");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.PROCESS_CODE");
+        dto.setSelectAs("NEW_PROCESS_CODE");
+        dto.setDisplayKey("SLD_NEW_PROCCODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("(SELECT DISTINCT PROCESS_DESC FROM G_PROCESS_CODES WHERE NCLINE.PROCESS_CODE = G_PROCESS_CODES.PROCESS_CODE AND (G_PROCESS_CODES.R_STATUS = 'A') AND (G_PROCESS_CODES.BUSINESS_UNIT IN ( :buList )))");
+        dto.setSelectAs("NEW_PROCESS_DESC");
+        dto.setDisplayKey("SLD_NEW_PROCDESC");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.DISP_PN");
+        dto.setSelectAs("NEW_DISP_PN");
+        dto.setDisplayKey("SLD_NEW_SUBPART");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.DISP_PN_SN");
+        dto.setSelectAs("NEW_DISP_PN_SN");
+        dto.setDisplayKey("SLD_NEW_SUBPART_SN");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.CHILD_DOC_NCSN");
+        dto.setSelectAs("NEW_CHILD_DOC_NCSN");
+        dto.setDisplayKey("SLD_NEW_CHILDNUM");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.DEFECT_LOCATION");
+        dto.setSelectAs("NEW_DEFECT_LOCATION");
+        dto.setDisplayKey("SLD_NEW_DEFLOC");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.COMPLAINT_CODE");
+        dto.setSelectAs("NEW_COMPLAINT_CODE");
+        dto.setDisplayKey("SLD_NEW_COMPLAINTCODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.CANUMBER");
+        dto.setSelectAs("NEW_CANUMBER");
+        dto.setDisplayKey("SLD_NEW_CANUM");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE.REFERENCE_DESIGNATOR");
+        dto.setSelectAs("NEW_REFERENCE_DESIGNATOR");
+        dto.setDisplayKey("SLD_NEW_REFDESIG");
+        selects.add(i, dto);
+
+        //NCLINE_D
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.NC_LETTER");
+        dto.setSelectAs("WD_NC_LETTER");
+        dto.setDisplayKey("SLD_WD_NC_LETTER");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.LINE_NUMBER");
+        dto.setSelectAs("WD_LINE_NUMBER");
+        dto.setDisplayKey("SLD_WD_LINENUM");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.LINE_QTY");
+        dto.setSelectAs("WD_LINE_QTY");
+        dto.setDisplayKey("SLD_WD_QTY");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.DISPOSITION");
+        dto.setSelectAs("WD_DISPOSITION");
+        dto.setDisplayKey("SLD_WD_DISPCODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("(SELECT DISTINCT DIS_LONG_DESC FROM G_DISP_CODES WHERE NCLINE_D.DISPOSITION = G_DISP_CODES.DIS_CODE AND G_DISP_CODES.R_STATUS = 'A' AND G_DISP_CODES.BUSINESS_UNIT IN (:buList))");
+        dto.setSelectAs("WD_DISP_DESC");
+        dto.setDisplayKey("SLD_WD_DISPDESC");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.CAUSE_CODE");
+        dto.setSelectAs("WD_CAUSE_CODE");
+        dto.setDisplayKey("SLD_WD_CAUSECODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.COST_OF_QUALITY");
+        dto.setSelectAs("WD_COST_OF_QUALITY");
+        dto.setDisplayKey("SLD_WD_COSTQUAL");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.ROUTE_CODE");
+        dto.setSelectAs("WD_ROUTE_CODE");
+        dto.setDisplayKey("SLD_WD_ROUTECODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.DISP_PN");
+        dto.setSelectAs("WD_DISP_PN");
+        dto.setDisplayKey("SLD_WD_SUBPART");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.DISP_PN_SN");
+        dto.setSelectAs("WD_DISP_PN_SN");
+        dto.setDisplayKey("SLD_WD_SUBPART_SN");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.REFERENCE_DESIGNATOR");
+        dto.setSelectAs("WD_REFERENCE_DESIGNATOR");
+        dto.setDisplayKey("SLD_WD_REFDESIG");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_D.SUBTIER_SUPPLIER");
+        dto.setSelectAs("WD_SUBTIER_SUPPLIER");
+        dto.setDisplayKey("SLD_WD_SUBSUPPLIER");
+        selects.add(i, dto);
+
+        // NCLINE_C
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_C.NC_LETTER");
+        dto.setSelectAs("WCA_NC_LETTER");
+        dto.setDisplayKey("SLD_WCA_NC_LETTER");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_C.CORR_CODE");
+        dto.setSelectAs("WCA_CORR_CODE");
+        dto.setDisplayKey("SLD_WCA_CACODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("(SELECT DISTINCT CORRECT_LONG_DESC FROM G_CA_CODE WHERE NCLINE_C.CORR_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.R_STATUS = 'A' AND G_CA_CODE.BUSINESS_UNIT IN (:buList))");
+        dto.setSelectAs("WCA_CORRECT_DESC");
+        dto.setDisplayKey("SLD_WCA_CADESC");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_C.CA_CODE");
+        dto.setSelectAs("WCA_CA_CODE");
+        dto.setDisplayKey("SLD_WCA_CAUSECODE");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("(SELECT DISTINCT CAUSE_LONG_DESC FROM G_CAUSE_CODES WHERE NCLINE_C.CA_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.R_STATUS = 'A' AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList))");
+        dto.setSelectAs("WCA_CAUSE_DESC");
+        dto.setDisplayKey("SLD_WCA_CAUSEDESC");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_C.SUBTIER_SUPPLIER");
+        dto.setSelectAs("WCA_SUBTIER_SUPPLIER");
+        dto.setDisplayKey("SLD_WCA_SUBSUPPLIER");
+        selects.add(i, dto);
+
+        // NCLINE_CLS
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_CLS.NC_LETTER");
+        dto.setSelectAs("WCL_NC_LETTER");
+        dto.setDisplayKey("SLD_WCL_NC_LETTER");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_CLS.LINE_NUMBER");
+        dto.setSelectAs("WCL_LINE_NUMBER");
+        dto.setDisplayKey("SLD_WCL_LINENUM");
+        selects.add(i, dto);
+
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NCLINE_CLS.PHYSICAL_QTY");
+        dto.setSelectAs("WCL_PHYSICAL_QTY");
+        dto.setDisplayKey("SLD_WCL_PHYS_QTY");
+        selects.add(i, dto);
+
+    }
     
-   private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction) throws Exception {
+    private void addShowLineJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        
+        if(!hasJoin(joins, "JOIN NCLINE ")) {
+            joins.add("LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT");
+        }
+        if(!hasJoin(joins, "JOIN NCLINE_C ")) {
+            joins.add("LEFT JOIN NCLINE_C NCLINE_C ON NCLINE.NCSN = NCLINE_C.NCSN AND NCLINE.NC_LETTER = NCLINE_C.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT");
+        }
+        if(!hasJoin(joins, "JOIN NCLINE_D ")) {
+            joins.add("LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT");
+        }
+        if(!hasJoin(joins, "JOIN NCLINE_CLS ")) {
+            joins.add("LEFT JOIN NCLINE_CLS NCLINE_CLS ON NCLINE_D.NCSN = NCLINE_CLS.NCSN AND NCLINE_D.NC_LETTER = NCLINE_CLS.NC_LETTER AND NCLINE_D.LINE_NUMBER = NCLINE_CLS.LINE_NUMBER AND NCLINE_D.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT");
+        }
+    }
+
+    private void addShowTrace(QueryOptionsDTO qOptions) {
+        List<SelectDTO> selects = qOptions.getSelects();
+        SelectDTO dto;
+        
+        // add fields to select
+        // We'll be inserting starting at the beginning
+        int i = 0;
+        dto = new SelectDTO();
+        dto.setDbField("NC_SERIAL_MASTER.QUANTITY");
+        dto.setSelectAs("NCM_QTY");
+        dto.setDisplayKey("QUANTITY");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NC_SERIAL_MASTER.SN");
+        dto.setSelectAs("NCM_SN");
+        dto.setDisplayKey("SERIAL_NUMBER");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NC_SERIAL_MASTER.LOT_CODE");
+        dto.setSelectAs("NCM_LOT_CODE");
+        dto.setDisplayKey("LOT_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NC_SERIAL_MASTER.HEAT_CODE");
+        dto.setSelectAs("NCM_HEAT_CODE");
+        dto.setDisplayKey("HEAT_CODE");
+        selects.add(i, dto);
+        
+        i++;
+        dto = new SelectDTO();
+        dto.setDbField("NC_SERIAL_MASTER.DATE_CODE");
+        dto.setSelectAs("NCM_DATE_CODE");
+        dto.setDisplayKey("DATE_CODE");
+        selects.add(i, dto);
+    }
+    
+    private void addShowTraceJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        
+        if(!hasJoin(qOptions.getJoins(), "JOIN NC_SERIAL_MASTER ")) {
+            String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+            joins.add(join);
+        }
+        if(!hasJoin(qOptions.getJoins(), "JOIN NC_SERIAL_CREATE TNSC ")) {
+            String join = "LEFT JOIN NC_SERIAL_CREATE TNSC ON TNSC.NCSN = NONCONFORM.NCSN AND TNSC.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN AND TNSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND TNSC.NC_LETTER = NCLINE.NC_LETTER";
+            joins.add(join);
+        }
+    }
+
+    private void specialHandlingJoins(QueryOptionsDTO qOptions) {
+        List<String> joins = qOptions.getJoins();
+        List<QuerySpecificDTO> specs = qOptions.getSpecialRequests();
+        for(QuerySpecificDTO entry : specs) {
+
+            switch(entry.getName()) {
+                case "SHAND_APP_TO_FRACAS":
+                    break;
+                case "SHAND_PURCH_PRICE":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN RI_RECORD ")) {
+                        String join = "LEFT JOIN RI_RECORD ON RI_RECORD.RECEIVER_NUM = NONCONFORM.NC_REC_NUM AND RI_RECORD.BUSINESS_UNIT IN (:buList)";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN G_WORK_ORDERS ")) {
+                        String join = "LEFT JOIN G_WORK_ORDERS ON G_WORK_ORDERS.WORK_ORDER = NONCONFORM.WORK_ORDER AND G_WORK_ORDERS.BUSINESS_UNIT IN (:buList)";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_CAUSE_CODE":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE ")) {
+                        String join = "LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_C ")) {
+                        String join = "LEFT JOIN NCLINE_C NCLINE_C ON NCLINE.NCSN = NCLINE_C.NCSN AND NCLINE.NC_LETTER = NCLINE_C.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D ")) {
+                        String join = "LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_NDATE":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NONCONFORM_HIST ")) {
+                        String join = "LEFT JOIN NONCONFORM_HIST ON NONCONFORM_HIST.NCSN = NONCONFORM.NCSN AND NONCONFORM_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NC_TASK_PLAN_HIST ")) {
+                        String join = "LEFT JOIN NC_TASK_PLAN_HIST ON NC_TASK_PLAN_HIST.NCSN = NONCONFORM.NCSN AND NC_TASK_PLAN_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_HIST ON NCLINE_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_D_HIST ON NCLINE_D_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_D_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_C_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_C_HIST ON NCLINE_C_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_C_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_CLS_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_CLS_HIST ON NCLINE_CLS_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_CLS_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_REF_DESIGNATOR":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE ")) {
+                        String join = "LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D ")) {
+                        String join = "LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_WHO_MODIFIED":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NONCONFORM_HIST ")) {
+                        String join = "LEFT JOIN NONCONFORM_HIST ON NONCONFORM_HIST.NCSN = NONCONFORM.NCSN AND NONCONFORM_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NC_TASK_PLAN_HIST ")) {
+                        String join = "LEFT JOIN NC_TASK_PLAN_HIST ON NC_TASK_PLAN_HIST.NCSN = NONCONFORM.NCSN AND NC_TASK_PLAN_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_HIST ON NCLINE_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_D_HIST ON NCLINE_D_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_D_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_C_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_C_HIST ON NCLINE_C_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_C_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_CLS_HIST ")) {
+                        String join = "LEFT JOIN NCLINE_CLS_HIST ON NCLINE_CLS_HIST.NCSN = NONCONFORM.NCSN AND NCLINE_CLS_HIST.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_DISP_PN":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE ")) {
+                        String join = "LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D ")) {
+                        String join = "LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_SUBTIER_SUPP":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE ")) {
+                        String join = "LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_C ")) {
+                        String join = "LEFT JOIN NCLINE_C NCLINE_C ON NCLINE.NCSN = NCLINE_C.NCSN AND NCLINE.NC_LETTER = NCLINE_C.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NCLINE_D ")) {
+                        String join = "LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_NC_SERIAL":
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NC_SERIAL_MASTER ")) {
+                        String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!hasJoin(qOptions.getJoins(), "JOIN NC_SERIAL_CREATE NSC ")) {
+                        String join = "LEFT JOIN NC_SERIAL_CREATE NSC ON NSC.NCSN = NONCONFORM.NCSN AND NSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND NSC.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN";
+                        joins.add(join);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    private void appToFracas(StringBuilder sql) {
+        sql.append("((EXISTS (SELECT NCSN FROM NCLINE \n");
+        sql.append("INNER JOIN G_CAUSE_CODES ON G_CAUSE_CODES.CAUSE_CODE = NCLINE.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE NCLINE.NCSN = NONCONFORM.NCSN AND NCLINE.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_CAUSE_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT NCSN FROM NCLINE \n");
+        sql.append("INNER JOIN G_DEFECT_CODES ON G_DEFECT_CODES.DEFECT_CODE = NCLINE.DEFECT_CODE AND G_DEFECT_CODES.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE NCLINE.NCSN = NONCONFORM.NCSN AND NCLINE.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_DEFECT_CODES.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT NCSN FROM NCLINE_C \n");
+        sql.append("INNER JOIN G_CA_CODE ON G_CA_CODE.CORRECT_CODE = NCLINE_C.CORR_CODE AND G_CA_CODE.BUSINESS_UNIT IN (:buList) \n");
+        sql.append("WHERE NCLINE_C.NCSN = NONCONFORM.NCSN AND NCLINE_C.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND G_CA_CODE.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CONTRACT FROM G_CONTRACT \n");
+        sql.append("WHERE (G_CONTRACT.CONTRACT = NONCONFORM.NC_CONTRACT OR G_CONTRACT.PROJECT = NONCONFORM.NC_PROJECT) \n");
+        sql.append("AND G_CONTRACT.BUSINESS_UNIT IN (:buList) AND G_CONTRACT.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT V_NUMBER FROM G_VENDOR WHERE G_VENDOR.V_NUMBER = NONCONFORM.NC_SUPPLIER  \n");
+        sql.append("AND G_VENDOR.BUSINESS_UNIT IN (:buList) AND G_VENDOR.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT CUSTOMER_NUMBER FROM G_CUSTOMER WHERE G_CUSTOMER.CUSTOMER_NUMBER = NONCONFORM.CUSTOMER_NUMBER \n");
+        sql.append("AND G_CUSTOMER.BUSINESS_UNIT IN (:buList) AND G_CUSTOMER.APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT PART_NUMBER FROM G_ITEM_MASTER WHERE G_ITEM_MASTER.PART_NUMBER = NONCONFORM.NC_PN \n");
+        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN (:buList) AND APPLIES_TO_FRACAS = 'T')) \n");
+        sql.append("OR (EXISTS (SELECT PROGRAM_CODE FROM G_PROGRAM_CODE WHERE G_PROGRAM_CODE.PROGRAM_CODE = NONCONFORM.NC_PROGRAMCODE \n");
+        sql.append("AND G_PROGRAM_CODE.BUSINESS_UNIT IN (:buList) AND G_PROGRAM_CODE.APPLIES_TO_FRACAS = 'T'))) ");
+    }
+
+    private void purchPrice(StringBuilder sql, QuerySpecificDTO curr) {
+        List<String> columns = new ArrayList<>();
+        columns.add("RI_RECORD.PURCH_PRICE");
+        columns.add("G_WORK_ORDERS.PART_STD_COST");
+        String template = curr.getOp().getTemplate();
+        List vals = curr.getValues();
+        String temp = vals.get(0).toString();
+        String temp2 = "";
+        if(vals.size() > 1) {
+            temp2 = vals.get(1).toString();
+        }
+        boolean isFirst = true;
+        for(String col : columns) {
+            String crit = template.replace("col", col);
+            if(crit.contains("snip2")) {
+                crit = crit.replace("snip2", temp2);
+            }
+            crit = crit.replace("snip", temp);
+            if(!isFirst) {
+                sql.append("\n OR ");
+            }
+            sql.append("(").append(crit).append(")");
+            isFirst = false;
+        }
+    }
+    
+    private void textSpecial(List<String> columns, StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, String key) {
+        String template = curr.getOp().getTemplate();
+        List vals = curr.getValues();
+        String temp = vals.get(0).toString();
+        boolean isFirst = true;
+        if("listtext".equals(curr.getOp().getValueType())) {
+            temp = ":" + key;
+            variables.put(key, vals);
+        }
+        for(String col : columns) {
+            String crit = template.replace("col", col);
+            crit = crit.replace("snip", temp);
+            if(!isFirst) {
+                sql.append("\n OR ");
+            }
+            sql.append("(").append(crit).append(")");
+            isFirst = false;
+        }
+    }
+    
+    private void causeCode(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NCLINE.CAUSE_CODE");
+        columns.add("NCLINE_D.CAUSE_CODE");
+        columns.add("NCLINE_C.CA_CODE");
+        String key = "QBNCcauseCode";
+        textSpecial(columns, sql, curr, variables, key);
+    }
+    
+    private void auditDateMod(StringBuilder sql, QuerySpecificDTO curr, Map<String, Date> dates) throws Throwable {
+        List<String> columns = new ArrayList<>();
+        columns.add("NONCONFORM_HIST.DATE_MODIFIED");
+        columns.add("NC_TASK_PLAN_HIST.DATE_MODIFIED");
+        columns.add("NCLINE_HIST.NDATE");
+        columns.add("NCLINE_D_HIST.NDATE");
+        columns.add("NCLINE_C_HIST.NDATE");
+        columns.add("NCLINE_CLS_HIST.NDATE");
+        String template = curr.getOp().getTemplate();
+        List vals = curr.getValues();
+        Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+        List<String> dateres = queryService.processDate(dates, curr.getOp(), vals, today, "QBNCdateMod", 0 );
+        //
+        String temp = "";
+        String temp2 = "";
+        switch ( dateres.size() ) {
+            case 2:
+                temp2 = dateres.get(1);
+            case 1:
+                temp = dateres.get(0);
+            default:
+                break;
+        }
+        //
+        boolean isFirst = true;
+        for(String col : columns) {
+            String crit = template.replace("col", col);
+            crit = crit.replace("snip2", temp2);
+            crit = crit.replace("snip", temp);
+            if(!isFirst) {
+                sql.append("\n OR ");
+            }
+            sql.append("(").append(crit).append(")");
+            isFirst = false;
+        }
+    }
+    
+    private void auditWhoMod(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NONCONFORM_HIST.WHO_MODIFIED");
+        columns.add("NC_TASK_PLAN_HIST.WHO_MODIFIED");
+        columns.add("NCLINE_HIST.LOGINID");
+        columns.add("NCLINE_D_HIST.LOGINID");
+        columns.add("NCLINE_C_HIST.LOGINID");
+        columns.add("NCLINE_CLS_HIST.LOGINID");
+        String key = "QBNCauditWhoMod";
+        textSpecial(columns, sql, curr, variables, key);
+    }
+    
+    private void refDesignator(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NCLINE.REFERENCE_DESIGNATOR");
+        columns.add("NCLINE_D.REFERENCE_DESIGNATOR");
+        String key = "QBNCrefDesignator";
+        textSpecial(columns, sql, curr, variables, key);
+    }
+    
+    private void subPartNum(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NCLINE.DISP_PN");
+        columns.add("NCLINE_D.DISP_PN");
+        String key = "QBNCsubPartNum";
+        textSpecial(columns, sql, curr, variables, key);
+    }
+
+    private void subtierSupplier(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NCLINE_D.SUBTIER_SUPPLIER");
+        columns.add("NCLINE_C.SUBTIER_SUPPLIER");
+        String key = "QBNCsubtierSupp";
+        textSpecial(columns, sql, curr, variables, key);
+    }
+    
+    private void allocateTraceable(StringBuilder sql) {
+        sql.append("(").append("NC_SERIAL_CREATE.NC_SERIAL_CREATE_PK IS NOT NULL").append(")");
+    }
+    
+    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+        int critIdx = -1;
+        int specIdx = -1;
+        List<String> criteria = qOptions.getCriteria();
+        for(String crit : criteria) {
+            critIdx++;
+            if(!crit.contains("SHAND_")) {
+                continue;
+            }
+            specIdx++;
+            QuerySpecificDTO curr = qOptions.getSpecialRequests().get(specIdx);
+            StringBuilder sql = new StringBuilder(256);
+            if(!curr.isFirst()) {
+                sql.append(curr.getRelation());
+                sql.append(" ");
+            }
+            switch(crit) {
+                case "SHAND_APP_TO_FRACAS":
+                    appToFracas(sql);
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_PURCH_PRICE":
+                    sql.append("(");
+                    purchPrice(sql, curr);
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_CAUSE_CODE":
+                    sql.append("(");
+                    causeCode(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_NDATE":
+                    sql.append("(");
+                    auditDateMod(sql, curr, qOptions.getDates());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_REF_DESIGNATOR":
+                    sql.append("(");
+                    refDesignator(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_WHO_MODIFIED":
+                    sql.append("(");
+                    auditWhoMod(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_DISP_PN":
+                    sql.append("(");
+                    subPartNum(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_SUBTIER_SUPP":
+                    sql.append("(");
+                    subtierSupplier(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_NC_SERIAL":
+                    sql.append("(");
+                    allocateTraceable(sql);
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                default:
+                    logger.error("Unknown special handling request: " + crit);
+                    sql.append("(1 = 1)");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+            }
+        }
+        if(specIdx > -1) {
+            specialHandlingJoins(qOptions);
+        }
+    }
+
+    private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace) throws Throwable {
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
         List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);
-        List<String> suppliers = new ArrayList<String>(); 
-        if (ignoreSupplierRestriction == null || !ignoreSupplierRestriction) {
-            suppliers = userInfo.getSuppliers();
+
+        // handle showLine
+        if(showLine != null && showLine.booleanValue()) {
+            addShowLineJoins(qOptions);
+            // handle showTrace
+            if(showTrace != null && showTrace.booleanValue()) {
+                addShowTrace(qOptions);
+                addShowTraceJoins(qOptions);
+            }
+            addShowLine(qOptions);
         }
-        
+
+        if(!qOptions.getSpecialRequests().isEmpty()) {
+            specialHandling(qOptions);
+        }
+
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
         List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
@@ -223,14 +982,14 @@ public class NonconformanceListService {
         return response;
     }
     
-    public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Exception {
+    public NcSQMListResponseDTO queryListNc(QueryRequestDTO request) throws Throwable {
         QueryOptionsDTO qOptions = queryService.processQuery(request.getQueryType(), request.getConditions());
-        return queryList(qOptions, request.getIgnoreSupplierRestriction());
+        return queryList(qOptions, request.getIgnoreSupplierRestriction(), request.getShowLine(), request.getShowTrace());
     }
     
     // TODO Remove
-    public NcSQMListResponseDTO getListNc() throws Exception {
+    public NcSQMListResponseDTO getListNc() throws Throwable {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
-        return queryList(qOptions, false);
+        return queryList(qOptions, false, false, false);
     }
 }

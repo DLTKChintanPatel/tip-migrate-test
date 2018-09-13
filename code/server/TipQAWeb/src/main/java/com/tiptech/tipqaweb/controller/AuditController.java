@@ -1,3 +1,4 @@
+// LINT_TAG 57CB1411319A216598D1CD1BBF024A3D21BC389072500A5045474F950BE7D20C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +13,6 @@ import com.tiptech.tipqadatamodel.dto.AuditSchedulingTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommonCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AuditTypeCommCritSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AmAuditToCommSaveOrDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.AmAuditToPartGroupSaveOrDeleteRequestDTO;
@@ -30,7 +30,6 @@ import com.tiptech.tipqaservices.dto.AmTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditIdentificationResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditInitiateRequestDTO;
-import com.tiptech.tipqaservices.dto.AuditListRequestDTO;
 import com.tiptech.tipqaservices.dto.AuditListResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.AuditSchedulingQueryResponseDTO;
@@ -48,8 +47,6 @@ import com.tiptech.tipqaservices.dto.GetCommodityCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCommodityCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupForAMRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPartGroupResponseDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesRequestDTO;
-import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListDTO;
@@ -67,12 +64,10 @@ import com.tiptech.tipqaservices.dto.amObjectiveCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.amObjectiveCommentsResponseDTO;
 import com.tiptech.tipqaservices.service.AuditProcessReportService;
 import com.tiptech.tipqaservices.service.AuditService;
-import com.tiptech.tipqaservices.service.LocationService;
 import com.tiptech.tipqaservices.service.PartGroupService;
 import com.tiptech.tipqaservices.service.ProcessCodeService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
@@ -142,13 +137,13 @@ public class AuditController {
     }
     
     @RequestMapping(value = "/audit/queryAuditList", method = RequestMethod.PUT)
-    public @ResponseBody AuditListResponseDTO queryAuditList(@RequestBody QueryRequestDTO req){
+    public @ResponseBody AuditListResponseDTO queryAuditList(@RequestBody QueryRequestDTO req) {
         AuditListResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
                 response = auditService.queryAuditList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new AuditListResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -838,7 +833,7 @@ public class AuditController {
                 recordLockingService.unLockRecord(request.getAmsn(), "AM", request.getLoginID(), request.getBusinessUnit());
                 response = auditService.deleteScheduledAudit(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new AuditListResponseDTO();
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
@@ -854,7 +849,7 @@ public class AuditController {
             if (request != null && request.validate()) {
                 response = auditService.reactivateScheduledAudit(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new AuditListResponseDTO();
             response.setMessage(e.getMessage());

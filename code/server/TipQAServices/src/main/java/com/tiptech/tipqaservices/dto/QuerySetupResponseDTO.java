@@ -16,9 +16,11 @@ import java.util.List;
  * @author Paul
  */
 public class QuerySetupResponseDTO extends BaseDTO {
+
     private List<QueryOperationDTO> operations;
     private List<QFieldDTO> fields;
-    
+    private List<QFieldDTO> quickFields;
+
     public QuerySetupResponseDTO() {
     }
 
@@ -37,5 +39,13 @@ public class QuerySetupResponseDTO extends BaseDTO {
     public void setFields(List<QFieldDTO> fields) {
         this.fields = fields;
     }
-    
+
+    public List<QFieldDTO> getQuickFields() {
+        return quickFields;
+    }
+
+    public void setQuickFields(List<QFieldDTO> quickFields) {
+        this.quickFields = quickFields;
+    }
+
 }

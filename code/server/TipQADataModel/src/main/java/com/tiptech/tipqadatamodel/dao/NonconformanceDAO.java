@@ -1,3 +1,4 @@
+// LINT_TAG FAABD17D5837BF16258FF3535A799FF30DBAE8CD86D502687ED97CE9A73BBA4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
@@ -35,10 +35,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
-import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
-import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -79,9 +76,6 @@ public class NonconformanceDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
-
-    @Autowired
-    private SecurityDAO securityDAO;
 
     @Autowired
     private MemosDAO memosDAO;
@@ -417,29 +411,51 @@ public class NonconformanceDAO extends BaseDAO {
         List<NclineC> nclineCaCoRecords = cr.list();
         return nclineCaCoRecords;
     }
+    
+    public long getMaxNclineCaCoRevision(long ncsn, String businessUnit, String ncLetter) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineCHist.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.addOrder(Order.desc("revision"));
+        List<NclineCHist> nclineCaCoHistRecords = (List<NclineCHist>) cr.list();
+        long maxRevision = 0;
+        if(nclineCaCoHistRecords.size() > 0) {
+            maxRevision = nclineCaCoHistRecords.get(0).getRevision();
+        }
+        return maxRevision;
+    }
 
     public void saveNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineCaCo(anNclineC, true);
+        writeNcLineCaCo(anNclineC); //, true);
     }
 
     public void updateNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineCaCo(anNclineC, false);
+        writeNcLineCaCo(anNclineC); //, false);
     }
 
-    private void writeNcLineCaCo(NclineC anNclineC, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeNcLineCaCo(NclineC anNclineC) throws IllegalAccessException, InvocationTargetException {
+//    private void writeNcLineCaCo(NclineC anNclineC, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             NclineCHist ncLineCHist = new NclineCHist();
+            NclineC oldNclineC = getNclineCaCo(anNclineC.getNcsn(), anNclineC.getBusinessUnit(), anNclineC.getNcLetter());
+            if(oldNclineC != null) {
+                anNclineC.setNclineCPk(oldNclineC.getNclineCPk());
+            }
+            anNclineC.setRevision(getMaxNclineCaCoRevision(anNclineC.getNcsn(), anNclineC.getBusinessUnit(), anNclineC.getNcLetter()) + 1);
             BeanUtils.copyProperties(anNclineC, ncLineCHist);
-            if(isNewRecord){
-                session.save(anNclineC);
-            }
-            else{
-                session.update(anNclineC);
-            }
+            session.saveOrUpdate(anNclineC);
+//            if(isNewRecord){
+//                session.save(anNclineC);
+//            }
+//            else{
+//                session.update(anNclineC);
+//            }
             session.save(ncLineCHist);
             tx.commit();
             session.close();
@@ -450,6 +466,17 @@ public class NonconformanceDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+    
+    public NclineD getNclineD(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineD.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+        NclineD nclineDRecord = (NclineD) cr.uniqueResult();
+        return nclineDRecord;
     }
 
     public List<NclineD> getNclinesD(long ncsn, String businessUnit) {
@@ -462,29 +489,52 @@ public class NonconformanceDAO extends BaseDAO {
         List<NclineD> nclineDRecords = cr.list();
         return nclineDRecords;
     }
+    
+    public long getMaxNclineDRevision(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineDHist.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+        cr.addOrder(Order.desc("revision"));
+        List<NclineDHist> nclineDHistRecords = (List<NclineDHist>) cr.list();
+        long maxRevision = 0;
+        if(nclineDHistRecords.size() > 0) {
+            maxRevision = nclineDHistRecords.get(0).getRevision();
+        }
+        return maxRevision;
+    }
 
     public void saveNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineD(anNclineD, true);
+        writeNcLineD(anNclineD); // , true);
     }
 
     public void updateNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineD(anNclineD, false);
+        writeNcLineD(anNclineD); //, false);
     }
 
-    private void writeNcLineD(NclineD anNclineD, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeNcLineD(NclineD anNclineD) throws IllegalAccessException, InvocationTargetException {
+//    private void writeNcLineD(NclineD anNclineD, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             NclineDHist ncLineDHist = new NclineDHist();
+            NclineD oldNclineD = getNclineD(anNclineD.getNcsn(), anNclineD.getBusinessUnit(), anNclineD.getNcLetter(), anNclineD.getLineNumber());
+            if(oldNclineD != null) {
+                anNclineD.setNclineDPk(oldNclineD.getNclineDPk());
+            }
+            anNclineD.setRevision(getMaxNclineDRevision(anNclineD.getNcsn(), anNclineD.getBusinessUnit(), anNclineD.getNcLetter(), anNclineD.getLineNumber()) + 1);
             BeanUtils.copyProperties(anNclineD, ncLineDHist);
-            if(isNewRecord){
-                session.save(anNclineD);
-            }
-            else{
-                session.update(anNclineD);
-            }
+            session.saveOrUpdate(anNclineD);
+//            if(isNewRecord){
+//                session.save(anNclineD);
+//            }
+//            else{
+//                session.update(anNclineD);
+//            }
             session.save(ncLineDHist);
             tx.commit();
             session.close();
@@ -529,6 +579,17 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
+    public NclineCls getNclineCls(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineCls.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+        NclineCls nclineClsRecord = (NclineCls) cr.uniqueResult();
+        return nclineClsRecord;
+    }
+    
     public List<NclineCls> getNclinesCls(long ncsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineCls.class);
@@ -539,29 +600,52 @@ public class NonconformanceDAO extends BaseDAO {
         List<NclineCls> nclineClsRecords = cr.list();
         return nclineClsRecords;
     }
-
+    
+    public long getMaxNclineClsRevision(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineClsHist.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("lineNumber", lineNumber));
+        cr.addOrder(Order.desc("revision"));
+        List<NclineClsHist> nclineClsHistRecords = (List<NclineClsHist>) cr.list();
+        long maxRevision = 0;
+        if(nclineClsHistRecords.size() > 0) {
+            maxRevision = nclineClsHistRecords.get(0).getRevision();
+        }
+        return maxRevision;
+    }
+    
     public void saveNcLineCls(NclineCls anNclineCls) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineCls(anNclineCls, true);
+        writeNcLineCls(anNclineCls); //, true);
     }
 
     public void updateNcLineCls(NclineCls anNclineCls) throws IllegalAccessException, InvocationTargetException {
-        writeNcLineCls(anNclineCls, false);
+        writeNcLineCls(anNclineCls); //, false);
     }
 
-    private void writeNcLineCls(NclineCls anNclineCls, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeNcLineCls(NclineCls anNclineCls) throws IllegalAccessException, InvocationTargetException {
+//    private void writeNcLineCls(NclineCls anNclineCls, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             NclineClsHist ncLineClsHist = new NclineClsHist();
+            NclineCls oldNclineCls = getNclineCls(anNclineCls.getNcsn(), anNclineCls.getBusinessUnit(), anNclineCls.getNcLetter(), anNclineCls.getLineNumber());
+            if(oldNclineCls != null) {
+                anNclineCls.setNclineClsPk(oldNclineCls.getNclineClsPk());
+            }
+            anNclineCls.setRevision(getMaxNclineClsRevision(anNclineCls.getNcsn(), anNclineCls.getBusinessUnit(), anNclineCls.getNcLetter(), anNclineCls.getLineNumber()) + 1);
             BeanUtils.copyProperties(anNclineCls, ncLineClsHist);
-            if(isNewRecord){
-                session.save(anNclineCls);
-            }
-            else{
-                session.update(anNclineCls);
-            }
+            session.saveOrUpdate(anNclineCls);
+//            if(isNewRecord){
+//                session.save(anNclineCls);
+//            }
+//            else{
+//                session.update(anNclineCls);
+//            }
             session.save(ncLineClsHist);
             tx.commit();
             session.close();
@@ -1086,7 +1170,6 @@ public class NonconformanceDAO extends BaseDAO {
                 for (Object[] queryRow : queryResponse){
                     ncApprovalResultList.add(new NcApprovalResultDTO(queryRow));
                 }
-                boolean hasLocateCode = false;
                 for (NcApprovalResultDTO ncApprovalResult : ncApprovalResultList){
                     if (!isNull(ncApprovalResult.getLocateCode()) || !"".equals(ncApprovalResult.getLocateCode())){
                         //If one element contains a non empty result code, we return the queryResults.

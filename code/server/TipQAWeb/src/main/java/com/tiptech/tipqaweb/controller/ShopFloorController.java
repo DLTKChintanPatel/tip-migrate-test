@@ -1,4 +1,4 @@
-// LINT_TAG 6B1B1413D60C765967D9B5647AE25C42459036D4E5EB9CAE8E991ADC4C397C8D
+// LINT_TAG 4045476C02615E07480A5978CC925776C81A565C7F54905AB3A906969125C31F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,7 +84,7 @@ public class ShopFloorController {
         SFEWorkOrderListResponseDTO response;
         try {
             response = shopFloorService.getWorkOrderList( req );
-        } catch ( Exception e ) {
+        } catch ( Throwable e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new SFEWorkOrderListResponseDTO();
@@ -98,7 +98,7 @@ public class ShopFloorController {
         SFETraceableItemListResponseDTO response;
         try {
             response = shopFloorService.getTraceableItemList( req );
-        } catch ( Exception e ) {
+        } catch ( Throwable e ) {
             System.out.println( req.toString() );
             logger.error( e.getMessage(), e );
             response = new SFETraceableItemListResponseDTO();

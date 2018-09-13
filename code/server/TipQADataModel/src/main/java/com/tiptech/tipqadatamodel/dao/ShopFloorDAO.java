@@ -1,4 +1,4 @@
-// LINT_TAG 8D41AE0401C33E43DA75ADC8DFE26D778ACF88B0AF11353C18A1633D9F58AE80
+// LINT_TAG CEE73610B299EEFF3EE945D3C49B2F5EA3B0352739EC1F6F5A034E781B3A8035
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,6 @@ import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -134,7 +133,7 @@ public class ShopFloorDAO extends BaseDAO {
         }
         // WR-I-35480-0034.11 - Need both A & I records
         sb.append( "WHERE G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );
-        if ( !StringHelper.isNullorEmpty( rStatus ) ) {
+        if ( !isNullorEmpty( rStatus ) ) {
             sb.append( "AND G_WORK_ORDERS.R_STATUS = :rStatus \n" );
         }
 //        sb.append( "AND G_WORK_ORDERS.BUSINESS_UNIT in (:buList) \n" );
@@ -161,7 +160,7 @@ public class ShopFloorDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( customer ) ) {
             query.setParameter( "customerId", customer );
         }
-        if ( !StringHelper.isNullorEmpty( rStatus ) ) {
+        if ( !isNullorEmpty( rStatus ) ) {
             query.setParameter( "rStatus", rStatus );
         }
         if ( StringUtils.isNotEmpty( projectsql ) ) {
@@ -465,7 +464,7 @@ public class ShopFloorDAO extends BaseDAO {
             specificInstructions = snSpecInstructionsList;
         }
 
-        if ( !StringHelper.isNullorEmpty( request.getrStatus() ) ) {
+        if ( !isNullorEmpty( request.getrStatus() ) ) {
             List<SnSpecInstructions> tempResponse = specificInstructions;
             specificInstructions = new ArrayList<SnSpecInstructions>();
             for ( SnSpecInstructions item : tempResponse ) {
@@ -480,19 +479,19 @@ public class ShopFloorDAO extends BaseDAO {
     
     private void updateQueryCriteriaForSpecificInstQuery(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits) {
         
-        if ( !StringHelper.isNullorEmpty( req.getOperationCode() ) ) {
+        if ( !isNullorEmpty( req.getOperationCode() ) ) {
             cr.add( Restrictions.eq( "operationCode", req.getOperationCode() ) );
         }
 
-        if ( !StringHelper.isNullorEmpty( req.getPartNumber() ) ) {
+        if ( !isNullorEmpty( req.getPartNumber() ) ) {
             cr.add( Restrictions.eq( "partNumber", req.getPartNumber() ) );
         }
 
-        if ( !StringHelper.isNullorEmpty( req.getPartRevision() ) ) {
+        if ( !isNullorEmpty( req.getPartRevision() ) ) {
             cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
         }
 
-        if ( !StringHelper.isNullorEmpty( req.getWorkOrder() ) ) {
+        if ( !isNullorEmpty( req.getWorkOrder() ) ) {
             cr.add( Restrictions.eq( "workOrder", req.getWorkOrder() ) );
         }
 
@@ -516,22 +515,22 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     private void updateCriteriaForSpecificInstructions(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly) {
-        if (!StringHelper.isNullorEmpty(req.getOperationCode())) {
+        if (!isNullorEmpty(req.getOperationCode())) {
             cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
         }
-        if (!StringHelper.isNullorEmpty(req.getPartNumber())) {
+        if (!isNullorEmpty(req.getPartNumber())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partNumber", req.getPartNumber()))
                     .add(Restrictions.eq("partNumber", "N/A"))
             );
         }
-        if (!StringHelper.isNullorEmpty(req.getPartRevision())) {
+        if (!isNullorEmpty(req.getPartRevision())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("partRevision", req.getPartRevision()))
                     .add(Restrictions.eq("partRevision", "N/A"))
             );
         }
-        if (!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+        if (!isNullorEmpty(req.getWorkOrder())) {
             cr.add(Restrictions.disjunction()
                     .add(Restrictions.eq("workOrder", req.getWorkOrder()))
                     .add(Restrictions.eq("workOrder", "N/A"))

@@ -1,3 +1,4 @@
+// LINT_TAG 35D25249AA566F1E7EE83006BB2F880B626A13D6EC52CFC1E1539AFB7B19635B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +8,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.beust.jcommander.internal.Lists;
 import com.beust.jcommander.internal.Maps;
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.GDashboardChartDAO;
@@ -58,8 +57,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import javax.servlet.ServletContext;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -76,9 +73,6 @@ import org.springframework.stereotype.Service;
 public class DashboardService {
 
     final static Logger LOGGER = LogManager.getLogger(DashboardService.class);
-
-    @Autowired
-    private ServletContext context;
 
     @Autowired
     GUserSettingsDAO gUserSettingsDAO;
@@ -241,7 +235,7 @@ public class DashboardService {
         if (chart != null) {
             try {
                 String clob = chart.getSubString(1, (int) chart.length());
-                Map<String, Object> chartClob = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(clob, HashMap.class);
+                Map<String, Object> chartClob = new ObjectMapper().configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true).readValue(clob, Map.class);
                 long fieldId = ((chartClob != null && chartClob.containsKey("yAxisField") &&  chartClob.get("yAxisField") !=null) ? Long.parseLong(chartClob.get("yAxisField").toString()): -1L);
                 if(fieldId >= 0L) {
                     yAxisField = queryDAO.getFieldById(fieldId).getDbField();
@@ -302,7 +296,7 @@ public class DashboardService {
 
         try {
             String chartClob = chart.getChart().getSubString(1, (int)chart.getChart().length());
-            Map<String, Object> chartData = new ObjectMapper().readValue(chartClob, HashMap.class);
+            Map<String, Object> chartData = new ObjectMapper().readValue(chartClob, Map.class);
             String chartType = ((chartData != null && chartData.containsKey("chartType")) ? chartData.get("chartType").toString(): "");
             response.setChartType(chartType);
             int yAxisField = ((chartData != null && chartData.containsKey("yAxisField") &&  chartData.get("yAxisField") !=null) ? (int)chartData.get("yAxisField"): -1);
@@ -453,7 +447,7 @@ public class DashboardService {
         Set<String> tj = new HashSet();
 
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        Date today = DateUtils.truncate(new Date(), java.util.Calendar.DAY_OF_MONTH);
+        Date today = DateUtils.truncate(new Date(), Calendar.DAY_OF_MONTH);
 
         try {
             StringReader sr = new StringReader(conditions);
@@ -485,19 +479,17 @@ public class DashboardService {
                 }
                 // add join if needed
                 String[] parts = colName.split("[.]");
-                String join = queryDAO.getJoin(queryType, parts[0]);
-                if ( !StringUtils.isEmpty(join) ) {
-                    tj.add(join);
+                List<String> jlist = queryDAO.getJoinText(queryType, parts[0]);
+                if ( !jlist.isEmpty() ) {
+                    tj.addAll(jlist);
                 }
 
                 // add variables
                 String key = null;
-                if ( "T".equals(op.getValueAllowed()) ) {
-                    if ( "listtext".equals(op.getValueType()) ) {
-                        varCnt++;
-                        key = "QB" + Integer.toString(varCnt);
-                        variables.put(key, value);
-                    }
+                if ("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())) {
+                    varCnt++;
+                    key = "QB" + Integer.toString(varCnt);
+                    variables.put(key, value);
                 }
 
                 // build criteria string
@@ -774,9 +766,7 @@ public class DashboardService {
     }
     
     private List<DashBoardSummaryDTO> getRowForSupplierSite(String businessUnit,String supplierNum, String siteCode, int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode) throws Exception {
-        long qtyTotal;  
         String label;
-        String activity;
         List<SupplierRating> rateList = supplierPerformanceBlendDAO.getSupplierRatesForBlendRating(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER, 
             businessUnit, 
             supplierNum, 

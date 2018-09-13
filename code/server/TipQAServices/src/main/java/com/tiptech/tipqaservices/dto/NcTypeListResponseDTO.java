@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author Dhaivat
  */
-public class NcTypesResponseDTO extends BaseDTO{
+public class NcTypeListResponseDTO extends BaseDTO{
     List<NcType> ncTypeList;
 
     public List<NcType> getNcTypeList() {

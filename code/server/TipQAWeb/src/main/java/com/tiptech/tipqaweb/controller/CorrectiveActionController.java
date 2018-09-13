@@ -1,3 +1,4 @@
+// LINT_TAG DB59F6E03039A6D9750BD26C83218790A399803F10C5D4D71EDDE0C39CB24478
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,7 +116,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 response = correctiveActionService.queryCAList(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new CaListResponseDTO();
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -376,7 +377,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 response = approvalGroupService.validateApprovedGrp(req);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new ValidateApprovedGrpResponseDTO();
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -543,12 +544,10 @@ public class CorrectiveActionController {
 
         //Save discrepancy data
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getCaLineDList() != null) {
-                    CalineDListDTO saveDiscripanyRequest = new CalineDListDTO();
-                    BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
-                    correctiveActionService.saveDiscrepancy(saveDiscripanyRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getCaLineDList() != null) {
+                CalineDListDTO saveDiscripanyRequest = new CalineDListDTO();
+                BeanUtils.copyProperties(aRequest, saveDiscripanyRequest);
+                correctiveActionService.saveDiscrepancy(saveDiscripanyRequest);
             }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
@@ -558,12 +557,10 @@ public class CorrectiveActionController {
 
         //Save cause/corrective action data
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getCalineCaCoList() != null) {
-                    CalineCaCoListDTO saveCauseCaRequest = new CalineCaCoListDTO();
-                    BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
-                    correctiveActionService.saveCauseCorrectiveAction(saveCauseCaRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getCalineCaCoList() != null) {
+                CalineCaCoListDTO saveCauseCaRequest = new CalineCaCoListDTO();
+                BeanUtils.copyProperties(aRequest, saveCauseCaRequest);
+                correctiveActionService.saveCauseCorrectiveAction(saveCauseCaRequest);
             }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
@@ -573,12 +570,10 @@ public class CorrectiveActionController {
 
         //Save closure data
         try {
-            if (aRequest != null && aRequest.validate()) {
-                if (aRequest.getCalineClsList() != null) {
-                    CalineClsListDTO saveCaClosureRequest = new CalineClsListDTO();
-                    BeanUtils.copyProperties(aRequest, saveCaClosureRequest);
-                    correctiveActionService.saveClosure(saveCaClosureRequest);
-                }
+            if (aRequest != null && aRequest.validate() && aRequest.getCalineClsList() != null) {
+                CalineClsListDTO saveCaClosureRequest = new CalineClsListDTO();
+                BeanUtils.copyProperties(aRequest, saveCaClosureRequest);
+                correctiveActionService.saveClosure(saveCaClosureRequest);
             }
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();

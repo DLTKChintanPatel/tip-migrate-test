@@ -46,7 +46,7 @@ Contributor(s):
         </id>
         <property name="query" type="string">
             <column length="4000" name="QUERY" not-null="false">
-                <comment>This will key into the language property file for correct display</comment>
+                <comment>This is the query that will execute to build a list of possible values</comment>
             </column>
         </property>
     </class>

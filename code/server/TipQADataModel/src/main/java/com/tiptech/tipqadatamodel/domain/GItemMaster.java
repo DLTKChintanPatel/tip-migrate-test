@@ -112,6 +112,7 @@ public class GItemMaster  implements java.io.Serializable {
      private boolean inspRequiredBoolean;
      private boolean riPlanningRequiredBoolean;
      private String itemTypeFullName;
+     private Long receivingOpportunityCount;
 
     public GItemMaster() {
         super();
@@ -776,6 +777,14 @@ public class GItemMaster  implements java.io.Serializable {
 
     public void setItemTypeFullName(String itemTypeFullName) {
         this.itemTypeFullName = itemTypeFullName;
+    }
+
+    public Long getReceivingOpportunityCount() {
+        return receivingOpportunityCount;
+    }
+
+    public void setReceivingOpportunityCount(Long receivingOpportunityCount) {
+        this.receivingOpportunityCount = receivingOpportunityCount;
     }
 
     

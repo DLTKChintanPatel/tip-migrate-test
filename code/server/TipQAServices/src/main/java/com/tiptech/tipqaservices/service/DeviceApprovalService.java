@@ -1,3 +1,4 @@
+// LINT_TAG BB5FB2836FC4455C4A0E4F09DD17F8D0301EE3F47CFD1613C8CD292B3FA6C102
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.DeviceApprovalDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -27,7 +28,6 @@ import com.tiptech.tipqaservices.dto.SnSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SnSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.SnUpperLevelListRepsonseDTO;
 import com.tiptech.tipqaservices.dto.TcGetRequestDTO;
-import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -104,13 +104,13 @@ public class DeviceApprovalService {
        return sb.toString();
     }
     
-    private String getPotentialExcept(int rowLevel, String msg) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getIndent(rowLevel));
-        sb.append("**** POTENTIAL EXCEPTION [").append(msg).append("] ****");
-        exceptionsFound = true;
-       return sb.toString();
-    }
+//    private String getPotentialExcept(int rowLevel, String msg) {
+//        StringBuilder sb = new StringBuilder();
+//        sb.append(getIndent(rowLevel));
+//        sb.append("**** POTENTIAL EXCEPTION [").append(msg).append("] ****");
+//        exceptionsFound = true;
+//       return sb.toString();
+//    }
 
     private String getWarning(int rowLevel, String msg) {
         StringBuilder sb = new StringBuilder();
@@ -121,7 +121,7 @@ public class DeviceApprovalService {
 
     public DeviceApprovalResponseDTO approveDeviceApproval(ApproveDeviceApprovalRequestDTO aRequest) throws Exception {
         if (isNull(aRequest)){
-            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, ApproveDeviceApprovalRequestDTO.class));
+            throw new IllegalArgumentException(objToString(aRequest, ApproveDeviceApprovalRequestDTO.class));
         }
         List<String> resultList = new ArrayList();
         DeviceApprovalResponseDTO responseDTO = new DeviceApprovalResponseDTO();
@@ -130,42 +130,40 @@ public class DeviceApprovalService {
         SnUpperLevel oldSnUpperLevel = deviceApprovalDAO.getSnUpperLevel(snUpperRequest, false, snSetup);
         String approvalStatus = ((aRequest.getApproved()) ? "T" : "F");
         String checkStatus = ((aRequest.getApproved()) ? "F" : "T");
-        if (oldSnUpperLevel != null){
-            if ("T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete()) &&
-                    checkStatus.equalsIgnoreCase(oldSnUpperLevel.getDeviceApproved())){
-                oldSnUpperLevel.setRStatus("I");
-                itemDAO.saveSnUpperLevel(oldSnUpperLevel);
+        if (oldSnUpperLevel != null && "T".equalsIgnoreCase(oldSnUpperLevel.getIsConfigComplete())
+                && checkStatus.equalsIgnoreCase(oldSnUpperLevel.getDeviceApproved())) {
+            oldSnUpperLevel.setRStatus("I");
+            itemDAO.saveSnUpperLevel(oldSnUpperLevel);
 
-                BigDecimal newULRev = oldSnUpperLevel.getUlRev().add(BigDecimal.ONE);
+            BigDecimal newULRev = oldSnUpperLevel.getUlRev().add(BigDecimal.ONE);
 
-                SnUpperLevel newSnUpperLevel = new SnUpperLevel();
-                BeanUtils.copyProperties(newSnUpperLevel, oldSnUpperLevel);
-                newSnUpperLevel.setRStatus(("A"));
-                newSnUpperLevel.setDeviceApproved(approvalStatus);
-                newSnUpperLevel.setUlRev(newULRev);
-                newSnUpperLevel.setWhoModified(aRequest.getLoginId());
-                newSnUpperLevel.setDateConfirmed(dateUtils.getCurrentDBDate());
-                newSnUpperLevel.setSnUpperLevelPk(0);
-                itemDAO.saveSnUpperLevel(newSnUpperLevel);
+            SnUpperLevel newSnUpperLevel = new SnUpperLevel();
+            BeanUtils.copyProperties(newSnUpperLevel, oldSnUpperLevel);
+            newSnUpperLevel.setRStatus(("A"));
+            newSnUpperLevel.setDeviceApproved(approvalStatus);
+            newSnUpperLevel.setUlRev(newULRev);
+            newSnUpperLevel.setWhoModified(aRequest.getLoginId());
+            newSnUpperLevel.setDateConfirmed(dateUtils.getCurrentDBDate());
+            newSnUpperLevel.setSnUpperLevelPk(0);
+            itemDAO.saveSnUpperLevel(newSnUpperLevel);
 
-                //Update ULRev to newULRev on all lower rows and write audit trail.
-                List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel);
-                SnLowerLevel newSnLowerLevel;
-                for (SnLowerLevel aSnLowerLevel : snLowerLevelList){
-                    long llsn = traceableConfigurationListDAO.getLlsn(aRequest.getBusinessUnit());
-                    newSnLowerLevel = new SnLowerLevel();
-                    BeanUtils.copyProperties(newSnLowerLevel, aSnLowerLevel);
-                    newSnLowerLevel.setUlRev(newULRev);
-                    newSnLowerLevel.setLlsn(llsn);
-                    newSnLowerLevel.setSnLowerLevelPk(0);
-                    traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
-                }
+            //Update ULRev to newULRev on all lower rows and write audit trail.
+            List<SnLowerLevel> snLowerLevelList = deviceApprovalDAO.getSnLowerLevel(oldSnUpperLevel);
+            SnLowerLevel newSnLowerLevel;
+            for (SnLowerLevel aSnLowerLevel : snLowerLevelList) {
+                long llsn = traceableConfigurationListDAO.getLlsn(aRequest.getBusinessUnit());
+                newSnLowerLevel = new SnLowerLevel();
+                BeanUtils.copyProperties(newSnLowerLevel, aSnLowerLevel);
+                newSnLowerLevel.setUlRev(newULRev);
+                newSnLowerLevel.setLlsn(llsn);
+                newSnLowerLevel.setSnLowerLevelPk(0);
+                traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(newSnLowerLevel);
+            }
 
-                if (aRequest.getApproved()) {
-                    resultList.add("*** DEVICE HISTORY HAS BEEN APPROVED ***");
-                } else {
-                    resultList.add("*** DEVICE HISTORY HAS BEEN DISAPPROVED ***");
-                }
+            if (aRequest.getApproved()) {
+                resultList.add("*** DEVICE HISTORY HAS BEEN APPROVED ***");
+            } else {
+                resultList.add("*** DEVICE HISTORY HAS BEEN DISAPPROVED ***");
             }
         }
         responseDTO.setResults(resultList);
@@ -174,7 +172,7 @@ public class DeviceApprovalService {
 
     public DeviceApprovalResponseDTO getDeviceApproval(DeviceApprovalRequestDTO aRequest) throws SQLException {
         if (isNull(aRequest)){
-            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, DeviceApprovalRequestDTO.class));
+            throw new IllegalArgumentException(objToString(aRequest, DeviceApprovalRequestDTO.class));
         }
         logger.log(Level.DEBUG, aRequest);
         snSetup = snSetupDAO.getSnSetup(aRequest.getBusinessUnit());
@@ -284,7 +282,7 @@ public class DeviceApprovalService {
 
     private SnUpperLevel convertLowerToUpper(SnLowerLevel snLowerLevel) {
         if (isNull(snLowerLevel)){
-            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevel, SnLowerLevel.class));
+            throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
         SnUpperLevel snUpperLevel = new SnUpperLevel();
         snUpperLevel.setBusinessUnit(snLowerLevel.getBusinessUnit());
@@ -302,7 +300,7 @@ public class DeviceApprovalService {
 
     private String getLineMessage(SnUpperLevel snUpperLevel) {
         if (isNull(snUpperLevel)){
-            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+            throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
         StringBuilder sbMsg = new StringBuilder(200);
         if (indentLevel > 1) {
@@ -350,10 +348,10 @@ public class DeviceApprovalService {
 
     private List<String> loadDeviceHistory(SnUpperLevel snUpperLevel, SnLowerLevel snLowerLevel, DeviceApprovalRequestDTO aRequest) throws SQLException {
         if (isNull(snUpperLevel.getIsConfigComplete()) || isNull(snUpperLevel.getDeviceApproved())){
-            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+            throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
         if (isNull(aRequest)){
-            throw new IllegalArgumentException(DebugUtility.objToString(aRequest, DeviceApprovalRequestDTO.class));
+            throw new IllegalArgumentException(objToString(aRequest, DeviceApprovalRequestDTO.class));
         }
         
         List<String> resultList = new ArrayList();
@@ -427,7 +425,7 @@ public class DeviceApprovalService {
     private List<String> checkLowerLevelConfirmed(List<SnLowerLevel> snLowerLevelList) throws SQLException {
 //        StringBuilder sbMsg = new StringBuilder(200);
         if (isNull(snLowerLevelList)){
-            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevelList, List.class));
+            throw new IllegalArgumentException(objToString(snLowerLevelList, List.class));
         }
         List<String> resultList = new ArrayList();
         if (snSetup.getEnableLowerQaConfirm().equalsIgnoreCase("T")) {
@@ -475,7 +473,7 @@ public class DeviceApprovalService {
 
     private List<String> checkItemMasterHold(SnUpperLevel snUpperLevel, String masterBusinessUnit) throws SQLException {
         if (isNull(snUpperLevel)){
-            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+            throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
         List<String> resultList = new ArrayList();
 
@@ -513,13 +511,17 @@ public class DeviceApprovalService {
     
     public List<String> checkNonconforms(SnUpperLevel snUpperLevel, Boolean isFromException, DeviceApprovalRequestDTO aRequest) throws SQLException {
         if (isNull(snUpperLevel)){
-            throw new IllegalArgumentException(DebugUtility.objToString(snUpperLevel, SnUpperLevel.class));
+            throw new IllegalArgumentException(objToString(snUpperLevel, SnUpperLevel.class));
         }
         
         logger.debug("Received the SN Upper Level Object to check for open Non conformances : " + snUpperLevel);
         List<String> resultList = new ArrayList();
         StringBuilder sbMsg = new StringBuilder(200);
-        boolean serialAllocAtWcl, autoAllocateSnAtWcl, doNotAutoAllocateSnAtWcl, checkOpenNc, foundException;
+        boolean serialAllocAtWcl;
+        boolean autoAllocateSnAtWcl;
+        boolean doNotAutoAllocateSnAtWcl;
+        boolean checkOpenNc;
+        boolean foundException;
         String result;
         
         // Similar to where we call:  TSnReports.FillNcSerialData
@@ -605,7 +607,7 @@ public class DeviceApprovalService {
 
     private List<String> checkCorrects(DeviceApprovalNonconformDTO nonconform) throws SQLException {
         if (isNull(nonconform)){
-            throw new IllegalArgumentException(DebugUtility.objToString(nonconform, DeviceApprovalNonconformDTO.class));
+            throw new IllegalArgumentException(objToString(nonconform, DeviceApprovalNonconformDTO.class));
         }
         List<String> resultList = new ArrayList();
         if (showFullReport) {
@@ -877,7 +879,7 @@ public class DeviceApprovalService {
 
     private List<String> checkLlExceptions(SnLowerLevel snLowerLevel) throws SQLException {
         if (isNull(snLowerLevel.getAllowRevDifference())){
-            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevel, SnLowerLevel.class));
+            throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
         
         List<String> resultList = new ArrayList();
@@ -897,7 +899,7 @@ public class DeviceApprovalService {
 
     private String checkTraceability(SnLowerLevel snLowerLevel) {
         if (isNull(snLowerLevel)){
-            throw new IllegalArgumentException(DebugUtility.objToString(snLowerLevel, SnLowerLevel.class));
+            throw new IllegalArgumentException(objToString(snLowerLevel, SnLowerLevel.class));
         }
         String response = "";
 
