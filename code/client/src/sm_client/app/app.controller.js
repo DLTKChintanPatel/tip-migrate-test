@@ -2609,6 +2609,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.designauthority.designauthorityquery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmGDesignAuthority188"]? this.userData.menuAccessMap["NCfrmGDesignAuthority188"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGDispCodes188'),
+                                        "name": lang.DISPOSITION_CODE,
+                                        "url": "app.codemaintenance.dispositioncode.dispositioncodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGDispCodes188"]? this.userData.menuAccessMap["NCfrmGDispCodes188"].accessType : "N"
+                                    },
                                 ]
                             },
                             {

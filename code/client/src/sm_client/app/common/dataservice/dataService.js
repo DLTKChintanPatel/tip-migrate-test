@@ -3404,6 +3404,10 @@ class DataService {
         return this.doPut( 'ncGeneral/saveContractToProgramCode', params );
     }
 
+    saveUpdateDispositionCode ( params ) {
+        return this.doPut( 'cm/updateSaveDispositionCode', params );
+    }
+
 // Security Group List
     getSecurityGroupList(params) {
         return this.doPut('getsecuritygrouplist', params);
