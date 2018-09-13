@@ -12,6 +12,8 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.ncTypeSetupIntegrationModuleService = ncTypeSetupIntegrationModuleService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.nmpOptions = ['N','M','P'];
+        this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
     }
 }
 

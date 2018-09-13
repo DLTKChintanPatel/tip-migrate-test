@@ -128,8 +128,11 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
         if(val == 'T'){
             this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
             this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
+        }if(val == 'F'){
+            this.domain.autoAssignTaskplanWclEdit();
         }
     }
+    
 
 }
 
