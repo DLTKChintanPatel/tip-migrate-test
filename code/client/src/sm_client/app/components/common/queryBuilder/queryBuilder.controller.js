@@ -1,3 +1,4 @@
+// LINT_TAG 30DE83E5E41B0BB6D2D0959EF4EA3F98F2C6553ABC413C40BC87C789BF1C7D9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';

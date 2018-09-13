@@ -1,3 +1,4 @@
+// LINT_TAG D61CE30C4FB77FE76903ECFF9AA500988336C1B027828A71659CF6D97791DC62
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,14 +10,20 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import loginIdService from './loginId.svc';
 import loginIdQuery from './loginIdQuery/loginIdQuery';
+import loginIdList from './loginIdList/loginIdList';
 import loginIdDomain from './loginId.domain';
+import loginIdDetails from './loginIdDetails/loginIdDetails'
+import currentBusinessUnit from './currentBusinessUnit/currentBusinessUnit'
 
 import 'angular-ui-sortable';
 
 let loginId = angular.module('app.accessControl.loginId', [
     'ui.router',
     'ui.bootstrap',
-    loginIdQuery.name
+    loginIdQuery.name,
+    loginIdList.name,
+    loginIdDetails.name,
+    currentBusinessUnit.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

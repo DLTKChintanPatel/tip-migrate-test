@@ -1,0 +1,55 @@
+<!-- Header -->
+<div class="white-bk">
+    <div class="row margin-btn-rows">
+        <div class="col-md-4 col-sm-4">
+            <label>{{ vm.vari[0].SECURITY_GROUP}}</label>
+            <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityGroup"
+                class="form-control" ng-readonly="true" />
+            <label>{{ vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityDesc"
+                class="form-control" ng-readonly="true" />
+        </div>
+        <div class="col-md-4 col-sm-4">
+
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <p></p>
+            <div class="row">
+                <div class="col-md-2">
+                    <label>{{vm.vari[0].MODULE}}</label>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-control" ng-model="vm.domain.currentSelectedModule" ng-options="module for module in vm.domain.moduleList"
+                        ng-change="vm.domain.dataModified()"></select>
+                </div>
+            </div>
+            <p></p>
+            <div>
+                <button class="btn" title="vm.vari[0].COPY_WIZARD" ng-click="vm.domain.dataModified()">{{vm.vari[0].COPY_WIZARD}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tablist">
+        <li id="query" role="presentation" ui-sref-active="active">
+            <a id="tab_0" ng-attr-title="{{vm.vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.menuitemaccess.securitygrouplist"
+                aria-controls="" role="tab">
+                {{vm.vari[0].SECURITY_GROUP_LIST}}
+            </a>
+        </li>
+        <li id="list" role="presentation" ui-sref-active="active">
+            <a id="tab_1" ng-attr-title="{{vm.vari[0].MENU_ITEM_ACCESS}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.menuitemaccess.menuitemaccessdetails"
+                aria-controls="" role="tab">
+                {{vm.vari[0].MENU_ITEM_ACCESS}}
+            </a>
+        </li>
+    </ul>
+    <ui-view></ui-view>
+</div>

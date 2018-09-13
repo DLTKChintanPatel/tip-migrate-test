@@ -1,3 +1,4 @@
+// LINT_TAG 7154E6610374DF56CF5C692513E6210A293E5744851137F7C9BD8BAE492E8A03
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -12,6 +13,8 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.ncTypeSetupIntegrationModuleService = ncTypeSetupIntegrationModuleService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.nmpOptions = ['N','M','P'];
+        this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
     }
 }
 

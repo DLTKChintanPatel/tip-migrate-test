@@ -1,4 +1,4 @@
-// LINT_TAG 62C019DAFA7743BD8D81DEAA03E9A46323D6A1051AFBF68FD0DF775F2F841C7F
+// LINT_TAG D92050B778EA568ED415A976CCC0B4EBFB67D1E52A1D98FD7E42EAFEFEF719DE
 'use strict';
 
 class Enums {
@@ -258,6 +258,14 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_LIST_GENERIC_NAME = "specificInstructionList";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER = "specificInstructionAuditTrailContainer";
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
+
+        //LoginId
+        this.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer";
+        this.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList";
+
+        //Security Group List
+        this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
+        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupListList";
 
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";

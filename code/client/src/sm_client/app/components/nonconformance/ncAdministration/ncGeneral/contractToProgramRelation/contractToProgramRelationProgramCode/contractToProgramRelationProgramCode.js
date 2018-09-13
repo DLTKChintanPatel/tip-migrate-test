@@ -1,3 +1,4 @@
+// LINT_TAG 3E032CC977431F0041BE65F9EFCE9FD96C3E7591E539CFD31B6495941C3A1EC6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';

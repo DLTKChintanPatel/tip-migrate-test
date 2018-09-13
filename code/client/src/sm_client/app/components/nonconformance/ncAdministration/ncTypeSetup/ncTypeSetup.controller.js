@@ -1,3 +1,4 @@
+// LINT_TAG 759147059E58BE31C21C4B9BFB564EB0974A224682B55C82612EB0401D0E9298
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,7 +14,7 @@ class NcTypeSetupController extends ComponentController {
         this.ncscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
-        
+
     }
 }
 

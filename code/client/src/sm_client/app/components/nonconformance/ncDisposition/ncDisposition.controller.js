@@ -1,4 +1,4 @@
-// LINT_TAG C138596E1A1882CA155C00C739480ED4EA1A216058690918D445FC6C21982620
+// LINT_TAG 39951449933A953133B8C3272D3DEA355F577772C9CB6209B7108A92647E6343
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -10,7 +10,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncDispositionController extends NonconformanceController {
-    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
         super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.name = 'ncDisposition';
@@ -35,6 +35,11 @@ class ncDispositionController extends NonconformanceController {
         this.isFirstLoad = false;
         this.taskPlanEnable = false;
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            this.domain.setNcType( nctypesetupdomain.ncType );
+        }
         this.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
@@ -95,7 +100,7 @@ class ncDispositionController extends NonconformanceController {
             this.getDefaultContacts();
         }
 
-        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
+        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.isFromNcUIConfig ) {
             self.activate();
         }
 
@@ -228,7 +233,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     generateLetterList () {
-        if ( this.domain.getIsStateFromNcUIConfig() == false && this.ncRecord ) {
+        if ( !this.isFromNcUIConfig && this.ncRecord ) {
             this.letterList = [];
             let i = 0;
             let letter;
@@ -468,7 +473,7 @@ class ncDispositionController extends NonconformanceController {
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen () {
-        if ( this.domain.getIsStateFromNcUIConfig() == false ) {
+        if ( !this.isFromNcUIConfig ) {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
@@ -551,9 +556,11 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
 
-            this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-            this.setElementState("lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F");
-
+            if( this.ncRecord ) {
+                this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
+                this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );    
+            }
+            
             let validate = "O";
             validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
@@ -1583,7 +1590,7 @@ class ncDispositionController extends NonconformanceController {
 
     determineCanEditThisStatus() {
         super.setHeaderInfo(this.ncRecord, this.parentScope);
-        if (this.domain.getIsStateFromNcUIConfig() == true) {
+        if (this.isFromNcUIConfig) {
             this.setIsStatusViewOnly(true);
             this.isFromNcUIConfig = true;
             this.scope.highestLine = '';

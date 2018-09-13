@@ -1,3 +1,4 @@
+// LINT_TAG E3D7E3DDEEA7EF3C7D94C0E4DEA05FA82C995434DF907240B0A886875BDE20E6
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -128,8 +129,11 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
         if(val == 'T'){
             this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
             this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
+        }if(val == 'F'){
+            this.domain.autoAssignTaskplanWclEdit();
         }
     }
+    
 
 }
 

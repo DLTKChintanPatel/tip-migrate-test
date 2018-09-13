@@ -1,3 +1,4 @@
+// LINT_TAG 582F68234AB4E8E47B19BCC766CEC3A57219F01179E2839BA3968C6B780836A3
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -17,6 +18,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         this.userData = this.dataService.getUser().getUserData();
 
         this.contractToProgramRelationGridData = [];
+        this.gridDataCopyBeforeInserting = [];
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
@@ -40,7 +42,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         $scope.$on('CONTRACT_CHANGED', function (event, arg) {
             self.loadContractToProgramData();
             self.contractToProgramRelationGridData = self.domain.contractProgramData;
-            if (self.contractToProgramRelationGridData.length > 0) {
+            if (self.contractToProgramRelationGridData && self.contractToProgramRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;
                 self.selectedRelation = self.contractToProgramRelationGridData[self.selectedRelationIndex];
                 let dataGrid = getGridInstance(self.gridListContainer);
@@ -86,6 +88,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                 }
                 else {
                     this.domain.contractProgramData = data.data.contractProgramData;
+                    this.contractToProgramRelationGridData = data.data.contractProgramData;
+                    getGridInstance(this.gridListContainer).refresh();
                 }
             });
     }
@@ -97,7 +101,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         let params = {
             origBusinessUnit: this.userData.businessUnit,
             businessUnit: this.userData.businessUnit,
-            GContractProgramRelPk: 0
+            gcontractProgramRelPk: 0
         }
         this.contractToProgramRelationGridData.push(params);
         this.selectedRelationIndex = this.contractToProgramRelationGridData.length - 1;
@@ -147,12 +151,14 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     saveProgramDataRelation() {
         let data = [];
         let param = {
-            "GContractProgramRelPk": 0,
+            "gcontractProgramRelPk": 0,
             "programCode": this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
             "businessUnit": this.userData.businessUnit
         };
         data.push(param);
-        this.saveContractToProgramRel(data);
+        if (!this.multiSelectProgramFindForm) {
+            this.saveContractToProgramRel(data);
+        }
     }
 
     rowCancelChanges() {
@@ -243,10 +249,12 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
             }
+            self.oldRecord.gcontractProgramRelPk = e.data.gcontractProgramRelPk;
+            self.gridDataCopyBeforeInserting = angular.copy(self.contractToProgramRelationGridData);
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (index, col) {
+            $.each(columns, function (col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.programCode) {
@@ -289,7 +297,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
         let datagrid = getGridInstance(this.gridListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
-
+        this.gridDataCopyBeforeInserting = angular.copy(this.contractToProgramRelationGridData);
+        this.oldRecord = this.LocationGridkey;
         let findFormParams = {};
         findFormParams.moduleType = "NC";
 
@@ -316,9 +325,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             this.LocationGridkey.description = data[0].programDesc;
             this.LocationGridkey.revisedBy = this.userData.loginId;
             this.LocationGridkey.dateRevised = this.getCurrentDate();
+            this.relationDataEdited = true;
+            this.relationNewRecord = true;
         }
-        this.relationDataEdited = true;
-        this.relationNewRecord = true;
 
     }
     //Find Form End
@@ -336,16 +345,19 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             var exists = false;
             for (var j = 0; j < this.contractToProgramRelationGridData.length; j++) {
                 exists = false;
-                if (!this.multiSelectProgramFindForm && j == this.contractToProgramRelationGridData.length - 1) {
+
+                if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
+                    exists = true;
                     break;
                 } else if (this.contractToProgramRelationGridData[j].programCode == data[i].programCode) {
                     exists = true;
                     break;
                 }
+                
             }
             if (!exists) {
                 var ContractProgramRel = {
-                    "GContractProgramRelPk": 0,
+                    "gcontractProgramRelPk": 0,
                     "contract": this.domain.selectedContract.contract,
                     "programCode": data[i].programCode,
                     "revisedBy": this.userData.loginId,
@@ -354,8 +366,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     "origBusinessUnit": data[i].businessUnit,
                 };
                 params.gContractProgramRel.push(ContractProgramRel);
+                params.oldRecordKey = this.oldRecord.gcontractProgramRelPk ? this.oldRecord.gcontractProgramRelPk : 0;
             } else {
-                if (data[i].GContractProgramRelPk == 0) {
+                if (data[i].gcontractProgramRelPk == 0) {
                     this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
                     angular.element('#contractToProgramRelWarningModal').modal('show');
                     this.relationDataEdited = true;
@@ -371,19 +384,24 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             params.contract = this.domain.selectedContract.contract;
         }
         if (!exists) {
-            this.dataService.saveContractToProgramCode(params).then(data => {
-                if (data.data.message) {
-                    if (data.data.message == "ENTER_VALID_PROGRAM_CODE") {
+            this.dataService.saveContractToProgramCode(params).then(result => {
+                if (result.data.message) {
+                    if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
                         angular.element('#contractToProgramRelWarningModal').modal('show');
                         this.loadContractToProgramData();
                     } else {
-                        this.warningMessage = data.data.message;
+                        this.warningMessage = result.data.message;
                         angular.element('#contractToProgramRelWarningModal').modal('show');
                     }
 
                 } else {
-                    this.contractToProgramRelationGridData = data.data.contractProgramData;
+                    if (this.multiSelectProgramFindForm) {
+                        this.relationDataEdited = false;
+                        this.relationNewRecord = false;
+                        this.multiSelectProgramFindForm = false;
+                    }
+                    this.contractToProgramRelationGridData = result.data.contractProgramData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

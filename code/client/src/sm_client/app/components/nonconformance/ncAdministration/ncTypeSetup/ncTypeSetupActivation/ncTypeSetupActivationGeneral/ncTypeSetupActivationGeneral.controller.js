@@ -1,3 +1,4 @@
+// LINT_TAG 72B0D6F54C61B2E0DFA2B7270F3B5EC974082EF84732A5083E90C4E1F9A69106
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -17,18 +18,75 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         //this.setDefaults();
         
     }
+    activateSprEdit(val){
+        this.domain.setEditedNcType('activateSpr', val);
 
+        this.domain.setNcTypeAndEditedType('dfltSupvr','');
+        this.domain.setNcTypeAndEditedType('dfltSupvrCc','');
+        this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr','F');
+        this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr','F');
+        this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr','F');
+    }
+    activateNcaEdit(val){
+        this.domain.setEditedNcType('activateNca',val);
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('moveCcaToCls', 'F');
+            //variables outside controller
+            this.domain.setNcTypeAndEditedType('dfltGrpWca','');
+            this.domain.setNcTypeAndEditedType('dfltGrpWcaCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWca','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWca','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWca','F');
+            
+        }
+    }
+    activatePreEdit(val){
+        this.domain.setEditedNcType('activatePre', val);
+        this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
+        this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
+        this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd','F');
+        this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd','F');
+        this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd','F');
+    }
+    activateDisEdit(val){
+        this.domain.setEditedNcType('activateDis', val);
+        this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
+        this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
+        this.domain.setNcTypeAndEditedType('autoAssignAuthorWd','F');
+        this.domain.setNcTypeAndEditedType('autoAssignBuyerWd','F');
+        this.domain.setNcTypeAndEditedType('autoAssignPlannerWd','F');
+    }
+    activateAppEdit(val){
+        this.domain.setEditedNcType('activateApp', val);
+
+        this.domain.setNcTypeAndEditedType('autoAssignAuthorWa','F');
+        this.domain.setNcTypeAndEditedType('autoAssignBuyerWa','F');
+        this.domain.setNcTypeAndEditedType('autoAssignPlannerWa','F');
+    }
+    
+    
+    activateClsEdit(val){
+        this.domain.setEditedNcType('activateCls', this.domain.ncType.activateCls);
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWcl','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWclCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWcl','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWcl','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWcl','F');
+            this.domain.setNcTypeAndEditedType('autoAssignTaskplanWcl','F');
+
+            this.domain.autoAssignTaskplanWclEdit();
+        }
+    }
     
 
     allowMultipleWorkOrdersEdit(val){
         this.domain.setEditedNcType('allowMultipleWorkOrders', val);//needed to set message
         if(val == 'T'){ //set receiver checkboxes to false
             this.domain.setNcTypeAndEditedType('allowMultipleReceivers', 'F');
-            this.domain.setNcTypeAndEditedType('activateMultiRecTraceInt', 'F');
             this.domain.setNcTypeAndEditedType('adjustNcQtyToRiQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
         }else{ //set work order checkboxes to 'F'
-            this.domain.setNcTypeAndEditedType('activateMultiWoSnInt', 'F');
             this.domain.setNcTypeAndEditedType('adjustNcQtyToWoQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateWoSn', 'F');
         }
@@ -38,25 +96,23 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.domain.setEditedNcType('allowMultipleReceivers', val);
         if(val == 'T'){ //set work order checkboxes to 'F'
             this.domain.setNcTypeAndEditedType('allowMultipleWorkOrders', 'F');
-            this.domain.setNcTypeAndEditedType('activateMultiWoSnInt', 'F');
             this.domain.setNcTypeAndEditedType('adjustNcQtyToWoQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateWoSn', 'F');
         }else{ //set receiver checkboxes to 'F'
-            this.domain.setNcTypeAndEditedType('activateMultiRecTraceInt', 'F');
             this.domain.setNcTypeAndEditedType('adjustNcQtyToRiQty', 'F');
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
         }
     }
 
     applyTaskPlanToEntireNcEdit(val){
-        this.domain.setEditedType('applyTaskPlanToEntireNc', val);
+        this.domain.setEditedNcType('applyTaskPlanToEntireNc', val);
         if(val == 'T'){
             this.domain.setNcTypeAndEditedType('consolidateTaskPlan', 'F');
         }
     }
 
     consolidateTaskPlanEdit(val){
-        this.domain.setEditedType('consolidateTaskPlan', val);
+        this.domain.setEditedNcType('consolidateTaskPlan', val);
         if(val == 'T'){
             this.domain.setNcTypeAndEditedType('applyTaskPlanToEntireNc', 'F');
         }

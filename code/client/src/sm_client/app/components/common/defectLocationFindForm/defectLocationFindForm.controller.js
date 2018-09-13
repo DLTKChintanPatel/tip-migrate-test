@@ -1,10 +1,11 @@
+// LINT_TAG 439F54B639CDEBD39C3A2A3FBDB13AE66B88B9B46F700CFBA7D42CCC9CA0D79B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
-
+var multiSelect = false;
 //possible moudleTypes (CA, IP, NC, RI, SFE)
 
 class DefectLocationFindFormController{
@@ -58,18 +59,23 @@ class DefectLocationFindFormController{
     }
 
     getDefectLocationListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getDefectLocationListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getDefectLocationListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig.height = 320
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.defectLocationListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.defectLocationListGridContainer ).option( 'selection.mode', 'single' );
+            }   
             var dataGrid = getGridInstance(this.defectLocationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -77,7 +83,7 @@ class DefectLocationFindFormController{
                 this.defectLocationRowData = e.component.getSelectedRowsData(0)[0];
             }     
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.defectLocationRowData = e.data;
         }
@@ -108,7 +114,7 @@ class DefectLocationFindFormController{
     }
 
     defectLocationGridClickOK(){
-        parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);;
+        parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);
     }
 
     defectLocationGridClickCancel(){
@@ -121,10 +127,20 @@ class DefectLocationFindFormController{
     }
 }
 
-export function openDefectLocationFindForm(pageScope, type){
-    angular.element('#defectLocationQueryTab').trigger('click');
+export function openDefectLocationFindForm(pageScope, type, selectionModeMultiple){
+    angular.element( '#defectLocationQuery' ).modal( 'show' );
     parentScope = pageScope;
     moduleType = type;
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+    angular.element('#defectLocationQueryTab').trigger('click');
 }
 
 export default DefectLocationFindFormController;

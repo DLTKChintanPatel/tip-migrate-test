@@ -1,3 +1,4 @@
+// LINT_TAG 9FB2017D0BE64CF9422692920EEF64BE01EDBF7DC191A6C92FEA7E3918BAA65D
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -26,17 +27,39 @@ class LoginIdQueryController extends LoginIdController {
                 self.springlogout();
             }
         });
+        this.initializeVariables();
 
+    }
+
+    initializeVariables() {
+        this.loginIdQuery = {
+            activeRecords: true
+        };
     }
 
     clear() {
+        this.initializeVariables();
+    }
 
-    }
-    
     performQuery() {
-        
+        let params = {
+            loginId: this.loginIdQuery.loginId,
+            firstName: this.loginIdQuery.firstName,
+            lastName: this.loginIdQuery.lastName,
+            departmentNumber: this.loginIdQuery.departmentNumber,
+            inspectionStamp: this.loginIdQuery.inspectionStamp
+        };
+
+        this.loginIdQueryService.getLoginIdQueryResult(params).then(data => {
+            if(data.message) {
+                this.warningMessage = data.message;
+                angular.element("#loginIdQueryWarningModal").modal("show");
+            } else {
+
+            }
+        })
     }
-  
+
 }
 
 export default LoginIdQueryController;

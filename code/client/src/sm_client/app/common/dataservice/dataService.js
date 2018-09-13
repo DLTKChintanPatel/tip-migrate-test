@@ -1,4 +1,4 @@
-// LINT_TAG 74CFB3CA1021645341E18AAD256CC8D83002BFC7F510639D38BE1FB007B02872
+// LINT_TAG 749B88EEF263842249A1AC0347C203103667F1DD302690B297A5E8C4CBF80932
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1824,6 +1824,10 @@ class DataService {
         return this.doPut( 'nc/getNcTypes', params );
     }
 
+    getNcTypeListForCodeMaintenance ( params ) {
+        return this.doPut( 'maint/getNcTypeListForBU', params );
+    }
+
     findSupplierList ( params ) {
         return this.doPut( 'find/supplierList', params );
     }
@@ -3404,6 +3408,34 @@ class DataService {
         return this.doPut( 'ncGeneral/saveContractToProgramCode', params );
     }
 
+    saveUpdateDispositionCode ( params ) {
+        return this.doPut( 'cm/updateSaveDispositionCode', params );
+    }
+
+// Security Group List
+    getSecurityGroupList(params) {
+        return this.doPut('getsecuritygrouplist', params);
+    }
+
+    saveUpdateDefectCode( params ){
+        return this.doPut( 'cm/updateSaveDefectCode', params );
+    }
+
+    getDefectLocationDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getDefectLocationDefectData', params );
+    }
+
+    getDefectLocationList ( params ) {
+        return this.doPut( 'ncGeneral/getDefectLocationList', params );
+    }
+
+    deleteDefectLocationToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectLocationToDefectCode', params );
+    }
+
+    saveDefectLocationToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectLocationToDefectCode', params );
+    }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
