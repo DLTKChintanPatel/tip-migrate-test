@@ -19,8 +19,6 @@ public class AccessControlService {
 
     final static Logger logger = LogManager.getLogger(AccessControlService.class);
 
-    @Autowired
-    private LoginIdQueryResponseDTO loginIdQueryResponseDTO;
 
     public LoginIdQueryResponseDTO getLoginIdList(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = null;
