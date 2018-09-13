@@ -3104,7 +3104,7 @@ PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF_EACH_ROUTED_OPERATION_CODE_DO
 ENTER_VALID_LOCATION_CODE = Please enter a Valid Location Code
 CONTRACT_TO_LOCATION_REL = Contract To Location Relation
 ENTER_DESIGN_AUTHORITY = Enter Design Authority
-
+DUPLICATE_DESIGN_AUTHORITY = Duplicate Design Authority
 ENTER_VALID_PROGRAM_CODE = Please enter a Valid Program Code
 DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST = A duplicate Contract to Program Code Location Relation exist. Please re-enter
 CONTRACT_TO_PROGRAM_REL = Contract To Program Relation
@@ -3132,7 +3132,6 @@ LOGINS = Logins
 MODULE = Module
 SECURITY_GROUP_LIST = Security Group List
 MENU_ITEM_ACCESS = Menu Item Access
-
 ENTER_DEFECT_CODE = Enter Defect Code
 DUPLICATE_DEFECT_CODE = Duplicate Defect Code
 NC_SPECIFIC = NC Specific
