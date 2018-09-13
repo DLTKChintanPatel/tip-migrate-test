@@ -2,8 +2,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
+import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
@@ -78,7 +79,7 @@ public class NonconformanceGeneralDAO {
         return contractLocationData;
     }
 
-    public Boolean deleteContractLocationData (Long gContractLocationRelPk) {
+    public Boolean deleteContractLocationData(Long gContractLocationRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
@@ -99,6 +100,59 @@ public class NonconformanceGeneralDAO {
             tx.setTimeout(1000);
 
             session.saveOrUpdate(gContractLocationRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
+    public List<GContractProgramRel> getContractProgramData(String contract, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContractProgramRel.class);
+        cr.add(Restrictions.in("contract", contract));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("programCode"));
+        List<GContractProgramRel> contractProgramData = cr.list();
+        return contractProgramData;
+    }
+
+    public GProgramCode getProgramCodeData(String programCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProgramCode.class);
+        cr.add(Restrictions.in("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GProgramCode contractProgramData = (GProgramCode) cr.uniqueResult();
+        return contractProgramData;
+    }
+
+    public Boolean deleteContractToProgramCode(Long gContractProgramRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_CONTRACT_PROGRAM_REL \n"
+                + "WHERE G_CONTRACT_PROGRAM_REL_PK = :G_CONTRACT_PROGRAM_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_CONTRACT_PROGRAM_REL_PK", gContractProgramRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateContractProgramData(GContractProgramRel gContractProgramRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gContractProgramRel);
             tx.commit();
             session.close();
 
