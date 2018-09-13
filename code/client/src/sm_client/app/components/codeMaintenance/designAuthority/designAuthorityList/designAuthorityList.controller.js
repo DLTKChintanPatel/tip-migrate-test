@@ -1,3 +1,4 @@
+// LINT_TAG E0482BEF4B07424F74C3BB7AA01D4EC25F5C638AAD1994FD5F4558CF09CB5CB1
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller'

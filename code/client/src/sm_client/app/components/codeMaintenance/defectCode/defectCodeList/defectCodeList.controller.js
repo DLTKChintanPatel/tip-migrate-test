@@ -1,3 +1,4 @@
+// LINT_TAG 7D2FD0C480CF6BF621A4C93E9F86CF885ACFADBDC1C2254DF2E76BF74C78EDAB
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller'

@@ -1,3 +1,4 @@
+// LINT_TAG B1B23F48FC998CF1C00C341861730C147A9E9F6A9E06C5A69ADAF9C45751C084
 
 'use strict';
 import $log from 'hlog';
@@ -79,7 +80,7 @@ class ItemMasterController extends ComponentController {
         // }
     }
 
-    setRecord ( record, scope ) {
+    setRecord ( record ) {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
@@ -519,7 +520,7 @@ class ItemMasterController extends ComponentController {
                 alignment: 'center',
                 dataField: 'traceByShelfLife',
                 caption: lang.TRACE_BY_SHELF_LIFE,
-                dataField: 'boolean',
+                dataType: 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = ( data.traceByShelfLife == 'T' || data.traceByShelfLife == true ) ? true : false;
                     return cellvalue;

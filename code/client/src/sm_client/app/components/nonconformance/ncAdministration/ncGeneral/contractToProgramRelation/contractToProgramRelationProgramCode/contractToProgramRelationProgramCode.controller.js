@@ -1,3 +1,4 @@
+// LINT_TAG D684724C96979BB26A965D2FE48BAA02A20CE2639F7769A6A37D4420BA3E1244
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -246,7 +247,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (index, col) {
+            $.each(columns, function (col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.programCode) {
@@ -371,19 +372,19 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             params.contract = this.domain.selectedContract.contract;
         }
         if (!exists) {
-            this.dataService.saveContractToProgramCode(params).then(data => {
-                if (data.data.message) {
-                    if (data.data.message == "ENTER_VALID_PROGRAM_CODE") {
+            this.dataService.saveContractToProgramCode(params).then(result => {
+                if (result.data.message) {
+                    if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
                         angular.element('#contractToProgramRelWarningModal').modal('show');
                         this.loadContractToProgramData();
                     } else {
-                        this.warningMessage = data.data.message;
+                        this.warningMessage = result.data.message;
                         angular.element('#contractToProgramRelWarningModal').modal('show');
                     }
 
                 } else {
-                    this.contractToProgramRelationGridData = data.data.contractProgramData;
+                    this.contractToProgramRelationGridData = result.data.contractProgramData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

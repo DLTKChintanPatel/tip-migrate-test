@@ -1,3 +1,4 @@
+// LINT_TAG 78F3A427E572A4859DE71DAE67D253AD4AB32E789569B470DF9CB970D6C55497
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller'

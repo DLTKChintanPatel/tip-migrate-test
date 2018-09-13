@@ -1,4 +1,4 @@
-// LINT_TAG 9BF54D2619780FB5560C3DD3B717AF2B00D943246FB525EFFDEFB886895DD996
+// LINT_TAG 4EA1F1AAE5176B777BC4FF8D8B43880DD7D16EA12635D11CF0AD8B36B7D6064C
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,7 +9,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
         super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.name = 'ncCauseCorrectiveAction';
@@ -25,6 +25,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.scope.currentNumber = 0;
         this.scope.letterHighest = 'A';
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            this.domain.setNcType( nctypesetupdomain.ncType );
+        }
         this.defaultContacts = [];
         this.hasDependency = true;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
@@ -75,7 +80,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             self.getDefaultContacts();
         }
 
-        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
+        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.isFromNcUIConfig ) {
             self.activate();
         } else {
             self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
@@ -842,9 +847,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
             super.setHeaderInfo( this.ncRecord, this.parentScope );
-            if ( this.domain.getIsStateFromNcUIConfig() == true ) {
+            if ( this.isFromNcUIConfig ) {
                 this.setIsStatusViewOnly( true );
-                this.isFromNcUIConfig = true;
                 this.scope.letterHighest = '';
             } else {
                 let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
@@ -894,7 +898,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
-        }
+    }
     }
 
     /** Save UI layout configuration into the database */

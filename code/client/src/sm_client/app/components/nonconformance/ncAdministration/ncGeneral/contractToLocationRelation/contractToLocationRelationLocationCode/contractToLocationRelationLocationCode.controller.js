@@ -1,3 +1,4 @@
+// LINT_TAG A402A5E077CFA3CF1D0210377DADA444941254839014D792AA67F3F6A7E5EB76
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -245,7 +246,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (index, col) {
+            $.each(columns, function (col) {
                 if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.locateCode) {
@@ -370,19 +371,19 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             params.contract = this.domain.selectedContract.contract;
         }
         if (!exists) {
-            this.dataService.saveContractToLocationCode(params).then(data => {
-                if (data.data.message) {
-                    if (data.data.message == "ENTER_VALID_LOCATION_CODE") {
+            this.dataService.saveContractToLocationCode(params).then(result => {
+                if (result.data.message) {
+                    if (result.data.message == "ENTER_VALID_LOCATION_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_LOCATION_CODE;
                         angular.element('#contractToLocationRelWarningModal').modal('show');
                         this.loadContractToLocationData();
                     } else {
-                        this.warningMessage = data.data.message;
+                        this.warningMessage = result.data.message;
                         angular.element('#contractToLocationRelWarningModal').modal('show');
                     }
 
                 } else {
-                    this.contractToLocationRelationGridData = data.data.contractLocationData;
+                    this.contractToLocationRelationGridData = result.data.contractLocationData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
