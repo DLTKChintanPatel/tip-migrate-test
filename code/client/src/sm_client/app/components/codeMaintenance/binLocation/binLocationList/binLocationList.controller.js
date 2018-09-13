@@ -1,3 +1,4 @@
+// LINT_TAG DBF78B213FBC3EB0D60F20CF11C3148A26BFBE9A8D42C9D18D6966B1C58A8A5D
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller'

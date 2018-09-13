@@ -1,1 +1,175 @@
-<div>INTEGRATION MODULE WORKS</div>
+<div class="container-fluid white-bk">
+    <div class="col-xs-12">
+        <div class="container-fluid tipitem margin-betn-divs">
+            <label class="section-font-size-header ng-binding">{{vm.vari[0].MODULE_INTEGRATION}}</label>
+            <div class="container-fluid tipitem margin-betn-divs">
+                <div>
+                    <input type="checkbox" id="srUseNcTypeStatus" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.srUseNcTypeStatus" ng-change="vm.domain.setEditedNcType('srUseNcTypeStatus', vm.domain.ncType.srUseNcTypeStatus);"/>
+                    <label>{{vm.vari[0].NCTYPE_USE_SERIAL_FROM_SN}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="forceSerialUse" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.forceSerialUse" ng-change="vm.domain.setEditedNcType('forceSerialUse', vm.domain.ncType.forceSerialUse);"/>
+                    <label>{{vm.vari[0].NCTYPE_FORCE_SERIAL_USE}}</label>
+                </div>
+            </div>
+            <div>
+                <!-- dropdropdown from a server call? -->
+            </div>
+            <div>
+                <input type="checkbox" id="unlockWoFromSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.unlockWoFromSn" ng-change="vm.domain.setEditedNcType('unlockWoFromSn', vm.domain.ncType.unlockWoFromSn);"/>
+                <label>{{vm.vari[0].NCTYPE_UNLOCK_WO_FROM_SN}}</label>
+            </div>
+            <div>
+                <input type="checkbox" id="autoProcessCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.autoProcessCls" ng-change="vm.domain.setEditedNcType('autoProcessCls', vm.domain.ncType.autoProcessCls);"/>
+                <label>{{vm.vari[0].NCTYPE_AUTO_PROCESS_CLS}}</label>
+            </div>
+            <div>
+                <input type="checkbox" id="allowPortalViewWoCause" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.allowPortalViewWoCause" ng-change="vm.domain.setEditedNcType('allowPortalViewWoCause', vm.domain.ncType.allowPortalViewWoCause);"/>
+                <label>{{vm.vari[0].NCTYPE_ALLOW_PORTAL_VIEW_WO_CAUSE}}</label>
+            </div>
+            <div>
+                <input type="checkbox" id="excessiveReworkNcType" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.excessiveReworkNcType" ng-change="vm.domain.setEditedNcType('excessiveReworkNcType', vm.domain.ncType.excessiveReworkNcType);"/>
+                <label>{{vm.vari[0].NCTYPE_EXCESSIVE_REWORK_NC_TYPE}}</label>
+            </div>
+            <div>
+                <input type="checkbox" id="excessiveDeliddingNcType" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.excessiveDeliddingNcType" ng-change="vm.domain.setEditedNcType('excessiveDeliddingNcType', vm.domain.ncType.excessiveDeliddingNcType);"/>
+                <label>{{vm.vari[0].NCTYPE_EXCESSIVE_DELIDDING_NC_TYPE}}</label>
+            </div>
+            <div>
+                <input type="checkbox" id="promptForTraceability" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.promptForTraceability" ng-change="vm.domain.setEditedNcType('promptForTraceability', vm.domain.ncType.promptForTraceability);"/>
+                <label>{{vm.vari[0].NCTYPE_PROMPT_FOR_TRACEABILITY}}</label>
+            </div>
+            <div>
+                <input type="checkbox" id="suppressMrpDispUpdates" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.suppressMrpDispUpdates" ng-change="vm.domain.setEditedNcType('suppressMrpDispUpdates', vm.domain.ncType.suppressMrpDispUpdates);"/>
+                <label>{{vm.vari[0].NCTYPE_SUPPRESS_MRP_DISP_UPDATES}}</label>
+            </div>
+            <!-- <div>
+                <input type="checkbox" id="appliesToSampling" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.appliesToSampling" ng-change="vm.domain.setEditedNcType('appliesToSampling', vm.domain.ncType.srUseNcTypeStatus);"/>
+                <label>{{vm.vari[0].APPLIES_TO_SAMPLING}}</label>
+            </div> -->
+        </div>        
+    </div>
+    <div class="col-xs-12">
+        <div class="container-fluid tipitem margin-betn-divs">
+            <label class="section-font-size-header ng-binding">{{vm.vari[0].SUPPLIER_RATING}}</label>
+            <div>
+                <input type="checkbox" id="typeSrRate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.typeSrRate" ng-change="vm.domain.setEditedNcType('typeSrRate', vm.domain.ncType.typeSrRate);"/>
+                <label>{{vm.vari[0].NCTYPE_TYPE_SR_RATE}}</label>
+            </div>
+            <div class="container-fluid tipitem margin-betn-divs">
+                <label class="col-xs-12 ng-binding">{{vm.vari[0].NCTYPE_SR_USE_NC_TYPE_STATUS}}</label>
+                <div class="col-xs-12"> 
+                    <input type="radio" value="WA" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="WA">
+                    <label class="ng-binding">WA</label>
+                    <input type="radio" value="WCL" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="WCL">
+                    <label class="ng-binding">WCL</label>
+                    <input type="radio" value="CLS" ng-model="vm.domain.ncType.srUseNcTypeStatus" id="CLS">
+                    <label class="ng-binding">CLS</label>
+                </div>
+            </div>
+            <div class="container-fluid tipitem margin-betn-divs">
+                <label class="col-xs-12 ng-binding">{{vm.vari[0].NCTYPE_SR_CAUSE_CODE_USED_FROM_TAB}}</label>
+                <div class="col-xs-12">
+                    <label class="ng-binding">{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
+                    <input type="radio" value="C" ng-model="vm.domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabC">
+                    <label class="ng-binding">{{vm.vari[0].DISPOSITION}}</label>
+                    <input type="radio" value="D" ng-model="vm.domain.ncType.srCauseCodeUsedFromTab" id="srCauseCodeUsedFromTabD">
+                </div>
+            </div>
+            <div>
+                <input type="checkbox" id="alwChargeSupplierCauseCode" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.alwChargeSupplierCauseCode" ng-change="vm.domain.setEditedNcType('alwChargeSupplierCauseCode', vm.domain.ncType.alwChargeSupplierCauseCode);"/>
+                <label>{{vm.vari[0].NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12">
+        <div class="container-fluid tipitem margin-betn-divs">
+            <label class="section-font-size-header ng-binding">{{vm.vari[0].NCTYPE_TEST_INSPECT_CONFIG_INTEGRATION}}</label>
+            <div class="col-xs-12">
+                <div class="container-fluid tipitem margin-betn-divs">
+                    <div>
+                        <input type="checkbox" id="AllowConfigUpdateRr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.AllowConfigUpdateRr" ng-change="vm.domain.setEditedNcType('AllowConfigUpdateRr', vm.domain.ncType.AllowConfigUpdateRR);"/>
+                        <label>{{vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_RR}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="allowConfigUpdateNew" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.allowConfigUpdateNew" ng-change="vm.domain.setEditedNcType('allowConfigUpdateNew', vm.domain.ncType.allowConfigUpdateNew);"/>
+                        <label>{{vm.vari[0].CREATE_PREDISPOSITION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="allowConfigUpdateWd" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.allowConfigUpdateWd" ng-change="vm.domain.setEditedNcType('allowConfigUpdateWd', vm.domain.ncType.allowConfigUpdateWd);"/>
+                        <label>{{vm.vari[0].DISPOSITION}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="allowConfigUpdateWcl" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.allowConfigUpdateWcl" ng-change="vm.domain.setEditedNcType('allowConfigUpdateWcl', vm.domain.ncType.allowConfigUpdateWcl);"/>
+                        <label>{{vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WCL}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="allowConfigUpdateWo" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.allowConfigUpdateWo" ng-change="vm.domain.setEditedNcType('allowConfigUpdateWo', vm.domain.ncType.allowConfigUpdateWo);"/>
+                        <label>{{vm.vari[0].NCTYPE_ALLOW_CONFIG_UPDATE_WO}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="useRefdesigCompFromBom" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.useRefdesigCompFromBom" ng-change="vm.domain.setEditedNcType('useRefdesigCompFromBom', vm.domain.ncType.useRefdesigCompFromBom);"/>
+                        <label>{{vm.vari[0].NCTYPE_USE_REFDESIG_COMP_FROM_BOM}}</label>
+                    </div>
+                    <div>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
+                        <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="allowMultiIpPopulate" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.allowMultiIpPopulate" ng-change="vm.domain.setEditedNcType('allowMultiIpPopulate', vm.domain.ncType.allowMultiIpPopulate);"/>
+                        <label>{{vm.vari[0].NCTYPE_ALLOW_MULTI_IP_POPULATE}}</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="manageNcApprovedDevice" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                        ng-model="vm.domain.ncType.manageNcApprovedDevice" ng-change="vm.domain.setEditedNcType('manageNcApprovedDevice', vm.domain.ncType.manageNcApprovedDevice);"/>
+                        <label>{{vm.vari[0].NCTYPE_MANAGE_NC_APPROVED_DEVICE}}</label>
+                    </div>
+
+                    
+                    <div class="container-fluid tipitem margin-betn-divs">
+                        <label class="section-font-size-header ng-binding">{{vm.vari[0].NCTYPE_AUTO_ASSIGN}}</label>
+                        <div>
+                            <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                            <label>{{vm.vari[0].ENABLE_PART_COST_EVALUATION}}</label>
+                        <div>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}">{{vm.vari[0].NCTYPE_INVOKE_TRACE_CONTROL}}</label>
+                            <select class="form-control" ng-model="vm.domain.ncType.invokeTraceControl" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
+                        </div>
+                        <div class="equal-margin">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].ASSOCIATED_PART_COST}}</label>
+                            <input type="number" step=".01" class="form-control" ng-model="vm.domain.ncType.partCost">
+                        </div>
+                        <div class="container-fluid tipitem margin-betn-divs">
+                            <div class="col-xs-12"> 
+                                <input type="radio" value="PP" ng-model="vm.domain.ncType.pieceCostUsed" id="WA">
+                                <label class="ng-binding">{{vm.vari[0].NCTYPE_PIECE_COST_USED_PP}}</label>
+                                <input type="radio" value="TP" ng-model="vm.domain.ncType.pieceCostUsed" id="WCL">
+                                <label class="ng-binding">{{vm.vari[0].NCTYPE_PIECE_COST_USED_TP}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

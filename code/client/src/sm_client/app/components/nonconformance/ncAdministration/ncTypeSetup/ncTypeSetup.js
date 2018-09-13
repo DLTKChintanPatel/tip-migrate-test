@@ -9,6 +9,7 @@ import nctypesetupDomain from './ncTypeSetup.domain';
 import nctypesetupService from './ncTypeSetup.svc';
 
 import ncTypeSetupActivation from './ncTypeSetupActivation/ncTypeSetupActivation';
+import ncTypeSetupUiConfig from './ncTypeSetupUiConfig/ncTypeSetupUiConfig';
 import ncTypeSetupIntegration from './ncTypeSetupIntegration/ncTypeSetupIntegration';
 import ncTypeSetupNcTypeList from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList';
 import ncTypeSetupCodeUsage from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage';
@@ -28,6 +29,7 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.bootstrap',
     ncTypeSetupNcTypeList.name,
     ncTypeSetupActivation.name,
+    ncTypeSetupUiConfig.name,
     ncTypeSetupIntegration.name,
     ncTypeSetupCodeUsage.name,
 	ncTypeSetupPopup.name,

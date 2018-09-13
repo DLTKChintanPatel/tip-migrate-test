@@ -1,4 +1,4 @@
-// LINT_TAG B0321DBCECA12785A719A612FF2AA012329598C4CAA0DB69D60460BE0CCA1540
+// LINT_TAG 836561D22D20A43BB86BB11080A4BB9348AD39DDF18BE8A8B9DF604B542F19E5
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller'
@@ -91,27 +91,47 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
             {            
                 alignment: 'center',
                 dataField: 'appliesToFracas',
-                caption: lang.APPLIES_TO_FRACAS
+                caption: lang.APPLIES_TO_FRACAS,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
                 dataField: 'caTrace',
-                caption: lang.APPLIES_TO_CA
+                caption: lang.APPLIES_TO_CA,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.caTrace == 'T' || data.caTrace == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
                 dataField: 'chTrace',
-                caption: lang.APPLIES_TO_CH
+                caption: lang.APPLIES_TO_CH,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.chTrace == 'T' || data.chTrace == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
                 dataField: 'ncTrace',
-                caption: lang.APPLIES_TO_NC
+                caption: lang.APPLIES_TO_NC,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.ncTrace == 'T' || data.ncTrace == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',
                 dataField: 'appliesToSpr',
-                caption: lang.APPLIES_TO_SPR
+                caption: lang.APPLIES_TO_SPR,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',

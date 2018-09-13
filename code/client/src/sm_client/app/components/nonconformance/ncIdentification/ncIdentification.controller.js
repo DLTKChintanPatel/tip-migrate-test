@@ -1,4 +1,4 @@
-// LINT_TAG 88A4F338F8A6F2972FB4BEF98538FEBB974480569A6234379A2CF1AB4CE823F9
+// LINT_TAG 3C7B10A94C94DE9CC8CB4C180D6FDF79E1CE8A153615A9F80A0D7CA629635038
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -25,7 +25,7 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
+    constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
         super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.$state = $state;
@@ -64,6 +64,12 @@ class NcIdentificationController extends NonconformanceController {
         this.addNewReceiversFlag = false;
         // this.isSaveDisable = false;
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            this.domain.setNcType( nctypesetupdomain.ncType );
+            this.nctypesetupdomain = nctypesetupdomain;
+        }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
         this.isTraceByNoneDisabled = false;
@@ -998,9 +1004,8 @@ class NcIdentificationController extends NonconformanceController {
             let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
 
-            if ( this.domain.getIsStateFromNcUIConfig() == true ) {
+            if ( this.isFromNcUIConfig ) {
                 this.setIsStatusViewOnly( true );
-                this.isFromNcUIConfig = true;
             } else {
                 let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && ( this.domain.isNcCreating || !this.ncData.recordAlreadyLocked ) );
                 this.canEditWithoutReverse = false;
@@ -1025,6 +1030,9 @@ class NcIdentificationController extends NonconformanceController {
                 }
             }
             this.enableDisableFields();
+            if( this.isFromNcUIConfig ) {
+                this.uiConfigSetup(); //Only for NcType maintenance
+            }
             this.updateViews();
         } );
     }
@@ -1037,11 +1045,14 @@ class NcIdentificationController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
     }
 
     enableDisableFields () {
-        let lotQtyReadonly = this.ncType.lockNcLotQty == 'T' && !this.domain.isNcCreating ? 'T' : 'F';
+        let lotQtyReadonly = (this.ncType.lockNcLotQty == 'T' && !this.domain.isNcCreating) || (this.ncType.lockNcLotQty == 'T' && this.isFromNcUIConfig)? 'T' : 'F';
 
         this.setElementState( "binLocationCode", "F", this.ncType.binLocationValidate, "F" );
         this.setElementState( "customerNcnumber", "F", this.ncType.custNcNumberValidate, "F" );
@@ -1081,8 +1092,8 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "productSubgroup", "F", this.ncType.productSubGroupValidate, "F" );
         this.setElementState( "salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F" );
         this.setElementState( "salesOrderNumber", "F", this.ncType.salesOrdNumValidate, "F" );
-        this.setElementState( "stepOrder", "F", this.ncType.stepOrderValidate, "F" );
-        this.setElementState( "stepOrderSub", "F", this.ncType.stepOrderSubValidate, "F" );
+        this.setElementState( "stepOrder", "F", this.ncType.stepOrderValidate, this.ncType.requireStepOrder );
+        this.setElementState( "stepOrderSub", "F", this.ncType.stepOrderSubValidate, this.ncType.requireStepOrderSub );
         this.setElementState( "unitOfMeasure", "T", this.ncType.unitOfMeasureValidate, "F" );
         this.setElementState( "workCenter", this.ncType.lockWorkCntrFld, this.ncType.wcValidate, "F" );
         this.setElementState( "workSupervisor", this.ncType.lockWorkSupervisorFld, this.ncType.workSupervisorValidate, "F" );
@@ -1129,6 +1140,100 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "ncToolNum", this.ncType.lockGageCode, this.ncType.gageValidate, "F" );
         this.setElementState( "gtCommRefNum", "T", this.ncType.gageValidate, "F" );
         this.disableNcQtyFldIfSerialized();
+    }
+
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateNcType( scope ) {
+        let self = scope;
+        self.ncType.binLocationValidate = self.lookUpUIElementById.binLocationCode.validationType;
+        self.ncType.custNcNumberValidate = self.lookUpUIElementById.customerNcnumber.validationType;
+        self.ncType.customerNumberValidate = self.lookUpUIElementById.customerNumber.validationType;
+        self.ncType.lockCustomerNumber = self.lookUpUIElementById.customerNumber.isLocked? "T" : "F";
+        self.ncType.lockDueDate = self.lookUpUIElementById.dueDate.isLocked? "T" : "F";
+        self.ncType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
+        self.ncType.mfgValidate = self.lookUpUIElementById.manufacturer.validationType;
+        self.ncType.lockMfgFld = self.lookUpUIElementById.manufacturer.isLocked? "T" : "F";
+        self.ncType.manPartNumValidate = self.lookUpUIElementById.mfgPartNumber.validationType;
+        self.ncType.mslLevelValidate = self.lookUpUIElementById.mslLevel.validationType;
+        self.ncType.buyerValidate = self.lookUpUIElementById.ncBuyer.validationType;
+        self.ncType.lockBuyerFld = self.lookUpUIElementById.ncBuyer.isLocked? "T" : "F";
+        self.ncType.contractValidate = self.lookUpUIElementById.ncContract.validationType;
+        self.ncType.lockContractFld = self.lookUpUIElementById.ncContract.isLocked? "T" : "F";
+        self.ncType.lockDateCreFld = self.lookUpUIElementById.ncDateCreat.isLocked? "T" : "F";
+        self.ncType.drawingNumValidate = self.lookUpUIElementById.ncDrawNum.validationType;
+        self.ncType.forceDrawingNum = self.lookUpUIElementById.ncDrawNum.forceRequired? "T" : "F";
+        self.ncType.drawingRevValidate = self.lookUpUIElementById.ncDrawRev.validationType;
+        self.ncType.forceDrawingRev = self.lookUpUIElementById.ncDrawRev.forceRequired? "T" : "F";
+        self.ncType.enditemSnValidate = self.lookUpUIElementById.ncEndItemSn.validationType;
+        self.ncType.factryCdValidate = self.lookUpUIElementById.ncFactoryCode.validationType;
+        self.ncType.locationValidate = self.lookUpUIElementById.ncLocation.validationType;
+        self.ncType.lockLocationFld = self.lookUpUIElementById.ncLocation.isLocked? "T" : "F";
+        self.ncType.lockNcLotQty = self.lookUpUIElementById.ncLotQty.isLocked? "T" : "F";
+        self.ncType.partCriticalityValidate = self.lookUpUIElementById.ncPartCriticality.validationType;
+        self.ncType.lockPartCriticality = self.lookUpUIElementById.ncPartCriticality.isLocked? "T" : "F";
+        self.ncType.priorityValidate = self.lookUpUIElementById.ncPriority.validationType;
+        self.ncType.lockPriorityFld = self.lookUpUIElementById.ncPriority.isLocked? "T" : "F";
+        self.ncType.programValidate = self.lookUpUIElementById.ncProgramcode.validationType;
+        self.ncType.lockProgramFld = self.lookUpUIElementById.ncProgramcode.isLocked? "T" : "F";
+        self.ncType.projectValidate = self.lookUpUIElementById.ncProject.validationType;
+        self.ncType.lockProjectFld = self.lookUpUIElementById.ncProject.isLocked? "T" : "F";
+        self.ncType.forceInspectQty = self.lookUpUIElementById.ncQtyInsp.forceRequired? "T" : "F";
+        self.ncType.rnmbrValidate = self.lookUpUIElementById.ncRecNum.validationType;
+        self.ncType.refDocValidate = self.lookUpUIElementById.ncReferenceDoc.validationType;
+        self.ncType.forceReferenceDoc = self.lookUpUIElementById.ncReferenceDoc.forceRequired? "T" : "F";
+        self.ncType.forceNcSummary = self.lookUpUIElementById.ncSummary.forceRequired? "T" : "F";
+        self.ncType.snValidate = self.lookUpUIElementById.ncSupplier.validationType;
+        self.ncType.lockSupplierFld = self.lookUpUIElementById.ncSupplier.isLocked? "T" : "F";
+        self.ncType.supplierPartValidate = self.lookUpUIElementById.ncSupPn.validationType;
+        self.ncType.lockOperFld = self.lookUpUIElementById.operationCode.isLocked? "T" : "F";
+        self.ncType.operValidate = self.lookUpUIElementById.operationCode.validationType;
+        self.ncType.partFamilyValidate = self.lookUpUIElementById.partFamily.validationType;
+        self.ncType.plannerValidate = self.lookUpUIElementById.planner.validationType;
+        self.ncType.lockPlannerFld = self.lookUpUIElementById.planner.isLocked? "T" : "F";
+        self.ncType.processValidate = self.lookUpUIElementById.processCode.validationType;
+        self.ncType.lockProcessFld = self.lookUpUIElementById.processCode.isLocked? "T" : "F";
+        self.ncType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
+        self.ncType.productSubGroupValidate = self.lookUpUIElementById.productSubgroup.validationType;
+        self.ncType.salesOrdLineNumValidate = self.lookUpUIElementById.salesOrderLineNumber.validationType;
+        self.ncType.salesOrdNumValidate = self.lookUpUIElementById.salesOrderNumber.validationType;
+        self.ncType.stepOrderValidate = self.lookUpUIElementById.stepOrder.validationType;
+        self.ncType.requireStepOrder = self.lookUpUIElementById.stepOrder.forceRequired? "T" : "F";
+        self.ncType.stepOrderSubValidate = self.lookUpUIElementById.stepOrderSub.validationType;
+        self.ncType.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired? "T" : "F";
+        self.ncType.unitOfMeasureValidate = self.lookUpUIElementById.unitOfMeasure.validationType;
+        self.ncType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
+        self.ncType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked? "T" : "F";
+        self.ncType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+        self.ncType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked? "T" : "F";
+        self.ncType.woValidate = self.lookUpUIElementById.workOrder.validationType;
+        self.ncType.lockSiteCode = self.lookUpUIElementById.siteCode.isLocked? "T" : "F";
+        self.ncType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
+        self.ncType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
+        self.ncType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked? "T" : "F";
+        self.ncType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked? "T" : "F";
+        self.ncType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
+        self.ncType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked? "T" : "F";
+        self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired? "T" : "F";
+        self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
+        self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked? "T" : "F";
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        super.activateTypeCodeSetup( combinedArrayOfAllSection );
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
     assignViewDataSources ( criticalView, quantityView, standardView, partView, adminDrawerView ) {
@@ -1184,7 +1289,12 @@ class NcIdentificationController extends NonconformanceController {
             "maxlength":         255,
             "bindValue":         "ncSummary",
             "ngChangeEventName": "dataModified",
-            "zoomMemoEventName": "openZoomMemoForm"
+            "zoomMemoEventName": "openZoomMemoForm",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "workOrder",
@@ -1213,6 +1323,11 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":  "openNcReceiverFindForm",
             "ngClickEvent2Name": "openAssociatedReceiverModal",
             "isAddButtonEnable": false,
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncPo",
@@ -1226,7 +1341,12 @@ class NcIdentificationController extends NonconformanceController {
             "cssClass":          'uppercase',
             "ngChangeEventName": "poModified",
             "ngBlurEventName":   "lookUpPO",
-            "ngClickEventName":  "insertPoNumber"
+            "ngClickEventName":  "insertPoNumber",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncLn",
@@ -1239,6 +1359,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncLn",
             "ngBlurEventName":   "lookUpPO",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "releaseNum",
@@ -1251,7 +1376,12 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "releaseNum",
             "ngBlurEventName":   "lookUpPO",
             "ngChangeEventName": "dataModified",
-            "minimum":           0
+            "minimum":           0,
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncSupplier",
@@ -1264,7 +1394,12 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncSupplier",
             "dropdownselection": "supplierList",
             "ngChangeEventName": "supplierEditUpdated",
-            "ngClickEventName":  "openNcSupplierFindForm"
+            "ngClickEventName":  "openNcSupplierFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "siteCode",
@@ -1275,7 +1410,12 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "siteCode",
             "dropdownselection": "siteCodeList",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                      "workSupervisor",
@@ -1288,6 +1428,11 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownSupervisor",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncSupPn",
@@ -1300,6 +1445,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncSupPn",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openSupPartFindForm",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "mfgPartNumber",
@@ -1312,6 +1462,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "mfgPartNumber",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openMfgPartFindForm",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "operationCode",
@@ -1323,7 +1478,12 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "operationCode",
             "ngClickEventName":  "openOperationFindForm",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "stepOrder",
@@ -1334,7 +1494,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "stepOrder",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "stepOrderSub",
@@ -1345,7 +1510,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "stepOrderSub",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "workCenter",
@@ -1358,6 +1528,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "workCenter",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openWorkCenterFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                      "ncInspector",
@@ -1370,6 +1545,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "ncInspector",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownAuthor",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncDateCreat",
@@ -1380,7 +1560,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        true,
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncDateCreat",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "dueDate",
@@ -1391,7 +1576,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        true,
             "dataSourceName":    "ncRecord",
             "bindValue":         "dueDate",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncDocumentPriority",
@@ -1403,7 +1593,12 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncDocumentPriority",
             "dropdownselection": "docPriorityList",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         ];
         this.quantityView = [ {
@@ -1416,6 +1611,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncLotQty",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncQtyInsp",
@@ -1427,6 +1627,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncQtyInsp",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncQtyNc",
@@ -1438,6 +1643,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncQtyNc",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncPnCost",
@@ -1449,6 +1659,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncPnCost",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "partExtendedCost",
@@ -1460,6 +1675,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "partExtendedCost",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         }
 
         ];
@@ -1474,7 +1694,12 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncPn",
             "ngClickEventName":  "insertPartNumber",
             // ngBlurEventName: "lookUpPO",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":             "ncPnDesc",
@@ -1495,6 +1720,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "ncPnRev",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":             "ncCommodity",
@@ -1505,6 +1735,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "ncCommodity",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":             "ncModelNumber",
@@ -1515,6 +1750,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "ncModelNumber",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncPartCriticality",
@@ -1526,7 +1766,12 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncPartCriticality",
             "dropdownselection": "partCriticalityList",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "partFamily",
@@ -1537,7 +1782,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "partFamily",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":             "mslLevel",
@@ -1548,6 +1798,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "mslLevel",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":             "unitOfMeasure",
@@ -1558,6 +1813,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "unitOfMeasure",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "productGroup",
@@ -1570,6 +1830,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "productGroup",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openProductGroupFindForm",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "productSubgroup",
@@ -1582,6 +1847,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "productSubgroup",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openProductSubGroupFindForm",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncEndItemSn",
@@ -1592,7 +1862,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncEndItemSn",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         ];
         this.standardView = [ {
@@ -1607,6 +1882,11 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownBuyer",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                      "planner",
@@ -1620,6 +1900,11 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownPlanner",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "customerNumber",
@@ -1631,7 +1916,12 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "customerNumber",
             "ngClickEventName":  "openCustomerFindForm",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "customerNcnumber",
@@ -1643,6 +1933,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "customerNcnumber",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncDrawNum",
@@ -1654,6 +1949,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncDrawNum",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncDrawRev",
@@ -1665,6 +1965,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncDrawRev",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncReferenceDoc",
@@ -1676,6 +1981,11 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncReferenceDoc",
             "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    true,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "manufacturer",
@@ -1688,6 +1998,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "manufacturer",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openManufacturerFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncContract",
@@ -1700,6 +2015,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncContract",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openContractFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncProject",
@@ -1712,6 +2032,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncProject",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openProjectFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncPriority",
@@ -1722,7 +2047,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncPriority",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "salesOrderNumber",
@@ -1733,7 +2063,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "salesOrderNumber",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "salesOrderLineNumber",
@@ -1744,7 +2079,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "salesOrderLineNumber",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "processCode",
@@ -1757,6 +2097,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "processCode",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openProcessCodeFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "fracasIdentifier",
@@ -1768,7 +2113,12 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "fracasIdentifier",
             "dropdownselection": "fracasIdentifierList",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncProgramcode",
@@ -1781,6 +2131,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncProgramcode",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openProgramFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncLocation",
@@ -1793,6 +2148,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncLocation",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openLocationFindForm",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncFactoryCode",
@@ -1805,6 +2165,11 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":         "ncFactoryCode",
             "ngChangeEventName": "dataModified",
             "ngClickEventName":  "openFactoryFindForm",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncToolNum",
@@ -1815,7 +2180,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncToolNum",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        true,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":             "gtCommRefNum",
@@ -1826,6 +2196,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true,
             "dataSourceName": "ncRecord",
             "bindValue":      "gtCommRefNum",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "binLocationCode",
@@ -1836,7 +2211,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "binLocationCode",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncFailChain",
@@ -1847,7 +2227,12 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":        false,
             "dataSourceName":    "ncRecord",
             "bindValue":         "ncFailChain",
-            "ngChangeEventName": "dataModified"
+            "ngChangeEventName": "dataModified",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "ncFailChainLvl",
@@ -1869,6 +2254,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "modLinkFrom",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":             "modLinkSn",
@@ -1879,6 +2269,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "modLinkSn",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":             "dmDocRev",
@@ -1889,6 +2284,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "dmDocRev",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":             "originatingWorkOrder",
@@ -1899,6 +2299,11 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":     true, // never editable
             "dataSourceName": "ncRecord",
             "bindValue":      "originatingWorkOrder",
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         ];
     }
@@ -1974,10 +2379,10 @@ class NcIdentificationController extends NonconformanceController {
             }
 
             if (this.ncData.gpartCriticalityList) {
-                this.ncData.gpartCriticalityList.forEach( function ( code ) {
-                    self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
-                } );
-            }
+            this.ncData.gpartCriticalityList.forEach( function ( code ) {
+                self.ncRecord.partCriticalityList.push( code.partCriticalityCode );
+            } );
+        }
         }
         this.updateSiteCode( lookUpArrayIsReady );
     }
