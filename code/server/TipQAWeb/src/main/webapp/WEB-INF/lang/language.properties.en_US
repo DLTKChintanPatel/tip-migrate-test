@@ -3135,3 +3135,5 @@ MENU_ITEM_ACCESS = Menu Item Access
 ENTER_DEFECT_CODE = Enter Defect Code
 DUPLICATE_DEFECT_CODE = Duplicate Defect Code
 NC_SPECIFIC = NC Specific
+NCTYPE_ACTIVATE_APPROVAL_WARN = Activating the Approval Group Location Code Relations will display and enable any existing Location Code based Approval Group records for this NC Type and allow new ones to be created.  Do you wish to continue?
+NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN = Deactivating the Approval Group Location Code Relations will hide and disable any existing Location Code based Approval Group records for this NC Type  and they will not be used. Do you wish to continue?
