@@ -12,6 +12,10 @@ import itemMasterService from './itemMaster.svc';
 import itemMasterQuery from './itemMasterQuery/itemMasterQuery';
 import itemMasterList from './itemMasterList/itemMasterList';
 import itemMasterPartNumber from './itemMasterPartNumber/itemMasterPartNumber';
+import itemMasterSnControl from './itemMasterSnControl/itemMasterSnControl';
+import itemMasterIntegration from './itemMasterIntegration/itemMasterIntegration';
+import itemMasterOpportunityCount from './itemMasterOpportunityCount/itemMasterOpportunityCount';
+import itemMasterAlternateParts from './itemMasterAlternateParts/itemMasterAlternateParts';
 import itemMasterDomain from './itemMaster.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
@@ -27,7 +31,11 @@ let itemMaster = angular.module('app.itemmaster', [
     'partnumberfindform','customerfindform',
     itemMasterQuery.name,
     itemMasterList.name,
-    itemMasterPartNumber.name
+    itemMasterPartNumber.name,
+    itemMasterSnControl.name,
+    itemMasterIntegration.name,
+    itemMasterOpportunityCount.name,
+    itemMasterAlternateParts.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -27,9 +27,6 @@ let itemMasterPartNumber = angular.module('itemMasterPartNumber', [
             .state('app.itemmaster.itemmasterpartnumber', {
                 url: '/itemmasterpartnumber',
                 template: '<itemmasterpartnumber></itemmasterpartnumber>',
-                params: {
-                    accessType : null,  
-                },
             });
     })
 .directive('itemmasterpartnumber', itemMasterPartNumberComponent)

@@ -3952,11 +3952,11 @@ ul.breadcrumb li a:hover {
   bottom: 0px;
 }
 
-#itemMasterQuery label, #itemMasterPartNumber label {
+#itemMasterQuery label, #itemMasterPartNumber label,  #itemMasterSnControl label, #itemMasterIntegration label {
   float: left
 }
 
-#itemMasterQuery span,  #itemMasterPartNumber span {
+#itemMasterQuery span,  #itemMasterPartNumber span, #itemMasterSnControl span, #itemMasterIntegration span {
   display: block;
   overflow: hidden;
   padding: 0 1px 0 10px
