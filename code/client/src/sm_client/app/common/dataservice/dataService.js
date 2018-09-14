@@ -3421,6 +3421,14 @@ class DataService {
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }
 
+    getDefectLocationList( params ){
+        return this.doPut( 'cm/getDefectLocationList', params );
+    }
+
+    saveUpdateDefectLocation( params ){
+        return this.doPut( 'cm/updateSaveDefectLocation', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
