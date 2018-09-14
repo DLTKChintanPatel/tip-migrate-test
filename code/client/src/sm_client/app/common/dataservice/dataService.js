@@ -1,4 +1,4 @@
-// LINT_TAG 6A2CEE665E87CC118B528266AD7074ECA8251838EE9527DDF2CF642C83FBD84B
+// LINT_TAG 749B88EEF263842249A1AC0347C203103667F1DD302690B297A5E8C4CBF80932
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3421,6 +3421,29 @@ class DataService {
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }
 
+    getDefectLocationDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getDefectLocationDefectData', params );
+    }
+
+    getDefectLocationList ( params ) {
+        return this.doPut( 'ncGeneral/getDefectLocationList', params );
+    }
+
+    deleteDefectLocationToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectLocationToDefectCode', params );
+    }
+
+    saveDefectLocationToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectLocationToDefectCode', params );
+    }
+
+    getDefectLocationList( params ){
+        return this.doPut( 'cm/getDefectLocationList', params );
+    }
+
+    saveUpdateDefectLocation( params ){
+        return this.doPut( 'cm/updateSaveDefectLocation', params );
+    }
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
