@@ -1,4 +1,4 @@
-// LINT_TAG 73B6E709A3A0CCF59A69EFD3DF8542E2F23F46562A118A0886F9232961A79F6B
+// LINT_TAG 8DE0A6A9E9F7699010FE8844E7030CC6587D0C35920D9EB58A1527A835CEC9D5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -342,6 +342,11 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":         "costOfQuality",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    true,
+                "isLookupIconVisible":      false,
+                "isNallIconVisible":        false,
+                "isValidationIconVisible":  false
             },
             {
                 "id":                "subtierSupplier",
@@ -354,6 +359,11 @@ class ncDispositionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "subtierSupplierList",
                 "ngChangeEventName": "dataModified",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      false,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  false
             },
             {
                 "id":                "disposition",
@@ -542,6 +552,9 @@ class ncDispositionController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
     }
 
@@ -574,6 +587,31 @@ class ncDispositionController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
+    }
+
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateNcType( scope ) {
+        let self = scope;
+        self.ncType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired? "T" : "F";
+        self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        super.activateTypeCodeSetup( combinedArrayOfAllSection );
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
     isNullOrEmpty ( field ) {
@@ -1585,6 +1623,9 @@ class ncDispositionController extends NonconformanceController {
                 self.isFirstLoad = true;
             }
             self.enableDisableFields();
+            if( this.isFromNcUIConfig ) {
+                this.uiConfigSetup(); //Only for NcType maintenance
+            }
         } );
     }
 
