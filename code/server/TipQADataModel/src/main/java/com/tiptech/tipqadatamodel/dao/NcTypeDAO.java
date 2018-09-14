@@ -1,3 +1,4 @@
+// LINT_TAG 8C4B95842D1BAF09F8EBE1248846299CE622E80999A33BCB5457DFC59D2575
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -535,7 +536,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setAllowMultipleWorkOrders("F");
         ncType.setAllowMultipleReceivers("F");
         ncType.setUseProgramToProject("F");
-        ncType.setAssignAuthorAfterTaskplan("T");
+        ncType.setAssignAuthorAfterTaskplan("F");
         ncType.setMslLevelValidate("O");
         ncType.setUnitOfMeasureValidate("O");
         ncType.setSalesOrdNumValidate("O");

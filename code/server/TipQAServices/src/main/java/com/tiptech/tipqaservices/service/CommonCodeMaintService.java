@@ -1,4 +1,4 @@
-// LINT_TAG 3BDD9EC079048C83797833677180FB9A7E52DC167E3483DF676B01DB08895960
+// LINT_TAG E70386DD38623F30A2909F9B413E053D1C3A989918A31BC2E32828E90F75372C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +7,34 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
+import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
+import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
+import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -27,6 +45,7 @@ import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListRequestDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.DesignAuthorityUpdateResponseDTO;
@@ -56,6 +75,21 @@ public class CommonCodeMaintService {
     
     @Autowired
     private DesignAuthorityDAO designAuthorityDAO;
+    
+    @Autowired
+    private DefectCodesDAO defectCodesDAO;
+    
+    @Autowired
+    private DispositionCodesDAO dispositionCodesDAO;
+    
+    @Autowired
+    private DefectLocationDAO defectLocationDAO;
+    
+    @Autowired
+    private StandardClosureDAO standardClosureDAO;
+    
+    @Autowired
+    private MemoService memoService;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -130,14 +164,77 @@ public class CommonCodeMaintService {
     public DesignAuthorityUpdateResponseDTO updateSaveDesignAuthority(DesignAuthorityUpdateRequestDTO request) throws Exception{
         DesignAuthorityUpdateResponseDTO response = new DesignAuthorityUpdateResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        GDesignAuthority designAuthority = designAuthorityDAO.getBinLocationCode(request.getDesignRecord().getDesignAuthority(), businessUnits);
+        GDesignAuthority designAuthority = designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), businessUnits);
         if(designAuthority != null && request.isIsNew()== true){
             response.setMessage("DUPLICATE_DESIGN_AUTHORITY");
         }else{
-            designAuthorityDAO.updateSaveBinLocation(request.getDesignRecord(), request.isIsNew());
-            response.setDesignRecord(designAuthorityDAO.getBinLocationCode(request.getDesignRecord().getDesignAuthority(), businessUnits));
+            designAuthorityDAO.updateSaveDesignAuthority(request.getDesignRecord(), request.isIsNew());
+            response.setDesignRecord(designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), businessUnits));
         }
         
+        return response;
+    }
+    
+    public DefectCodeUpdateResponseDTO updateSaveDefectCode(DefectCodeUpdateRequestDTO request) throws Exception{
+        DefectCodeUpdateResponseDTO response = new DefectCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GDefectCodes defectCode = defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits);
+        if(defectCode != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_DEFECT_CODE");
+        }else{
+           defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
+           response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits));
+        }
+        return response;
+    }
+    
+    public DispositionCodeUpdateResponseDTO updateSaveDispositionCode(DispositionCodeUpdateRequestDTO request) throws Exception{
+        DispositionCodeUpdateResponseDTO response = new DispositionCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GDispCodes dispositionCode = dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits);
+         if(dispositionCode != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_DEFECT_CODE");
+        }else{
+             dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(),request.isIsNew());
+             response.setDispositionRecord(dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits));
+        }
+        return response;
+    }
+    
+    public DefectLocationUpdateResponseDTO updateSaveDefectLocation(DefectLocationUpdateRequestDTO request) throws Exception{
+        DefectLocationUpdateResponseDTO response = new DefectLocationUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GDefectLocation defectLocation = defectLocationDAO.getDefectLocation(businessUnits, request.getDefectRecord().getDefectLocation());
+        if(defectLocation != null && request.isIsNew()== true){
+            response.setMessage("DUPLICATE_DEFECT_LOCATION");
+        }else{
+             defectLocationDAO.updateSaveDefectLocation(request.getDefectRecord(),request.isIsNew());
+             response.setDefectRecord(defectLocationDAO.getDefectLocation(businessUnits, request.getDefectRecord().getDefectLocation()));
+        }
+        return response;
+    }
+    
+    public DefectLocationListResponseDTO getDefectLocationList(DefectLocationListRequestDTO request){
+        DefectLocationListResponseDTO response = new DefectLocationListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setDefectRecordList(defectLocationDAO.getDefectLocationList(businessUnits, request.getrStatus(), request.getDefectLocation()));
+        return response;
+    }
+    
+    public StandardClosureListResponseDTO getStandardClosureList(StandardClosureListRequestDTO request) throws Exception{
+        StandardClosureListResponseDTO response = new StandardClosureListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setClosureRecordList(standardClosureDAO.getStandardClosureList(businessUnits, request.getrStatus(), request.getShortDesc()));
+        return response;
+    }
+    
+    public StandardClosureUpdateResponseDTO updateSaveStandardClosure(StandardClosureUpdateRequestDTO request) throws Exception{
+        StandardClosureUpdateResponseDTO response = new StandardClosureUpdateResponseDTO();
+        if(request.isTextUpdated() == true){
+            request.getClosureRecord().setStandCloseMtsn(memoService.saveMemo("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
+        }
+        Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
+        response.setClosureRecord(standardClosureDAO.getStandardClosure(request.getClosureRecord().getBusinessUnit(), uniquesn));
         return response;
     }
     

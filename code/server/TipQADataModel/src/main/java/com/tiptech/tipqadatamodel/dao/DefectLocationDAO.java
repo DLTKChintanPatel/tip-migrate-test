@@ -14,6 +14,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -113,5 +114,90 @@ public class DefectLocationDAO {
         List<GDefectLocation> caDefectLocation = cr.list();   
         return caDefectLocation;
      }
+     
+     public List<GDefectLocation> getDefectLocationList(List<String> businessUnits, String RStatus, GDefectLocation defectLocation){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectLocation.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }else{
+           cr.add(Restrictions.eq("RStatus", "A")); 
+        }
+        
+        
+        if(!StringHelper.isNullorEmpty(defectLocation.getDefectLocation())){
+           if(defectLocation.getDefectLocation().contains("%") || defectLocation.getDefectLocation().contains("_")){
+               cr.add(Restrictions.like("defectLocation", defectLocation.getDefectLocation()));
+           }else{
+               cr.add(Restrictions.eq("defectLocation", defectLocation.getDefectLocation()));
+           }
+        }
+        if(!StringHelper.isNullorEmpty(defectLocation.getDefectLocDesc())){
+           if(defectLocation.getDefectLocDesc().contains("%") || defectLocation.getDefectLocDesc().contains("_")){
+               cr.add(Restrictions.like("defectLocDesc", defectLocation.getDefectLocDesc()));
+           }else{
+               cr.add(Restrictions.eq("defectLocDesc", defectLocation.getDefectLocDesc()));
+           }
+        }
+        
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+             cr.add(Restrictions.eq("appliesToCa", defectLocation.getAppliesToCa()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+             cr.add(Restrictions.eq("appliesToIp", defectLocation.getAppliesToIp()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+             cr.add(Restrictions.eq("appliesToNc", defectLocation.getAppliesToNc()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+             cr.add(Restrictions.eq("appliesToRi", defectLocation.getAppliesToRi()));
+        }
+        
+        if(!StringHelper.isNullorEmpty(defectLocation.getAppliesToCa())){
+             cr.add(Restrictions.eq("appliesToSfe", defectLocation.getAppliesToSfe()));
+        }
+        
+        List<GDefectLocation> caDefectLocation = cr.list();   
+        return caDefectLocation;
+     }
+     
+    public void updateSaveDefectLocation(GDefectLocation defectLocation, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                defectLocation.setRStatus("A");
+                session.save(defectLocation);
+            }
+            else{
+                session.update(defectLocation);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public GDefectLocation getDefectLocation (List<String> businessUnits, String defectLocation){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectLocation.class);
+        cr.add(Restrictions.eq("defectLocation", defectLocation));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        GDefectLocation response = (GDefectLocation) cr.uniqueResult();   
+        return response;
+    }
     
 }

@@ -1,0 +1,194 @@
+// LINT_TAG 9A083E669A206A9FCEFF6A0C3C2E3480B3B2500D0EEDC1CEE3E146D33393A9C6
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.NcSubscriptionRelation;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Date;
+import java.util.Objects;
+import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author lgh
+ */
+
+@Repository(value = "SubscriptionDAO")
+@Transactional
+public class SubscriptionDAO extends BaseDAO {
+    
+    @Autowired
+    private UtilDAO utilDAO;
+    
+    public List<NcSubscriptionInfoDTO> getNcSubscriptionList(NcSubscriptionListRequestDTO req, List<String> businessUnitList){
+        List<NcSubscriptionInfoDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT DISTINCT " +
+                   " ns.ncsn,"+
+                   " ns.subscriptionIdent,"+
+                   " ac.loginid,"+
+                   " ac.firstname,"+
+                   " ac.lastname,"+
+                   " ab.DEPT_NUM,"+
+                   " d.DEPT_NAME,"+
+                   " ab.PERSONNEL_TITLE"+
+                   " ac.phone,"+
+                   " ac.PHONE_EXTENSION,"+
+                   " ac.email,"+
+                   " ns.dateModified,"+
+                   " ns.whoModified"+
+                   " ns.ncSubscriptionRelationPk"+
+                   " FROM NC_SUBSCRIPTION_RELATION NS INNER JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
+                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUM"+
+                   " AND (AC.LOGINID IS NOT NULL)"+
+                   " AND (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   " AND AC.R_STATUS = 'A'"+
+                   " AND AB.ALLOW_BU_ACCESS = 'T'");
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+            if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
+                sql.append(" AND AC.LOGINID LIKE :loginId");
+              }else{
+                sql.append(" AND AC.LOGINID = :loginId");
+            } 
+        }
+        if(!Objects.isNull(req.getNcsn())){
+            sql.append(" AND AC.NCSN = :ncsn");
+        }
+        
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        
+        query.setParameterList("businessUnits", businessUnitList);
+        
+        if(!StringHelper.isNullorEmpty(req.getLoginId())){
+           query.setParameter("loginId", req.getLoginId());
+        }
+        if(!Objects.isNull(req.getNcsn())){
+           query.setParameter("ncsn", req.getNcsn());
+        }
+        
+        List<Object[]> queryResult = query.list();
+        for(Object[] element : queryResult){
+            NcSubscriptionInfoDTO temp = new NcSubscriptionInfoDTO();
+            temp.setNcsn((Long) element[0]);
+            temp.setSubscriptionIdent((String) element[1]);
+            temp.setLoginid((String) element[2]);
+            temp.setFirstName((String) element[3]);
+            temp.setLastName((String) element[4]);
+            temp.setDeptNum((String) element[5]);
+            temp.setDeptName((String) element[6]);
+            temp.setPersonnelTitle((String) element[7]);
+            temp.setPhone((String) element[8]);
+            temp.setPhoneExtension((String) element[9]);
+            temp.setEmail((String) element[10]);
+            temp.setDateModified((Date) element[11]);
+            temp.setWhoModified((String) element[12]);
+            temp.setNcSubscriptionRelationPk((Long) element[13]);
+            response.add(temp);
+         }
+        
+        return response;
+    }
+
+    public BaseDTO updateNcSubscriptionRelation(NcSubscriptionUpdateRequestDTO req, String whoModified) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
+            cr.add(Restrictions.eq("ncSubscriptionRelationPk", req.getNcSubscriptionRelationPk()));
+            NcSubscriptionRelation relation = (NcSubscriptionRelation) cr.uniqueResult();
+            relation.setLoginid(req.getLoginId());
+            relation.setSubscriptionIdent(req.getSubscriptionIdent());
+            relation.setDateModified(utilDAO.getDBCurrentDate());
+            relation.setWhoModified(whoModified);
+            session.update(relation);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+    
+    public BaseDTO saveNcSubscriptionRelation(NcSubscriptionRelation relation) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
+            cr.add(Restrictions.eq("ncsn", relation.getNcsn()));
+            cr.add(Restrictions.eq("businessUnit", relation.getBusinessUnit()));
+            cr.add(Restrictions.eq("loginid", relation.getLoginid()));
+            List<NcSubscriptionRelation> results = (List<NcSubscriptionRelation>)cr.list();
+            if(results.size() == 0) {
+                session.save(relation);
+                tx.commit();
+                session.close();
+            } else {
+                response.setMessage("DUPLICATE_SUBSCRIBED_LOGIN_ID_FOR_NC");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+    
+    public BaseDTO deleteNcSubscriptionRelation(NcSubscriptionDeleteRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            Criteria cr = session.createCriteria(NcSubscriptionRelation.class);
+            cr.add(Restrictions.eq("ncsn", req.getNcsn()));
+            cr.add(Restrictions.eq("businessUnit", req.getBusinessUnit()));
+            cr.add(Restrictions.eq("loginid", req.getLoginId()));
+            NcSubscriptionRelation relation = (NcSubscriptionRelation)cr.uniqueResult();
+            if(relation != null) {
+                session.delete(relation);
+                tx.commit();
+                session.close();
+            } else {
+                response.setMessage("ATTEMPTED_TO_DELETE_NONEXISTENT_NC_SUBSCRIPTION");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            }
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+        return response;
+    }
+}
+

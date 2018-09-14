@@ -1,6 +1,8 @@
+// LINT_TAG 502E8840746403DFD0C8147524B27B3217866D3FC54A4648565F4380CA8F6E5C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 
 
@@ -15,6 +17,7 @@ public class GDefectCodes  implements java.io.Serializable {
      private long GDefectCodesPk;
      private String defectCode;
      private String defLongDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String excludeFromDpm;
      private String businessUnit;
@@ -57,8 +60,9 @@ public class GDefectCodes  implements java.io.Serializable {
         this.appliesToIp = (String)queryRow[16];
         this.forceCompDetails = (String)queryRow[17];
         this.appliesToCh = (String)queryRow[18];
-        if (queryRow[19] != null)   
+        if (queryRow[19] != null) {
             this.GDefectCodesPk = ((BigDecimal)queryRow[19]).longValueExact();
+        }
     }
 	
     public GDefectCodes(long GDefectCodesPk, String defectCode, String RStatus, String excludeFromDpm, String businessUnit, String appliesToFracas, String appliesToNc, String appliesToSn, String forceFailChain, String componentDefect, String assembly, String operErrorDefect, String forceNcCreation, String appliesToSpr, String useForExcessiveRework, String useForExcessiveDelidding, String appliesToIp, String forceCompDetails, String appliesToCh) {

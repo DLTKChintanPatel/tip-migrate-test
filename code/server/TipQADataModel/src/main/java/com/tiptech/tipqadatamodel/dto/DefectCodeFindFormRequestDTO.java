@@ -1,3 +1,4 @@
+// LINT_TAG 68E1F3015F8A1666C780407C768229688C7D01D35D3B76C211040061F702D755
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +10,7 @@ package com.tiptech.tipqadatamodel.dto;
  *
  * @author Dhaivat
  */
-public class DefectCodeFindFormRequestDTO {
+public class DefectCodeFindFormRequestDTO extends BaseRequestDTO{
     private String defectCode;
     private String defLongDesc;
     private String businessUnit;
