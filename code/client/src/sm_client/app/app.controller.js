@@ -1,4 +1,4 @@
-// LINT_TAG 6B0E4D5C9AD1D6D267309773E17BF228ABBC452D498DF33D526020E1C759E9F6
+// LINT_TAG 58370619698BA42806DDF788BDE27EC3E3042BFCB425D19B43E88975BA0C7D06
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2953,6 +2953,11 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('NCfrmContractToProgram199'),
                                         "name":        lang.CONTRACT_TO_PROGRAM_REL,
                                         "url":         "app.contracttoprogramrelation.contracttoprogramrelationquery"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmGDefectLocToDefect199'),
+                                        "name":        lang.DEFECT_LOCATION_TO_DEFECT_REL,
+                                        "url":         "app.defectlocationtodefectrelation.defectlocationtodefectrelationquery"
                                     }
                                 ]
                             }

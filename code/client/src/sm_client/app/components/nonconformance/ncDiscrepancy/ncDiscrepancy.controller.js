@@ -1,4 +1,4 @@
-// LINT_TAG 76606A5DE491E84B77AAF667D3E5E9E65C566BF13018E085B9F9C6C4B143BE7E
+// LINT_TAG AAFEF017AF0F874E39DC248BE7F8BA3009A690ADB6354C1FB0D91D311923F8D2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -323,6 +323,11 @@ class ncDiscrepancyController extends NonconformanceController {
                 "bindValue":         "defectQty",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    true,
+                "isLookupIconVisible":      false,
+                "isNallIconVisible":        false,
+                "isValidationIconVisible":  false
             },
             {
                 "id":                "disposition",
@@ -359,7 +364,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "bindValue":         "defectLocation",
                 "ngChangeEventName": "loadDefectCodeBasedOnDefLocation",
                 "dropdownselection": "ncDefectLocations",
-                "drawRedBorder":     false
+                "drawRedBorder":     false,
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  true
             },
             {
                 "id":                "causeCode",
@@ -761,13 +771,16 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
     }
 
     enableDisableFields() {
         if (this.lookUpUIElementById) {
             this.setElementState("defectQty", "F", "O", this.ncType.forceDefectQty);
-            this.setElementState("defectLocation", "F", this.ncType.defLocValidate, "F");
+            this.setElementState("defectLocation", this.ncType.lockDefLocFld, this.ncType.defLocValidate, "F");
             this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
             this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
@@ -839,6 +852,32 @@ class ncDiscrepancyController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields());
         }
+    }
+
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateNcType( scope ) {
+        let self = scope;
+        self.ncType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
+        self.ncType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
+        self.ncType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        super.activateTypeCodeSetup( combinedArrayOfAllSection );
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
     isNullOrEmpty ( field ) {
@@ -1933,6 +1972,9 @@ class ncDiscrepancyController extends NonconformanceController {
                 }
             }
             this.enableDisableFields();
+            if( this.isFromNcUIConfig ) {
+                this.uiConfigSetup(); //Only for NcType maintenance
+            }
         } );
     }
 
