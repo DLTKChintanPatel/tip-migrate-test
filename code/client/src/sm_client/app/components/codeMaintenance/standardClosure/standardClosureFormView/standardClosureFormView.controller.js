@@ -51,6 +51,12 @@ class StandardClosureFormViewController extends StandardClosureController {
         if(this.domain.recordEdited){
             this.record.businessUnit = this.userData.businessUnit;
             $("#standardClosureMemo").html("");
+            self.record = {
+                businessUnit: self.userData.businessUnit,
+                standCloseMtsn: 0,
+                attachmentGrp: 0,
+                attachmentGrpTemplate: 0,
+            }
         }
 
         let self = this;
@@ -74,7 +80,11 @@ class StandardClosureFormViewController extends StandardClosureController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
+                standCloseMtsn: 0,
+                attachmentGrp: 0,
+                attachmentGrpTemplate: 0,
             }
+            $("#standardClosureMemo").html("");
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.recordChange();
