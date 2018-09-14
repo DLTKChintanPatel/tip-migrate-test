@@ -61,7 +61,7 @@ public class DesignAuthorityDAO {
         return response;
     } 
     
-    public void updateSaveBinLocation(GDesignAuthority designAuthority, Boolean isNewRecord) throws Exception{
+    public void updateSaveDesignAuthority(GDesignAuthority designAuthority, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -87,7 +87,7 @@ public class DesignAuthorityDAO {
         }
     }
     
-    public GDesignAuthority getBinLocationCode (String value, List<String> businessUnitList){
+    public GDesignAuthority getDesignAuthorityCode (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDesignAuthority.class);
         cr.add(Restrictions.eq("designAuthority", value));

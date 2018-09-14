@@ -3142,3 +3142,6 @@ FORCE_FAILURE_CHAIN_CREATION = Force Creation of Failure Chain on New Dispositio
 FORCE_POPUP_COMPLETE_WITH_NC_LINE = Force Pop Up to be Complete if Associated with NC Line Item at Status of WD
 DUPLICATE_DISPOSITION_CODE = Duplicate Disposition Code
 ENTER_DISPOSITION_CODE = Enter Disposition Code
+ENTER_DEFECT_LOCATION = Enter Defect Location
+DUPLICATE_DEFECT_LOCATION = Duplicate Defect Location
+APPLIES_TO_SFE = Applies to SFE
