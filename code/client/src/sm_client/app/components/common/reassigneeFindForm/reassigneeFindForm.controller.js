@@ -369,6 +369,9 @@ class ReassigneeFindFormController{
             case "NC":
                 parentScope.reassignNc(this.newWhoResp);
                 break;
+            case "NC_TYPE_FIELD":
+                parentScope.reassignNcTypeId(this.newWhoResp);
+                break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp);
                 break;
@@ -454,6 +457,9 @@ export function openReassignModal(parentType, pageScope, fromModule) {
             if ( pageScope.ncType.reasCmntPrmpt != 'T' ) {
                 $('#commentSection').hide();
             }
+            break;
+        case "NC_TYPE_FIELD":
+            $('#commentSection').hide();
             break;
         case "CA":
             if ( pageScope.caType.reasCmntPrmpt != 'T' ) {

@@ -55,6 +55,12 @@
                         || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                         || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltSupvr', vm.domain.ncType.dfltSupvr);"/>
+                    <span ng-click="vm.openReassignFindForm('dfltSupvr')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorSpr == 'T'
+                        || vm.domain.ncType.autoAssignBuyerSpr == 'T'
+                        || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-3">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltSupvrCc"
@@ -63,6 +69,12 @@
                         || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                         || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltSupvrCc', vm.domain.ncType.dfltSupvrCc);"/>
+                    <span ng-click="vm.loginIdFindFormModalOpen('dfltSupvrCc')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorSpr == 'T'
+                        || vm.domain.ncType.autoAssignBuyerSpr == 'T'
+                        || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-1">
                     <div>
@@ -70,7 +82,7 @@
                         ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T'
                         || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                         || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
-                        ng-change="vm.autoAssignAuthorSprEdit(vm.domain.ncType.autoAssignAuthorSpr)"/>                        
+                        ng-change="vm.autoAssignAuthorSprEdit(vm.domain.ncType.autoAssignAuthorSpr)"/>
                     </div>
                 </div>
                 <div class="col-xs-1">
@@ -105,6 +117,12 @@
                         || vm.domain.ncType.autoAssignBuyerWca == 'T'
                         || vm.domain.ncType.autoAssignPlannerWca == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWca', vm.domain.ncType.dfltApprGrpWca);"/>
+                    <span ng-click="vm.openReassignFindForm('dfltApprGrpWca')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWca == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWca == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWca == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-3">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWcaCc"
@@ -113,6 +131,12 @@
                         || vm.domain.ncType.autoAssignBuyerWca == 'T'
                         || vm.domain.ncType.autoAssignPlannerWca == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWcaCc', vm.domain.ncType.dfltApprGrpWcaCc);"/>
+                    <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWcaCc')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWca == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWca == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWca == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-1">
                     <div>
@@ -155,6 +179,12 @@
                         || vm.domain.ncType.autoAssignBuyerWpd == 'T'
                         || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWpd', vm.domain.ncType.dfltApprGrpWpd);"/>
+                    <span ng-click="vm.openReassignFindForm('dfltApprGrpWpd')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWpd == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWpd == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-3">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWpdCc"
@@ -163,6 +193,12 @@
                         || vm.domain.ncType.autoAssignBuyerWpd == 'T'
                         || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWpdCc', vm.domain.ncType.dfltApprGrpWpdCc);"/>
+                    <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWpdCc')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWpd == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWpd == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-1">
                     <div>
@@ -205,6 +241,12 @@
                         || vm.domain.ncType.autoAssignBuyerWd == 'T'
                         || vm.domain.ncType.autoAssignPlannerWd == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWd', vm.domain.ncType.dfltApprGrpWd);"/>
+                    <span ng-click="vm.openReassignFindForm('dfltApprGrpWd')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWd == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWd == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWd == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-3">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWdCc"
@@ -213,6 +255,12 @@
                         || vm.domain.ncType.autoAssignBuyerWd == 'T'
                         || vm.domain.ncType.autoAssignPlannerWd == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWdCc', vm.domain.ncType.dfltApprGrpWdCc);"/>
+                    <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWdCc')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWd == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWd == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWd == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-1">
                     <div>
@@ -291,6 +339,13 @@
                         || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                         || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWcl', vm.domain.ncType.dfltApprGrpWcl);"/>
+                    <span ng-click="vm.openReassignFindForm('dfltApprGrpWcl')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWcl == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWcl == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWcl == 'T'
+                        || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-3">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.dfltApprGrpWclCc"
@@ -300,6 +355,13 @@
                         || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                         || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
                         ng-change="vm.domain.setEditedNcType('dfltApprGrpWclCc', vm.domain.ncType.dfltApprGrpWclCc);"/>
+                    <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWclCc')" 
+                        ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
+                        || vm.domain.ncType.autoAssignAuthorWcl == 'T'
+                        || vm.domain.ncType.autoAssignBuyerWcl == 'T'
+                        || vm.domain.ncType.autoAssignPlannerWcl == 'T'
+                        || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-xs-1">
                     <div>
@@ -308,7 +370,7 @@
                         || vm.domain.ncType.autoAssignBuyerWcl == 'T'
                         || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                         || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                        ng-change="vm.autoAssignAuthorWclEdit(vm.domain.ncType.autoAssignAuthorWcl)"/>                        
+                        ng-change="vm.autoAssignAuthorWclEdit(vm.domain.ncType.autoAssignAuthorWcl)"/> 
                     </div>
                 </div>
                 <div class="col-xs-1">
@@ -345,3 +407,5 @@
         </div>
     </div>
 </div>
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ></tipreassigneefindform>

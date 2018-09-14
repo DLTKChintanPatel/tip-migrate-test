@@ -15,6 +15,7 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.prcOptions = ['P','R','C'];
         this.nmpOptions = ['N','M','P'];
+        this.findFormField = "";
         //this.setDefaults();
         
     }
@@ -103,6 +104,22 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
         }
     }
+    
+    enableApprovalRelationEdit(val){
+        if(val == 'T'){
+            angular.element('#activateApprovalRelationCheckedModal').modal('show');
+        }else if(val == 'F'){
+            angular.element('#activateApprovalRelationUncheckedModal').modal('show');
+        }
+    }
+
+    activateApprovalRelationCheckedModalClickCancel(){
+        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'F');
+    }
+
+    activateApprovalRelationUncheckedModalClickCancel(){
+        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'T');
+    }
 
     applyTaskPlanToEntireNcEdit(val){
         this.domain.setEditedNcType('applyTaskPlanToEntireNc', val);
@@ -118,6 +135,7 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         }
     }
 
+    
 }
 
 export default ncTypeSetupActivationGeneralController;
