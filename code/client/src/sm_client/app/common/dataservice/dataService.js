@@ -3444,6 +3444,15 @@ class DataService {
     saveUpdateDefectLocation( params ){
         return this.doPut( 'cm/updateSaveDefectLocation', params );
     }
+
+    saveUpdateStandardClosure( params ){
+        return this.doPut( 'cm/updateSaveStandardClosure', params );
+    }
+
+    getStandardClosureList( params ){
+        return this.doPut( 'cm/getStandardClosureList', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
