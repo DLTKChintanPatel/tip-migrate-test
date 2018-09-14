@@ -1,3 +1,4 @@
+// LINT_TAG F926EDB96C3BA8F074C18DCFF0F24179C16169BCD891C51F89DC3F399E51468B
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';

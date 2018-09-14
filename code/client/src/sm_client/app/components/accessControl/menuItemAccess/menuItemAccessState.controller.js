@@ -1,3 +1,4 @@
+// LINT_TAG 13575FD2CAF2F6566B09C2F2F0369D1890A9FE99B3655D5264EDBBC38E7FAF6B
 'use strict';
 import MenuItemAccessController from './menuItemAccess.controller'
 

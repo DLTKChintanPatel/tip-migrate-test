@@ -1,10 +1,11 @@
+// LINT_TAG B6066C116403D3AEC762CAD517F3A8A0E4AFB68751ED279C7B35A4B1772D98E6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
-
+var multiSelect = false;
 class DefectCodeFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
         this.name = 'defectCodeFindForm';
@@ -87,7 +88,12 @@ class DefectCodeFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.defectCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.defectCodeListGridContainer ).option( 'selection.mode', 'single' );
+            }   
             var dataGrid = getGridInstance(this.defectCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -292,10 +298,20 @@ class DefectCodeFindFormController{
 
 }
 
-export function openDefectCodeFindForm(pageScope, type){
+export function openDefectCodeFindForm(pageScope, type,  selectionModeMultiple){
     angular.element('#defectCodeFindForm').modal("show")
     parentScope = pageScope;
     moduleType = type;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
     angular.element('#defectCodeQuery').trigger('click');
 }
 

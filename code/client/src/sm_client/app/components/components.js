@@ -1,9 +1,10 @@
-// LINT_TAG 810165E2A3FB34FBA03B1E230ECE313448F55303A38571A170FA973F05B42E85
+// LINT_TAG 91A7747870B288EEAFE39BD91ACBCC1A81ED944ECCBFA431920D2AA4D6B435ED
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
+import './nonconformance/ncadministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -50,6 +51,7 @@ export default angular.module( 'app.components', [
     'app.nctypesetup',
     'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
+    'app.defectlocationtodefectrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',

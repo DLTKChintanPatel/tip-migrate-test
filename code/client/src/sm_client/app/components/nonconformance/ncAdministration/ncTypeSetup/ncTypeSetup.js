@@ -1,3 +1,4 @@
+// LINT_TAG 92D55708CAE11E917457F74C530FD8A58BF40A65AB4FB835D8F96EB87DF40DF9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,6 +10,7 @@ import nctypesetupDomain from './ncTypeSetup.domain';
 import nctypesetupService from './ncTypeSetup.svc';
 
 import ncTypeSetupActivation from './ncTypeSetupActivation/ncTypeSetupActivation';
+import ncTypeSetupUiConfig from './ncTypeSetupUiConfig/ncTypeSetupUiConfig';
 import ncTypeSetupIntegration from './ncTypeSetupIntegration/ncTypeSetupIntegration';
 import ncTypeSetupNcTypeList from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList';
 import ncTypeSetupCodeUsage from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage';
@@ -28,6 +30,7 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.bootstrap',
     ncTypeSetupNcTypeList.name,
     ncTypeSetupActivation.name,
+    ncTypeSetupUiConfig.name,
     ncTypeSetupIntegration.name,
     ncTypeSetupCodeUsage.name,
 	ncTypeSetupPopup.name,

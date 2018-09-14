@@ -1,4 +1,4 @@
-// LINT_TAG C138596E1A1882CA155C00C739480ED4EA1A216058690918D445FC6C21982620
+// LINT_TAG 8DE0A6A9E9F7699010FE8844E7030CC6587D0C35920D9EB58A1527A835CEC9D5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -10,7 +10,7 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncDispositionController extends NonconformanceController {
-    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
         super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
         this.name = 'ncDisposition';
@@ -35,6 +35,11 @@ class ncDispositionController extends NonconformanceController {
         this.isFirstLoad = false;
         this.taskPlanEnable = false;
         this.isFromNcUIConfig = false;
+        if ( this.$state.current.name.includes('nctypesetupuiconfig') ) {
+            this.isFromNcUIConfig = true;
+            this.domain.clear();
+            this.domain.setNcType( nctypesetupdomain.ncType );
+        }
         this.defaultContacts = [];
         this.traceGridData = [];
         this.assignGridData = [];
@@ -95,7 +100,7 @@ class ncDispositionController extends NonconformanceController {
             this.getDefaultContacts();
         }
 
-        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.domain.getIsStateFromNcUIConfig() == true ) {
+        if ( ( self.ncRecord && self.ncRecord.ncsn ) || self.isFromNcUIConfig ) {
             self.activate();
         }
 
@@ -228,7 +233,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     generateLetterList () {
-        if ( this.domain.getIsStateFromNcUIConfig() == false && this.ncRecord ) {
+        if ( !this.isFromNcUIConfig && this.ncRecord ) {
             this.letterList = [];
             let i = 0;
             let letter;
@@ -337,6 +342,11 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":         "costOfQuality",
                 "drawRedBorder":     false,
                 "ngChangeEventName": "dataModified",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    true,
+                "isLookupIconVisible":      false,
+                "isNallIconVisible":        false,
+                "isValidationIconVisible":  false
             },
             {
                 "id":                "subtierSupplier",
@@ -349,6 +359,11 @@ class ncDispositionController extends NonconformanceController {
                 "width":             'col-xs-6 col-sm-3 col-md-3',
                 "dropdownselection": "subtierSupplierList",
                 "ngChangeEventName": "dataModified",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      false,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  false
             },
             {
                 "id":                "disposition",
@@ -468,7 +483,7 @@ class ncDispositionController extends NonconformanceController {
 
     /** bindDataToScreen binds the Nc Dispsotion information to the UI: Fields, grids and the Nc Dispsotion Objective attachment bar. */
     bindDataToScreen () {
-        if ( this.domain.getIsStateFromNcUIConfig() == false ) {
+        if ( !this.isFromNcUIConfig ) {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
@@ -537,6 +552,9 @@ class ncDispositionController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
     }
 
@@ -551,9 +569,11 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
 
-            this.isNcNonTraceable = (this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
-            this.setElementState("lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F");
-
+            if( this.ncRecord ) {
+                this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
+                this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );    
+            }
+            
             let validate = "O";
             validate = (this.ncType.activateDis == 'T' || this.ncType.activateDispositionManager == 'T') ? "O" : "D";
             this.setElementState("detailTaskPlanReq", (this.ncPwAdmin.allowEditTaskPlanReq == 'F') ? "T" : "F", validate, "F");
@@ -567,6 +587,31 @@ class ncDispositionController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
+    }
+
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateNcType( scope ) {
+        let self = scope;
+        self.ncType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired? "T" : "F";
+        self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        super.activateTypeCodeSetup( combinedArrayOfAllSection );
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+        super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
     isNullOrEmpty ( field ) {
@@ -1578,12 +1623,15 @@ class ncDispositionController extends NonconformanceController {
                 self.isFirstLoad = true;
             }
             self.enableDisableFields();
+            if( this.isFromNcUIConfig ) {
+                this.uiConfigSetup(); //Only for NcType maintenance
+            }
         } );
     }
 
     determineCanEditThisStatus() {
         super.setHeaderInfo(this.ncRecord, this.parentScope);
-        if (this.domain.getIsStateFromNcUIConfig() == true) {
+        if (this.isFromNcUIConfig) {
             this.setIsStatusViewOnly(true);
             this.isFromNcUIConfig = true;
             this.scope.highestLine = '';

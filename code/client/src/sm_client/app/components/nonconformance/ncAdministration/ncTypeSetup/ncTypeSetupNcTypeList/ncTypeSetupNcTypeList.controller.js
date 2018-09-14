@@ -1,6 +1,8 @@
+// LINT_TAG 21EC914449DB7A8EB6CDBB79F048C5631E7BA4D3713BCB2FF1720FC975AD8B2A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
+import GridController from '../../../../grid/grid.controller';
 
 class ncTypeSetupNcTypeListController extends ncTypeSetupController {
     constructor(ncTypeSetupNcTypeListService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
@@ -12,7 +14,52 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+
+        this.ncTypeListGridContainer = 'ncTypeListGridContainer';
+        this.ncTypeListGridConfig = null;
+
+        this.$state = $state;
+        this.getNcTypeList();
     }
+
+    getNcTypeList () {
+        //Clear domain data
+        this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
+        this.ncTypeSetupNcTypeListService.getNcTypeList()
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    this.ncTypeListGridData = data.ncTypeList;
+                    // angular.element('#NcTypeSelect').modal('show');
+                }
+            } );
+    }
+
+    getNcTypeListGridConfigs () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.ncTypeSetupNcTypeListService.getNcTypeListGridColumns( this.vari[0] );
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e); 
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                let selectedRow = e.component.getSelectedRowsData(0)[0];
+                if( selectedRow ){
+                    this.domain.ncType = selectedRow
+                }
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            this.domain.ncType = e.data;
+        };
+        return gridConfig;
+    }
+
 }
 
 export default ncTypeSetupNcTypeListController;

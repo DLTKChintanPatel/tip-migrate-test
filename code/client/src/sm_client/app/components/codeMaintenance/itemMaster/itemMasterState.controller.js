@@ -1,3 +1,4 @@
+// LINT_TAG 24BE0B994BA1A73EE2452FA016C8A9DFEADEC230A7359CFF15B03536C4F7242
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from './itemMaster.controller';

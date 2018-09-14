@@ -1,4 +1,4 @@
-// LINT_TAG 9F0B2441073554CAF713BCC76C29E819B311E82DE4628DA08078A247D4BD6539
+// LINT_TAG BAE6828A726024F7F1818132B4817A27706CAFD1676E5AF26566F747E0AA39AA
 /**
  * Base controller class
  */
@@ -438,13 +438,42 @@ class ComponentController {
 
     /** Set the screen in view only mode */
     setScreenViewOnly ( allSections ) {
-        let lookUpMap = {};
         let tempLayoutArray = allSections;
         for ( let j = 0; j < tempLayoutArray.length; j++ ) {
             if ( tempLayoutArray[j] ) {
                 for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
                     if ( temp[i] ) {
                         temp[i].isReadOnly = true;
+                    }
+                }
+            }
+        }
+    }
+
+    /** Set the typeCodeSetup to true*/
+    activateTypeCodeSetup ( allSections ) {
+        let tempLayoutArray = allSections;
+        for ( let j = 0; j < tempLayoutArray.length; j++ ) {
+            if ( tempLayoutArray[j] ) {
+                for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
+                    if ( temp[i] ) {
+                        temp[i].typeCodeSetup = true;
+                    }
+                }
+            }
+        }
+    }
+
+    /** Set the typeCodeChage event*/
+    assignTypeCodeChangeEvent ( combinedArrayOfAllSection, typeCodeValueChangeEvent ) {
+        let tempLayoutArray = combinedArrayOfAllSection;
+        for ( let j = 0; j < tempLayoutArray.length; j++ ) {
+            if ( tempLayoutArray[j] ) {
+                for ( let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++ ) {
+                    if ( temp[i] ) {
+                        temp[i].typeCodeChangeEvent = ( ) => {
+                            typeCodeValueChangeEvent( this );
+                        };
                     }
                 }
             }
