@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -60,6 +61,12 @@ import org.springframework.stereotype.Service;
 
 @Service(value = "CommonCodeMaintService")
 public class CommonCodeMaintService {
+        
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -233,6 +240,8 @@ public class CommonCodeMaintService {
         if(request.isTextUpdated() == true){
             request.getClosureRecord().setStandCloseMtsn(memoService.saveMemo("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
         }
+        request.getClosureRecord().setLoginid(userInfo.getLoginId());
+        request.getClosureRecord().setNdate(dateUtils.getCurrentDBDate());
         Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
         response.setClosureRecord(standardClosureDAO.getStandardClosure(request.getClosureRecord().getBusinessUnit(), uniquesn));
         return response;
