@@ -1,3 +1,4 @@
+// LINT_TAG 63A5BE46AEAF34CFBA7E712798FD182FA5C8F1A7F128C0B6AAFCCCD3C1A78C64
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
