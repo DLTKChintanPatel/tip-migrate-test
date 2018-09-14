@@ -7,6 +7,11 @@ package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
+import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,7 +44,66 @@ public class ItemMasterCodeMaintController {
             }
         } catch (Throwable e) {
             response = new GetItemMasterQueryResponseDTO();
-            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/createOrUpdateItemMaster", method = RequestMethod.PUT)
+    public @ResponseBody SaveItemMasterRequestDTO saveOrUpdateItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
+        SaveItemMasterRequestDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = itemMasterService.createOrUpdateItemMaster(req);
+            }
+        } catch (Throwable e) {
+            response = new SaveItemMasterRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/deleteItemMasterRecord", method = RequestMethod.PUT)
+    public @ResponseBody SaveItemMasterRequestDTO deleteItemMasterRecord(@RequestBody SaveItemMasterRequestDTO req) {
+        SaveItemMasterRequestDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = itemMasterService.deleteItemMasterRecord(req);
+            }
+        } catch (Throwable e) {
+            response = new SaveItemMasterRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/getOpportunityCountList", method = RequestMethod.PUT)
+    public @ResponseBody GetPnToOpeationRelListResponseDTO getOpportunityCountList(@RequestBody GetPnToOpeationRelListRequestDTO req) {
+        GetPnToOpeationRelListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = itemMasterService.getPnToOperationByPnList(req);
+            }
+        } catch (Throwable e) {
+            response = new GetPnToOpeationRelListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/getAlernatePartList", method = RequestMethod.PUT)
+    public @ResponseBody GetAlternatePartListResponseDTO getAlernatePartList(@RequestBody GetAlternatePartListRequestDTO req) {
+        GetAlternatePartListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = itemMasterService.getAlternatePartListByPn(req);
+            }
+        } catch (Throwable e) {
+            response = new GetAlternatePartListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

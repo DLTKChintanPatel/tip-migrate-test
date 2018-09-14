@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
@@ -369,6 +370,27 @@ public class ItemDAO extends BaseDAO {
         GItemMaster gItemMaster = (GItemMaster) query.uniqueResult();
         return gItemMaster;
     }
+    
+    public void saveOrUpdateItemMaster(GItemMaster gItemMaster, boolean isRecordNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isRecordNew) {
+                session.save(gItemMaster);
+            } else {
+                session.update(gItemMaster);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
     
     public GItemMaster getItemMaster(String partNumber, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
@@ -2131,6 +2153,16 @@ public class ItemDAO extends BaseDAO {
         
         response.setItemMasterList(itemMasterList);
         return response;
+    }
+    
+    public List<GPnToOperation> getPnToOperationByPnList(String businessUnit, String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GPnToOperation.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        
+        return (List<GPnToOperation>)  cr.list();
     }
      
 }

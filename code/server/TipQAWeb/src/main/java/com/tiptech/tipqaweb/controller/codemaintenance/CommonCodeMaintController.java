@@ -9,9 +9,17 @@ package com.tiptech.tipqaweb.controller.codemaintenance;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -202,6 +210,70 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new DispositionCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveDefectLocation", method = RequestMethod.PUT)
+    public DefectLocationUpdateResponseDTO updateSaveLocationCode(@RequestBody DefectLocationUpdateRequestDTO request) {
+        DefectLocationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveDefectLocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DefectLocationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getDefectLocationList", method = RequestMethod.PUT)
+    public DefectLocationListResponseDTO getDefectLocationList(@RequestBody DefectLocationListRequestDTO request) {
+        DefectLocationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getDefectLocationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DefectLocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getStandardClosureList", method = RequestMethod.PUT)
+    public StandardClosureListResponseDTO getStandardClosureList(@RequestBody StandardClosureListRequestDTO request) {
+        StandardClosureListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getStandardClosureList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardClosureListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveStandardClosure", method = RequestMethod.PUT)
+    public StandardClosureUpdateResponseDTO updateSaveStandardClosure(@RequestBody StandardClosureUpdateRequestDTO request) {
+        StandardClosureUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveStandardClosure(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardClosureUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }
