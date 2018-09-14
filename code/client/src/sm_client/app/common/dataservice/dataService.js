@@ -2833,6 +2833,22 @@ class DataService {
         return this.doPut( 'itemMaster/getItemMaster', params );
     }
 
+    getOpportunityCountDataForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getOpportunityCountList', params );
+    }
+
+    getAlternatePartListForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getAlernatePartList', params );
+    }
+
+    createOrUpdateItemMaster ( params ) {
+        return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
+    }
+
+    deleteItemMasterRecord ( params ) {
+        return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
+    }
+
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );
     }
