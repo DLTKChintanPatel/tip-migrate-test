@@ -1,4 +1,4 @@
-// LINT_TAG 4C7040C09C6A17C40CAC0037708E68347B7B403494374C64475342A6397275C1
+// LINT_TAG 5ACE2EF78F0CBCB7902F90A29D095E168FFDFB24D148E9DD2EB6E92E848DC9A9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -21,6 +21,7 @@ import correctiveActionCode from './correctiveActionCode/correctiveActionCode';
 import designAuthority from './designAuthority/designAuthority';
 import defectCode from './defectCode/defectCode';
 import dispositionCode from './dispositionCode/dispositionCode';
+import defectLocation from './defectLocation/defectLocation';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -38,6 +39,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         designAuthority.name,
         defectCode.name,
         dispositionCode.name,
+        defectLocation.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

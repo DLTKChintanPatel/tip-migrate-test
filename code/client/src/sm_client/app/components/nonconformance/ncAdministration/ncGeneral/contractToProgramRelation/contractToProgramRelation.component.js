@@ -1,4 +1,4 @@
-// LINT_TAG 47952A51F6856C72E6C07A2D55EC11B6E4C16AF2BCB8F143A1271847E0D06648
+// LINT_TAG 906B34C75A9CD81523E0CEB8723BA50FBC83D77BA55E51FDE524C2AF700B9FD5
 'use strict';
 import template from './contractToProgramRelation.html!text';
 import controller from './contractToProgramRelationState.controller';
