@@ -1,4 +1,4 @@
-// LINT_TAG B2BA24554AED84D9AD1077B49C9105A11CFA4F876592354E506AC5182A26387A
+// LINT_TAG A2CE3F15314C2689D462D1F6DDA28BB04DCC78036C898FA3CA4F3C13715DEE0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;

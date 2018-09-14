@@ -1,4 +1,4 @@
-// LINT_TAG 38343F58B4DFFC3D2F72B7ABEFD4980D558117AD6EA7E983EFD5D81F459C1044
+// LINT_TAG 7AAFC5D087D57C429782B9FD4E368DB46DAF9A6FE3F677F128D66D31F1D5968E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class SubscriptionController {
 
     @RequestMapping(value = "/subscription/getNcSubscriptionList", method = RequestMethod.PUT)
     public @ResponseBody
-    NcSubscriptionListResponseDTO createNonconformance(@RequestBody NcSubscriptionListRequestDTO aRequest) {
+    NcSubscriptionListResponseDTO getNcSubscriptionList(@RequestBody NcSubscriptionListRequestDTO aRequest) {
         NcSubscriptionListResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
