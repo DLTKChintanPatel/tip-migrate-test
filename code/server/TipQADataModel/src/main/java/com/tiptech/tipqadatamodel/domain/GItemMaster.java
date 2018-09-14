@@ -106,13 +106,13 @@ public class GItemMaster  implements java.io.Serializable {
     private String allowSnSpecialChars;
     private String allowDupLlForAQty;//Added for issue 31427.
     private Long allowDupLlForQty;//Added for issue 31427.
+    private Long receivingOpportunityCount;
      // Non db fields
      private boolean itemMakeBoolean;
      private boolean itemBuyBoolean;
      private boolean inspRequiredBoolean;
      private boolean riPlanningRequiredBoolean;
      private String itemTypeFullName;
-     private Long receivingOpportunityCount;
 
     public GItemMaster() {
         super();
@@ -787,9 +787,4 @@ public class GItemMaster  implements java.io.Serializable {
         this.receivingOpportunityCount = receivingOpportunityCount;
     }
 
-    
-
-
 }
-
-
