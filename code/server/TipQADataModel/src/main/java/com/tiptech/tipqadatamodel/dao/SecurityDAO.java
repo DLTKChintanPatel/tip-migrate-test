@@ -1,3 +1,4 @@
+// LINT_TAG 3F5A19D9BD070CFD511192B8A67153620CD65484C632E270D9DB6067DB7630A6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;

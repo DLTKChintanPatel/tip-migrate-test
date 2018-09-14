@@ -1,3 +1,4 @@
+// LINT_TAG BCDB411FFD735E76914EB55511FC55480666CD8723134082434C84E07D9E92CE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
@@ -12,6 +13,7 @@ public class ContractLocationRelSaveRequestDTO extends BaseRequestDTO {
 
     private List<GContractLocationRel> gContractLocationRel;
     private String contract;
+    private long oldRecordKey;
 
     public List<GContractLocationRel> getgContractLocationRel() {
         return gContractLocationRel;
@@ -30,4 +32,12 @@ public class ContractLocationRelSaveRequestDTO extends BaseRequestDTO {
         this.contract = contract;
     }
 
+    public long getOldRecordKey() {
+        return oldRecordKey;
+    }
+
+    public void setOldRecordKey(long oldRecordKey) {
+        this.oldRecordKey = oldRecordKey;
+    }
+    
 }

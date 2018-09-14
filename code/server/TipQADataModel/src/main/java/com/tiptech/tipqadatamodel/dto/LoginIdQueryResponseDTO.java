@@ -1,3 +1,4 @@
+// LINT_TAG CB98018704E061C634DB1B430C98EB550A83F689826683DF20D3DB1E5B9824D4
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
