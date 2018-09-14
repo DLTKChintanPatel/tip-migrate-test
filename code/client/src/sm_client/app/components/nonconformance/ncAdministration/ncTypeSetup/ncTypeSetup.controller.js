@@ -1,4 +1,4 @@
-// LINT_TAG 759147059E58BE31C21C4B9BFB564EB0974A224682B55C82612EB0401D0E9298
+// LINT_TAG 70B460FFD55F15B8B3C46BD548071D7F886F3E4F55A694CD1A22B839682E7FB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,6 +15,19 @@ class NcTypeSetupController extends ComponentController {
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
 
+        $scope.$on( 'tip:logout', () => {
+            $log.info( "ncCauseCorrective tip:logout" );
+            this.removeOrAddListeners( false );
+            var doLogout = this.cleanup( "tip:logout" );
+            if ( angular.isUndefined( doLogout ) ) {
+                doLogout = true;
+            }
+            if ( doLogout ) {
+                this.logout( true );
+            } else {
+                this.springlogout();
+            }
+        } );
     }
 }
 

@@ -1,3 +1,4 @@
+// LINT_TAG 31C5CEE3171791D77ADFFA79FF7D9F92DD670B11310B9C373355EB5A2AC56952
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller'

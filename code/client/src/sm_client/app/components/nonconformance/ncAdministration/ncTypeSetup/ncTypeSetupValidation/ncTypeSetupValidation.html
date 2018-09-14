@@ -1,1 +1,87 @@
-<div>VALIDATION WORKS</div>
+<div class="container-fluid white-bk">
+    <div class="col-sm-4">
+        <div class="row container-fluid tipitem margin-betn-divs form-group form-group-sm">
+            <label class="section-font-size-header ng-binding" ng-attr-title="{{vm.vari[0].KEY_FIELDS}}">{{vm.vari[0].KEY_FIELDS}}</label>
+            <div class="row equal-margin">
+                <div class="col-xs-9">
+                    <label ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.rnmbrValidate" ng-change="vm.domain.setEditedNcType('rnmbrValidate', vm.domain.ncType.rnmbrValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-xs-9">
+                    <label ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.woValidate" ng-change="vm.domain.setEditedNcType('woValidate', vm.domain.ncType.woValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-xs-9">
+                    <label ng-attr-title="{{vm.vari[0].REQUIRE_MATCHING_PART}}">{{vm.vari[0].REQUIRE_MATCHING_PART}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.forceMatchingPart" ng-change="vm.domain.setEditedNcType('forceMatchingPart', vm.domain.ncType.forceMatchingPart);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8 col-md-6" style="margin-bottom:35px;">
+        <div class="row tipitem margin-betn-divs form-group form-group-sm">
+            <div>
+                <label class="section-font-size-header ng-binding">{{vm.vari[0].OPERATIONS_OR_ROUTING}}</label>
+                <div class="row equal-margin">
+                    <div class="col-xs-9">
+                        <label ng-attr-title="{{vm.vari[0].VALIDATE_OP_CODE_STEP_ORDER}}">{{vm.vari[0].VALIDATE_OP_CODE_STEP_ORDER}}</label>
+                    </div>
+                    <div class="col-xs-3">
+                        <select class="form-control pull-right" ng-model="vm.domain.ncType.validateRouting" ng-change="vm.domain.setEditedNcType('validateRouting', vm.domain.ncType.validateRouting);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                    </div>
+                </div>
+                <div class="equal-margin">
+                    <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.filterOpcodeFindForm" ng-change="vm.domain.setEditedNcType('filterOpcodeFindForm', vm.domain.ncType.filterOpcodeFindForm);"/>
+                    <label class "ng-binding">{{vm.vari[0].FILTER_OPERATION_BASED_ON_ROUTING}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <label class="section-font-size-header ng-binding">{{vm.vari[0].CLOSURE_COMMENTS}}</label>
+        <div class="row tipitem margin-betn-divs form-group form-group-sm">
+            <div class="row equal-margin">
+                <div class="col-xs-9">
+                    <label ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REQUIRED_CLOSURE_COMMENTS}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterClosureComment" ng-change="vm.domain.setEditedNcType('mustEnterClosureComment', vm.domain.ncType.mustEnterClosureComment);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                </div>
+            </div>
+            <div class="equal-margin">
+                <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.applyWclComntToEntireNc" ng-change="vm.domain.setEditedNcType('applyWclComntToEntireNc', vm.domain.ncType.applyWclComntToEntireNc);"/>
+                <label class "ng-binding">{{vm.vari[0].APPLY_CLOSURE_COMMENTS_TO_ALL}}</label>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8 col-md-6">
+        <div class="row tipitem margin-betn-divs form-group form-group-sm">
+            <div class="row equal-margin">
+                <div class="col-xs-9">
+                    <label ng-attr-title="{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}">{{vm.vari[0].REQUIRED_NONCONFORMANCE_DESCRIPTION}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterNonconformDesc" ng-change="vm.domain.setEditedNcType('mustEnterNonconformDesc', vm.domain.ncType.mustEnterClosureComment);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                </div>
+            </div>
+            <div class="row equal-margin">
+                <div class="col-xs-9">
+                    <label ng-attr-title="{{vm.vari[0].MUST_ENTER_INVESTIGATION}}">{{vm.vari[0].MUST_ENTER_INVESTIGATION}}</label>
+                </div>
+                <div class="col-xs-3">
+                    <select class="form-control pull-right" ng-model="vm.domain.ncType.mustEnterInvestigation" ng-change="vm.domain.setEditedNcType('mustEnterInvestigation', vm.domain.ncType.mustEnterInvestigation);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.nmpOptions"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

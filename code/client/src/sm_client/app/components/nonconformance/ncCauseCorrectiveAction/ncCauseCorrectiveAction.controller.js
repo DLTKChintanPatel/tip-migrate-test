@@ -1,4 +1,4 @@
-// LINT_TAG EF38316DAA23DE4B3B047CF629CC07BFE6457BABCEFF41FB93265DED1B6D1393
+// LINT_TAG 4228DA5466B2484B630718F8B31E4060D9279026FA19FC47E3C9267148ED0878
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -256,7 +256,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "subtierSupplier",
                 "width":             'col-xs-6 col-sm-3 col-md-3',
-                "dropdownselection": "subtierSupplierList"
+                "dropdownselection": "subtierSupplierList",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      false,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  false
             },
             {
                 "id":                      "causeDescription",
@@ -308,7 +313,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         }
         this.updateWithNcRecord(this.ncDomainData.ncRecord);
-        this.checkModifyNclineC();
+        //If user is coming from NC Type then don't worry about the NC data
+        if( this.ncRecord ) {
+            this.checkModifyNclineC();
+        }
         this.loadUILayout();
     }
 
@@ -875,6 +883,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             }
 
             this.enableDisableFields();
+            if( this.isFromNcUIConfig ) {
+                this.uiConfigSetup(); //Only for NcType maintenance
+            }
             // this.updateViews();
         } );
     }
@@ -886,6 +897,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
+        this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
     }
 
@@ -899,6 +913,30 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
     }
+    }
+
+    /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateNcType( scope ) {
+        let self = scope;
+        self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+    }
+
+    /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
+        super.activateTypeCodeSetup( combinedArrayOfAllSection );
+    }
+
+    /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
+        super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
     /** Save UI layout configuration into the database */

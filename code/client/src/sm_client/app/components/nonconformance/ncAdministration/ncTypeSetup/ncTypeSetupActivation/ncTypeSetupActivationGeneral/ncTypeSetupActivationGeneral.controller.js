@@ -1,4 +1,4 @@
-// LINT_TAG 72B0D6F54C61B2E0DFA2B7270F3B5EC974082EF84732A5083E90C4E1F9A69106
+// LINT_TAG 4FC51D0C88E76B70EF59C43C93FD415157C0AF4308F727E20AB73FE7CCDAF5B8
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -15,6 +15,7 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.prcOptions = ['P','R','C'];
         this.nmpOptions = ['N','M','P'];
+        this.findFormField = "";
         //this.setDefaults();
         
     }
@@ -103,6 +104,22 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAllocateRiSnTrace', 'F');
         }
     }
+    
+    enableApprovalRelationEdit(val){
+        if(val == 'T'){
+            angular.element('#activateApprovalRelationCheckedModal').modal('show');
+        }else if(val == 'F'){
+            angular.element('#activateApprovalRelationUncheckedModal').modal('show');
+        }
+    }
+
+    activateApprovalRelationCheckedModalClickCancel(){
+        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'F');
+    }
+
+    activateApprovalRelationUncheckedModalClickCancel(){
+        this.domain.setNcTypeAndEditedType('enableApprovalRelation', 'T');
+    }
 
     applyTaskPlanToEntireNcEdit(val){
         this.domain.setEditedNcType('applyTaskPlanToEntireNc', val);
@@ -118,6 +135,7 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         }
     }
 
+    
 }
 
 export default ncTypeSetupActivationGeneralController;
