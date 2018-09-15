@@ -1,4 +1,4 @@
-// LINT_TAG 62F181EA1F77E5F88A8C51D9A1BE50C7F0B9854290EEDBFA219BC8229D06F1E
+// LINT_TAG 6FC06CF4E67605F19A1FB441FD49F249D531176EA9C98D722024056E316E1D77
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -43,7 +43,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         } );
 
         $scope.$on( 'UPDATE_DOMAIN_OBJ', function ( event, arg ) {
-            // self.updateDomainCritObjectOnTabChange();
+            self.updateDomainItemMasterObjectOnTabChange();
         } );
 
         $scope.$on( 'CREATE_NEW_CRIT', function ( event, arg ) {
@@ -80,25 +80,20 @@ class ItemMasterPartNumber extends ItemMasterController {
     }
 
     manageScreenAccess () {
-        // this.isToolNumberDisable = false;
-        // this.isScreenReadOnly = false;
-        // this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedCritRecord ? false : true;
-        // if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
-        //     this.isScreenReadOnly = true;
-        //     $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
-        //     this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
-        //     this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        //     this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
-        //     this.itemmasterdomain.deleteDisable = true
-        //     if(this.itemmasterdomain.accessType != "E"){
-        //         this.itemmasterdomain.createNewDisable = true
-        //         this.itemmasterdomain.deleteDisable = true
-        //     }
-        // }
-        // else if(this.itemmasterdomain.modifiedCritRecord){
-        //     this.itemmasterdomain.createNewDisable = true
-        //     this.itemmasterdomain.deleteDisable = true
-        // }
+        this.isScreenReadOnly = false;
+        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
+        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+            this.isScreenReadOnly = true;
+            this.itemmasterdomain.deleteDisable = true
+            if(this.itemmasterdomain.accessType != "E"){
+                this.itemmasterdomain.createNewDisable = true
+                this.itemmasterdomain.deleteDisable = true
+            }
+        }
+        else if(this.itemmasterdomain.modifiedItemMasterRecord){
+            this.itemmasterdomain.createNewDisable = true
+            this.itemmasterdomain.deleteDisable = true
+        }
     }
 
     convertStringToBoolean ( property ) {
@@ -109,15 +104,15 @@ class ItemMasterPartNumber extends ItemMasterController {
         return property == true ? "T" : "F";
     }
 
-    updateDomainCritObjectOnTabChange () {
+    updateDomainItemMasterObjectOnTabChange () {
         if ( this.itemMasterRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 this.itemMasterRecord.dateExpires = this.dateToFrmtDate( this.itemMasterRecord.dateExpires );
-                this.itemmasterdomain.modifiedCritRecord = this.itemMasterRecord;
+                this.itemmasterdomain.modifiedItemMasterRecord = this.itemMasterRecord;
             }
             else{
-                this.itemmasterdomain.modifiedCritRecord = this.itemmasterdomain.modifiedCritRecord? this.itemmasterdomain.modifiedCritRecord: null;
+                this.itemmasterdomain.modifiedItemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord? this.itemmasterdomain.modifiedItemMasterRecord: null;
             }
         }
     }
@@ -208,13 +203,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                // if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.itemmasterdomain.modifiedCritRecord )) {
-                //     event.preventDefault();
-                //     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                //     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
-                // } else {
-                //     this.updateDomainCritObjectOnTabChange();
-                // }
+                if ( this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#itemMasterPnWarningModal' ).modal( 'show' );
+                } else {
+                    this.updateDomainItemMasterObjectOnTabChange();
+                }
                 doLogout = false;
 
                 break;

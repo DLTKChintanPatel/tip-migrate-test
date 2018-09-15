@@ -1,4 +1,4 @@
-// LINT_TAG BB842FDD9FF83807CFA2B7EE3AA2DC22B74249851D38870E72BAAF2E61D8765B
+// LINT_TAG 3E9D79B04E1F0D88E072249C086F42ADB9105866E8A6C0BF34B91D3D18E9B395
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2853,6 +2853,22 @@ class DataService {
         return this.doPut( 'itemMaster/getItemMaster', params );
     }
 
+    getOpportunityCountDataForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getOpportunityCountList', params );
+    }
+
+    getAlternatePartListForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getAlernatePartList', params );
+    }
+
+    createOrUpdateItemMaster ( params ) {
+        return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
+    }
+
+    deleteItemMasterRecord ( params ) {
+        return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
+    }
+
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );
     }
@@ -3452,6 +3468,23 @@ class DataService {
     saveDefectLocationToDefectCode ( params ) {
         return this.doPut( 'ncGeneral/saveDefectLocationToDefectCode', params );
     }
+
+    getDefectLocationList( params ){
+        return this.doPut( 'cm/getDefectLocationList', params );
+    }
+
+    saveUpdateDefectLocation( params ){
+        return this.doPut( 'cm/updateSaveDefectLocation', params );
+    }
+
+    saveUpdateStandardClosure( params ){
+        return this.doPut( 'cm/updateSaveStandardClosure', params );
+    }
+
+    getStandardClosureList( params ){
+        return this.doPut( 'cm/getStandardClosureList', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

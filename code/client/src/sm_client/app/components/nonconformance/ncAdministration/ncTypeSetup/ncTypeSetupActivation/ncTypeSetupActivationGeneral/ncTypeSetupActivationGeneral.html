@@ -4,27 +4,33 @@
             <label class="section-font-size-header ng-binding">{{vm.vari[0].GENERAL}}</label>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-                <input type="text" class="form-control" maxlength="2" ng-model="vm.domain.ncType.typeCode" uppercase="true">
+                <input type="text" class="form-control" maxlength="2" ng-model="vm.domain.ncType.typeCode" uppercase="true"
+                ng-change="vm.domain.setEditedNcType('typeCode', vm.domain.ncType.typeCode);" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" style="max-width:60px" ng-options="x for x in vm.prcOptions"/>
+                <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" style="max-width:60px" ng-options="x for x in vm.prcOptions"
+                ng-change="vm.domain.setEditedNcType('typeSrClass', vm.domain.ncType.typeSrClass);" />
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeDesc" >
+                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeDesc" 
+                ng-change="vm.domain.setEditedNcType('typeDesc', vm.domain.ncType.typeDesc);" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                <input type="number" step="1" class="form-control" ng-model="vm.domain.ncType.typeOrder">
+                <input type="number" step="1" class="form-control" ng-model="vm.domain.ncType.typeOrder"
+                ng-change="vm.domain.setEditedNcType('typeOrder', vm.domain.ncType.typeOrder);" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeAdmin">
+                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeAdmin"
+                ng-change="vm.domain.setEditedNcType('typeAdmin', vm.domain.ncType.typeAdmin);" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REPORT_TITLE}}">{{vm.vari[0].REPORT_TITLE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeSpecTitle">
+                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeSpecTitle"
+                ng-change="vm.domain.setEditedNcType('typeSpecTitle', vm.domain.ncType.typeSpecTitle);" >
             </div>
         </div>
     </div>
@@ -157,8 +163,8 @@
                 <label>{{vm.vari[0].NCTYPE_PHYSICAL_ACCOUNTABILITY}}</label>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PREV_CLOSE_NOT_CHECKED_IN}}">{{vm.vari[0].PREV_CLOSE_NOT_CHECKED_IN}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
+                <label ng-attr-title="{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
+                <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" ng-change="vm.domain.setEditedNcType('prevCloseNotCheckedIn', vm.domain.ncType.prevCloseNotCheckedIn)" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/>
             </div>
         </div>
         <div class="tipitem margin-betn-divs">
@@ -240,7 +246,8 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}">{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.mustEnterTaskResults" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/><!--set default-->
+                <select class="form-control" ng-model="vm.domain.ncType.mustEnterTaskResults" style="max-width:60px" ng-options="x for x in vm.nmpOptions"
+                ng-change="vm.domain.setEditedNcType('mustEnterTaskResults', vm.domain.ncType.mustEnterTaskResults)"/>
             </div>
             <div>
                 <input type="checkbox" id="autoCloseAfterTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
@@ -254,7 +261,13 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vm.vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.reqAssignBeforeComplete" style="max-width:60px" ng-options="x for x in vm.nmpOptions"/><!--set default-->
+                <select class="form-control" ng-model="vm.domain.ncType.reqAssignBeforeComplete" style="max-width:60px" ng-options="x for x in vm.nmpOptions"
+                ng-change="vm.domain.setEditedNcType('reqAssignBeforeComplete', vm.domain.ncType.reqAssignBeforeComplete)"/>
+            </div>
+            <div>
+                <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.enableApprovalRelationEdit(vm.domain.ncType.enableApprovalRelation)"/>
+                <label>{{vm.vari[0].NCTYPE_ENABLE_APPROVAL_RELATION}}</label>
             </div>
             <div class="tipitem margin-betn-divs">
                 <label class="section-font-size-header ng-binding">{{vm.vari[0].SELECT_ONLY_ONE}}</label>
@@ -267,12 +280,7 @@
                     <input type="checkbox" id="consolidateTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.consolidateTaskPlan" ng-change="vm.consolidateTaskPlanEdit(vm.domain.ncType.consolidateTaskPlan);"/>
                     <label>{{vm.vari[0].NCTYPE_CONSOLIDATE_TASK_PLAN}}</label>
-                </div>
-                <div>
-                    <input type="checkbox" id="enableApprovalRelation" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.domain.ncType.enableApprovalRelation" ng-change="vm.domain.setEditedNcType('enableApprovalRelation', vm.domain.ncType.enableApprovalRelation);"/>
-                    <label>{{vm.vari[0].NCTYPE_ENABLE_APPROVAL_RELATION}}</label>
-                </div>
+                </div>                
             </div>
             <div class="container-fluid tipitem margin-betn-divs">
                 <label class="col-xs-12 ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN}}</label>
@@ -294,3 +302,29 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="activateApprovalRelationCheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.vari[0].NCTYPE_ACTIVATE_APPROVAL_WARN}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationCheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="activateApprovalRelationUncheckedModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.vari[0].NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click= "vm.activateApprovalRelationUncheckedModalClickCancel()" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 55px;">{{vm.vari[0].NO}}</div></button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>

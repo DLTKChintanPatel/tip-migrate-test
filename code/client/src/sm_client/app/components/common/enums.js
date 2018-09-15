@@ -1,4 +1,4 @@
-// LINT_TAG D92050B778EA568ED415A976CCC0B4EBFB67D1E52A1D98FD7E42EAFEFEF719DE
+// LINT_TAG C21F63020858ED915AE92DF32164789140801EA40D3BAA7F3A7710A615CBBD52
 'use strict';
 
 class Enums {
@@ -276,6 +276,10 @@ class Enums {
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
         this.ITEM_MASTER_LIST_GENERIC_NAME = "itemMasterListGenericName";
+        this.OPPORTUNITY_COUNT_LIST_GRID_CONTAINER = "opportunityCountListGridContainer";
+        this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
+        this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
+        this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4F3902CB4F5A8AC4ECE24AF7D5C2C5839852FA4BA20FD9056ADC2E5F8EDD2F31
+// LINT_TAG BC61AF528BED83FBC70CD430779EC19633B506F76F2BCC31A1F9B6AA2C16C759
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1361,9 +1361,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName": "dataModified",
             "isLockIconVisible":        true,
             "isRequiredIconVisible":    false,
-            "isLookupIconVisible":      true,
-            "isNallIconVisible":        true,
-            "isValidationIconVisible":  true
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "releaseNum",

@@ -1,4 +1,4 @@
-// LINT_TAG 4B3E4935FC6AC9773013A25379B2868AD4393FC527CC6E0B591727B034152238
+// LINT_TAG 706A3A6EDDFA544EB00B17D665EE5ABDC51D0BBE8A53924F1DCE24CFD0CA0CDC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,10 @@ import itemMasterService from './itemMaster.svc';
 import itemMasterQuery from './itemMasterQuery/itemMasterQuery';
 import itemMasterList from './itemMasterList/itemMasterList';
 import itemMasterPartNumber from './itemMasterPartNumber/itemMasterPartNumber';
+import itemMasterSnControl from './itemMasterSnControl/itemMasterSnControl';
+import itemMasterIntegration from './itemMasterIntegration/itemMasterIntegration';
+import itemMasterOpportunityCount from './itemMasterOpportunityCount/itemMasterOpportunityCount';
+import itemMasterAlternateParts from './itemMasterAlternateParts/itemMasterAlternateParts';
 import itemMasterDomain from './itemMaster.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
@@ -27,7 +31,11 @@ let itemMaster = angular.module('app.itemmaster', [
     'partnumberfindform','customerfindform',
     itemMasterQuery.name,
     itemMasterList.name,
-    itemMasterPartNumber.name
+    itemMasterPartNumber.name,
+    itemMasterSnControl.name,
+    itemMasterIntegration.name,
+    itemMasterOpportunityCount.name,
+    itemMasterAlternateParts.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

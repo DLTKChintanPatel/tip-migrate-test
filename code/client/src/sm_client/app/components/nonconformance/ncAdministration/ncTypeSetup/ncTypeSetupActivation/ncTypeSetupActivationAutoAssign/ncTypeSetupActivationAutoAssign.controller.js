@@ -1,7 +1,9 @@
-// LINT_TAG E3D7E3DDEEA7EF3C7D94C0E4DEA05FA82C995434DF907240B0A886875BDE20E6
+// LINT_TAG 1B1BAF926AB988EF24282F1279042608D207315C0CE1DFA198812F2EA374AE1
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
+import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openReassignModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
     constructor(ncTypeSetupActivationAutoAssignService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
@@ -133,7 +135,32 @@ class ncTypeSetupActivationAutoAssignController extends ncTypeSetupController {
             this.domain.autoAssignTaskplanWclEdit();
         }
     }
-    
+
+    loginIdFindFormModalOpen(field){
+        this.findFormField = field;
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(fieldValue){
+        angular.element('#loginIdQuery').modal('hide');
+        if(fieldValue[0].loginId != ''){
+            this.domain.setNcTypeAndEditedType(this.findFormField, fieldValue[0].loginId);
+        }
+    }
+
+    openReassignFindForm(field){
+        this.findFormField = field;
+        angular.element('#reassignModel').modal('show');
+        openReassignModal(null, this, "NC_TYPE_FIELD");
+    }
+
+    reassignNcTypeId(fieldValue){
+        if(fieldValue != ""){
+            this.domain.setNcTypeAndEditedType(this.findFormField, fieldValue);
+        }
+
+    }
 
 }
 
