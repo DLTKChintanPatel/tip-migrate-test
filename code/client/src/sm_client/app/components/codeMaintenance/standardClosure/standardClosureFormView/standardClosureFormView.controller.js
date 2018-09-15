@@ -13,9 +13,9 @@ class StandardClosureFormViewController extends StandardClosureController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.standardClosureService = standardclosureservice;
         this.domain = standardclosuredomain;
-        $("#standardClosureMemo").html("");
         this.record = {};
-
+        this.memoTextEdited = false;
+        this.memoText = "";
         this.standardClosureAttachSettings = {
             "isViewOnly": false,
             "moduleType": "NC",
@@ -40,7 +40,7 @@ class StandardClosureFormViewController extends StandardClosureController {
             "viewingDoc": false,
             "useDmTemplate": true
         };
-
+        $( "#standardClosureMemo" ).prop('contenteditable', false );
         this.setupAttachBars(this.standardClosureAttachSettings);
         this.setupAttachBars(this.closureDmAttachSettings);
 
@@ -50,13 +50,15 @@ class StandardClosureFormViewController extends StandardClosureController {
 
         if(this.domain.recordEdited){
             this.record.businessUnit = this.userData.businessUnit;
-            $("#standardClosureMemo").html("");
             self.record = {
                 businessUnit: self.userData.businessUnit,
                 standCloseMtsn: 0,
                 attachmentGrp: 0,
                 attachmentGrpTemplate: 0,
             }
+            $( "#standardClosureMemo" ).prop('contenteditable', true );
+            this.memoTextEdited = false;
+            this.memoText = "";
         }
 
         let self = this;
@@ -71,7 +73,7 @@ class StandardClosureFormViewController extends StandardClosureController {
             //     self.scope.$emit("SET_WARNING_MESS",self.vari[0].);
             //     angular.element('#warningMess').modal('show');
             // }
-            self.saveData(self.record, $("#standardClosureMemo").html(), true);
+            self.saveData(self.record, self.memoText, self.memoTextEdited);
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.recordChange();
@@ -84,7 +86,9 @@ class StandardClosureFormViewController extends StandardClosureController {
                 attachmentGrp: 0,
                 attachmentGrpTemplate: 0,
             }
-            $("#standardClosureMemo").html("");
+            self.memoText = "";
+            $( "#standardClosureMemo" ).prop('contenteditable', true );
+            self.memoTextEdited = false;
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.recordChange();
@@ -105,8 +109,13 @@ class StandardClosureFormViewController extends StandardClosureController {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.standardClosureAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.closureDmAttachSettings.attachmentGrp = this.record.attachmentGrpTemplate;
-        $("#standardClosureMemo").html("");
 
+        if(this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
+            $( "#standardClosureMemo" ).prop('contenteditable', false );
+        }else{
+            $( "#standardClosureMemo" ).prop('contenteditable', true );
+        }
+        this.memoTextEdited = false;
         if(this.record.standCloseMtsn && this.record.standCloseMtsn > 0){
             let params = {
                 rStatus: "A",
@@ -121,9 +130,11 @@ class StandardClosureFormViewController extends StandardClosureController {
                         this.scope.$emit("SET_WARNING_MESS",data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        $("#standardClosureMemo").html(data.data.memoHtml);
+                        this.memoText = data.data.memoHtml;
                     }
                 } );
+            }else{
+                this.memoText = "";
             }
         
     }
@@ -135,6 +146,11 @@ class StandardClosureFormViewController extends StandardClosureController {
     
     saveClosureDmAttachments ( attachmentGrp ) {
         this.record.attachmentGrpTemplate = attachmentGrp;
+        this.domain.recordIsEdited();
+    }
+
+    memoEdit(){
+        this.memoTextEdited = true;
         this.domain.recordIsEdited();
     }
 }

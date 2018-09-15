@@ -3469,6 +3469,14 @@ class DataService {
         return this.doPut( 'cm/getStandardClosureList', params );
     }
 
+    getStandardDispositionList( params ){
+         return this.doPut( 'cm/getStandardDispositioneList', params );
+    }
+
+    saveUpdateStandardDisposition( params ){
+       return this.doPut( 'cm/updateSaveStandardDisposition', params ); 
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
