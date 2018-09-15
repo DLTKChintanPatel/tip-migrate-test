@@ -95,6 +95,11 @@ class ItemMasterController extends ComponentController {
         return this.domain.saveDataDisable;
     }
 
+    createNewCrit () {
+        this.domain.recordCreationInProcess = true;
+        this.$state.go( 'app.itemmaster.itemmasterpartnumber', {}, { "reload": 'app.itemmaster.itemmasterpartnumber' } );
+    }
+
     cancelEdit () {
         this.domain.modifiedItemMasterRecord = null;
         this.domain.saveDataDisable = true;

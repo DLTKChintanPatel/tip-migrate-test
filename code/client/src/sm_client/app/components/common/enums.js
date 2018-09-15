@@ -280,6 +280,8 @@ class Enums {
         this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
         this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
         this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
+        this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
+        this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
     }
 }
 

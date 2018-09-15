@@ -16,6 +16,7 @@ import itemMasterSnControl from './itemMasterSnControl/itemMasterSnControl';
 import itemMasterIntegration from './itemMasterIntegration/itemMasterIntegration';
 import itemMasterOpportunityCount from './itemMasterOpportunityCount/itemMasterOpportunityCount';
 import itemMasterAlternateParts from './itemMasterAlternateParts/itemMasterAlternateParts';
+import itemMasterControl from './itemMasterControl/itemMasterControl';
 import itemMasterDomain from './itemMaster.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
@@ -35,7 +36,8 @@ let itemMaster = angular.module('app.itemmaster', [
     itemMasterSnControl.name,
     itemMasterIntegration.name,
     itemMasterOpportunityCount.name,
-    itemMasterAlternateParts.name
+    itemMasterAlternateParts.name,
+    itemMasterControl.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

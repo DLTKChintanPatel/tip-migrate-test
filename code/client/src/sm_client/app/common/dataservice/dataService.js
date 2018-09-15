@@ -2845,6 +2845,10 @@ class DataService {
         return this.doPut( 'itemMaster/getAlernatePartList', params );
     }
 
+    getItemMasterHoldList ( params ) {
+        return this.doPut( 'itemMaster/getItemMasterHoldList', params );
+    }
+
     createOrUpdateItemMaster ( params ) {
         return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
     }

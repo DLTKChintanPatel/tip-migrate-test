@@ -267,13 +267,11 @@ class ItemMasterAlternateParts extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                // if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.itemmasterdomain.modifiedCritRecord )) {
-                //     event.preventDefault();
-                //     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                //     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
-                // } else {
-                //     this.updateDomainCritObjectOnTabChange();
-                // }
+                if ( this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#alternatePartsListWarningModal' ).modal( 'show' );
+                }
                 doLogout = false;
 
                 break;

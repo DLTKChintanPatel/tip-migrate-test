@@ -77,6 +77,11 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
+                            <label>{{vm.vari[0].UNIT_OF_MEASURE }} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.unitOfMeasure"></span>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-12 col-sm-12">
                             <label>{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.commRefNum" capitalize="true"></span>
                         </div>
                     </div>
