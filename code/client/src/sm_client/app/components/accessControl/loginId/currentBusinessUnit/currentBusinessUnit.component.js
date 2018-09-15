@@ -1,4 +1,4 @@
-// LINT_TAG A46C649B435B60CFA98AB33D8FAB4628AB3E9C26209F93172AC02E6EB5D3BA1F
+// LINT_TAG D20CA09E8FEF9892B4A494C5ED4CC1EC2797A8AEC81BB595D8021422AF42822E
 'use strict';
 import template from './currentBusinessUnit.html!text';
 import controller from './currentBusinessUnit.controller';
