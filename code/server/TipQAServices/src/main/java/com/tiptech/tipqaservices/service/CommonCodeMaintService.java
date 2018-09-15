@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
+import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -35,6 +36,10 @@ import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
@@ -94,6 +99,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private StandardClosureDAO standardClosureDAO;
+    
+    @Autowired 
+    private StandardDispDAO standardDispDAO;
     
     @Autowired
     private MemoService memoService;
@@ -244,6 +252,25 @@ public class CommonCodeMaintService {
         request.getClosureRecord().setNdate(dateUtils.getCurrentDBDate());
         Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
         response.setClosureRecord(standardClosureDAO.getStandardClosure(request.getClosureRecord().getBusinessUnit(), uniquesn));
+        return response;
+    }
+    
+    public StandardDispositionListResponseDTO getStandardDispositioneList(StandardDispositionListRequestDTO request) throws Exception{
+        StandardDispositionListResponseDTO response = new StandardDispositionListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setDispositionRecordList(standardDispDAO.getStandardDispositionList(businessUnits, request.getrStatus(), request.getShortDesc()));
+        return response;
+    }
+    
+    public StandardDispositionUpdateResponseDTO updateSaveStandardDisposition(StandardDispositionUpdateRequestDTO request) throws Exception{
+        StandardDispositionUpdateResponseDTO response = new StandardDispositionUpdateResponseDTO();
+        if(request.isTextUpdated() == true){
+            request.getDispositionRecord().setStandDispMtsn(memoService.saveMemo("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
+        }
+         request.getDispositionRecord().setLoginid(userInfo.getLoginId());
+        request.getDispositionRecord().setNdate(dateUtils.getCurrentDBDate());
+        Long uniquesn = standardDispDAO.updateSaveStandardDisposition(request.getDispositionRecord(), request.isIsNew());
+        response.setDispositionRecord(standardDispDAO.getStandardDisposition(request.getDispositionRecord().getBusinessUnit(), uniquesn));
         return response;
     }
     
