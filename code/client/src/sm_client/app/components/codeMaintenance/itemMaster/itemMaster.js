@@ -1,4 +1,4 @@
-// LINT_TAG 9138D1BFCCE674C873124334A3C0383F9E97BE34CD7B9A254C4220051F6B05ED
+// LINT_TAG 706A3A6EDDFA544EB00B17D665EE5ABDC51D0BBE8A53924F1DCE24CFD0CA0CDC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,6 +16,7 @@ import itemMasterSnControl from './itemMasterSnControl/itemMasterSnControl';
 import itemMasterIntegration from './itemMasterIntegration/itemMasterIntegration';
 import itemMasterOpportunityCount from './itemMasterOpportunityCount/itemMasterOpportunityCount';
 import itemMasterAlternateParts from './itemMasterAlternateParts/itemMasterAlternateParts';
+import itemMasterControl from './itemMasterControl/itemMasterControl';
 import itemMasterDomain from './itemMaster.domain';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import processCodeFindForm from '../../common/processCodeFindForm/processCodeFindForm';
@@ -35,7 +36,8 @@ let itemMaster = angular.module('app.itemmaster', [
     itemMasterSnControl.name,
     itemMasterIntegration.name,
     itemMasterOpportunityCount.name,
-    itemMasterAlternateParts.name
+    itemMasterAlternateParts.name,
+    itemMasterControl.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

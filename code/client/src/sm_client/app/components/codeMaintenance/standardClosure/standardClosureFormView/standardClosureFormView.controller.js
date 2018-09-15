@@ -1,3 +1,4 @@
+// LINT_TAG 3DD23AA496A6F7F05B738F80DC17E62BE34532FDD042855D75AEAC23D228BE13
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'
@@ -50,8 +51,8 @@ class StandardClosureFormViewController extends StandardClosureController {
 
         if(this.domain.recordEdited){
             this.record.businessUnit = this.userData.businessUnit;
-            self.record = {
-                businessUnit: self.userData.businessUnit,
+            this.record = {
+                businessUnit: this.userData.businessUnit,
                 standCloseMtsn: 0,
                 attachmentGrp: 0,
                 attachmentGrpTemplate: 0,

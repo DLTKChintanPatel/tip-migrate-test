@@ -1,3 +1,4 @@
+// LINT_TAG 74B88CE43B0C66C3BADC623EA7844C6BA800152C5CAB9D73A4216E84939E7099
 'use strict';
 import $log from 'hlog';
 import StandardClosureController from '../standardClosure.controller'

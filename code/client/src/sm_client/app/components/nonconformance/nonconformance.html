@@ -53,7 +53,7 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription*()" ng-click="vm.showSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
         </div>
     </div>
 
@@ -302,24 +302,37 @@
     </div>
 </div>
 
-<div class="modal" id="documentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ncSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-header">
             <h5 class="modal-title text-center">{{vm.vari[0].NC_SUBSCRIPTIONS}}</h5>
         </div>
         <div class="modal-content">
             <div class="modal-body">
-                <div class="pull-right">
-                <button class="btn" title="Beginning" ng-disabled="!vm.allowNcSubscriptionPrev()" ng-click="vm.firstNcSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                <button class="btn" title="Back" ng-disabled="!vm.allowNcSubscriptionPrev()" ng-click="vm.prevNcSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                <button class="btn" title="Forward" ng-disabled="!vm.allowNcSubscriptionNext()" ng-click="vm.nextNcSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                <button class="btn" title="End" ng-disabled="!vm.allowNcSubscriptionNext()" ng-click="vm.lastNcSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-disabled="!vm.canCreateNcSubscription()" ng-click="vm.createNcSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.canDeleteNcSubscription()" ng-click="vm.deleteNcSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelNcSubscription()" ng-click="vm.saveNcSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelNcSubscription()" ng-click="vm.cancelNcSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            </div>
-                <div class="row">{{vm.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', vm.vari[0].NONCONFORMANCE).replace('%2%', vm.documentReversalNcStatus)}}</div>
+                <div class="row">
+                    <div>
+                        <label for="ncSubscriptionNcsn" ng-attr-title="{{vm.vari[0].NCSN}}">{{vm.vari[0].NCSN}}</label>
+                        <input type="text" id="ncSubscriptionNcsn" class="form-control input-sm" ng-model="vm.ncSubscriptionNcsn" readonly/>
+                    </div>
+                    <div class="pull-right">
+                        <button class="btn" title="Beginning" ng-disabled="!vm.allowNcSubscriptionFirst()" ng-click="vm.firstNcSubscription()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn" title="Back" ng-disabled="!vm.allowNcSubscriptionPrev()" ng-click="vm.prevNcSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn" title="Forward" ng-disabled="!vm.allowNcSubscriptionNext()" ng-click="vm.nextNcSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn" title="End" ng-disabled="!vm.allowNcSubscriptionLast()" ng-click="vm.lastNcSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn" title="New" ng-disabled="!vm.canCreateNcSubscription()" ng-click="vm.createNcSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn" title="Delete" ng-disabled="!vm.canDeleteNcSubscription()" ng-click="vm.deleteNcSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                        <button class="btn" title="Save" ng-disabled="!vm.canSaveNcSubscription()" ng-click="vm.saveNcSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                        <button class="btn" title="Cancel" ng-disabled="!vm.canCancelNcSubscription()" ng-click="vm.cancelNcSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    </div>
+                </div>
+                <div class="row">
+                    <tipgrid
+                        gridcontainer="vm.ncSubscriptionGridContainer"
+                        gridconfig="vm.ncSubscriptionGridConfig"
+                        results="vm.ncSubscriptionGridData"
+                        gridcanedit="true">
+                    </tipgrid>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.ncSubscriptionClickOk()">{{vm.vari[0].OK}}</button>

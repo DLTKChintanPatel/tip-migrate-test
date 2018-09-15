@@ -67,13 +67,19 @@
             </a>
         </li>
         <li  role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasteropportunitycount"
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmastercontrol"
+                role="tab">
+                {{vm.vari[0].ITEM_MASTER_CONTROL}}
+            </a>
+        </li>
+        <li  role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_6" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasteropportunitycount"
                 role="tab">
                 {{vm.vari[0].OPPORTUNITY_COUNT}}
             </a>
         </li>
         <li  role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].ALTERNATE_PARTS}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasteralternateparts" 
+            <a id="tab_7" ng-attr-title="{{vm.vari[0].ALTERNATE_PARTS}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasteralternateparts" 
                 role="tab">
                 {{vm.vari[0].ALTERNATE_PARTS}}
             </a>

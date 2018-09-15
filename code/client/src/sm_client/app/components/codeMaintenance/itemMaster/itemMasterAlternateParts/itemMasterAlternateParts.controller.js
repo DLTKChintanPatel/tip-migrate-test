@@ -1,4 +1,4 @@
-// LINT_TAG 7ECC489B86BF9274BA1D8FBC8B9D12CB79DE24A261B714A4E141384B85C5006D
+// LINT_TAG 8D8CDC6EFD0850045D5A6FF7C02400F3D33C990FA6F971FDD560DD5F6D5EEF18
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -267,13 +267,11 @@ class ItemMasterAlternateParts extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                // if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.itemmasterdomain.modifiedCritRecord )) {
-                //     event.preventDefault();
-                //     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                //     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
-                // } else {
-                //     this.updateDomainCritObjectOnTabChange();
-                // }
+                if ( this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#alternatePartsListWarningModal' ).modal( 'show' );
+                }
                 doLogout = false;
 
                 break;

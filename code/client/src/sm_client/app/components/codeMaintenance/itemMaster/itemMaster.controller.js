@@ -1,4 +1,4 @@
-// LINT_TAG E3C7E77E0AF43349B19C18431AF0AD44FC64F36EC8C406514BCC93535E567E4A
+// LINT_TAG ECEB8603472C305D86DDF74C80D2B9618B68CC9FC960DC13EA2D9EBA40A46570
 
 'use strict';
 import $log from 'hlog';
@@ -93,6 +93,11 @@ class ItemMasterController extends ComponentController {
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
+    }
+
+    createNewCrit () {
+        this.domain.recordCreationInProcess = true;
+        this.$state.go( 'app.itemmaster.itemmasterpartnumber', {}, { "reload": 'app.itemmaster.itemmasterpartnumber' } );
     }
 
     cancelEdit () {

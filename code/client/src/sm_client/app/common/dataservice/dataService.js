@@ -1,4 +1,4 @@
-// LINT_TAG BC3E7EF2CE663054559F64C2DB71E9C4005EC834AA5CD6415222BDBD8D4C052E
+// LINT_TAG 3E9D79B04E1F0D88E072249C086F42ADB9105866E8A6C0BF34B91D3D18E9B395
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1740,6 +1740,22 @@ class DataService {
         return this.doPut( 'nc/createOrUpdateApproval', params );
     }
 
+    getNcSubscriptionList ( params ) {
+        return this.doPut( 'subscription/getNcSubscriptionList', params );
+    }
+
+    updateNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/updateNcSubscriptionRelation', params );
+    }
+
+    saveNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/saveNcSubscriptionRelation', params );
+    }
+
+    deleteNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/deleteNcSubscriptionRelation', params );
+    }
+
     validateApprovedGrp ( params ) {
         return this.doPut( 'ca/validateApprovedGrp', params );
     }
@@ -2843,6 +2859,10 @@ class DataService {
 
     getAlternatePartListForItemMaster ( params ) {
         return this.doPut( 'itemMaster/getAlernatePartList', params );
+    }
+
+    getItemMasterHoldList ( params ) {
+        return this.doPut( 'itemMaster/getItemMasterHoldList', params );
     }
 
     createOrUpdateItemMaster ( params ) {
