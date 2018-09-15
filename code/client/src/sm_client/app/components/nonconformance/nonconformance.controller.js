@@ -1,4 +1,4 @@
-// LINT_TAG C4B2677AA878E13C55C90AB8508DB98BA2BFE1F9AC321514FF97DE39B451A2A5
+// LINT_TAG BCEA315B499D391763ABB3192FEFAE35D427A40619FFEDA3945176281935CF03
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter'
+import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
     constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -22,6 +23,11 @@ class NonconformanceController extends ComponentController {
         this.getPwadmin();
         this.ncTypeListGridContainer = 'ncTypeListGridContainer';
         this.ncTypeListGridData = [];
+        this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
+        this.ncSubscriptionGridData = [];
+        this.ncSubscriptionModified = false;
+        this.ncSubscriptionModifiedRow = null;
+        this.ncSubscriptionSavedRow = null;
         this.focusId = null;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -71,6 +77,7 @@ class NonconformanceController extends ComponentController {
             thisScope.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn( rowData.modLinkSn ) : "";
             thisScope.ncnumber = ( rowData.ncNumber ? rowData.ncNumber : rowData.ncnumber );
             thisScope.ncsn = rowData.ncsn;
+            thisScope.ncSubscriptionNcsn = rowData.ncsn;
         }
     }
 
@@ -88,6 +95,7 @@ class NonconformanceController extends ComponentController {
         thisScope.modLinkFrom = "";
         thisScope.ncnumber = "";
         thisScope.ncsn = "";
+        thisScope.ncSubscriptionNcsn = "";
     }
 
     setReassignButton () {
@@ -367,7 +375,7 @@ class NonconformanceController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
+        return this.ncSubscriptionNcsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     checkCurrentPage ( pageName ) {
@@ -883,8 +891,387 @@ class NonconformanceController extends ComponentController {
         });
     }
 
-    showSubscription () {
+    showNcSubscription () {
+        if (this.ncSubscriptionNcsn) {
+            if (!this.ncSubsriptionGridConfig) {
+                this.ncSubscriptinGridConfig = this.getNcSubscriptionGridConfig();
+            }
+            let params = {
+                ncsn: this.ncSubscriptionNcsn,
+                businessUnit: this.userData.businessUnit
+            };
+            this.nonconformanceservice.getNcSubscriptionList(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessNc').modal('show');
+                } else {
+                    this.ncSubscriptionGridData = data.subscriptions;
+                    angular.element('#ncSubscriptionModal').modal('show');
+                }
+            });
+        }
+    }
 
+    ncSubscriptionClickOk () {
+        angular.element('#ncSubscriptionModal').modal('hide');
+    }
+
+    ncSubscriptionClickCancel () {
+        angular.element('#ncSubscriptionModal').modal('hide');
+    }
+
+    getFilteredNcSubscriptionData () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        let filterExpr = dataGrid.getCombinedFilter();
+        let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+
+        return dx.data.query(dataGrid.getDataSource())
+            .filter(filterExpr)
+            .sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc")
+            .toArray();
+    }
+
+    getNcSubscriptionGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.nonconformanceservice.getNcSubscriptionGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            mode: 'row',
+            allowUpdating: this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+                           this.domain.getPwadmin().allowSubscribeAllLogin === 'T'
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e );
+            var dataGrid = getGridInstance( this.ncTypeListGridContainer );
+            var keys = dataGrid.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
+        };
+        gridConfig.onRowUpdating = (e) => {
+            if(e.newData.loginId !== e.oldData.loginId) {
+                for(let row of this.ncSubscriptionGridData) {
+                    if(row.loginId === e.newData.loginId) {
+                        this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_FOR_NS;
+                        angular.element('#warningMessNc').modal('show');
+                        e.cancel = true;
+                        return;
+                    }
+                }
+            }
+            if(!ncSubscriptionModified && !this.ncSubscriptionSavedRow) {
+                this.ncSubscriptionSavedRow = e.oldData;
+            }
+        };
+        gridConfig.onRowUpdated = (e) => {
+            e.component.byKey(e.key).then(data => {
+                this.ncSubscriptionModified = true;
+                this.ncSubscriptionModifiedRow = data;
+            });
+            e.component.selectRows(e.key, false);
+        };
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing',e);
+            if ( this.ncSubscriptionModified && (e.data.ncsn != this.ncSubscriptionModifiedRow.ncsn ||
+                                                 e.data.loginId != this.ncSubscriptionModifiedRow.loginId) ) {
+                e.editorOptions.readOnly = true;
+            } else if(e.parentType === 'dataRow') {
+                if (e.dataField === 'loginId') {
+                    if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+                        this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
+                        e.editorOptions.readOnly = true;
+                    }
+                } else if (e.dataField === 'subscriptionIdent') {
+                    if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                        this.domain.getPwadmin().allowSubscribeAllLogin !== 'T') {
+                        e.editorOptions.readOnly = true;
+                    }
+                } else {
+                    e.editorOptions.readOnly = true;
+                }
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        gridConfig.onRowClick = ( e ) => {
+            e.component.selectRows(e.key, false);
+        };
+        gridConfig.onCellClick = ( e ) => {
+            e.component.selectRows(e.key, false);
+        };
+        return gridConfig;
+    }
+
+    allowNcSubscriptionFirst () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index > 0;
+        } else {
+            return true;
+        }
+    }
+
+    allowNcSubscriptionPrev () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index > 0;
+        } else {
+            return false;
+        }
+    }
+    
+    allowNcSubscriptionNext () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index < this.getFilteredNcSubscriptionData().length - 1;
+        } else {
+            return false;
+        }
+    }
+
+    allowNcSubscriptionLast () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index < this.getFilteredNcSubscriptionData().length - 1;
+        } else {
+            return true;
+        }
+    }
+
+    canCreateNcSubscription() {
+        if (!this.ncSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+                                             this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
+            if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                for(let row of this.ncSubscriptionGridData) {
+                    if(this.userData.loginId === row.loginId) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    canDeleteNcSubscription() {
+        if (!this.ncSubscriptionModified && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
+                                             this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
+            let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                    let index = dataGrid.getRowIndexByKey(keys[0]);
+                    return this.getFilteredNcSubscriptionData()[index].loginId === this.userData.loginId;
+                } else {
+                    return this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    canSaveNcSubscription () {
+        return this.ncSubscriptionModified && this.ncSubscriptionModifiedRow.loginId && this.ncSubscriptionModifiedRow.subscriptionIdent;
+    }
+
+    canCancelNcSubscription () {
+        return this.ncSubscriptionModified;
+    }
+
+    firstNcSubscription () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        dataGrid.selectRows(dataGrid.getKeyByRowIndex(0), false);
+    }
+
+    prevNcSubscription () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
+        }
+    }
+
+    nextNcSubscription () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
+        }
+    }
+
+    lastNcSubscription () {
+        let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+        dataGrid.selectRows(dataGrid.getKeybyRowIndex(dataGrid.getDataSource.data.length - 1), false);
+    }
+
+    createNcSubscription () {
+        if (this.canCreateNcSubscription()) {
+            let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+            let ncSubscription = {
+                ncsn: this.ncSubscriptionNcsn,
+                subscriptionIdent: '',
+                loginId: '',
+                firstName: '',
+                lastName: '',
+                deptNum: '',
+                deptName: '',
+                personnelTitle: '',
+                phone: '',
+                phoneExtension: '',
+                email: '',
+                dateModified: null,
+                whoModified: '',
+                ncSubscriptionRelationPk: 0,
+                businessUnit: this.userData.businessUnit
+            };
+            if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
+                for (let row of this.ncSubscriptionGridData) {
+                    if (row.loginId === this.userData.loginId) {
+                        this.warningMessage = this.vari[0].DUPLICATE_SUBSCRIBED_LOGIN_FOR_NS;
+                        angular.element('#warningMessNc').modal('show');
+                        return;
+                    }
+                }
+                ncSubscription = this.userData.loginId;
+            }
+            this.ncSubscriptionGridData.push(ncSubscription);
+            this.ncSubscriptionModified = true;
+            this.ncSubscriptionModifiedRow = ncSubscription;
+            this.ncSubscriptionSavedRow = null;
+            dataGrid.refresh();
+            dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredNcSubscriptionData().length - 1), false);
+        }
+    }
+
+    deleteNcSubscription () {
+        if (this.canDeleteNcSubscription()) {
+            let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
+            if(keys.length > 0) {
+                let row = this.getFilteredNcSubscriptionData()[dataGrid.getRowIndexByKey(keys[0])];
+                let params = {
+                    ncsn: row.ncsn,
+                    loginId: row.loginId,
+                    businessUnit: row.businessUnit
+                };
+                this.nonconformanceservice.deleteNcSubscriptionRelation(params).then(data => {
+                    if(data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : dat.message;
+                        angular.element('#warningMessNc').modal('show');
+                        return;
+                    } else {
+                        for(let i = 0; i < this.ncSubscriptionGridData.length; i++) {
+                            if(this.ncSubscriptionGridData[i].loginId == row.loginId) {
+                                this.ncSubscriptionGridData.splice(i, 1);
+                                return;
+                            }
+                        }
+                    }
+                });
+            }
+        }
+    }
+    
+    saveNcSubscription () {
+        if (canSaveNcSubscription()) {
+            if(this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk === 0) {
+                let params = {
+                    relation: {
+                        ncSubscriptionRelationPk: 0,
+                        ncsn: this.ncSubscriptionModifiedRow.ncsn,
+                        loginid: this.ncSubscriptionModifiedRow.loginId,
+                        businessUnit: this.ncSubscriptionModifiedRow.businessUnit,
+                        subscriptionIdent: this.ncSubscriptionModifiedRow.subscriptionIdent
+                    }
+                };
+                this.nonconformanceservice.saveNcSubscriptionRelation(params).this(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular('#warningMessNc').modal('show');
+                    } else {
+                        this.ncSubscriptionModified = false;
+                        this.ncSubscriptionModifiedRow = null;
+                        this.ncSubscriptionSavedRow = null;
+                        this.getNcSubscription(this.ncSubscriptionModifiedRow.ncsn, this.ncSubscriptionModifiedRow.loginId, this.ncSubscriptionModifiedRow.businessUnit);
+                    }
+                });
+            } else {
+                let params = {
+                    ncSubscriptionRelationPk: this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk,
+                    loginId: this.ncSubscriptionModifiedRow.loginId,
+                    subscriptionIdent: this.ncSubscriptionModifiedRow.subscriptionIdent
+                };
+                this.nonconformanceservice.updateNcSubscriptionRelation(params).this(data => {
+                    if (data.message) {
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        angular('#warningMessNc').modal('show');
+                    } else {
+                        this.ncSubscriptionModified = false;
+                        this.ncSubscriptionModifiedRow = null;
+                        this.ncSubscriptionSavedRow = null;
+                        this.getNcSubscription(this.ncSubscriptionModifiedRow.ncsn, this.ncSubscriptionModifiedRow.loginId, this.ncSubscriptionModifiedRow.businessUnit);
+                    }
+                })
+            }
+        }
+    }
+
+    cancelNcSubscriptionChanges () {
+        if (canCancelNcSubscription()) {
+            if (this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk === 0) {
+                this.ncSubscriptionGridData.splice(this.ncSubscriptionGridData.length - 1, 1);
+            } else if (this.ncSubscriptionSavedRow) {
+                for(let i = 0; i < this.ncSubscriptionGridData.length; i++) {
+                    if(this.ncSubscriptionGridData[i].ncSubscriptionRelationPk === this.ncSubscriptionSavedRow.ncSubscriptionSRelationPk) {
+                        this.ncSubscriptionGridData[i] = this.ncSubscriptionSavedRow;
+                    }
+                }
+            }
+            this.ncSubscriptionModified = false;
+            this.ncSubscriptionModifiedRow = null;
+            this.ncSubscriptionSavedRow = null;
+        }
+    }
+
+    getNcSubscription(ncsn, loginId, businessUnit) {
+        let params = {
+            ncsn: ncsn,
+            loginId: loginId,
+            businessUnit: businessUnit
+        };
+        this.nonconformanceservice.getNcSubscriptionList(params).then( data => {
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessNc').modal('show');
+            } else {
+                if(data.subscriptions.length > 0) {
+                    for(let i = 0; i < this.ncSubscriptionGridData.length; i++) {
+                        if(this.ncSubscriptionGridData[i].ncsn === data.subscriptions[0].ncsn &&
+                           this.ncSubscriptionGridData[i].loginId === data.subscriptions[0].loginId &&
+                           this.ncSubscriptionGridData[i].businessUnit === data.subscriptions[0].businessUnit) {
+                            this.ncSubscriptionGridData[i] = data.subscriptions[0];
+                            break;
+                        }
+                    }
+                }
+            }
+        } );
     }
 
     drilldownAssignedTo() {

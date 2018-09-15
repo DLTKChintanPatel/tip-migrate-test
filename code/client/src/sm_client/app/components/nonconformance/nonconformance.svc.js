@@ -1,4 +1,4 @@
-// LINT_TAG 79B8A9853D1F1D7BFB9A9A1392CE187E36B7F854E06F2620CA0B22091B6A9BC8
+// LINT_TAG 5F736B921B78AAE229DB0CB66819AE16C072938F0DB34614BCE189A7E345B7DA
 'use strict';
 
 class NonconformanceService {
@@ -18,6 +18,22 @@ class NonconformanceService {
 
     reverseNc ( params ) {
         return this.dataService.reverseNc( params ).then( result => result.data );
+    }
+
+    getNcSubscriptionList ( params ) {
+        return this.dataService.getNcSubscriptionList( params ).then( result => result.data );
+    }
+
+    updateNcSubscriptionRelation ( params ) {
+        return this.dataService.updateNcSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    saveNcSubscriptionRelation ( params ) {
+        return this.dataService.saveNcSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    deleteNcSubscriptionRelation ( params ) {
+        return this.dataService.deleteNcSubscriptionRelation( params ).then( result => result.data );
     }
 
     getNcTypeListGridColumns ( lang ) {
@@ -115,7 +131,7 @@ class NonconformanceService {
                 "caption":   lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":  'readonly',
-                "customizeText": e => dateToFrmtDate(e.value)
+                "customizeText": e => e.value ? dateToFrmtDate(e.value) : ''
             },
             {
                 "alignment": 'center',
