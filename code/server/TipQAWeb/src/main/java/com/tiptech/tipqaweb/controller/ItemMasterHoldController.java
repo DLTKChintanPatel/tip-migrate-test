@@ -1,5 +1,6 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.ItemMasterHoldListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterHoldService;
@@ -33,4 +34,19 @@ public class ItemMasterHoldController {
         }
         return response;
     }    
+    
+    @RequestMapping(value = "itemMaster/getItemMasterHoldList", method = RequestMethod.PUT)
+    public @ResponseBody ItemMasterHoldListResponseDTO getItemMasterHoldList(@RequestBody ItemMasterHoldRequestDTO req){
+        ItemMasterHoldListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterHoldService.getItemMasterHoldList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ItemMasterHoldListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }   
 }
