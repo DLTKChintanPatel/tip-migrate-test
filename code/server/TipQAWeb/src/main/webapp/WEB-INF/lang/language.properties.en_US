@@ -3178,3 +3178,6 @@ APPLIES_TO_SFE = Applies to SFENCTYPE_ACTIVATE_APPROVAL_WARN = Activating the Ap
 NCTYPE_ACTIVATE_APPROVAL_UNCHECK_WARN = Deactivating the Approval Group Location Code Relations will hide and disable any existing Location Code based Approval Group records for this NC Type  and they will not be used. Do you wish to continue?
 ITEM_MASTER_CONTROL = Item Master Control
 REASON_FOR_HOLD = Reason For Hold
+PERSONEL_ID = Personel Id
+SITE = Site
+RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE = Restrict Access to Supplier and Site
