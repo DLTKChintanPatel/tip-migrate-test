@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
+import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -164,6 +166,50 @@ public class SecurityDAO extends BaseDAO {
         }
         menuAccessDataDTO.setMenuItem(menuItemList);
         return menuAccessDataDTO;
+    }
+    
+    public List<AcMenuItemDTO> getMenuItemAccessList(String securityGroup, String businessUnit, String moduleType) {
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP ");
+        sb.append("FROM AC_MENU MNU LEFT JOIN AC_MODULE_ACCESS MA ");
+        sb.append("ON MNU.MENU_ID = MA.MENU_ID ");
+        sb.append("AND MA.SECURITY_GROUP = :SECURITYGROUP ");
+        sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sb.append("WHERE MNU.MODULE_TYPE = :MODULE_TYPE ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("SECURITYGROUP", securityGroup);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("MODULE_TYPE", moduleType);
+        List<Object[]> menuAccessList = query.list();
+        List<AcMenuItemDTO> menuItemList = new ArrayList();
+
+        for (Object o : menuAccessList) {
+            Object row[] = (Object[]) o;
+            AcMenuItemDTO menuItemDTO = new AcMenuItemDTO();
+            menuItemDTO.setAccessType((String) row[0]);
+            BigDecimal bd;
+            
+            if(row[1] != null){
+                bd = ((BigDecimal) row[1]);
+                menuItemDTO.setAcModuleAccessPk(bd.longValue());
+            }
+            else
+                menuItemDTO.setAcModuleAccessPk(-1);
+            
+            bd = ((BigDecimal) row[2]);
+            menuItemDTO.setMenuId(bd.longValue());
+            menuItemDTO.setMenuItem((String) row[3]);
+            menuItemDTO.setMenuItemDesc((String) row[4]);
+            menuItemDTO.setMenuType((String) row[5]);
+            menuItemDTO.setModuleType((String) row[6]);
+            bd = ((BigDecimal) row[7]);
+            menuItemDTO.setParentMenuId(bd.longValue());
+            menuItemDTO.setSecurityGroup((String)row[8]);
+            menuItemList.add(menuItemDTO);
+        }
+        return menuItemList;
     }
 
     public List<AcIdSupplierRel>  getAcidSupplierRel(String loginId, String businessUnit) {

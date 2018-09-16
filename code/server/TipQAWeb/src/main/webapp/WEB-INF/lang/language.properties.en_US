@@ -3181,3 +3181,4 @@ REASON_FOR_HOLD = Reason For Hold
 PERSONEL_ID = Personel Id
 SITE = Site
 RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE = Restrict Access to Supplier and Site
+MODULE_SETUP = Module Setup
