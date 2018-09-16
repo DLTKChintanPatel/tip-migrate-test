@@ -1,4 +1,4 @@
-// LINT_TAG 1DE8B03999287F1C8D4AED0549D073B7C3C9DD57E441DC1BEB2BF570AEE17F30
+// LINT_TAG 6282868A9760CB25C7DE6C309C6030FD32B59C8D74D3EEE778A9115517BB2EFC
 'use strict';
 import template from './defectLocationToDefectRelation.html!text';
 import controller from './defectLocationToDefectRelationState.controller';

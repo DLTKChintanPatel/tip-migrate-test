@@ -1,4 +1,4 @@
-// LINT_TAG 6C0A83A8FDEC92363A1CE827ABFB3A2CB3DBF36381B9923962B42E7F0CB17C01
+// LINT_TAG C7846032B491D8F47A197E37C79C805B095B135F5FE2FAF93CC11305BF1462DD
 'use strict';
 import template from './menuItemAccessDetails.html!text';
 import controller from './menuItemAccessDetails.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG E4CF311CC2EBCEF204CAE806359D51F29EDDB44F5752DB0BB0CE55B358952441
+// LINT_TAG 132D2B641DB00677F300084DD03B3C189A6C92368E3734BE6EE8B1640B3C1D63
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2638,6 +2638,12 @@ class AppController extends ComponentController {
                                         "name": lang.DISPOSITION_CODE,
                                         "url": "app.codemaintenance.dispositioncode.dispositioncodequery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmGDispCodes188"]? this.userData.menuAccessMap["NCfrmGDispCodes188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCtsClosure349'),
+                                        "name": lang.STANDARD_CLOSURE,
+                                        "url": "app.codemaintenance.standardclosure.standardclosurequery",
+                                        "accessType":   this.userData.menuAccessMap["NCtsClosure349"]? this.userData.menuAccessMap["NCtsClosure349"].accessType : "N"
                                     },
                                 ]
                             },

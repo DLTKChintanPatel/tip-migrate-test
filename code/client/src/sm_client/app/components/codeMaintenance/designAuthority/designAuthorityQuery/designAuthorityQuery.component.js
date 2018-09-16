@@ -1,4 +1,4 @@
-// LINT_TAG 9DD52C7F915C917ED02725A176CD6AA2BA99A77B95771143713C3263AD033F9
+// LINT_TAG EEA8B5244429C0A4B594C9A165A9AC9FA86B26373CB6BC2027F7393FA64DFCF2
 'use strict';
 import template from './designAuthorityQuery.html!text';
 import controller from './designAuthorityQuery.controller';

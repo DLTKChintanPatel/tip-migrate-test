@@ -1,4 +1,4 @@
-// LINT_TAG 57E77EC944E85259E155AF687C78BF7294BF018952AD3A33C7277D0DB8510687
+// LINT_TAG 4CAEE49D327E41C26015AE9459E6696087D1FEACECB6A6B9D5A6C8ACAD0BBF65
 'use strict';
 import template from './itemMasterPartNumber.html!text';
 import controller from './itemMasterPartNumber.controller';

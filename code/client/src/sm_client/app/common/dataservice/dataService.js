@@ -1,4 +1,4 @@
-// LINT_TAG BC3E7EF2CE663054559F64C2DB71E9C4005EC834AA5CD6415222BDBD8D4C052E
+// LINT_TAG 6B248B56297D31009AFC8F96AA6AE85EE63C33FB06D5FBE97F5F6C4403351CB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1740,6 +1740,22 @@ class DataService {
         return this.doPut( 'nc/createOrUpdateApproval', params );
     }
 
+    getNcSubscriptionList ( params ) {
+        return this.doPut( 'subscription/getNcSubscriptionList', params );
+    }
+
+    updateNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/updateNcSubscriptionRelation', params );
+    }
+
+    saveNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/saveNcSubscriptionRelation', params );
+    }
+
+    deleteNcSubscriptionRelation ( params ) {
+        return this.doPut( 'subscription/deleteNcSubscriptionRelation', params );
+    }
+
     validateApprovedGrp ( params ) {
         return this.doPut( 'ca/validateApprovedGrp', params );
     }
@@ -2837,6 +2853,26 @@ class DataService {
         return this.doPut( 'itemMaster/getItemMaster', params );
     }
 
+    getOpportunityCountDataForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getOpportunityCountList', params );
+    }
+
+    getAlternatePartListForItemMaster ( params ) {
+        return this.doPut( 'itemMaster/getAlernatePartList', params );
+    }
+
+    getItemMasterHoldList ( params ) {
+        return this.doPut( 'itemMaster/getItemMasterHoldList', params );
+    }
+
+    createOrUpdateItemMaster ( params ) {
+        return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
+    }
+
+    deleteItemMasterRecord ( params ) {
+        return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
+    }
+
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );
     }
@@ -2973,6 +3009,11 @@ class DataService {
     // Specific Instruction
     getSpecificInstructionQueryResult ( params ) {
         return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
+    // LoginId
+    getLoginIdQueryResult ( params ) {
+        return this.doPut( 'getloginidqueryresult', params );
     }
 
     getOperationCodeAuditTrail ( params ) {
@@ -3444,6 +3485,15 @@ class DataService {
     saveUpdateDefectLocation( params ){
         return this.doPut( 'cm/updateSaveDefectLocation', params );
     }
+
+    saveUpdateStandardClosure( params ){
+        return this.doPut( 'cm/updateSaveStandardClosure', params );
+    }
+
+    getStandardClosureList( params ){
+        return this.doPut( 'cm/getStandardClosureList', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

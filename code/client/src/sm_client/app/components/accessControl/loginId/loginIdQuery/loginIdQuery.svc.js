@@ -1,4 +1,4 @@
-// LINT_TAG FEA44D74BA46E95DCC4B6CE62FFFB6FFC707BC48FA107FA3DB4A0ACB2AA3CF1F
+// LINT_TAG E0C32E4D536BF9E96F836635280111C880049054F3DBDFEC1C3B25FBFB014CD0
 'use strict';
 
 class loginIdQueryService {
@@ -6,7 +6,7 @@ class loginIdQueryService {
         this.dataService = dataService;
     }
 
-    getSpecificInstructionQueryResult(params) {
+    getLoginIdQueryResult(params) {
         return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FC039D0758EFF1EF1622224E7F54BE1585645CE3EB398739D1752122A3C1BC0A
+// LINT_TAG 89D75C7C4F073D3E5C1E4A6FE63F73CFDA8BE40404D6684E30DD44A4CDA448E0
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -27,9 +27,6 @@ let itemMasterPartNumber = angular.module('itemMasterPartNumber', [
             .state('app.itemmaster.itemmasterpartnumber', {
                 url: '/itemmasterpartnumber',
                 template: '<itemmasterpartnumber></itemmasterpartnumber>',
-                params: {
-                    accessType : null,  
-                },
             });
     })
 .directive('itemmasterpartnumber', itemMasterPartNumberComponent)

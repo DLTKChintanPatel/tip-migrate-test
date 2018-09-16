@@ -1,3 +1,4 @@
+// LINT_TAG CE8B3C28C965CE494C891AC58586F9CE57AEE3D2B11C09893C6841ABE6E04D38
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -63,6 +64,11 @@ class LoginIdController extends ComponentController {
 
     cancelData() {
 
+    }
+
+    setRecord(record){
+        this.domain.currentSelectedLoginIdRecord = record;
+        this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
     }
 }
 

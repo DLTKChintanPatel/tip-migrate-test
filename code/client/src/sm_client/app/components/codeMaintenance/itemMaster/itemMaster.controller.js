@@ -1,4 +1,4 @@
-// LINT_TAG E3C7E77E0AF43349B19C18431AF0AD44FC64F36EC8C406514BCC93535E567E4A
+// LINT_TAG F0E4438B43D16C182C9787B568D973FDCA973BA1A8B264CBF3B9256DABF6563
 
 'use strict';
 import $log from 'hlog';
@@ -81,7 +81,7 @@ class ItemMasterController extends ComponentController {
     }
 
     setRecord ( record ) {
-        this.domain.modifiedCritRecord = null;
+        this.domain.modifiedItemMasterRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = this.domain.accessType != "E" ? true: false;
@@ -90,6 +90,134 @@ class ItemMasterController extends ComponentController {
         this.updateHeaderInfo( record );
         this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
+
+    checkSaveDataFlag () {
+        return this.domain.saveDataDisable;
+    }
+
+    createNewCrit () {
+        this.domain.recordCreationInProcess = true;
+        this.$state.go( 'app.itemmaster.itemmasterpartnumber', {}, { "reload": 'app.itemmaster.itemmasterpartnumber' } );
+    }
+
+    cancelEdit () {
+        this.domain.modifiedItemMasterRecord = null;
+        this.domain.saveDataDisable = true;
+        this.domain.createNewDisable = false;
+        this.domain.deleteDisable = false;
+        this.domain.recordCreationInProcess = false;
+        this.domain.headerDisable = false
+        this.itemMasterScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+    }
+
+    deleteRecord () {
+        if ( this.domain.selectedListRow && this.domain.selectedListRow.gitemMasterPk > 0 ) {
+            let params = {
+                "gItemMaster":  this.domain.selectedListRow,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
+            this.dataService.deleteItemMasterRecord( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                } else {
+                    if ( this.domain.criteriaGridData && this.domain.criteriaGridData.length > 0 ) {
+                        let rowIndex = this.domain.criteriaGridData.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.criteriaGridData.splice( rowIndex, 1 );
+                        }
+                    }
+                    if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
+                        let rowIndex = this.domain.currentGridResults.indexOf( this.domain.selectedListRow );
+                        if ( rowIndex > -1 ) {
+                            this.domain.currentGridResults.splice( rowIndex, 1 );
+                        }
+                    }
+                    this.domain.selectedListRow = null;
+                    this.domain.modifiedItemMasterRecord = null;
+                    this.updateHeaderInfo();
+                    this.$state.go( "app.itemmaster.itemmasterlist" );
+                }
+            } );
+        }
+    }
+
+    saveRecord () {
+        this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
+        // if ( this.domain.modifiedItemMasterRecord ) {
+        //     this.domain.modifiedItemMasterRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.instText );
+        //     this.domain.modifiedItemMasterRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.reviewText );
+        //     if ( this.domain.recordCreationInProcess ) {
+        //         this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedItemMasterRecord );
+        //         if ( !this.domain.modifiedItemMasterRecord.critCode || this.domain.modifiedItemMasterRecord.critCode.trim() == '' ) {
+        //             this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+        //             angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
+        //             return;
+        //         } else if ( this.checkIfHeaderValuesEmpty() ) {
+        //             this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+        //             angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
+        //             return;
+        //         }
+        //     }
+        //     this.domain.userAcceptedWarnings = [];
+            this.saveDataToDb();
+        // }
+    }
+
+    saveDataToDb () {
+        $log.info( "saveDataToDb" );
+        let params = {
+            "gItemMaster":           this.domain.modifiedItemMasterRecord,
+            "isCreating":           ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
+            "isUpdating":           this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+            // "userAcceptedWarnings": this.domain.userAcceptedWarnings
+        };
+        this.dataService.createOrUpdateItemMaster( params ).then( data =>{
+            $log.info( "createOrUpdateItemMaster result: ", data );
+            if ( data.data.message ) {
+                if ( data.data.message == "ITEM_MASTER_RECORD_NOT_FOUND" ) {
+                    this.warningMessage = this.vari[0][data.data.message];
+                    angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                } else if ( data.data.message == "BUSINESS_UNIT_BLANK" ) {
+                    this.warningMessage = this.vari[0][data.data.message];
+                    angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
+                } else {
+                    // this.saveFunc = this.saveDataToDb;
+                    // this.handleValidationErrors( data.data.message );
+                }
+            } else {
+                // this.domain.modifiedItemMasterRecord = null;
+                if ( params.isUpdating ) {
+                    this.domain.currentGridResults[this.domain.currentItemMasterRecordIndex] = data.data.gItemMaster;
+                } else {
+                    this.domain.currentGridResults.push( data.data.gItemMaster );
+                    this.domain.currentItemMasterRecordIndex = this.domain.currentGridResults.length - 1;
+                    // this.domain.criteriaGridData.push( data.data.critRecord );
+                    // this.domain.headerDisable = false
+                }
+                // if ( params.isUpdating ) {
+                //     this.domain.criteriaGridData[this.domain.currentCritRecordIndex] = data.data.critRecord;
+                // } else {
+                //     this.domain.criteriaGridData.push( data.data.critRecord );
+                //     this.domain.currentCritRecordIndex = this.domain.criteriaGridData.length - 1;
+                //     this.domain.criteriaGridData.push(data.data.critRecord);
+                // }
+                this.setRecord( data.data.gItemMaster, this.Scope );
+            }
+        } );
+    }
+
+    checkGoingToStateToSaveModifiedData () {
+        let goingToState = super.getGoingToState();
+        if ( goingToState == "app.itemmaster.itemmasterpartnumber"
+            || goingToState == "app.itemmaster.itemmastersncontrol"
+            || goingToState == "app.itemmaster.itemmasteropportunitycount"
+            || goingToState == "app.itemmaster.itemmasterintegration") {
+            return false;
+        }
+        return true;
+    }
+
 
     getListGridColumns(lang){
         let columns = [
