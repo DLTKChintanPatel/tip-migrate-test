@@ -3011,6 +3011,11 @@ class DataService {
         return this.doPut( '/getspecificinstructionqueryresult', params );
     }
 
+    // LoginId
+    getLoginIdQueryResult ( params ) {
+        return this.doPut( 'getloginidqueryresult', params );
+    }
+
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }

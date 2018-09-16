@@ -6,7 +6,7 @@ class loginIdQueryService {
         this.dataService = dataService;
     }
 
-    getSpecificInstructionQueryResult(params) {
+    getLoginIdQueryResult(params) {
         return this.dataService.getLoginIdQueryResult(params).then(result => result.data);
     }
 

@@ -64,6 +64,11 @@ class LoginIdController extends ComponentController {
     cancelData() {
 
     }
+
+    setRecord(record){
+        this.domain.currentSelectedLoginIdRecord = record;
+        this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
+    }
 }
 
 export default LoginIdController;

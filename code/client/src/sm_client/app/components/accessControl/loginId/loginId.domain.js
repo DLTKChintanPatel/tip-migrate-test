@@ -5,16 +5,22 @@ import $log from 'hlog';
 const AP = new WeakMap();
 class LoginIdDomain {
     constructor () {
-        AP.set( this, {} );
+        this.clear();
         // this.mapSource = [];
         // this.memoMap = new Map();
-        this.loginIdCountryCodeGridData = [{'countryCode': 'BD', 'countryName': 'Bangladesh'}];
-        this.currentSelectedLoginIdCountryCodeRecord = {};
-	this.workShifts = [{'id': 1, 'name': 'Day'}]
     }
 
     clear () {
         AP.set( this, {} );
+        this.loginIdGridData = [];
+        this.currentLoginIdGridResults = [];
+        this.currentSelectedLoginIdRecord = {};
+        this.loginIdCountryCodeGridData = [{'countryCode': 'BD', 'countryName': 'Bangladesh'}];
+        this.currentSelectedLoginIdCountryCodeRecord = {};
+        this.workShifts = [{'id': 1, 'name': 'Day'}];
+        this.loginIdQuery = {
+            activeRecords: true
+        };
     }
 
     dumpToLog () {

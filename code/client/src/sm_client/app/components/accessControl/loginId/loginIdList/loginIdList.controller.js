@@ -18,13 +18,13 @@ class loginIdListController extends LoginIdController {
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
-        this.domain.clear();
         this.loginIdListService = loginIdListService;
         this.parentScope = $scope.$parent.$parent;
+        this.loginIdListGridContainer = this.enums.LOGIN_ID_LIST_GRID_CONTAINER;
+        this.loginIdListGenericName = this.enums.LOGIN_ID_LIST_GENERIC_NAME;
+        let self = this;
         this.loadData();
-        var self = this;
 
-        self.result = {};
         $scope.$on( 'tip:logout', () => {
             $log.info("loginIdList tip:logout");
             self.removeOrAddListeners(false);
@@ -39,19 +39,23 @@ class loginIdListController extends LoginIdController {
             }
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            store: this.domain.loginIdGridData.slice(),
+            paginate: false
+        })
+
+        $scope.$on('LOGIN_ID_RECORD_CHANGED', function(event,arg){
+            self.changeSelectedRow();
+         });
+
     }
 
     loadData() {
         if(this.domain.loginIdGridData) {
             this.loginIdGridData = this.domain.loginIdGridData;
         } else {
-            this.loginIdGridData = [{"loginId":15,"businessUnit":"ZSX","firstName":"Katarina","lastName":"Kessler","defaultBusinessUnit":"KWD","deptNumber":777,"supervisor":"Hugh Bartell","inspectionStamp":"DSE","restrictAccessToCustomer":false,"customerName":"Shawn Zboncak","dateLastLoggedIn":1532516657962,"failedLoginCount":4,"forceChangeNextLogin":false,"partBuyer":"Katarina Gaylord","partPlanner":"Frances Sanford"},{"loginId":468,"businessUnit":"YDI","firstName":"Vivian","lastName":"Aufderhar","defaultBusinessUnit":"ZBA","deptNumber":220,"supervisor":"Nelson Reynolds","inspectionStamp":"NSM","restrictAccessToCustomer":false,"customerName":"Woodrow Larkin","dateLastLoggedIn":1535646248004,"failedLoginCount":1,"forceChangeNextLogin":true,"partBuyer":"Claude Kirlin","partPlanner":"Lurline Howe"},{"loginId":278,"businessUnit":"KMV","firstName":"Westley","lastName":"Hettinger","defaultBusinessUnit":"PJP","deptNumber":694,"supervisor":"Nasir Watsica","inspectionStamp":"ARH","restrictAccessToCustomer":false,"customerName":"Vicente Upton","dateLastLoggedIn":1518084709790,"failedLoginCount":10,"forceChangeNextLogin":true,"partBuyer":"Woodrow King","partPlanner":"Clinton Crist"},{"loginId":684,"businessUnit":"JSU","firstName":"Monte","lastName":"Buckridge","defaultBusinessUnit":"SGN","deptNumber":610,"supervisor":"Cooper Herzog","inspectionStamp":"YLX","restrictAccessToCustomer":false,"customerName":"Amely Metz","dateLastLoggedIn":1525700002903,"failedLoginCount":1,"forceChangeNextLogin":false,"partBuyer":"Aryanna Ritchie","partPlanner":"Jordy Terry"},{"loginId":515,"businessUnit":"WYG","firstName":"Edna","lastName":"Weissnat","defaultBusinessUnit":"PSM","deptNumber":323,"supervisor":"Casper Kovacek","inspectionStamp":"LPD","restrictAccessToCustomer":false,"customerName":"Thaddeus Pouros","dateLastLoggedIn":1531161048928,"failedLoginCount":1,"forceChangeNextLogin":false,"partBuyer":"Clifton Rau","partPlanner":"Johnathan Beer"},{"loginId":888,"businessUnit":"NMU","firstName":"Lauretta","lastName":"Reilly","defaultBusinessUnit":"MLB","deptNumber":206,"supervisor":"Keyshawn Kihn","inspectionStamp":"ERO","restrictAccessToCustomer":false,"customerName":"Otha Beahan","dateLastLoggedIn":1517401552401,"failedLoginCount":2,"forceChangeNextLogin":false,"partBuyer":"Liana Waelchi","partPlanner":"Reyna Daniel"},{"loginId":70,"businessUnit":"ZHJ","firstName":"Jadon","lastName":"Okuneva","defaultBusinessUnit":"HDI","deptNumber":259,"supervisor":"Nya Wilkinson","inspectionStamp":"NVX","restrictAccessToCustomer":true,"customerName":"Bruce Okuneva","dateLastLoggedIn":1520670178882,"failedLoginCount":9,"forceChangeNextLogin":false,"partBuyer":"Marshall Williamson","partPlanner":"Rylee Macejkovic"},{"loginId":177,"businessUnit":"KJP","firstName":"Phoebe","lastName":"Roob","defaultBusinessUnit":"SNB","deptNumber":277,"supervisor":"Helga Schneider","inspectionStamp":"FVF","restrictAccessToCustomer":false,"customerName":"Elwin Wiza","dateLastLoggedIn":1528750456778,"failedLoginCount":9,"forceChangeNextLogin":false,"partBuyer":"Margot Wisozk","partPlanner":"Lawrence Harris"},{"loginId":776,"businessUnit":"ZRB","firstName":"Gudrun","lastName":"Stark","defaultBusinessUnit":"HSG","deptNumber":271,"supervisor":"Derek Cummerata","inspectionStamp":"CYX","restrictAccessToCustomer":true,"customerName":"Cesar Ferry","dateLastLoggedIn":1511686696680,"failedLoginCount":9,"forceChangeNextLogin":true,"partBuyer":"Pattie Halvorson","partPlanner":"Taylor Gutmann"},{"loginId":875,"businessUnit":"PWE","firstName":"Santino","lastName":"Hermann","defaultBusinessUnit":"TXC","deptNumber":818,"supervisor":"Treva Hoppe","inspectionStamp":"LZL","restrictAccessToCustomer":true,"customerName":"Dorthy Cremin","dateLastLoggedIn":1533132131815,"failedLoginCount":9,"forceChangeNextLogin":false,"partBuyer":"Arjun Prosacco","partPlanner":"Hank Herzog"},{"loginId":194,"businessUnit":"ZHF","firstName":"Rodolfo","lastName":"Eichmann","defaultBusinessUnit":"EHC","deptNumber":886,"supervisor":"Cody Sporer","inspectionStamp":"ZFS","restrictAccessToCustomer":true,"customerName":"Watson Kerluke","dateLastLoggedIn":1524823286865,"failedLoginCount":9,"forceChangeNextLogin":true,"partBuyer":"Serenity Farrell","partPlanner":"Keith Hintz"},{"loginId":456,"businessUnit":"WNS","firstName":"Jett","lastName":"Runte","defaultBusinessUnit":"NWO","deptNumber":983,"supervisor":"Julianne Abshire","inspectionStamp":"OLJ","restrictAccessToCustomer":true,"customerName":"Shakira Walsh","dateLastLoggedIn":1517921581761,"failedLoginCount":1,"forceChangeNextLogin":true,"partBuyer":"Monica Marvin","partPlanner":"Betty Reilly"},{"loginId":353,"businessUnit":"KNX","firstName":"Cleve","lastName":"Heidenreich","defaultBusinessUnit":"EKP","deptNumber":28,"supervisor":"Marc Turner","inspectionStamp":"SVM","restrictAccessToCustomer":false,"customerName":"Eloy Welch","dateLastLoggedIn":1513283979408,"failedLoginCount":7,"forceChangeNextLogin":true,"partBuyer":"Alysha Crist","partPlanner":"Brent White"},{"loginId":592,"businessUnit":"PNX","firstName":"Hillard","lastName":"Roberts","defaultBusinessUnit":"QPN","deptNumber":532,"supervisor":"Rosa Toy","inspectionStamp":"AWP","restrictAccessToCustomer":true,"customerName":"Meredith Zboncak","dateLastLoggedIn":1521393141951,"failedLoginCount":5,"forceChangeNextLogin":true,"partBuyer":"Garrett Pouros","partPlanner":"Holden Strosin"},{"loginId":136,"businessUnit":"DSG","firstName":"Colt","lastName":"Willms","defaultBusinessUnit":"IRB","deptNumber":646,"supervisor":"Aurore Denesik","inspectionStamp":"TDE","restrictAccessToCustomer":false,"customerName":"Vita Dooley","dateLastLoggedIn":1519120905353,"failedLoginCount":8,"forceChangeNextLogin":false,"partBuyer":"Gene Armstrong","partPlanner":"Walton Romaguera"}];
+            this.loginIdGridData = [];
         }
-        this.loginIdGridData.forEach(row => {
-            if(!row.hasOwnProperty('selected')) {
-                row.selected = false
-            }
-        })
         this.loginIdListGridConfig = this.listGetGridConfig(this);
     }
 
@@ -70,6 +74,9 @@ class loginIdListController extends LoginIdController {
         gridConfig.height = 500
         gridConfig.bindingOptions = {
             dataSource: 'vm.results',
+        }
+        gridConfig.selection = {
+            mode: 'multiple'
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -127,10 +134,6 @@ class loginIdListController extends LoginIdController {
             this.domain.currentSelectedLoginIdRecord = e.data
             this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
             this.$state.go("app.accesscontrol.loginid.loginiddetails");
-        }
-
-        gridConfig.onCellClick = e => {
-            e.data.selected = !e.data.selected;
         }
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdListGridContainer, self.loginIdListGenericName);
