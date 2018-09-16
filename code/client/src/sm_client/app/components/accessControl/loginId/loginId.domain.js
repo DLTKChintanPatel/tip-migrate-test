@@ -15,8 +15,10 @@ class LoginIdDomain {
         this.loginIdGridData = [];
         this.currentLoginIdGridResults = [];
         this.currentSelectedLoginIdRecord = {};
+        //TODO: Need to move this in Logins tab controller when we will start working on Login tab data load
         this.loginIdCountryCodeGridData = [{'countryCode': 'BD', 'countryName': 'Bangladesh'}];
         this.currentSelectedLoginIdCountryCodeRecord = {};
+        //TODO: Need to move this in current business unit tab controller when we will start working on current business unit tab data load
         this.workShifts = [{'id': 1, 'name': 'Day'}];
         this.loginIdQuery = {
             activeRecords: true
