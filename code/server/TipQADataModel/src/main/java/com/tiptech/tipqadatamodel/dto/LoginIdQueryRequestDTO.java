@@ -1,8 +1,188 @@
 // LINT_TAG 400456CB514D020236C3A6B09E82CC697C2EB319A707E9F34764AA741C6C0EE7
 package com.tiptech.tipqadatamodel.dto;
 
-/**
- * Created by badiul on 9/11/2018.
- */
-public class LoginIdQueryRequestDTO extends BaseDTO {
+import java.util.Date;
+
+
+public class LoginIdQueryRequestDTO {
+    private String loginid;
+    private String personnelId;
+    private String loginidAlias;
+    private String firstname;
+    private String lastname;
+    private String inspStampId;
+    private String email;
+    private String dfltBusinessUnit;
+    private Date lastLoggedInDate;
+    private Long failedLogins;
+    private Long departmentNumber;
+    private String supervisorId;
+    private String securityGroupId;
+    private String countryCodeId;
+    private String accesToBusinessUnit;
+    private String supplier;
+    private String siteCode;
+    private String restrictAccessToCustomer;
+    private String project;
+    private String rStatus;
+
+    public void setrStatus(String rStatus) {
+        this.rStatus = rStatus;
+    }
+
+    public String getrStatus() {
+        return rStatus;
+    }
+
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
+    }
+
+    public void setPersonnelId(String personnelId) {
+        this.personnelId = personnelId;
+    }
+
+    public void setLoginidAlias(String loginidAlias) {
+        this.loginidAlias = loginidAlias;
+    }
+
+    public void setFirstname(String firstname) {
+        this.firstname = firstname;
+    }
+
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
+    }
+
+    public void setInspStampId(String inspStampId) {
+        this.inspStampId = inspStampId;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setDfltBusinessUnit(String dfltBusinessUnit) {
+        this.dfltBusinessUnit = dfltBusinessUnit;
+    }
+
+    public void setLastLoggedInDate(Date lastLoggedInDate) {
+        this.lastLoggedInDate = lastLoggedInDate;
+    }
+
+    public void setFailedLogins(Long failedLogins) {
+        this.failedLogins = failedLogins;
+    }
+
+    public void setDepartmentNumber(Long departmentNumber) {
+        this.departmentNumber = departmentNumber;
+    }
+
+    public void setSupervisorId(String supervisorId) {
+        this.supervisorId = supervisorId;
+    }
+
+    public void setSecurityGroupId(String securityGroupId) {
+        this.securityGroupId = securityGroupId;
+    }
+
+    public void setCountryCodeId(String countryCodeId) {
+        this.countryCodeId = countryCodeId;
+    }
+
+    public void setAccesToBusinessUnit(String accesToBusinessUnit) {
+        this.accesToBusinessUnit = accesToBusinessUnit;
+    }
+
+    public void setSupplier(String supplier) {
+        this.supplier = supplier;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
+    public void setRestrictAccessToCustomer(String restrictAccessToCustomer) {
+        this.restrictAccessToCustomer = restrictAccessToCustomer;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getLoginid() {
+        return loginid;
+    }
+
+    public String getPersonnelId() {
+        return personnelId;
+    }
+
+    public String getLoginidAlias() {
+        return loginidAlias;
+    }
+
+    public String getFirstname() {
+        return firstname;
+    }
+
+    public String getLastname() {
+        return lastname;
+    }
+
+    public String getInspStampId() {
+        return inspStampId;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getDfltBusinessUnit() {
+        return dfltBusinessUnit;
+    }
+
+    public Date getLastLoggedInDate() {
+        return lastLoggedInDate;
+    }
+
+    public Long getFailedLogins() {
+        return failedLogins;
+    }
+
+    public Long getDepartmentNumber() {
+        return departmentNumber;
+    }
+
+    public String getSupervisorId() {
+        return supervisorId;
+    }
+
+    public String getSecurityGroupId() {
+        return securityGroupId;
+    }
+
+    public String getCountryCodeId() {
+        return countryCodeId;
+    }
+
+    public String getAccesToBusinessUnit() {
+        return accesToBusinessUnit;
+    }
+
+    public String getSupplier() {
+        return supplier;
+    }
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public String getRestrictAccessToCustomer() {
+        return restrictAccessToCustomer;
+    }
+
+    public String getProject() {
+        return project;
+    }
 }
