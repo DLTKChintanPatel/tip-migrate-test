@@ -16,6 +16,26 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.defaultAccessType = "N";
+        this.accessTypeOptions = ["E","V","N"];
+        this.accessTypeChanged = false;
+        if (!this.domain.currentSelectedModule){
+            $state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+        }
+    }
+
+    setDefaultAccessType(){
+        // TODO: change all access type setup
+        this.accessTypeChanged = true;
+    }
+
+    loadMenuItemAccessList(){
+        const params = {
+            businessUnit: this.userData.businessUnit,
+            securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            moduleType: this.domain.currentSelectedModule
+        };
+        // TODO: do service call for fetching data
     }
 
 }

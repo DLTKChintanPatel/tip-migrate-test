@@ -1,3 +1,27 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
-    
+    <div class="row">
+        <div class="col-md-2">
+            <button class="btn">{{vm.vari[0].MODULE_SETUP}}</button>
+        </div>
+        <div class="col-md-3">
+            <div class="row">
+                <div class="col-md-4">
+                    <button class="btn">{{vm.vari[0].DEFAULT_ALL}}</button>
+                </div>
+                <div class="col-md-4">
+                    <select class="form-control" ng-model="vm.defaultAccessType" ng-options="accessType for accessType in vm.accessTypeOptions"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <button class="btn" ng-disabled="!vm.accessTypeChanged">{{vm.vari[0].SAVE}}</button>
+            <button class="btn" ng-disabled="!vm.accessTypeChanged">{{vm.vari[0].CANCEL}}</button>
+        </div>
+        <div class="col-md-4">
+            <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+        </div>
+    </div>
 </div>
