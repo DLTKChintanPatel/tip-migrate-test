@@ -78,4 +78,13 @@ public class GInspSkillLevelDAO {
         List<GInspSkillLevel> skillLevelList = cr.list();
         return skillLevelList;
     }
+    
+    public GInspSkillLevel checkSkillLevel(String skillLevel, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInspSkillLevel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
+        return response;
+    }
 }

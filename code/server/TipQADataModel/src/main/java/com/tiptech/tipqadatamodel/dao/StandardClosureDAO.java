@@ -46,6 +46,18 @@ public class StandardClosureDAO extends BaseDAO{
         return gStandardClosureList;
     }
     
+    public GStandardClosure getStandardClosure(List<String> businessUnit, String shortDesc) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardClosure.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.ilike("shortDesc", shortDesc));
+        GStandardClosure gStandardClosureList = (GStandardClosure) cr.uniqueResult();  
+        return gStandardClosureList;
+    }
+    
     public List<GStandardClosure> getStandardClosureList(List<String> buList, String RStatus, String shortDesc) throws Exception{
         if (buList == null){
             return null;//Malformed input.
