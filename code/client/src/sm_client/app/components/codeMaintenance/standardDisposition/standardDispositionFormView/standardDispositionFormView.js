@@ -22,30 +22,6 @@ let standardDispositionFormView = angular.module('standarddispositionFormView', 
             });
     })
 .directive('standarddispositionformview', standardDispositionFormViewComponent)
-.directive('contenteditable',[ function() {
-  return {
-    require: 'ngModel',
-    restrict: 'A',
-    link: function(scope, elm, attr, ngModel) {
-
-      function updateViewValue() {
-        ngModel.$setViewValue(this.innerHTML);
-      }
-
-      //Or bind it to any other events
-      elm.on('keyup', updateViewValue);
-
-      scope.$on('$destroy', function() {
-        elm.off('keyup', updateViewValue);
-      });
-
-      ngModel.$render = function() {
-        elm.html(ngModel.$viewValue);
-      }
-
-    }
-  }
-}])
 .factory('standardDispositionFormViewService', standardDispositionFormViewService.factory);
 
 export default standardDispositionFormView;

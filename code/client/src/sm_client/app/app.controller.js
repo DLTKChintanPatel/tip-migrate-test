@@ -2651,6 +2651,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
                                         "accessType":   this.userData.menuAccessMap["NCtsDisposition349"]? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCtsDisposition349'),
+                                        "name": lang.TASK_CODE,
+                                        "url": "app.codemaintenance.taskcode.taskcodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCtsDisposition349"]? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
+                                    },
                                 ]
                             },
                             {

@@ -1,0 +1,54 @@
+'use strict';
+import $log from 'hlog';
+import TaskCodeController from '../taskCode.controller'
+
+class TaskCodeQueryController extends TaskCodeController {
+    constructor(taskCodeQueryService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
+        super(taskCodeQueryService, dataService, $state, taskcodedomain, $stateParams, $q, $scope)
+        this.scope = $scope;
+        this.location = $location;
+        this.$state = $state;
+        this.fromState = $stateParams.fromState;
+        this.taskCodeQueryService = taskCodeQueryService;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.taskCodeService = taskcodeservice;
+        this.domain = taskcodedomain;     
+
+        let self = this;
+
+        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+            $log.info( 'recordChanged' );
+        } );
+
+    } 
+
+    clearQuery(){
+        $log.info( 'clearQuery' );
+        this.domain.queryData = [];
+    }
+
+    queryData(){
+        $log.info( 'queryData' );
+        let params = {
+            shortDesc: this.domain.queryData.shortDesc,
+            rStatus: this.domain.active == true ? "A" : "I",
+            businessUnit: this.userData.businessUnit
+        };
+        this.dataService.getTaskCodeList( params )
+            .then( data => {
+                $log.info( 'getTaskCodeList: ', data );
+                if ( data.data.message ) {
+                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.domain.originalGridData = data.data.dispositionRecordList;
+                    this.domain.currentRecordIndex = null;
+                    this.domain.currentSelectedRecord = null;
+                    this.navToListTab();
+                }
+            } );
+    }
+  
+}
+
+export default TaskCodeQueryController;
