@@ -1,3 +1,4 @@
+// LINT_TAG 49756659B36291FFD1A133A51EDF150655C5E826C41F3DA2952FEBA22127099C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,17 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.StandardDispDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -59,5 +66,87 @@ public class StandardDispDAO extends BaseDAO {
             response.add(new StandardDispDTO(queryResponse));
         }            
         return response;
+    }
+    
+    public List<GStandardDisp> getStandardDispositionList(List<String> buList, String RStatus, String shortDesc) throws Exception{
+        if (buList == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(shortDesc)){
+            if(shortDesc.contains("%") || shortDesc.contains("_")){
+                cr.add(Restrictions.like("shortDesc", shortDesc));
+            }else{
+                cr.add(Restrictions.eq("shortDesc", shortDesc));
+            }
+        }
+        List<GStandardDisp> gStandardDispeList = cr.list();  
+        return gStandardDispeList;
+    }
+    
+    public Long updateSaveStandardDisposition(GStandardDisp standardDisp, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        long uniquesn = 0;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                ZNextId zNextId = null;
+                zNextId = getNext("G_STANDARD_DISP", standardDisp.getBusinessUnit(), "UNIQUESN");
+                standardDisp.setUniquesn(zNextId.getNextId());
+                uniquesn = zNextId.getNextId();
+                standardDisp.setRStatus("A");
+                session.save(standardDisp);
+            }
+            else{
+                uniquesn = standardDisp.getUniquesn();
+                session.update(standardDisp);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+        return uniquesn;
+    }
+    
+    public GStandardDisp getStandardDisposition(String businessUnit, Long uniquesn) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("uniquesn", uniquesn));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
+        return gStandardDispList;
+    }
+    
+    public GStandardDisp getStandardDisposition(List<String> businessUnit, String shortDesc) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.ilike("shortDesc", shortDesc));
+        GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
+        return gStandardDispList;
     }
 }

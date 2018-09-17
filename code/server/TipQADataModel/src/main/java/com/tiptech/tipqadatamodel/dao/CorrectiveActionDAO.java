@@ -1,3 +1,4 @@
+// LINT_TAG A2CE3F15314C2689D462D1F6DDA28BB04DCC78036C898FA3CA4F3C13715DEE0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +17,6 @@ import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.CalineDHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.CorrectHist;
-import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
@@ -42,7 +42,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.criterion.*;
+import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.LogicalExpression;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
@@ -385,11 +385,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             response.setInNcTypeToCaTypeRelation(req.getNcTypeToLimitTo() == null);
             
             for (Object item[] : queryResponse) {
-                if(req.getNcTypeToLimitTo() != null) {
-                    if("T".equals(item[1])) {
-                        response.setInNcTypeToCaTypeRelation(true);
-                        break;
-                    }
+                if(req.getNcTypeToLimitTo() != null && "T".equals(item[1])) {
+                    response.setInNcTypeToCaTypeRelation(true);
+                    break;
                 }
             }
         }

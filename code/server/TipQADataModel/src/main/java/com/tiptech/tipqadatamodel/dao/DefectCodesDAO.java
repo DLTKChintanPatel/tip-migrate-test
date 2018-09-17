@@ -1,3 +1,4 @@
+// LINT_TAG 8674965FF80581DB1F809D56195B839923486F6F8EF9BB41B43B52777DD4F5A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.NcTypDefCdRel;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import edu.emory.mathcs.backport.java.util.Collections;
 import java.util.ArrayList;
@@ -226,14 +226,14 @@ public class DefectCodesDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        if(!StringHelper.isNullorEmpty(request.getDefectCode())){
+        if(!isNullorEmpty(request.getDefectCode())){
             if(request.getDefectCode().contains("%") || request.getDefectCode().contains("_")){
                 cr.add(Restrictions.like("defectCode", request.getDefectCode()));
             }else{
                 cr.add(Restrictions.eq("defectCode", request.getDefectCode()));
             }
         }
-        if(!StringHelper.isNullorEmpty(request.getDefLongDesc())){
+        if(!isNullorEmpty(request.getDefLongDesc())){
             if(request.getDefLongDesc().contains("%") || request.getDefLongDesc().contains("_")){
                 cr.add(Restrictions.like("defLongDesc", request.getDefLongDesc()));
             }else{
@@ -297,7 +297,7 @@ public class DefectCodesDAO {
             cr.add(Restrictions.eq("appliesToNc", request.getAppliesToNc()));
         }
         
-        if(!StringHelper.isNullorEmpty(request.getrStatus())){
+        if(!isNullorEmpty(request.getrStatus())){
             cr.add(Restrictions.eq("RStatus", request.getrStatus()));
         }else{
             cr.add(Restrictions.eq("RStatus", "A"));

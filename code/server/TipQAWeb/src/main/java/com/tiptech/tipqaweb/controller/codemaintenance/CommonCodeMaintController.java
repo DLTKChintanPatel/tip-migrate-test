@@ -1,4 +1,4 @@
-// LINT_TAG 31A566671F1F7680D8A404318770BCF03116E9C3CF2191BFF377F048E5129043
+// LINT_TAG 5C188F172587066234B28FA5DD78D7B9FE0CD448EDB35916B8348704FB22CC2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,26 @@ package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -208,4 +223,133 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/cm/updateSaveDefectLocation", method = RequestMethod.PUT)
+    public DefectLocationUpdateResponseDTO updateSaveLocationCode(@RequestBody DefectLocationUpdateRequestDTO request) {
+        DefectLocationUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveDefectLocation(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DefectLocationUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getDefectLocationList", method = RequestMethod.PUT)
+    public DefectLocationListResponseDTO getDefectLocationList(@RequestBody DefectLocationListRequestDTO request) {
+        DefectLocationListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getDefectLocationList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DefectLocationListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getStandardClosureList", method = RequestMethod.PUT)
+    public StandardClosureListResponseDTO getStandardClosureList(@RequestBody StandardClosureListRequestDTO request) {
+        StandardClosureListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getStandardClosureList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardClosureListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveStandardClosure", method = RequestMethod.PUT)
+    public StandardClosureUpdateResponseDTO updateSaveStandardClosure(@RequestBody StandardClosureUpdateRequestDTO request) {
+        StandardClosureUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveStandardClosure(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardClosureUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getStandardDispositionList", method = RequestMethod.PUT)
+    public StandardDispositionListResponseDTO getStandardDispositionList(@RequestBody StandardDispositionListRequestDTO request) {
+        StandardDispositionListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getStandardDispositionList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardDispositionListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveStandardDisposition", method = RequestMethod.PUT)
+    public StandardDispositionUpdateResponseDTO updateSaveStandardDisposition(@RequestBody StandardDispositionUpdateRequestDTO request) {
+        StandardDispositionUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveStandardDisposition(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new StandardDispositionUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getTaskCodeList", method = RequestMethod.PUT)
+    public TaskCodeListResponseDTO getTaskCodeList(@RequestBody TaskCodeListRequestDTO request) {
+        TaskCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getTaskCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TaskCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveTaskCode", method = RequestMethod.PUT)
+    public TaskCodeUpdateResponseDTO updateSaveTaskCode(@RequestBody TaskCodeUpdateRequestDTO request) {
+        TaskCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveTaskCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TaskCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
 }

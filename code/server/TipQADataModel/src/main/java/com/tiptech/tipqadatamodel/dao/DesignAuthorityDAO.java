@@ -1,3 +1,4 @@
+// LINT_TAG 1FFD7EA3566EA33FC934FE935E3137CAE21AF4D98551B74F56A89D7CA5DF5184
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,7 +62,7 @@ public class DesignAuthorityDAO {
         return response;
     } 
     
-    public void updateSaveBinLocation(GDesignAuthority designAuthority, Boolean isNewRecord) throws Exception{
+    public void updateSaveDesignAuthority(GDesignAuthority designAuthority, Boolean isNewRecord) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -87,7 +88,7 @@ public class DesignAuthorityDAO {
         }
     }
     
-    public GDesignAuthority getBinLocationCode (String value, List<String> businessUnitList){
+    public GDesignAuthority getDesignAuthorityCode (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDesignAuthority.class);
         cr.add(Restrictions.eq("designAuthority", value));

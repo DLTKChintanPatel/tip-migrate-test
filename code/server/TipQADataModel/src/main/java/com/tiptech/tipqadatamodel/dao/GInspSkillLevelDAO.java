@@ -1,3 +1,4 @@
+// LINT_TAG ABD9C7BF3299523E414EAEEA572D78E08E8EAC0E53E3FAE64AD5C892B0BC26FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,5 +78,14 @@ public class GInspSkillLevelDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<GInspSkillLevel> skillLevelList = cr.list();
         return skillLevelList;
+    }
+    
+    public GInspSkillLevel checkSkillLevel(String skillLevel, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GInspSkillLevel.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("skillLevel", skillLevel));
+        GInspSkillLevel response = (GInspSkillLevel) cr.uniqueResult();  
+        return response;
     }
 }
