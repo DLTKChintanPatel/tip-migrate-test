@@ -1,4 +1,4 @@
-// LINT_TAG 771B7D104737B0AC8F8C58E90EDE10F1F2FE67ADD29FB8587E1DE3B65858AC05
+// LINT_TAG DB0FA9372FF517FB53B1E485C3BD740BC2C63D9FD4ADE23E3D8C2C65BC2111FE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -166,29 +166,30 @@ class ncDiscrepancyController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
-            'ui-floating': true,
-            "stop":        () => {
-                this.NCDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
+            'ui-floating': true
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.generalView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.standardView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
@@ -778,10 +779,30 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if ( validateValue == 'D' ) {
+            let alreadyHidden = false;
+            for(let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if( !alreadyHidden ) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+                this.NCDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
     }
 
     enableDisableFields() {
