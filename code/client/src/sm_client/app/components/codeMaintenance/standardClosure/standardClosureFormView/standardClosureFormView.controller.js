@@ -68,13 +68,12 @@ class StandardClosureFormViewController extends StandardClosureController {
             self.recordChange();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            // if(self.record. && self.record. != ""){
-            //     self.saveData(self.record);
-            // }else{
-            //     self.scope.$emit("SET_WARNING_MESS",self.vari[0].);
-            //     angular.element('#warningMess').modal('show');
-            // }
-            self.saveData(self.record, self.memoText, self.memoTextEdited);
+            if(self.record.shortDesc && self.record.shortDesc != ""){
+                self.saveData(self.record, self.memoText, self.memoTextEdited);
+            }else{
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_STANDARD_CLOSURE_DESCRIPTION);
+                angular.element('#warningMess').modal('show');
+            } 
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.recordChange();

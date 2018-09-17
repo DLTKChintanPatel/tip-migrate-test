@@ -50,14 +50,15 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
 
         if(this.domain.recordEdited){
             this.record.businessUnit = this.userData.businessUnit;
-            self.record = {
-                businessUnit: self.userData.businessUnit,
+            this.record = {
+                businessUnit: this.userData.businessUnit,
                 standDispMtsn: 0,
                 attachmentGrp: 0,
                 attachmentGrpTemplate: 0,
             }
             this.memoTextEdited = false;
             this.memoText = "";
+            $( "#standardDispositionMemo" ).prop('contenteditable', true );
         }
 
         let self = this;
@@ -66,13 +67,12 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
             self.recordChange();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            // if(self.record. && self.record. != ""){
-            //     self.saveData(self.record);
-            // }else{
-            //     self.scope.$emit("SET_WARNING_MESS",self.vari[0].);
-            //     angular.element('#warningMess').modal('show');
-            // }
-            self.saveData(self.record, self.memoText, self.memoTextEdited);
+            if(self.record.shortDesc && self.record.shortDesc != ""){
+               self.saveData(self.record, self.memoText, self.memoTextEdited);
+            }else{
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_STANDARD_DISPOSITION_DESCRIPTION);
+                angular.element('#warningMess').modal('show');
+            }
         } );
         $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
             self.recordChange();
