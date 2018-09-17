@@ -2,7 +2,10 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AccessControlModuleRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -58,6 +61,36 @@ public class AccessController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         
+        return response;
+    }
+    
+    @RequestMapping(value = "/getaccesscontrolmoduledata", method = RequestMethod.PUT)
+    public AccessControlModuleResponseDTO getAccessControlModuleData(@RequestBody AccessControlModuleRequestDTO request) {
+        AccessControlModuleResponseDTO response = null;
+        
+        try{
+            response = accessService.getAccessControlModuleData(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AccessControlModuleResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "/saveaccesscontrolmoduledata", method = RequestMethod.PUT)
+    public AccessControlModuleResponseDTO saveOrUpdateAccessControlModule(@RequestBody SaveAccessControlModuleDTO request) {
+        AccessControlModuleResponseDTO response = null;
+        try {
+            response = accessService.saveOrUpdateAccessControlModule(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new AccessControlModuleResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
         return response;
     }
 }

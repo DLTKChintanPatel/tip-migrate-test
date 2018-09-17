@@ -8,7 +8,10 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AccessControlModuleRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import org.apache.logging.log4j.LogManager;
@@ -35,6 +38,20 @@ public class AccessService {
     public AcMenuItemListResponseDTO getMenuItemAccessList(MenuItemAccessRequestDTO request) {
         AcMenuItemListResponseDTO response = new AcMenuItemListResponseDTO();
         response.setMenuItemAccessList(securityDAO.getMenuItemAccessList(request.getSecurityGroup(),request.getBusinessUnit(),request.getModuleType()));
+        return response;
+    }
+    
+    public AccessControlModuleResponseDTO getAccessControlModuleData(AccessControlModuleRequestDTO request) {
+        AccessControlModuleResponseDTO response = new AccessControlModuleResponseDTO();
+        response.setAcPwadmin(securityDAO.getAccessControlModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public AccessControlModuleResponseDTO saveOrUpdateAccessControlModule(SaveAccessControlModuleDTO saveAccessControlModuleDTO) {
+        AccessControlModuleResponseDTO response = new AccessControlModuleResponseDTO();
+        if(securityDAO.saveOrUpdateAccessControlModule(saveAccessControlModuleDTO.getAcPwadmin())) {
+            response.setAcPwadmin(saveAccessControlModuleDTO.getAcPwadmin());
+        }
         return response;
     }
 }

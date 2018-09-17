@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
+import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -17,6 +18,7 @@ import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -219,6 +221,39 @@ public class SecurityDAO extends BaseDAO {
         cr.add(Restrictions.eq("loginid", loginId));
         List acIdSupplierRel =  cr.list();
         return acIdSupplierRel;
+    }
+    
+    public AcPwadmin getAccessControlModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcPwadmin.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        AcPwadmin acPwadmin = (AcPwadmin) cr.uniqueResult();
+        return acPwadmin;
+    }
+    
+    public boolean saveOrUpdateAccessControlModule(AcPwadmin acPwAdmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            session.update( acPwAdmin );
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
     }
 
     public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){
