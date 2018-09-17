@@ -1,4 +1,4 @@
-// LINT_TAG 23034A8752E3869BCF23D947A0CA608474BFD5CC0545E0449A3ACCC3059D3FCD
+// LINT_TAG DB0FA9372FF517FB53B1E485C3BD740BC2C63D9FD4ADE23E3D8C2C65BC2111FE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -166,29 +166,30 @@ class ncDiscrepancyController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
-            'ui-floating': true,
-            "stop":        () => {
-                this.NCDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
+            'ui-floating': true
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.generalView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.standardView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
@@ -352,7 +353,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ngBlurEventName":  "validatePartNum",
                 "bindValue":        "dispPn",
                 "ngClickEventName": "insertPartNumber",
-                "ngEnterEventName": "handleNcLineItemPartNumberBarcode"
+                "ngEnterEventName": "handleNcLineItemPartNumberBarcode",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  true
             },
             {
                 "id":                "defectLocation",
@@ -393,7 +399,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "dispPnSn",
                 "ngChangeEventName": "dataModified",
-                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode"
+                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode",
+                "isLockIconVisible":        true
             },
             {
                 "id":                "referenceDesignator",
@@ -405,6 +412,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "cssClass":          'uppercase',
                 "bindValue":         "referenceDesignator",
                 "ngChangeEventName": "dataModified",
+                "isRequiredIconVisible":    true
             },
             {
                 "id":                "processCode",
@@ -771,18 +779,38 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if ( validateValue == 'D' ) {
+            let alreadyHidden = false;
+            for(let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if( !alreadyHidden ) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+                this.NCDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
     }
 
     enableDisableFields() {
         if (this.lookUpUIElementById) {
             this.setElementState("defectQty", "F", "O", this.ncType.forceDefectQty);
             this.setElementState("defectLocation", this.ncType.lockDefLocFld, this.ncType.defLocValidate, "F");
-            this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
-            this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
+            this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
+            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
@@ -866,6 +894,12 @@ class ncDiscrepancyController extends NonconformanceController {
         self.ncType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         self.ncType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         self.ncType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
+        self.ncType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
+        self.ncType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked? "T" : "F";
+        self.ncType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
+        self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked? "T" : "F";
+        self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
+        self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired? "T" : "F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

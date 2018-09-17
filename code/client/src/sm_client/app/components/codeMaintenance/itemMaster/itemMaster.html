@@ -27,9 +27,9 @@
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-click="vm.createNewCrit()" ng-disabled="vm.domain.createNewDisable"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
+                <button class="btn" title="Delete" ng-click="vm.deleteRecord()"  ng-disabled="vm.domain.deleteDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.gitemMasterPk > 0)" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn" title="Save" ng-click="vm.saveRecord()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>
         </div>
     </div>
@@ -55,25 +55,31 @@
             </a>
         </li>
         <li  role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_3" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER_CONTROL}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster." 
+            <a id="tab_3" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER_CONTROL}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmastersncontrol" 
                 role="tab">
                 {{vm.vari[0].SERIAL_NUMBER_CONTROL}}
             </a>
         </li>
         <li  role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_4" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster." 
+            <a id="tab_4" ng-attr-title="{{vm.vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasterintegration" 
                 role="tab">
                 {{vm.vari[0].INTEGRATION}}
             </a>
         </li>
         <li  role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster."
+            <a id="tab_5" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmastercontrol"
+                role="tab">
+                {{vm.vari[0].ITEM_MASTER_CONTROL}}
+            </a>
+        </li>
+        <li  role="presentation" ui-sref-active="active" style="max-width:18em">
+            <a id="tab_6" ng-attr-title="{{vm.vari[0].OPPORTUNITY_COUNT}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasteropportunitycount"
                 role="tab">
                 {{vm.vari[0].OPPORTUNITY_COUNT}}
             </a>
         </li>
         <li  role="presentation" ui-sref-active="active" style="max-width:18em">
-            <a id="tab_6" ng-attr-title="{{vm.vari[0].ALTERNATE_PARTS}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster." 
+            <a id="tab_7" ng-attr-title="{{vm.vari[0].ALTERNATE_PARTS}}" class="inner_tab wrap-lablel" ui-sref="app.itemmaster.itemmasteralternateparts" 
                 role="tab">
                 {{vm.vari[0].ALTERNATE_PARTS}}
             </a>

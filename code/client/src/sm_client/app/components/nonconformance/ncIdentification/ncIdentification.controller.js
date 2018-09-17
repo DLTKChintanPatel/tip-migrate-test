@@ -1,4 +1,4 @@
-// LINT_TAG 3C7B10A94C94DE9CC8CB4C180D6FDF79E1CE8A153615A9F80A0D7CA629635038
+// LINT_TAG ACE20FB4E35DD2ABF369DCC3A566F6AD20B252CBC7B12F6F08AC27B988A02095
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -273,46 +273,53 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
-                this.adminDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.criticalView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsQuantityView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.quantityView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.standardView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsPartView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.partView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
@@ -1044,11 +1051,32 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
-        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
         this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
+        this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if ( validateValue == 'D' ) {
+            let alreadyHidden = false;
+            for(let i = 0; i < this.adminDrawerView.length; i++) {
+                let hiddenElement = this.adminDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if( !alreadyHidden ) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+                this.adminDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
     }
 
     enableDisableFields () {
@@ -1083,7 +1111,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState( "ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc );
         this.setElementState( "ncSummary", "F", "O", this.ncType.forceNcSummary );
         this.setElementState( "ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse );
-        this.setElementState( "ncSupPn", "F", this.domain.isNcCreating ? "D" : this.ncType.supplierPartValidate, "F" );
+        this.setElementState( "ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig? "D" : this.ncType.supplierPartValidate, "F" );
         this.setElementState( "operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F" );
         this.setElementState( "partFamily", "F", this.ncType.partFamilyValidate, "F" );
         this.setElementState( "planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F" );
@@ -1104,7 +1132,7 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
-        let canViewCost = this.userData.businessUnitObj.showPartCost == "T" ? this.ncType.pnValidate : "D";
+        let canViewCost = this.userData.businessUnitObj.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
         this.setElementState( "ncPnCost", "T", canViewCost, "F" );
         this.setElementState( "partExtendedCost", "T", canViewCost, "F" );
 
@@ -1309,6 +1337,11 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":  "openWorkOrderFindForm",
             "ngClickEvent2Name": "openAssociatedWorkOrdersForm",
             "isAddButtonEnable": false,
+            "isLockIconVisible":        false,
+            "isRequiredIconVisible":    false,
+            "isLookupIconVisible":      true,
+            "isNallIconVisible":        true,
+            "isValidationIconVisible":  true
         },
         {
             "id":                "ncRecNum",
@@ -1361,9 +1394,9 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName": "dataModified",
             "isLockIconVisible":        true,
             "isRequiredIconVisible":    false,
-            "isLookupIconVisible":      true,
-            "isNallIconVisible":        true,
-            "isValidationIconVisible":  true
+            "isLookupIconVisible":      false,
+            "isNallIconVisible":        false,
+            "isValidationIconVisible":  false
         },
         {
             "id":                "releaseNum",

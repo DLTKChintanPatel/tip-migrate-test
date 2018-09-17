@@ -1,3 +1,4 @@
+// LINT_TAG 695AC2493D3D4481756BF9BF740B2867BD0693D258DBB57F8CE063F2CEC2EF21
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -253,7 +254,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (index, col) {
+            $.each(columns, function (index_, col) {
                 if (col.dataField === 'defectCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.defectCode) {
@@ -381,14 +382,14 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             params.defectLocation = this.domain.selectedDefectLocation.defectLocation;
         }
         if (!exists) {
-            this.dataService.saveDefectLocationToDefectCode(params).then(data => {
-                if (data.data.message) {
-                    if (data.data.message == "ENTER_VALID_DEFECT_CODE") {
+            this.dataService.saveDefectLocationToDefectCode(params).then(data_ => {
+                if (data_.data.message) {
+                    if (data_.data.message == "ENTER_VALID_DEFECT_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                         this.loadDefectLocationToDefectData();
                     } else {
-                        this.warningMessage = data.data.message;
+                        this.warningMessage = data_.data.message;
                         angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                     }
 
@@ -398,7 +399,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                         this.relationNewRecord = false;
                         this.multiSelectDefectCodeFindForm = false;
                     }
-                    this.defectLocationToDefectRelationGridData = data.data.defectLocationDefectData;
+                    this.defectLocationToDefectRelationGridData = data_.data.defectLocationDefectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

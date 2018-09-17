@@ -1,4 +1,4 @@
-// LINT_TAG 324E8D6D1F3419E38B3A15457208783E9BA3C3FC883B3F8C02BE3D7A4A17DE79
+// LINT_TAG 1A819E83B9C0DC0C293004E4B9D95D8A554845067687F880259255A2572B3615
 'use strict';
 
 class NonconformanceService {
@@ -20,6 +20,22 @@ class NonconformanceService {
         return this.dataService.reverseNc( params ).then( result => result.data );
     }
 
+    getNcSubscriptionList ( params ) {
+        return this.dataService.getNcSubscriptionList( params ).then( result => result.data );
+    }
+
+    updateNcSubscriptionRelation ( params ) {
+        return this.dataService.updateNcSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    saveNcSubscriptionRelation ( params ) {
+        return this.dataService.saveNcSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    deleteNcSubscriptionRelation ( params ) {
+        return this.dataService.deleteNcSubscriptionRelation( params ).then( result => result.data );
+    }
+
     getNcTypeListGridColumns ( lang ) {
         let columns = [
             {
@@ -39,6 +55,112 @@ class NonconformanceService {
             }
         ];
         return columns;
+    }
+
+    getNcSubscriptionGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'subscriptionIdent',
+                "caption":   lang.SUBSCRIPTION_IDENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption":   lang.FIRST_NAME,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption":   lang.LAST_NAME,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption":   lang.DEPARTMENT_NUMBER,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptName',
+                "caption":   lang.DEPARTMENT_NAME,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.PHONE,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   lang.PHONE_EXTENSION,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption":   lang.TITLE_OCCUPATION,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":  'readonly',
+                "customizeText": e => e.value ? dateToFrmtDate(e.value) : ''
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":  'readonly'
+            }
+        ];
+        return columns;
+    }
+
+    /** Convert date object into mm/dd/yyyy format */
+    dateToFrmtDate ( dateObj ) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            let frmtDate = ( month + '/' + day + '/' + year );
+            return frmtDate;
+        } else {
+            return null;
+        }
     }
 
     static factory ( dataService ) {

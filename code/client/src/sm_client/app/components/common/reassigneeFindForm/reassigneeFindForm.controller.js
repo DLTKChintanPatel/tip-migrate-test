@@ -1,4 +1,4 @@
-// LINT_TAG A4DA2F261FE580940C70EC35B364971327266262EB9EE91E40E207318474F3C0
+// LINT_TAG A5F3526D05998B0D4B09BC72783B38293FD0F73B7F954BEB2E3C3F6A39180FA4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -369,6 +369,9 @@ class ReassigneeFindFormController{
             case "NC":
                 parentScope.reassignNc(this.newWhoResp);
                 break;
+            case "NC_TYPE_FIELD":
+                parentScope.reassignNcTypeId(this.newWhoResp);
+                break;
             case "CA":
                 parentScope.reassignCa(this.newWhoResp);
                 break;
@@ -454,6 +457,9 @@ export function openReassignModal(parentType, pageScope, fromModule) {
             if ( pageScope.ncType.reasCmntPrmpt != 'T' ) {
                 $('#commentSection').hide();
             }
+            break;
+        case "NC_TYPE_FIELD":
+            $('#commentSection').hide();
             break;
         case "CA":
             if ( pageScope.caType.reasCmntPrmpt != 'T' ) {

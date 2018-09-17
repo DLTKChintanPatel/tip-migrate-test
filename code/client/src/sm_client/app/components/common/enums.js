@@ -1,4 +1,4 @@
-// LINT_TAG 8DE214B2C242412DAE6F9BF254F8C22E795399D3053BD2872CF16FB09D250763
+// LINT_TAG DE31EF3CB759F33E646A1CE035EB3D8CD7C0D66E41BE79E70B51775A553142E6
 'use strict';
 
 class Enums {
@@ -260,6 +260,8 @@ class Enums {
         this.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME = "specificInstructionDetails";
 
         //LoginId
+        this.LOGIN_ID_LIST_GRID_CONTAINER = "loginIdListGridContainer";
+        this.LOGIN_ID_LIST_GENERIC_NAME = "loginIdListGenericName";
         this.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer";
         this.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList";
 
@@ -276,6 +278,12 @@ class Enums {
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
         this.ITEM_MASTER_LIST_GENERIC_NAME = "itemMasterListGenericName";
+        this.OPPORTUNITY_COUNT_LIST_GRID_CONTAINER = "opportunityCountListGridContainer";
+        this.OPPORTUNITY_COUNT_LIST_GENERIC_NAME = "opportunityCountListGenericName";
+        this.ALTERNATE_PARTS_LIST_GRID_CONTAINER = "alternatePartsListGridContainer";
+        this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
+        this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
+        this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
     }
 }
 

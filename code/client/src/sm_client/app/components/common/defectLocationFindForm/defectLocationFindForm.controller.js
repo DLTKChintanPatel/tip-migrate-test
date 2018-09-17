@@ -1,3 +1,4 @@
+// LINT_TAG DB95AB5057E0E11712A54628766EFD29780355F9D24B30B1EEDD9F00BB7BC3C6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -58,16 +59,16 @@ class DefectLocationFindFormController{
     }
 
     getDefectLocationListGridConfig(){
-        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getDefectLocationListGridColumns(this.vari[0]);
-        gridConfig['columnAutoWidth'] = true;
-        gridConfig['wordWrapEnabled'] = true;
-        gridConfig['bindingOptions'] =  {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.getDefectLocationListGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.bindingOptions = {
             dataSource: 'vm.results'
         }
-        gridConfig['height'] = 320
-        let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig.height = 320
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {   
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
@@ -82,7 +83,7 @@ class DefectLocationFindFormController{
                 this.defectLocationRowData = e.component.getSelectedRowsData(0)[0];
             }     
         }
-        gridConfig['onRowClick'] = (e) => {
+        gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.defectLocationRowData = e.data;
         }
@@ -113,7 +114,7 @@ class DefectLocationFindFormController{
     }
 
     defectLocationGridClickOK(){
-        parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);;
+        parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);
     }
 
     defectLocationGridClickCancel(){

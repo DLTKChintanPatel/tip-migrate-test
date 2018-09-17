@@ -1,4 +1,4 @@
-// LINT_TAG 7D5309AC3CA05EBB90421F8B6D0305F1AA0856BDD315B1D6967763AC5A23D33C
+// LINT_TAG D6AE28FE0806E12165737C31B52A6C7C19AEFE9FB4B0E1BD5308F0DA5E36AB85
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -43,11 +43,11 @@ class ItemMasterPartNumber extends ItemMasterController {
         } );
 
         $scope.$on( 'UPDATE_DOMAIN_OBJ', function ( event, arg ) {
-            // self.updateDomainCritObjectOnTabChange();
+            self.updateDomainItemMasterObjectOnTabChange();
         } );
 
-        $scope.$on( 'CREATE_NEW_CRIT', function ( event, arg ) {
-            self.createNewCrit();
+        $scope.$on( 'CREATE_NEW_RECORD', function ( event, arg ) {
+            self.createNewRecord();
         } );
 
         $scope.$on( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
@@ -77,28 +77,26 @@ class ItemMasterPartNumber extends ItemMasterController {
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
+        if(this.itemmasterdomain.recordCreationInProcess){
+            this.createNewRecord();
+        }
     }
 
     manageScreenAccess () {
-        // this.isToolNumberDisable = false;
-        // this.isScreenReadOnly = false;
-        // this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedCritRecord ? false : true;
-        // if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
-        //     this.isScreenReadOnly = true;
-        //     $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
-        //     this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
-        //     this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        //     this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
-        //     this.itemmasterdomain.deleteDisable = true
-        //     if(this.itemmasterdomain.accessType != "E"){
-        //         this.itemmasterdomain.createNewDisable = true
-        //         this.itemmasterdomain.deleteDisable = true
-        //     }
-        // }
-        // else if(this.itemmasterdomain.modifiedCritRecord){
-        //     this.itemmasterdomain.createNewDisable = true
-        //     this.itemmasterdomain.deleteDisable = true
-        // }
+        this.isScreenReadOnly = false;
+        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
+        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+            this.isScreenReadOnly = true;
+            this.itemmasterdomain.deleteDisable = true
+            if(this.itemmasterdomain.accessType != "E"){
+                this.itemmasterdomain.createNewDisable = true
+                this.itemmasterdomain.deleteDisable = true
+            }
+        }
+        else if(this.itemmasterdomain.modifiedItemMasterRecord){
+            this.itemmasterdomain.createNewDisable = true
+            this.itemmasterdomain.deleteDisable = true
+        }
     }
 
     convertStringToBoolean ( property ) {
@@ -109,30 +107,18 @@ class ItemMasterPartNumber extends ItemMasterController {
         return property == true ? "T" : "F";
     }
 
-    updateDomainCritObjectOnTabChange () {
+    updateDomainItemMasterObjectOnTabChange () {
         if ( this.itemMasterRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
-                this.itemMasterRecord.dateExpires = this.dateToFrmtDate( this.itemMasterRecord.dateExpires );
-                this.itemmasterdomain.modifiedCritRecord = this.itemMasterRecord;
+                // this.itemMasterRecord.dateExpires = this.dateToFrmtDate( this.itemMasterRecord.dateExpires );
+                this.itemmasterdomain.modifiedItemMasterRecord = this.itemMasterRecord;
             }
             else{
-                this.itemmasterdomain.modifiedCritRecord = this.itemmasterdomain.modifiedCritRecord? this.itemmasterdomain.modifiedCritRecord: null;
+                this.itemmasterdomain.modifiedItemMasterRecord = this.itemmasterdomain.modifiedItemMasterRecord? this.itemmasterdomain.modifiedItemMasterRecord: null;
             }
         }
     }
-
-    // assignBooleanFieldToStringProperty(){
-    //     this.itemMasterRecord.prvntIfPriorCritIncmp = this.convertBooleanPropertiesToString(this.prvntIfPriorCritIncmp);
-    //     this.itemMasterRecord.requireRevision = this.convertBooleanPropertiesToString(this.requireRevision);
-    //     this.itemMasterRecord.firstarticle = this.convertBooleanPropertiesToString(this.firstarticle);
-    //     this.itemMasterRecord.rework = this.convertBooleanPropertiesToString(this.rework);
-    //     this.itemMasterRecord.engineering = this.convertBooleanPropertiesToString(this.engineering);
-    //     this.itemMasterRecord.lotByLot =  this.convertBooleanPropertiesToString(this.lotByLot);
-    //     this.itemMasterRecord.measurementReq = this.convertBooleanPropertiesToString(this.measurementReq);
-    //     this.itemMasterRecord.allowAttributeSpecs = this.convertBooleanPropertiesToString(this.allowAttributeSpecs);
-    //     this.itemMasterRecord.toolNumbersRequired = this.convertBooleanPropertiesToString(this.toolNumbersRequired);
-    // }
 
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
@@ -143,61 +129,87 @@ class ItemMasterPartNumber extends ItemMasterController {
         }
     }
 
-    createNewCrit (isFromCopyHeader) {
-        // this.itemmasterdomain.recordCreationInProcess = true;
-        // if(isFromCopyHeader){
-        //     this.itemmasterdomain.headerDisable = true
-        // }
-        // this.itemmasterdomain.deleteDisable = true;
-        // this.itemmasterdomain.createNewDisable = true;
-        // this.itemMasterRecord = {};
-        // this.itemMasterRecord.measurementType = "A";
-        // this.itemMasterRecord.planCode = this.itemmasterdomain.ipSetup.sampMthdDflt ? this.itemmasterdomain.ipSetup.sampMthdDflt : "";
-        // this.itemMasterRecord.aql = this.itemmasterdomain.ipSetup.aqlDflt ? this.itemmasterdomain.ipSetup.aqlDflt : "";
-        // this.itemMasterRecord.inspectionLevel = this.itemmasterdomain.ipSetup.inspLevelDflt ? this.itemmasterdomain.ipSetup.inspLevelDflt : "";
-        // this.itemMasterRecord.units2 = this.itemmasterdomain.ipSetup.defUnits ? this.itemmasterdomain.ipSetup.defUnits : "";
-        // this.itemMasterRecord.classification = this.itemmasterdomain.ipSetup.dfltClassification ? this.itemmasterdomain.ipSetup.dfltClassification : "";
-        // this.itemMasterRecord.firstarticle = this.itemmasterdomain.ipSetup.dfltFirstarticle == "T" ? "T" : "F";
-        // this.itemMasterRecord.lotByLot = this.itemmasterdomain.ipSetup.dfltLotByLot == "T" ? "T" : "F";
-        // this.itemMasterRecord.rework = this.itemmasterdomain.ipSetup.dfltRework == "T" ? "T" : "F";
-        // this.itemMasterRecord.engineering = this.itemmasterdomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
-        // this.itemMasterRecord.partNumber = this.getPartNumberBasedOnState();
-        // this.itemMasterRecord.operationCode = null;
-        // this.itemMasterRecord.processCode = null;
-        // this.itemMasterRecord.customerNumber = null;
-        // this.itemMasterRecord.preloadQtyType = "1";
-        // this.itemMasterRecord.forceCompReplacementCount = 0;
-        // this.itemMasterRecord.attachmentGrpViewable = 0;
-        // this.itemMasterRecord.attachmentGrp = 0;
-        // this.itemMasterRecord.attachmentGrpTemplate = 0;
-        // this.itemMasterRecord.toolNumbersRequired = "F";
-        // this.itemMasterRecord.minimumNumberToolsRequired = 0;
-        // this.itemMasterRecord.allowAttributeSpecs = "F";
-        // this.itemMasterRecord.requireRevision = "F";
-        // this.itemMasterRecord.isReviewTextRevised = "F";
-        // this.itemMasterRecord.prvntIfPriorCritIncmp = "F";
-        // this.itemMasterRecord.ipCriteriaPk = 0;
-        // this.itemMasterRecord.critSn = 0;
-        // this.itemMasterRecord.measurementReq = "F";
-        // this.itemMasterRecord.businessUnit = this.userData.businessUnit;
-        // this.itemMasterRecord.periodType = "N";
-        // this.itemMasterRecord.accountability = "C";
-        // this.itemMasterRecord.critStatus = this.getCritStatusBasedOnParams();
-        // this.itemMasterRecord.toleranceType = "T";
-        // this.itemMasterRecord.dateExpires = null;
-        // this.dateExpires = null;
-        // this.itemMasterRecord.critDate = null;
-        // this.critDate = null;
-        // this.dmTemplateAttachmentSettings.attachmentGrp = 0;
-        // this.instructionAttachSettings.attachmentGrp = 0;
-        // this.visibleAttachmentSettings.attachmentGrp = 0;
-        // this.isToolNumberDisable = true;
-        // if(isFromCopyHeader){
-        //     this.copyHeaderFromCurrentRecord();
-        // }
-
-        // this.updateHeaderInfo( this.itemMasterRecord );
-        // this.dataChanged();
+    createNewRecord () {
+        this.dataLoading = false;
+        this.itemmasterdomain.deleteDisable = true;
+        this.itemmasterdomain.createNewDisable = true;
+        this.itemMasterRecord = {};
+        this.itemMasterRecord.RStatus = "A";
+        this.itemMasterRecord.partNumber = "";
+        this.itemMasterRecord.partRevision = "";
+        this.itemMasterRecord.partDesc = "";
+        this.itemMasterRecord.partCriticalityCode = "";
+        this.itemMasterRecord.unitOfMeasure = "";
+        this.itemMasterRecord.commRefNum = "";
+        this.itemMasterRecord.receivingOpportunityCount = 1;
+        this.itemMasterRecord.partStdCost = null;
+        this.itemMasterRecord.classCode = "";
+        this.itemMasterRecord.invCode = "";
+        this.itemMasterRecord.partGroup = "";
+        this.itemMasterRecord.factoryCode = "";
+        this.itemMasterRecord.routeCodeSn = "";
+        this.itemMasterRecord.routingNumber = null;
+        this.itemMasterRecord.nationalStockNumber = "";
+        this.itemMasterRecord.partBuyer = "";
+        this.itemMasterRecord.partPlanner = "";
+        this.itemMasterRecord.productGroup = "";
+        this.itemMasterRecord.productSubgroup = "";
+        this.itemMasterRecord.drawingNumber = "";
+        this.itemMasterRecord.mslLevel ='1';
+        this.itemMasterRecord.timeControlledItem = "F";
+        this.itemMasterRecord.traceBySerialNumber = "F";
+        this.itemMasterRecord.traceByLotCode = "F";
+        this.itemMasterRecord.traceByDateCode = "F";
+        this.itemMasterRecord.traceByReceiverNumber = "F";
+        this.itemMasterRecord.traceByShelfLife = "F";
+        this.itemMasterRecord.traceByHeatCode = "F";
+        this.itemMasterRecord.traceByWorkOrder = "F";
+        this.itemMasterRecord.traceByUid = "F";
+        this.itemMasterRecord.itemType = "E";
+        this.itemMasterRecord.appliesToFracas = "F";
+        this.itemMasterRecord.hazmatControlled = "F";
+        this.itemMasterRecord.softwareRequired = "F";
+        this.itemMasterRecord.configurationRequried = "F";
+        this.itemMasterRecord.msdsNumber = "";
+        this.itemMasterRecord.softwareType = "N";
+        this.itemMasterRecord.lineReplaceableUnit = "F";
+        this.itemMasterRecord.cotsItem = "F";
+        this.itemMasterRecord.customerReportable = "F";
+        this.itemMasterRecord.autoGenSerialNumber = "O";
+        this.itemMasterRecord.serialNumberUniqueness = "P";// Based on SNSETUP
+        this.itemMasterRecord.startingSerialNumber = "";
+        this.itemMasterRecord.lastSerialNumberUsed = "";
+        this.itemMasterRecord.endingSerialNumber = "";
+        this.itemMasterRecord.patternNumber = "";
+        this.itemMasterRecord.prromptCustSnInfo = "F";
+        this.itemMasterRecord.allowQtyGreaterThanOne = "F";
+        this.itemMasterRecord.manageByAssetNumber = "F";
+        this.itemMasterRecord.allowSnSpecialChars = "F";
+        this.itemMasterRecord.allowDupLlForAQty = "F";
+        this.itemMasterRecord.allowDupLlForQty = null;
+        this.itemMasterRecord.proprietary = "F";
+        this.itemMasterRecord.countryCode = "";
+        this.itemMasterRecord.tariffCode = "";
+        this.itemMasterRecord.designAuthority = "";
+        this.itemMasterRecord.prvntWoCloseOpenIp = this.userData.businessUnitObj.prvntWoCloseOpenIp;
+        this.itemMasterRecord.prvntWoCloseOpenNc = this.userData.businessUnitObj.prvntWoCloseOpenNc;
+        this.itemMasterRecord.prvntWoCloseMissingConfig = this.userData.businessUnitObj.prvntWoCloseMissingConfig;
+        this.itemMasterRecord.prvntWoCloseIncompConfig = this.userData.businessUnitObj.prvntWoCloseIncompConfig;
+        this.itemMasterRecord.prvntWoCloseDeviceConfig = this.userData.businessUnitObj.prvntWoCloseDeviceConfig;
+        this.itemMasterRecord.prvntWoCloseRoutedQty =  this.userData.businessUnitObj.prvntWoCloseRoutedQty;
+        this.itemMasterRecord.classKDefectLimit = 0;
+        this.itemMasterRecord.excessiveReworkLimit = 0;
+        this.itemMasterRecord.excessiveDeliddingLimit = 0;
+        this.itemMasterRecord.itemMake = "T";
+        this.itemMasterRecord.itemBuy = "F";
+        this.itemMasterRecord.itemCfeGfe = "F";
+        this.itemMasterRecord.riPlanningRequried = "F";
+        this.itemMasterRecord.dateModified = null;
+        this.itemMasterRecord.whoModified = this.userData.loginId;
+        this.itemMasterRecord.businessUnit = this.userData.businessUnit
+        this.itemMasterRecord.gitemMasterPk = 0;
+        this.updateHeaderInfo( this.itemMasterRecord );
+        this.dataChanged();
     }
     
 
@@ -208,13 +220,13 @@ class ItemMasterPartNumber extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                // if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.itemmasterdomain.modifiedCritRecord )) {
-                //     event.preventDefault();
-                //     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                //     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
-                // } else {
-                //     this.updateDomainCritObjectOnTabChange();
-                // }
+                if ( this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#itemMasterPnWarningModal' ).modal( 'show' );
+                } else {
+                    this.updateDomainItemMasterObjectOnTabChange();
+                }
                 doLogout = false;
 
                 break;

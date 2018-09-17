@@ -1,4 +1,4 @@
-// LINT_TAG FCAF9EACF197636AC46F427FB82591E609B503F8E9C99DF1DF058FB114AC86B0
+// LINT_TAG C5474AB8CFE3FD67CCDFDC4F5C20226553EA9EC31A511652586C44C3081926C4
 'use strict';
 import template from './designAuthorityFormView.html!text';
 import controller from './designAuthorityFormView.controller';
