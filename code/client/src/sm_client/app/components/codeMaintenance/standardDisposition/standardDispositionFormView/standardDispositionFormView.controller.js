@@ -58,6 +58,7 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
             }
             this.memoTextEdited = false;
             this.memoText = "";
+            $( "#standardDispositionMemo" ).prop('contenteditable', true );
         }
 
         let self = this;
