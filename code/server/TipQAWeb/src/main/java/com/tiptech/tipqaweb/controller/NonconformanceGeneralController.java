@@ -1,9 +1,17 @@
 // LINT_TAG 6297AC9EBB6549E62C164933185617B6759998C24DF572EB6A7F3A4E730E8E93
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
+import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
@@ -16,6 +24,7 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -219,4 +228,94 @@ public class NonconformanceGeneralController {
         return response;
     }
 
+    @RequestMapping(value = "/ncGeneral/getTemplateNameList", method = RequestMethod.PUT)
+    public @ResponseBody
+    TemplateNameListResponseDTO getTemplateNameList(@RequestBody TemplateNameListRequestDTO req) {
+        TemplateNameListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getTemplateNameList(req);
+            }
+        } catch (Exception e) {
+            response = new TemplateNameListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getNcTaskPlanTemplateNameData", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcTaskPlanTemplateNameResponseDTO getNcTaskPlanTemplateNameData(@RequestBody NcTaskPlanTemplateNameRequestDTO req) {
+        NcTaskPlanTemplateNameResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getNcTaskPlanTemplateNameData(req);
+            }
+        } catch (Exception e) {
+            response = new NcTaskPlanTemplateNameResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveNcTaskPlanTaskCodeTemplate", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcTaskPlanTemplateNameResponseDTO saveNcTaskPlanTaskCodeTemplate(@RequestBody NcTaskPlanTaskCodeTemplateSaveRequestDTO req) {
+        NcTaskPlanTemplateNameResponseDTO response = null;
+        try {
+            if (req.getTaskPlanTemplateLowerData() != null) {
+                response = nonconformanceGeneralService.saveNcTaskPlanTaskCodeTemplate(req);
+            }
+        } catch (Exception e) {
+            response = new NcTaskPlanTemplateNameResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteTaskCodeTemplateData", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcTaskPlanTemplateNameResponseDTO deleteTaskCodeTemplateData(@RequestBody NcTaskPlanTaskCodeTemplatelDeleteRequestDTO req) {
+        NcTaskPlanTemplateNameResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteTaskCodeTemplateData(req);
+        } catch (Exception e) {
+            response = new NcTaskPlanTemplateNameResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveTaskPlanUpperData", method = RequestMethod.PUT)
+    public @ResponseBody
+    TemplateNameListResponseDTO saveTaskPlanUpperData(@RequestBody SaveNcTaskPlanTemplateUpperDTO req) {
+        TemplateNameListResponseDTO response = null;
+        try {
+            if (req.getTemplateName() != null) {
+                response = nonconformanceGeneralService.saveTaskPlanUpperData(req);
+            }
+        } catch (Exception e) {
+            response = new TemplateNameListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteTaskPlanUpperData", method = RequestMethod.PUT)
+    public @ResponseBody
+    void deleteTaskPlanUpperData(@RequestBody NcTaskPlanTemplateNameDeleteRequestDTO req) {
+        nonconformanceGeneralService.deleteTaskPlanUpperData(req);
+    }
+    
+    
 }
