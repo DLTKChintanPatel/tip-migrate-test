@@ -136,4 +136,16 @@ public class StandardDispDAO extends BaseDAO {
         GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
         return gStandardDispList;
     }
+    
+    public GStandardDisp getStandardDisposition(List<String> businessUnit, String shortDesc) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.ilike("shortDesc", shortDesc));
+        GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
+        return gStandardDispList;
+    }
 }

@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -589,4 +590,82 @@ public class NonconformanceTaskDAO extends BaseDAO{
 //        }
 //        return letters;
 //  }
+    
+    public List<NcTaskCode> getTaskCodeList(List<String> buList, String RStatus, String taskCode, String taskDesc, String skillLevel) throws Exception{
+        if (buList == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(taskCode)){
+            if(taskCode.contains("%") || taskCode.contains("_")){
+                cr.add(Restrictions.like("taskCode", taskCode));
+            }else{
+                cr.add(Restrictions.eq("taskCode", taskCode));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(taskDesc)){
+            if(taskDesc.contains("%") || taskDesc.contains("_")){
+                cr.add(Restrictions.like("taskDesc", taskDesc));
+            }else{
+                cr.add(Restrictions.eq("taskDesc", taskDesc));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(skillLevel)){
+            if(skillLevel.contains("%") || skillLevel.contains("_")){
+                cr.add(Restrictions.like("skillLevel", skillLevel));
+            }else{
+                cr.add(Restrictions.eq("skillLevel", skillLevel));
+            }
+        }
+        List<NcTaskCode> response = cr.list();  
+        return response;
+    }
+    
+    public void updateSaveTaskCode(NcTaskCode taskCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                taskCode.setRStatus("A");
+                session.save(taskCode);
+            }
+            else{
+                session.update(taskCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public NcTaskCode getTaskCode(List<String> businessUnit, String taskCode) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("taskCode", taskCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        NcTaskCode response = (NcTaskCode) cr.uniqueResult();  
+        return response;
+    }
+    
 }
