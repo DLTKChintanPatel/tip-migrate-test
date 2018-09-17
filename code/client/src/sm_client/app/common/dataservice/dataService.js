@@ -2898,6 +2898,10 @@ class DataService {
         return this.doPut( 'find/getWarehouse', params );
     }
 
+    findTaskCodeList ( params ) {
+        return this.doPut( 'find/getTaskCodeList', params );
+    }
+
     unlockIP ( params, cleanup ) {
         if ( cleanup ) {
             return this.doSyncPut( 'ip/unlockLogout', params );
@@ -3436,6 +3440,31 @@ class DataService {
     saveDefectLocationToDefectCode ( params ) {
         return this.doPut( 'ncGeneral/saveDefectLocationToDefectCode', params );
     }
+    
+    getNcTaskPlanTemplateNameData ( params ) {
+        return this.doPut( 'ncGeneral/getNcTaskPlanTemplateNameData', params );
+    }
+
+    getTemplateNameList ( params ) {
+        return this.doPut( 'ncGeneral/getTemplateNameList', params );
+    }
+
+    saveNcTaskPlanTaskCodeTemplate ( params ) {
+        return this.doPut( 'ncGeneral/saveNcTaskPlanTaskCodeTemplate', params );
+    }
+    
+    deleteTaskCodeTemplateData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskCodeTemplateData', params );
+    }
+
+    saveTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/saveTaskPlanUpperData', params );
+    }
+
+    deleteTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskPlanUpperData', params );
+    }
+    
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
