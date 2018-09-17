@@ -380,7 +380,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setLockProcessFld("T");
         ncType.setUseDefToTypRel("F");
         ncType.setUseDisToTypRel("F");
-        ncType.setUseSerialFromSn("F");
+        ncType.setUseSerialFromSn("T");
         ncType.setLocationValidate("O");
         ncType.setLockLocationFld("T");
         ncType.setBusinessUnit(""); //set on client side passing data in.
@@ -412,7 +412,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setAutoAssignAuthorWd("F");
         ncType.setAutoAssignAuthorWa("F");
         ncType.setAutoAssignAuthorWcl("F");
-        ncType.setAlwChargeSupplierCauseCode("T");
+        ncType.setAlwChargeSupplierCauseCode("F");
         ncType.setBuyerValidate("O");
         ncType.setPlannerValidate("O");
         ncType.setDrawingNumValidate("O");
@@ -420,7 +420,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setLotNumValidate("O");
         ncType.setEnditemSnValidate("O");
         ncType.setSupplierPartValidate("O");
-        ncType.setForceSerialUse("F");
+        ncType.setForceSerialUse("T");
         ncType.setUnlockWoFromSn("F");
         ncType.setEditDefectOnCreateTab("F");
         ncType.setEditCauseOnCreateTab("F");
@@ -454,7 +454,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setDfltApprGrpWclCc(null);
         ncType.setEnablePartCostEvaluation("F");
         ncType.setRequireScrapCaAtStatus("NEW");
-        ncType.setPieceCostUsed("PP");
+        ncType.setPieceCostUsed("TP");
         ncType.setPartCost(null);
         ncType.setAppliesToSampling("F");
         ncType.setAppliesToPs("F");
