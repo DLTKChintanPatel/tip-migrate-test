@@ -30,7 +30,9 @@ class TaskCodeQueryController extends TaskCodeController {
     queryData(){
         $log.info( 'queryData' );
         let params = {
-            shortDesc: this.domain.queryData.shortDesc,
+            taskCode: this.domain.queryData.taskCode,
+            taskDesc: this.domain.queryData.taskDesc,
+            skillLevel: this.domain.queryData.skillLevel,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit
         };
@@ -41,7 +43,7 @@ class TaskCodeQueryController extends TaskCodeController {
                     this.scope.$emit("SET_WARNING_MESS",data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData = data.data.dispositionRecordList;
+                    this.domain.originalGridData = data.data.taskRecordList;
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

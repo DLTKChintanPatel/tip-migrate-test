@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TaskCodeFormViewController extends TaskCodeController {
     constructor(taskCodeFormViewService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
@@ -37,14 +38,16 @@ class TaskCodeFormViewController extends TaskCodeController {
 
         if(this.domain.recordEdited){
             this.record.businessUnit = this.userData.businessUnit;
-            self.record = {
-                businessUnit: self.userData.businessUnit,
-                standDispMtsn: 0,
-                attachmentGrp: 0,
-                attachmentGrpTemplate: 0,
+            this.record = {
+                businessUnit: this.userData.businessUnit,
+                taskPlanMtsn: 0,
+                attachGrpTaskPlan: 0,
+                taskPlanType:  "B",
+                preventPriorTaskEditSeq: "N",
             }
             this.memoTextEdited = false;
             this.memoText = "";
+            $( "#taskCodeMemo" ).prop('contenteditable', true );
         }
 
         let self = this;
@@ -53,10 +56,10 @@ class TaskCodeFormViewController extends TaskCodeController {
             self.recordChange();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.shortDesc && self.record.shortDesc != ""){
+            if(self.record.taskCode && self.record.taskCode != ""){
                self.saveData(self.record, self.memoText, self.memoTextEdited);
             }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_TASK_CODE);
+                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_TASK_CODE_VALID);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -67,9 +70,10 @@ class TaskCodeFormViewController extends TaskCodeController {
             self.record = [];
             self.record = {
                 businessUnit: self.userData.businessUnit,
-                standDispMtsn: 0,
-                attachmentGrp: 0,
-                attachmentGrpTemplate: 0,
+                taskPlanMtsn: 0,
+                attachGrpTaskPlan: 0,
+                taskPlanType:  "B",
+                preventPriorTaskEditSeq: "N",
             }
             $( "#taskCodeMemo" ).prop('contenteditable', true );
             self.memoTextEdited = false;
@@ -92,17 +96,17 @@ class TaskCodeFormViewController extends TaskCodeController {
 
     recordChange(){
         this.record = angular.copy(this.domain.currentSelectedRecord);
-        this.taskCodeAttachSettings.attachmentGrp = this.record.attachmentGrp;
+        this.taskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
         if(this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
             $( "#taskCodeMemo" ).prop('contenteditable', false );
         }else{
             $( "#taskCodeMemo" ).prop('contenteditable', true );
         }
         this.memoTextEdited = false;
-        if(this.record.standDispMtsn && this.record.standDispMtsn > 0){
+        if(this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0){
             let params = {
                 rStatus: "A",
-                mtsn: this.record.standDispMtsn,
+                mtsn: this.record.taskPlanMtsn,
                 moduleType: "NC",
                 businessUnit: this.userData.businessUnit
             };
@@ -124,13 +128,23 @@ class TaskCodeFormViewController extends TaskCodeController {
     }
     
     saveTaskCodeAttachments ( attachmentGrp ) {
-        this.record.attachmentGrp = attachmentGrp;
+        this.record.attachGrpTaskPlan = attachmentGrp;
         this.domain.recordIsEdited();
     }
 
     memoEdit(){
         this.memoTextEdited = true;
         this.domain.recordIsEdited();
+    }
+
+    findSkillLevel(){
+        openSkillLevelFindForm(this)
+        angular.element("#skillLevelQuery").modal("show");
+    }
+
+    skillLevelFindFormGridClickOK(result){
+        this.record.skillLevel = result.skillLevel;
+        angular.element("#skillLevelQuery").modal("hide");
     }
 }
 

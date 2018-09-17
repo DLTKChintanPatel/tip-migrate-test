@@ -2647,10 +2647,10 @@ class AppController extends ComponentController {
                                         "accessType":   this.userData.menuAccessMap["NCtsDisposition349"]? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCtsDisposition349'),
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.TASK_CODE,
                                         "url": "app.codemaintenance.taskcode.taskcodequery",
-                                        "accessType":   this.userData.menuAccessMap["NCtsDisposition349"]? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
+                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                 ]
                             },
