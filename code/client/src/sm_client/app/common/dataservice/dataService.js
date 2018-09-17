@@ -3495,11 +3495,19 @@ class DataService {
     }
 
     getStandardDispositionList( params ){
-         return this.doPut( 'cm/getStandardDispositioneList', params );
+         return this.doPut( 'cm/getStandardDispositionList', params );
     }
 
     saveUpdateStandardDisposition( params ){
        return this.doPut( 'cm/updateSaveStandardDisposition', params ); 
+    }
+
+    saveUpdateTaskCode( params ){
+        return this.doPut( 'cm/updateSaveTaskCode', params ); 
+    }
+
+    getTaskCodeList( params ){
+        return this.doPut( 'cm/getTaskCodeList', params ); 
     }
 
     static factory ( $q, $http, restService ) {

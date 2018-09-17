@@ -61,8 +61,11 @@ class TaskCodeController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateTaskCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_STANDARD_DISPOSITION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_STANDARD_DISPOSITION);
+                    if ( data.data.message == "DUPLICATE_TASK_CODE" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_TASK_CODE);
+                        angular.element('#warningMess').modal('show');
+                    }else if( data.data.message == "ENTER_VALID_SKILL_LEVEL" ){
+                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].ENTER_VALID_SKILL_LEVEL);
                         angular.element('#warningMess').modal('show');
                     }else{
                         this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);

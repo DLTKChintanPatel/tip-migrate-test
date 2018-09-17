@@ -50,8 +50,8 @@ class StandardDispositionFormViewController extends StandardDispositionControlle
 
         if(this.domain.recordEdited){
             this.record.businessUnit = this.userData.businessUnit;
-            self.record = {
-                businessUnit: self.userData.businessUnit,
+            this.record = {
+                businessUnit: this.userData.businessUnit,
                 standDispMtsn: 0,
                 attachmentGrp: 0,
                 attachmentGrpTemplate: 0,
