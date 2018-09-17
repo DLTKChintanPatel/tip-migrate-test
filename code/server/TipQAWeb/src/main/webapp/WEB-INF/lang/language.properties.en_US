@@ -3221,3 +3221,6 @@ RESET_SKIP_LOT = Reset Skip Lot
 SAMPLING_AND_SKIP_LOT = Sampling and Skip Lot
 RESET_SKIP_LOT_AT_NC_STATUS = Reset Skip Lot at NC Status
 DELTEK_INTERFACE_COSTPOINT_ORDER_PAYMENT_DISPOSITION = Deltek Interface - Costpoint Order / Payment Disposition
+TASK_ONLY = Task Only
+INSPECTION_ONLY = Inspection Only
+NO_RESTRICTION = No Restriction
