@@ -3016,6 +3016,14 @@ class DataService {
         return this.doPut( 'getloginidqueryresult', params );
     }
 
+    getAccessControlModuleData( params ) {
+        return this.doPut( 'getaccesscontrolmoduledata', params );
+    }
+
+    saveOrUpdateAccessControlModule( params ) {
+        return this.doPut( 'saveaccesscontrolmoduledata', params );
+    }
+
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }

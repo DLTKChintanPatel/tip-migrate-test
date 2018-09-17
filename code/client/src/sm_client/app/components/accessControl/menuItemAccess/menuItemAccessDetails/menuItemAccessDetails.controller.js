@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
+import {openAccessControlModule} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller'
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout) {
@@ -36,6 +37,16 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             moduleType: this.domain.currentSelectedModule
         };
         // TODO: do service call for fetching data
+    }
+
+    openModuleSetup() {
+        switch ( this.domain.currentSelectedModule ) {
+            case "AC":
+            {
+                openAccessControlModule(this);
+                break;
+            }
+        }
     }
 
 }
