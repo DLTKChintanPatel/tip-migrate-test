@@ -1,4 +1,4 @@
-// LINT_TAG CD119257E1E84256D2DB55000DFD620A88470893028A4B26A6B8AADD3A494633
+// LINT_TAG C431151E8A31B605F15A517E0AE31A5805B93A5F20F78037B7F5314907C8A020
 'use strict';
 import template from './designAuthority.html!text';
 import controller from './designAuthority.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 70A6A422410AF1458483D707FF1DCD2D8ED826DB90BB17E4D0B1482CEB6A4DFA
+// LINT_TAG B4B8F55682133F4AD8F2F56ED77A590DC160D45E458B5D373764984BB341C69D
 'use strict';
 import template from './itemMasterOpportunityCount.html!text';
 import controller from './itemMasterOpportunityCount.controller';

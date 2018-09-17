@@ -1,4 +1,4 @@
-// LINT_TAG B0490DDE19262760DFD7C7A6A19B9F25894E9842480938E85214F3985EFF7892
+// LINT_TAG E1DB06D8F8311EAA48EBA6C699859B8E5CCD08A2CC1610A9CE95E3815F2B6E56
 'use strict';
 import template from './itemMasterAlternateParts.html!text';
 import controller from './itemMasterAlternateParts.controller';

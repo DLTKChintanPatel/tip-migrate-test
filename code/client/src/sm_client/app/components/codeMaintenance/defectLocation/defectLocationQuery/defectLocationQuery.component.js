@@ -1,4 +1,4 @@
-// LINT_TAG 7DA6A3CD6168654C93BAC610FC2D4453D4256B7CACA04AE849673D5124BE70F3
+// LINT_TAG B5197AE2E26A0724F33CB8E5162EA72AADF8D91200F5C59CA64DCF3307C687CC
 'use strict';
 import template from './defectLocationQuery.html!text';
 import controller from './defectLocationQuery.controller';
