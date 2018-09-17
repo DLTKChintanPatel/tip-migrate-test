@@ -32,6 +32,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
+                    this.domain.ncTypeNameList = data.ncTypeList.map(x => x.typeCode);
                     // angular.element('#NcTypeSelect').modal('show');
                 }
             } );
