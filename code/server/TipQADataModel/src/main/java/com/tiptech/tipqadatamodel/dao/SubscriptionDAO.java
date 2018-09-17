@@ -1,4 +1,4 @@
-// LINT_TAG 9A083E669A206A9FCEFF6A0C3C2E3480B3B2500D0EEDC1CEE3E146D33393A9C6
+// LINT_TAG B09A33849C8CBD070F01AA85A820148F481BEAF0B3AB8BE2BB63DA21E05FA673
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,24 +42,24 @@ public class SubscriptionDAO extends BaseDAO {
     public List<NcSubscriptionInfoDTO> getNcSubscriptionList(NcSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<NcSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT DISTINCT " +
+        sql.append("SELECT " +
                    " ns.ncsn,"+
-                   " ns.subscriptionIdent,"+
+                   " ns.SUBSCRIPTION_IDENT,"+
                    " ac.loginid,"+
                    " ac.firstname,"+
                    " ac.lastname,"+
                    " ab.DEPT_NUM,"+
                    " d.DEPT_NAME,"+
-                   " ab.PERSONNEL_TITLE"+
+                   " ab.PERSONNEL_TITLE,"+
                    " ac.phone,"+
                    " ac.PHONE_EXTENSION,"+
                    " ac.email,"+
-                   " ns.dateModified,"+
-                   " ns.whoModified"+
-                   " ns.ncSubscriptionRelationPk"+
+                   " ns.DATE_MODIFIED,"+
+                   " ns.WHO_MODIFIED,"+
+                   " ns.NC_SUBSCRIPTION_RELATION_PK"+
                    " FROM NC_SUBSCRIPTION_RELATION NS INNER JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
-                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUM"+
-                   " AND (AC.LOGINID IS NOT NULL)"+
+                   "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
+                   " WHERE (AC.LOGINID IS NOT NULL)"+
                    " AND (AB.BUSINESS_UNIT in (:businessUnits))"+
                    " AND AC.R_STATUS = 'A'"+
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
@@ -71,7 +71,7 @@ public class SubscriptionDAO extends BaseDAO {
             } 
         }
         if(!Objects.isNull(req.getNcsn())){
-            sql.append(" AND AC.NCSN = :ncsn");
+            sql.append(" AND NS.NCSN = :ncsn");
         }
         
         

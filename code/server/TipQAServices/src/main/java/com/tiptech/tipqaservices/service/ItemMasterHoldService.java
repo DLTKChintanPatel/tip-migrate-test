@@ -2,6 +2,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemMasterHoldDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
+import com.tiptech.tipqaservices.dto.ItemMasterHoldListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
@@ -77,4 +78,13 @@ public class ItemMasterHoldService {
         response.setIsOnHold(isOnHold);
         return response;
     };
+    
+    
+    public ItemMasterHoldListResponseDTO getItemMasterHoldList(ItemMasterHoldRequestDTO req){
+        ItemMasterHoldListResponseDTO response = new ItemMasterHoldListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());    
+        List<GItemMasterHold> holdRecordList = itemMasterHoldDAO.getItemMasterHoldList(req.getPartNumber(), businessUnits);
+        response.setgItemMasterHoldList(holdRecordList);
+        return response;
+    }
 }

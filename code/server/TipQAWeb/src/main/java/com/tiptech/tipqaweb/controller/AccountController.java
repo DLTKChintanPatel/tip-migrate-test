@@ -1,0 +1,35 @@
+package com.tiptech.tipqaweb.controller;
+
+import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdQueryResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.service.AccessControlService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController(value = "AccountController")
+public class AccountController {
+    final static Logger logger = LogManager.getLogger(OperationCodeController.class);
+    
+    @Autowired
+    AccessControlService accessControlService;
+    
+    @RequestMapping(value = "/getloginidqueryresult", method = RequestMethod.PUT)
+    LoginIdQueryResponseDTO getLoginIdQueryResult(@RequestBody LoginIdQueryRequestDTO request) {
+        LoginIdQueryResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdQueryResult(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new LoginIdQueryResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+}
