@@ -1,4 +1,4 @@
-// LINT_TAG CF132107E1659C4D7E4F4CBCC54D9F3662A000AC98E5EF9D4DD7CC386B94D799
+// LINT_TAG BA4FADFF04FD2A8B8CD76605046AA4B96669ACDC3E0C9984FCEA4F62561C3BA5
 'use strict';
 
 class loginIdListService {
@@ -11,12 +11,7 @@ class loginIdListService {
         let columns = [
             {
                 alignment: 'center',
-                dataField: 'selected',
-                caption: ''
-            },
-            {
-                alignment: 'center',
-                dataField: 'loginId',
+                dataField: 'loginid',
                 caption: lang.LOGIN_ID
             },
             {
@@ -26,22 +21,22 @@ class loginIdListService {
             },
             {
                 alignment: 'center',
-                dataField: 'firstName',
+                dataField: 'firstname',
                 caption: lang.FIRST_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'lastName',
+                dataField: 'lastname',
                 caption: lang.LAST_NAME
             },
             {
                 alignment: 'center',
-                dataField: 'defaultBusinessUnit',
+                dataField: 'dfltBusinessUnit',
                 caption: lang.DEFAULT_BUSINESS_UNIT
             },
             {
                 alignment: 'center',
-                dataField: 'deptNumber',
+                dataField: 'departmentNum',
                 caption: lang.DEPARTMENT_NUMBER
             },
             {
@@ -51,7 +46,7 @@ class loginIdListService {
             },
             {
                 alignment: 'center',
-                dataField: 'inspectionStamp',
+                dataField: 'inspStampId',
                 caption: lang.INSPECTION_STAMP
             },
             {
@@ -66,15 +61,15 @@ class loginIdListService {
             },
             {
                 alignment: 'center',
-                dataField: 'dateLastLoggedIn',
+                dataField: 'lastLoggedInDate',
                 caption: lang.DATE_LAST_LOGGED_IN,
                 calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.dateLastLoggedIn);
+                    return self.dateToFrmtDate(data.lastLoggedInDate);
                 }
             },
             {
                 alignment: 'center',
-                dataField: 'failedLoginCount',
+                dataField: 'failedLogins',
                 caption: lang.FAILED_LOGIN_COUNT
             },
             {
@@ -91,6 +86,16 @@ class loginIdListService {
                 alignment: 'center',
                 dataField: 'partPlanner',
                 caption: lang.PART_PLANNER
+            },
+            {
+                alignment: 'center',
+                dataField: 'loginidAlias',
+                caption: lang.LOGIN_ALIAS
+            },
+            {
+                alignment: 'center',
+                dataField: 'personnelId',
+                caption: lang.PERSONEL_ID
             }
         ];
         return columns;

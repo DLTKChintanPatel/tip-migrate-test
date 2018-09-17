@@ -1,4 +1,4 @@
-// LINT_TAG 51C0FD18DE11B9D5318F6234CC6A973D76A0CCBDB78DB240E58DC441EF94E791
+// LINT_TAG EF7CEEEC0A3C723E1CC9A11E50B72E7FE52F59E48CF245CF8C2539A48A650E3
 'use strict';
 import template from './defectLocationFormView.html!text';
 import controller from './defectLocationFormView.controller';

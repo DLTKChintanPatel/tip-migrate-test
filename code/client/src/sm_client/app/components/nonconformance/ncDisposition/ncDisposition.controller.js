@@ -1,4 +1,4 @@
-// LINT_TAG 7DCEE449D86875BBA33056BC60D0667DCB3A8B10A8FBE5FEDDF3B3E6749F5B6A
+// LINT_TAG BC9A763B7D1B30D372D24CCB2D02F83328A7687B319E663AF92B92B3026F39F0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -413,7 +413,12 @@ class ncDispositionController extends NonconformanceController {
                 "width":            'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName":   "ncLineItem",
                 "bindValue":        "dispPn",
-                "ngClickEventName": "insertPartNumber"
+                "ngClickEventName": "insertPartNumber",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  true
             },
             {
                 "id":                "dispPnSn",
@@ -425,6 +430,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "dispPnSn",
                 "ngChangeEventName": "dataModified",
+                "isLockIconVisible":        true
             },
             {
                 "id":                "referenceDesignator",
@@ -437,6 +443,7 @@ class ncDispositionController extends NonconformanceController {
                 "cssClass":          'uppercase',
                 "bindValue":         "referenceDesignator",
                 "ngChangeEventName": "dataModified",
+                "isRequiredIconVisible":    true
             },
         ];
 
@@ -565,8 +572,8 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState("causeCode", "F", "O", this.ncType.fillCcWd, this.ncType.editCauseOnDispTab);
             this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
             this.setElementState("dispDescription", "F", "O", "F", this.ncType.editDispInstOnDispTab);
-            this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
-            this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
+            this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
+            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
 
             if( this.ncRecord ) {
@@ -600,6 +607,12 @@ class ncDispositionController extends NonconformanceController {
         let self = scope;
         self.ncType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired? "T" : "F";
         self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+        self.ncType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
+        self.ncType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked? "T" : "F";
+        self.ncType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
+        self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked? "T" : "F";
+        self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
+        self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired? "T" : "F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

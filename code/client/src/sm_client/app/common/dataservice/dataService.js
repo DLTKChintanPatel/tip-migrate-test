@@ -1,4 +1,4 @@
-// LINT_TAG 3E9D79B04E1F0D88E072249C086F42ADB9105866E8A6C0BF34B91D3D18E9B395
+// LINT_TAG 6B248B56297D31009AFC8F96AA6AE85EE63C33FB06D5FBE97F5F6C4403351CB8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3009,6 +3009,11 @@ class DataService {
     // Specific Instruction
     getSpecificInstructionQueryResult ( params ) {
         return this.doPut( '/getspecificinstructionqueryresult', params );
+    }
+
+    // LoginId
+    getLoginIdQueryResult ( params ) {
+        return this.doPut( 'getloginidqueryresult', params );
     }
 
     getOperationCodeAuditTrail ( params ) {

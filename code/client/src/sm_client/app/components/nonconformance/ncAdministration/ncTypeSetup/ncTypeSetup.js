@@ -1,4 +1,4 @@
-// LINT_TAG 5160CD8BBE943EA4B8DC93847A2166EE36FD5C750DC95BBD5A3FABA1E5575FFD
+// LINT_TAG 910143870C930D6412DC7632798ABA0AE11BCA0D64FA31BC412A497628AC0A19
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -16,14 +16,14 @@ import ncTypeSetupNcTypeList from './ncTypeSetupNcTypeList/ncTypeSetupNcTypeList
 import ncTypeSetupCodeUsage from './ncTypeSetupCodeUsage/ncTypeSetupCodeUsage';
 import ncTypeSetupPopup from './ncTypeSetupPopup/ncTypeSetupPopup';
 import ncTypeSetupValidation from './ncTypeSetupValidation/ncTypeSetupValidation';
-import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
-import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
-import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
-import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
-import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
-import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
-import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
-import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
+// import ncTypeSetupVoidRevReassign from './ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign';
+// import ncTypeSetupApprovalGroup from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup';
+// import ncTypeSetupTaskPlanTemplate from './ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate';
+// import ncTypeSetupCATypeRelation from './ncTypeSetupCATypeRelation/ncTypeSetupCATypeRelation';
+// import ncTypeSetupProcessReportTypeRelation from './ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation';
+// import ncTypeSetupComments from './ncTypeSetupComments/ncTypeSetupComments';
+// import ncTypeSetupEscalation from './ncTypeSetupEscalation/ncTypeSetupEscalation';
+// import ncTypeSetupHistory from './ncTypeSetupHistory/ncTypeSetupHistory';
 
 let nctypesetup = angular.module( 'app.nctypesetup', [
     'ui.router',
@@ -35,14 +35,14 @@ let nctypesetup = angular.module( 'app.nctypesetup', [
     ncTypeSetupCodeUsage.name,
 	ncTypeSetupPopup.name,
     ncTypeSetupValidation.name,
-    ncTypeSetupVoidRevReassign.name,
-    ncTypeSetupApprovalGroup.name,
-    ncTypeSetupTaskPlanTemplate.name,
-    ncTypeSetupCATypeRelation.name,
-    ncTypeSetupProcessReportTypeRelation.name,
-    ncTypeSetupComments.name,
-    ncTypeSetupEscalation.name,
-    ncTypeSetupHistory.name
+    // ncTypeSetupVoidRevReassign.name,
+    // ncTypeSetupApprovalGroup.name,
+    // ncTypeSetupTaskPlanTemplate.name,
+    // ncTypeSetupCATypeRelation.name,
+    // ncTypeSetupProcessReportTypeRelation.name,
+    // ncTypeSetupComments.name,
+    // ncTypeSetupEscalation.name,
+    // ncTypeSetupHistory.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

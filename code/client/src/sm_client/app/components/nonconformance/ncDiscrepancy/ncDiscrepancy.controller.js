@@ -1,4 +1,4 @@
-// LINT_TAG C392DC2FBE508A595917B51964370C8ECD947354654C53A480CCE035CCC4CA70
+// LINT_TAG 771B7D104737B0AC8F8C58E90EDE10F1F2FE67ADD29FB8587E1DE3B65858AC05
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -352,7 +352,12 @@ class ncDiscrepancyController extends NonconformanceController {
                 "ngBlurEventName":  "validatePartNum",
                 "bindValue":        "dispPn",
                 "ngClickEventName": "insertPartNumber",
-                "ngEnterEventName": "handleNcLineItemPartNumberBarcode"
+                "ngEnterEventName": "handleNcLineItemPartNumberBarcode",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  true
             },
             {
                 "id":                "defectLocation",
@@ -393,7 +398,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "dispPnSn",
                 "ngChangeEventName": "dataModified",
-                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode"
+                "ngEnterEventName":  "handleNcLineItemSerialNumberBarcode",
+                "isLockIconVisible":        true
             },
             {
                 "id":                "referenceDesignator",
@@ -405,6 +411,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "cssClass":          'uppercase',
                 "bindValue":         "referenceDesignator",
                 "ngChangeEventName": "dataModified",
+                "isRequiredIconVisible":    true
             },
             {
                 "id":                "processCode",
@@ -781,8 +788,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if (this.lookUpUIElementById) {
             this.setElementState("defectQty", "F", "O", this.ncType.forceDefectQty);
             this.setElementState("defectLocation", this.ncType.lockDefLocFld, this.ncType.defLocValidate, "F");
-            this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
-            this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
+            this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
+            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
@@ -866,6 +873,12 @@ class ncDiscrepancyController extends NonconformanceController {
         self.ncType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         self.ncType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         self.ncType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
+        self.ncType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
+        self.ncType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked? "T" : "F";
+        self.ncType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
+        self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked? "T" : "F";
+        self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
+        self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired? "T" : "F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
