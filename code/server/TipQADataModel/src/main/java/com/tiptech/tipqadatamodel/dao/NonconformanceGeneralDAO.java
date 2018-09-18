@@ -5,6 +5,8 @@ import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -12,8 +14,8 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
-import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -376,4 +378,88 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         query.executeUpdate();
         return true;
     }
+    
+    public List<NcGeneralDefectDataDTO> getDefectList(String defectCode, List<String> businessUnits) {
+        List<NcGeneralDefectDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT DEFECT_CODE, BUSINESS_UNIT \n");
+        sql.append(" FROM G_DEFECT_CODES \n");
+        if (!StringHelper.isNullorEmpty(defectCode)) {
+            sql.append(" WHERE DEFECT_CODE = :defectCode \n");
+        } else {
+            sql.append(" WHERE DEFECT_CODE IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
+        sql.append(" ORDER BY DEFECT_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(defectCode)) {
+            query.setParameter("defectCode", defectCode);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralDefectDataDTO temp = new NcGeneralDefectDataDTO();
+            temp.setDefectCode((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
+    public List<GFctryDfctRel> getDefectFactoryData(String defectCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GFctryDfctRel.class);
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<GFctryDfctRel> defectFactoryData = cr.list();
+        return defectFactoryData;
+    }
+
+    public GFactoryCode getFactoryCodeData(String factoryCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GFactoryCode.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GFactoryCode defectFactoryData = (GFactoryCode) cr.uniqueResult();
+        return defectFactoryData;
+    }
+
+    public Boolean deleteDefectToFactoryCode(Long getGFctryDfctRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_FCTRY_DFCT_REL \n"
+                + "WHERE G_FCTRY_DFCT_REL_PK = :G_FCTRY_DFCT_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_FCTRY_DFCT_REL_PK", getGFctryDfctRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateDefectFactoryData(GFctryDfctRel defectFactoryRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(defectFactoryRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
 }

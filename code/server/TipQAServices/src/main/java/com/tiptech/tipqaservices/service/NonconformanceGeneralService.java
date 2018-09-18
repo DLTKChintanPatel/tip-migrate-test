@@ -7,6 +7,8 @@ import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
@@ -17,8 +19,12 @@ import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectFactoryRelDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationDefectRelDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
@@ -35,6 +41,9 @@ import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
@@ -339,6 +348,66 @@ public class NonconformanceGeneralService extends BaseDAO {
     public void deleteTaskPlanUpperData(NcTaskPlanTemplateNameDeleteRequestDTO request) {
         nonconformanceGeneralDAO.deleteNcTaskPlanUpperData(request.getNcTaskPlanTemplateUppPk());
         nonconformanceGeneralDAO.deleteAllNcTaskUpperDataFromLower(request.getTemplateUlsn());
+    }
+    
+    public DefectListResponseDTO getDefectList(DefectListRequestDTO request) {
+        DefectListResponseDTO response = new DefectListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralDefectDataDTO> defectList = nonconformanceGeneralDAO.getDefectList(request.getDefectCode(), businessUnits);
+        response.setDefectList(defectList);
+
+        return response;
+    }
+
+    public DefectFactoryDataResponseDTO getDefectFactoryData(DefectListRequestDTO request) {
+        DefectFactoryDataResponseDTO response = new DefectFactoryDataResponseDTO();
+        List<DefectFactoryRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GFctryDfctRel> defectFactoryData = nonconformanceGeneralDAO.getDefectFactoryData(request.getDefectCode(), businessUnits);
+
+        for (int i = 0; i < defectFactoryData.size(); i++) {
+            DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
+            GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(defectFactoryData.get(i).getFactoryCode(), defectFactoryData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(defectFactoryData.get(i), obj);
+            obj.setFactoryDesc(factoryCodeData.getFactoryDesc());
+            res.add(obj);
+        }
+        response.setDefectFactoryData(res);
+
+        return response;
+    }
+
+    public DefectFactoryDataResponseDTO saveUpdateDefectToFactoryData(DefectFactoryRelSaveRequestDTO request) {
+        DefectFactoryDataResponseDTO response = new DefectFactoryDataResponseDTO();
+
+        for (int i = 0; i < request.getgFctryDfctRel().size(); i++) {
+            GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(request.getgFctryDfctRel().get(i).getFactoryCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(factoryCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
+                DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
+                defectListRequestDTO.setDefectCode(request.getDefectCode());
+                response = getDefectFactoryData(defectListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_FACTORY_CODE");
+            }
+        }
+        return response;
+    }
+
+    public DefectFactoryDataResponseDTO deleteDefectToFactoryCode(DefectFactoryRelDeleteRequestDTO request) {
+        DefectFactoryDataResponseDTO response = new DefectFactoryDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteDefectToFactoryCode(request.getGFctryDfctRelPk());
+        DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
+        defectListRequestDTO.setDefectCode(request.getDefectCode());
+        response = getDefectFactoryData(defectListRequestDTO);
+
+        return response;
     }
 
 }

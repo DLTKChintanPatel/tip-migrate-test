@@ -3251,3 +3251,7 @@ CONTRACT_TO_PROGRAM_REL = Contract To Program Relation
 ENTER_VALID_SKILL_LEVEL = Please Enter a Valid Skill Level
 DUPLICATE_COMPLAINT_CODE = A duplicate Active or Inactive Complaint Code record exists. Please re-enter
 ENTER_COMPLAINT_CODE = Please enter a Complaint Code
+FACTORY_CODE_REL = Factory Code Relation
+DEFECT_TO_FACTORY_REL = Defect To Factory Relation
+ENTER_VALID_FACTORY_CODE = Please enter a valid Factory Code
+DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST =  A duplicate Defect to Factory Code Relation exist. Please re-enter.

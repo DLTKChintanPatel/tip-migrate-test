@@ -1,10 +1,10 @@
 // LINT_TAG A5D7E3FF47033B91581616A8F5DED0FE286D6B1E891626CDC5AD3839ADCA9C37
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
@@ -19,6 +19,9 @@ import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
@@ -317,5 +320,70 @@ public class NonconformanceGeneralController {
         nonconformanceGeneralService.deleteTaskPlanUpperData(req);
     }
     
-    
+    @RequestMapping(value = "/ncGeneral/getDefectList", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectListResponseDTO getDefectList(@RequestBody DefectListRequestDTO req) {
+        DefectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getDefectList(req);
+            }
+        } catch (Exception e) {
+            response = new DefectListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getDefectFactoryData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectFactoryDataResponseDTO getDefectFactoryData(@RequestBody DefectListRequestDTO req) {
+        DefectFactoryDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getDefectFactoryData(req);
+            }
+        } catch (Exception e) {
+            response = new DefectFactoryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveDefectToFactoryCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectFactoryDataResponseDTO saveUpdateDefectToFactoryData(@RequestBody DefectFactoryRelSaveRequestDTO req) {
+        DefectFactoryDataResponseDTO response = null;
+        try {
+            if (req.getgFctryDfctRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateDefectToFactoryData(req);
+            }
+        } catch (Exception e) {
+            response = new DefectFactoryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteDefectToFactoryCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectFactoryDataResponseDTO deleteDefectToFactoryCode(@RequestBody DefectFactoryRelDeleteRequestDTO req) {
+        DefectFactoryDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteDefectToFactoryCode(req);
+        } catch (Exception e) {
+            response = new DefectFactoryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }
