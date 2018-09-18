@@ -4,13 +4,16 @@ import com.habarisoft.scroogexhtml.ScroogeXHTML;
 import com.habarisoft.scroogexhtml.converter.DocumentType;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.io.Writer;
+import java.security.InvalidParameterException;
 import java.sql.Clob;
 import java.sql.SQLException;
 import javax.swing.JEditorPane;
@@ -35,6 +38,9 @@ public class MemoService {
 
     @Autowired
     private MemosDAO memosDAO;
+    
+    @Autowired
+    private HtmlToRtfConverter htmlToRtfConverter;
 
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit) {
         logger.debug("Getting memo text.");
@@ -225,5 +231,19 @@ public class MemoService {
             response.setText(memosDAO.getMemoHistText(moduleType, businessUnit, mtsn));
         }
         return response;
+    }
+    
+    public long saveMemoHtml(String moduleType, String businessUnit,String htmlStringMemo, Long instMtsn) throws InvalidParameterException, IOException{
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
+        long tempMtsn;
+
+        if (instMtsn == null) {
+                tempMtsn = 0;
+        } else {
+                tempMtsn = instMtsn;
+        }
+        //TODO lgh: check to see if memo text is already the same?
+        long mtsn = memosDAO.updateMemo(moduleType, instTextInRtf, businessUnit, tempMtsn);
+        return mtsn;
     }
 }

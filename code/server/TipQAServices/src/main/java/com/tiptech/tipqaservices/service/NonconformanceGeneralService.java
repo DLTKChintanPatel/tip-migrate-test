@@ -1,6 +1,7 @@
 // LINT_TAG 5A21C2CCF0239B59E79D07F688B205840EEA96463D68FCAB7A2F5EFCA125F86B
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
@@ -8,6 +9,10 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
@@ -15,6 +20,14 @@ import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationDefectRelDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
+import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
+import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
@@ -27,6 +40,9 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -42,7 +58,7 @@ import org.springframework.context.annotation.Scope;
  */
 @Service(value = "NonconformanceGeneralService")
 @Scope("singleton")
-public class NonconformanceGeneralService {
+public class NonconformanceGeneralService extends BaseDAO {
 
     final static Logger logger = LogManager.getLogger(NonconformanceService.class);
 
@@ -51,6 +67,9 @@ public class NonconformanceGeneralService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private MemoService memoService;
 
     @Autowired
     private NonconformanceGeneralDAO nonconformanceGeneralDAO;
@@ -89,7 +108,7 @@ public class NonconformanceGeneralService {
 
         for (int i = 0; i < request.getgContractLocationRel().size(); i++) {
             GLocationCodes locationCodeData = nonconformanceGeneralDAO.getLocationCodeData(request.getgContractLocationRel().get(i).getLocateCode(), request.getgContractLocationRel().get(i).getBusinessUnit());
-            if(request.getOldRecordKey() != 0){
+            if (request.getOldRecordKey() != 0) {
                 nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
             }
             if (!isNull(locationCodeData)) {
@@ -139,7 +158,7 @@ public class NonconformanceGeneralService {
 
         for (int i = 0; i < request.getgContractProgramRel().size(); i++) {
             GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgContractProgramRel().get(i).getProgramCode(), request.getgContractProgramRel().get(i).getBusinessUnit());
-            if(request.getOldRecordKey() != 0){
+            if (request.getOldRecordKey() != 0) {
                 nonconformanceGeneralDAO.deleteContractToProgramCode(request.getOldRecordKey());
             }
             if (!isNull(programCodeData)) {
@@ -196,7 +215,7 @@ public class NonconformanceGeneralService {
 
     public DefectLocationDefectDataResponseDTO saveUpdateDefectLocationDefectData(DefectLocationDefectRelSaveRequestDTO request) {
         DefectLocationDefectDataResponseDTO response = new DefectLocationDefectDataResponseDTO();
-        if(request.getOldRecordKey() != 0){
+        if (request.getOldRecordKey() != 0) {
             nonconformanceGeneralDAO.deleteDefectLocationDefectData(request.getOldRecordKey());
         }
         for (int i = 0; i < request.getgDefectLocationDefectRel().size(); i++) {
@@ -222,6 +241,104 @@ public class NonconformanceGeneralService {
         response = getDefectLocationDefectData(defectLocationListRequestDTO);
 
         return response;
+    }
+
+    public TemplateNameListResponseDTO getTemplateNameList(TemplateNameListRequestDTO request) {
+        TemplateNameListResponseDTO response = new TemplateNameListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcTaskPlanTemplateUpper> templateNameList = nonconformanceGeneralDAO.getTemplateNameList(request.getTemplateName(), request.getTemplateDesc(), businessUnits);
+        response.setTemplateNameList(templateNameList);
+
+        return response;
+    }
+
+    public NcTaskPlanTemplateNameResponseDTO getNcTaskPlanTemplateNameData(NcTaskPlanTemplateNameRequestDTO request) {
+        NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
+        List<TaskPlanTemplateLowerDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<NcTaskPlanTemplateLower> ncTaskPlanTemplateLowerData = nonconformanceGeneralDAO.getNcTaskPlanTemplateLowerData(request.getTemplateUlsn(), businessUnits);
+
+        for (int i = 0; i < ncTaskPlanTemplateLowerData.size(); i++) {
+            TaskPlanTemplateLowerDTO obj = new TaskPlanTemplateLowerDTO();
+            PropertyHelper.copyProperties(ncTaskPlanTemplateLowerData.get(i), obj);
+
+            if ((ncTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn()) != 0) {
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("NC");
+                memoReq.setMtsn(ncTaskPlanTemplateLowerData.get(i).getTaskPlanMtsn());
+                memoReq.setrStatus("A");
+                memoReq.setBusinessUnit(userInfo.getBusinessUnit());
+                MemoResponseDTO memoText = memoService.getMemoText(memoReq, ncTaskPlanTemplateLowerData.get(i).getBusinessUnit());
+                obj.setMemoText(memoText.getText());
+            }
+            res.add(obj);
+        }
+        response.setTaskPlanTemplateNameData(res);
+
+        return response;
+    }
+
+    public NcTaskPlanTemplateNameResponseDTO saveNcTaskPlanTaskCodeTemplate(NcTaskPlanTaskCodeTemplateSaveRequestDTO request) {
+        NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
+        if (request.getOldRecordKey() != 0) {
+            nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getOldRecordKey());
+        }
+        for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
+            NcTaskCode ncTaskCodeData = nonconformanceGeneralDAO.getNcTaskCodeData(request.getTaskPlanTemplateLowerData().get(i).getTaskCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+            if (!isNull(ncTaskCodeData)) {
+                NcTaskPlanTemplateLower ncTaskPlanTemplateLower = new NcTaskPlanTemplateLower();
+                PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), ncTaskPlanTemplateLower);
+//                if(memo Text update){
+                ncTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("NC", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), ncTaskPlanTemplateLower.getTaskPlanMtsn()));
+//                }
+
+                nonconformanceGeneralDAO.saveUpdateDefectLocationDefectData(ncTaskPlanTemplateLower);
+                NcTaskPlanTemplateNameRequestDTO ncTaskPlanTemplateNameRequestDTO = new NcTaskPlanTemplateNameRequestDTO();
+                ncTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
+                response = getNcTaskPlanTemplateNameData(ncTaskPlanTemplateNameRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_TASK_CODE");
+            }
+        }
+        return response;
+    }
+
+    public NcTaskPlanTemplateNameResponseDTO deleteTaskCodeTemplateData(NcTaskPlanTaskCodeTemplatelDeleteRequestDTO request) {
+        NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
+
+        nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getNcTaskPlanTemplateLowPk());
+        NcTaskPlanTemplateNameRequestDTO ncTaskPlanTemplateNameRequestDTO = new NcTaskPlanTemplateNameRequestDTO();
+        ncTaskPlanTemplateNameRequestDTO.setTemplateUlsn(request.getTemplateUlsn());
+        response = getNcTaskPlanTemplateNameData(ncTaskPlanTemplateNameRequestDTO);
+
+        return response;
+    }
+
+    public TemplateNameListResponseDTO saveTaskPlanUpperData(SaveNcTaskPlanTemplateUpperDTO request) {
+        TemplateNameListResponseDTO response = new TemplateNameListResponseDTO();
+        ZNextId ncTaskPlanTemplateUpperNext = null;
+        NcTaskPlanTemplateUpper obj= new NcTaskPlanTemplateUpper();
+        
+        PropertyHelper.copyProperties(request, obj);
+        if (obj.getTemplateUlsn() == 0) {
+            ncTaskPlanTemplateUpperNext = getNext("NC_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");
+            obj.setTemplateUlsn(ncTaskPlanTemplateUpperNext.getNextId());
+        }
+
+        nonconformanceGeneralDAO.saveTaskPlanUpperData(obj);
+        TemplateNameListRequestDTO res = new TemplateNameListRequestDTO();
+        res.setTemplateName(request.getLastQueriedTemplateName());
+        res.setTemplateDesc(request.getLastQueriedTemplateDesc());
+        res.setBusinessUnit(request.getBusinessUnit());
+        response = getTemplateNameList(res);
+        return response;
+    }
+
+    public void deleteTaskPlanUpperData(NcTaskPlanTemplateNameDeleteRequestDTO request) {
+        nonconformanceGeneralDAO.deleteNcTaskPlanUpperData(request.getNcTaskPlanTemplateUppPk());
+        nonconformanceGeneralDAO.deleteAllNcTaskUpperDataFromLower(request.getTemplateUlsn());
     }
 
 }
