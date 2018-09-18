@@ -1,4 +1,4 @@
-// LINT_TAG B1373BD07FDAA7FAE9ABC5756A1DE35D4384B5B7D47D3D01946BC52104961AB1
+// LINT_TAG 8FF99EFC2D39CD1CE3B798C9365317B1DE3ADD5C7ACE8685B8EE671744874C53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,7 +72,7 @@ public class NcSubscriptionInfoDTO {
         return lastName;
     }
 
-    public void setLastName(String lastnName) {
+    public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 22BA298ABC5ACD07079EBF8607B37B261A7E8025C3B704A819D41211F348454E
+// LINT_TAG 9B9BB5862C41B48EFE88030F59F5AB379133FADC325CA463BFFABDEDF7109C78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ public class SubscriptionDAO extends BaseDAO {
     public List<NcSubscriptionInfoDTO> getNcSubscriptionList(NcSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<NcSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT " +
+        sql.append("SELECT DISTINCT " +
                    " ns.ncsn,"+
                    " ns.SUBSCRIPTION_IDENT,"+
                    " ns.loginid,"+
