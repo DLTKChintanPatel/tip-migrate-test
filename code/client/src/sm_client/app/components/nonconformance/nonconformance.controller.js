@@ -1,4 +1,4 @@
-// LINT_TAG 9E913471009F01681990632753856941E1A92C705627ACA48FD7BF368D35AA69
+// LINT_TAG 498F1219C0B38BC877B90D0A5A79A23B74F3B7DAC53CFA26DED6E3146D0BDB0B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -951,7 +951,7 @@ class NonconformanceController extends ComponentController {
             superOnContentReady( e );
         };
         gridConfig.onRowUpdating = (e) => {
-            if(!ncSubscriptionModified && !this.ncSubscriptionSavedRow) {
+            if(!this.ncSubscriptionModified && !this.ncSubscriptionSavedRow) {
                 this.ncSubscriptionSavedRow = e.oldData;
             }
         };
