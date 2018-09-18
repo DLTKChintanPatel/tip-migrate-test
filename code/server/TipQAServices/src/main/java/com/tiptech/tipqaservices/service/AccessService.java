@@ -7,34 +7,48 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
+import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
-@Service( value = "AccessService" )
-@Scope( "singleton" )
+@Service(value = "AccessService")
+@Scope("singleton")
 public class AccessService {
 
-    final static Logger logger = LogManager.getLogger( AccessService.class );
-    
+    final static Logger logger = LogManager.getLogger(AccessService.class);
+
     @Autowired
     private SecurityDAO securityDAO;
-    
+
     public SecurityGroupListResponseDTO getSecurityGroupList(SecurityGroupListRequestDTO request) {
         SecurityGroupListResponseDTO response = new SecurityGroupListResponseDTO();
         response.setSecurityGroupList(securityDAO.getSecurityGroups(request.getBusinessUnit()));
         return response;
     }
-    
+
     public AcMenuItemListResponseDTO getMenuItemAccessList(MenuItemAccessRequestDTO request) {
         AcMenuItemListResponseDTO response = new AcMenuItemListResponseDTO();
-        response.setMenuItemAccessList(securityDAO.getMenuItemAccessList(request.getSecurityGroup(),request.getBusinessUnit(),request.getModuleType()));
+        response.setMenuItemAccessList(securityDAO.getMenuItemAccessList(request.getSecurityGroup(), request.getBusinessUnit(), request.getModuleType()));
         return response;
     }
+
+    public MenuItemAccessSaveResponceDTO saveOrUpdateModuleAccess(SaveModuleAccessRequestDTO request) {
+        List<AcModuleAccess> acModuleAccessList = request.getAcModuleAccessList();
+        List<MenuItemAccessSaveDTO> moduleAccessChanges = securityDAO.saveOrUpdateModuleAccess(acModuleAccessList);
+        MenuItemAccessSaveResponceDTO response = new MenuItemAccessSaveResponceDTO();
+        response.setModuleAccessChanges(moduleAccessChanges);
+        return response;
+    }
+
 }
