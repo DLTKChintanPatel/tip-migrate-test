@@ -239,7 +239,7 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'partDescription',
+                "dataField":    'partDesc',
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "caption":      lang.PART_DESCRIPTION
