@@ -1,3 +1,4 @@
+// LINT_TAG 49756659B36291FFD1A133A51EDF150655C5E826C41F3DA2952FEBA22127099C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,6 +134,18 @@ public class StandardDispDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("uniquesn", uniquesn));
         cr.add(Restrictions.eq("RStatus", "A"));
+        GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
+        return gStandardDispList;
+    }
+    
+    public GStandardDisp getStandardDisposition(List<String> businessUnit, String shortDesc) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.ilike("shortDesc", shortDesc));
         GStandardDisp gStandardDispList = (GStandardDisp) cr.uniqueResult();  
         return gStandardDispList;
     }

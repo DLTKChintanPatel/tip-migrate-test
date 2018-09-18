@@ -1,3 +1,4 @@
+// LINT_TAG 22933D462428F4256D2B1AE24ACD4AA1035A61CEEAFAB0415671E34157F620C9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -10,11 +11,13 @@ import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.TaskPlanDataDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
@@ -27,6 +30,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
 
 @Repository(value = "NonconformanceTaskDAO")
 @Transactional
@@ -134,10 +138,8 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
         }
-        if(ncLetterList != null){
-            if(!ncLetterList.isEmpty()){
-                query.setParameterList("ncLetterList", ncLetterList);
-            }
+        if (ncLetterList != null && !ncLetterList.isEmpty()) {
+            query.setParameterList("ncLetterList", ncLetterList);
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -217,12 +219,10 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
         }
-        if(ncLetterList != null){
-            if(!ncLetterList.isEmpty()){
-                query.setParameter("ncLetter1", ncLetterList.get(0));
-                if(ncLetterList.size() > 1 ){
-                    query.setParameter("ncLetter2", ncLetterList.get(1));
-                }
+        if(ncLetterList != null && !ncLetterList.isEmpty()){
+            query.setParameter("ncLetter1", ncLetterList.get(0));
+            if (ncLetterList.size() > 1) {
+                query.setParameter("ncLetter2", ncLetterList.get(1));
             }
         }
         //Execute query and get response:
@@ -235,7 +235,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public HashSet getLetterAndLineByTaskPlan(String businessUnit, Long ncsn){
+    public Set getLetterAndLineByTaskPlan(String businessUnit, Long ncsn){
         String sql = 
                 "select distinct NC_LETTER,LINE_NUMBER \n" +
                 "from NC_TASK_PLAN \n" +
@@ -247,7 +247,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
-        HashSet lettersAndLine = new HashSet();
+        Set lettersAndLine = new HashSet();
         for(Object[] letter : queryResponse){
             lettersAndLine.add(((String)letter[0])+(String.valueOf(letter[1])));
         }
@@ -589,4 +589,82 @@ public class NonconformanceTaskDAO extends BaseDAO{
 //        }
 //        return letters;
 //  }
+    
+    public List<NcTaskCode> getTaskCodeList(List<String> buList, String RStatus, String taskCode, String taskDesc, String skillLevel) throws Exception{
+        if (buList == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        cr.add(Restrictions.in("businessUnit", buList));
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            cr.add(Restrictions.eq("RStatus", RStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(taskCode)){
+            if(taskCode.contains("%") || taskCode.contains("_")){
+                cr.add(Restrictions.like("taskCode", taskCode));
+            }else{
+                cr.add(Restrictions.eq("taskCode", taskCode));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(taskDesc)){
+            if(taskDesc.contains("%") || taskDesc.contains("_")){
+                cr.add(Restrictions.like("taskDesc", taskDesc));
+            }else{
+                cr.add(Restrictions.eq("taskDesc", taskDesc));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(skillLevel)){
+            if(skillLevel.contains("%") || skillLevel.contains("_")){
+                cr.add(Restrictions.like("skillLevel", skillLevel));
+            }else{
+                cr.add(Restrictions.eq("skillLevel", skillLevel));
+            }
+        }
+        List<NcTaskCode> response = cr.list();  
+        return response;
+    }
+    
+    public void updateSaveTaskCode(NcTaskCode taskCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                taskCode.setRStatus("A");
+                session.save(taskCode);
+            }
+            else{
+                session.update(taskCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public NcTaskCode getTaskCode(List<String> businessUnit, String taskCode) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("taskCode", taskCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        NcTaskCode response = (NcTaskCode) cr.uniqueResult();  
+        return response;
+    }
+    
 }
