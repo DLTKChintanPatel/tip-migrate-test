@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
@@ -29,6 +31,10 @@ import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
@@ -122,6 +128,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GInspSkillLevelDAO gInspSkillLevelDAO;
+    
+    @Autowired
+    private GComplaintCodeDAO gComplaintCodeDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -269,7 +278,7 @@ public class CommonCodeMaintService {
         }
         else{
             if(request.isTextUpdated() == true){
-                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemo("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
+                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
             }
             request.getClosureRecord().setLoginid(userInfo.getLoginId());
             request.getClosureRecord().setNdate(dateUtils.getCurrentDBDate());
@@ -295,7 +304,7 @@ public class CommonCodeMaintService {
         }
         else{
             if(request.isTextUpdated() == true){
-                request.getDispositionRecord().setStandDispMtsn(memoService.saveMemo("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
+                request.getDispositionRecord().setStandDispMtsn(memoService.saveMemoHtml("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
             }
             request.getDispositionRecord().setLoginid(userInfo.getLoginId());
             request.getDispositionRecord().setNdate(dateUtils.getCurrentDBDate());
@@ -329,12 +338,33 @@ public class CommonCodeMaintService {
             }
             if(canSave == true){
                 if(request.isTextUpdated() == true){
-                   request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemo("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
+                   request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
                 }
                 nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
                 response.setTaskRecord(nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode()));
             }
         }
+        return response;
+    }
+    
+    public ComplaintCodeListResponseDTO getComplaintCodeList(ComplaintCodeListRequestDTO request){
+        ComplaintCodeListResponseDTO response = new ComplaintCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setComplaintRecordList(gComplaintCodeDAO.getComplaintCodes(request.getComplaintCode(), request.getComplaintDesc(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public ComplaintCodeUpdateResponseDTO updateSaveComplaintCode(ComplaintCodeUpdateRequestDTO request) throws Exception{
+        ComplaintCodeUpdateResponseDTO response = new ComplaintCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GComplaintCode complaintCode = gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits);
+        if(complaintCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_COMPLAINT_CODE");
+        }else{
+            gComplaintCodeDAO.updateSaveComplaintCode(request.getComplaintRecord(), request.isIsNew());
+            response.setComplaintRecord(gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits));
+        }
+        
         return response;
     }
     

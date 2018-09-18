@@ -867,7 +867,11 @@ public class NonconformanceListService {
                     break;
                 default:
                     logger.error("Unknown special handling request: " + crit);
-                    sql.append("(1 = 1)");
+                    if ( "AND".equals(curr.getRelation()) ) {
+                        sql.append("(1 = 1)"); // don't cause AND to fail
+                    } else {
+                        sql.append("(1 <> 1)"); // don't cause OR to succeed
+                    }
                     criteria.set(critIdx, sql.toString());
                     break;
             }
