@@ -3762,3 +3762,6 @@ UID_REGISTRY = UID Registry
 CH_TYPE_TO_PRODUCT_GROUP_RELATION = CH Type to Product Group Relation
 RECORD_TOOL_USAGE = Record Tool Usage
 PREVENT_UM_0007 = Please select a Module before continuing.
+CANCEL_CURRENT_CHANGES = Cancel current changes?
+PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_LEAVING_THIS_TAB = Please save or cancel your changes before leaving this tab.
+PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING = Please save or cancel your changes before continuing.
