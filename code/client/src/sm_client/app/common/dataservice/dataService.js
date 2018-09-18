@@ -3564,6 +3564,23 @@ class DataService {
         return this.doPut( 'cm/getComplaintCodeList', params );
     }
 
+    getDefectList ( params ) {
+        return this.doPut( 'ncGeneral/getDefectList', params );
+    }
+
+    getDefectFactoryData ( params ) {
+        return this.doPut( 'ncGeneral/getDefectFactoryData', params );
+    }
+
+	saveContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+    }
+
+    deleteContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    }
+
+
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
