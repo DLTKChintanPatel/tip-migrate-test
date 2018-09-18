@@ -2934,6 +2934,10 @@ class DataService {
         return this.doPut( 'find/getWarehouse', params );
     }
 
+    findTaskCodeList ( params ) {
+        return this.doPut( 'find/getTaskCodeList', params );
+    }
+
     unlockIP ( params, cleanup ) {
         if ( cleanup ) {
             return this.doSyncPut( 'ip/unlockLogout', params );
@@ -3466,6 +3470,14 @@ class DataService {
         return this.doPut('getsecuritygrouplist', params);
     }
 
+    getMenuItemAccessList(params) {
+        return this.doPut('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params){
+        return this.doPut('savemenuitemaccesslist', params);
+    }
+
     saveUpdateDefectCode( params ){
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }
@@ -3500,6 +3512,47 @@ class DataService {
 
     getStandardClosureList( params ){
         return this.doPut( 'cm/getStandardClosureList', params );
+    }
+
+    getStandardDispositionList( params ){
+         return this.doPut( 'cm/getStandardDispositionList', params );
+    }
+
+    saveUpdateStandardDisposition( params ){
+       return this.doPut( 'cm/updateSaveStandardDisposition', params ); 
+    }
+
+    saveUpdateTaskCode( params ){
+        return this.doPut( 'cm/updateSaveTaskCode', params ); 
+    }
+
+    getTaskCodeList( params ){
+        return this.doPut( 'cm/getTaskCodeList', params ); 
+    }
+
+	    
+    getNcTaskPlanTemplateNameData ( params ) {
+        return this.doPut( 'ncGeneral/getNcTaskPlanTemplateNameData', params );
+    }
+
+    getTemplateNameList ( params ) {
+        return this.doPut( 'ncGeneral/getTemplateNameList', params );
+    }
+
+    saveNcTaskPlanTaskCodeTemplate ( params ) {
+        return this.doPut( 'ncGeneral/saveNcTaskPlanTaskCodeTemplate', params );
+    }
+    
+    deleteTaskCodeTemplateData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskCodeTemplateData', params );
+    }
+
+    saveTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/saveTaskPlanUpperData', params );
+    }
+
+    deleteTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskPlanUpperData', params );
     }
 
     static factory ( $q, $http, restService ) {

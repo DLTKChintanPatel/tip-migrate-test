@@ -1,4 +1,4 @@
-// LINT_TAG A7A07DAE0A8B4B9D921DDC7CE0D08CE77E72EE40EB1E3E8EB19F42CC2810BE03
+// LINT_TAG B38B9EBCD4387B96E82FE07388EA27707F1C2B967EE917D0727DED321A7DEA70
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -116,29 +116,30 @@ class ncClosureController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCClosureId .tipitem',
-            'ui-floating': true,
-            'stop':        () => {
-                this.NCDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
+            'ui-floating': true
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.generalView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCClosureId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.standardView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
