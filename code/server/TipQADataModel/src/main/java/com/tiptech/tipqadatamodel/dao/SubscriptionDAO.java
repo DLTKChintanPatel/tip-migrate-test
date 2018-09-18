@@ -1,4 +1,4 @@
-// LINT_TAG B09A33849C8CBD070F01AA85A820148F481BEAF0B3AB8BE2BB63DA21E05FA673
+// LINT_TAG 700458FE495B92D856201E272D63B35944068E62E653B8771CC5AED5CC927A9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -112,7 +112,7 @@ public class SubscriptionDAO extends BaseDAO {
 
     public BaseDTO updateNcSubscriptionRelation(NcSubscriptionUpdateRequestDTO req, String whoModified) {
         BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
@@ -137,7 +137,7 @@ public class SubscriptionDAO extends BaseDAO {
     
     public BaseDTO saveNcSubscriptionRelation(NcSubscriptionRelation relation) {
         BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
@@ -165,7 +165,7 @@ public class SubscriptionDAO extends BaseDAO {
     
     public BaseDTO deleteNcSubscriptionRelation(NcSubscriptionDeleteRequestDTO req) {
         BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 

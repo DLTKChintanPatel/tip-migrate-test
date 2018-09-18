@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
@@ -32,6 +33,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
@@ -2057,5 +2059,41 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<Nonconform> ncList = cr.list();
         return ncList;
+    }
+    
+    public List<NcTaskCode> getTaskCodeList(List<String> businessUnitList, FindFormTaskCodeListRequestDTO req){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if(!StringHelper.isNullorEmpty(req.getTaskCode())){
+            if(req.getTaskCode().contains("%") || req.getTaskCode().contains("_")){
+                cr.add(Restrictions.like("taskCode", req.getTaskCode()));
+            }else{
+                cr.add(Restrictions.eq("taskCode", req.getTaskCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getTaskDesc())){
+            if(req.getTaskDesc().contains("%") || req.getTaskDesc().contains("_")){
+                cr.add(Restrictions.like("taskDesc", req.getTaskDesc()));
+            }else{
+                cr.add(Restrictions.eq("taskDesc", req.getTaskDesc()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSkillLevel())){
+            if(req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")){
+                cr.add(Restrictions.like("skillLevel", req.getSkillLevel()));
+            }else{
+                cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
+            } 
+        }
+        
+        List<NcTaskCode> taskCodes = cr.list();
+        
+        return taskCodes;
     }
 }
