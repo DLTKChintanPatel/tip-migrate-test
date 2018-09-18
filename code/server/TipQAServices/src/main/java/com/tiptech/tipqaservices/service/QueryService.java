@@ -94,11 +94,13 @@ public class QueryService {
         for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
         }
+        
         List<QFieldDTO> t2 = queryDAO.getQuickFields(qType);
         response.setQuickFields(t2);
         for(QFieldDTO qf : t2) {
             opNeeded.add(qf.getqOpGroupName());
         }
+        
         List<String> buList = new ArrayList<>();
         buList.add(userInfo.getBusinessUnit());
         if(userInfo.getMasterBusinessUnit() != null) {

@@ -2,6 +2,7 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Date;
 
 /**
@@ -13,6 +14,7 @@ public class GWorkCenter  implements java.io.Serializable {
      private long GWorkCenterPk;
      private String workCenter;
      private String wcDesc;
+     @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
      private String hostMrpType;
