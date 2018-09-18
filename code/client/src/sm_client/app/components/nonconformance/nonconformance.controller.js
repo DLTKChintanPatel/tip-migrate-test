@@ -1,4 +1,4 @@
-// LINT_TAG 1FBA7AF4CE8D62A395BEDE3115A1A14346AA98CCA2095B7A4D3B9B687BC732B2
+// LINT_TAG 39751D67BD7A83967FC252C64FCAAC70C8E1D059C4A831EE17CA1F8C9D4F5389
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -929,10 +929,13 @@ class NonconformanceController extends ComponentController {
         let filterExpr = dataGrid.getCombinedFilter();
         let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
 
-        return dx.data.query(this.ncSubscriptionGridData)
-            .filter(filterExpr)
-            .sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc")
-            .toArray();
+        console.log(`NCSUBSCRIPTIONGRIDDATA: ${JSON.stringify(this.ncSubscriptionGridData)} FILTEREXPR: ${JSON.stringify(filterExpr)}`);
+
+        let query = dx.data.query(this.ncSubscriptionGridData);
+        if(filterExpr) {
+            query = query.filter(filterExpr);
+        }
+        return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
     }
 
     getNcSubscriptionGridConfig () {
@@ -1168,15 +1171,18 @@ class NonconformanceController extends ComponentController {
             let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
             if(keys.length > 0) {
-                let row = this.getFilteredNcSubscriptionData()[dataGrid.getRowIndexByKey(keys[0])];
+                let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
+                let rows = this.getFilteredNcSubscriptionData();
+                let row = rows[rowIndex];
+                console.log(`ROWINDEX: ${JSON.stringify(rowIndex)} ROWS: ${JSON.stringify(rows)} ROW: ${JSON.stringify(row)}`);
                 let params = {
                     ncsn: row.ncsn,
                     loginId: row.loginId,
-                    businessUnit: row.businessUnit
+                    businessUnit: row.businessUnit ? row.businessUnit : this.userData.businessUnit
                 };
                 this.nonconformanceservice.deleteNcSubscriptionRelation(params).then(data => {
                     if(data.message) {
-                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : dat.message;
+                        this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessNc').modal('show');
                         return;
                     } else {
@@ -1210,10 +1216,13 @@ class NonconformanceController extends ComponentController {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessNc').modal('show');
                     } else {
+                        let ncsn = this.ncSubscriptionModifiedRow.ncsn;
+                        let loginId = this.ncSubscriptionModifiedRow.loginId;
+                        let businessUnit = this.ncSubscriptionModifiedRow.businessUnit;
                         this.ncSubscriptionModified = false;
                         this.ncSubscriptionModifiedRow = null;
                         this.ncSubscriptionSavedRow = null;
-                        this.getNcSubscription(this.ncSubscriptionModifiedRow.ncsn, this.ncSubscriptionModifiedRow.loginId, this.ncSubscriptionModifiedRow.businessUnit);
+                        this.getNcSubscription(ncsn, loginId, businessUnit);
                     }
                 });
             } else {
@@ -1227,10 +1236,13 @@ class NonconformanceController extends ComponentController {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#warningMessNc').modal('show');
                     } else {
+                        let ncsn = this.ncSubscriptionModifiedRow.ncsn;
+                        let loginId = this.ncSubscriptionModifiedRow.loginId;
+                        let businessUnit = this.ncSubscriptionModifiedRow.businessUnit;
                         this.ncSubscriptionModified = false;
                         this.ncSubscriptionModifiedRow = null;
                         this.ncSubscriptionSavedRow = null;
-                        this.getNcSubscription(this.ncSubscriptionModifiedRow.ncsn, this.ncSubscriptionModifiedRow.loginId, this.ncSubscriptionModifiedRow.businessUnit);
+                        this.getNcSubscription(ncsn, loginId, businessUnit);
                     }
                 })
             }
