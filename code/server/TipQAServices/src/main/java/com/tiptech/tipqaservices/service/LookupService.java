@@ -102,6 +102,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
@@ -146,6 +147,7 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormLoginIdResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormModelNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
@@ -676,13 +678,14 @@ public class LookupService {
         return response;
     }
 
-    //public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
-    //    FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
-    //    List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-    //    List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getSkillLevelList(businessUnits, req.getModuleType(), req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass());
-    //    response.setSkillLevelList(skillLevelList);
-    //    return response;
-    //}
+    public FindFormSkillLevelResponseDTO getSkillLevelList(FindFormSkillLevelRequestDTO req){
+        FindFormSkillLevelResponseDTO response = new FindFormSkillLevelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<GInspSkillLevel> skillLevelList = gInspSkillLevelDAO.getInspSkillLevelList(req.getSkillLevel(), req.getSkillDesc(), req.getTrainingTypeCode(), req.getTrainingType(), req.getSkillClass(), null, businessUnits);
+        response.setSkillLevelList(skillLevelList);
+        return response;
+    }
+    
     public FindFormWarehouseResponseDTO getWarehouseList(FindFormWarehouseRequestDTO req) {
         FindFormWarehouseResponseDTO response = new FindFormWarehouseResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());

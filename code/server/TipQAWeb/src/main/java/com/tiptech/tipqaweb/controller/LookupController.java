@@ -39,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
@@ -71,6 +72,7 @@ import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormReceiverResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormRouteCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormSerialAssignResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWarehouseResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormWorkCenterResponseDTO;
 import com.tiptech.tipqaservices.dto.FindManufacturerResponseDTO;
@@ -645,21 +647,21 @@ public class LookupController {
         return response;
     }
     
-    //@RequestMapping(value = "/find/getSkillLevel", method = RequestMethod.PUT)
-    //public FindFormSkillLevelResponseDTO getSkillLevel(@RequestBody FindFormSkillLevelRequestDTO req) {
-    //    FindFormSkillLevelResponseDTO response = null;
-    //    try {
-    //        if (req != null && req.validate()) {
-    //            response = lookupService.getSkillLevelList(req);
-     //       }
-      //  } catch (Exception e) {
-       //     logger.error("Exception Occured : " + e.getMessage(), e);
-      //      response = new FindFormSkillLevelResponseDTO();
-       //     response.setMessage(e.getMessage());
-       //     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-       // }
-       // return response;
-    //}
+    @RequestMapping(value = "/find/getSkillLevel", method = RequestMethod.PUT)
+    public FindFormSkillLevelResponseDTO getSkillLevel(@RequestBody FindFormSkillLevelRequestDTO req) {
+        FindFormSkillLevelResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getSkillLevelList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormSkillLevelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/find/getWarehouse", method = RequestMethod.PUT)
     public FindFormWarehouseResponseDTO getWarehouse(@RequestBody FindFormWarehouseRequestDTO req) {
