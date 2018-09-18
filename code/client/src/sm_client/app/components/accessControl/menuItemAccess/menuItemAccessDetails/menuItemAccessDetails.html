@@ -15,7 +15,7 @@
         </div>
         <div class="col-md-3">
             <button class="btn" ng-disabled="!vm.domain.accessTypeChanged" ng-click="vm.saveMenuItemAccessList()">{{vm.vari[0].SAVE}}</button>
-            <button class="btn" ng-disabled="!vm.domain.accessTypeChanged" ng-click="vm.cancelAccessTypeChanges()">{{vm.vari[0].CANCEL}}</button>
+            <button class="btn" ng-disabled="!vm.domain.accessTypeChanged" ng-click="vm.confirmCancelChanges()">{{vm.vari[0].CANCEL}}</button>
         </div>
         <div class="col-md-4">
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -38,4 +38,19 @@
         deletestate="vm.onGridConfigDeleteClick"
         pagescope="vm">
     </tipgrid>
+</div>
+
+<!--Reverse Completed Warning -->
+<div class="modal" id="menuItemAccessDetailsConfirmModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.confirmMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.cancelAccessTypeChanges()">{{vm.vari[0].YES}}</button>
+            </div>
+        </div>
+    </div>
 </div>

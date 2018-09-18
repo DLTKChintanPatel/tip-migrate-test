@@ -29,7 +29,7 @@ class MenuItemAccessController extends ComponentController {
     switchTabs(tab) {
         if (tab == "SECURITY_GROUP_LIST") {
             if (this.domain.accessTypeChanged) {
-                this.showWarningForSaveOrCancel();
+                this.showWarningForSaveOrCancel(true);
             } else {
                 this.$state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
             }
@@ -56,8 +56,12 @@ class MenuItemAccessController extends ComponentController {
         this.menuItemAccessScope.$broadcast('SECURITY_GROUP_RECORD_CHANGED');
     }
 
-    showWarningForSaveOrCancel() {
-        this.warningMessage = "Please save or cancel your changes first.";
+    showWarningForSaveOrCancel( switchTab = false ) {
+        if (switchTab) {
+            this.warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_LEAVING_THIS_TAB;
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+        }
         angular.element("#menuItemAccessWarningModal").modal("show");
     }
 

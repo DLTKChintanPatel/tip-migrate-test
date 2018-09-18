@@ -61,10 +61,15 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         this.loadMenuItemAccessList();
     }
 
+    confirmCancelChanges(){
+        this.confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
+        angular.element(menuItemAccessDetailsConfirmModal).modal("show");
+    }
+
     setDefaultAccessType() {
         // TODO: change all access type setup
         this.menuItemAccessGridData = this.menuItemAccessGridData.map(menuItem => {
-            if(menuItem.menuType=='S' || menuItem.menuType == 'M') return menuItem;
+            if (menuItem.menuType == 'S' || menuItem.menuType == 'M') return menuItem;
             menuItem.accessType = this.defaultAccessType;
             return menuItem;
         });
