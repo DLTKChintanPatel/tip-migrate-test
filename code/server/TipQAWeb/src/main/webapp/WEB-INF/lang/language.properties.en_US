@@ -3277,3 +3277,7 @@ ZIP_CODE = Zip Code
 
 DUPLICATE_WORK_CENTER = A duplicate Active or Inactive Work Center record exists. Please re-enter
 ENTER_WORK_CENTER = Please enter a Work Center
+FACTORY_CODE_REL = Factory Code Relation
+DEFECT_TO_FACTORY_REL = Defect To Factory Relation
+ENTER_VALID_FACTORY_CODE = Please enter a valid Factory Code
+DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST =  A duplicate Defect to Factory Code Relation exist. Please re-enter.
