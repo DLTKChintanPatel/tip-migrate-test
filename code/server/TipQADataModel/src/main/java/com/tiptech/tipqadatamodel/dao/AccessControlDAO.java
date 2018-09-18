@@ -3,9 +3,12 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -212,5 +215,32 @@ public class AccessControlDAO extends BaseDAO{
         }
         
         return response;
+    }
+
+    public List<LoginIdSupplierAccessDTO> getLoginIdSupplierAccess(String loginid) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AISR.SUPPLIER_NUMBER, GV.V_NAME, AISR.IS_DEFAULT, AISR.WHO_MODIFIED, AISR.DATE_MODIFIED ");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AISR ");
+        sql.append(" LEFT JOIN G_VENDOR GV ON (AISR.SUPPLIER_NUMBER = GV.V_NUMBER) ");
+        sql.append(" AND (GV.BUSINESS_UNIT IN ('ORA','MBU')) ");
+        sql.append(" WHERE AISR.LOGINID = :loginid ");
+//        sql.append(" AND AISR.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY AISR.SUPPLIER_NUMBER ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdSupplierAccessDTO> result = resultList
+                .stream()
+                .map(loginIdSupplierSingleResult -> new LoginIdSupplierAccessDTO(loginIdSupplierSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
     }
 }
