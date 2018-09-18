@@ -2395,8 +2395,8 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.reject();
         } else if ( completionQty > ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ) ) {
             angular.element( "#nonSerializedCompletionModal" ).modal( "hide" );
-            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace( "%completionQty%", completionQty );
-            this.warningMessage = warningMessage.replace( "%highestQtyAllowed%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
+            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace( "%1%", completionQty );
+            this.warningMessage = warningMessage.replace( "%2%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
             angular.element( "#warningModalParent" ).modal( "show" );
             deferred.reject();
         } else if ( this.domain.currentOperationInfo.operation.launchExternalType == 'N' &&

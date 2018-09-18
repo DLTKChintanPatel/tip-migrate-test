@@ -19,6 +19,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
         this.contractToProgramRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
@@ -254,7 +255,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (col) {
+            $.each(columns, function (index, col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.programCode) {
