@@ -19,6 +19,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
 
         this.contractToLocationRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
@@ -57,7 +58,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#contractToLocationRelWarningModal').modal('show');
             }
-        })
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("contractToLocationRelationLocationCode tip:logout");
@@ -253,7 +254,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (col) {
+            $.each(columns, function (index, col) {
                 if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.locateCode) {

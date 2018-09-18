@@ -2885,6 +2885,23 @@ class DataService {
         return this.doPut( 'sfquery/deleteMachineQuery' );
     }
 
+    // Conditional Format
+    getConditionalFormatList(params) {
+        return this.doPut('condformat/getList', params);
+    }
+
+    deleteConditionalFormat(params) {
+        return this.doPut('condformat/delete', params);
+    }
+
+    saveConditionalFormat(params) {
+        return this.doPut('condformat/save', params);
+    }
+
+    getConditionalFormatSetup(params) {
+        return this.doPut('condformat/getSetup', params);
+    }
+
     // Find Forms
     findWorkOrderList ( params ) {
         return this.doPut( 'sf/findWorkOrderList', params );
@@ -2932,6 +2949,10 @@ class DataService {
 
     findWarehouseList ( params ) {
         return this.doPut( 'find/getWarehouse', params );
+    }
+
+    findTaskCodeList ( params ) {
+        return this.doPut( 'find/getTaskCodeList', params );
     }
 
     unlockIP ( params, cleanup ) {
@@ -3493,6 +3514,72 @@ class DataService {
     getStandardClosureList( params ){
         return this.doPut( 'cm/getStandardClosureList', params );
     }
+
+    getStandardDispositionList( params ){
+         return this.doPut( 'cm/getStandardDispositionList', params );
+    }
+
+    saveUpdateStandardDisposition( params ){
+       return this.doPut( 'cm/updateSaveStandardDisposition', params ); 
+    }
+
+    saveUpdateTaskCode( params ){
+        return this.doPut( 'cm/updateSaveTaskCode', params ); 
+    }
+
+    getTaskCodeList( params ){
+        return this.doPut( 'cm/getTaskCodeList', params ); 
+    }
+
+	    
+    getNcTaskPlanTemplateNameData ( params ) {
+        return this.doPut( 'ncGeneral/getNcTaskPlanTemplateNameData', params );
+    }
+
+    getTemplateNameList ( params ) {
+        return this.doPut( 'ncGeneral/getTemplateNameList', params );
+    }
+
+    saveNcTaskPlanTaskCodeTemplate ( params ) {
+        return this.doPut( 'ncGeneral/saveNcTaskPlanTaskCodeTemplate', params );
+    }
+    
+    deleteTaskCodeTemplateData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskCodeTemplateData', params );
+    }
+
+    saveTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/saveTaskPlanUpperData', params );
+    }
+
+    deleteTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskPlanUpperData', params );
+    }
+
+    saveUpdateComplaintCode( params ){
+        return this.doPut( 'cm/updateSaveComplaintCode', params );
+    }
+
+    getComplaintCodeList( params ){
+        return this.doPut( 'cm/getComplaintCodeList', params );
+    }
+
+    getDefectList ( params ) {
+        return this.doPut( 'ncGeneral/getDefectList', params );
+    }
+
+    getDefectFactoryData ( params ) {
+        return this.doPut( 'ncGeneral/getDefectFactoryData', params );
+    }
+
+	saveContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+    }
+
+    deleteContractToLocationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    }
+
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
