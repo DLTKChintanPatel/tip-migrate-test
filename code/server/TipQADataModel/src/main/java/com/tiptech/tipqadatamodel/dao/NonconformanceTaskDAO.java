@@ -1,3 +1,4 @@
+// LINT_TAG 22933D462428F4256D2B1AE24ACD4AA1035A61CEEAFAB0415671E34157F620C9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -16,6 +17,7 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
@@ -28,6 +30,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
 
 @Repository(value = "NonconformanceTaskDAO")
 @Transactional
@@ -135,10 +138,8 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
         }
-        if(ncLetterList != null){
-            if(!ncLetterList.isEmpty()){
-                query.setParameterList("ncLetterList", ncLetterList);
-            }
+        if (ncLetterList != null && !ncLetterList.isEmpty()) {
+            query.setParameterList("ncLetterList", ncLetterList);
         }
         //Execute query and get response:
         List<Object[]> queryResponseList = query.list();
@@ -218,12 +219,10 @@ public class NonconformanceTaskDAO extends BaseDAO{
         if (ncLetter != null){
             query.setParameter("ncLetter", ncLetter);
         }
-        if(ncLetterList != null){
-            if(!ncLetterList.isEmpty()){
-                query.setParameter("ncLetter1", ncLetterList.get(0));
-                if(ncLetterList.size() > 1 ){
-                    query.setParameter("ncLetter2", ncLetterList.get(1));
-                }
+        if(ncLetterList != null && !ncLetterList.isEmpty()){
+            query.setParameter("ncLetter1", ncLetterList.get(0));
+            if (ncLetterList.size() > 1) {
+                query.setParameter("ncLetter2", ncLetterList.get(1));
             }
         }
         //Execute query and get response:
@@ -236,7 +235,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         return response;
     }
     
-    public HashSet getLetterAndLineByTaskPlan(String businessUnit, Long ncsn){
+    public Set getLetterAndLineByTaskPlan(String businessUnit, Long ncsn){
         String sql = 
                 "select distinct NC_LETTER,LINE_NUMBER \n" +
                 "from NC_TASK_PLAN \n" +
@@ -248,7 +247,7 @@ public class NonconformanceTaskDAO extends BaseDAO{
         query.setParameter("ncsn", ncsn);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> queryResponse = query.list();
-        HashSet lettersAndLine = new HashSet();
+        Set lettersAndLine = new HashSet();
         for(Object[] letter : queryResponse){
             lettersAndLine.add(((String)letter[0])+(String.valueOf(letter[1])));
         }
