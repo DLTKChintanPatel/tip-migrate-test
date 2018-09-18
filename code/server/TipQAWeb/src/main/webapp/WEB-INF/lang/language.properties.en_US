@@ -3231,3 +3231,5 @@ DUPLICATE_TASK_CODE = A duplicate Active or Inactive Task Code record exists. Pl
 DUPLICATE_STANDARD_CLOSURE_DESCRIPTION = A duplicate Active or Inactive Standard Closure Description record exists. Please re-enter
 DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION = A duplicate Active or Inactive Standard Disposition Description record exists. Please re-enter
 ENTER_VALID_SKILL_LEVEL = Please Enter a Valid Skill Level
+DUPLICATE_COMPLAINT_CODE = A duplicate Active or Inactive Complaint Code record exists. Please re-enter
+ENTER_COMPLAINT_CODE = Please enter a Complaint Code
