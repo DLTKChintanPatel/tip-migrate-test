@@ -1,4 +1,4 @@
-// LINT_TAG CCB60CAD8DAE074ACE0455E6822D71A8E421F6924A1C4988A3CB882962B9EF61
+// LINT_TAG 44AC3220DD9E487F54BD89EAAE828493C45FD3F73D17A66DDA228A7E7EFCEE2
 'use strict';
 
 class NonconformanceService {
@@ -67,7 +67,7 @@ class NonconformanceService {
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang.SUBSCRIPTION_IDENT
+                "caption":   lang.SUBSCRIPTION_IDENTIFIER
             },
             {
                 "alignment": 'center',
