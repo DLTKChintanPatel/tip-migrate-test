@@ -1,6 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller'
+import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TaskCodeQueryController extends TaskCodeController {
     constructor(taskCodeQueryService, dataService, $state, taskcodedomain, $stateParams, $q, $scope, $location, $timeout, taskcodeservice) {
@@ -49,6 +50,16 @@ class TaskCodeQueryController extends TaskCodeController {
                     this.navToListTab();
                 }
             } );
+    }
+
+    findSkillLevel(){
+        openSkillLevelFindForm(this)
+        angular.element("#skillLevelQuery").modal("show");
+    }
+
+    skillLevelFindFormGridClickOK(result){
+        this.domain.queryData.skillLevel = result.skillLevel;
+        angular.element("#skillLevelQuery").modal("hide");
     }
   
 }

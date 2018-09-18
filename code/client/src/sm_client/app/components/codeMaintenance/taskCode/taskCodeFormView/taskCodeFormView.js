@@ -11,7 +11,7 @@ import taskCodeFormViewService from './taskCodeFormView.svc';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 
 let taskCodeFormView = angular.module('taskcodeFormView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid',skillLevelFindForm.name
+	'ui.router','dx','ngSanitize','app.common', 'grid', skillLevelFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
