@@ -1,4 +1,4 @@
-// LINT_TAG EF13C2044383E15A761BBF01587829E2824588EA893EAA6B9839F24155783168
+// LINT_TAG ACE20FB4E35DD2ABF369DCC3A566F6AD20B252CBC7B12F6F08AC27B988A02095
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -278,48 +278,48 @@ class NcIdentificationController extends NonconformanceController {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsCriticalView.map( function ( i ) {
+                this.criticalView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsQuantityView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsQuantityView.map( function ( i ) {
+                this.quantityView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsStandardView.map( function ( i ) {
+                this.standardView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsPartView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsPartView.map( function ( i ) {
+                this.partView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
@@ -1055,18 +1055,21 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
-
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
             for(let i = 0; i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById[element].isVisible = true;
                 }
             }
             if( !alreadyHidden ) {
+                //Field is on screen, then move field to side drawer
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;

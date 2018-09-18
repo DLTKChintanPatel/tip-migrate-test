@@ -1,4 +1,4 @@
-// LINT_TAG 132D2B641DB00677F300084DD03B3C189A6C92368E3734BE6EE8B1640B3C1D63
+// LINT_TAG ADDC2515631B6D6A379E66A8EFAEC64E15FD67EAD9F163625FAF08699878E294
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1975,11 +1975,6 @@ class AppController extends ComponentController {
                                         "name": lang.WORK_INSTRUCTION,
                                         "url": "app.workinstruction.workinstructionquery",
                                         "accessType":  this.userData.menuAccessMap["SFEfrmSfeWorkInstructions822"]? this.userData.menuAccessMap["SFEfrmSfeWorkInstructions822"].accessType : "N"
-                                    },
-                                    {
-                                        "isVisible": true,
-                                        "name": lang.NC_TYPE_SETUP,
-                                        "url": "app.nctypesetup.nctypesetupnctypelist"
                                     }
                                 ]
                             }
@@ -2645,6 +2640,18 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.standardclosure.standardclosurequery",
                                         "accessType":   this.userData.menuAccessMap["NCtsClosure349"]? this.userData.menuAccessMap["NCtsClosure349"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCtsDisposition349'),
+                                        "name": lang.STANDARD_DISPOSITION,
+                                        "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
+                                        "accessType":   this.userData.menuAccessMap["NCtsDisposition349"]? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "name": lang.TASK_CODE,
+                                        "url": "app.codemaintenance.taskcode.taskcodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -2663,7 +2670,11 @@ class AppController extends ComponentController {
                                         "url": "app.itemmaster.itemmasterquery",
                                         "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
                                     },
-
+                                    {
+                                        "isVisible": true,
+                                        "name": lang.NC_TYPE_SETUP,
+                                        "url": "app.nctypesetup.nctypesetupnctypelist"
+                                    }
                                 ]
                             }
                         ]
@@ -2964,6 +2975,11 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('NCfrmGDefectLocToDefect199'),
                                         "name":        lang.DEFECT_LOCATION_TO_DEFECT_REL,
                                         "url":         "app.defectlocationtodefectrelation.defectlocationtodefectrelationquery"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
+                                        "name":        lang.TASK_PLAN_TEMPLATE,
+                                        "url":         "app.nctaskplantemplate.nctaskplantemplatequery"
                                     }
                                 ]
                             }

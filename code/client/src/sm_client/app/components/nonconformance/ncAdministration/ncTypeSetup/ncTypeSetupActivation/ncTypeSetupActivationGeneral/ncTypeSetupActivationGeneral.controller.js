@@ -21,12 +21,13 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
     }
     activateSprEdit(val){
         this.domain.setEditedNcType('activateSpr', val);
-
-        this.domain.setNcTypeAndEditedType('dfltSupvr','');
-        this.domain.setNcTypeAndEditedType('dfltSupvrCc','');
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr','F');
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('dfltSupvr','');
+            this.domain.setNcTypeAndEditedType('dfltSupvrCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr','F');
+        }
     }
     activateNcaEdit(val){
         this.domain.setEditedNcType('activateNca',val);
@@ -38,31 +39,41 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignAuthorWca','F');
             this.domain.setNcTypeAndEditedType('autoAssignBuyerWca','F');
             this.domain.setNcTypeAndEditedType('autoAssignPlannerWca','F');
-            
         }
     }
     activatePreEdit(val){
         this.domain.setEditedNcType('activatePre', val);
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd','F');
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd','F');
+        }
     }
     activateDisEdit(val){
         this.domain.setEditedNcType('activateDis', val);
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorWd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerWd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerWd','F');
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
+        }
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWd','F');
+
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWd','F');
+        }
+        
     }
     activateAppEdit(val){
         this.domain.setEditedNcType('activateApp', val);
-
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorWa','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerWa','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerWa','F');
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWa','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWa','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWa','F');
+        }
     }
     
     
@@ -76,6 +87,9 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignPlannerWcl','F');
             this.domain.setNcTypeAndEditedType('autoAssignTaskplanWcl','F');
 
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl', 'F');
+
+            //continuing logic for autoAssignTaskplanWcl value change
             this.domain.autoAssignTaskplanWclEdit();
         }
     }

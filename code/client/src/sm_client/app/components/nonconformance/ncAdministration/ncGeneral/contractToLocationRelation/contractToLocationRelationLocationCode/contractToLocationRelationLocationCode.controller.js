@@ -57,7 +57,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#contractToLocationRelWarningModal').modal('show');
             }
-        })
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("contractToLocationRelationLocationCode tip:logout");
