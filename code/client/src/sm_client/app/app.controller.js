@@ -2658,6 +2658,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.taskcode.taskcodequery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "name": lang.WORK_CENTER,
+                                        "url": "app.codemaintenance.workcenter.workcenterquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
                                 ]
                             },
                             {

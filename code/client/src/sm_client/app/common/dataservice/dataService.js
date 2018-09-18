@@ -3564,6 +3564,10 @@ class DataService {
         return this.doPut( 'cm/getComplaintCodeList', params );
     }
 
+    saveUpdateWorkCenter( params ){
+        return this.doPut( 'cm/updateSaveWorkCenter', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
