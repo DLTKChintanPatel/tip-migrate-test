@@ -278,7 +278,7 @@ public class CommonCodeMaintService {
         }
         else{
             if(request.isTextUpdated() == true){
-                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemo("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
+                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
             }
             request.getClosureRecord().setLoginid(userInfo.getLoginId());
             request.getClosureRecord().setNdate(dateUtils.getCurrentDBDate());
@@ -304,7 +304,7 @@ public class CommonCodeMaintService {
         }
         else{
             if(request.isTextUpdated() == true){
-                request.getDispositionRecord().setStandDispMtsn(memoService.saveMemo("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
+                request.getDispositionRecord().setStandDispMtsn(memoService.saveMemoHtml("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
             }
             request.getDispositionRecord().setLoginid(userInfo.getLoginId());
             request.getDispositionRecord().setNdate(dateUtils.getCurrentDBDate());
@@ -338,7 +338,7 @@ public class CommonCodeMaintService {
             }
             if(canSave == true){
                 if(request.isTextUpdated() == true){
-                   request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemo("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
+                   request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
                 }
                 nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
                 response.setTaskRecord(nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode()));

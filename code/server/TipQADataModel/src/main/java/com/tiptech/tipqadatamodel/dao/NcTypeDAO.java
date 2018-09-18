@@ -394,7 +394,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setDispPnValidate("O");
         ncType.setLockDispPnFld("T");
         ncType.setForceNcSummary("F");
-        ncType.setAppliesToCh("F");
+        ncType.setAppliesToCh("T");
         ncType.setSrUseNcTypeStatus("WCL");
         ncType.setSrCauseCodeUsedFromTab("D");
         ncType.setCustomerNumberValidate("O");
@@ -405,7 +405,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setUseContractToProgram("F");
         ncType.setAppliesToMassProcess("F");
         ncType.setAppliesToMassReverse("F");
-        ncType.setAppliesToExternal("F");
+        ncType.setAppliesToExternal("T");
         ncType.setAutoAssignAuthorSpr("F");
         ncType.setAutoAssignAuthorWca("F");
         ncType.setAutoAssignAuthorWpd("F");
@@ -457,7 +457,7 @@ public class NcTypeDAO extends BaseDAO {
         ncType.setPieceCostUsed("TP");
         ncType.setPartCost(null);
         ncType.setAppliesToSampling("F");
-        ncType.setAppliesToPs("F");
+        ncType.setAppliesToPs("T");
         ncType.setValidateFracasIdentifier("O");
         ncType.setUseProjectToProgram("F");
         ncType.setMustEnterNonconformDesc("N");
