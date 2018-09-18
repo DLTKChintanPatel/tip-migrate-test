@@ -25,6 +25,7 @@ import defectLocation from './defectLocation/defectLocation';
 import standardClosure from './standardClosure/standardClosure';
 import standardDisposition from './standardDisposition/standardDisposition';
 import taskCode from './taskCode/taskCode';
+import complaintCode from './complaintCode/complaintCode';
 import 'angular-ui-sortable';
 
 let codemaintenance = angular.module('app.codemaintenance', [
@@ -46,6 +47,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
         standardClosure.name,
         standardDisposition.name,
         taskCode.name,
+        complaintCode.name,
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

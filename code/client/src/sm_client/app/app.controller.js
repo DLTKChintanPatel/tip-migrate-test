@@ -2605,6 +2605,12 @@ class AppController extends ComponentController {
                                         "accessType":   this.userData.menuAccessMap["NCfrmGCauseCodes188"]? this.userData.menuAccessMap["NCfrmGCauseCodes188"].accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('NCfrmGComplaintCode188'),
+                                        "name": lang.COMPLAINT_CODE,
+                                        "url": "app.codemaintenance.complaintcode.complaintcodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmGComplaintCode188"]? this.userData.menuAccessMap["NCfrmGComplaintCode188"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('NCfrmGCaCode188'),
                                         "name": lang.CORRECTIVE_ACTION,
                                         "url": "app.codemaintenance.correctiveactioncode.correctiveactioncodequery",
@@ -2849,6 +2855,12 @@ class AppController extends ComponentController {
                                         "isVisible": false, //needs to be changed 
                                         "name": lang.CAUSE_CODE,
                                         "url": "app.codemaintenance.causecode.causecodequery",
+                                        "accessType":   "E" //needs to be changed when CH is added to mapping 
+                                    },
+                                    {
+                                        "isVisible": false, //needs to be changed 
+                                        "name": lang.COMPLAINT_CODE,
+                                        "url": "app.codemaintenance.complaintcode.complaintcodequery",
                                         "accessType":   "E" //needs to be changed when CH is added to mapping 
                                     },
                                     {

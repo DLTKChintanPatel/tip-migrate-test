@@ -2885,6 +2885,23 @@ class DataService {
         return this.doPut( 'sfquery/deleteMachineQuery' );
     }
 
+    // Conditional Format
+    getConditionalFormatList(params) {
+        return this.doPut('condformat/getList', params);
+    }
+
+    deleteConditionalFormat(params) {
+        return this.doPut('condformat/delete', params);
+    }
+
+    saveConditionalFormat(params) {
+        return this.doPut('condformat/save', params);
+    }
+
+    getConditionalFormatSetup(params) {
+        return this.doPut('condformat/getSetup', params);
+    }
+
     // Find Forms
     findWorkOrderList ( params ) {
         return this.doPut( 'sf/findWorkOrderList', params );
@@ -3537,6 +3554,14 @@ class DataService {
 
     deleteTaskPlanUpperData ( params ) {
         return this.doPut( 'ncGeneral/deleteTaskPlanUpperData', params );
+    }
+
+    saveUpdateComplaintCode( params ){
+        return this.doPut( 'cm/updateSaveComplaintCode', params );
+    }
+
+    getComplaintCodeList( params ){
+        return this.doPut( 'cm/getComplaintCodeList', params );
     }
 
     static factory ( $q, $http, restService ) {

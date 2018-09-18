@@ -9,11 +9,12 @@ import Grid from '../../grid/grid';
 import sfeListComponent from './sfeList.component';
 import sfeListService from './sfeList.svc';
 import SFEQueryPopup from '../../common/sfeQueryPopup/sfeQueryPopup';
+import ConditionFormat from '../../common/conditionFormat/conditionFormat';
 import WorkOrderFindForm from '../../common/workOrderFindForm/workOrderFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
 
 let sfeList = angular.module('sfeList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'sfequerypopup',
+	'ui.router','dx','ngSanitize','app.common', 'grid', 'sfequerypopup', 'conditionformat'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
