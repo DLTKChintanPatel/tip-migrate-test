@@ -3462,6 +3462,14 @@ class DataService {
         return this.doPut('getsecuritygrouplist', params);
     }
 
+    getMenuItemAccessList(params) {
+        return this.doPut('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params){
+        return this.doPut('savemenuitemaccesslist', params);
+    }
+
     saveUpdateDefectCode( params ){
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }

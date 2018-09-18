@@ -14,7 +14,7 @@ import 'angular-ui-sortable';
 
 let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         'ui.router',
-        'ui.bootstrap',
+        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable'
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
