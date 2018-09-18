@@ -8,9 +8,10 @@ import * as dx from 'DevExpress';
 import Grid from './../../../grid/grid';
 import taskCodeQueryComponent from './taskCodeQuery.component';
 import taskCodeQueryService from './taskCodeQuery.svc';
+import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 
 let taskCodeQuery = angular.module('taskCodeQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+	'ui.router','dx','ngSanitize','app.common', 'grid', skillLevelFindForm.name,
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
