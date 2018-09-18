@@ -3510,6 +3510,14 @@ class DataService {
         return this.doPut( 'cm/getTaskCodeList', params ); 
     }
 
+    saveUpdateComplaintCode( params ){
+        return this.doPut( 'cm/updateSaveComplaintCode', params );
+    }
+
+    getComplaintCodeList( params ){
+        return this.doPut( 'cm/getComplaintCodeList', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
