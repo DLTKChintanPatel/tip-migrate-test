@@ -1,7 +1,12 @@
+// LINT_TAG 2A47FAC74316411823AFD351F4C06A7728CD2536ED51A5ABA55A9C304A203432
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
 /**
@@ -14,6 +19,8 @@ public class NcSubscriptionRelation  implements java.io.Serializable {
      private long ncsn;
      private String loginid;
      private String businessUnit;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private String subscriptionIdent;

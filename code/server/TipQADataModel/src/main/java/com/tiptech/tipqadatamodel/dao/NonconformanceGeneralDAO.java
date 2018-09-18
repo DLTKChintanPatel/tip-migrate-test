@@ -7,8 +7,13 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
+import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "NonconformanceGeneralDAO")
 @Transactional
-public class NonconformanceGeneralDAO {
+public class NonconformanceGeneralDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -66,7 +71,7 @@ public class NonconformanceGeneralDAO {
     public List<GContractLocationRel> getContractLocationData(String contract, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GContractLocationRel.class);
-        cr.add(Restrictions.in("contract", contract));
+        cr.add(Restrictions.eq("contract", contract));
         cr.add(Restrictions.in("businessUnit", businessUnits));
 //        cr.addOrder(Order.asc("locateCode"));
         List<GContractLocationRel> contractLocationData = cr.list();
@@ -76,7 +81,7 @@ public class NonconformanceGeneralDAO {
     public GLocationCodes getLocationCodeData(String locateCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLocationCodes.class);
-        cr.add(Restrictions.in("locateCode", locateCode));
+        cr.add(Restrictions.eq("locateCode", locateCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GLocationCodes contractLocationData = (GLocationCodes) cr.uniqueResult();
         return contractLocationData;
@@ -119,7 +124,7 @@ public class NonconformanceGeneralDAO {
     public List<GContractProgramRel> getContractProgramData(String contract, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GContractProgramRel.class);
-        cr.add(Restrictions.in("contract", contract));
+        cr.add(Restrictions.eq("contract", contract));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.addOrder(Order.asc("programCode"));
         List<GContractProgramRel> contractProgramData = cr.list();
@@ -129,8 +134,8 @@ public class NonconformanceGeneralDAO {
     public GProgramCode getProgramCodeData(String programCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProgramCode.class);
-        cr.add(Restrictions.in("programCode", programCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         GProgramCode contractProgramData = (GProgramCode) cr.uniqueResult();
         return contractProgramData;
     }
@@ -201,7 +206,7 @@ public class NonconformanceGeneralDAO {
     public List<GDefectLocRel> getDefectLocationDefectData(String defectLocation, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectLocRel.class);
-        cr.add(Restrictions.in("defectLocation", defectLocation));
+        cr.add(Restrictions.eq("defectLocation", defectLocation));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.addOrder(Order.asc("defectCode"));
         List<GDefectLocRel> defectLocationDefectData = cr.list();
@@ -211,7 +216,7 @@ public class NonconformanceGeneralDAO {
     public GDefectCodes getDefectCodeData(String defectCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GDefectCodes.class);
-        cr.add(Restrictions.in("defectCode", defectCode));
+        cr.add(Restrictions.eq("defectCode", defectCode));
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GDefectCodes gDefectCodes = (GDefectCodes) cr.uniqueResult();
         return gDefectCodes;
@@ -251,5 +256,124 @@ public class NonconformanceGeneralDAO {
         }
 
     }
+    
+    public List<NcTaskPlanTemplateUpper> getTemplateNameList(String templateName, String  templateDesc, List<String> businessUnit) {
+        
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlanTemplateUpper.class);
+        if(!StringHelper.isNullorEmpty(templateName)){
+            cr.add(Restrictions.eq("templateName", templateName));
+        }
+        if(!StringHelper.isNullorEmpty(templateName)){
+            cr.add(Restrictions.eq("templateDesc", templateDesc));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.addOrder(Order.asc("templateName"));
+        List<NcTaskPlanTemplateUpper> templateNameData = cr.list();
+        return templateNameData;
+    }
+    
+    public NcTaskCode getNcTaskCodeData(String taskCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        cr.add(Restrictions.eq("taskCode", taskCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        NcTaskCode ncTaskCode = (NcTaskCode) cr.uniqueResult();
+        return ncTaskCode;
+    }
+    
+    public List<NcTaskPlanTemplateLower> getNcTaskPlanTemplateLowerData(long templateUlsn, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTaskPlanTemplateLower.class);
+        cr.add(Restrictions.eq("templateUlsn", templateUlsn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.addOrder(Order.asc("taskSequence"));
+        cr.addOrder(Order.asc("taskCode"));
+        List<NcTaskPlanTemplateLower> defectLocationDefectData = cr.list();
+        return defectLocationDefectData;
+    }
+    
+    public void saveUpdateDefectLocationDefectData(NcTaskPlanTemplateLower ncTaskPlanTemplateLower) {
 
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        ZNextId ncTaskPlanTemplateLowerNext = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (ncTaskPlanTemplateLower.getTemplateLlsn() == 0) {
+                ncTaskPlanTemplateLowerNext = getNext("NC_TASK_PLAN_TEMPLATE_LOWER", ncTaskPlanTemplateLower.getBusinessUnit(), "TEMPLATE_LLSN");
+                ncTaskPlanTemplateLower.setTemplateLlsn(ncTaskPlanTemplateLowerNext.getNextId());
+            }
+            session.saveOrUpdate(ncTaskPlanTemplateLower);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public Boolean deleteTaskCodeTemplateData(Long ncTaskPlanTemplateLowPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_TASK_PLAN_TEMPLATE_LOWER \n"
+                + "WHERE NC_TASK_PLAN_TEMPLATE_LOW_PK = :NC_TASK_PLAN_TEMPLATE_LOW_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NC_TASK_PLAN_TEMPLATE_LOW_PK", ncTaskPlanTemplateLowPk);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public void saveTaskPlanUpperData(NcTaskPlanTemplateUpper ncTaskPlanTemplateUpper) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+          
+            session.saveOrUpdate(ncTaskPlanTemplateUpper);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public Boolean deleteNcTaskPlanUpperData(Long ncTaskPlanTemplateUppPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_TASK_PLAN_TEMPLATE_UPPER \n"
+                + "WHERE NC_TASK_PLAN_TEMPLATE_UPP_PK = :NC_TASK_PLAN_TEMPLATE_UPP_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NC_TASK_PLAN_TEMPLATE_UPP_PK", ncTaskPlanTemplateUppPk);
+        query.executeUpdate();
+        return true;
+    }
+    
+    public Boolean deleteAllNcTaskUpperDataFromLower(Long templateUlsn) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_TASK_PLAN_TEMPLATE_LOWER \n"
+                + "WHERE TEMPLATE_ULSN = :TEMPLATE_ULSN");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("TEMPLATE_ULSN", templateUlsn);
+        query.executeUpdate();
+        return true;
+    }
 }
