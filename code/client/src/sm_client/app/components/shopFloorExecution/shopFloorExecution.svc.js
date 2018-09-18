@@ -232,10 +232,10 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'ulPartNumber',
+                "dataField":    'llPartNumber',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "caption":      lang.PART_NUMBER
+                "caption":      lang.LOWER_LEVEL_PART_NUMBER
             },
             {
                 "alignment":    'center',
