@@ -16,6 +16,43 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.nmpOptions = ['N','M','P'];
         this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
     }
+    useSerialFromSnEdit(val){
+        this.domain.setEditedNcType('useSerialFromSn', val);
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('forceSerialUse', 'F');
+        }
+    }
+    allowConfigUpdateRrEdit(val){
+        this.domain.setEditedNcType('allowConfigUpdateRr', this.domain.ncType.allowConfigUpdateRR);
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWd', 'F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl','F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo','F');
+        }
+    }
+
+    usingCaTraceEdit(val){
+        this.domain.setEditedNcType('usingCaTrace', val);
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('pventClsWOpnCa', 'F');
+            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation','F');
+            this.enablePartCostEvaluationFalseExtend();
+        }
+    }
+
+    enablePartCostEvaluationEdit(val){
+        this.domain.setEditedNcType('enablePartCostEvaluation', val);
+        if(val == 'F'){
+            this.enablePartCostEvaluationFalseExtend();
+        }
+    }
+
+    enablePartCostEvaluationFalseExtend(){        
+        this.domain.setNcTypeAndEditedType('useTypeToCaTypeRel', 'F');
+        this.domain.setNcTypeAndEditedType('partCost', null);
+        this.domain.setNcTypeAndEditedType('pieceCostUsed', 'TP');
+    }
 }
 
 export default ncTypeSetupIntegrationModuleController;

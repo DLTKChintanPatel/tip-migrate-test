@@ -2987,6 +2987,11 @@ class AppController extends ComponentController {
                                         "isVisible":  this.userCanViewPage('NCfrmGDefectLocToDefect199'),
                                         "name":        lang.DEFECT_LOCATION_TO_DEFECT_REL,
                                         "url":         "app.defectlocationtodefectrelation.defectlocationtodefectrelationquery"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
+                                        "name":        lang.TASK_PLAN_TEMPLATE,
+                                        "url":         "app.nctaskplantemplate.nctaskplantemplatequery"
                                     }
                                 ]
                             }
