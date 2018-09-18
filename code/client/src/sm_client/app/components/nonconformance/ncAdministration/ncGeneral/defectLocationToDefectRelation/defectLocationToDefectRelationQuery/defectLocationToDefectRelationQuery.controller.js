@@ -34,9 +34,9 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
     queryDefectLocation() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            defectLocation: this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : "",
+            defectLocation: this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : ""
         }
-        this.dataService.getDefectLocationList(params)
+        this.dataService.getNcdefectLocationList(params)
             .then(data => {
                 $log.info('DefectLocationList: ', data);
                 if (data.data.message) {

@@ -3487,7 +3487,7 @@ class DataService {
         return this.doPut( 'ncGeneral/getDefectLocationDefectData', params );
     }
 
-    getDefectLocationList ( params ) {
+    getNcdefectLocationList ( params ) {
         return this.doPut( 'ncGeneral/getDefectLocationList', params );
     }
 
@@ -3572,12 +3572,12 @@ class DataService {
         return this.doPut( 'ncGeneral/getDefectFactoryData', params );
     }
 
-	saveContractToLocationCode ( params ) {
-        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+	saveDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectToFactoryCode', params );
     }
 
-    deleteContractToLocationCode ( params ) {
-        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    deleteDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectToFactoryCode', params );
     }
 
 

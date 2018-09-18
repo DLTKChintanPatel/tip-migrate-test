@@ -9,7 +9,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 class defectLocationToDefectRelationDefectCodeController extends defectLocationToDefectRelationController {
     constructor(defectLocationToDefectRelationDefectCodeService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('defectLocationToDefectRelationDefectCode', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationDefectCodeService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -372,7 +372,6 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                     this.relationDataEdited = true;
                     this.relationNewRecord = true;
-                    //this.defectLocationToDefectRelationGridData = this.selectedRelationCopy;
 
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST

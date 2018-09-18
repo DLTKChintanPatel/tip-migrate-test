@@ -8,7 +8,7 @@ import { getGridInstance } from '../../../../../grid/grid.controller';
 class contractToProgramRelationListController extends contractToProgramRelationController {
     constructor(contractToProgramRelationListService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $timeout) {
         super('contractToProgramRelationList', dataService, contracttoprogramrelationdomain, contractToProgramRelationListService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = contracttoprogramrelationdomain;
