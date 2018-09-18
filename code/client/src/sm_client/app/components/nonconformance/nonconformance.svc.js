@@ -1,4 +1,4 @@
-// LINT_TAG 1A819E83B9C0DC0C293004E4B9D95D8A554845067687F880259255A2572B3615
+// LINT_TAG CCB60CAD8DAE074ACE0455E6822D71A8E421F6924A1C4988A3CB882962B9EF61
 'use strict';
 
 class NonconformanceService {
@@ -131,7 +131,7 @@ class NonconformanceService {
                 "caption":   lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":  'readonly',
-                "customizeText": e => e.value ? dateToFrmtDate(e.value) : ''
+                "customizeText": e => e.value ? this.dateToFrmtDate(e.value) : ''
             },
             {
                 "alignment": 'center',
