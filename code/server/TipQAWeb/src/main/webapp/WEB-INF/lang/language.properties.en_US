@@ -3273,3 +3273,5 @@ COND_FORMAT_TO = To the folowing users
 USING = Using
 SEND_EMAIL = Send Email
 SEND_SMS = Send SMS Text
+DUPLICATE_WORK_CENTER = A duplicate Active or Inactive Work Center record exists. Please re-enter
+ENTER_WORK_CENTER = Please enter a Work Center

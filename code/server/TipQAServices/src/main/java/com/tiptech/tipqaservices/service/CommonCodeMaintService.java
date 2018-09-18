@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
@@ -56,6 +58,8 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
@@ -131,6 +135,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private GComplaintCodeDAO gComplaintCodeDAO;
+    
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -365,6 +372,19 @@ public class CommonCodeMaintService {
             response.setComplaintRecord(gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits));
         }
         
+        return response;
+    }
+    
+    public WorkCenterUpdateResponseDTO updateSaveWorkCenter(WorkCenterUpdateRequestDTO request) throws Exception{
+        WorkCenterUpdateResponseDTO response = new WorkCenterUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GWorkCenter workCenter = workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), businessUnits);
+        if(workCenter != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_WORK_CENTER");
+        }else{
+            workCenterDAO.updateSaveWorkCenter(request.getWorkRecord(), request.isIsNew());
+            response.setWorkRecord(workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), businessUnits));
+        }
         return response;
     }
     
