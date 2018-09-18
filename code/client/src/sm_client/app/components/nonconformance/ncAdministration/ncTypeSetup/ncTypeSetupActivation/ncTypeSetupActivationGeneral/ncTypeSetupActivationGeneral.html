@@ -10,7 +10,7 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" style="max-width:60px" ng-options="x for x in vm.prcOptions"
-                ng-change="vm.domain.setEditedNcType('typeSrClass', vm.domain.ncType.typeSrClass);" />
+                ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
