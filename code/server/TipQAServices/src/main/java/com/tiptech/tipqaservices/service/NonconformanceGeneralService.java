@@ -8,8 +8,10 @@ import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
@@ -25,6 +27,8 @@ import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationDefectRelDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryOperationRelDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
@@ -53,6 +57,8 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
@@ -470,6 +476,56 @@ public class NonconformanceGeneralService extends BaseDAO {
         FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
         factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
         response = getFactoryDefectData(factoryListRequestDTO);
+
+        return response;
+    }
+    
+    public FactoryOperationDataResponseDTO getFactoryOperationData(FactoryListRequestDTO request) {
+        FactoryOperationDataResponseDTO response = new FactoryOperationDataResponseDTO();
+        List<FactoryOperationRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GFactoryOperationRel> factoryOperationData = nonconformanceGeneralDAO.getFactoryOperationData(request.getFactoryCode(), businessUnits);
+
+        for (int i = 0; i < factoryOperationData.size(); i++) {
+            FactoryOperationRelDTO obj = new FactoryOperationRelDTO();
+            GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(factoryOperationData.get(i).getOperationCode(), factoryOperationData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(factoryOperationData.get(i), obj);
+            obj.setOperationDesc(operationCodeData.getOperationDesc());
+            res.add(obj);
+        }
+        response.setFactoryOperationData(res);
+
+        return response;
+    }
+
+    public FactoryOperationDataResponseDTO saveUpdateFactoryToOperation(FactoryOperationRelSaveRequestDTO request) {
+        FactoryOperationDataResponseDTO response = new FactoryOperationDataResponseDTO();
+
+        for (int i = 0; i < request.getgFactoryOperationRel().size(); i++) {
+            GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(request.getgFactoryOperationRel().get(i).getOperationCode(), request.getgFactoryOperationRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(operationCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateFactoryToOperation(request.getgFactoryOperationRel().get(i));
+                FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+                factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+                response = getFactoryOperationData(factoryListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_OPERATION_CODE");
+            }
+        }
+        return response;
+    }
+
+    public FactoryOperationDataResponseDTO deleteFactoryToOperationCode(FactoryOperationRelDeleteRequestDTO request) {
+        FactoryOperationDataResponseDTO response = new FactoryOperationDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteFactoryToOperationCode(request.getGFactoryOperationRelPk());
+        FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+        factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+        response = getFactoryOperationData(factoryListRequestDTO);
 
         return response;
     }

@@ -6,8 +6,10 @@ import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
@@ -510,6 +512,59 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GDefectCodes factoryDefectData = (GDefectCodes) cr.uniqueResult();
         return factoryDefectData;
+    }
+    
+    public List<GFactoryOperationRel> getFactoryOperationData(String factoryCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GFactoryOperationRel.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<GFactoryOperationRel> factoryOperationData = cr.list();
+        return factoryOperationData;
+    }
+    
+    public GOperation getOperationCodeData(String operationCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GOperation factoryOperationData = (GOperation) cr.uniqueResult();
+        return factoryOperationData;
+    }
+
+    public Boolean deleteFactoryToOperationCode(Long gFactoryOperationRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_FACTORY_OPERATION_REL \n"
+                + "WHERE G_FACTORY_OPERATION_REL_PK = :G_FACTORY_OPERATION_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_FACTORY_OPERATION_REL_PK", gFactoryOperationRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateFactoryToOperation(GFactoryOperationRel gFactoryOperationRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gFactoryOperationRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
     }
     
 }

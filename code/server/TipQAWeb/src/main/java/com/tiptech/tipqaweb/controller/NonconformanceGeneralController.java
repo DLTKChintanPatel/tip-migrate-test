@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
@@ -30,6 +31,8 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
@@ -448,6 +451,55 @@ public class NonconformanceGeneralController {
             response = nonconformanceGeneralService.deleteFactoryToDefectCode(req);
         } catch (Exception e) {
             response = new FactoryDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getFactoryOperationData", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryOperationDataResponseDTO getFactoryOperationData(@RequestBody FactoryListRequestDTO req) {
+        FactoryOperationDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getFactoryOperationData(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveFactoryToOperationCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryOperationDataResponseDTO saveUpdateFactoryToOperation(@RequestBody FactoryOperationRelSaveRequestDTO req) {
+        FactoryOperationDataResponseDTO response = null;
+        try {
+            if (req.getgFactoryOperationRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateFactoryToOperation(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteFactoryToOperationCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryOperationDataResponseDTO deleteFactoryToOperationCode(@RequestBody FactoryOperationRelDeleteRequestDTO req) {
+        FactoryOperationDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteFactoryToOperationCode(req);
+        } catch (Exception e) {
+            response = new FactoryOperationDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
