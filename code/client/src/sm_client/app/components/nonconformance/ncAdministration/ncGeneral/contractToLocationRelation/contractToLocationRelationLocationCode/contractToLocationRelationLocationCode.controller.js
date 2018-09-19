@@ -41,7 +41,6 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
 
         var self = this;
         $scope.$on('CONTRACT_CHANGED', function (event, arg) {
-            self.loadContractToLocationData();
             self.contractToLocationRelationGridData = self.domain.contractLocationData;
             if (self.contractToLocationRelationGridData && self.contractToLocationRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;

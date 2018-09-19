@@ -3036,7 +3036,18 @@ class DataService {
     getLoginIdQueryResult ( params ) {
         return this.doPut( 'getloginidqueryresult', params );
     }
+    // Supplier Access
+    getLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccess', params );
+    }
 
+    getAccessControlModuleData( params ) {
+        return this.doPut( 'getaccesscontrolmoduledata', params );
+    }
+
+    saveOrUpdateAccessControlModule( params ) {
+        return this.doPut( 'saveaccesscontrolmoduledata', params );
+    }
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
@@ -3479,6 +3490,14 @@ class DataService {
         return this.doPut('getsecuritygrouplist', params);
     }
 
+    getMenuItemAccessList(params) {
+        return this.doPut('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params){
+        return this.doPut('savemenuitemaccesslist', params);
+    }
+
     saveUpdateDefectCode( params ){
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }
@@ -3580,9 +3599,39 @@ class DataService {
         return this.doPut( 'ncGeneral/deleteDefectToFactoryCode', params );
     }
 
-
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
+    }
+
+    getWorkOrderTypeList( params ){
+        return this.doPut( 'cm/getWorkOrderTypeList', params );
+    }
+
+    saveUpdateWorkOrderType( params ){
+        return this.doPut( 'cm/updateSaveWorkOrderType', params );
+    }
+
+	getFactoryList ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryList', params );
+    }
+
+    getFactoryDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDefectData', params );
+    }
+
+	saveFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDefectCode', params );
+    }
+
+    deleteFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDefectCode', params );
+    }
+    saveUpdateProgramCode( params ){
+        return this.doPut( 'cm/updateSaveProgramCode', params );
+    }
+
+    getProgramCodeList( params ){
+        return this.doPut( 'cm/getProgramCodeList', params );
     }
 
     static factory ( $q, $http, restService ) {

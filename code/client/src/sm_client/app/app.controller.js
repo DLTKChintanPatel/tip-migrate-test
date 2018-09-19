@@ -2847,8 +2847,20 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "name": lang.PROGRAM_CODE,
+                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.WORK_CENTER,
                                         "url": "app.codemaintenance.workcenter.workcenterquery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "name": lang.WORK_ORDER_TYPE,
+                                        "url": "app.codemaintenance.workordertype.workordertypequery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                 ]
@@ -2879,6 +2891,11 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmDefectToFactory199'),
                                         "name": lang.DEFECT_TO_FACTORY_REL ,
                                         "url": "app.defecttofactoryrelation.defecttofactoryrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmFactoryToDefect199'),
+                                        "name": lang.FACTORY_TO_DEFECT_REL ,
+                                        "url": "app.factorytodefectrelation.factorytodefectrelationquery"
                                     },
                                 ]
                             }
