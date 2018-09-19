@@ -1,4 +1,4 @@
-// LINT_TAG 7DCEE449D86875BBA33056BC60D0667DCB3A8B10A8FBE5FEDDF3B3E6749F5B6A
+// LINT_TAG 40F81088074308ECD77221F5B0E48BE3D55B8AE3F112FCE79A3EB859AB07C07
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -147,29 +147,30 @@ class ncDispositionController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDispositionId .tipitem',
-            'ui-floating': true,
-            "stop":        () => {
-                this.NCDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
+            'ui-floating': true
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDispositionId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.generalView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDispositionId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.standardView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
@@ -413,7 +414,12 @@ class ncDispositionController extends NonconformanceController {
                 "width":            'col-xs-6 col-sm-3 col-md-3',
                 "dataSourceName":   "ncLineItem",
                 "bindValue":        "dispPn",
-                "ngClickEventName": "insertPartNumber"
+                "ngClickEventName": "insertPartNumber",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNallIconVisible":        true,
+                "isValidationIconVisible":  true
             },
             {
                 "id":                "dispPnSn",
@@ -425,6 +431,7 @@ class ncDispositionController extends NonconformanceController {
                 "dataSourceName":    "ncLineItem",
                 "bindValue":         "dispPnSn",
                 "ngChangeEventName": "dataModified",
+                "isLockIconVisible":        true
             },
             {
                 "id":                "referenceDesignator",
@@ -437,6 +444,7 @@ class ncDispositionController extends NonconformanceController {
                 "cssClass":          'uppercase',
                 "bindValue":         "referenceDesignator",
                 "ngChangeEventName": "dataModified",
+                "isRequiredIconVisible":    true
             },
         ];
 
@@ -552,10 +560,31 @@ class ncDispositionController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !( this.canEditThisStatus || ( editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse ) );
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
+        this.lookUpUIElementById[element].validationType = validateValue;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if ( validateValue == 'D' ) {
+            let alreadyHidden = false;
+            for(let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if( !alreadyHidden ) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+                this.NCDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
     }
 
     enableDisableFields() {
@@ -565,8 +594,8 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState("causeCode", "F", "O", this.ncType.fillCcWd, this.ncType.editCauseOnDispTab);
             this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
             this.setElementState("dispDescription", "F", "O", "F", this.ncType.editDispInstOnDispTab);
-            this.setElementState("dispPn", "F", this.ncType.dispPnValidate, "F");
-            this.setElementState("dispPnSn", "F", this.ncType.dispSnValidate, "F");
+            this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
+            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
             this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
 
             if( this.ncRecord ) {
@@ -600,6 +629,12 @@ class ncDispositionController extends NonconformanceController {
         let self = scope;
         self.ncType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired? "T" : "F";
         self.ncType.subtierSupplierValidate = self.lookUpUIElementById.subtierSupplier.validationType;
+        self.ncType.dispPnValidate = self.lookUpUIElementById.dispPn.validationType;
+        self.ncType.lockDispPnFld = self.lookUpUIElementById.dispPn.isLocked? "T" : "F";
+        self.ncType.dispSnValidate = self.lookUpUIElementById.dispPnSn.validationType;
+        self.ncType.lockDispSnFld = self.lookUpUIElementById.dispPnSn.isLocked? "T" : "F";
+        self.ncType.dispRefDesigValidate = self.lookUpUIElementById.referenceDesignator.validationType;
+        self.ncType.forceReferenceDesig = self.lookUpUIElementById.referenceDesignator.forceRequired? "T" : "F";
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

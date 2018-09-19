@@ -1,4 +1,4 @@
-// LINT_TAG 9546ED1FAD001C94AE215F774223FBA56DA7548D93289B433334D5B25A6AA447
+// LINT_TAG 443F21F0CDD72103B42197D1FC0A2BC3F6CCEAB21BD86CE4AC9EF9995417AFF1
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -34,9 +34,9 @@ class defectLocationToDefectRelationQueryController extends defectLocationToDefe
     queryDefectLocation() {
         let params = {
             businessUnit: this.userData.businessUnit,
-            defectLocation: this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : "",
+            defectLocation: this.queryData.defectLocation ? this.queryData.defectLocation.toUpperCase() : ""
         }
-        this.dataService.getDefectLocationList(params)
+        this.dataService.getNcdefectLocationList(params)
             .then(data => {
                 $log.info('DefectLocationList: ', data);
                 if (data.data.message) {

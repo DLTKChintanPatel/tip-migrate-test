@@ -1,15 +1,15 @@
-// LINT_TAG 7AE63A3AC4D286023F273E2F779576C57FE8DE2682F986717F73BFCFBF45E778
+// LINT_TAG 478AD85D70978E8AED35FCD6C13F854EFE2664C6D2146AA05AE34089A9230EC2
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
 
 class ncTypeSetupDomain{
     constructor(){
-        //any ncType value that needs a watch function is created
         this.ncType = {};
         this.originalNcType = {};
         this.editedNcType = {};
         this.ncTypeHist = {};
+        this.ncTypeNameList = [];
         this.edited = false;
     }
 
@@ -164,7 +164,7 @@ class ncTypeSetupDomain{
             "lockProcessFld": "F",
             "useDefToTypRel": "F",
             "useDisToTypRel": "F",
-            "useSerialFromSn": "F",
+            "useSerialFromSn": "T",
             "locationValidate": "O",
             "lockLocationFld": "F",
             "businessUnit": "PRD",
@@ -178,7 +178,7 @@ class ncTypeSetupDomain{
             "dispPnValidate": "O",
             "lockDispPnFld": "F",
             "forceNcSummary": "F",
-            "appliesToCh": "F",
+            "appliesToCh": "T",
             "srUseNcTypeStatus": "WCL",
             "srCauseCodeUsedFromTab": "D",
             "customerNumberValidate": "O",
@@ -189,14 +189,14 @@ class ncTypeSetupDomain{
             "useContractToProgram": "F",
             "appliesToMassProcess": "F",
             "appliesToMassReverse": "F",
-            "appliesToExternal": "F",
+            "appliesToExternal": "T",
             "autoAssignAuthorSpr": "F",
             "autoAssignAuthorWca": "F",
             "autoAssignAuthorWpd": "F",
             "autoAssignAuthorWd": "F",
             "autoAssignAuthorWa": "F",
             "autoAssignAuthorWcl": "F",
-            "alwChargeSupplierCauseCode": "T",
+            "alwChargeSupplierCauseCode": "F",
             "buyerValidate": "O",
             "plannerValidate": "O",
             "drawingNumValidate": "O",
@@ -204,7 +204,7 @@ class ncTypeSetupDomain{
             "lotNumValidate": "O",
             "enditemSnValidate": "O",
             "supplierPartValidate": "O",
-            "forceSerialUse": "F",
+            "forceSerialUse": "T",
             "unlockWoFromSn": "F",
             "editDefectOnCreateTab": "F",
             "editCauseOnCreateTab": "F",
@@ -238,10 +238,10 @@ class ncTypeSetupDomain{
             "dfltApprGrpWclCc": null,
             "enablePartCostEvaluation": "F",
             "requireScrapCaAtStatus": "NEW",
-            "pieceCostUsed": "PP",
+            "pieceCostUsed": "TP",
             "partCost": null,
             "appliesToSampling": "F",
-            "appliesToPs": "F",
+            "appliesToPs": "T",
             "validateFracasIdentifier": "O",
             "useProjectToProgram": "F",
             "mustEnterNonconformDesc": "N",
@@ -411,8 +411,8 @@ class ncTypeSetupDomain{
             this.setNcTypeAndEditedType('assignAuthorAfterTaskplan', 'F');
         }
     }
-        
     
+
     static factory() {
         return new ncTypeSetupDomain();
     }

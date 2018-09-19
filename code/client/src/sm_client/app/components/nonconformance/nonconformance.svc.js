@@ -1,4 +1,4 @@
-// LINT_TAG 5F736B921B78AAE229DB0CB66819AE16C072938F0DB34614BCE189A7E345B7DA
+// LINT_TAG 44AC3220DD9E487F54BD89EAAE828493C45FD3F73D17A66DDA228A7E7EFCEE2
 'use strict';
 
 class NonconformanceService {
@@ -67,7 +67,7 @@ class NonconformanceService {
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang.SUBSCRIPTION_IDENT
+                "caption":   lang.SUBSCRIPTION_IDENTIFIER
             },
             {
                 "alignment": 'center',
@@ -131,7 +131,7 @@ class NonconformanceService {
                 "caption":   lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":  'readonly',
-                "customizeText": e => e.value ? dateToFrmtDate(e.value) : ''
+                "customizeText": e => e.value ? this.dateToFrmtDate(e.value) : ''
             },
             {
                 "alignment": 'center',

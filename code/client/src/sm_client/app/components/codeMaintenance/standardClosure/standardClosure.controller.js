@@ -1,4 +1,4 @@
-// LINT_TAG F9C4B1646C58CA55F3358A9FD4C6A60BF1FA9572949C5E67A83468266894584E
+// LINT_TAG BA42464A4AE910DCF7166285A441637637D227E65B5281D91F0EDFBAA6E5E147
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -62,8 +62,8 @@ class StandardClosureController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateStandardClosure: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_STANDARD_CLOSURE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_STANDARD_CLOSURE);
+                    if ( data.data.message == "DUPLICATE_STANDARD_CLOSURE_DESCRIPTION" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_STANDARD_CLOSURE_DESCRIPTION);
                         angular.element('#warningMess').modal('show');
                     }else{
                         this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);

@@ -1,10 +1,12 @@
-// LINT_TAG 5AFF400E5CDBE9D4844C85AB76A44A5BFBB3AEB9D15F002830EDB75EAAC8699E
+// LINT_TAG 924B88569B2AEE1CE064B987DC40BBA88B28D27392D1336E2FBCCFA4477BEC2C
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
 import './nonconformance/ncadministration/ncGeneral/contractToLocationRelation/contractToLocationRelation';
 import './nonconformance/ncadministration/ncGeneral/contractToProgramRelation/contractToProgramRelation';
 import './nonconformance/ncadministration/ncGeneral/defectLocationToDefectRelation/defectLocationToDefectRelation';
+import './nonconformance/ncadministration/ncGeneral/ncTaskPlanTemplate/ncTaskPlanTemplate';
+import './nonconformance/ncadministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -52,6 +54,8 @@ export default angular.module( 'app.components', [
     'app.contracttolocationrelation',
     'app.contracttoprogramrelation',
     'app.defectlocationtodefectrelation',
+    'app.nctaskplantemplate',
+    'app.defecttofactoryrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',

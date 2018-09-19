@@ -13,6 +13,9 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
     }
+    typeSrClassEdit(val){
+        this.domain.setNcTypeAndEditedType('typeSrClass', val);
+    }
 }
 
 export default ncTypeSetupCodeUsageForceController;

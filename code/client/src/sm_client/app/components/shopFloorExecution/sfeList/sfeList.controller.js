@@ -5,6 +5,7 @@ import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../../grid/grid.controller';
 import { defaultSFEQueryPopup, openSFEQueryPopup } from '../../common/sfeQueryPopup/sfeQueryPopup.controller';
+import { setupConditionFormat, openConditionFormat} from '../../common/conditionFormat/conditionFormat.controller';
 import { hideFirstPane } from '../../splitter/splitter';
 
 class SfeListController extends ShopFloorExecutionController {
@@ -19,6 +20,7 @@ class SfeListController extends ShopFloorExecutionController {
         this.$compile = $compile;
         this.$interval = $interval;
         this.fromState = $stateParams.fromState;
+        this.formattingConditions = [];
         this.sfeListService = sfeListService;
         angular.element(document).ready(function () {
             hideFirstPane('ShopFloorSplitter');
@@ -87,7 +89,7 @@ class SfeListController extends ShopFloorExecutionController {
         super.subMenuDisableAll( this.parentScope );
 
         $scope.$on( 'QUERYPOP_READY', function ( event, val ) {
-            $log.info( "QUERYPOP_READY: " + val );
+            $log.info( "QUERYPOP_READY: ", event, val );
             let runDefault = 'F';
             //TODO
             if ( self.domain.current.gridData.length > 0 ) {
@@ -135,6 +137,11 @@ class SfeListController extends ShopFloorExecutionController {
         $scope.$on( 'SFE_RECORD_CHANGED', function () {
             self.changeSelectedRow();
         } );
+
+        $scope.$on( 'CONDITIONFORMAT_READY', function ( event, val ) {
+            $log.info( "CONDITIONFORMAT_READY: ", event, val );
+            setupConditionFormat(self, "SN");
+        });
     }
 
     gotoClockedInTask ( self ) {
@@ -557,57 +564,56 @@ class SfeListController extends ShopFloorExecutionController {
         }
     }
 
-    getFormattingConditionFromDb() {
-        this.formattingConditions = [];
-        let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
-        return this.dataService.getGUserSettings( params ).then( result => {
-            if ( result.data.message ) {
-                this.warningMessage = result.data.message;
-                angular.element( '#warningMess' ).modal( 'show' );
-            } else if ( result.data.ldata ) {
-                let userSettingsdata = JSON.parse( result.data.ldata );
-                this.formattingConditions = userSettingsdata.formattingConditions;
-            } else {
-                this.formattingConditions = [];
-            }
-        } );
-    }
+    // getFormattingConditionFromDb() {
+    //     this.formattingConditions = [];
+    //     let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
+    //     return this.dataService.getGUserSettings( params ).then( result => {
+    //         if ( result.data.message ) {
+    //             this.warningMessage = result.data.message;
+    //             angular.element( '#warningMess' ).modal( 'show' );
+    //         } else if ( result.data.ldata ) {
+    //             let userSettingsdata = JSON.parse( result.data.ldata );
+    //             this.formattingConditions = userSettingsdata.formattingConditions;
+    //         } else {
+    //             this.formattingConditions = [];
+    //         }
+    //     } );
+    // }
 
     openConditionalFormattingModal() {
-        this.getFormattingConditionFromDb();
-        angular.element( '#conditionalFormatting' ).modal( 'show' );
+        openConditionFormat();
     }
 
-    addEmptyCondition() {
-        this.formattingConditions.push({
-            color: "",
-            operator: "lessThan",
-            value: ""
-        })
-    }
+    // addEmptyCondition() {
+    //     this.formattingConditions.push({
+    //         color: "",
+    //         operator: "lessThan",
+    //         value: ""
+    //     })
+    // }
 
-    deleteCondition(index) {
-        if( index !== -1 ) {
-            this.formattingConditions.splice(index, 1);
-        }
-    }
+    // deleteCondition(index) {
+    //     if( index !== -1 ) {
+    //         this.formattingConditions.splice(index, 1);
+    //     }
+    // }
 
-    saveConditionalFormatting() {
-        angular.element( '#conditionalFormatting' ).modal( 'hide' );
-        let userSettings = {
-            "formattingConditions":   this.formattingConditions
-        };
-        let userSettingsString = angular.toJson( userSettings ); //Angular toJson strips out any $$ properties.
-        let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
-        params.lData = userSettingsString;
-        $log.info( "User Settings save obj:", params );
-        this.dataService.saveGUserSettings( params ).then( result =>{
-            if ( result.message ) {
-                this.warningMessage = result.message;
-                angular.element( '#warningMess' ).modal( 'show' );
-            }
-        } );
-    }
+    // saveConditionalFormatting() {
+    //     angular.element( '#conditionalFormatting' ).modal( 'hide' );
+    //     let userSettings = {
+    //         "formattingConditions":   this.formattingConditions
+    //     };
+    //     let userSettingsString = angular.toJson( userSettings ); //Angular toJson strips out any $$ properties.
+    //     let params = this.createGUserSettingsDTO( "4", "GLOBAL_SETTING", "SFE_LIST_SETTINGS" );
+    //     params.lData = userSettingsString;
+    //     $log.info( "User Settings save obj:", params );
+    //     this.dataService.saveGUserSettings( params ).then( result =>{
+    //         if ( result.message ) {
+    //             this.warningMessage = result.message;
+    //             angular.element( '#warningMess' ).modal( 'show' );
+    //         }
+    //     } );
+    // }
 
     saveCustomElementData ( customElementDataDTO, minStepSn ) {
         //Save the data

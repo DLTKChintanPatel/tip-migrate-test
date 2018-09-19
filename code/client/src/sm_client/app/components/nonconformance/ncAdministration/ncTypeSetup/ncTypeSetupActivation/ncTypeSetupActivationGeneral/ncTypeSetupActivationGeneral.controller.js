@@ -1,4 +1,4 @@
-// LINT_TAG 7DA422B7DABB76708DF43CB185182818F71396221267D551FADAB2B60725BCAC
+// LINT_TAG 6FEC7EF8722811D1138C6164F1D587E3E0609F13E47AB9B7CCF3638623BA58CA
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -19,14 +19,24 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         //this.setDefaults();
         
     }
+    typeSrClassEdit(val){
+        this.domain.setEditedNcType('typeSrClass', val);
+        if(val != 'P'){
+            this.domain.setNcTypeAndEditedType('appliesToIp', 'F');
+        }
+        if(val != 'R'){
+            this.domain.setNcTypeAndEditedType('appliesToRi', 'F');
+        }
+    }
     activateSprEdit(val){
         this.domain.setEditedNcType('activateSpr', val);
-
-        this.domain.setNcTypeAndEditedType('dfltSupvr','');
-        this.domain.setNcTypeAndEditedType('dfltSupvrCc','');
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr','F');
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('dfltSupvr','');
+            this.domain.setNcTypeAndEditedType('dfltSupvrCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr','F');
+        }
     }
     activateNcaEdit(val){
         this.domain.setEditedNcType('activateNca',val);
@@ -38,31 +48,41 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignAuthorWca','F');
             this.domain.setNcTypeAndEditedType('autoAssignBuyerWca','F');
             this.domain.setNcTypeAndEditedType('autoAssignPlannerWca','F');
-            
         }
     }
     activatePreEdit(val){
         this.domain.setEditedNcType('activatePre', val);
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd','F');
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWpdCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd','F');
+        }
     }
     activateDisEdit(val){
         this.domain.setEditedNcType('activateDis', val);
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
-        this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorWd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerWd','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerWd','F');
+        if(val == 'T'){
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
+        }
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWd','');
+            this.domain.setNcTypeAndEditedType('dfltApprGrpWdCc','');
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWd','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWd','F');
+
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWd','F');
+        }
+        
     }
     activateAppEdit(val){
         this.domain.setEditedNcType('activateApp', val);
-
-        this.domain.setNcTypeAndEditedType('autoAssignAuthorWa','F');
-        this.domain.setNcTypeAndEditedType('autoAssignBuyerWa','F');
-        this.domain.setNcTypeAndEditedType('autoAssignPlannerWa','F');
+        if(val == 'F'){
+            this.domain.setNcTypeAndEditedType('autoAssignAuthorWa','F');
+            this.domain.setNcTypeAndEditedType('autoAssignBuyerWa','F');
+            this.domain.setNcTypeAndEditedType('autoAssignPlannerWa','F');
+        }
     }
     
     
@@ -76,6 +96,9 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignPlannerWcl','F');
             this.domain.setNcTypeAndEditedType('autoAssignTaskplanWcl','F');
 
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl', 'F');
+
+            //continuing logic for autoAssignTaskplanWcl value change
             this.domain.autoAssignTaskplanWclEdit();
         }
     }

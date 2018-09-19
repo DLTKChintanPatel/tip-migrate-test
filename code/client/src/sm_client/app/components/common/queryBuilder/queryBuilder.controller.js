@@ -1,4 +1,4 @@
-// LINT_TAG F02C62C45E8FE63717CD1B4FBEE474E4E6B0DE2C7A8440613DB46338625DA610
+// LINT_TAG 600857F180DEF05672973FE70EDB890282A94641EA94D17A99F0E1A93E4EFA05
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1094,6 +1094,10 @@ class QueryBuilderController extends ComponentController {
         if ( equery && this.newQuery.id != equery.id ) {
             this.warningMessage = this.vari[0].QUERY_NAME_EXISTS;
             angular.element('#warningMess').modal('show');
+            return;
+        }
+
+        if ( !this.validateQueryBuilderRequiredFields() ) {
             return;
         }
 

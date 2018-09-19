@@ -1,4 +1,4 @@
-// LINT_TAG 27CD53E7D22B09299116836AF7164A56C81C698A25BCCCC7ED0E0E63CC0DDFC6
+// LINT_TAG B88497CD0DFBDABA511643D7F3AD84202D8AD7A2537F4026B9D08B5301FC6D8F
 'use strict';
 import template from './itemMasterIntegration.html!text';
 import controller from './itemMasterIntegration.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 355711EDFB26C44AA2566ED8AEA082C9B32B46B7F709BC0E57C40D975CC76643
+// LINT_TAG 3111B17E43BE827FBD06C84C6F8F117D979E25487A3009DD027A542683217692
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -8,7 +8,7 @@ import { getGridInstance } from '../../../../../grid/grid.controller';
 class contractToProgramRelationListController extends contractToProgramRelationController {
     constructor(contractToProgramRelationListService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $timeout) {
         super('contractToProgramRelationList', dataService, contracttoprogramrelationdomain, contractToProgramRelationListService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = contracttoprogramrelationdomain;

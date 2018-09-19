@@ -1,4 +1,4 @@
-// LINT_TAG 5E3C54676B5DD7D1416549A08D469493932C5772B89D9462B14F052CD87FF8C8
+// LINT_TAG C8D028AB1C58E65425D52209AD7BA5BA65D4D6C01EE3EE31A3EB3EEBA32ED599
 'use strict';
 import template from './itemMasterSnControl.html!text';
 import controller from './itemMasterSnControl.controller';

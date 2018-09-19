@@ -1,4 +1,4 @@
-// LINT_TAG 9F7C5F7D516ED8BB2B2EA8A7B4823A6B404E4BE88D8C34B54C12A73A529A156C
+// LINT_TAG E68F9390FF10DBFAA0DBD75A3FABAC3BC1153811658062096FEC09E34804DF5C
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -9,7 +9,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 class contractToProgramRelationProgramCodeController extends contractToProgramRelationController {
     constructor(contractToProgramRelationProgramCodeService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('contractToProgramRelationProgramCode', dataService, contracttoprogramrelationdomain, contractToProgramRelationProgramCodeService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+        
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -19,6 +19,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
         this.contractToProgramRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
@@ -254,7 +255,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (col) {
+            $.each(columns, function (index, col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.programCode) {
@@ -373,7 +374,6 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     angular.element('#contractToProgramRelWarningModal').modal('show');
                     this.relationDataEdited = true;
                     this.relationNewRecord = true;
-                    // this.contractToProgramRelationGridData = this.selectedRelationCopy;
 
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST

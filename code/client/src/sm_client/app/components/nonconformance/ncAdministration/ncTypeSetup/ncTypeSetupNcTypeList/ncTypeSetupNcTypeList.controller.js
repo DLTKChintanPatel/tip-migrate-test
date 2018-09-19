@@ -1,4 +1,4 @@
-// LINT_TAG 9788CF6AFEFE1B5326E21AE29E8B6A9AECA5E6006DEC2D4468A99F597CA02A2D
+// LINT_TAG 2DF28EF75E29D66EB2BAEA7DD0EDE6421D9F6683CF2E71B476EF3819EFDCF508
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -32,6 +32,7 @@ class ncTypeSetupNcTypeListController extends ncTypeSetupController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
+                    this.domain.ncTypeNameList = data.ncTypeList.map(x => x.typeCode);
                     // angular.element('#NcTypeSelect').modal('show');
                 }
             } );

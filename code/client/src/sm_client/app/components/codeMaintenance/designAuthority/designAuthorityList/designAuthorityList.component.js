@@ -1,4 +1,4 @@
-// LINT_TAG DEAD1DAB6547ED7B5C38B05F5AA4A25929D2BACFC9698A22CD05AB84322AC5E8
+// LINT_TAG 1F6F06348F01E990920308D1F3819E42EF0832F8D75F307F90F9B513BDDF7BDB
 'use strict';
 import template from './designAuthorityList.html!text';
 import controller from './designAuthorityList.controller';
