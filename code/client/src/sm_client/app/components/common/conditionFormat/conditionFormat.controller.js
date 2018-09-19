@@ -150,7 +150,7 @@ class ConditionFormatController extends ComponentController {
             "moduleType": self.moduleType
         };
         self.dataService.getConditionalFormatList(params).then(data => {
-            $log.info("getConditions: ", data);
+            $log.info("getConditionalFormatList: ", data);
             if (data.data.message) {
                 self.warningMessage = self.getVariMessage(data.data.message);
                 angular.element("#conditionFormatModal").modal("hide");
@@ -725,6 +725,7 @@ class ConditionFormatController extends ComponentController {
             } else {
                 this.populateCFList(self, data.data.list);
                 self.showList = true;
+                parentScope.refreshGrid();
             }
         });
     }
