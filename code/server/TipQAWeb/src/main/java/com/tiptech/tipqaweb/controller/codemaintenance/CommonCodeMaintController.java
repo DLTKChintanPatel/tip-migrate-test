@@ -34,6 +34,10 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -400,6 +404,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new WorkCenterUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getWorkOrderTypeList", method = RequestMethod.PUT)
+    public WorkOrderTypeListResponseDTO getWorkOrderTypeList(@RequestBody WorkOrderTypeListRequestDTO request) {
+        WorkOrderTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getWorkOrderTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveWorkOrderType", method = RequestMethod.PUT)
+    public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(@RequestBody WorkOrderTypeUpdateRequestDTO request) {
+        WorkOrderTypeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveWorkOrderType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderTypeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

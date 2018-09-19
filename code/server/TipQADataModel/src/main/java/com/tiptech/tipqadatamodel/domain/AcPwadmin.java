@@ -13,15 +13,17 @@ public class AcPwadmin  implements java.io.Serializable {
      private String securityGroup;
      private String businessUnit;
      private long alwFullOrLimitedLoginEdit;
+     private String alwApprScheduleRecPurge;
 
     public AcPwadmin() {
     }
 
-    public AcPwadmin(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit) {
+    public AcPwadmin(long acPwadminPk, String securityGroup, String businessUnit, long alwFullOrLimitedLoginEdit, String alwApprScheduleRecPurge) {
        this.acPwadminPk = acPwadminPk;
        this.securityGroup = securityGroup;
        this.businessUnit = businessUnit;
        this.alwFullOrLimitedLoginEdit = alwFullOrLimitedLoginEdit;
+       this.alwApprScheduleRecPurge = alwApprScheduleRecPurge;
     }
    
     public long getAcPwadminPk() {
@@ -53,9 +55,13 @@ public class AcPwadmin  implements java.io.Serializable {
         this.alwFullOrLimitedLoginEdit = alwFullOrLimitedLoginEdit;
     }
 
+    public void setAlwApprScheduleRecPurge(String alwApprScheduleRecPurge) {
+        this.alwApprScheduleRecPurge = alwApprScheduleRecPurge;
+    }
 
-
-
+    public String getAlwApprScheduleRecPurge() {
+        return alwApprScheduleRecPurge;
+    }
 }
 
 
