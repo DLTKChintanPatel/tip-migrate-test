@@ -1,4 +1,4 @@
-// LINT_TAG F5B4C036FADD46970A7358FB5D0A62D32F49833E1A514AC9F77A09DCB068582C
+// LINT_TAG F94A93C27F51B956B3F1A3618795F9FF0C272DAE2E034297CF680D08DF1EC541
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,7 +9,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 
 class NcApprovalsController extends NonconformanceController {
     constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.location = $location;
         this.fromState = $stateParams.fromState;

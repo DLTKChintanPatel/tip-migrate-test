@@ -1,4 +1,4 @@
-// LINT_TAG 91A7256B0B34FC820DAC1ED2E357ACD4CFCA103799E096A1D91545C523612671
+// LINT_TAG 1C8497A635890C60424D5A3EA202F0E93F0B4B39926D51AB5D96E0A2EF8A8A34
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6,17 +6,19 @@ import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter'
 import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
-    constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, nonconformancedomain, nonconformanceservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = nonconformancedomain;
         this.nonconformanceservice = nonconformanceservice;
         this.dataService = dataService;
         this.ncscope = $scope;
+        this.$compile = $compile;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
@@ -983,6 +985,25 @@ class NonconformanceController extends ComponentController {
                 }
             }
         };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, index) => {
+            superCustomizeColumns(columns, index);
+            $.each(columns, (index_, col) => {
+                if (col.dataField === 'loginId') {
+                    if (this.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
+                        this.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
+                        col.cellTemplate = (container, options) => {
+                            if (options.data.loginId) {
+                                container.append(`${options.data.loginId} `);
+                            } else {
+                                container.append(`${""} `);
+                            }
+                            container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
+                        };
+                    }
+                }
+            });
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
         };
@@ -1275,6 +1296,33 @@ class NonconformanceController extends ComponentController {
 
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    openLoginIdFindForm (rowIndex) {
+        if(!this.ncSubscriptionModified || this.getFilteredNcSubscriptionData()[rowIndex].ncSubscriptionRelationPk == this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk) {
+            this.loginIdRowIndex = rowIndex;
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }
+    }
+
+    loginIdFindFormGridClickOK (rows) {
+        if (rows.length > 0) {
+            let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
+            dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
+                for (let i = 0; i < this.ncSubscriptionGridData.length; i++) {
+                    if (this.ncSubscriptionGridData[i].ncSubscriptionRelationPk === data.ncSubscriptionRelationPk) {
+                        if(!this.ncSubscriptionModifiedRow) {
+                            this.ncSubscriptionModified = true;
+                            this.ncSubscriptionModifiedRow = this.ncSubscriptionGridData[i]; 
+                        }
+                        this.ncSubscriptionGridData[i].loginId = rows[0].loginId;
+                        this.ncSubscriptionModifiedRow.loginId = rows[0].loginId;
+                        break;
+                    }
+                }
+            });
+        }
     }
 }
 

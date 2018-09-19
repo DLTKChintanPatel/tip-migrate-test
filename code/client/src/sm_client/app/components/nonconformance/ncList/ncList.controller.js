@@ -1,4 +1,4 @@
-// LINT_TAG 66C6DACBF92E98B0E51A6810B9AF77460A72640210859A4142A87D7ECFC8D6B3
+// LINT_TAG 9A85EA0B9687777EEFAD816F141A5519C1191A63ACB2E2BF3E3CDD3E39139ABA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class NcListController extends NonconformanceController {
     constructor ( ncListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain ) {
-        super( 'ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'ncList', dataService, nonconformancedomain, ncListService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
