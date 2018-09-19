@@ -3599,7 +3599,6 @@ class DataService {
         return this.doPut( 'ncGeneral/deleteDefectToFactoryCode', params );
     }
 
-
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
@@ -3612,6 +3611,21 @@ class DataService {
         return this.doPut( 'cm/updateSaveWorkOrderType', params );
     }
 
+	getFactoryList ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryList', params );
+    }
+
+    getFactoryDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDefectData', params );
+    }
+
+	saveFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDefectCode', params );
+    }
+
+    deleteFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDefectCode', params );
+    }
     saveUpdateProgramCode( params ){
         return this.doPut( 'cm/updateSaveProgramCode', params );
     }
