@@ -39,6 +39,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRepairOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormSerialAssignRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWarehouseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormWorkCenterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
@@ -797,6 +799,22 @@ public class LookupController {
             logger.error(e.getMessage(), e);
             response = new FindManufacturerResponseDTO();
             response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/getTaskCodeList", method = RequestMethod.PUT)
+    public FindFormTaskCodeListResponseDTO getTaskCodeList(@RequestBody FindFormTaskCodeListRequestDTO req) {
+        FindFormTaskCodeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getTaskCodeList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormTaskCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }

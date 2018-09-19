@@ -1,4 +1,4 @@
-// LINT_TAG 2A3A446E9EFF5344684421F378282CB4BE9298A353BC49AECA6AEAE3EAED4903
+// LINT_TAG 5C188F172587066234B28FA5DD78D7B9FE0CD448EDB35916B8348704FB22CC2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,10 @@ import com.tiptech.tipqadatamodel.dto.StandardDispositionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -284,12 +288,12 @@ public class CommonCodeMaintController {
         return response;
     }
     
-    @RequestMapping(value = "/cm/getStandardDispositioneList", method = RequestMethod.PUT)
-    public StandardDispositionListResponseDTO getStandardDispositioneList(@RequestBody StandardDispositionListRequestDTO request) {
+    @RequestMapping(value = "/cm/getStandardDispositionList", method = RequestMethod.PUT)
+    public StandardDispositionListResponseDTO getStandardDispositionList(@RequestBody StandardDispositionListRequestDTO request) {
         StandardDispositionListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = commonCodeMaintService.getStandardDispositioneList(request);
+                response = commonCodeMaintService.getStandardDispositionList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -310,6 +314,38 @@ public class CommonCodeMaintController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new StandardDispositionUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getTaskCodeList", method = RequestMethod.PUT)
+    public TaskCodeListResponseDTO getTaskCodeList(@RequestBody TaskCodeListRequestDTO request) {
+        TaskCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getTaskCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TaskCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveTaskCode", method = RequestMethod.PUT)
+    public TaskCodeUpdateResponseDTO updateSaveTaskCode(@RequestBody TaskCodeUpdateRequestDTO request) {
+        TaskCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveTaskCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TaskCodeUpdateResponseDTO();
             response.setMessage(e.getMessage());
             return response;
         }

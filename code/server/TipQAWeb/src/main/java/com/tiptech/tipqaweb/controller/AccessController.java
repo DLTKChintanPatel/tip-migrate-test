@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dto.AccessControlModuleRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AccessControlModuleResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
+import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -91,6 +93,22 @@ public class AccessController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
+        return response;
+    }
+
+    @RequestMapping(value = "/savemenuitemaccesslist", method = RequestMethod.PUT)
+    public MenuItemAccessSaveResponceDTO saveOrUpdateModuleAccess(@RequestBody SaveModuleAccessRequestDTO request) {
+        MenuItemAccessSaveResponceDTO response = null;
+        
+        try{
+            response = accessService.saveOrUpdateModuleAccess(request);
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new MenuItemAccessSaveResponceDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
     }
 }

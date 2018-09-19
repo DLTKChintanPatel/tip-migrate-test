@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
+import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
@@ -10,8 +11,10 @@ import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GridConfigAccessDTO;
 import com.tiptech.tipqadatamodel.dto.MenuAccessDataDTO;
+import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -172,12 +175,11 @@ public class SecurityDAO extends BaseDAO {
     
     public List<AcMenuItemDTO> getMenuItemAccessList(String securityGroup, String businessUnit, String moduleType) {
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP ");
-        sb.append("FROM AC_MENU MNU LEFT JOIN AC_MODULE_ACCESS MA ");
+        sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP, MA.BUSINESS_UNIT ,MA.AC_GTSN ");
+        sb.append("FROM (SELECT * FROM AC_MENU WHERE MODULE_TYPE = :MODULE_TYPE) MNU ");
+        sb.append("LEFT JOIN (SELECT * FROM AC_MODULE_ACCESS ");
+        sb.append("WHERE SECURITY_GROUP = :SECURITYGROUP AND MODULE_TYPE = :MODULE_TYPE AND BUSINESS_UNIT = :BUSINESS_UNIT) MA ");
         sb.append("ON MNU.MENU_ID = MA.MENU_ID ");
-        sb.append("AND MA.SECURITY_GROUP = :SECURITYGROUP ");
-        sb.append("AND MA.BUSINESS_UNIT = :BUSINESS_UNIT ");
-        sb.append("WHERE MNU.MODULE_TYPE = :MODULE_TYPE ");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
@@ -204,14 +206,59 @@ public class SecurityDAO extends BaseDAO {
             menuItemDTO.setMenuId(bd.longValue());
             menuItemDTO.setMenuItem((String) row[3]);
             menuItemDTO.setMenuItemDesc((String) row[4]);
+            menuItemDTO.setMenuItemDesc(StringHelper.removeSymbolsAndReplaceSpaceWithUnderScore(menuItemDTO.getMenuItemDesc()));
             menuItemDTO.setMenuType((String) row[5]);
             menuItemDTO.setModuleType((String) row[6]);
             bd = ((BigDecimal) row[7]);
             menuItemDTO.setParentMenuId(bd.longValue());
             menuItemDTO.setSecurityGroup((String)row[8]);
+            menuItemDTO.setBusinessUnit((String) row[9]);
+            if(row[10] != null){
+                 bd = ((BigDecimal) row[10]);
+                menuItemDTO.setAcGtsn(bd.longValue());
+            }
+            else
+                menuItemDTO.setAcGtsn(0);
             menuItemList.add(menuItemDTO);
         }
         return menuItemList;
+    }
+    
+    public List<MenuItemAccessSaveDTO> saveOrUpdateModuleAccess(List<AcModuleAccess> acModuleAccessList){
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        List<MenuItemAccessSaveDTO> menuItemChanges = new ArrayList<MenuItemAccessSaveDTO>();
+        long accessModulePk = -1;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            for(AcModuleAccess acModuleAccess:acModuleAccessList){
+                MenuItemAccessSaveDTO newMenuItem = new MenuItemAccessSaveDTO();
+                if(acModuleAccess.getAcModuleAccessPk() == 0){
+                    session.save(acModuleAccess);
+                    newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk() + 1);
+                }
+                else {
+                    session.update(acModuleAccess);
+                    newMenuItem.setAcModuleAccessPk(acModuleAccess.getAcModuleAccessPk());
+                }
+                
+                newMenuItem.setAccessType(acModuleAccess.getAccessType());
+                newMenuItem.setBusinessUnit(acModuleAccess.getBusinessUnit());
+                newMenuItem.setMenuId(acModuleAccess.getMenuId());
+                menuItemChanges.add(newMenuItem);
+            }
+            transaction.commit();
+            session.close();
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+        return menuItemChanges;
     }
 
     public List<AcIdSupplierRel>  getAcidSupplierRel(String loginId, String businessUnit) {

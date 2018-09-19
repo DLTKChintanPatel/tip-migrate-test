@@ -1,3 +1,4 @@
+// LINT_TAG 87C98A0B50EAFA0EEC921FF5DCB9691293B09C1C6863C4DA50B9B031F59267B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +43,18 @@ public class StandardClosureDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("uniquesn", uniquesn));
         cr.add(Restrictions.eq("RStatus", "A"));
+        GStandardClosure gStandardClosureList = (GStandardClosure) cr.uniqueResult();  
+        return gStandardClosureList;
+    }
+    
+    public GStandardClosure getStandardClosure(List<String> businessUnit, String shortDesc) throws Exception{
+        if (businessUnit == null){
+            return null;//Malformed input.
+        }
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardClosure.class);
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.ilike("shortDesc", shortDesc));
         GStandardClosure gStandardClosureList = (GStandardClosure) cr.uniqueResult();  
         return gStandardClosureList;
     }

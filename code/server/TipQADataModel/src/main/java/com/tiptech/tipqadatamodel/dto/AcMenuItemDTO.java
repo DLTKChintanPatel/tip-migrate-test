@@ -16,6 +16,24 @@ public class AcMenuItemDTO {
     private String moduleType;
     private Long parentMenuId;
     private String securityGroup;
+    private String businessUnit;
+    private long acGtsn;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public long getAcGtsn() {
+        return acGtsn;
+    }
+
+    public void setAcGtsn(long acGtsn) {
+        this.acGtsn = acGtsn;
+    }
 
     public long getAcModuleAccessPk() {
         return acModuleAccessPk;
