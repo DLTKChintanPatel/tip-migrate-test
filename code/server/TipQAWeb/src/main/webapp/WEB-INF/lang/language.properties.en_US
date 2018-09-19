@@ -3277,3 +3277,7 @@ ZIP_CODE = Zip Code
 
 DUPLICATE_WORK_CENTER = A duplicate Active or Inactive Work Center record exists. Please re-enter
 ENTER_WORK_CENTER = Please enter a Work Center
+AUTO_ASSIGN_SERIAL_NUMBERS = Auto Assign Serial Numbers
+SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE = Suppress Auto Creation of Traceable Configurations for this Work Order Type
+ENTER_WORK_ORDER_TYPE = Please enter a Work Order Type
+DUPLICATE_WORK_ORDER_TYPE = A duplicate Active or Inactive Work Order Type record exists. Please re-enter
