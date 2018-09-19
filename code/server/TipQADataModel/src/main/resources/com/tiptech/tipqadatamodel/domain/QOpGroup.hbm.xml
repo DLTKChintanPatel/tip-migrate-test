@@ -45,7 +45,7 @@ Contributor(s):
             <column name="NAME" length="20" />
         </id>
         <property name="query" type="string">
-            <column length="4000" name="QUERY" not-null="false">
+            <column length="999999" name="QUERY" not-null="false">
                 <comment>This is the query that will execute to build a list of possible values</comment>
             </column>
         </property>

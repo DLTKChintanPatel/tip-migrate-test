@@ -1,4 +1,4 @@
-// LINT_TAG 222C1534C612680B93BFC7C5736291BE3C665AEC223A8A27DEB1C1CBD28CCA64
+// LINT_TAG 272C0B177158D10CA026C052BFBF713970331CCFFA92DFC0E023E96987F801B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -17,7 +18,7 @@ import java.util.Date;
  * @author tab
  */
 public class NcSubscriptionInfoDTO {
-    private Long ncsn;
+    private BigDecimal ncsn;
     private String subscriptionIdent;
     private String loginId;
     private String firstName;
@@ -32,13 +33,14 @@ public class NcSubscriptionInfoDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String whoModified;
-    private long ncSubscriptionRelationPk;
+    private String businessUnit;
+    private BigDecimal ncSubscriptionRelationPk;
 
-    public Long getNcsn() {
+    public BigDecimal getNcsn() {
         return ncsn;
     }
 
-    public void setNcsn(Long ncsn) {
+    public void setNcsn(BigDecimal ncsn) {
         this.ncsn = ncsn;
     }
 
@@ -54,7 +56,7 @@ public class NcSubscriptionInfoDTO {
         return loginId;
     }
 
-    public void setLoginid(String loginId) {
+    public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
 
@@ -70,7 +72,7 @@ public class NcSubscriptionInfoDTO {
         return lastName;
     }
 
-    public void setLastName(String lastnName) {
+    public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
@@ -138,11 +140,19 @@ public class NcSubscriptionInfoDTO {
         this.whoModified = whoModified;
     }
 
-    public long getNcSubscriptionRelationPk() {
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public BigDecimal getNcSubscriptionRelationPk() {
         return ncSubscriptionRelationPk;
     }
 
-    public void setNcSubscriptionRelationPk(long ncSubscriptionRelationPk) {
+    public void setNcSubscriptionRelationPk(BigDecimal ncSubscriptionRelationPk) {
         this.ncSubscriptionRelationPk = ncSubscriptionRelationPk;
     }
 }
