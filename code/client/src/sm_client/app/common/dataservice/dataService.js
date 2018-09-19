@@ -3645,7 +3645,25 @@ class DataService {
 
     deleteFactoryToOperationCode ( params ) {
         return this.doPut( 'ncGeneral/deleteFactoryToOperationCode', params );
-    }    static factory ( $q, $http, restService ) {
+    }
+
+    getProcessList ( params ) {
+        return this.doPut( 'ncGeneral/getProcessList', params );
+    }
+
+    getProcessDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getProcessDefectData', params );
+    }
+
+	saveProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProcessToDefectCode', params );
+    }
+
+    deleteProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProcessToDefectCode', params );
+    }
+
+    static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
     }

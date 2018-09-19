@@ -2902,6 +2902,11 @@ class AppController extends ComponentController {
                                         "name": lang.FACTORY_TO_OPERATION_RELATION ,
                                         "url": "app.factorytooperationrelation.factorytooperationrelationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcessToDefect199'),
+                                        "name": lang.PROCESS_TO_DEFECT_RELATION ,
+                                        "url": "app.processtodefectrelation.processtodefectrelationquery"
+                                    },
                                 ]
                             }
                         ]

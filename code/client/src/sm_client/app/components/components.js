@@ -9,6 +9,7 @@ import './nonconformance/ncadministration/ncGeneral/ncTaskPlanTemplate/ncTaskPla
 import './nonconformance/ncadministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
 import './nonconformance/ncadministration/ncGeneral/factoryTodefectRelation/factoryTodefectRelation';
 import './nonconformance/ncadministration/ncGeneral/factoryToOperationRelation/factoryToOperationRelation';
+import './nonconformance/ncadministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -60,6 +61,7 @@ export default angular.module( 'app.components', [
     'app.defecttofactoryrelation',
     'app.factorytodefectrelation',
     'app.factorytooperationrelation',
+    'app.processtodefectrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
