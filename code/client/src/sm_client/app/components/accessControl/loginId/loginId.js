@@ -14,6 +14,7 @@ import loginIdList from './loginIdList/loginIdList';
 import loginIdDomain from './loginId.domain';
 import loginIdDetails from './loginIdDetails/loginIdDetails'
 import currentBusinessUnit from './currentBusinessUnit/currentBusinessUnit'
+import loginIdSupplierAccess from './loginIdSupplierAccess/loginIdSupplierAccess';
 
 import 'angular-ui-sortable';
 
@@ -23,7 +24,8 @@ let loginId = angular.module('app.accessControl.loginId', [
     loginIdQuery.name,
     loginIdList.name,
     loginIdDetails.name,
-    currentBusinessUnit.name
+    currentBusinessUnit.name,
+    loginIdSupplierAccess.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
