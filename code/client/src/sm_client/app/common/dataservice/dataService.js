@@ -3612,6 +3612,14 @@ class DataService {
         return this.doPut( 'cm/updateSaveWorkOrderType', params );
     }
 
+    saveUpdateProgramCode( params ){
+        return this.doPut( 'cm/updateSaveProgramCode', params );
+    }
+
+    getProgramCodeList( params ){
+        return this.doPut( 'cm/getProgramCodeList', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
