@@ -4884,6 +4884,9 @@ AUTO_ASSIGN_SERIAL_NUMBERS = Auto Assign Serial Numbers
 SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE = Suppress Auto Creation of Traceable Configurations for this Work Order Type
 ENTER_WORK_ORDER_TYPE = Please enter a Work Order Type
 DUPLICATE_WORK_ORDER_TYPE = A duplicate Active or Inactive Work Order Type record exists. Please re-enter
+DUPLICATE_DEFECT_TO_FACTORY_REL_EXIST =  A duplicate Defect to Factory Code Relation exist. Please re-enter.
+FACTORY_TO_DEFECT_REL = Factory To Defect Relation
+DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST=  A duplicate Factory to Defect Code Relation exist. Please re-enter.DUPLICATE_WORK_ORDER_TYPE = A duplicate Active or Inactive Work Order Type record exists. Please re-enter
 ENTER_PROGRAM_CODE = Please enter a Program
 DUPLICATE_PROGRAM_CODE = A duplicate Active or Inactive Program Code record exists. Please re-enter
 AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS = Auto-Generated Trace Codes, if activated, will be applied to Receivers for this Program

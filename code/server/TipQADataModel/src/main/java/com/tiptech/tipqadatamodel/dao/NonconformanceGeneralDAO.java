@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -461,5 +462,54 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         }
 
     }
+    
+    public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode, List<String> businessUnits) {
+        List<NcGeneralFactoryDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT FACTORY_CODE, BUSINESS_UNIT \n");
+        sql.append(" FROM G_FACTORY_CODE \n");
+        if (!StringHelper.isNullorEmpty(factoryCode)) {
+            sql.append(" WHERE FACTORY_CODE = :factoryCode \n");
+        } else {
+            sql.append(" WHERE FACTORY_CODE IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" AND (R_STATUS = 'A') \n");
+        sql.append(" ORDER BY FACTORY_CODE \n");
 
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(factoryCode)) {
+            query.setParameter("factoryCode", factoryCode);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralFactoryDataDTO temp = new NcGeneralFactoryDataDTO();
+            temp.setFactoryCode((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
+    public List<GFctryDfctRel> getFactoryDefectData(String factoryCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GFctryDfctRel.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<GFctryDfctRel> factoryDefectData = cr.list();
+        return factoryDefectData;
+    }
+
+    public GDefectCodes getDefectData(String defectCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDefectCodes.class);
+        cr.add(Restrictions.eq("defectCode", defectCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GDefectCodes factoryDefectData = (GDefectCodes) cr.uniqueResult();
+        return factoryDefectData;
+    }
+    
 }
