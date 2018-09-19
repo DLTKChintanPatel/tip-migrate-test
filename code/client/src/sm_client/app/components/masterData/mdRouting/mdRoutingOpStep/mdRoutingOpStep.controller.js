@@ -81,6 +81,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             opControlManufacturing: 'F',
             opControlOsp: 'F',
             fromHost: 'F',
+            reworkStep: 'F'
+           
         }
         this.opStepListGridData.push(params);
         this.selectedStepIndex = this.opStepListGridData.length-1;
