@@ -9,7 +9,7 @@ import { openNcTaskCodeFindForm } from '../../../../../common/ncTaskCodeFindForm
 class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     constructor(ncTaskPlanTemplateResultService, dataService, $state, nctaskplantemplatedomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('ncTaskPlanTemplateResult', dataService, nctaskplantemplatedomain, ncTaskPlanTemplateResultService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;

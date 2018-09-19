@@ -3036,7 +3036,18 @@ class DataService {
     getLoginIdQueryResult ( params ) {
         return this.doPut( 'getloginidqueryresult', params );
     }
+    // Supplier Access
+    getLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccess', params );
+    }
 
+    getAccessControlModuleData( params ) {
+        return this.doPut( 'getaccesscontrolmoduledata', params );
+    }
+
+    saveOrUpdateAccessControlModule( params ) {
+        return this.doPut( 'saveaccesscontrolmoduledata', params );
+    }
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
@@ -3479,6 +3490,14 @@ class DataService {
         return this.doPut('getsecuritygrouplist', params);
     }
 
+    getMenuItemAccessList(params) {
+        return this.doPut('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params){
+        return this.doPut('savemenuitemaccesslist', params);
+    }
+
     saveUpdateDefectCode( params ){
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }
@@ -3487,7 +3506,7 @@ class DataService {
         return this.doPut( 'ncGeneral/getDefectLocationDefectData', params );
     }
 
-    getDefectLocationList ( params ) {
+    getNcdefectLocationList ( params ) {
         return this.doPut( 'ncGeneral/getDefectLocationList', params );
     }
 
@@ -3572,12 +3591,12 @@ class DataService {
         return this.doPut( 'ncGeneral/getDefectFactoryData', params );
     }
 
-	saveContractToLocationCode ( params ) {
-        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+	saveDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectToFactoryCode', params );
     }
 
-    deleteContractToLocationCode ( params ) {
-        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    deleteDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectToFactoryCode', params );
     }
 
 
