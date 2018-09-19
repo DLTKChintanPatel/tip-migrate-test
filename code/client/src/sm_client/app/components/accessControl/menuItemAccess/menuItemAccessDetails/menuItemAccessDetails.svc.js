@@ -18,7 +18,6 @@ class MenuItemAccessDetailsService {
             alignment: 'left',
             dataField: 'menuItemDesc',
             caption: lang.MENU_ITEM,
-            // encodeHtml: false,
             ...defaultColumnConfig
         }, {
             alignment: 'left',

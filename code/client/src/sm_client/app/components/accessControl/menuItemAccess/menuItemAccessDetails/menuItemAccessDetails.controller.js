@@ -12,7 +12,9 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
-import {openAccessControlModule} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller'
+import {
+    openAccessControlModule
+} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller'
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout) {
@@ -63,7 +65,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         this.loadMenuItemAccessList();
     }
 
-    confirmCancelChanges(){
+    confirmCancelChanges() {
         this.confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
         angular.element(menuItemAccessDetailsConfirmModal).modal("show");
     }
@@ -135,20 +137,20 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : 0;
             acModuleAccess.menuId = menuItem.menuId;
             acModuleAccess.businessUnit = menuItem.businessUnit;
-            if (!acModuleAccess.securityGroup) acModuleAccess.securityGroup=this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+            if (!acModuleAccess.securityGroup) acModuleAccess.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
             if (!acModuleAccess.businessUnit) acModuleAccess.businessUnit = this.userData.businessUnit;
             acModuleAccessList.push(acModuleAccess);
         }
         return acModuleAccessList;
     }
 
-    updateModuleAccessKey(moduleAccessChanges){
+    updateModuleAccessKey(moduleAccessChanges) {
         let moduleAccessById = {};
-        for (let moduleAccess of moduleAccessChanges){
+        for (let moduleAccess of moduleAccessChanges) {
             moduleAccessById[moduleAccess.menuId] = moduleAccess;
         }
-        for(let menuItem of this.menuItemAccessGridData){
-            if (moduleAccessById.hasOwnProperty(menuItem.menuId)){
+        for (let menuItem of this.menuItemAccessGridData) {
+            if (moduleAccessById.hasOwnProperty(menuItem.menuId)) {
                 menuItem.acModuleAccessPk = moduleAccessById[menuItem.menuId].acModuleAccessPk;
             }
         }
@@ -162,7 +164,6 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             acModuleAccessList: this.generateAcModuleAccessListForSave()
         };
         this.menuItemAccessDetailsService.saveMenuItemAccessList(params).then(data => {
-            console.log(data);
             if (data.message) {
                 this.warningMessage = data.message;
             } else {
@@ -194,10 +195,6 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                     this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
                     this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
-                    // this.mapSource = new DevExpress.data.DataSource({
-                    //     store: this.menuItemAccessGridData.slice(),
-                    //     paginate: false
-                    // });
                 } else {
                     this.menuItemAccessGridData = [];
                 }
@@ -369,12 +366,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     openModuleSetup() {
-        switch ( this.domain.currentSelectedModule ) {
+        switch (this.domain.currentSelectedModule) {
             case "AC":
-            {
-                openAccessControlModule(this);
-                break;
-            }
+                {
+                    openAccessControlModule(this);
+                    break;
+                }
         }
     }
 

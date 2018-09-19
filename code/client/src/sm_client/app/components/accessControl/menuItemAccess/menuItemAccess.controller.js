@@ -2,15 +2,6 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-// import {
-//     openPartNumberFindForm
-// } from '../../common/partNumberFindForm/partNumberFindForm.controller'
-// import {
-//     openOperationFindForm
-// } from '../../common/operationFindForm/operationFindForm.controller';
-// import {
-//     openWorkOrderFindForm
-// } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class MenuItemAccessController extends ComponentController {
     constructor(name, dataService, menuItemAccessDomain, menuItemAccessService, $state, $stateParams, $q, $scope, $timeout) {
