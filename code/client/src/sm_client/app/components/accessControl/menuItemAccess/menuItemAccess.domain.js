@@ -25,6 +25,7 @@ class MenuItemAccessDomain {
       this.isCreatingNewSpecificInstruction = false;
       this.moduleList = ["AC","AM","CA","CH","DM","GT","IP","NC","RI","SFE","SN","SPC","SR","TM","MD"];
       this.currentSelectedModule="";
+      this.accessTypeChanged = false;
     }
 
     clearDomain() {

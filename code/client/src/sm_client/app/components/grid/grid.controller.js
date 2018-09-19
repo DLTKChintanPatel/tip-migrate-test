@@ -1,4 +1,4 @@
-// LINT_TAG EC0058E2E01D3CE1A8CC4E85FAA1A62B4707019041CADBAFFF0B2A748D4A6134
+// LINT_TAG A9184D0CE34D8DEADDEC21662E0F39883A658E606124D2918EC0D33935AC1FCC
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -242,6 +242,7 @@ function initDragging ( gridInstance ) {
     $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
         "hoverClass": 'column-chooser-drop-hover',
         "drop":       function ( event, ui ) {
+            gridInstance.beginUpdate();
             let columnChooserView = gridInstance.getView( "columnChooserView" );
             let visibleColumns = columnChooserView._columnsController._columns;
             let draggingRowKey = getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
@@ -270,8 +271,10 @@ function initDragging ( gridInstance ) {
             let allOptions = gridInstance.option();
             allOptions.customizeColumns( visibleColumns, true );
             columnChooserView._updateList( true );
+            gridInstance.option("columns", visibleColumns);
+            gridInstance.endUpdate();
             gridInstance.refresh();
-            gridInstance.repaint();
+            // gridInstance.repaint();
         }
     } );
 }

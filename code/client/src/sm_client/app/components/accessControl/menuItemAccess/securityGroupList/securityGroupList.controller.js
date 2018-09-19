@@ -44,7 +44,6 @@ class SecurityGroupListController extends MenuItemAccessController {
         this.securityGroupListService.getSecurityGroupList(params).then(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                // angular.element("#specificInstructionQueryWarningModal").modal("show");
             } else {
                 if (data.securityGroupList) {
                     this.domain.securityGroupGridData = data.securityGroupList;
@@ -54,16 +53,9 @@ class SecurityGroupListController extends MenuItemAccessController {
                         paginate: false
                     });
                 } else {
-                    this.domain.specificInstructionGridData = [];
+                    this.domain.securityGroupGridData = [];
                 }
                 this.domain.firstLoad = true;
-                // if (this.domain.securityGroupGridData.length == 1) {
-                //     this.domain.currentSelectedSpecificInstructionRecord = this.domain.securityGroupGridData[0];
-                //     this.$state.go("app.codemaintenance.specificinstruction.specificinstructiondetails");
-                // } else {
-                //     this.domain.currentSelectedSpecificInstructionRecord = {};
-                //     this.$state.go("app.codemaintenance.specificinstruction.specificinstructionlist");
-                // }
             }
         });
         this.securityGroupListGridConfig = this.listGetGridConfig(this);
