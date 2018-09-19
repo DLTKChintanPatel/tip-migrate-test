@@ -57,6 +57,14 @@ public class AccountController {
     SaveOrUpdateLoginIdSupplierAccessResponseDTO saveOrUpdateLoginIdSupplierAccess
             (@RequestBody SaveOrUpdateLoginIdSupplierAccessRequestDTO request) {
         SaveOrUpdateLoginIdSupplierAccessResponseDTO response = null;
+        try {
+            response = accessControlService.saveOrUpdateLoginIdSupplierAccess(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
 
         return response;
     }

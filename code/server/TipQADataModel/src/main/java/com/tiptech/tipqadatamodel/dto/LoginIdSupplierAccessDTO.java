@@ -10,6 +10,8 @@ public class LoginIdSupplierAccessDTO {
     private String whoModified;
     private String isDefault;
 
+    public LoginIdSupplierAccessDTO() {}
+
     public LoginIdSupplierAccessDTO(Object[] queryResult) {
         this.supplier = (String) queryResult[0];
         this.supplierName = (String) queryResult[1];
