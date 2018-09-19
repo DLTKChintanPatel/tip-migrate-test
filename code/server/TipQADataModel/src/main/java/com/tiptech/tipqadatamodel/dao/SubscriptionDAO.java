@@ -1,4 +1,4 @@
-// LINT_TAG 22BA298ABC5ACD07079EBF8607B37B261A7E8025C3B704A819D41211F348454E
+// LINT_TAG 826B598465D47D1C4C3409FCAB86A656286C074800767028F5DC3A93BA16A647
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,7 @@ public class SubscriptionDAO extends BaseDAO {
     public List<NcSubscriptionInfoDTO> getNcSubscriptionList(NcSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<NcSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT " +
+        sql.append("SELECT DISTINCT " +
                    " ns.ncsn,"+
                    " ns.SUBSCRIPTION_IDENT,"+
                    " ns.loginid,"+
@@ -61,20 +61,19 @@ public class SubscriptionDAO extends BaseDAO {
                    " ns.NC_SUBSCRIPTION_RELATION_PK"+
                    " FROM NC_SUBSCRIPTION_RELATION NS LEFT JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
                    "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
-                   " AND (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   " WHERE (AB.BUSINESS_UNIT in (:businessUnits))"+
                    " AND AC.R_STATUS = 'A'"+
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
-                sql.append(" AND AC.LOGINID LIKE :loginId");
+                sql.append(" AND NS.LOGINID LIKE :loginId");
               }else{
-                sql.append(" AND AC.LOGINID = :loginId");
+                sql.append(" AND NS.LOGINID = :loginId");
             } 
         }
         if(!Objects.isNull(req.getNcsn())){
             sql.append(" AND NS.NCSN = :ncsn");
         }
-        
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -93,7 +92,7 @@ public class SubscriptionDAO extends BaseDAO {
             NcSubscriptionInfoDTO temp = new NcSubscriptionInfoDTO();
             temp.setNcsn((BigDecimal) element[0]);
             temp.setSubscriptionIdent((String) element[1]);
-            temp.setLoginid((String) element[2]);
+            temp.setLoginId((String) element[2]);
             temp.setFirstName((String) element[3]);
             temp.setLastName((String) element[4]);
             temp.setDeptNum((String) element[5]);

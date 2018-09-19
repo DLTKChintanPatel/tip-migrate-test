@@ -1,4 +1,4 @@
-// LINT_TAG 4FB79553A30D821479449C7C3AEC7146A0D28166A7AD5D9EBC72871B556EBA6E
+// LINT_TAG F946BAC9DAD79B880BC024FFCD2209BD03A9F39938FBB40AE27BD40747BB4961
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -338,6 +338,8 @@ public class ShopFloorService {
             for(CustomElementDTO elementDto : customElementResponse.getElements()){                    
                 OperationCustomElement operationCustomElement = new OperationCustomElement();
                 operationCustomElement.setElementId(String.valueOf(elementDto.getElementId()));
+                operationCustomElement.setElementType(String.valueOf(elementDto.getElementType()));
+                operationCustomElement.setDisplayName(String.valueOf(elementDto.getLabel()));
                 customDataSegments.put(String.valueOf(elementDto.getElementId()), operationCustomElement);
                 //Create columns for custom elements
                 if((customDataFields.get(String.valueOf(elementDto.getElementId())) == null && !elementDto.getElementType().equals("timeControlled")) || customDataFields.get("timeDuration") == null && elementDto.getElementType().equals("timeControlled")) {
@@ -422,6 +424,8 @@ public class ShopFloorService {
         operationCustomElement.setElementId("timeDuration");
         operationCustomElement.setTimeControlElementId(elementId);
         operationCustomElement.setElementValue(customElementsMap.get(elementId).getLabel());
+        operationCustomElement.setElementType(customElementsMap.get(elementId).getElementType());
+        operationCustomElement.setDisplayName(customElementsMap.get(elementId).getLabel());
         customDataSegmentsResponse.put(String.valueOf("timeDuration"), operationCustomElement);
         //Duration
         OperationCustomElement operationCustomElement2 = new OperationCustomElement();
@@ -438,6 +442,8 @@ public class ShopFloorService {
             duration = jsonNode1 != null ? jsonNode1.asLong() : 0;
         }
         operationCustomElement2.setElementValue(String.valueOf(duration));
+        operationCustomElement2.setElementType(customElementsMap.get(elementId).getElementType());
+        operationCustomElement2.setDisplayName(customElementsMap.get(elementId).getLabel());
         customDataSegmentsResponse.put(String.valueOf("duration"), operationCustomElement2);
 
         //start time
@@ -445,6 +451,8 @@ public class ShopFloorService {
         operationCustomElement3.setElementId("startTime");
         operationCustomElement3.setElementValue(dataByElement.getElementValue2());
         operationCustomElement3.setTimeControlElementId(elementId);
+        operationCustomElement3.setElementType(customElementsMap.get(elementId).getElementType());
+        operationCustomElement3.setDisplayName(customElementsMap.get(elementId).getLabel());
         customDataSegmentsResponse.put(String.valueOf("startTime"), operationCustomElement3);
 
         //end time
@@ -452,12 +460,16 @@ public class ShopFloorService {
         operationCustomElement4.setElementId("endTime");
         operationCustomElement4.setElementValue(dataByElement.getElementValue3());
         operationCustomElement4.setTimeControlElementId(elementId);
+        operationCustomElement4.setElementType(customElementsMap.get(elementId).getElementType());
+        operationCustomElement4.setDisplayName(customElementsMap.get(elementId).getLabel());
         customDataSegmentsResponse.put(String.valueOf("endTime"), operationCustomElement4);
 
         //elapsed time
         OperationCustomElement operationCustomElement5 = new OperationCustomElement();
         operationCustomElement5.setElementId("elapsedTime");
         operationCustomElement5.setTimeControlElementId(elementId);
+        operationCustomElement5.setElementType(customElementsMap.get(elementId).getElementType());
+        operationCustomElement5.setDisplayName(customElementsMap.get(elementId).getLabel());
         if(!StringHelper.isNullorEmpty(dataByElement.getElementValue())) {
             //when start time and end time is not null
             operationCustomElement5.setElementValue(dataByElement.getElementValue());
@@ -478,6 +490,8 @@ public class ShopFloorService {
         OperationCustomElement operationCustomElement6 = new OperationCustomElement();
         operationCustomElement6.setElementId("remainingTime");
         operationCustomElement6.setTimeControlElementId(elementId);
+        operationCustomElement6.setElementType(customElementsMap.get(elementId).getElementType());
+        operationCustomElement6.setDisplayName(customElementsMap.get(elementId).getLabel());
         //It is derived column and value will be calculated at client side
         customDataSegmentsResponse.put(String.valueOf("remainingTime"), operationCustomElement6);
     }

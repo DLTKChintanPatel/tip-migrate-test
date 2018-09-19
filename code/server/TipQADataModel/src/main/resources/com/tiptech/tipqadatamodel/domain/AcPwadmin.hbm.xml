@@ -27,5 +27,10 @@
         <comment>Allow password to be modified.</comment>
       </column>
     </property>
+    <property name="alwApprScheduleRecPurge" type="string">
+      <column name="ALW_APPR_SCHEDULE_REC_PURGE" not-null="true">
+        <comment>Allow to Schedule and Approve Records for Purge.</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>
