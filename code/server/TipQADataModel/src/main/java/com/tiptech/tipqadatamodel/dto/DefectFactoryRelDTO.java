@@ -10,6 +10,7 @@ public class DefectFactoryRelDTO {
     private String factoryCode;
     private String factoryDesc;
     private String defectCode;
+    private String defLongDesc;
     private String businessUnit;
     private String origBusinessUnit;
 
@@ -39,6 +40,14 @@ public class DefectFactoryRelDTO {
 
     public String getDefectCode() {
         return defectCode;
+    }
+
+    public String getDefLongDesc() {
+        return defLongDesc;
+    }
+
+    public void setDefLongDesc(String defLongDesc) {
+        this.defLongDesc = defLongDesc;
     }
 
     public void setDefectCode(String defectCode) {

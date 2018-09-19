@@ -23,9 +23,12 @@ import com.tiptech.tipqadatamodel.dto.DefectFactoryRelDTO;
 import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationDefectRelDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
@@ -49,6 +52,7 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
@@ -406,6 +410,66 @@ public class NonconformanceGeneralService extends BaseDAO {
         DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
         defectListRequestDTO.setDefectCode(request.getDefectCode());
         response = getDefectFactoryData(defectListRequestDTO);
+
+        return response;
+    }
+    
+        public FactoryListResponseDTO getFactoryList(FactoryListRequestDTO request) {
+        FactoryListResponseDTO response = new FactoryListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralFactoryDataDTO> factoryList = nonconformanceGeneralDAO.getFactoryList(request.getFactoryCode(), businessUnits);
+        response.setFactoryList(factoryList);
+
+        return response;
+    }
+
+    public FactoryDefectDataResponseDTO getFactoryDefectData(FactoryListRequestDTO request) {
+        FactoryDefectDataResponseDTO response = new FactoryDefectDataResponseDTO();
+        List<DefectFactoryRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GFctryDfctRel> factoryDefectData = nonconformanceGeneralDAO.getFactoryDefectData(request.getFactoryCode(), businessUnits);
+
+        for (int i = 0; i < factoryDefectData.size(); i++) {
+            DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(factoryDefectData.get(i).getDefectCode(), factoryDefectData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(factoryDefectData.get(i), obj);
+            obj.setDefLongDesc(defectCodeData.getDefLongDesc());
+            res.add(obj);
+        }
+        response.setFactoryDefectData(res);
+
+        return response;
+    }
+
+    public FactoryDefectDataResponseDTO saveUpdateFactoryToDefect(DefectFactoryRelSaveRequestDTO request) {
+        FactoryDefectDataResponseDTO response = new FactoryDefectDataResponseDTO();
+
+        for (int i = 0; i < request.getgFctryDfctRel().size(); i++) {
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(request.getgFctryDfctRel().get(i).getDefectCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(defectCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
+                FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+                factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+                response = getFactoryDefectData(factoryListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_DEFECT_CODE");
+            }
+        }
+        return response;
+    }
+
+    public FactoryDefectDataResponseDTO deleteFactoryToDefectCode(DefectFactoryRelDeleteRequestDTO request) {
+        FactoryDefectDataResponseDTO response = new FactoryDefectDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteDefectToFactoryCode(request.getGFctryDfctRelPk());
+        FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+        factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+        response = getFactoryDefectData(factoryListRequestDTO);
 
         return response;
     }
