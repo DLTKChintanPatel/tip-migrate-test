@@ -90,12 +90,20 @@ class WorkOrderTypeListController extends WorkOrderTypeController {
             {            
                 alignment: 'center',
                 dataField: 'autoAssignSerialNumbers',
-                caption: lang.AUTO_ASSIGN_SERIAL_NUMBERS
+                caption: lang.AUTO_ASSIGN_SERIAL_NUMBERS,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.autoAssignSerialNumbers == 'T' || data.autoAssignSerialNumbers == true)? true: false;
+                    return cellvalue;
+                },
             }, 
             {            
                 alignment: 'center',
                 dataField: 'suppressAutoCreateTc',
-                caption: lang.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE
+                caption: lang.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.suppressAutoCreateTc == 'T' || data.suppressAutoCreateTc == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',

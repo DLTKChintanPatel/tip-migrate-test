@@ -1,4 +1,4 @@
-// LINT_TAG DB0FA9372FF517FB53B1E485C3BD740BC2C63D9FD4ADE23E3D8C2C65BC2111FE
+// LINT_TAG F49DF28EC920CD425EE25ED1DE4900BAB65CE2D307D8CB080CD412030691DEE6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -10,8 +10,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
-    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
+        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.name = 'ncDiscrepancy';

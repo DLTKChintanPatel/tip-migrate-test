@@ -3610,7 +3610,7 @@ class DataService {
     saveUpdateWorkOrderType( params ){
         return this.doPut( 'cm/updateSaveWorkOrderType', params );
     }
-	
+
 	getNcFactoryList ( params ) {
         return this.doPut( 'ncGeneral/getFactoryList', params );
     }
@@ -3626,7 +3626,15 @@ class DataService {
     deleteFactoryToDefectCode ( params ) {
         return this.doPut( 'ncGeneral/deleteFactoryToDefectCode', params );
     }
+    saveUpdateProgramCode( params ){
+        return this.doPut( 'cm/updateSaveProgramCode', params );
+    }
 
+    getProgramCodeList( params ){
+        return this.doPut( 'cm/getProgramCodeList', params );
+    }
+	
+	
     getFactoryOperationData ( params ) {
         return this.doPut( 'ncGeneral/getFactoryOperationData', params );
     }
@@ -3637,9 +3645,7 @@ class DataService {
 
     deleteFactoryToOperationCode ( params ) {
         return this.doPut( 'ncGeneral/deleteFactoryToOperationCode', params );
-    }
-
-    static factory ( $q, $http, restService ) {
+    }    static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );
     }
