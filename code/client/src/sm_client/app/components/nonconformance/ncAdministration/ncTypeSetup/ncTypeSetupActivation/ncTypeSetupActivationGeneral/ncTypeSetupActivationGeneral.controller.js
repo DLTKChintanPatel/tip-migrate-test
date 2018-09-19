@@ -19,6 +19,15 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         //this.setDefaults();
         
     }
+    typeSrClassEdit(val){
+        this.domain.setEditedNcType('typeSrClass', val);
+        if(val != 'P'){
+            this.domain.setNcTypeAndEditedType('appliesToIp', 'F');
+        }
+        if(val != 'R'){
+            this.domain.setNcTypeAndEditedType('appliesToRi', 'F');
+        }
+    }
     activateSprEdit(val){
         this.domain.setEditedNcType('activateSpr', val);
         if(val == 'F'){

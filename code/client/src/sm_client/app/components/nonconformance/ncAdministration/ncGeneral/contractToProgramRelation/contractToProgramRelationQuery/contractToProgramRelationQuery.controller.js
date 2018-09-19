@@ -7,7 +7,7 @@ import { openContractFindForm } from '../../../../../common/contractFindForm/con
 class contractToProgramRelationQueryController extends contractToProgramRelationController {
     constructor(contractToProgramRelationQueryService, dataService, $state, contracttoprogramrelationdomain, $stateParams, $q, $scope, $timeout) {
         super('contractToProgramRelationQuery', dataService, contracttoprogramrelationdomain, contractToProgramRelationQueryService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = contracttoprogramrelationdomain;

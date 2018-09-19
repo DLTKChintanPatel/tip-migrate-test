@@ -60,7 +60,7 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-    setLocalType(qType) {
+     setLocalType(qType) {
         if ( qType && this.queryType !== qType ) {
             this.queryType = qType;
             this.currentQuery = null;

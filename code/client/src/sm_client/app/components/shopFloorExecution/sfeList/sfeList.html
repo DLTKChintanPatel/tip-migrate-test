@@ -36,7 +36,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vm.vari[0].warningMessage}}
+                {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
@@ -77,7 +77,7 @@
     </div>
 </div>
 <!-- Skill Level Warning Modal when user click on start/stop button in sfe list grid-->
-<div class="modal2" id="conditionalFormatting" tabindex="-1" role="dialog" data-backdrop="static">
+<!-- <div class="modal2" id="conditionalFormatting" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -121,5 +121,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
+<tipsconditionformat lang='vm.vari[0]' pagescope='vm'></tipsconditionformat>
+
 <tipsfequerypopup lang='vm.vari[0]' pagescope='vm'></tipsfequerypopup>
