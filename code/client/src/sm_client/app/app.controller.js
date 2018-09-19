@@ -2880,6 +2880,11 @@ class AppController extends ComponentController {
                                         "name": lang.DEFECT_TO_FACTORY_REL ,
                                         "url": "app.defecttofactoryrelation.defecttofactoryrelationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmFactoryToDefect199'),
+                                        "name": lang.FACTORY_TO_DEFECT_REL ,
+                                        "url": "app.factorytodefectrelation.factorytodefectrelationquery"
+                                    },
                                 ]
                             }
                         ]

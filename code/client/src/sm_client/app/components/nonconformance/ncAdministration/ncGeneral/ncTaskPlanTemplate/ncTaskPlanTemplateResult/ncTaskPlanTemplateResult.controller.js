@@ -85,7 +85,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
-            self.loadTaskCodeTemplateData();
             self.templateTaskCodeGridData = self.domain.taskPlanTemplateNameData;
             if (self.templateTaskCodeGridData && self.templateTaskCodeGridData.length > 0) {
                 self.selectedTaskCodeIndex = 0;

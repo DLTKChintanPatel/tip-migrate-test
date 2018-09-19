@@ -41,7 +41,6 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
 
         var self = this;
         $scope.$on('DEFECT_CODE_CHANGED', function (event, arg) {
-            //self.loadDefectToFactoryData();
             self.defectToFactoryRelationGridData = self.domain.defectFactoryData;
             if (self.defectToFactoryRelationGridData && self.defectToFactoryRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;
