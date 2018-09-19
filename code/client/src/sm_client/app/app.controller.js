@@ -2888,8 +2888,13 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmFactoryToDefect199'),
-                                        "name": lang.FACTORY_TO_DEFECT_REL ,
+                                        "name": lang.FACTORY_TO_DEFECT_RELATION ,
                                         "url": "app.factorytodefectrelation.factorytodefectrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGFactoryToOperation199'),
+                                        "name": lang.FACTORY_TO_OPERATION_RELATION ,
+                                        "url": "app.factorytooperationrelation.factorytooperationrelationquery"
                                     },
                                 ]
                             }

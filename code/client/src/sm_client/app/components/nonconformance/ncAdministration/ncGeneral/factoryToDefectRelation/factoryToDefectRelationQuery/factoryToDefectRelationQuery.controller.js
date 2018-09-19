@@ -35,7 +35,7 @@ class factoryToDefectRelationQueryController extends factoryToDefectRelationCont
             businessUnit: this.userData.businessUnit,
             factoryCode: this.queryData.factoryCode ? this.queryData.factoryCode.toUpperCase() : "",
         }
-        this.dataService.getFactoryList(params)
+        this.dataService.getNcFactoryList(params)
             .then(data => {
                 $log.info('FactoryList: ', data);
                 if (data.data.message) {

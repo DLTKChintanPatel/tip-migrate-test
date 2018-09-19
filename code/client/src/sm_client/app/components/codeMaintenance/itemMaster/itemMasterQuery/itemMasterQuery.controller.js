@@ -230,7 +230,7 @@ class ItemMasterQueryController extends ItemMasterController {
     //     angular.element( '#operationQuery' ).modal( 'show' );
     // }
 
-    // selectOperationFind ( rowData ) {
+    // selectOperationFind ( rowData[0] ) {
     //     angular.element( '#operationQuery' ).modal( 'hide' );
     //     this.itemmasterdomain.queryObj.operationCode = rowData.operationCode;
     // }

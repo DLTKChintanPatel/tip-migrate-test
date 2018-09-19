@@ -564,7 +564,7 @@ class FaiQueryController extends FaiController {
     }
     selectOperationFind ( selectRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        this.domain.queryData.operationCode = selectRow.operationCode;
+        this.domain.queryData.operationCode = selectRow[0].operationCode;
     }
 
     openFactoryFind () {

@@ -150,7 +150,7 @@ class SpecificCriteriaController extends ComponentController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.domain.headerData.operationCode = rowData.operationCode;
+        this.domain.headerData.operationCode = rowData[0].operationCode;
     }
 
     openProcessCodeFindForm () {

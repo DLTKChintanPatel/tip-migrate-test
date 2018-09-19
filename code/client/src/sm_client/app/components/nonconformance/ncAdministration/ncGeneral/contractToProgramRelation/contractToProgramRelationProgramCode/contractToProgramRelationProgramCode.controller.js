@@ -349,7 +349,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                 if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
                     exists = true;
                     break;
-                } else if (this.contractToProgramRelationGridData[j].programCode == data[i].programCode) {
+                } else if (this.multiSelectProgramFindForm && this.contractToProgramRelationGridData[j].programCode == data[i].programCode) {
                     exists = true;
                     break;
                 }

@@ -107,7 +107,7 @@ class SpecificInstructionController extends ComponentController{
 
     selectOperationFind(selectRow) {
         angular.element("#OperationFind").modal("hide");
-        this.domain.currentSelectedSpecificInstructionRecord.operationCode = selectRow.operationCode;
+        this.domain.currentSelectedSpecificInstructionRecord.operationCode = selectRow[0].operationCode;
     }
     
     openWorkOrderFindForm () {

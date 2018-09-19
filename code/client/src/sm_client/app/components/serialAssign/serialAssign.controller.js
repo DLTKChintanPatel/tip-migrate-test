@@ -1168,9 +1168,7 @@ class SerialAssignController extends ComponentController {
 
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        if ( selectedRow ) {
-            this.tccData.operationCode = selectedRow.operationCode;
-        }
+            this.tccData.operationCode = selectedRow[0].operationCode;
     }
 
     unassignSerials () {

@@ -3219,7 +3219,7 @@ class NcIdentificationController extends NonconformanceController {
 
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        this.ncRecord.operationCode = selectedRow.operationCode;
+        this.ncRecord.operationCode = selectedRow[0].operationCode;
         this.dataModified();
     }
 

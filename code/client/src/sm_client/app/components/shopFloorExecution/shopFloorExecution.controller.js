@@ -621,10 +621,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     selectOperationFind ( selectedRow ) {
         $log.info( "selectOperationFind" );
-        if ( selectedRow ) {
-            this.QEValue = selectedRow.operationCode;
+            this.QEValue = selectedRow[0].operationCode;
             this.addQEMRUEntry( this.QEValue );
-        }
         angular.element( '#OperationFind' ).modal( 'hide' );
     }
 

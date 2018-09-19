@@ -349,7 +349,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].locateCode && (this.gridDataCopyBeforeInserting[j].locateCode == data[i].locateCode)) {
                     exists = true;
                     break;
-                } else if (this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
+                } else if (this.multiSelectLocationFindForm && this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
                     exists = true;
                     break;
                 }

@@ -349,7 +349,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
                 if (!this.multiSelectDefectCodeFindForm && this.gridDataCopyBeforeInserting[j].defectCode && (this.gridDataCopyBeforeInserting[j].defectCode == data[i].defectCode)) {
                     exists = true;
                     break;
-                } else if (this.factoryToDefectRelationGridData[j].defectCode == data[i].defectCode) {
+                } else if (this.multiSelectDefectCodeFindForm && this.factoryToDefectRelationGridData[j].defectCode == data[i].defectCode) {
                     exists = true;
                     break;
                 }
