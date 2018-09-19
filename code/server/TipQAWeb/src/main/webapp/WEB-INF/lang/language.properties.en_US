@@ -4893,3 +4893,4 @@ AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS = Auto-Generated Trace C
 OPERATION_CODE_REL = Operation Code Relation
 ENTER_VALID_OPERATION_CODE = Please enter a valid Operation Code
 DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST = A duplicate Factory to Operation Code Relation exist. Please re-enter.
+DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST = A duplicate Process to Defect Code Relation exist. Please re-enter.

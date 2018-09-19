@@ -33,6 +33,11 @@ import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListResponseDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
@@ -500,6 +505,72 @@ public class NonconformanceGeneralController {
             response = nonconformanceGeneralService.deleteFactoryToOperationCode(req);
         } catch (Exception e) {
             response = new FactoryOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getProcessList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessListResponseDTO getProcessList(@RequestBody ProcessListRequestDTO req) {
+        ProcessListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProcessList(req);
+            }
+        } catch (Exception e) {
+            response = new ProcessListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getProcessDefectData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessDefectDataResponseDTO getProcessDefectData(@RequestBody ProcessListRequestDTO req) {
+        ProcessDefectDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProcessDefectData(req);
+            }
+        } catch (Exception e) {
+            response = new ProcessDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveProcessToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessDefectDataResponseDTO saveUpdateProcessToDefectData(@RequestBody ProcessDefectRelSaveRequestDTO req) {
+        ProcessDefectDataResponseDTO response = null;
+        try {
+            if (req.getgProcessToDefectRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateProcessToDefectData(req);
+            }
+        } catch (Exception e) {
+            response = new ProcessDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteProcessToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessDefectDataResponseDTO deleteProcessToDefectCode(@RequestBody ProcessDefectRelDeleteRequestDTO req) {
+        ProcessDefectDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteProcessToDefectCode(req);
+        } catch (Exception e) {
+            response = new ProcessDefectDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
@@ -33,11 +34,13 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessToDefectRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
@@ -61,6 +64,11 @@ import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListResponseDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -529,5 +537,66 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         return response;
     }
+    
+    public ProcessListResponseDTO getProcessList(ProcessListRequestDTO request) {
+        ProcessListResponseDTO response = new ProcessListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralProcessDataDTO> processList = nonconformanceGeneralDAO.getProcessList(request.getProcessCode(), businessUnits);
+        response.setProcessList(processList);
+
+        return response;
+    }
+
+    public ProcessDefectDataResponseDTO getProcessDefectData(ProcessListRequestDTO request) {
+        ProcessDefectDataResponseDTO response = new ProcessDefectDataResponseDTO();
+        List<ProcessToDefectRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GProcessToDefectRel> processDefectData = nonconformanceGeneralDAO.getProcessDefectData(request.getProcessCode(), businessUnits);
+
+        for (int i = 0; i < processDefectData.size(); i++) {
+            ProcessToDefectRelDTO obj = new ProcessToDefectRelDTO();
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(processDefectData.get(i).getDefectCode(), processDefectData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(processDefectData.get(i), obj);
+            obj.setDefLongDesc(defectCodeData.getDefLongDesc());
+            res.add(obj);
+        }
+        response.setProcessDefectData(res);
+
+        return response;
+    }
+
+    public ProcessDefectDataResponseDTO saveUpdateProcessToDefectData(ProcessDefectRelSaveRequestDTO request) {
+        ProcessDefectDataResponseDTO response = new ProcessDefectDataResponseDTO();
+
+        for (int i = 0; i < request.getgProcessToDefectRel().size(); i++) {
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(request.getgProcessToDefectRel().get(i).getDefectCode(), request.getgProcessToDefectRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteProcessDefectData(request.getOldRecordKey());
+            }
+            if (!isNull(defectCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateProcessDefectData(request.getgProcessToDefectRel().get(i));
+                ProcessListRequestDTO processListRequestDTO = new ProcessListRequestDTO();
+                processListRequestDTO.setProcessCode(request.getProcessCode());
+                response = getProcessDefectData(processListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_DEFECT_CODE");
+            }
+        }
+        return response;
+    }
+
+    public ProcessDefectDataResponseDTO deleteProcessToDefectCode(ProcessDefectRelDeleteRequestDTO request) {
+        ProcessDefectDataResponseDTO response = new ProcessDefectDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteProcessDefectData(request.getGProcessToDefectRelPk());
+        ProcessListRequestDTO processListRequestDTO = new ProcessListRequestDTO();
+        processListRequestDTO.setProcessCode(request.getProcessCode());
+        response = getProcessDefectData(processListRequestDTO);
+
+        return response;
+    }
+
 
 }
