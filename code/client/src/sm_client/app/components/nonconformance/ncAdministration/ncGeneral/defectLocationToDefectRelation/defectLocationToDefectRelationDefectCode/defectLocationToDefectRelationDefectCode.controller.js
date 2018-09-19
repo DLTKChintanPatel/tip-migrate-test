@@ -41,7 +41,6 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
 
         var self = this;
         $scope.$on('DEFECT_LOCATION_CHANGED', function (event, arg) {
-            self.loadDefectLocationToDefectData();
             self.defectLocationToDefectRelationGridData = self.domain.defectLocationDefectData;
             if (self.defectLocationToDefectRelationGridData && self.defectLocationToDefectRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;

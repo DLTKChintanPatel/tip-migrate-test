@@ -41,7 +41,6 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
         var self = this;
         $scope.$on('CONTRACT_CHANGED', function (event, arg) {
-            self.loadContractToProgramData();
             self.contractToProgramRelationGridData = self.domain.contractProgramData;
             if (self.contractToProgramRelationGridData && self.contractToProgramRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;

@@ -1,0 +1,65 @@
+// LINT_TAG FC2B5D155A378F014D703938DD5D9F3782E8A32087F55408D50A18904DFBA925
+'use strict';
+import $log from 'hlog';
+
+class factoryToDefectRelationDefectCodeService {
+    constructor (dataService) {
+        this.dataService = dataService;
+    }
+
+    getListGridColumns ( lang, userData) {
+        let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'defectCode',
+                "caption":      lang.DEFECT_CODE,
+                //"validationRules": [{ type: "required" }],
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'defLongDesc' ? 'defLongDesc' : null,
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revisedBy' ? 'revisedBy' : null,
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateRevised' ? 'dateRevised' : null,
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "caption":      lang.BUSINESS_UNIT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+        ];
+        return columns;
+    }
+
+    static factory (dataService) {
+        return new factoryToDefectRelationDefectCodeService(dataService);
+    }
+}
+
+
+factoryToDefectRelationDefectCodeService.factory.$inject = ['dataService'];
+export default factoryToDefectRelationDefectCodeService;
