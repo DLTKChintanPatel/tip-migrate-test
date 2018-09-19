@@ -5,6 +5,7 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
@@ -136,5 +137,30 @@ public final class StringHelper {
             }
         }
         return true;
+    }
+    
+    // make property key for menu item
+    public static String removeSymbolsAndReplaceSpaceWithUnderScore(String str) {
+        
+        String newString = str.trim();
+        List<Character> list = new ArrayList<Character>();
+        
+        for (int i = 0; i < str.length(); i++) {
+            Character ch = str.charAt(i);
+            if (!(Character.isSpaceChar(ch) || Character.isLetter(ch))) {
+                list.add(ch);
+            }
+        }
+        
+        for(Character ch : list){
+            newString = newString.replace(""+ch, "");
+        }
+        
+        newString = newString.toUpperCase();
+        newString = newString.replace("   ", " ");
+        newString = newString.replace("  ", " ");
+        newString = newString.replace(' ', '_');
+        
+        return newString;
     }
 }

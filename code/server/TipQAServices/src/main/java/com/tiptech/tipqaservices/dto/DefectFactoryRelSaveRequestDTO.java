@@ -12,6 +12,7 @@ import java.util.List;
 public class DefectFactoryRelSaveRequestDTO extends BaseRequestDTO{
     private List<GFctryDfctRel> gFctryDfctRel;
     private String defectCode;
+    private String factoryCode;
     private long oldRecordKey;
 
     public List<GFctryDfctRel> getgFctryDfctRel() {
@@ -22,6 +23,14 @@ public class DefectFactoryRelSaveRequestDTO extends BaseRequestDTO{
         this.gFctryDfctRel = gFctryDfctRel;
     }
 
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+
     public String getDefectCode() {
         return defectCode;
     }
@@ -29,7 +38,7 @@ public class DefectFactoryRelSaveRequestDTO extends BaseRequestDTO{
     public void setDefectCode(String defectCode) {
         this.defectCode = defectCode;
     }
-
+    
     public long getOldRecordKey() {
         return oldRecordKey;
     }

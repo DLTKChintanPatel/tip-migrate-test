@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 public class DefectFactoryRelDeleteRequestDTO {
     private long GFctryDfctRelPk;
     private String defectCode;
+    private String factoryCode;
 
     public long getGFctryDfctRelPk() {
         return GFctryDfctRelPk;
@@ -24,4 +25,13 @@ public class DefectFactoryRelDeleteRequestDTO {
     public void setDefectCode(String defectCode) {
         this.defectCode = defectCode;
     }
+
+    public String getFactoryCode() {
+        return factoryCode;
+    }
+
+    public void setFactoryCode(String factoryCode) {
+        this.factoryCode = factoryCode;
+    }
+    
 }
