@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -48,6 +50,10 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -147,6 +153,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private ProgramDAO programDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -413,6 +422,26 @@ public class CommonCodeMaintService {
         }else{
             workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
             response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits));
+        }
+        return response;
+    }
+    
+    public ProgramCodeListResponseDTO getProgramCodeList(ProgramCodeListRequestDTO request){
+        ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setProgramCodes(programDAO.getProgramCodeList(request.getProgramCode(), request.getProgramDesc(), request.getAppliesToFracas(), request.getUseAutogenTraceInRi(), request.getUseProgramMrbAppr(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public ProgramCodeUpdateResponseDTO updateSaveProgramCode(ProgramCodeUpdateRequestDTO request) throws Exception{
+        ProgramCodeUpdateResponseDTO response = new ProgramCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GProgramCode programCode = programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits);
+        if(programCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_PROGRAM_CODE");
+        }else{
+            programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
+            response.setProgramRecord(programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits));
         }
         return response;
     }
