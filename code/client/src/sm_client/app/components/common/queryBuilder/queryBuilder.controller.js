@@ -1097,6 +1097,10 @@ class QueryBuilderController extends ComponentController {
             return;
         }
 
+        if ( !this.validateQueryBuilderRequiredFields() ) {
+            return;
+        }
+
         let crit = this.captureConditions();
         
         let qdef = this.newQuery.isDefault;

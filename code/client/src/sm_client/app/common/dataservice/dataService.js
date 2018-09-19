@@ -2885,6 +2885,23 @@ class DataService {
         return this.doPut( 'sfquery/deleteMachineQuery' );
     }
 
+    // Conditional Format
+    getConditionalFormatList(params) {
+        return this.doPut('condformat/getList', params);
+    }
+
+    deleteConditionalFormat(params) {
+        return this.doPut('condformat/delete', params);
+    }
+
+    saveConditionalFormat(params) {
+        return this.doPut('condformat/save', params);
+    }
+
+    getConditionalFormatSetup(params) {
+        return this.doPut('condformat/getSetup', params);
+    }
+
     // Find Forms
     findWorkOrderList ( params ) {
         return this.doPut( 'sf/findWorkOrderList', params );
@@ -2932,6 +2949,10 @@ class DataService {
 
     findWarehouseList ( params ) {
         return this.doPut( 'find/getWarehouse', params );
+    }
+
+    findTaskCodeList ( params ) {
+        return this.doPut( 'find/getTaskCodeList', params );
     }
 
     unlockIP ( params, cleanup ) {
@@ -3015,7 +3036,18 @@ class DataService {
     getLoginIdQueryResult ( params ) {
         return this.doPut( 'getloginidqueryresult', params );
     }
+    // Supplier Access
+    getLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccess', params );
+    }
 
+    getAccessControlModuleData( params ) {
+        return this.doPut( 'getaccesscontrolmoduledata', params );
+    }
+
+    saveOrUpdateAccessControlModule( params ) {
+        return this.doPut( 'saveaccesscontrolmoduledata', params );
+    }
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
@@ -3458,6 +3490,14 @@ class DataService {
         return this.doPut('getsecuritygrouplist', params);
     }
 
+    getMenuItemAccessList(params) {
+        return this.doPut('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params){
+        return this.doPut('savemenuitemaccesslist', params);
+    }
+
     saveUpdateDefectCode( params ){
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }
@@ -3466,7 +3506,7 @@ class DataService {
         return this.doPut( 'ncGeneral/getDefectLocationDefectData', params );
     }
 
-    getDefectLocationList ( params ) {
+    getNcdefectLocationList ( params ) {
         return this.doPut( 'ncGeneral/getDefectLocationList', params );
     }
 
@@ -3495,11 +3535,81 @@ class DataService {
     }
 
     getStandardDispositionList( params ){
-         return this.doPut( 'cm/getStandardDispositioneList', params );
+         return this.doPut( 'cm/getStandardDispositionList', params );
     }
 
     saveUpdateStandardDisposition( params ){
        return this.doPut( 'cm/updateSaveStandardDisposition', params ); 
+    }
+
+    saveUpdateTaskCode( params ){
+        return this.doPut( 'cm/updateSaveTaskCode', params ); 
+    }
+
+    getTaskCodeList( params ){
+        return this.doPut( 'cm/getTaskCodeList', params ); 
+    }
+
+	    
+    getNcTaskPlanTemplateNameData ( params ) {
+        return this.doPut( 'ncGeneral/getNcTaskPlanTemplateNameData', params );
+    }
+
+    getTemplateNameList ( params ) {
+        return this.doPut( 'ncGeneral/getTemplateNameList', params );
+    }
+
+    saveNcTaskPlanTaskCodeTemplate ( params ) {
+        return this.doPut( 'ncGeneral/saveNcTaskPlanTaskCodeTemplate', params );
+    }
+    
+    deleteTaskCodeTemplateData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskCodeTemplateData', params );
+    }
+
+    saveTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/saveTaskPlanUpperData', params );
+    }
+
+    deleteTaskPlanUpperData ( params ) {
+        return this.doPut( 'ncGeneral/deleteTaskPlanUpperData', params );
+    }
+
+    saveUpdateComplaintCode( params ){
+        return this.doPut( 'cm/updateSaveComplaintCode', params );
+    }
+
+    getComplaintCodeList( params ){
+        return this.doPut( 'cm/getComplaintCodeList', params );
+    }
+
+    getDefectList ( params ) {
+        return this.doPut( 'ncGeneral/getDefectList', params );
+    }
+
+    getDefectFactoryData ( params ) {
+        return this.doPut( 'ncGeneral/getDefectFactoryData', params );
+    }
+
+	saveDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectToFactoryCode', params );
+    }
+
+    deleteDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectToFactoryCode', params );
+    }
+
+
+    saveUpdateWorkCenter( params ){
+        return this.doPut( 'cm/updateSaveWorkCenter', params );
+    }
+
+    getWorkOrderTypeList( params ){
+        return this.doPut( 'cm/getWorkOrderTypeList', params );
+    }
+
+    saveUpdateWorkOrderType( params ){
+        return this.doPut( 'cm/updateSaveWorkOrderType', params );
     }
 
     static factory ( $q, $http, restService ) {

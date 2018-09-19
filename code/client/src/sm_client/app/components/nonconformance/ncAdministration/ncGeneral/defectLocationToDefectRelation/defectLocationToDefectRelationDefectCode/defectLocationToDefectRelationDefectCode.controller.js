@@ -9,7 +9,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 class defectLocationToDefectRelationDefectCodeController extends defectLocationToDefectRelationController {
     constructor(defectLocationToDefectRelationDefectCodeService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('defectLocationToDefectRelationDefectCode', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationDefectCodeService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -19,6 +19,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
 
         this.defectLocationToDefectRelationGridData = [];
         this.gridDataCopyBeforeInserting = [];
+        this.oldRecord = {};
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
@@ -254,7 +255,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         };
 
         gridConfig.customizeColumns = (columns, index) => {
-            $.each(columns, function (index_, col) {
+            $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
                     col.cellTemplate = (container, options) => {
                         if (options.data.defectCode) {
@@ -371,7 +372,6 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                     this.relationDataEdited = true;
                     this.relationNewRecord = true;
-                    //this.defectLocationToDefectRelationGridData = this.selectedRelationCopy;
 
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST

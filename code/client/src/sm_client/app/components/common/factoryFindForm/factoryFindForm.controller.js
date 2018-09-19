@@ -4,7 +4,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
-
+var multiSelect = false;
 //Possible Module Types [AM,CA,DM,IP,NC,RI]
 
 class FactoryFindFormController {
@@ -68,6 +68,11 @@ class FactoryFindFormController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
+            if ( multiSelect ) {
+                getGridInstance( this.factoryListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.factoryListGridContainer ).option( 'selection.mode', 'single' );
+            }   
             var dataGrid = getGridInstance( this.factoryListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -153,10 +158,22 @@ class FactoryFindFormController {
     }
 }
 
-export function openFactoryFindForm ( pageScope, type ) {
-    angular.element( '#findfacQuery' ).trigger( 'click' );
+export function openFactoryFindForm ( pageScope, type, selectionModeMultiple ) {
+    angular.element('#factoryQuery').modal("show")
+    
     parentScope = pageScope;
     moduleType = type;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+    angular.element( '#findfacQuery' ).trigger( 'click' );
 }
 
 export default FactoryFindFormController;
