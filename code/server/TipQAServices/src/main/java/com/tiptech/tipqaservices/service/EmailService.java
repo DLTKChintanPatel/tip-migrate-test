@@ -1,4 +1,4 @@
-// LINT_TAG 649F0F3D9715ABD1AA9EBC5F06B05BA03DFBB2E56964439A7DA3562EACFD0D1C
+// LINT_TAG 19200AB1FC590592966C03B64985927EEDBDC7C5DD25694EE3F438132F5B5B90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,6 +175,8 @@ public class EmailService {
             }
         }
         
+        List<String> extraRecipients = new ArrayList();
+        
         if ("NC".equalsIgnoreCase(module) ) {
             NcSubscriptionListRequestDTO req = new NcSubscriptionListRequestDTO();
             req.setNcsn(docSn);
@@ -182,10 +184,7 @@ public class EmailService {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
             List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(req, businessUnits);
             for(NcSubscriptionInfoDTO subscription : subscriptions) {
-                if (!primaryLogins.isEmpty()) {
-                    primaryLogins = primaryLogins + System.lineSeparator();
-                }
-                primaryLogins = primaryLogins + subscription.getLoginId();
+                extraRecipients.add(subscription.getLoginId());
             }
             if("TASK_PLAN".equals(emailFor)){
                 messageText = generateNcTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
@@ -210,6 +209,9 @@ public class EmailService {
             writeEmailRecord(whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
         }
         
+        for(String recipient : extraRecipients) {
+            writeEmailRecord(recipient, "U", module, messageText, recipient, "", businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+        }
     }
     
     public void writeEmailRecord(String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
