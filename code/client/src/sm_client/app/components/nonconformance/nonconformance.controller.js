@@ -1,4 +1,4 @@
-// LINT_TAG 498F1219C0B38BC877B90D0A5A79A23B74F3B7DAC53CFA26DED6E3146D0BDB0B
+// LINT_TAG 91A7256B0B34FC820DAC1ED2E357ACD4CFCA103799E096A1D91545C523612671
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1057,7 +1057,10 @@ class NonconformanceController extends ComponentController {
             if(keys.length > 0) {
                 if(this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
                     let index = dataGrid.getRowIndexByKey(keys[0]);
-                    return this.getFilteredNcSubscriptionData()[index].loginId === this.userData.loginId;
+                    let row = this.getFilteredNcSubscriptionData()[index];
+                    if (row) {
+                        return row.loginId === this.userData.loginId;
+                    }
                 } else {
                     return this.domain.getPwadmin().allowSubscribeAllLogin === 'T';
                 }
