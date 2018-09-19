@@ -39,20 +39,17 @@ public class BaseDAO {
     
     public Boolean saveOrUpdate(Object object){
         Transaction tx = null;
-        Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
-        try { 
+        try ( Session session = sessionFactory.openSession() ) {
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.saveOrUpdate(object); 
             tx.commit(); 
-            session.close(); 
             isSuccess = true;
         } catch (Exception e) { 
             if (tx != null) { 
                 tx.rollback(); 
             } 
-            session.close(); 
             isSuccess = false;
             throw e; 
         } 

@@ -1,0 +1,177 @@
+package com.tiptech.tipqadatamodel.dao;
+
+import com.tiptech.tipqadatamodel.domain.ConditionalField;
+import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
+import com.tiptech.tipqadatamodel.domain.ConditionalOpGroup;
+import com.tiptech.tipqadatamodel.domain.ConditionalOperation;
+import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
+import java.util.ArrayList;
+import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ *
+ * @author Paul
+ */
+@Repository(value = "ConditionalFormatDAO")
+@Transactional
+public class ConditionalFormatDAO {
+
+    final static Logger logger = LogManager.getLogger(ConditionalFormatDAO.class);
+
+    @Autowired
+    private SessionFactory sessionFactory;
+
+    public List<ConditionalFormat> getList(String userId, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalFormat.class);
+        cr.add(Restrictions.eq("ownerId", userId));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+
+        List<ConditionalFormat> resultList = cr.list();
+        if(resultList == null) {
+            resultList = new ArrayList<>();
+        }
+        return resultList;
+    }
+
+    public boolean save(boolean isNew, ConditionalFormat format) throws Throwable {
+        Transaction tx = null;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(isNew) {
+                session.persist(format);
+            } else {
+                session.update(format);
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return true;
+    }
+    
+    public boolean delete(String ownerId, String formatName, String moduleType) throws Throwable {
+        Transaction tx = null;
+        boolean result = true;
+        try(Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(ConditionalFormat.class);
+            cr.add(Restrictions.eq("ownerId", ownerId));
+            cr.add(Restrictions.eq("formatName", formatName));
+            cr.add(Restrictions.eq("moduleType", moduleType));
+            ConditionalFormat cf = (ConditionalFormat) cr.uniqueResult();
+            if ( cf != null ) {
+                session.delete(cf);
+            } else {
+                result = false;
+            }
+            tx.commit();
+        } catch (Throwable e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            logger.error(e.getMessage());
+            throw (e);
+        }
+        return result;
+    }
+    
+    public List<ConditionalField> getFields(String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalField.class);
+        cr.add(Restrictions.eq("moduleType", moduleType));
+        cr.addOrder(Order.asc("displayOrder"));
+
+        List<ConditionalField> resultList = cr.list();
+        if(resultList == null) {
+            resultList = new ArrayList<>();
+        }
+        return resultList;
+    }
+    
+    public List<ConditionalOpGroup> getOpGroups(List<String> ogs) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalOpGroup.class);
+        cr.add(Restrictions.in("name", ogs));
+        
+        List<ConditionalOpGroup> resultList = cr.list();
+        if(resultList == null) {
+            resultList = new ArrayList<>();
+        }
+        return resultList;
+    }
+    
+    public List<QueryChoiceDTO> getChoices(String sql, List<String> buList, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        NativeQuery query = session.createNativeQuery( sql );
+        if ( sql.contains( ":businessUnit" ) ) {
+            query.setParameter( "businessUnit", buList.get( 0 ) );
+        }
+        if ( sql.contains( ":buList" ) ) {
+            query.setParameter( "buList", buList );
+        }
+        if ( sql.contains( ":moduleType" ) ) {
+            query.setParameter( "moduleType", moduleType );
+        }
+
+        List queryResponse = query.list();
+        List<QueryChoiceDTO> choices = new ArrayList<>();
+        if ( !queryResponse.isEmpty() && queryResponse.get(0) instanceof String ) {
+            List<String> qr = (List<String>)queryResponse;
+            for ( String line : qr ) {
+                QueryChoiceDTO tmp = new QueryChoiceDTO();
+                tmp.setId(line);
+                tmp.setName(line);
+                choices.add( tmp );
+            }
+        } else {
+            List<Object[]> qr = (List<Object[]>)queryResponse;
+            for ( Object[] line : qr ) {
+                QueryChoiceDTO tmp = new QueryChoiceDTO();
+                tmp.setId( (String) line[0] );
+                tmp.setName( (String) line[1]);
+                choices.add( tmp );
+            }
+        }
+        
+        return choices;
+    }
+    
+    public List<ConditionalOperation> getOperations(String opGroupName) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalOperation.class);
+        cr.add(Restrictions.eq("opGroupName", opGroupName));
+        
+        List<ConditionalOperation> resultList = cr.list();
+        if(resultList == null) {
+            resultList = new ArrayList<>();
+        }
+        return resultList;
+    }
+    
+
+}
