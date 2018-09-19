@@ -269,7 +269,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     col.validationRules = [
                         {
                             type: "required",
-                           // message: self.vari[0].ENTER_VALID_LOCATION_CODE
+                            message: self.vari[0].ENTER_VALID_LOCATION_CODE
                         },
                     ];
                 }
@@ -374,7 +374,6 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     angular.element('#contractToLocationRelWarningModal').modal('show');
                     this.relationDataEdited = true;
                     this.relationNewRecord = true;
-                    // this.contractToLocationRelationGridData = this.selectedRelationCopy;
 
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST
