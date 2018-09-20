@@ -1,4 +1,4 @@
-// LINT_TAG 4FE1AA78F744763D42D393CE794D65C8C358C8328B22577EFCDD6167A5DEFB6E
+// LINT_TAG 279DA7ED2E8B14BCD84379590A0A34636363AA9E4B306C69E918937BF6694713
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1365,7 +1365,7 @@ class NonconformanceController extends ComponentController {
                 uiElementsPks[this.lookUpUIElementById[element].id] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
-        if ( this.hasCustomElement ) {
+        if ( this.hasCustomElement && this.isCustomElementUpdated ) {
             let params = {
                 "enableDataCapture": true,
                 "moduleFk":          this.ncType.ncTypePk,
@@ -1383,6 +1383,7 @@ class NonconformanceController extends ComponentController {
                     this.displayErrorMessage( this.warningMessage );
                 } else {
                     //
+                    this.isCustomElementUpdated = false;
                 }
             } );
         }
