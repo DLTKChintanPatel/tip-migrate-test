@@ -111,7 +111,7 @@ public class CustomDataCaptureController {
             if(request != null && request.validate()){
                 response = customDataCaptureService.saveElementData(request);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
