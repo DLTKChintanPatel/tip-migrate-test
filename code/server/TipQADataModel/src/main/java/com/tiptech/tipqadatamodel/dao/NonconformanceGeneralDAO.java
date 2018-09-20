@@ -1,6 +1,7 @@
 // LINT_TAG 72F527FCD1AE80F9B06C96EDBF3096CD7DD65A0EC1EAABDBB5B01000C2BA57E6
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -12,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -21,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -629,6 +632,88 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             tx.setTimeout(1000);
 
             session.saveOrUpdate(gProcessToDefectRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<NcGeneralProgramDataDTO> getProgramList(String programCode, List<String> businessUnits) {
+        List<NcGeneralProgramDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT \n");
+        sql.append(" FROM G_PROGRAM_CODE \n");
+        if (!StringHelper.isNullorEmpty(programCode)) {
+            sql.append(" WHERE PROGRAM_CODE = :programCode \n");
+        } else {
+            sql.append(" WHERE PROGRAM_CODE IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" ORDER BY PROGRAM_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(programCode)) {
+            query.setParameter("programCode", programCode);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralProgramDataDTO temp = new NcGeneralProgramDataDTO();
+            temp.setProgramCode((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
+    public List<GProgramProjectRel> getProgramProjectData(String programCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProgramProjectRel.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<GProgramProjectRel> programProjectData = cr.list();
+        return programProjectData;
+    }
+
+    public GContract getProjectCodeData(String project, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContract.class);
+        cr.add(Restrictions.eq("project", project));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GContract projectData = (GContract) cr.uniqueResult();
+        return projectData;
+    }
+
+    public Boolean deleteProgramProjectData(Long gProgramProjectRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_PROGRAM_PROJECT_REL \n"
+                + "WHERE G_PROGRAM_PROJECT_REL_PK = :G_PROGRAM_PROJECT_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_PROGRAM_PROJECT_REL_PK", gProgramProjectRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateProgramToProjectData(GProgramProjectRel gProgramProjectRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gProgramProjectRel);
             tx.commit();
             session.close();
 

@@ -4894,3 +4894,7 @@ OPERATION_CODE_REL = Operation Code Relation
 ENTER_VALID_OPERATION_CODE = Please enter a valid Operation Code
 DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST = A duplicate Factory to Operation Code Relation exist. Please re-enter.
 DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST = A duplicate Process to Defect Code Relation exist. Please re-enter.
+PROJECT_CODE_REL = Project Code Relation
+PROJECT_CODE = Project Code
+ENTER_VALID_PROJECT_CODE = Enter Valid Project Code
+DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST = A duplicate Program to Project Code Relation exist. Please re-enter.
