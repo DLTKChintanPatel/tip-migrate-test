@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcModuleAccess;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
+import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemDTO;
 import com.tiptech.tipqadatamodel.dto.AcMenuItemListResponseDTO;
@@ -175,7 +176,7 @@ public class SecurityDAO extends BaseDAO {
     
     public List<AcMenuItemDTO> getMenuItemAccessList(String securityGroup, String businessUnit, String moduleType) {
         StringBuilder sb = new StringBuilder(2000);
-        sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP, MA.BUSINESS_UNIT ,MA.AC_GTSN ");
+        sb.append("SELECT MA.ACCESS_TYPE, MA.AC_MODULE_ACCESS_PK, MNU.MENU_ID, MNU.MENU_ITEM, MNU.MENU_ITEM_DESC, MNU.MENU_TYPE, MNU.MODULE_TYPE, MNU.PARENT_MENU_ID, MA.SECURITY_GROUP, MA.BUSINESS_UNIT, MA.AC_GTSN, MNU.MODULE_SEQ ");
         sb.append("FROM (SELECT * FROM AC_MENU WHERE MODULE_TYPE = :MODULE_TYPE) MNU ");
         sb.append("LEFT JOIN (SELECT * FROM AC_MODULE_ACCESS ");
         sb.append("WHERE SECURITY_GROUP = :SECURITYGROUP AND MODULE_TYPE = :MODULE_TYPE AND BUSINESS_UNIT = :BUSINESS_UNIT) MA ");
@@ -219,6 +220,9 @@ public class SecurityDAO extends BaseDAO {
             }
             else
                 menuItemDTO.setAcGtsn(0);
+            
+            bd = ((BigDecimal) row[11]);
+            menuItemDTO.setModuleSeq(bd.longValue());
             menuItemList.add(menuItemDTO);
         }
         return menuItemList;
@@ -301,6 +305,44 @@ public class SecurityDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+    
+    public NcPwadmin getNonConformanceModuleData(String securityGroup, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcPwadmin.class);
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        NcPwadmin ncPwadmin = (NcPwadmin) cr.uniqueResult();
+        return ncPwadmin;
+    }
+    
+    public NcPwadmin saveOrUpdateNonConformanceModule(NcPwadmin ncPwAdmin) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            if(ncPwAdmin.getNcPwadminPk() == 0){
+                session.save(ncPwAdmin);
+                ncPwAdmin.setNcPwadminPk(ncPwAdmin.getNcPwadminPk() + 1);
+            } else {
+                session.update( ncPwAdmin );
+            }
+            transaction.commit();
+            session.close();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return ncPwAdmin;
     }
 
     public List getAllowTypes(String businessUnit, List<String> businessUnitList, List<String> securityGroupList, String typeField, String typeSecurityTable, String allowDenyField, String allowTypeField){

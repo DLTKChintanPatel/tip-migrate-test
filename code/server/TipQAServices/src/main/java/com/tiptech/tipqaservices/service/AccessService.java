@@ -15,9 +15,12 @@ import com.tiptech.tipqadatamodel.dto.MenuItemAccessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveAccessControlModuleDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveDTO;
 import com.tiptech.tipqadatamodel.dto.MenuItemAccessSaveResponceDTO;
+import com.tiptech.tipqadatamodel.dto.ModuleSetupRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveModuleAccessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveNonConformanceModuleDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecurityGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ncPwAdminResponseDTO;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -46,7 +49,7 @@ public class AccessService {
         return response;
     }
     
-    public AccessControlModuleResponseDTO getAccessControlModuleData(AccessControlModuleRequestDTO request) {
+    public AccessControlModuleResponseDTO getAccessControlModuleData(ModuleSetupRequestDTO request) {
         AccessControlModuleResponseDTO response = new AccessControlModuleResponseDTO();
         response.setAcPwadmin(securityDAO.getAccessControlModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
         return response;
@@ -57,6 +60,18 @@ public class AccessService {
         if(securityDAO.saveOrUpdateAccessControlModule(saveAccessControlModuleDTO.getAcPwadmin())) {
             response.setAcPwadmin(saveAccessControlModuleDTO.getAcPwadmin());
         }
+        return response;
+    }
+    
+    public ncPwAdminResponseDTO getNonConformanceModuleData(ModuleSetupRequestDTO request) {
+        ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
+        response.setNcPwAdmin(securityDAO.getNonConformanceModuleData(request.getSecurityGroup(), request.getBusinessUnit()));
+        return response;
+    }
+    
+    public ncPwAdminResponseDTO saveOrUpdateNonConformanceModule(SaveNonConformanceModuleDTO request) {
+        ncPwAdminResponseDTO response = new ncPwAdminResponseDTO();
+        response.setNcPwAdmin(securityDAO.saveOrUpdateNonConformanceModule(request.getNcPwadmin()));
         return response;
     }
 

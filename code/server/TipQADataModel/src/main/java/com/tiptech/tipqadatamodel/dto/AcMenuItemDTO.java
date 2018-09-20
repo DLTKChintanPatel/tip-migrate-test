@@ -18,6 +18,7 @@ public class AcMenuItemDTO {
     private String securityGroup;
     private String businessUnit;
     private long acGtsn;
+    private long moduleSeq;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -105,6 +106,14 @@ public class AcMenuItemDTO {
 
     public void setMenuItem(String menuItem) {
         this.menuItem = menuItem;
+    }
+
+    public long getModuleSeq() {
+        return moduleSeq;
+    }
+
+    public void setModuleSeq(long moduleSeq) {
+        this.moduleSeq = moduleSeq;
     }
 
 }
