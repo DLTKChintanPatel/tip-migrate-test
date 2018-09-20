@@ -1,4 +1,4 @@
-// LINT_TAG CE431766745EE81E47C92978697893DE7412BAE5A3E7B2B31B6AC05C513BECC1
+// LINT_TAG 88A28DE5AD07FC285AF9E4A692F16D65878EC354A122E39E194133AA46BE082
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3191,9 +3191,6 @@ public class NonconformanceService {
         if(!isNull(dispositionList) && !dispositionList.isEmpty()){
             approvalGroups = nonconformanceDAO.getNcApprovalGroups(businessUnitList, aNonconformance.getNcType(), dispositionList, req.getLocateCode(), req.isEnableApprovalByLocateCode());
         }
-        
-        approvalGroups.addAll(nonconformanceDAO.getProgramToNCRRelation(businessUnitList, aNonconformance.getNcProgramcode()));
-        approvalGroups.addAll(nonconformanceDAO.getProjectToNCRRelation(businessUnitList, aNonconformance.getNcProject()));
         
         if(ncTypeHistObj.getBypassStatusWa().equals("F") && (isNull(approvalGroups)|| approvalGroups.isEmpty()) && !req.isIsCreateApprovalGroup()){
               ncProcessToNextStatusResponseDTO.setIsCreateApprovalGroup(true);
