@@ -3041,10 +3041,6 @@ class DataService {
         return this.doPut( 'getLoginIdSupplierAccess', params );
     }
 
-    getAccessControlModuleData( params ) {
-        return this.doPut( 'getaccesscontrolmoduledata', params );
-    }
-
     saveOrUpdateAccessControlModule( params ) {
         return this.doPut( 'saveaccesscontrolmoduledata', params );
     }
@@ -3601,6 +3597,14 @@ class DataService {
 
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
+    }
+    
+    getModuleSetupData(params) {
+        return this.doPut('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateNonConformanceModule(params) {
+        return this.doPut('savenonconformancemoduledata', params);
     }
 
     getWorkOrderTypeList( params ){
