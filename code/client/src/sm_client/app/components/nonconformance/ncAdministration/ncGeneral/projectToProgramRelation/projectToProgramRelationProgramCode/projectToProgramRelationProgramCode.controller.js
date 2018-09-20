@@ -107,7 +107,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
         let params = {
             origBusinessUnit: this.userData.businessUnit,
             businessUnit: this.userData.businessUnit,
-            gProjectProgramRelPk: 0
+            gprojectProgramRelPk: 0
         }
         this.projectToProgramRelationGridData.push(params);
         this.selectedRelationIndex = this.projectToProgramRelationGridData.length - 1;
@@ -128,7 +128,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
 
     deleteRelation() {
         let params = {
-            "gProjectProgramRelPk": this.selectedRelation.gProjectProgramRelPk,
+            "gprojectProgramRelPk": this.selectedRelation.gprojectProgramRelPk,
             "project": this.domain.selectedProject.project
         };
         this.dataService.deleteProjectToProgramCode(params).then(data => {
@@ -157,7 +157,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
     saveProgramDataRelation() {
         let data = [];
         let param = {
-            "gProjectProgramRelPk": 0,
+            "gprojectProgramRelPk": 0,
             "programCode": this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
             "businessUnit": this.userData.businessUnit
         };
@@ -254,7 +254,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
             }
-            self.oldRecord.gProjectProgramRelPk = e.data.gProjectProgramRelPk;
+            self.oldRecord.gprojectProgramRelPk = e.data.gprojectProgramRelPk;
             self.gridDataCopyBeforeInserting = angular.copy(self.projectToProgramRelationGridData);
         };
 
@@ -361,7 +361,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
             }
             if (!exists) {
                 var ProjectProgramRel = {
-                    "gProjectProgramRelPk": 0,
+                    "gprojectProgramRelPk": 0,
                     "project": this.domain.selectedProject.project,
                     "programCode": data[i].programCode,
                     "revisedBy": this.userData.loginId,
@@ -370,9 +370,9 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
                     "origBusinessUnit": data[i].businessUnit,
                 };
                 params.gProjectProgramRel.push(ProjectProgramRel);
-                params.oldRecordKey = this.oldRecord.gProjectProgramRelPk ? this.oldRecord.gProjectProgramRelPk : 0;
+                params.oldRecordKey = this.oldRecord.gprojectProgramRelPk ? this.oldRecord.gprojectProgramRelPk : 0;
             } else {
-                if (data[i].gProjectProgramRelPk == 0) {
+                if (data[i].gprojectProgramRelPk == 0) {
                     this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
                     angular.element('#projectToProgramRelWarningModal').modal('show');
                     this.relationDataEdited = true;
