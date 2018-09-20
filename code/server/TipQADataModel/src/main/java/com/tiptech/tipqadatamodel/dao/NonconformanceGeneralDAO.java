@@ -1,14 +1,19 @@
 // LINT_TAG 72F527FCD1AE80F9B06C96EDBF3096CD7DD65A0EC1EAABDBB5B01000C2BA57E6
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
 import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -17,6 +22,8 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -510,6 +517,214 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         cr.add(Restrictions.in("businessUnit", businessUnit));
         GDefectCodes factoryDefectData = (GDefectCodes) cr.uniqueResult();
         return factoryDefectData;
+    }
+    
+    public List<GFactoryOperationRel> getFactoryOperationData(String factoryCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GFactoryOperationRel.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<GFactoryOperationRel> factoryOperationData = cr.list();
+        return factoryOperationData;
+    }
+    
+    public GOperation getOperationCodeData(String operationCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GOperation.class);
+        cr.add(Restrictions.eq("operationCode", operationCode));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GOperation factoryOperationData = (GOperation) cr.uniqueResult();
+        return factoryOperationData;
+    }
+
+    public Boolean deleteFactoryToOperationCode(Long gFactoryOperationRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_FACTORY_OPERATION_REL \n"
+                + "WHERE G_FACTORY_OPERATION_REL_PK = :G_FACTORY_OPERATION_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_FACTORY_OPERATION_REL_PK", gFactoryOperationRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateFactoryToOperation(GFactoryOperationRel gFactoryOperationRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gFactoryOperationRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+     public List<NcGeneralProcessDataDTO> getProcessList(String processCode, List<String> businessUnits) {
+        List<NcGeneralProcessDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT PROCESS_CODE, BUSINESS_UNIT \n");
+        sql.append(" FROM G_PROCESS_CODES \n");
+        if (!StringHelper.isNullorEmpty(processCode)) {
+            sql.append(" WHERE PROCESS_CODE = :processCode \n");
+        } else {
+            sql.append(" WHERE PROCESS_CODE IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" ORDER BY PROCESS_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(processCode)) {
+            query.setParameter("contract", processCode);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralProcessDataDTO temp = new NcGeneralProcessDataDTO();
+            temp.setProcessCode((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
+    public List<GProcessToDefectRel> getProcessDefectData(String processCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProcessToDefectRel.class);
+        cr.add(Restrictions.eq("processCode", processCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<GProcessToDefectRel> processDefectData = cr.list();
+        return processDefectData;
+    }
+
+    public Boolean deleteProcessDefectData(Long gProcessToDefectRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_PROCESS_TO_DEFECT_REL \n"
+                + "WHERE G_PROCESS_TO_DEFECT_REL_PK = :G_PROCESS_TO_DEFECT_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_PROCESS_TO_DEFECT_REL_PK", gProcessToDefectRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateProcessDefectData(GProcessToDefectRel gProcessToDefectRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gProcessToDefectRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<NcGeneralProgramDataDTO> getProgramList(String programCode, List<String> businessUnits) {
+        List<NcGeneralProgramDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT \n");
+        sql.append(" FROM G_PROGRAM_CODE \n");
+        if (!StringHelper.isNullorEmpty(programCode)) {
+            sql.append(" WHERE PROGRAM_CODE = :programCode \n");
+        } else {
+            sql.append(" WHERE PROGRAM_CODE IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" ORDER BY PROGRAM_CODE \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(programCode)) {
+            query.setParameter("programCode", programCode);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralProgramDataDTO temp = new NcGeneralProgramDataDTO();
+            temp.setProgramCode((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
+    public List<GProgramProjectRel> getProgramProjectData(String programCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GProgramProjectRel.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<GProgramProjectRel> programProjectData = cr.list();
+        return programProjectData;
+    }
+
+    public GContract getProjectCodeData(String project, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContract.class);
+        cr.add(Restrictions.eq("project", project));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GContract projectData = (GContract) cr.uniqueResult();
+        return projectData;
+    }
+
+    public Boolean deleteProgramProjectData(Long gProgramProjectRelPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM G_PROGRAM_PROJECT_REL \n"
+                + "WHERE G_PROGRAM_PROJECT_REL_PK = :G_PROGRAM_PROJECT_REL_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("G_PROGRAM_PROJECT_REL_PK", gProgramProjectRelPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateProgramToProjectData(GProgramProjectRel gProgramProjectRel) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(gProgramProjectRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
     }
     
 }
