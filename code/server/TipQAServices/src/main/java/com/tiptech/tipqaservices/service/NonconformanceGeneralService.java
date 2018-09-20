@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -38,6 +39,7 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
@@ -45,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessToDefectRelDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramProjectRelDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
@@ -78,6 +81,9 @@ import com.tiptech.tipqaservices.dto.ProgramListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -642,7 +648,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         for (int i = 0; i < request.getgProgramProjectRel().size(); i++) {
             GContract projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(request.getgProgramProjectRel().get(i).getProject(), request.getgProgramProjectRel().get(i).getBusinessUnit());
             if (request.getOldRecordKey() != 0) {
-                nonconformanceGeneralDAO.deleteProgramProjectData(request.getOldRecordKey());
+                nonconformanceGeneralDAO.deleteProgramToProjectCode(request.getOldRecordKey());
             }
             if (!isNull(projectCodeData)) {
                 nonconformanceGeneralDAO.saveUpdateProgramToProjectData(request.getgProgramProjectRel().get(i));
@@ -656,16 +662,25 @@ public class NonconformanceGeneralService extends BaseDAO {
         return response;
     }
 
-    public ProgramProjectDataResponseDTO deleteProcessToDefectCode(ProgramProjectRelDeleteRequestDTO request) {
+    public ProgramProjectDataResponseDTO deleteProgramToProjectCode(ProgramProjectRelDeleteRequestDTO request) {
         ProgramProjectDataResponseDTO response = new ProgramProjectDataResponseDTO();
 
-        nonconformanceGeneralDAO.deleteProgramProjectData(request.getGProgramProjectRelPk());
+        nonconformanceGeneralDAO.deleteProgramToProjectCode(request.getGProgramProjectRelPk());
         ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
         programListRequestDTO.setProgramCode(request.getProgramCode());
         response = getProgramProjectData(programListRequestDTO);
 
         return response;
     }
+    
+    public ProjectListResponseDTO getProjectList(ProjectListRequestDTO request) {
+        ProjectListResponseDTO response = new ProjectListResponseDTO();
 
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralProjectDataDTO> projectList = nonconformanceGeneralDAO.getProjectList(request.getProject(), businessUnits);
+        response.setProjectList(projectList);
 
+        return response;
+    }
+    
 }

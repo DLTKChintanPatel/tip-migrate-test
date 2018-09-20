@@ -43,6 +43,9 @@ import com.tiptech.tipqaservices.dto.ProgramListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
@@ -634,14 +637,31 @@ public class NonconformanceGeneralController {
         return response;
     }
 
-    @RequestMapping(value = "/ncGeneral/deleteProcessToDefectCode", method = RequestMethod.PUT)
+    @RequestMapping(value = "/ncGeneral/deleteProgramToProjectCode", method = RequestMethod.PUT)
     public @ResponseBody
-    ProgramProjectDataResponseDTO deleteProcessToDefectCode(@RequestBody ProgramProjectRelDeleteRequestDTO req) {
+    ProgramProjectDataResponseDTO deleteProgramToProjectCode(@RequestBody ProgramProjectRelDeleteRequestDTO req) {
         ProgramProjectDataResponseDTO response = null;
         try {
-            response = nonconformanceGeneralService.deleteProcessToDefectCode(req);
+            response = nonconformanceGeneralService.deleteProgramToProjectCode(req);
         } catch (Exception e) {
             response = new ProgramProjectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getProjectList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectListResponseDTO getProjectList(@RequestBody ProjectListRequestDTO req) {
+        ProjectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProjectList(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
