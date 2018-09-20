@@ -322,7 +322,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             this.saveDefectToFactoryRel(data);
         } else {
             this.LocationGridkey.factoryCode = data[0].factoryCode;
-            this.LocationGridkey.description = data[0].factoryDesc;
+            this.LocationGridkey.factoryDesc = data[0].factoryDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;

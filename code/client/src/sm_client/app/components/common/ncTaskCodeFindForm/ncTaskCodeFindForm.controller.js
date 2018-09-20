@@ -18,7 +18,7 @@ class NcTaskCodeFindFormController {
 
 
         this.taskCodeAttachSettings = {
-            "isViewOnly": false,
+            "isViewOnly": true,
             "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,

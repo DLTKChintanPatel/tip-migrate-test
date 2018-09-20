@@ -322,8 +322,8 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             this.saveContractToLocationRel(data);
         } else {
             this.LocationGridkey.locateCode = data[0].locateCode;
-            this.LocationGridkey.description = data[0].locateCodeDesc;
-            this.LocationGridkey.revisedBy = this.userData.loginId;
+            this.LocationGridkey.locateCodeDesc = data[0].locateCodeDesc;
+            this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateRevised = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;

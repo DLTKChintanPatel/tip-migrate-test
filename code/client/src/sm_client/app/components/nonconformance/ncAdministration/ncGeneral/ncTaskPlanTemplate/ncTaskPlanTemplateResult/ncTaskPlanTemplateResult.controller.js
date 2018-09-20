@@ -105,9 +105,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 angular.element('#taskCodeDataWarningModal').modal('show');
             }
         });
-
+        let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField;
         this.taskCodeAttachSettings = {
-            "isViewOnly": false,
+            "isViewOnly": isAttachmentViewOnly,
             "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,

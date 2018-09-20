@@ -324,9 +324,9 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             this.saveFactoryToOperationRel(data);
         } else {
             this.OperationGridkey.operationCode = data[0].operationCode;
-            this.OperationGridkey.description = data[0].operationDesc;
-            this.OperationGridkey.revisedBy = this.userData.loginId;
-            this.OperationGridkey.dateRevised = this.getCurrentDate();
+            this.OperationGridkey.operationDesc = data[0].operationDesc;
+            this.OperationGridkey.whoModified = this.userData.loginId;
+            this.OperationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

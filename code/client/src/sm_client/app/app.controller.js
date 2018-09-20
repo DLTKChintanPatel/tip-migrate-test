@@ -2907,6 +2907,11 @@ class AppController extends ComponentController {
                                         "name": lang.PROCESS_TO_DEFECT_RELATION ,
                                         "url": "app.processtodefectrelation.processtodefectrelationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmProgramToProject199'),
+                                        "name": lang.PROGRAM_TO_PROJECT_RELATION ,
+                                        "url": "app.programtoprojectrelation.programtoprojectrelationquery"
+                                    },
                                 ]
                             }
                         ]

@@ -322,9 +322,9 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             this.saveDefectLocationToDefectRel(data);
         } else {
             this.DefectGridkey.defectCode = data[0].defectCode;
-            this.DefectGridkey.description = data[0].defLongDesc;
-            this.DefectGridkey.revisedBy = this.userData.loginId;
-            this.DefectGridkey.dateRevised = this.getCurrentDate();
+            this.DefectGridkey.defLongDesc = data[0].defLongDesc;
+            this.DefectGridkey.whoModified = this.userData.loginId;
+            this.DefectGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

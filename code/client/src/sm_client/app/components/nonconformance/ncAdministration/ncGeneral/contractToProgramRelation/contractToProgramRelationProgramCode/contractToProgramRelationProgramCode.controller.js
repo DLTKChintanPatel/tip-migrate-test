@@ -322,9 +322,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             this.saveContractToProgramRel(data);
         } else {
             this.LocationGridkey.programCode = data[0].programCode;
-            this.LocationGridkey.description = data[0].programDesc;
-            this.LocationGridkey.revisedBy = this.userData.loginId;
-            this.LocationGridkey.dateRevised = this.getCurrentDate();
+            this.LocationGridkey.programDesc = data[0].programDesc;
+            this.LocationGridkey.whoModified = this.userData.loginId;
+            this.LocationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
