@@ -23,8 +23,10 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.contractProgramData) {
+        if (this.domain.contractProgramData.length > 0) {
             this.contractToProgramRelationGridData = this.domain.contractProgramData;
+        }else{
+            this.loadContractToProgramData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     angular.element('#contractToProgramRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractProgramData = data.data.contractProgramData;
-                    this.contractToProgramRelationGridData = data.data.contractProgramData;
+                    if(data.data.contractProgramData){
+                        this.domain.contractProgramData = data.data.contractProgramData;
+                    }else{
+                        this.domain.contractProgramData = [];
+                    }
+                    this.contractToProgramRelationGridData = this.domain.contractProgramData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

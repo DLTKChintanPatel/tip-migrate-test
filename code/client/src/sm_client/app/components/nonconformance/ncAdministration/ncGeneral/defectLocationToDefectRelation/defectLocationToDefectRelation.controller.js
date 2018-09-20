@@ -33,7 +33,12 @@ class DefectLocationToDefectRelationController extends ComponentController {
                     angular.element('#generalDefectLocationWarningModal').modal('show');
                 }
                 else {
-                    this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                    if(data.data.defectLocationDefectData){
+                        this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                    }else{
+                        this.domain.defectLocationDefectData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToDefectCodeRelTab();
                     } else {

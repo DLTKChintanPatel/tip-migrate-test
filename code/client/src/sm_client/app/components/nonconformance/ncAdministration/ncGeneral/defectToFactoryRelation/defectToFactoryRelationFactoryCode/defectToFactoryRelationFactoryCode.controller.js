@@ -25,6 +25,8 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
 
         if (this.domain.defectFactoryData) {
             this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
+        }else{
+            this.loadDefectToFactoryData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     angular.element('#defectToFactoryRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.defectFactoryData = data.data.defectFactoryData;
-                    this.defectToFactoryRelationGridData = data.data.defectFactoryData;
+                    if(data.data.defectFactoryData){
+                        this.domain.defectFactoryData = data.data.defectFactoryData;
+                    }else{
+                        this.domain.defectFactoryData = [];
+                    }
+                    this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

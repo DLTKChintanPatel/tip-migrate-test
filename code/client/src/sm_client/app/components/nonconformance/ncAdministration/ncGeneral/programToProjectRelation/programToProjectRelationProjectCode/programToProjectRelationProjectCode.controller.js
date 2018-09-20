@@ -23,8 +23,10 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.programProjectData) {
+        if (this.domain.programProjectData.length > 0) {
             this.programToProjectRelationGridData = this.domain.programProjectData;
+        }else{
+            this.loadProgramToProjectData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                     angular.element('#programToProjectRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.programProjectData = data.data.programProjectData;
-                    this.programToProjectRelationGridData = data.data.programProjectData;
+                    if(data.data.programProjectData){
+                        this.domain.programProjectData = data.data.programProjectData;
+                    }else{
+                        this.domain.programProjectData = [];
+                    }
+                    this.programToProjectRelationGridData = this.domain.programProjectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -336,7 +342,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         this.newRec = this.selectedRelationIndex;
 
         let params = {
-            "gContractLocationRel": [],
+            "gProgramProjectRel": [],
             "programCode": null
         };
         for (var i = 0; i < data.length; i++) {
@@ -363,7 +369,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };
-                params.gContractLocationRel.push(ContractLocationRel);
+                params.gProgramProjectRel.push(ContractLocationRel);
                 params.oldRecordKey = this.oldRecord.gprogramProjectRelPk ? this.oldRecord.gprogramProjectRelPk : 0;
             } else {
                 if (data[i].gprogramProjectRelPk == 0) {

@@ -33,7 +33,12 @@ class ProcessToDefectRelationController extends ComponentController {
                     angular.element('#generalProcessDefectWarningModal').modal('show');
                 }
                 else {
-                    this.domain.ProcessDefectData = data.data.ProcessDefectData;
+                    if(data.data.processDefectData){
+                        this.domain.processDefectData = data.data.processDefectData;
+                    }else{
+                        this.domain.processDefectData = [];
+                    }
+
                     if (onClick) {
                         this.navigateToDefectCodeRelTab();
                     } else {

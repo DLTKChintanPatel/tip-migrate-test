@@ -33,7 +33,12 @@ class DefectToFactoryRelationController extends ComponentController {
                     angular.element('#generalDefectFactoryWarningModal').modal('show');
                 }
                 else {
-                    this.domain.defectFactoryData = data.data.defectFactoryData;
+                    if(data.data.defectFactoryData){
+                        this.domain.defectFactoryData = data.data.defectFactoryData;                               
+                    }else{
+                        this.domain.defectFactoryData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToFactoryCodeRelTab();
                     } else {

@@ -23,8 +23,10 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.contractLocationData) {
+        if (this.domain.contractLocationData.length > 0) {
             this.contractToLocationRelationGridData = this.domain.contractLocationData;
+        }else{
+            this.loadContractToLocationData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     angular.element('#contractToLocationRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractLocationData = data.data.contractLocationData;
-                    this.contractToLocationRelationGridData = data.data.contractLocationData;
+                    if(data.data.contractLocationData){
+                        this.domain.contractLocationData = data.data.contractLocationData;
+                    }else{
+                        this.domain.contractLocationData = [];
+                    }  
+                    this.contractToLocationRelationGridData = this.domain.contractLocationData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

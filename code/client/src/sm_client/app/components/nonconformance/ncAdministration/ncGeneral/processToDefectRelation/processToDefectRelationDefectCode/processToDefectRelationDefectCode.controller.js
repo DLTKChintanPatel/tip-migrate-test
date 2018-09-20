@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
-import { openDefectCodeFindForm } from '../../../../../common/locationFindForm/locationFindForm.controller';
+import { openDefectCodeFindForm } from '../../../../../common/defectCodeFindForm/defectCodeFindForm.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
@@ -23,8 +23,10 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.ProcessDefectData) {
-            this.processToDefectRelationGridData = this.domain.ProcessDefectData;
+        if (this.domain.processDefectData.length > 0) {
+            this.processToDefectRelationGridData = this.domain.processDefectData;
+        }else{
+            this.loadProcessToDefectData()
         }
 
         this.relationDataEdited = false;
@@ -41,7 +43,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
 
         var self = this;
         $scope.$on('PROCESS_CODE_CHANGED', function (event, arg) {
-            self.processToDefectRelationGridData = self.domain.ProcessDefectData;
+            self.processToDefectRelationGridData = self.domain.processDefectData;
             if (self.processToDefectRelationGridData && self.processToDefectRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;
                 self.selectedRelation = self.processToDefectRelationGridData[self.selectedRelationIndex];
@@ -87,8 +89,13 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     angular.element('#processToDefectRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.ProcessDefectData = data.data.ProcessDefectData;
-                    this.processToDefectRelationGridData = data.data.ProcessDefectData;
+                    if(data.data.processDefectData){
+                        this.domain.processDefectData = data.data.processDefectData;
+                    }else{
+                        this.domain.processDefectData = [];
+                    }
+                    
+                    this.processToDefectRelationGridData = this.domain.processDefectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -142,7 +149,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
                 }
-                this.processToDefectRelationGridData = data.data.ProcessDefectData;
+                this.processToDefectRelationGridData = data.data.processDefectData;
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
@@ -316,7 +323,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         openDefectCodeFindForm(this, findFormParams, true);
     }
 
-    locationFindFormGridClickOK(data) {
+    defectCodeFindFormGridClickOK(data) {
         angular.element('#defectCodeFindForm').modal('hide');
         if (this.multiSelectDefectFindForm) {
             this.saveProcessToDefectRel(data);
@@ -338,7 +345,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         this.newRec = this.selectedRelationIndex;
 
         let params = {
-            "gProcessDefectRel": [],
+            "gProcessToDefectRel": [],
             "processCode": null
         };
         for (var i = 0; i < data.length; i++) {
@@ -365,7 +372,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };
-                params.gProcessDefectRel.push(ContractLocationRel);
+                params.gProcessToDefectRel.push(ContractLocationRel);
                 params.oldRecordKey = this.oldRecord.gprocessToDefectRelPk ? this.oldRecord.gprocessToDefectRelPk : 0;
             } else {
                 if (data[i].gprocessToDefectRelPk == 0) {
@@ -400,7 +407,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                         this.relationNewRecord = false;
                         this.multiSelectDefectFindForm = false;
                     }
-                    this.processToDefectRelationGridData = result.data.ProcessDefectData;
+                    this.processToDefectRelationGridData = result.data.processDefectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });

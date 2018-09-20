@@ -33,7 +33,12 @@ class ProgramToProjectRelationController extends ComponentController {
                     angular.element('#generalProgramProjectWarningModal').modal('show');
                 }
                 else {
-                    this.domain.programProjectData = data.data.programProjectData;
+                    if(data.data.programProjectData){
+                        this.domain.programProjectData = data.data.programProjectData;
+                    }else{
+                        this.domain.programProjectData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToProjectCodeRelTab();
                     } else {

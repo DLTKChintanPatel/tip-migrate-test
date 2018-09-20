@@ -3679,8 +3679,8 @@ class DataService {
         return this.doPut( 'ncGeneral/saveProgramToProjectCode', params );
     }
 
-    deleteProcessToDefectCode ( params ) {
-        return this.doPut( 'ncGeneral/deleteProcessToDefectCode', params );
+    deleteProgramToProjectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToProjectCode', params );
     }
 
     static factory ( $q, $http, restService ) {

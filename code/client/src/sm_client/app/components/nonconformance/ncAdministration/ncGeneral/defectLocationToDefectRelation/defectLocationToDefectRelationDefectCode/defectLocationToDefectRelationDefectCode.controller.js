@@ -23,8 +23,10 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.defectLocationDefectData) {
+        if (this.domain.defectLocationDefectData.length > 0) {
             this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
+        }else{
+            this.loadDefectLocationToDefectData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
-                    this.defectLocationToDefectRelationGridData = data.data.defectLocationDefectData;
+                    if(data.data.defectLocationDefectData){
+                        this.domain.defectLocationDefectData = data.data.defectLocationDefectData;
+                    }else{
+                        this.domain.defectLocationDefectData = [];
+                    }
+                    this.defectLocationToDefectRelationGridData = this.domain.defectLocationDefectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
