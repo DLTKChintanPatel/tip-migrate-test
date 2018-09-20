@@ -33,7 +33,12 @@ class ContractToLocationRelationController extends ComponentController {
                     angular.element('#generalContractLocationWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractLocationData = data.data.contractLocationData;
+                    if(data.data.contractLocationData){
+                        this.domain.contractLocationData = data.data.contractLocationData;
+                    }else{
+                        this.domain.contractLocationData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToLocationCodeRelTab();
                     } else {

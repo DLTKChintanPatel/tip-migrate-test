@@ -33,7 +33,11 @@ class FactoryToOperationRelationController extends ComponentController {
                     angular.element('#generalfactoryoperationWarningModal').modal('show');
                 }
                 else {
-                    this.domain.factoryOperationData = data.data.factoryOperationData;
+                    if( data.data.factoryOperationData ){
+                        this.domain.factoryOperationData = data.data.factoryOperationData;
+                    }else{
+                        this.domain.factoryOperationData = [];
+                    }        
                     if (onClick) {
                         this.navigateToOperationCodeRelTab();
                     } else {

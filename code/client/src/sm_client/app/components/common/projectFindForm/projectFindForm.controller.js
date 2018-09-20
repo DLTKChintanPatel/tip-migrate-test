@@ -5,6 +5,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 
 var parentScope = {};
 var lookupParams = {};
+var multiSelect = false;
 
 class ProjectFindFormController{
 	constructor($stateParams, $state, $q, $scope, dataService){
@@ -70,7 +71,12 @@ class ProjectFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'single' );
+            }   
             var dataGrid = getGridInstance(this.projectListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -147,15 +153,27 @@ class ProjectFindFormController{
 
 }
 
-export function openProjectFindForm(pageScope, params){
+export function openProjectFindForm(pageScope, params, selectionModeMultiple){
     angular.element('#fprojQuery').trigger('click');
     parentScope = pageScope;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
+
     openTab(event, 'findProjectQuery');
     if (params) {
         lookupParams = params;
     } else {
         lookupParams ={};
     }
+
 }
 
 export default ProjectFindFormController;

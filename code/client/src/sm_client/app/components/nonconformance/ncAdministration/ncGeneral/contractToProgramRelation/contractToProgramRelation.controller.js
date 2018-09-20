@@ -33,7 +33,12 @@ class ContractToProgramRelationController extends ComponentController {
                     angular.element('#generalContractProgramWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractProgramData = data.data.contractProgramData;
+                    if(data.data.contractProgramData){
+                        this.domain.contractProgramData = data.data.contractProgramData;
+                    }else{
+                        this.domain.contractProgramData = [];
+                    }
+                    
                     if (onClick) {
                         this.navigateToProgramCodeRelTab();
                     } else {

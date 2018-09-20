@@ -63,7 +63,7 @@ class ProgramFindFormController{
             }
             else{
                 this.programListGridConfig = this.getProgramListGridConfig();
-                this.programListGridData = data.data.programCodes;
+                this.programListGridData = data.data.programList;
                 if(!this.programListGridData || !(this.programListGridData.length > 0) ){
                     this.isOKDisabled = true
                 }
