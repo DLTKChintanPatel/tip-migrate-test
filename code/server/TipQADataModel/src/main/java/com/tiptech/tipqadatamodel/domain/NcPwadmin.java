@@ -65,7 +65,8 @@ public class NcPwadmin  implements java.io.Serializable {
      private String alwEditWoRevCls;
      private String allowMarkDispActionComp;
      private String allowMarkDispInspectComp;
-
+     private String allowViewPurchDetailsBtn;
+     
     public NcPwadmin() {
     }
 
@@ -523,6 +524,12 @@ public class NcPwadmin  implements java.io.Serializable {
         this.allowMarkDispInspectComp = allowMarkDispInspectComp;
     }
 
+    public String getAllowViewPurchDetailsBtn() {
+        return allowViewPurchDetailsBtn;
+    }
+
+    public void setAllowViewPurchDetailsBtn(String allowViewPurchDetailsBtn) {
+        this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
+    }
+
 }
-
-
