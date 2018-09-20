@@ -176,8 +176,7 @@ public class GRouteCodeDAO {
             tx.setTimeout(1000); 
             if(isNew){
                 session.save(operationStep);
-            }
-            else{
+            } else{
                 session.update(operationStep);
             }
             tx.commit(); 

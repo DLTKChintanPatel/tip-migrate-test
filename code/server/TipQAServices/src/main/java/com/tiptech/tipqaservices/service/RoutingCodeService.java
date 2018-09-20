@@ -143,6 +143,7 @@ public class RoutingCodeService {
                op.setRouteCode(routeNew.getRouteCode());
                op.setRouteNumber(routeNew.getRouteNumber());
                op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
+               op.setBusinessUnit(routeNew.getBusinessUnit());
                routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
            }
            

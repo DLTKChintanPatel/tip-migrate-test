@@ -380,8 +380,9 @@ public class LoginController {
     }
     
     @RequestMapping(value = "/iframe/getLangProps", method = RequestMethod.PUT)
-    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException { 
-            return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
+    public Object iframegetLangProps(@RequestBody getLanguageRequestDTO languageDTO) throws FileNotFoundException, IOException {
+        PropertyUtil.resetLoadedUIStrings();
+        return PropertyUtil.getAllPropertyObjectsAsJSON(context.getRealPath(""), languageDTO.getLanguage());
    }
     //mob: Added logout to cleanup GAudit
 

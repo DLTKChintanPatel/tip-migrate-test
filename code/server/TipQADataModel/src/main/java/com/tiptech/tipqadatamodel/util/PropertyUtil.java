@@ -129,7 +129,9 @@ public final class PropertyUtil {
         }
         return propertyObjectAsJSON;
     }
-        
+    public static void resetLoadedUIStrings() {
+        languageProperties = null;
+    }    
     public static Object getAllPropertyObjectsAsJSON(String contextPath, String extensionOfLanguageToUpload) {
         Object propertyObjectAsJSON = "ERROR";
         if (contextPath == null || contextPath.trim().length() <= 0) {

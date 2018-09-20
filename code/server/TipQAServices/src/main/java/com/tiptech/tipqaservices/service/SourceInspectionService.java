@@ -595,7 +595,7 @@ public class SourceInspectionService {
                 sourceInspectionCriteriaDTO.setSpecGrpOrd(riSetup.getSpecGrpOrd());
                 //Use sample size from ip_result, don't recalculate.
                 //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCriteria.getPlanCode(), ipCriteria.getPercentQty(), new Long(lotQty.longValue()));
-                sourceInspectionCriteriaDTO.setSampleSize(riResult.getSampleSize().longValue());
+                sourceInspectionCriteriaDTO.setSampleSize((riResult.getSampleSize() != null) ? riResult.getSampleSize().longValue(): 0L);
                 if ("S".equals(riResult.getCritType())) {
                     sourceInspectionCriteriaDTO.setPeriodType(riCriteria.getPeriodType());
                 }
@@ -632,7 +632,7 @@ public class SourceInspectionService {
                     //sourceInspectionCriteriaDTO.setMinimumDecimalPrecision(riCommCrit.getMinDecimalPrecision());
                     //Use sample size from ip_result, don't recalculate.
                     //BigDecimal sampleSize = CalculationHelper.calculateSamplingValues(ipCommCrit.getPlanCode(), ipCommCrit.getPercentQty(), new Long(lotQty.longValue()));
-                    sourceInspectionCriteriaDTO.setSampleSize(riResult.getSampleSize().longValue());
+                    sourceInspectionCriteriaDTO.setSampleSize((riResult.getSampleSize() != null) ? riResult.getSampleSize().longValue(): 0L);
                 }
             }
 
