@@ -161,7 +161,7 @@ class mdRoutingQueryController extends mdRoutingController {
 
     selectOperationFind(rowData){
         angular.element('#operationQuery').modal('hide');
-        this.queryData.operationCode = rowData.operationCode;
+        this.queryData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {

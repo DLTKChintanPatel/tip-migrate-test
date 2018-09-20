@@ -980,10 +980,10 @@ class FaiInspectController extends FaiController {
     }
     selectOperationFind ( selectRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        if ( this.domain.currentRecord.operationCode != selectRow.operationCode ) {
+        if ( this.domain.currentRecord.operationCode != selectRow[0].operationCode ) {
             this.valChanged();
         }
-        this.domain.currentRecord.operationCode = selectRow.operationCode;
+        this.domain.currentRecord.operationCode = selectRow[0].operationCode;
     }
 
     openFactoryFind () {

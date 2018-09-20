@@ -80,7 +80,7 @@ class OperationToCommonQueryController extends OperationToCommonRelationControll
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.operationCode = rowData.operationCode;
+        this.operationCode = rowData[0].operationCode;
     }
 }
 

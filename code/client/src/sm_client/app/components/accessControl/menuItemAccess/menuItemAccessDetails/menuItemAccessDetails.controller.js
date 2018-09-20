@@ -2,6 +2,18 @@
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
+import GridController from '../../../grid/grid.controller';
+import {
+    gridGetSelectedRowKeys,
+    getGridInstance,
+    gridDoubleClick,
+    getQueryConfig,
+    getToolBarConfig,
+    initGridStateStoring
+} from '../../../grid/grid.controller';
+import lodash from 'lodash';
+import {openAccessControlModule} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
+import { openNonConformanceModule } from "../../../common/moduleSetup/nonConformanceModule/nonConformanceModule.controller";
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout) {
@@ -15,6 +27,359 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
+        }
+        this.defaultAccessType = "N";
+        this.accessTypeOptions = ["E", "V", "N"];
+        this.domain.accessTypeChanged = false;
+        if (!this.domain.currentSelectedModule) {
+            $state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+        }
+
+        this.unChangedMenuItemAccessData = [];
+        this.menuItemAccessListGridCanEdit = true;
+        this.menuItemAccessListGridContainer = this.enums.MENU_ITEM_ACCESS_GRID_CONTAINER;
+        this.menuItemAccessListGenericName = this.enums.MENU_ITEM_ACCESS_GENERIC_NAME;
+        this.currentSelectedMenuItemAccessRecord = null;
+        this.currentRecordIndex = 0;
+        this.menuTypeDefinition = {
+            'M': this.vari[0].MAIN_MENU,
+            'S': this.vari[0].SUBMENU,
+            'F': this.vari[0].FORM,
+            'T': this.vari[0].TABSHEET
+        };
+        this.loadMenuItemAccessList();
+        let self = this;
+        $scope.$on('MODULE_TYPE_CHANGED', function (event, arg) {
+            self.initializeGrid();
+        });
+        $scope.$on('SECURITY_GROUP_RECORD_CHANGED', function (event, arg) {
+            self.initializeGrid();
+        });
+    }
+
+    initializeGrid() {
+        this.currentSelectedMenuItemAccessRecord = null;
+        this.currentRecordIndex = 0;
+        this.domain.accessTypeChanged = false;
+        this.loadMenuItemAccessList();
+    }
+
+    confirmCancelChanges() {
+        this.confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
+        angular.element(menuItemAccessDetailsConfirmModal).modal("show");
+    }
+
+    setDefaultAccessType() {
+        // TODO: change all access type setup
+        this.menuItemAccessGridData = this.menuItemAccessGridData.map(menuItem => {
+            if (menuItem.menuType == 'S' || menuItem.menuType == 'M') return menuItem;
+            menuItem.accessType = this.defaultAccessType;
+            return menuItem;
+        });
+        this.domain.accessTypeChanged = true;
+    }
+
+    setRecord(record) {
+        this.currentSelectedMenuItemAccessRecord = record;
+        this.changeSelectedRow();
+    }
+
+    prevRecord() {
+        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1 && this.currentRecordIndex > 0) {
+            this.currentRecordIndex--;
+            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1 && this.currentRecordIndex < this.menuItemAccessGridData.length - 1) {
+            this.currentRecordIndex++;
+            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1) {
+            this.currentRecordIndex = 0;
+            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+        }
+
+    }
+
+    lastRecord() {
+        if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1) {
+            this.currentRecordIndex = this.menuItemAccessGridData.length - 1;
+            this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+        }
+    }
+
+    generateAcModuleAccessListForSave() {
+        let acModuleAccessList = [];
+        let unChangedMenuItemById = {};
+
+        for (let menuItem of this.unChangedMenuItemAccessData) {
+            unChangedMenuItemById[menuItem.menuId] = menuItem;
+        }
+
+        for (let menuItem of this.menuItemAccessGridData) {
+
+            if (menuItem.menuType == 'M' || menuItem.menuType == 'S') continue;
+            if (menuItem.accessType == unChangedMenuItemById[menuItem.menuId].accessType) continue;
+
+            let acModuleAccess = {};
+            if (menuItem.acModuleAccessPk != -1) {
+                acModuleAccess.acModuleAccessPk = menuItem.acModuleAccessPk;
+            }
+            acModuleAccess.securityGroup = menuItem.securityGroup;
+            acModuleAccess.moduleType = menuItem.moduleType;
+            acModuleAccess.accessType = menuItem.accessType;
+            acModuleAccess.acGtsn = (menuItem.acGtsn) ? menuItem.acGtsn : 0;
+            acModuleAccess.menuId = menuItem.menuId;
+            acModuleAccess.businessUnit = menuItem.businessUnit;
+            if (!acModuleAccess.securityGroup) acModuleAccess.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
+            if (!acModuleAccess.businessUnit) acModuleAccess.businessUnit = this.userData.businessUnit;
+            acModuleAccessList.push(acModuleAccess);
+        }
+        return acModuleAccessList;
+    }
+
+    updateModuleAccessKey(moduleAccessChanges) {
+        let moduleAccessById = {};
+        for (let moduleAccess of moduleAccessChanges) {
+            moduleAccessById[moduleAccess.menuId] = moduleAccess;
+        }
+        for (let menuItem of this.menuItemAccessGridData) {
+            if (moduleAccessById.hasOwnProperty(menuItem.menuId)) {
+                menuItem.acModuleAccessPk = moduleAccessById[menuItem.menuId].acModuleAccessPk;
+            }
+        }
+    }
+
+    saveMenuItemAccessList() {
+        const params = {
+            businessUnit: this.userData.businessUnit,
+            securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            moduleType: this.domain.currentSelectedModule,
+            acModuleAccessList: this.generateAcModuleAccessListForSave()
+        };
+        this.menuItemAccessDetailsService.saveMenuItemAccessList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+            } else {
+                if (data.moduleAccessChanges) {
+                    this.updateModuleAccessKey(data.moduleAccessChanges);
+                    this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
+                    this.domain.accessTypeChanged = false;
+                }
+            }
+        });
+    }
+
+    cancelAccessTypeChanges() {
+        this.menuItemAccessGridData = lodash.cloneDeep(this.unChangedMenuItemAccessData);
+        this.domain.accessTypeChanged = false;
+    }
+
+    loadMenuItemAccessList() {
+        const params = {
+            businessUnit: this.userData.businessUnit,
+            securityGroup: this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            moduleType: this.domain.currentSelectedModule
+        };
+        this.menuItemAccessDetailsService.getMenuItemAccessList(params).then(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+            } else {
+                if (data.menuItemAccessList) {
+                    this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
+                    this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
+                    this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
+                } else {
+                    this.menuItemAccessGridData = [];
+                }
+            }
+        });
+    }
+
+    listGetGridConfig(self) {
+        //Load default config from Grid Component
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.menuItemAccessDetailsService.getListGridColumns(self.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = false;
+        gridConfig.export = {
+            enabled: false
+        };
+        gridConfig.editing = {
+            "mode": 'cell',
+            allowUpdating: true,
+        };
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false,
+        };
+        gridConfig.grouping = {
+            "autoExpandAll": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.scrolling = {
+            mode: 'infinite'
+        }
+        gridConfig.height = 500
+        gridConfig.bindingOptions = {
+            dataSource: 'vm.results',
+        }
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = getGridInstance(self.menuItemAccessListGridContainer);
+
+            if (this.menuItemAccessGridData.length > 0) {
+                let lastSelectedRow = self.currentSelectedMenuItemAccessRecord;
+                let keys = dataGrid.getSelectedRowKeys();
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+                    e.component.selectRowsByIndexes(0);
+                    self.menuItemAccessRowData = e.component.getSelectedRowsData(0)[0];
+                    if (self.menuItemAccessRowData) {
+                        this.currentSelectedMenuItemAccessRecord = self.menuItemAccessRowData
+                    }
+                } else if (lastSelectedRow) {
+                    this.changeSelectedRow();
+                }
+            }
+        }
+
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+
+        };
+
+        gridConfig.onRowClick = (e) => {
+            $log.info('onRowClick', e);
+            this.currentSelectedMenuItemAccessRecord = e.data
+            this.currentRecordIndex = this.menuItemAccessGridData.indexOf(e.data);
+            console.log(this);
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns) => {
+            superCustomizeColumns(columns);
+            columns.forEach(function (column) {
+                column.allowEditing = false;
+                if (column.dataField === 'menuItemDesc') {
+                    column.cssClass = "keepSpaces";
+                } else if (column.dataField === 'accessType') {
+                    column.allowEditing = true;
+                }
+            })
+        }
+
+        gridConfig.onEditingStart = (row) => {
+            this.currentSelectedMenuItemAccessRecord = row.data
+            this.currentRecordIndex = this.menuItemAccessGridData.indexOf(row.data);
+            this.changeSelectedRow();
+            if (row.data.menuType == "M" || row.data.menuType == "S") {
+                row.cancel = true;
+            }
+        }
+
+        gridConfig.onRowUpdated = (row) => {
+            this.domain.accessTypeChanged = true;
+        }
+
+        return gridConfig;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.menuItemAccessListGridContainer);
+        dataGrid.selectRows(this.currentSelectedMenuItemAccessRecord, false);
+    }
+
+    processMenuItemDescription(menuItem) {
+        menuItem.menuTypeDefinition = this.menuTypeDefinition[menuItem.menuType];
+        menuItem.menuItemDesc = this.vari[0][menuItem.menuItemDesc];
+        let tabSpace = '\t'; // tab space
+        menuItem.menuItemDesc = tabSpace.repeat(menuItem.level) + menuItem.menuItemDesc;
+    }
+
+    traversingTree(node, childList, hierarchyList, menuItemByMenuId) {
+        hierarchyList.push(node);
+        this.processMenuItemDescription(node);
+
+        for (let childId of childList[node.menuId]) {
+            let child = menuItemByMenuId[childId];
+            child.level = node.level + 1;
+            this.traversingTree(child, childList, hierarchyList, menuItemByMenuId);
+        }
+    }
+
+    topologicalSort(nodeId, childList, visited, list) {
+        visited[nodeId] = 1;
+        for (let childId of childList[nodeId]) {
+            if (!visited.hasOwnProperty(childId)) {
+                this.topologicalSort(childId, childList, visited, list);
+            }
+        }
+        list.push(nodeId);
+    }
+
+    buildHierarchyList(menuItems) {
+        let menuItemByMenuId = {};
+        let childList = {};
+
+        for (let menuItem of menuItems) {
+            menuItem.level = 0;
+            menuItemByMenuId[menuItem.menuId] = menuItem;
+            childList[menuItem.menuId] = [];
+        }
+
+        for (let menuItem of menuItems) {
+            const parentId = menuItem.parentMenuId;
+            if (childList.hasOwnProperty(parentId)) {
+                childList[parentId].push(menuItem.menuId);
+            }
+        }
+
+        let topoSortList = [];
+        let visited = {};
+        for (let menuId in menuItemByMenuId) {
+            if (!visited.hasOwnProperty(menuId)) {
+                this.topologicalSort(menuId, childList, visited, topoSortList);
+            }
+        }
+        topoSortList.reverse();
+
+        let hierarchyList = [];
+        for (let menuId of topoSortList) {
+            let menuItem = menuItemByMenuId[menuId];
+            if (menuItem.level === 0) {
+                this.traversingTree(menuItem, childList, hierarchyList, menuItemByMenuId);
+            }
+        }
+
+        hierarchyList = hierarchyList.sort((itemA, itemB) => {
+            return itemA.moduleSeq - itemB.moduleSeq;
+        });
+
+        return hierarchyList;
+    }
+
+    openModuleSetup() {
+        switch (this.domain.currentSelectedModule) {
+            case "AC":
+                {
+                    openAccessControlModule(this);
+                    break;
+                }
+            case "NC":
+                {
+                    openNonConformanceModule(this);
+                    break;
+                }
         }
     }
 

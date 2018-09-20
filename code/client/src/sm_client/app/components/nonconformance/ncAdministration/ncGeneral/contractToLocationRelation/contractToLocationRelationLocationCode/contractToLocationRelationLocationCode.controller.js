@@ -41,7 +41,6 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
 
         var self = this;
         $scope.$on('CONTRACT_CHANGED', function (event, arg) {
-            self.loadContractToLocationData();
             self.contractToLocationRelationGridData = self.domain.contractLocationData;
             if (self.contractToLocationRelationGridData && self.contractToLocationRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;
@@ -269,7 +268,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     col.validationRules = [
                         {
                             type: "required",
-                           // message: self.vari[0].ENTER_VALID_LOCATION_CODE
+                            message: self.vari[0].ENTER_VALID_LOCATION_CODE
                         },
                     ];
                 }
@@ -350,7 +349,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].locateCode && (this.gridDataCopyBeforeInserting[j].locateCode == data[i].locateCode)) {
                     exists = true;
                     break;
-                } else if (this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
+                } else if (this.multiSelectLocationFindForm && this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
                     exists = true;
                     break;
                 }
@@ -374,7 +373,6 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     angular.element('#contractToLocationRelWarningModal').modal('show');
                     this.relationDataEdited = true;
                     this.relationNewRecord = true;
-                    // this.contractToLocationRelationGridData = this.selectedRelationCopy;
 
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_LOCATION_REL_EXIST

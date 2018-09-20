@@ -2645,7 +2645,7 @@ class IpInspectResultController extends IpInspectController {
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
         if ( selectedRow ) {
-            this.tccData.operationCode = selectedRow.operationCode;
+            this.tccData.operationCode = selectedRow[0].operationCode;
         }
     }
 

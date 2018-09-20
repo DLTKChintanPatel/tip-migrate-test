@@ -3036,7 +3036,14 @@ class DataService {
     getLoginIdQueryResult ( params ) {
         return this.doPut( 'getloginidqueryresult', params );
     }
+    // Supplier Access
+    getLoginIdSupplierAccess ( params ) {
+        return this.doPut( 'getLoginIdSupplierAccess', params );
+    }
 
+    saveOrUpdateAccessControlModule( params ) {
+        return this.doPut( 'saveaccesscontrolmoduledata', params );
+    }
     getOperationCodeAuditTrail ( params ) {
         return this.doPut( '/getOperationCodeAuditTrail', params );
     }
@@ -3479,6 +3486,14 @@ class DataService {
         return this.doPut('getsecuritygrouplist', params);
     }
 
+    getMenuItemAccessList(params) {
+        return this.doPut('getmenuitemaccesslist', params);
+    }
+
+    saveMenuItemAccessList(params){
+        return this.doPut('savemenuitemaccesslist', params);
+    }
+
     saveUpdateDefectCode( params ){
         return this.doPut( 'cm/updateSaveDefectCode', params );
     }
@@ -3487,7 +3502,7 @@ class DataService {
         return this.doPut( 'ncGeneral/getDefectLocationDefectData', params );
     }
 
-    getDefectLocationList ( params ) {
+    getNcdefectLocationList ( params ) {
         return this.doPut( 'ncGeneral/getDefectLocationList', params );
     }
 
@@ -3572,14 +3587,85 @@ class DataService {
         return this.doPut( 'ncGeneral/getDefectFactoryData', params );
     }
 
-	saveContractToLocationCode ( params ) {
-        return this.doPut( 'ncGeneral/saveContractToLocationCode', params );
+	saveDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/saveDefectToFactoryCode', params );
     }
 
-    deleteContractToLocationCode ( params ) {
-        return this.doPut( 'ncGeneral/deleteContractToLocationCode', params );
+    deleteDefectToFactoryCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteDefectToFactoryCode', params );
     }
 
+    saveUpdateWorkCenter( params ){
+        return this.doPut( 'cm/updateSaveWorkCenter', params );
+    }
+    
+    getModuleSetupData(params) {
+        return this.doPut('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateNonConformanceModule(params) {
+        return this.doPut('savenonconformancemoduledata', params);
+    }
+
+    getWorkOrderTypeList( params ){
+        return this.doPut( 'cm/getWorkOrderTypeList', params );
+    }
+
+    saveUpdateWorkOrderType( params ){
+        return this.doPut( 'cm/updateSaveWorkOrderType', params );
+    }
+
+	getNcFactoryList ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryList', params );
+    }
+
+    getFactoryDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDefectData', params );
+    }
+
+	saveFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDefectCode', params );
+    }
+
+    deleteFactoryToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDefectCode', params );
+    }
+    saveUpdateProgramCode( params ){
+        return this.doPut( 'cm/updateSaveProgramCode', params );
+    }
+
+    getProgramCodeList( params ){
+        return this.doPut( 'cm/getProgramCodeList', params );
+    }
+	
+	
+    getFactoryOperationData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryOperationData', params );
+    }
+
+	saveFactoryToOperationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToOperationCode', params );
+    }
+
+    deleteFactoryToOperationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToOperationCode', params );
+    }
+
+    getProcessList ( params ) {
+        return this.doPut( 'ncGeneral/getProcessList', params );
+    }
+
+    getProcessDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getProcessDefectData', params );
+    }
+
+	saveProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProcessToDefectCode', params );
+    }
+
+    deleteProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProcessToDefectCode', params );
+    }
 
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/

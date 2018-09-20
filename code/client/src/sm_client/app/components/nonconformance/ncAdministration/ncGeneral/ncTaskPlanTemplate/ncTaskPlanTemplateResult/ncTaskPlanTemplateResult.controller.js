@@ -9,7 +9,7 @@ import { openNcTaskCodeFindForm } from '../../../../../common/ncTaskCodeFindForm
 class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     constructor(ncTaskPlanTemplateResultService, dataService, $state, nctaskplantemplatedomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('ncTaskPlanTemplateResult', dataService, nctaskplantemplatedomain, ncTaskPlanTemplateResultService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -85,7 +85,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         });
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
-            self.loadTaskCodeTemplateData();
             self.templateTaskCodeGridData = self.domain.taskPlanTemplateNameData;
             if (self.templateTaskCodeGridData && self.templateTaskCodeGridData.length > 0) {
                 self.selectedTaskCodeIndex = 0;

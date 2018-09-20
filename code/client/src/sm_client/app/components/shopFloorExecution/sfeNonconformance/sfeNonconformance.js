@@ -1,4 +1,4 @@
-// LINT_TAG C0A595845B824A18234F5D509F6F320D02B578B8A949BAF926FFE75B7B5B20B7
+// LINT_TAG 75C202C9EC4DBAC53B0212617CAC939228D8E2C5230D938926E2046C2EA5BBF1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,6 +9,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import ReassigneeFindForm from '../../common/reassigneeFindForm/reassigneeFindForm';
 import InfoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import SfeClock from '../../common/sfeClock/sfeClock';
 import ncList from './sfeNcList/sfeNcList';
 import ncIdentification from './sfeNcIdentification/sfeNcIdentification';
@@ -52,6 +53,7 @@ let sfeNonconformance = angular.module('sfeNonconformance', [
     ncActionHistory.name,
     'reassigneefindform',
     'infodrilldownform',
+    'loginidfindform',
     'sfeclock'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

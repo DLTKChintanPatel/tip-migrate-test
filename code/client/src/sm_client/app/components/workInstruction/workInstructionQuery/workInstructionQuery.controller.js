@@ -383,7 +383,7 @@ class WorkInstructionQueryController extends WorkInstructionController {
 
     selectOperationFind(rowData){
         angular.element('#operationQuery').modal('hide');
-        this.domain.queryData.operationCode = rowData.operationCode;
+        this.domain.queryData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {

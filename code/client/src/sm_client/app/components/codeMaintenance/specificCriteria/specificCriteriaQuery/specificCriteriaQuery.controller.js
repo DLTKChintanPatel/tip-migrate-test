@@ -135,7 +135,7 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.specificcriteriadomain.queryObject.operationCode = rowData.operationCode;
+        this.specificcriteriadomain.queryObject.operationCode = rowData[0].operationCode;
     }
 
     openProcessCodeFindForm () {

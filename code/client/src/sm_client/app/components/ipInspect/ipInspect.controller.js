@@ -2259,7 +2259,7 @@ class IpInspectController extends ComponentController {
 
     selectOperationFind ( rowData ) {
         angular.element( '#operationQuery' ).modal( 'hide' );
-        this.newRec.operation = rowData.operationCode;
+        this.newRec.operation = rowData[0].operationCode;
     }
 
     openWorkCenterFind () {

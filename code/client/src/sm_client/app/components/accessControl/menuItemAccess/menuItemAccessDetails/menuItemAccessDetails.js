@@ -5,6 +5,8 @@ import 'angular-ui';
 import 'angular-ui-router';
 import menuItemAccessDetailsComponent from './menuItemAccessDetails.component';
 import menuItemAccessDetailsService from './menuItemAccessDetails.svc';
+import accessControlModule from '../../../common/moduleSetup/accessControlModule/accessControlModule';
+import nonConformanceModule from '../../../common/moduleSetup/nonConformanceModule/nonConformanceModule';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
@@ -14,7 +16,9 @@ import 'angular-ui-sortable';
 
 let menuItemAccessDetails = angular.module('menuItemAccessDetails', [
         'ui.router',
-        'ui.bootstrap',
+        'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable',
+        accessControlModule.name,
+        nonConformanceModule.name
     ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

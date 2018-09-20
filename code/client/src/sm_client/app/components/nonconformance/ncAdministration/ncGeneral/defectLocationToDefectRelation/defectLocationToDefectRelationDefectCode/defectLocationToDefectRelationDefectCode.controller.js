@@ -9,7 +9,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 class defectLocationToDefectRelationDefectCodeController extends defectLocationToDefectRelationController {
     constructor(defectLocationToDefectRelationDefectCodeService, dataService, $state, defectlocationtodefectrelationdomain, $stateParams, $q, $scope, $compile, $timeout) {
         super('defectLocationToDefectRelationDefectCode', dataService, defectlocationtodefectrelationdomain, defectLocationToDefectRelationDefectCodeService, $state, $stateParams, $q, $scope, $timeout);
-        // super.activate();
+
         this.dataService = dataService;
         this.scope = $scope;
         this.$compile = $compile;
@@ -41,7 +41,6 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
 
         var self = this;
         $scope.$on('DEFECT_LOCATION_CHANGED', function (event, arg) {
-            self.loadDefectLocationToDefectData();
             self.defectLocationToDefectRelationGridData = self.domain.defectLocationDefectData;
             if (self.defectLocationToDefectRelationGridData && self.defectLocationToDefectRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;
@@ -349,7 +348,7 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                 if (!this.multiSelectDefectCodeFindForm && this.gridDataCopyBeforeInserting[j].defectCode && (this.gridDataCopyBeforeInserting[j].defectCode == data[i].defectCode)) {
                     exists = true;
                     break;
-                } else if (this.defectLocationToDefectRelationGridData[j].defectCode == data[i].defectCode) {
+                } else if (this.multiSelectDefectCodeFindForm && this.defectLocationToDefectRelationGridData[j].defectCode == data[i].defectCode) {
                     exists = true;
                     break;
                 }
@@ -372,7 +371,6 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     angular.element('#defectLocationToDefectRelWarningModal').modal('show');
                     this.relationDataEdited = true;
                     this.relationNewRecord = true;
-                    //this.defectLocationToDefectRelationGridData = this.selectedRelationCopy;
 
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_DEFECT_LOCATION_TO_PROGRAM_REL_EXIST

@@ -117,7 +117,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     selectOperationFind(selectRow) {
         angular.element("#OperationFind").modal("hide");
-        this.specificInstructionQuery.operationCode = selectRow.operationCode;
+        this.specificInstructionQuery.operationCode = selectRow[0].operationCode;
     }
     
     openWorkOrderFindForm () {
