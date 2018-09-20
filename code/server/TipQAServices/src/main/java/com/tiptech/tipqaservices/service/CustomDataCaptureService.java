@@ -1,4 +1,4 @@
-// LINT_TAG 95B0E20D81A01B65C76B73520A9A088C1806F101937A0A44AA3C85E0EE1950D4
+// LINT_TAG D5B0B633576AB049BD0321ED83E2793023BB405AAA72780111CCD004276A64C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,8 +53,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.antlr.stringtemplate.StringTemplate;
 import org.apache.logging.log4j.LogManager;
@@ -242,18 +242,24 @@ public class CustomDataCaptureService {
     public CustomElementGetResponseDTO getElementsByCustomRecord(CustomElementGetRequestDTO request) throws SQLException {
         CustomElementGetResponseDTO response = new CustomElementGetResponseDTO();
         GUiCustomRecords latestCustomRecord = customElementDao.getMaxVersionedCustomRecord(request.getModuleFk(), request.getModuleRev(), request.getModuleName());
+        //Get all elements within module type
         List<GUiRecordsToElements> recordsToElementsRel = new ArrayList<>();
         if(latestCustomRecord != null) {
             recordsToElementsRel = customElementDao.getElementsByCustomRecord(latestCustomRecord.getGUiCustomRecordsPk(), request.getScreenName());
         }
-        List<Long> allElementsPk = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
-        Map<Long, GUiRecordsToElements> allElementsMap = recordsToElementsRel.stream().collect(Collectors.toMap(GUiRecordsToElements::getGUiElementsPk, Function.identity()));
+        Set<Long> allElementsPk = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toSet());            
         List<GUiElements> uiElements = new ArrayList<>();
         if(!allElementsPk.isEmpty()) {
-            uiElements = customElementDao.getAllElementsByPk(allElementsPk);
+            List<Long> elimentList = new ArrayList<>(allElementsPk);
+            uiElements = customElementDao.getAllElementsByPk(elimentList);
+        }
+        Map<Long, GUiElements> elementsMap = new HashMap<>();
+        for(GUiElements gUiElement : uiElements) {
+            elementsMap.put(gUiElement.getGUiElementsPk(), gUiElement);
         }
         List<CustomElementDTO> customElementsDto = new ArrayList<>();
-        for(GUiElements element : uiElements){
+        for(GUiRecordsToElements recordToElementRel : recordsToElementsRel){
+            GUiElements element = elementsMap.get(recordToElementRel.getGUiElementsPk());
             CustomElementDTO customElement = new CustomElementDTO();
             String[] propertiesToIgnore = {"attributes"};
             PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
@@ -262,13 +268,8 @@ public class CustomDataCaptureService {
                 String clobString = clobObject.getSubString(1, (int) clobObject.length());
                 customElement.setAttributes(clobString);
             }
-            GUiRecordsToElements currentElementRelation = allElementsMap.get(element.getGUiElementsPk());
-            if(currentElementRelation != null) {
-                customElement.setIsRequired(currentElementRelation.getIsRequired()); 
-                customElement.setScreenName(currentElementRelation.getScreenName()); 
-            } else {
-                customElement.setIsRequired("F");
-            }
+            customElement.setIsRequired(recordToElementRel.getIsRequired()); 
+            customElement.setScreenName(recordToElementRel.getScreenName()); 
             customElementsDto.add(customElement);
         }
         response.setElements(customElementsDto);

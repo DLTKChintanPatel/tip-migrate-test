@@ -15,15 +15,15 @@
               <comment>Pk of a segment which is assigned to operation code.</comment>
             </column>
           </key-property>
+          <key-property name="screenName" type="string">
+            <column length="80" name="SCREEN_NAME" not-null="true">
+              <comment>Screen name in which field is added.</comment>
+            </column>
+          </key-property>
         </composite-id>
         <property name="isRequired" type="string">
           <column length="1" name="IS_REQUIRED" not-null="true">
             <comment>Value will be 'T' if segment is selcted as required in operation code where segment is added.</comment>
-          </column>
-        </property>
-        <property name="screenName" type="string">
-          <column length="80" name="SCREEN_NAME" not-null="false">
-            <comment>Screen name in which field is added.</comment>
           </column>
         </property>
     </class>
