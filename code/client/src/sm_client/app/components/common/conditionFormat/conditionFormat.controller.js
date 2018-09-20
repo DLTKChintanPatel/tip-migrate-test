@@ -979,7 +979,7 @@ class ConditionFormatController extends ComponentController {
                             }
                             break;
                         case "number":
-                            if (!criteriaValue[0]) {
+                            if (criteriaValue[0] === null || criteriaValue[0] === "")  {
                                 isValid = false;
                                 break validate;
                             }
