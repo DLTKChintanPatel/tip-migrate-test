@@ -52,6 +52,18 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}">{{vm.vari[0].DURATION}}</label><span class="required">*</span>
                     <input type="number" class="form-control" ng-model="vm.segmentRecord.duration" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
                 </div>
+                <div class="equal-margin">
+                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToOperation" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_OPERATION}}">{{vm.vari[0].APPLIES_TO_OPERATION}}</label>
+                </div>
+                <div class="equal-margin">
+                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToNc" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_NC_NAME}}">{{vm.vari[0].APPLIES_TO_NC_NAME}}</label>
+                </div>
+                <div class="equal-margin">
+                    <input type="checkbox" ng-model="vm.segmentRecord.appliesToRi" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_RI}}">{{vm.vari[0].APPLIES_TO_RI}}</label>
+                </div>
             </div>
         </div>
         <div class="col-md-4 col-sm-4">  

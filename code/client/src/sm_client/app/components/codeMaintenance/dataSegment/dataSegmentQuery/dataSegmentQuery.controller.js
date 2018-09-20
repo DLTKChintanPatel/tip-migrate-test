@@ -1,4 +1,4 @@
-// LINT_TAG C555A418A8241F0D263F2F40A2CB468CA76E6B5EFA1ED59814FE16C75CE506FB
+// LINT_TAG 49B92661C59FB2DA9A14E4C024F9D7A0D6400BA5CC3028831C00F7D359103585
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -29,6 +29,9 @@ class DataSegmentQueryController extends DataSegmentController {
     initializeVariables(){
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.segmentName = "";
+        this.appliesToOperation = undefined;
+        this.appliesToNc = undefined;
+        this.appliesToRi = undefined;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
@@ -37,8 +40,11 @@ class DataSegmentQueryController extends DataSegmentController {
     performQuery(){
         let params ={
             label: this.segmentName,
-            elementType: this.segmentType? this.segmentType.id : "",
-            businessUnit: this.userData.businessUnit
+            elementType: this.segmentType ? this.segmentType.id : "",
+            businessUnit: this.userData.businessUnit,
+            appliesToOperation: this.appliesToOperation == true ? "T" : (this.appliesToOperation == false ? 'F' : this.appliesToOperation),
+            appliesToNc: this.appliesToNc == true ? "T" : (this.appliesToNc == false ? 'F' : this.appliesToNc),
+            appliesToRi: this.appliesToRi == true ? "T" : (this.appliesToRi == false ? 'F' : this.appliesToRi),
         };
         this.dataSegmentQueryService.findCustomElement(params).then(data =>{
             if(data.message){

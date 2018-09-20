@@ -7,6 +7,7 @@
             </div>
             <div class="col-sm-8">
                 <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromNcUIConfig" ng-click ="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled" ng-click ="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" ng-click="vm.openPhysicalAccountability()">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                     <!-- ng-disabled="physical accountability button: !(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" -->
@@ -14,7 +15,7 @@
             </div>
         </div>
 
-        <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
+        <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
@@ -821,3 +822,6 @@
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
 
 <tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
+
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

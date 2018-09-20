@@ -1,4 +1,4 @@
-// LINT_TAG 40F81088074308ECD77221F5B0E48BE3D55B8AE3F112FCE79A3EB859AB07C07
+// LINT_TAG 1D9F87A1E35F40444CE49A9E793CB1A9A3E9F25B58CCFC8E5FDA136FB1A306C1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -13,7 +13,6 @@ class ncDispositionController extends NonconformanceController {
     constructor ( ncDispositionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
         super( 'ncDisposition', dataService, nonconformancedomain, ncDispositionService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.stateName = $state.current.name;
-        this.name = 'ncDisposition';
         this.siState = this.domain.getSiStateData();
         this.processClick = false;
         this.ncDispositionService = ncDispositionService;
@@ -1614,54 +1613,56 @@ class ncDispositionController extends NonconformanceController {
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
-        let ncType = this.ncType.typeCode;
-        let typeRev = this.ncType.typeRev;
-        let self = this;
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout( params ).then( result => {
-            if ( result && angular.isString( result.layoutObject ) ) {
-                self.defaultUiFields();
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
-                    let allDefaultElements = super.createAndLoadLookUpMap( [ self.generalView, self.standardView, self.NCDrawerView ] );
-                    if ( uiLayoutObj.generalView ) {
-                        self.generalView = self.mergeUiLayout( uiLayoutObj.generalView, self.generalView, allSavedElements, allDefaultElements );
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            let ncType = this.ncType.typeCode;
+            let typeRev = this.ncType.typeRev;
+            let self = this;
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     ncType,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout( params ).then( result => {
+                if ( result && angular.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = angular.fromJson( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ self.generalView, self.standardView, self.NCDrawerView ] );
+                        if ( uiLayoutObj.generalView ) {
+                            self.generalView = self.mergeUiLayout( uiLayoutObj.generalView, self.generalView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.standardView ) {
+                            self.standardView = self.mergeUiLayout( uiLayoutObj.standardView, self.standardView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.NCDrawerView ) {
+                            self.NCDrawerView = self.mergeUiLayout( uiLayoutObj.NCDrawerView, self.NCDrawerView, allSavedElements, allDefaultElements );
+                        }
                     }
-                    if ( uiLayoutObj.standardView ) {
-                        self.standardView = self.mergeUiLayout( uiLayoutObj.standardView, self.standardView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.NCDrawerView ) {
-                        self.NCDrawerView = self.mergeUiLayout( uiLayoutObj.NCDrawerView, self.NCDrawerView, allSavedElements, allDefaultElements );
+                } else {
+                    $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-            } else {
-                self.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
+                self.assignViewDataSources( self.generalView, self.standardView, self.NCDrawerView );
+                let combinedArrayOfAllSection = [ self.generalView, self.standardView, self.NCDrawerView ];
+                self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                this.resetMemoTextFlags();
+                self.determineCanEditThisStatus();
+                if ( self.isNullOrEmpty( self.ncData.nclinesD ) ) {
+                    self.isFirstLoad = true;
                 }
-            }
-            self.assignViewDataSources( self.generalView, self.standardView, self.NCDrawerView );
-            let combinedArrayOfAllSection = [ self.generalView, self.standardView, self.NCDrawerView ];
-            self.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            this.resetMemoTextFlags();
-            self.determineCanEditThisStatus();
-            if ( self.isNullOrEmpty( self.ncData.nclinesD ) ) {
-                self.isFirstLoad = true;
-            }
-            self.enableDisableFields();
-            if( this.isFromNcUIConfig ) {
-                this.uiConfigSetup(); //Only for NcType maintenance
-            }
-        } );
+                self.enableDisableFields();
+                if( this.isFromNcUIConfig ) {
+                    this.uiConfigSetup(); //Only for NcType maintenance
+                }
+            } );
+        });
     }
 
     determineCanEditThisStatus() {
@@ -1699,6 +1700,7 @@ class ncDispositionController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
+        this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
         let generalView = this.getViewWithoutDataSources( this.generalView );
@@ -2174,6 +2176,11 @@ class ncDispositionController extends NonconformanceController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessNcDisp' ).modal( 'show' );
     }
 }
 

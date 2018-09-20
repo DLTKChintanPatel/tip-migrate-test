@@ -1,4 +1,4 @@
-// LINT_TAG 498F1219C0B38BC877B90D0A5A79A23B74F3B7DAC53CFA26DED6E3146D0BDB0B
+// LINT_TAG 4FE1AA78F744763D42D393CE794D65C8C358C8328B22577EFCDD6167A5DEFB6E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8,6 +8,7 @@ import { getGridInstance, gridDoubleClick } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { hideFirstPane, showFirstPane } from '../splitter/splitter'
+import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import * as dx from 'DevExpress';
 
 class NonconformanceController extends ComponentController {
@@ -18,6 +19,7 @@ class NonconformanceController extends ComponentController {
         this.dataService = dataService;
         this.ncscope = $scope;
         this.Scope = $scope.vm;
+        this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.getPwadmin();
@@ -1273,6 +1275,119 @@ class NonconformanceController extends ComponentController {
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
+
+    /**Called when user click on Add Data segment from NC Type setup */
+    addDataSegment() {
+        let findFormParams = {
+            appliesTo: "NC"
+        }
+        openDataSegmentFindForm(this, false, findFormParams);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK (selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if( selectedElements ) {
+            for(let i=0; i < selectedElements.length; i++){
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if ( duplicateElement ) {
+                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
+                    this.displayErrorMessage( this.warningMessage );
+                } else {
+                    let newElementToAdd = angular.copy( selectedElements[i] );
+                    // newElementToAdd.isRequired = 'T';
+                    this.prepareElementToDisplay( newElementToAdd );
+                    this.NCDrawerView.push( newElementToAdd );
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay( elementToView ) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = false;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (var key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements ( ) {
+        let params = {
+            "moduleFk":  this.ncType.ncTypePk,
+            "moduleRev": this.ncType.typeRev,
+            "moduleName": "NC",
+            "screenName": this.name
+        };
+        // this.customDataCaptureView = [];
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.nonconformanceservice.getAllCustomElements(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMemssage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                } else {
+                    if (data.elements && data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for(let i = 0; i < data.elements.length; i++) {
+                            data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.elements[i]);
+                            this.NCDrawerView.push(data.elements[i]);
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    /**Save screen to custom elements relation in database */
+    updateRecordsToElementsRelation ( ) {
+        let uiElementsPks = {};
+        for ( let element in this.lookUpUIElementById) {
+            if( this.lookUpUIElementById[element].isCustomElement ) {
+                uiElementsPks[this.lookUpUIElementById[element].id] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+            }
+        }
+        if ( this.hasCustomElement ) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          this.ncType.ncTypePk,
+                "moduleRev":         this.ncType.typeRev,
+                "moduleName":        "NC",
+                "loginId":           this.userData.loginId,
+                "uiElementsPks":     uiElementsPks,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.nonconformanceservice.updateRecordsToElementsRelation( params ).then( data => {
+                let message = data.message;
+                if ( message ) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage( this.warningMessage );
+                } else {
+                    //
+                }
+            } );
+        }
+    }
+
 }
 
 export default NonconformanceController;
