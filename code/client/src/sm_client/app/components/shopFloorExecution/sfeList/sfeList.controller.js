@@ -479,7 +479,7 @@ class SfeListController extends ShopFloorExecutionController {
                         data.elementValue2 = self.frmtDateDetailedToDate(startTime, true);
                     }
                     customElementDataDTO.push(data);
-                    self.saveCustomElementData(customElementDataDTO, selectedRow.minStepSn).then(resp => {
+                    self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
                         if (resp.success) {
                             //Update the 'Start Time' in sfeList grid row
                             selectedRow.customDataSegments.startTime.elementValue = data.elementValue2;
@@ -521,7 +521,7 @@ class SfeListController extends ShopFloorExecutionController {
                     data.elementValue = Math.floor((diff / 1000) / 60); // In minutes
 
                     customElementDataDTO.push(data);
-                    self.saveCustomElementData(customElementDataDTO, selectedRow.minStepSn).then(resp => {
+                    self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
                         //Update the 'Start Time' in sfeList grid row
                         if (resp.success) {
                             selectedRow.customDataSegments.endTime.elementValue = data.elementValue3;
@@ -577,7 +577,8 @@ class SfeListController extends ShopFloorExecutionController {
                 if (data.customDataSegments) {
                     let obj = arr.find(function (o) {
                         for (let t in data.customDataSegments) {
-                            return o == t.elementType;
+                            let s = data.customDataSegments[t];
+                            return o == s.elementType;
                         }
                     });
                     switch (crit.operationValue) {
@@ -600,9 +601,10 @@ class SfeListController extends ShopFloorExecutionController {
                 return false;
             case "segmentName":
                 if (data.customDataSegments) {
-                    obj = arr.find(function (o) {
+                    let obj = arr.find(function (o) {
                         for (let t in data.customDataSegments) {
-                            return o == t.displayValue;
+                            let s = data.customDataSegments[t];
+                            return o == s.displayName;
                         }
                     });
                     switch (crit.operationValue) {
@@ -630,14 +632,14 @@ class SfeListController extends ShopFloorExecutionController {
                     return false;
                 }
             case "timeRemain":
-                if (data.customDataSegments.remainingTime && data.customDataSegments.remainingTime) {
-                    return this.numberProcess(data.customDataSegments.remainingTime.elementValue, crit.operationValue, arr);
+                if (data.customDataSegments) {
+                    return this.numberProcess(data.customDataSegments.remainingTime, crit.operationValue, arr);
                 } else {
                     return false;
                 }
             case "workCenter":
                 if (data.workCenter) {
-                    obj = arr.find(function (o) { return o == data.workCenter });
+                    let obj = arr.find(function (o) { return o == data.workCenter });
                     switch (crit.operationValue) {
                         case "INLIST3":
                             if (obj) {
@@ -658,7 +660,7 @@ class SfeListController extends ShopFloorExecutionController {
                 return false;
             case "operationCode":
                 if (data.operationCode) {
-                    obj = arr.find(function (o) { return o == data.operationCode });
+                    let obj = arr.find(function (o) { return o == data.operationCode });
                     switch (crit.operationValue) {
                         case "INLIST4":
                             if (obj) {
@@ -681,7 +683,7 @@ class SfeListController extends ShopFloorExecutionController {
                 return this.numberProcess(data.stepOrder, crit.operationValue, arr);
             case "operationStatus":
                 if (data.operationStatus) {
-                    obj = arr.find(function (o) { return o == data.operationStatus });
+                    let obj = arr.find(function (o) { return o == data.operationStatus });
                     switch (crit.operationValue) {
                         case "INLIST5":
                             if (obj) {
@@ -842,12 +844,19 @@ class SfeListController extends ShopFloorExecutionController {
     //     } );
     // }
 
-    saveCustomElementData(customElementDataDTO, minStepSn) {
+    saveCustomElementData(customElementDataDTO, row) {
         //Save the data
         let params = {
             "customElementsData": customElementDataDTO,
-            "moduleSn": minStepSn,
-            "loginId": this.userData.loginId
+            "moduleSn": row.minStepSn,
+            "loginId": this.userData.loginId,
+            "workOrder": row.workOrder,
+            "workCenter": row.workCenter,
+            "operationCode": row.operationCode,
+            "stepOrder": row.stepOrder,
+            "operationStatus": row.operationStatus,
+            "partNumber": row.partNumber,
+            "moduleType": "SN"
         };
         return this.sfeListService.saveCustomElemenetsData(params).then(resp => {
             let message = resp.message;
@@ -904,6 +913,7 @@ class SfeListController extends ShopFloorExecutionController {
                         newColumn.cellTemplate = function (container, options) {
                             if ((options.data.customDataSegments && options.data.customDataSegments.duration && options.data.customDataSegments.duration.elementValue) && (options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) && (options.data.customDataSegments.elapsedTime && options.data.customDataSegments.elapsedTime.elementValue != null)) {
                                 let remainingTime = options.data.customDataSegments.duration.elementValue - options.data.customDataSegments.elapsedTime.elementValue;
+                                options.data.customDataSegments.remainingTime = remainingTime < 0 ? 0 : remainingTime;
                                 container[0].innerText = remainingTime < 0 ? 0 : remainingTime;
                             }
                         }
