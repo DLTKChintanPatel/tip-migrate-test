@@ -20,8 +20,9 @@ import clockONOFFhandler from './sfe/clockONOFFhandler.html!text';
 import auditTrail from './global/auditTrail.html!text';
 import validationSetup from './global/validationSetup.html!text';
 import validationTypeInfo from './global/validationTypeInfo.html!text';
+import appModule from './app/app';
 
-let templateCache = angular.module( 'app' )
+appModule
 .run( function( $templateCache ) {
     $templateCache.put('./app/common/html/admin/userpref/changeLanguage.html', changeLanguage);
     $templateCache.put('./app/common/html/admin/userpref/enableLanguage.html', enableLanguage);
@@ -38,4 +39,4 @@ let templateCache = angular.module( 'app' )
     $templateCache.put('./app/common/html/global/validationTypeInfo.html', validationTypeInfo);
 } );
 
-export default templateCache;
+//export default templateCache;
