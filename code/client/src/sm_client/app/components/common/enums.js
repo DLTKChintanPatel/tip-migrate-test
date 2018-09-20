@@ -265,6 +265,9 @@ class Enums {
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
         
+        /** DM VIEWER GRID CONFIG */
+        this.DV_LIST_GRID_CONTAINER = "dvListGridContainer";
+        this.DV_LIST_GENERIC_NAME = "dvListGenericName";
     }
 }
 

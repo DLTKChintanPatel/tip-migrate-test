@@ -17,6 +17,7 @@ class DocumentViewerListController extends DocumentViewerController {
         this.documentViewerListService = documentViewerListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
+        this.dmViewerListGenericName = this.enums.DV_LIST_GENERIC_NAME;
         this.dmViewerListgridCanEdit = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.rowClickCount = 0;
@@ -102,6 +103,10 @@ class DocumentViewerListController extends DocumentViewerController {
                 this.temp_dmsn = dmsn;
             }
         }
+        gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton );
+        };
         return gridConfig;
     }
 

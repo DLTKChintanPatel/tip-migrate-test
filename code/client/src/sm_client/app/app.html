@@ -59,7 +59,7 @@
                 <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
                     <span class="glyphicon glyphicon-info-sign" style="color: white;" />
                 </a>
-                <a ui-sref="app.dashboard">
+                <a ui-sref="app.dashboard" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
                     <span class="glyphicon glyphicon-dashboard" />
                 </a>
             </div>
