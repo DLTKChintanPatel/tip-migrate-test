@@ -5,7 +5,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import programToProjectRelationQueryComponent from './programToProjectRelationQuery.component';
 import programToProjectRelationQueryService from './programToProjectRelationQuery.svc';
-import ContractFindForm from '../../../../../common/programFindForm/programFindForm';
+import ProgramFindForm from '../../../../../common/programFindForm/programFindForm';
 
 let programtoprojectrelationquery = angular.module( 'programtoprojectrelationquery', [
     'ui.router',

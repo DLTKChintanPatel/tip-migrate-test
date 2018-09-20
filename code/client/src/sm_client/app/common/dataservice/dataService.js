@@ -3683,6 +3683,22 @@ class DataService {
         return this.doPut( 'ncGeneral/deleteProgramToProjectCode', params );
     }
 
+    getNCProjectList ( params ) {
+        return this.doPut( 'ncGeneral/getProjectList', params );
+    }
+
+    getProjectProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectProgramData', params );
+    }
+
+	saveProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToProgramCode', params );
+    }
+
+    deleteProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToProgramCode', params );
+    }
+
     static factory ( $q, $http, restService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService( $q, $http, restService );

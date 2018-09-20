@@ -2912,6 +2912,11 @@ class AppController extends ComponentController {
                                         "name": lang.PROGRAM_TO_PROJECT_RELATION ,
                                         "url": "app.programtoprojectrelation.programtoprojectrelationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
+                                        "name": lang.PROJECT_TO_PROGRAM_RELATION ,
+                                        "url": "app.projecttoprogramrelation.projecttoprogramrelationquery"
+                                    },
                                 ]
                             }
                         ]
