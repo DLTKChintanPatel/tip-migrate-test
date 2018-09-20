@@ -705,7 +705,7 @@ public class NonconformanceGeneralController {
         return response;
     }
 
-    @RequestMapping(value = "/ncGeneral/deleteContractToLocationCode", method = RequestMethod.PUT)
+    @RequestMapping(value = "/ncGeneral/deleteProjectToProgramCode", method = RequestMethod.PUT)
     public @ResponseBody
     ProjectProgramDataResponseDTO deleteProjectToProgramCode(@RequestBody ProjectProgramRelDeleteRequestDTO req) {
         ProjectProgramDataResponseDTO response = null;
