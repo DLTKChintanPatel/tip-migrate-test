@@ -17,8 +17,12 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private String loginId;
     private long moduleSn;
     private String workOrder;
+    private String workCenter;
     private String operationCode;
     private long stepOrder;
+    private String operationStatus;
+    private String partNumber;
+    private String moduleType;
 
     public List<CustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
@@ -48,12 +52,16 @@ public class CustomElementSaveRequestDto extends BaseDTO {
         this.workOrder = workOrder;
     }
 
-    public void setOperationCode(String operationCode) {
-        this.operationCode = operationCode;
+    public String getWorkCenter() {
+        return workCenter;
     }
 
-    public void setStepOrder(long stepOrder) {
-        this.stepOrder = stepOrder;
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+    
+    public void setOperationCode(String operationCode) {
+        this.operationCode = operationCode;
     }
 
     public String getWorkOrder() {
@@ -66,6 +74,34 @@ public class CustomElementSaveRequestDto extends BaseDTO {
 
     public long getStepOrder() {
         return stepOrder;
+    }
+
+    public void setStepOrder(long stepOrder) {
+        this.stepOrder = stepOrder;
+    }
+
+    public String getOperationStatus() {
+        return operationStatus;
+    }
+
+    public void setOperationStatus(String operationStatus) {
+        this.operationStatus = operationStatus;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getModuleType() {
+        return moduleType;
+    }
+
+    public void setModuleType(String moduleType) {
+        this.moduleType = moduleType;
     }
     
     public boolean validate() throws Exception {
