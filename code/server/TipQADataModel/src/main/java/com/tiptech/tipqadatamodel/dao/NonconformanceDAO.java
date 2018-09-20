@@ -1,4 +1,4 @@
-// LINT_TAG FAABD17D5837BF16258FF3535A799FF30DBAE8CD86D502687ED97CE9A73BBA4C
+// LINT_TAG A880C1727C00D7A87DD8DEE7BF4AC94872E35D7C7583008490BCD92744B23825
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
@@ -2095,5 +2097,21 @@ public class NonconformanceDAO extends BaseDAO {
         List<NcTaskCode> taskCodes = cr.list();
         
         return taskCodes;
+    }
+    
+    public List<NcProgramToLogin> getProgramToNCRRelation(List<String> businessUnitList, String programCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProgramToLogin>)cr.list();
+    }
+    
+    public List<NcProLog> getProjectToNCRRelation(List<String> businessUnitList, String project) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProLog.class);
+        cr.add(Restrictions.eq("ncProject", project));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProLog>)cr.list();        
     }
 }
