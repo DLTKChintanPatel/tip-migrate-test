@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -589,7 +590,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnits);
         if (!StringHelper.isNullorEmpty(processCode)) {
-            query.setParameter("contract", processCode);
+            query.setParameter("processCode", processCode);
         }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
@@ -693,7 +694,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         return projectData;
     }
 
-    public Boolean deleteProgramProjectData(Long gProgramProjectRelPk) {
+    public Boolean deleteProgramToProjectCode(Long gProgramProjectRelPk) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sb = new StringBuilder(2000);
@@ -727,4 +728,33 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
     
+    public List<NcGeneralProjectDataDTO> getProjectList(String project, List<String> businessUnits) {
+        List<NcGeneralProjectDataDTO> response = new ArrayList<>();
+        StringBuilder sql = new StringBuilder(512);
+        sql.append(" SELECT DISTINCT PROJECT, BUSINESS_UNIT \n");
+        sql.append(" FROM G_CONTRACT \n");
+        if (!StringHelper.isNullorEmpty(project)) {
+            sql.append(" WHERE PROJECT = :project \n");
+        } else {
+            sql.append(" WHERE PROJECT IS NOT NULL  \n");
+        }
+        sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
+        sql.append(" ORDER BY PROJECT \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnits);
+        if (!StringHelper.isNullorEmpty(project)) {
+            query.setParameter("project", project);
+        }
+        List<Object[]> qlist = query.list();
+        for (Object item[] : qlist) {
+            NcGeneralProjectDataDTO temp = new NcGeneralProjectDataDTO();
+            temp.setProject((String) item[0]);
+            temp.setBusinessUnit((String) item[1]);
+            response.add(temp);
+        }
+        return response;
+    }
+
 }
