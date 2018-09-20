@@ -21,5 +21,10 @@
             <comment>Value will be 'T' if segment is selcted as required in operation code where segment is added.</comment>
           </column>
         </property>
+        <property name="screenName" type="string">
+          <column length="80" name="SCREEN_NAME" not-null="false">
+            <comment>Screen name in which field is added.</comment>
+          </column>
+        </property>
     </class>
 </hibernate-mapping>

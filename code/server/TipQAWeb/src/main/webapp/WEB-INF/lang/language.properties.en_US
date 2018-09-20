@@ -3275,5 +3275,7 @@ ZIP_CODE = Zip Code
 #Merged master into tipweb - 9/18/18
 #All new language property goes below this line. If you change the value in any of the above line then move that line below this
 
+APPLIES_TO_OPERATION = Applies to Operation
+DUPLICATE_DATA_SEGMENT_IN_TAB = One or more Data Segments are already added to this tab.
 DUPLICATE_WORK_CENTER = A duplicate Active or Inactive Work Center record exists. Please re-enter
 ENTER_WORK_CENTER = Please enter a Work Center
