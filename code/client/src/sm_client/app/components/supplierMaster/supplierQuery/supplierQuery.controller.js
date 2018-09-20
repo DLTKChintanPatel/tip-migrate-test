@@ -69,8 +69,6 @@ class SupplierQueryController extends SupplierMasterController {
         this.populateCodes();
         this.bindDataToScreen();
         
-        let self = this;
-        
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
                 self.loadGVendor();    
