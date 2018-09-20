@@ -350,10 +350,10 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             for (var j = 0; j < this.programToProjectRelationGridData.length; j++) {
                 exists = false;
 
-                if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
+                if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].project && (this.gridDataCopyBeforeInserting[j].project == data[i].project)) {
                     exists = true;
                     break;
-                } else if (this.multiSelectLocationFindForm && this.programToProjectRelationGridData[j].programCode == data[i].programCode) {
+                } else if (this.multiSelectLocationFindForm && this.programToProjectRelationGridData[j].project == data[i].project) {
                     exists = true;
                     break;
                 }
