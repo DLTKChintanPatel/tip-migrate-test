@@ -84,6 +84,8 @@ import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -682,5 +684,56 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         return response;
     }
-    
+
+    public ProjectProgramDataResponseDTO getProjectProgramData(ProjectListRequestDTO request) {
+        ProjectProgramDataResponseDTO response = new ProjectProgramDataResponseDTO();
+        List<ProjectProgramRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GProjectProgramRel> projectProgramData = nonconformanceGeneralDAO.getProjectProgramData(request.getProject(), businessUnits);
+
+        for (int i = 0; i < projectProgramData.size(); i++) {
+            ProjectProgramRelDTO obj = new ProjectProgramRelDTO();
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(projectProgramData.get(i).getProgramCode(), projectProgramData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(projectProgramData.get(i), obj);
+            obj.setProgramCode(programCodeData.getProgramDesc());
+            res.add(obj);
+        }
+        response.setProjectProgramData(res);
+        return response;
+    }
+
+    public ProjectProgramDataResponseDTO saveUpdateProjectToProgramData(ProjectProgramRelSaveRequestDTO request) {
+        ProjectProgramDataResponseDTO response = new ProjectProgramDataResponseDTO();
+
+        for (int i = 0; i < request.getgProjectProgramRel().size(); i++) {
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgProjectProgramRel().get(i).getProgramCode(), request.getgProjectProgramRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(programCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateProjectToProgramData(request.getgProjectProgramRel().get(i));
+                ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
+                projectListRequestDTO.setProject(request.getProject());
+                response = getProjectProgramData(projectListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_PROGRAM_CODE");
+            }
+        }
+        return response;
+    }
+
+    public ProjectProgramDataResponseDTO deleteProjectToProgramCode(ProjectProgramRelDeleteRequestDTO request) {
+        ProjectProgramDataResponseDTO response = new ProjectProgramDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteProjectToProgramCode(request.getGProjectProgramRelPk());
+        ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
+        projectListRequestDTO.setProject(request.getProject());
+        response = getProjectProgramData(projectListRequestDTO);
+
+        return response;
+    }
+
+
+
 }

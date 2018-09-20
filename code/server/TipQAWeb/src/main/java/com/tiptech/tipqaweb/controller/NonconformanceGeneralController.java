@@ -46,6 +46,8 @@ import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
@@ -662,6 +664,55 @@ public class NonconformanceGeneralController {
             }
         } catch (Exception e) {
             response = new ProjectListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getProjectProgramData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectProgramDataResponseDTO getProjectProgramData(@RequestBody ProjectListRequestDTO req) {
+        ProjectProgramDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProjectProgramData(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveProjectToProgramCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectProgramDataResponseDTO saveUpdateProjectToProgramData(@RequestBody ProjectProgramRelSaveRequestDTO req) {
+        ProjectProgramDataResponseDTO response = null;
+        try {
+            if (req.getgProjectProgramRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateProjectToProgramData(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteProjectToProgramCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectProgramDataResponseDTO deleteProjectToProgramCode(@RequestBody ProjectProgramRelDeleteRequestDTO req) {
+        ProjectProgramDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteProjectToProgramCode(req);
+        } catch (Exception e) {
+            response = new ProjectProgramDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());
