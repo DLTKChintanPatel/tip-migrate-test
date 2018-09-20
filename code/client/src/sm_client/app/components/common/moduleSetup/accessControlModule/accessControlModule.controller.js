@@ -16,17 +16,18 @@ class AccessControlModuleController {
         this.accessControl = {};
         let params = {
             securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit
-        }
+            businessUnit: this.userData.businessUnit,
+            moduleType: parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
-        this.dataService.getAccessControlModuleData( params ).then( result => {
+        this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
             if(data) {
                 data.acPwadmin.alwApprScheduleRecPurge = data.acPwadmin.alwApprScheduleRecPurge == 'T' ? true : false;
                 self.accessControl = data.acPwadmin;
             }
-        })
+        });
     }
 
     performUpdate() {
