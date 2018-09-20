@@ -14,10 +14,10 @@ class ByPartNumberController extends ViewMonthlyResultsController{
  
         this.gridContainer = "byPartNumberGridView";
         this.viewMonthByPartGenericName = this.enums.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -30,7 +30,7 @@ class ByPartNumberController extends ViewMonthlyResultsController{
         this.displayPartNumber = '';
         
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

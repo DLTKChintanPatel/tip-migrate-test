@@ -100,7 +100,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'row',
+            "mode": 'cell',
             "allowUpdating": this.gridCanEdit,
             "allowDeleting": this.gridCanEdit,
             "allowAdding":   this.gridCanEdit,
@@ -206,6 +206,28 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 this.deleteRow( e.data, defer, e);
                 e.cancel = defer.promise();
             }
+        };
+
+        gridConfig.customizeColumns = (columns, index) => {
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'critCode') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.critCode) {
+                            container.append(`${options.data.critCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                        
+                    };
+                    col.validationRules = [
+                        {
+                            type: "required",
+                            message: self.vari[0].ENTER_VALID_CRITERIA_CODE
+                        },
+                    ];
+                }
+            });
         };
         return gridConfig;
     }

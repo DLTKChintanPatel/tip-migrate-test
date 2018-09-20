@@ -34,7 +34,22 @@ class OperationToCommonCriteriaService {
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                /*cellTemplate = (container, options) => {
+                    if (options.data.criteriaCode) {
+                        container.append(`${options.data.criteriaCode} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
+                   container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                    
+                },
+                validationRules = [
+                    {
+                        type: "required",
+                        message: self.vari[0].ENTER_VALID_CRITERIA_CODE
+                    },
+                ]*/
             },
             {
                 "alignment":    'center',

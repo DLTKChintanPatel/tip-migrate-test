@@ -35,10 +35,10 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
 
         this.setReassignButton();
-
+        let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
-            this.vari = this.dataService.returnLanguage();
-        } );
+            self.vari = self.dataService.returnLanguage();
+        });
 
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
             $state.go( this.$state.previousState.name );

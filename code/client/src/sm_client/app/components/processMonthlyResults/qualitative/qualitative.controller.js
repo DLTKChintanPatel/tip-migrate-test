@@ -8,9 +8,10 @@ class QualitativeController extends ProcessMonthlyResultsController {
     constructor(qualitativeService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, qualitativeService, $state, $stateParams, $q, $scope, $timeout);
 
-        this.vari = this.dataService.returnLanguage();  
+        this.vari = this.dataService.returnLanguage();
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         }); 
         
         this.domain = processmonthlyresultsdomain;

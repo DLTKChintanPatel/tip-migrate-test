@@ -22,8 +22,9 @@ class LetterDistributionController extends SupplierManagementController{
         this.siteCode = '<ALL>';
         this.clear();
         
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
          
         this.getSetupData();    

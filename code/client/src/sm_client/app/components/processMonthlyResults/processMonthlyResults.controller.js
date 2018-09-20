@@ -35,12 +35,13 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.fromDateFormat = "";
         this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
+        let self = this;
         if (!this.vari){
             this.initLanguage($timeout);
         }
         this.userData = this.dataService.getUser().getUserData();
         $scope.$on('UPDATE_LANG', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });
 
         $scope.$on('tip:logout', (event) => {

@@ -10,8 +10,9 @@ class ChartController extends SupplierCommAdminController{
         this.chartService = chartService;   
         this.vari = this.dataService.returnLanguage();  
                
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
 
         this.availablePeriods = [1, 3, 6, 12, 24];

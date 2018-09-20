@@ -12,8 +12,9 @@ class IntroductionController extends SupplierCommAdminController{
 
         this.todaysDate = new Date();
                
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

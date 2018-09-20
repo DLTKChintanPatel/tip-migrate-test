@@ -49,8 +49,9 @@ class SourceInspectionController extends ComponentController{
         this.saveHide = false;
         this.cancelHide = false;         
         this.userData = this.dataService.getUser().getUserData();
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });      
         
         $scope.$on('tip:logout', (event) => {

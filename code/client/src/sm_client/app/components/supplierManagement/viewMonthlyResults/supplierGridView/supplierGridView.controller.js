@@ -28,7 +28,8 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         this.gridcanedit = false;  
         
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
         }); 
 
         $log.info("listLoaded: " + this.supplierGridViewService.listLoaded);

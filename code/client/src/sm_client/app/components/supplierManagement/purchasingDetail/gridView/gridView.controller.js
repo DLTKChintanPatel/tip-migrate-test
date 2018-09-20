@@ -38,7 +38,7 @@ class GridViewController extends PurchasingDetailController{
         });
 
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         }); 
 
         $log.info('gvc:poLineList-' + this.gridViewService.poLineList.length); 

@@ -9,10 +9,7 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
-        });
-
+        let self = this;
         this.domain = processmonthlyresultsdomain;
         this.receivingQualityService = receivingQualityService;
         this.gridContainer = 'gridContainer';
@@ -27,8 +24,11 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+        });
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
         this.activate(self);
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;

@@ -13,8 +13,9 @@ class BodytextController extends SupplierCommAdminController{
         this.availablePeriods = this.bodytextService.getAvailablePeriods();
 
         $log.info(this.commAdminData);
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

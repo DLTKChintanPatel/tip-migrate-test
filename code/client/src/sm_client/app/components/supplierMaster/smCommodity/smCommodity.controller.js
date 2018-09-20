@@ -37,11 +37,11 @@ class SmCommodityController extends SupplierMasterController {
         this.comodityCodeList = [];
         this.supplierStatusList1 = [];
         this.smCommodityGridData = []
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });   
-
-        let self = this;                
+            self.vari = self.dataService.returnLanguage();
+        });
+                        
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {

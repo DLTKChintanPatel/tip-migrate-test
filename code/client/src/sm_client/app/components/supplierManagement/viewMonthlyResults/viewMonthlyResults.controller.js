@@ -32,9 +32,9 @@ class ViewMonthlyResultsController extends SupplierManagementController{
         if (this.userData.restrictSupplier) {
             this.userCanEdit = false;
         }
-       
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });      
         
         

@@ -53,11 +53,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.gridCanEdit = !this.isSmAssocViewOnly;
         this.submitGridCanEdit = true;
 
-        $scope.$on( 'UPDATE_LANG', function ( event, arg ) {
-            this.vari = this.dataService.returnLanguage();
-        } );
-
         let self = this;
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
+
         $scope.$on( 'SITE_CODE_CHANGED', function ( event, arg ) {
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A' ) {

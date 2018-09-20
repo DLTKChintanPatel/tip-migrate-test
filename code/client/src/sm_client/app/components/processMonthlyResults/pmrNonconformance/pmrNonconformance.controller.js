@@ -9,19 +9,16 @@ class PmrNonconformanceController extends ProcessMonthlyResultsController {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, pmrNonconformanceService, $state, $stateParams, $q, $scope, $timeout);
         
         this.vari = this.dataService.returnLanguage();  
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });  
-
+        
         this.pmrNonconformanceService = pmrNonconformanceService;
         this.domain = processmonthlyresultsdomain;
         this.gridContainer = 'gridContainer';
         this.pmrNonconformanceGenericName = this.enums.SUPPLIER_PMR_NONCOMFORMANCE_GENERIC_NAME;
         this.gridInstance = null;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -30,14 +27,17 @@ class PmrNonconformanceController extends ProcessMonthlyResultsController {
         if (this.vari) {
             this.gridConfigEarlyLate = this.listGridConfigEarlyLate(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfigEarlyLate = self.listGridConfigEarlyLate(self.vari);
             });
         }
+        $scope.$on('UPDATE_LANG',function(event,arg) {
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+            self.gridConfigEarlyLate = self.listGridConfigEarlyLate(self.vari);
+        });
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
         this.activate(self);
         
         this.gridCanEdit = false;

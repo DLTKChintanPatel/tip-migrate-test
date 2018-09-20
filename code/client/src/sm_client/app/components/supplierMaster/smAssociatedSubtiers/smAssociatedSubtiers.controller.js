@@ -24,8 +24,9 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.smAssociatedSubtiersGridData = [];
         this.gridCanEdit = false;
         
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });   
 
         if (!this.domain.accessMap.tsSubtierlist7) {
@@ -47,7 +48,6 @@ class SmAssociatedSubtiersController extends SupplierMasterController {
         this.subtCancel = false;
         this.checkPrerequisites();
 
-        let self = this;
         if (this.vari) {
             this.smAssociatedSubtiersGridConfig = this.getListGridConfig(this.vari);
         } else {

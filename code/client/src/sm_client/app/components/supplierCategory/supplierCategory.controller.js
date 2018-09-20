@@ -16,7 +16,7 @@ class SupplierCategoryController extends ComponentController {
         this.$compile = $compile;
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
+        let self = this;
         this.goingToState = null;
         this.domain = suppliercategorydomain;
         /*Based on menu item access set following flag*/
@@ -38,8 +38,8 @@ class SupplierCategoryController extends ComponentController {
             this.initLanguage($timeout);
         }
         this.supplierCategoryService = supplierCategoryService;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
         });
 
         this.partNumberValidations = ["L", "V"];
