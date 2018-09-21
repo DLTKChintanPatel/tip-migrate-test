@@ -1,4 +1,4 @@
-// LINT_TAG D290CC0275AC2A26D05BC06DD0732781BC30B516E8C587CC49F43CD9A55E2CB3
+// LINT_TAG 9A177AFC341E4D807AEE7473EB8716AEB9E7882A069C5942B28F44DF18A0B164
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -232,7 +232,7 @@ public class CustomElementDAO extends BaseDAO {
         return success;
     }
     
-    public List<GUiElements> findCustomElements(String label, String elementType, String businessUnit) {
+    public List<GUiElements> findCustomElements(String label, String elementType, String businessUnit, String appliesToOperation, String appliesToNc, String appliesToRi) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -241,7 +241,16 @@ public class CustomElementDAO extends BaseDAO {
                     "  (SELECT ELEMENT_ID,\n" +
                     "    MAX(REVISION) REVISION\n" +
                     "  FROM G_UI_ELEMENTS\n" +
-                    "  WHERE 1=1\n");
+                    "  WHERE 1=1 \n");
+        if( !StringHelper.isNullorEmpty(appliesToOperation) ) {
+            sql.append( " AND APPLIES_TO_OPERATION = :appliesToOperation \n");
+        }
+        if( !StringHelper.isNullorEmpty(appliesToNc) ) {
+            sql.append( " AND APPLIES_TO_NC = :appliesToNc \n");
+        }
+        if( !StringHelper.isNullorEmpty(appliesToRi) ) {
+            sql.append( " AND APPLIES_TO_RI = :appliesToRi \n");
+        }
         if(!StringHelper.isNullorEmpty(label)){            
             if(label.contains("%") || label.contains("_")){
                 sql.append(" AND LABEL like :label \n");
@@ -271,14 +280,27 @@ public class CustomElementDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(elementType)){          
             query.setParameter("elementType", elementType);
         }
+        if(!StringHelper.isNullorEmpty(appliesToOperation)){          
+            query.setParameter("appliesToOperation", appliesToOperation);
+        }
+        if(!StringHelper.isNullorEmpty(appliesToNc)){          
+            query.setParameter("appliesToNc", appliesToNc);
+        }
+        if(!StringHelper.isNullorEmpty(appliesToRi)){          
+            query.setParameter("appliesToRi", appliesToRi);
+        }
         List<GUiElements> result = query.list();
         return result;
     }
     
-    public List<GUiRecordsToElements> getElementsByCustomRecord(long guiCustomRecordsPk) {
+    public List<GUiRecordsToElements> getElementsByCustomRecord(long guiCustomRecordsPk, String screenName) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GUiRecordsToElements.class);
         cr.add(Restrictions.eq("GUiCustomRecordsPk", guiCustomRecordsPk));
+        //Screen name will be null for operation code. In NC screen name would be any tab e.g. ncIdentification
+        if( !StringHelper.isNullorEmpty(screenName) ) {
+            cr.add(Restrictions.eq("screenName", screenName));
+        }
         List<GUiRecordsToElements> result = cr.list();
         return result;
     }
