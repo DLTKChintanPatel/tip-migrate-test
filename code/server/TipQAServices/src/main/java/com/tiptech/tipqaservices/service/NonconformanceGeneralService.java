@@ -619,7 +619,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         ProgramListResponseDTO response = new ProgramListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralProgramDataDTO> programList = nonconformanceGeneralDAO.getProgramList(request.getProgramCode(), businessUnits);
+        List<NcGeneralProgramDataDTO> programList = nonconformanceGeneralDAO.getProgramList(request.getProgramCode(), request.getProgramDesc(), request.getUseProgramMrbAppr(), businessUnits);
         response.setProgramList(programList);
 
         return response;

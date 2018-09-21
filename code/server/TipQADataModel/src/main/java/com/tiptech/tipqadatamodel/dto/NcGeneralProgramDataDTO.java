@@ -9,6 +9,7 @@ public class NcGeneralProgramDataDTO {
     
     private String programCode;
     private String businessUnit;
+    private String useProgramMrbAppr;
 
     public String getProgramCode() {
         return programCode;
@@ -26,4 +27,12 @@ public class NcGeneralProgramDataDTO {
         this.businessUnit = businessUnit;
     }
 
+    public String getUseProgramMrbAppr() {
+        return useProgramMrbAppr;
+    }
+
+    public void setUseProgramMrbAppr(String useProgramMrbAppr) {
+        this.useProgramMrbAppr = useProgramMrbAppr;
+    }
+    
 }

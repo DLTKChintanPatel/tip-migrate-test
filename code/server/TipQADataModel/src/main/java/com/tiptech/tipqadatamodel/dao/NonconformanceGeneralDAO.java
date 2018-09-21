@@ -647,15 +647,21 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
     
-    public List<NcGeneralProgramDataDTO> getProgramList(String programCode, List<String> businessUnits) {
+    public List<NcGeneralProgramDataDTO> getProgramList(String programCode, String ProgramDesc, String useProgramMrbAppr, List<String> businessUnits) {
         List<NcGeneralProgramDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT, USE_PROGRAM_MRB_APPR\n");
         sql.append(" FROM G_PROGRAM_CODE \n");
         if (!StringHelper.isNullorEmpty(programCode)) {
             sql.append(" WHERE PROGRAM_CODE = :programCode \n");
         } else {
             sql.append(" WHERE PROGRAM_CODE IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(ProgramDesc)) {
+            sql.append(" WHERE PROGRAM_DESC = :ProgramDesc \n");
+        }
+        if (!StringHelper.isNullorEmpty(useProgramMrbAppr)) {
+            sql.append(" WHERE USE_PROGRAM_MRB_APPR = :useProgramMrbAppr \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" ORDER BY PROGRAM_CODE \n");
@@ -666,11 +672,18 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(programCode)) {
             query.setParameter("programCode", programCode);
         }
+        if (!StringHelper.isNullorEmpty(ProgramDesc)) {
+            query.setParameter("ProgramDesc", ProgramDesc);
+        }
+        if (!StringHelper.isNullorEmpty(programCode)) {
+            query.setParameter("useProgramMrbAppr", useProgramMrbAppr);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralProgramDataDTO temp = new NcGeneralProgramDataDTO();
             temp.setProgramCode((String) item[0]);
             temp.setBusinessUnit((String) item[1]);
+            temp.setUseProgramMrbAppr((String) item[2]);
             response.add(temp);
         }
         return response;
