@@ -7,6 +7,7 @@ import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownF
 import Enums from '../../common/enums';
 
 var parentScope = {};
+var multiSelect = false;
 
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
@@ -79,7 +80,12 @@ class LoginIdFindFormController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {   
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
+            if ( multiSelect ) {
+                getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'multiple' );
+            } else {
+                getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'single' );
+            }  
             var dataGrid = getGridInstance(this.loginIdListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -234,9 +240,19 @@ class LoginIdFindFormController{
 
 }
 
-export function openLoginIdFindForm(pageScope){
+export function openLoginIdFindForm(pageScope, selectionModeMultiple){
     angular.element('#findlogQuery').trigger('click');
     parentScope = pageScope;
+
+    if ( selectionModeMultiple ) {
+        if ( selectionModeMultiple == true ) {
+            multiSelect = true;
+        } else {
+            multiSelect = false;
+        }
+    } else {
+        multiSelect = false;
+    }
     
 }
 

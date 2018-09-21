@@ -23,8 +23,10 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.contractProgramData) {
+        if (this.domain.contractProgramData.length > 0) {
             this.contractToProgramRelationGridData = this.domain.contractProgramData;
+        }else{
+            this.loadContractToProgramData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     angular.element('#contractToProgramRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractProgramData = data.data.contractProgramData;
-                    this.contractToProgramRelationGridData = data.data.contractProgramData;
+                    if(data.data.contractProgramData){
+                        this.domain.contractProgramData = data.data.contractProgramData;
+                    }else{
+                        this.domain.contractProgramData = [];
+                    }
+                    this.contractToProgramRelationGridData = this.domain.contractProgramData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -322,9 +328,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             this.saveContractToProgramRel(data);
         } else {
             this.LocationGridkey.programCode = data[0].programCode;
-            this.LocationGridkey.description = data[0].programDesc;
-            this.LocationGridkey.revisedBy = this.userData.loginId;
-            this.LocationGridkey.dateRevised = this.getCurrentDate();
+            this.LocationGridkey.programDesc = data[0].programDesc;
+            this.LocationGridkey.whoModified = this.userData.loginId;
+            this.LocationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }

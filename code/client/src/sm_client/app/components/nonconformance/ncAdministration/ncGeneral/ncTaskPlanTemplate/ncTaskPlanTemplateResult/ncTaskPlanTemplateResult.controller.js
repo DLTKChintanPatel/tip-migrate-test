@@ -24,8 +24,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.dataObject = this.domain.selectedTemplateName;
             this.dataObject.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
         }
-        if (this.domain.taskPlanTemplateNameData) {
+        if (this.domain.taskPlanTemplateNameData.length > 0) {
             this.templateTaskCodeGridData = this.domain.taskPlanTemplateNameData;
+        }else{
+            this.loadTaskCodeTemplateData();
         }
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
@@ -105,9 +107,9 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 angular.element('#taskCodeDataWarningModal').modal('show');
             }
         });
-
+        let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField;
         this.taskCodeAttachSettings = {
-            "isViewOnly": false,
+            "isViewOnly": isAttachmentViewOnly,
             "moduleType": "G",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,

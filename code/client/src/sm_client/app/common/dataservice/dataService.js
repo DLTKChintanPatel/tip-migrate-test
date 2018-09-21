@@ -1,4 +1,4 @@
-// LINT_TAG 6B248B56297D31009AFC8F96AA6AE85EE63C33FB06D5FBE97F5F6C4403351CB8
+// LINT_TAG 30BC17BBD68FCC63A49B23C74F0BF49BE543A9D9C8E6F1494E85F124DC469829
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3665,6 +3665,50 @@ class DataService {
 
     deleteProcessToDefectCode ( params ) {
         return this.doPut( 'ncGeneral/deleteProcessToDefectCode', params );
+    }
+
+    getNCProgramList ( params ) {
+        return this.doPut( 'ncGeneral/getProgramList', params );
+    }
+
+    getProgramProjectData ( params ) {
+        return this.doPut( 'ncGeneral/getProgramProjectData', params );
+    }
+
+	saveProgramToProjectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProgramToProjectCode', params );
+    }
+
+    deleteProgramToProjectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToProjectCode', params );
+    }
+
+    getNCProjectList ( params ) {
+        return this.doPut( 'ncGeneral/getProjectList', params );
+    }
+
+    getProjectProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectProgramData', params );
+    }
+
+	saveProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToProgramCode', params );
+    }
+
+    deleteProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToProgramCode', params );
+    }
+
+    getProgramNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProgramNcrApprovalData', params );
+    }
+
+	saveProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProgramToNcrApprovalCode', params );
+    }
+
+    deleteProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToNcrApprovalCode', params );
     }
 
     static factory ( $q, $http, restService ) {

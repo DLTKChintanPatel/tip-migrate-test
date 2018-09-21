@@ -1,4 +1,4 @@
-// LINT_TAG FC2B5D155A378F014D703938DD5D9F3782E8A32087F55408D50A18904DFBA925
+// LINT_TAG F097A0D1B20F9242FD477424A450F59540297C9DB20E5AC2A1B037F9A7A37382
 'use strict';
 import $log from 'hlog';
 
@@ -25,14 +25,14 @@ class factoryToDefectRelationDefectCodeService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'revisedBy' ? 'revisedBy' : null,
+                "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateRevised' ? 'dateRevised' : null,
+                "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

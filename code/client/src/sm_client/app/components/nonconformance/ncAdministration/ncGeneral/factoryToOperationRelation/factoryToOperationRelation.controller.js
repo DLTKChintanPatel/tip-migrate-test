@@ -1,4 +1,4 @@
-// LINT_TAG E0CDA1529871E59C2ED40DF36BB6466AD5E49132674198010912C70B7A91060
+// LINT_TAG 9C8214F91C2DBAB4F439B9128F0F712A52C9B701635C040B1E1A01F50D74C43E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,7 +33,11 @@ class FactoryToOperationRelationController extends ComponentController {
                     angular.element('#generalfactoryoperationWarningModal').modal('show');
                 }
                 else {
-                    this.domain.factoryOperationData = data.data.factoryOperationData;
+                    if( data.data.factoryOperationData ){
+                        this.domain.factoryOperationData = data.data.factoryOperationData;
+                    }else{
+                        this.domain.factoryOperationData = [];
+                    }        
                     if (onClick) {
                         this.navigateToOperationCodeRelTab();
                     } else {

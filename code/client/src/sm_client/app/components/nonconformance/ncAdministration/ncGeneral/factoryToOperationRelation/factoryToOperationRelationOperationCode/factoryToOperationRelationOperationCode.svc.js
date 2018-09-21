@@ -1,4 +1,4 @@
-// LINT_TAG FC2B5D155A378F014D703938DD5D9F3782E8A32087F55408D50A18904DFBA925
+// LINT_TAG EF96CE593D9A7FC1BB8F264ADAA856EDF4B6FF8479F2646F64CC8AA86DC03117
 'use strict';
 import $log from 'hlog';
 
@@ -25,14 +25,14 @@ class factoryToOperationRelationOperationCodeService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'revisedBy' ? 'revisedBy' : null,
+                "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateRevised' ? 'dateRevised' : null,
+                "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

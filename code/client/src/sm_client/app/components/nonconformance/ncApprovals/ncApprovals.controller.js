@@ -1,4 +1,4 @@
-// LINT_TAG F94A93C27F51B956B3F1A3618795F9FF0C272DAE2E034297CF680D08DF1EC541
+// LINT_TAG 37C4A0619B697BCE4EAAFA11B25E58A29D9D5E0DF880CA52BA15F2B32F0F2345
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -443,7 +443,7 @@ class NcApprovalsController extends NonconformanceController {
             } else {
                 angular.element( '#findAssigneeModel' ).modal( 'hide' );
                 this.ncData.ncRecord = data.ncRecord;
-                super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
+                this.updateWithNcRecord( this.ncData.ncRecord );
                 super.navigateToPage( 'ncapprovals', {}, true );
                 // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
             }

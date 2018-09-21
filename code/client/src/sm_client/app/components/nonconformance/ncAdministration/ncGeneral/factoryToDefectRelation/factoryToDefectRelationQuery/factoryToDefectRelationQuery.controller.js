@@ -1,3 +1,4 @@
+// LINT_TAG 4089DC88F988C6CE247E86EC030E7BB4E5B3C084E370E02FACF85A714CC34A45
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';

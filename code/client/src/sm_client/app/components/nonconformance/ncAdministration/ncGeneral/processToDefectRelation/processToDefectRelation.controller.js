@@ -1,4 +1,4 @@
-// LINT_TAG E0CDA1529871E59C2ED40DF36BB6466AD5E49132674198010912C70B7A91060
+// LINT_TAG 1E6D2171ED77BA2F09DDF46143278730569615AA3FF3DF11AE9904B8791B9B40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,7 +33,12 @@ class ProcessToDefectRelationController extends ComponentController {
                     angular.element('#generalProcessDefectWarningModal').modal('show');
                 }
                 else {
-                    this.domain.ProcessDefectData = data.data.ProcessDefectData;
+                    if(data.data.processDefectData){
+                        this.domain.processDefectData = data.data.processDefectData;
+                    }else{
+                        this.domain.processDefectData = [];
+                    }
+
                     if (onClick) {
                         this.navigateToDefectCodeRelTab();
                     } else {

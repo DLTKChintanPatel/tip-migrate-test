@@ -1,3 +1,4 @@
+// LINT_TAG 17DE123B4CDA3CB78444050554C63E322B67C9A9CDB615B384984468D1B6AF42
 'use strict';
 import $log from 'hlog';
 import ProcessToDefectRelationController from './processToDefectRelation.controller';
