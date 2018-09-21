@@ -1,4 +1,4 @@
-// LINT_TAG 4133995A54A97CDBD9B7E50D6DB6A06CD208599F7F05A58A03FB5444C8CE3CD2
+// LINT_TAG D3B3EB7C953087D55C3FE507C080846E108FCB47E322E2B8A690D6E2411DA009
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,8 +9,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
+        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.siState = this.domain.getSiStateData();
         this.processClick = false;

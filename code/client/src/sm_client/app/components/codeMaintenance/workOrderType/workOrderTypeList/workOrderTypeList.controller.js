@@ -1,3 +1,4 @@
+// LINT_TAG 5C678CCF3A53F1B8E292A1E4A91730E0D4837FD3996466B4FF8BBF3D65B8AA93
 'use strict';
 import $log from 'hlog';
 import WorkOrderTypeController from '../workOrderType.controller'
@@ -90,12 +91,20 @@ class WorkOrderTypeListController extends WorkOrderTypeController {
             {            
                 alignment: 'center',
                 dataField: 'autoAssignSerialNumbers',
-                caption: lang.AUTO_ASSIGN_SERIAL_NUMBERS
+                caption: lang.AUTO_ASSIGN_SERIAL_NUMBERS,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.autoAssignSerialNumbers == 'T' || data.autoAssignSerialNumbers == true)? true: false;
+                    return cellvalue;
+                },
             }, 
             {            
                 alignment: 'center',
                 dataField: 'suppressAutoCreateTc',
-                caption: lang.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE
+                caption: lang.SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.suppressAutoCreateTc == 'T' || data.suppressAutoCreateTc == true)? true: false;
+                    return cellvalue;
+                },
             },
             {            
                 alignment: 'center',

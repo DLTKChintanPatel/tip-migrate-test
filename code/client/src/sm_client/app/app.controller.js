@@ -1,4 +1,4 @@
-// LINT_TAG ADDC2515631B6D6A379E66A8EFAEC64E15FD67EAD9F163625FAF08699878E294
+// LINT_TAG 28134A114E50AD03B576D5E78EA305AE978FAF0A07BD7C83304945F90E0E37F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2847,6 +2847,12 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
+                                        "name": lang.PROGRAM_CODE,
+                                        "url": "app.codemaintenance.programcode.programcodequery",
+                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.WORK_CENTER,
                                         "url": "app.codemaintenance.workcenter.workcenterquery",
                                         "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
@@ -2885,6 +2891,31 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmDefectToFactory199'),
                                         "name": lang.DEFECT_TO_FACTORY_REL ,
                                         "url": "app.defecttofactoryrelation.defecttofactoryrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmFactoryToDefect199'),
+                                        "name": lang.FACTORY_TO_DEFECT_RELATION ,
+                                        "url": "app.factorytodefectrelation.factorytodefectrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGFactoryToOperation199'),
+                                        "name": lang.FACTORY_TO_OPERATION_RELATION ,
+                                        "url": "app.factorytooperationrelation.factorytooperationrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcessToDefect199'),
+                                        "name": lang.PROCESS_TO_DEFECT_RELATION ,
+                                        "url": "app.processtodefectrelation.processtodefectrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmProgramToProject199'),
+                                        "name": lang.PROGRAM_TO_PROJECT_RELATION ,
+                                        "url": "app.programtoprojectrelation.programtoprojectrelationquery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
+                                        "name": lang.PROJECT_TO_PROGRAM_RELATION ,
+                                        "url": "app.projecttoprogramrelation.projecttoprogramrelationquery"
                                     },
                                 ]
                             }

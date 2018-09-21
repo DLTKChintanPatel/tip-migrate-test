@@ -23,8 +23,10 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.defectFactoryData) {
+        if (this.domain.defectFactoryData.length > 0) {
             this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
+        }else{
+            this.loadDefectToFactoryData();
         }
 
         this.relationDataEdited = false;
@@ -41,7 +43,6 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
 
         var self = this;
         $scope.$on('DEFECT_CODE_CHANGED', function (event, arg) {
-            //self.loadDefectToFactoryData();
             self.defectToFactoryRelationGridData = self.domain.defectFactoryData;
             if (self.defectToFactoryRelationGridData && self.defectToFactoryRelationGridData.length > 0) {
                 self.selectedRelationIndex = 0;
@@ -88,8 +89,12 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     angular.element('#defectToFactoryRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.defectFactoryData = data.data.defectFactoryData;
-                    this.defectToFactoryRelationGridData = data.data.defectFactoryData;
+                    if(data.data.defectFactoryData){
+                        this.domain.defectFactoryData = data.data.defectFactoryData;
+                    }else{
+                        this.domain.defectFactoryData = [];
+                    }
+                    this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -323,7 +328,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             this.saveDefectToFactoryRel(data);
         } else {
             this.LocationGridkey.factoryCode = data[0].factoryCode;
-            this.LocationGridkey.description = data[0].factoryDesc;
+            this.LocationGridkey.factoryDesc = data[0].factoryDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
@@ -350,7 +355,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                 if (!this.multiSelectFactoryFindForm && this.gridDataCopyBeforeInserting[j].factoryCode && (this.gridDataCopyBeforeInserting[j].factoryCode == data[i].factoryCode)) {
                     exists = true;
                     break;
-                } else if (this.defectToFactoryRelationGridData[j].factoryCode == data[i].factoryCode) {
+                } else if (this.multiSelectFactoryFindForm && this.defectToFactoryRelationGridData[j].factoryCode == data[i].factoryCode) {
                     exists = true;
                     break;
                 }

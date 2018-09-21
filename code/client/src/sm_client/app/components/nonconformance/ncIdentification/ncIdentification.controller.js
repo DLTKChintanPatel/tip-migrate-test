@@ -1,4 +1,4 @@
-// LINT_TAG 69BBCE7B2B478ED9EDED711BD4CFEB3E34813D40EA3AF3C85228D2C7F75A7B90
+// LINT_TAG 875C347C8CCC2DF083243C5849450F137DDDC997F4E1D771D64926D5FF0F523
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -26,7 +26,7 @@ import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manu
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;
@@ -3221,7 +3221,7 @@ class NcIdentificationController extends NonconformanceController {
 
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        this.ncRecord.operationCode = selectedRow.operationCode;
+        this.ncRecord.operationCode = selectedRow[0].operationCode;
         this.dataModified();
     }
 
