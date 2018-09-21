@@ -186,7 +186,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Favorites">
                             </span>
-                            <span class="title">Favorites</span>
+                            <span class="title">{{vm.vari[0].FAVORITES}}</span>
                         </a>
                     </li>
                     <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
@@ -202,7 +202,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
                             </span>
-                            <span class="title">Access Control</span>
+                            <span class="title">{{vm.vari[0].ACCESS_CONTROL}}</span>
                         </a>
                     </li>
 
@@ -233,7 +233,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
                             </span>
-                            <span class="title">Complaint Handling</span>
+                            <span class="title">{{vm.vari[0].COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
@@ -241,7 +241,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
                             </span>
-                            <span class="title">Document Management</span>
+                            <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
@@ -249,7 +249,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
                             </span>
-                            <span class="title">Gage/Tool Management</span>
+                            <span class="title">{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
@@ -257,7 +257,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
                             </span>
-                            <span class="title">In-Process Inspection</span>
+                            <span class="title">{{vm.vari[0].IN_PROCESS_INSPECTION}}</span>
                         </a>
                     </li>
                     <li class="start nav-item" ng-if="!(!vm.userData.menuAccessMap.PSfrmNcProcess65 && vm.userData.restrictSupplier) ||  (!vm.userData.menuAccessMap.NCfrmNcProcess65 && (vm.userData.isWebAdmin || !vm.userData.restrictSupplier))" id="ncMenu">
@@ -285,7 +285,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
                             </span>
-                            <span class="title">Serialized Test & Inspection</span>
+                            <span class="title">{{vm.vari[0].SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
@@ -293,7 +293,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
                             </span>
-                            <span class="title">Statistical Process Control</span>
+                            <span class="title">{{vm.vari[0].STATISTICAL_PROCESS_CONTROL}}</span>
                         </a>
                     </li>
 
@@ -302,7 +302,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
                             </span>
-                            <span class="title">Supplier Management</span>
+                            <span class="title">{{vm.vari[0].SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item" ng-if="vm.vari[0].ENVIRONMENT != 'PROD'">
@@ -310,7 +310,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
                             </span>
-                            <span class="title">Training Management</span>
+                            <span class="title">{{vm.vari[0].TRAINING_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item" id="sfeMenu">
@@ -318,7 +318,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
                             </span>
-                            <span class="title">Shop Floor Execution</span>
+                            <span class="title">{{vm.vari[0].SHOP_FLOOR_EXECUTION}}</span>
                         </a>
                     </li>
                 </ul>
