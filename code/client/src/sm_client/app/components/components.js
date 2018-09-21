@@ -9,6 +9,7 @@ import './nonconformance/ncadministration/ncGeneral/ncTaskPlanTemplate/ncTaskPla
 import './nonconformance/ncadministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelation';
 import './nonconformance/ncadministration/ncGeneral/factoryTodefectRelation/factoryTodefectRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
+import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -92,6 +93,7 @@ export default angular.module( 'app.components', [
     'app.datasegment',
     'app.workinstruction',
     'app.itemmaster',
+    'app.ncprocessreporttype',
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl'

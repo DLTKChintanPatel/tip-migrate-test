@@ -2575,6 +2575,12 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcessRptSetup372'),
+                                        "name": lang.NC_PROCESS_REPORT_TYPE,
+                                        "url": "app.ncprocessreporttype.ncprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"] ? this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
                                         "name": "Item Master",
                                         "url": "app.itemmaster.itemmasterquery",
