@@ -3,6 +3,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -46,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessToDefectRelDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramLoginRelDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramProjectRelDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
@@ -78,6 +81,9 @@ import com.tiptech.tipqaservices.dto.ProcessListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramNcrApprovalDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramNcrApprovalRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProgramNcrApprovalRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
@@ -733,6 +739,58 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         return response;
     }
+    
+    public ProgramNcrApprovalDataResponseDTO getProgramNcrApprovalData(ProgramListRequestDTO request) {
+        ProgramNcrApprovalDataResponseDTO response = new ProgramNcrApprovalDataResponseDTO();
+        List<ProgramLoginRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<NcProgramToLogin> programLoginData = nonconformanceGeneralDAO.getProgramLoginIdData(request.getProgramCode(), businessUnits);
+
+        for (int i = 0; i < programLoginData.size(); i++) {
+            ProgramLoginRelDTO obj = new ProgramLoginRelDTO();
+            AcIds loginIdData = nonconformanceGeneralDAO.getLoginIdData(programLoginData.get(i).getLoginid(), programLoginData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(programLoginData.get(i), obj);
+            obj.setFirstname(loginIdData.getFirstname());
+            obj.setLastname(loginIdData.getLastname());
+            res.add(obj);
+        }
+        response.setProgramNcrApprovalData(res);
+
+        return response;
+    }
+
+    public ProgramNcrApprovalDataResponseDTO saveUpdatesaveProgramNcrApprovalCodeData(ProgramNcrApprovalRelSaveRequestDTO request) {
+        ProgramNcrApprovalDataResponseDTO response = new ProgramNcrApprovalDataResponseDTO();
+
+        for (int i = 0; i < request.getNcProgramToLoginRel().size(); i++) {
+            AcIds loginIdData = nonconformanceGeneralDAO.getLoginIdData(request.getNcProgramToLoginRel().get(i).getLoginid(), request.getNcProgramToLoginRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(loginIdData)) {
+                nonconformanceGeneralDAO.saveUpdatesaveProgramNcrApprovalCodeData(request.getNcProgramToLoginRel().get(i));
+                ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
+                programListRequestDTO.setProgramCode(request.getProgramCode());
+                response = getProgramNcrApprovalData(programListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_LOGIN_ID");
+            }
+        }
+        return response;
+    }
+
+    public ProgramNcrApprovalDataResponseDTO deleteProgramToNcrApprovalCode(ProgramNcrApprovalRelDeleteRequestDTO request) {
+        ProgramNcrApprovalDataResponseDTO response = new ProgramNcrApprovalDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteProgramToNcrApprovalCode(request.getNcProgramToLoginPk());
+        ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
+        programListRequestDTO.setProgramCode(request.getProgramCode());
+        response = getProgramNcrApprovalData(programListRequestDTO);
+
+        return response;
+    }
+
 
 
 

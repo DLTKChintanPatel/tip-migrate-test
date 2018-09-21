@@ -1,6 +1,7 @@
 // LINT_TAG 72F527FCD1AE80F9B06C96EDBF3096CD7DD65A0EC1EAABDBB5B01000C2BA57E6
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -802,6 +804,59 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             tx.setTimeout(1000);
 
             session.saveOrUpdate(gProjectProgramRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<NcProgramToLogin> getProgramLoginIdData(String programCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<NcProgramToLogin> programLoginData = cr.list();
+        return programLoginData;
+    }
+
+    public AcIds getLoginIdData(String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIds.class);
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        AcIds loginIdData = (AcIds) cr.uniqueResult();
+        return loginIdData;
+    }
+
+    public Boolean deleteProgramToNcrApprovalCode(Long ncProgramToLoginPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_PROGRAM_TO_LOGIN \n"
+                + "WHERE NC_PROGRAM_TO_LOGIN_PK = :NC_PROGRAM_TO_LOGIN_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NC_PROGRAM_TO_LOGIN_PK", ncProgramToLoginPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdatesaveProgramNcrApprovalCodeData(NcProgramToLogin ncProgramToLogin) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(ncProgramToLogin);
             tx.commit();
             session.close();
 
