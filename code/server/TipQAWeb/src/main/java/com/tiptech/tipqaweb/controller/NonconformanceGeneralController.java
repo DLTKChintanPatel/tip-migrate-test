@@ -1,10 +1,13 @@
-// LINT_TAG A5D7E3FF47033B91581616A8F5DED0FE286D6B1E891626CDC5AD3839ADCA9C37
+// LINT_TAG B1B284209BE13D96ABBECCFE3A2E5688622D4FF626B0DEA8EBC1848EC3BCFB09
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
@@ -19,11 +22,32 @@ import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProgramListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import com.tiptech.tipqaservices.service.NonconformanceGeneralService;
 import org.apache.logging.log4j.LogManager;
@@ -317,5 +341,383 @@ public class NonconformanceGeneralController {
         nonconformanceGeneralService.deleteTaskPlanUpperData(req);
     }
     
+    @RequestMapping(value = "/ncGeneral/getDefectList", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectListResponseDTO getDefectList(@RequestBody DefectListRequestDTO req) {
+        DefectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getDefectList(req);
+            }
+        } catch (Exception e) {
+            response = new DefectListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getDefectFactoryData", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectFactoryDataResponseDTO getDefectFactoryData(@RequestBody DefectListRequestDTO req) {
+        DefectFactoryDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getDefectFactoryData(req);
+            }
+        } catch (Exception e) {
+            response = new DefectFactoryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveDefectToFactoryCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectFactoryDataResponseDTO saveUpdateDefectToFactoryData(@RequestBody DefectFactoryRelSaveRequestDTO req) {
+        DefectFactoryDataResponseDTO response = null;
+        try {
+            if (req.getgFctryDfctRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateDefectToFactoryData(req);
+            }
+        } catch (Exception e) {
+            response = new DefectFactoryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteDefectToFactoryCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefectFactoryDataResponseDTO deleteDefectToFactoryCode(@RequestBody DefectFactoryRelDeleteRequestDTO req) {
+        DefectFactoryDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteDefectToFactoryCode(req);
+        } catch (Exception e) {
+            response = new DefectFactoryDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
     
+    @RequestMapping(value = "/ncGeneral/getFactoryList", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryListResponseDTO getFactoryList(@RequestBody FactoryListRequestDTO req) {
+        FactoryListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getFactoryList(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getFactoryDefectData", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryDefectDataResponseDTO getFactoryDefectData(@RequestBody FactoryListRequestDTO req) {
+        FactoryDefectDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getFactoryDefectData(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveFactoryToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryDefectDataResponseDTO saveUpdateFactoryToDefect(@RequestBody DefectFactoryRelSaveRequestDTO req) {
+        FactoryDefectDataResponseDTO response = null;
+        try {
+            if (req.getgFctryDfctRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateFactoryToDefect(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteFactoryToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryDefectDataResponseDTO deleteFactoryToDefectCode(@RequestBody DefectFactoryRelDeleteRequestDTO req) {
+        FactoryDefectDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteFactoryToDefectCode(req);
+        } catch (Exception e) {
+            response = new FactoryDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getFactoryOperationData", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryOperationDataResponseDTO getFactoryOperationData(@RequestBody FactoryListRequestDTO req) {
+        FactoryOperationDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getFactoryOperationData(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveFactoryToOperationCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryOperationDataResponseDTO saveUpdateFactoryToOperation(@RequestBody FactoryOperationRelSaveRequestDTO req) {
+        FactoryOperationDataResponseDTO response = null;
+        try {
+            if (req.getgFactoryOperationRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateFactoryToOperation(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteFactoryToOperationCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryOperationDataResponseDTO deleteFactoryToOperationCode(@RequestBody FactoryOperationRelDeleteRequestDTO req) {
+        FactoryOperationDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteFactoryToOperationCode(req);
+        } catch (Exception e) {
+            response = new FactoryOperationDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getProcessList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessListResponseDTO getProcessList(@RequestBody ProcessListRequestDTO req) {
+        ProcessListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProcessList(req);
+            }
+        } catch (Exception e) {
+            response = new ProcessListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getProcessDefectData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessDefectDataResponseDTO getProcessDefectData(@RequestBody ProcessListRequestDTO req) {
+        ProcessDefectDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProcessDefectData(req);
+            }
+        } catch (Exception e) {
+            response = new ProcessDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveProcessToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessDefectDataResponseDTO saveUpdateProcessToDefectData(@RequestBody ProcessDefectRelSaveRequestDTO req) {
+        ProcessDefectDataResponseDTO response = null;
+        try {
+            if (req.getgProcessToDefectRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateProcessToDefectData(req);
+            }
+        } catch (Exception e) {
+            response = new ProcessDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteProcessToDefectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProcessDefectDataResponseDTO deleteProcessToDefectCode(@RequestBody ProcessDefectRelDeleteRequestDTO req) {
+        ProcessDefectDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteProcessToDefectCode(req);
+        } catch (Exception e) {
+            response = new ProcessDefectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getProgramList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProgramListResponseDTO getProgramList(@RequestBody ProgramListRequestDTO req) {
+        ProgramListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProgramList(req);
+            }
+        } catch (Exception e) {
+            response = new ProgramListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getProgramProjectData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProgramProjectDataResponseDTO getProgramProjectData(@RequestBody ProgramListRequestDTO req) {
+        ProgramProjectDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProgramProjectData(req);
+            }
+        } catch (Exception e) {
+            response = new ProgramProjectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveProgramToProjectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProgramProjectDataResponseDTO saveUpdateProgramToProjectData(@RequestBody ProgramProjectRelSaveRequestDTO req) {
+        ProgramProjectDataResponseDTO response = null;
+        try {
+            if (req.getgProgramProjectRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateProgramToProjectData(req);
+            }
+        } catch (Exception e) {
+            response = new ProgramProjectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteProgramToProjectCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProgramProjectDataResponseDTO deleteProgramToProjectCode(@RequestBody ProgramProjectRelDeleteRequestDTO req) {
+        ProgramProjectDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteProgramToProjectCode(req);
+        } catch (Exception e) {
+            response = new ProgramProjectDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getProjectList", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectListResponseDTO getProjectList(@RequestBody ProjectListRequestDTO req) {
+        ProjectListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProjectList(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/getProjectProgramData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectProgramDataResponseDTO getProjectProgramData(@RequestBody ProjectListRequestDTO req) {
+        ProjectProgramDataResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceGeneralService.getProjectProgramData(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveProjectToProgramCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectProgramDataResponseDTO saveUpdateProjectToProgramData(@RequestBody ProjectProgramRelSaveRequestDTO req) {
+        ProjectProgramDataResponseDTO response = null;
+        try {
+            if (req.getgProjectProgramRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateProjectToProgramData(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteProjectToProgramCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectProgramDataResponseDTO deleteProjectToProgramCode(@RequestBody ProjectProgramRelDeleteRequestDTO req) {
+        ProjectProgramDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteProjectToProgramCode(req);
+        } catch (Exception e) {
+            response = new ProjectProgramDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

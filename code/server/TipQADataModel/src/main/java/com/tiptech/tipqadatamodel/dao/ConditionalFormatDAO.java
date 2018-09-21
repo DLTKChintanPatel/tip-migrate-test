@@ -47,6 +47,21 @@ public class ConditionalFormatDAO {
         }
         return resultList;
     }
+    
+    public List<ConditionalFormat> getEnabledList(String userId, String moduleType) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(ConditionalFormat.class);
+        cr.add(Restrictions.eq("ownerId", userId));
+        cr.add(Restrictions.eq("moduleType", moduleType));
+        cr.add(Restrictions.eq("enabled", "T"));
+
+        List<ConditionalFormat> resultList = cr.list();
+        if(resultList == null) {
+            resultList = new ArrayList<>();
+        }
+        return resultList;
+    }
 
     public boolean save(boolean isNew, ConditionalFormat format) throws Throwable {
         Transaction tx = null;

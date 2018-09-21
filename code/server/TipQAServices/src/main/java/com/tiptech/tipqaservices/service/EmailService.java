@@ -1,3 +1,4 @@
+// LINT_TAG 126F3A9145F5B8425C70763495DD031DEFF39F52CE0D121507D165E1350BF6D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +10,12 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
+import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -48,6 +52,12 @@ public class EmailService {
     
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    private SubscriptionDAO subscriptionDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
     
     public void createEmailRecord(String documentNumber, String module, String whoResp, String status, 
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
@@ -165,8 +175,18 @@ public class EmailService {
             }
         }
         
+        List<String> extraRecipients = new ArrayList();
+        
         if ("NC".equalsIgnoreCase(module) ) {
-            if(emailFor.equals("TASK_PLAN")){
+            NcSubscriptionListRequestDTO req = new NcSubscriptionListRequestDTO();
+            req.setNcsn(docSn);
+            req.setBusinessUnit(businessUnit);
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(req, businessUnits);
+            for(NcSubscriptionInfoDTO subscription : subscriptions) {
+                extraRecipients.add(subscription.getLoginId());
+            }
+            if("TASK_PLAN".equals(emailFor)){
                 messageText = generateNcTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
             }
             else{
@@ -176,7 +196,7 @@ public class EmailService {
             
         } else if ("CA".equalsIgnoreCase(module)){
             messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
-                                                whoRespEmail, loginId, whoByFormattedName, whoByEmail, memoText, dateResponseDue,
+                                                whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue,
                                    dateExtended, dateActionDue);
         } else if ( "RI".equalsIgnoreCase(module) ) {
            messageText = generateSiEmailText(documentNumber, memoText, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue); 
@@ -189,6 +209,9 @@ public class EmailService {
             writeEmailRecord(whoResp, "U", module, messageText, primaryLogins, ccLogins, businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
         }
         
+        for(String recipient : extraRecipients) {
+            writeEmailRecord(recipient, "U", module, messageText, recipient, "", businessUnit, "", docSn, mtsn, canActivateParallelEmails, "", null, false, null, null);
+        }
     }
     
     public void writeEmailRecord(String recipient, String recType, String msgType, String msgText, String primaryLogins, String ccLogins,
@@ -262,7 +285,7 @@ public class EmailService {
     
     private String generateCaEmailText(String documentNumber, String status, String businessUnit, 
                                         String whoResp, String whoRespFormattedName, String whoRespEmail, String loginId, String whoByFormattedName,
-                                        String whoByEmail, String memoText, Date dateResponseDue,
+                                        String whoByEmail, Date dateResponseDue,
                                     Date dateExtended, Date dateActionDue ) throws SQLException{
         String emailText = "CA document" + " " + documentNumber;
 

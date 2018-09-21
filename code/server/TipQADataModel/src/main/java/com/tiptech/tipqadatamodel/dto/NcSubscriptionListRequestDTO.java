@@ -1,4 +1,4 @@
-// LINT_TAG FF066BE8C3AFBEB0FB576236A06864F1B70B2D80A97CA7BC7FEA24BE599743B
+// LINT_TAG 988D212A4603A610A5A684F886F4B8ACC3927A68D48197747DD140EC994E5D7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,7 +26,7 @@ public class NcSubscriptionListRequestDTO extends BaseRequestDTO{
         return loginId;
     }
 
-    public void setLoginid(String loginId) {
+    public void setLoginId(String loginId) {
         this.loginId = loginId;
     }
     

@@ -1,14 +1,22 @@
-// LINT_TAG 5A21C2CCF0239B59E79D07F688B205840EEA96463D68FCAB7A2F5EFCA125F86B
+// LINT_TAG DDDBC6FE6D1DECE81DB3D69B1991770AF2B0FE968E8B437F1F03A624AC6533E6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocRel;
+import com.tiptech.tipqadatamodel.domain.GFactoryCode;
+import com.tiptech.tipqadatamodel.domain.GFactoryOperationRel;
+import com.tiptech.tipqadatamodel.domain.GFctryDfctRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
+import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -17,14 +25,29 @@ import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectFactoryRelDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationDefectRelDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryOperationRelDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralContractDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralDefectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcGeneralDefectLocationDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralFactoryDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProcessDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProgramDataDTO;
+import com.tiptech.tipqadatamodel.dto.NcGeneralProjectDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTaskCodeTemplatelDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanTemplateNameResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessToDefectRelDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramProjectRelDTO;
+import com.tiptech.tipqadatamodel.dto.ProjectProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
@@ -35,13 +58,34 @@ import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryDataResponseDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.DefectFactoryRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessDefectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProcessListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProgramListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -340,5 +384,356 @@ public class NonconformanceGeneralService extends BaseDAO {
         nonconformanceGeneralDAO.deleteNcTaskPlanUpperData(request.getNcTaskPlanTemplateUppPk());
         nonconformanceGeneralDAO.deleteAllNcTaskUpperDataFromLower(request.getTemplateUlsn());
     }
+    
+    public DefectListResponseDTO getDefectList(DefectListRequestDTO request) {
+        DefectListResponseDTO response = new DefectListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralDefectDataDTO> defectList = nonconformanceGeneralDAO.getDefectList(request.getDefectCode(), businessUnits);
+        response.setDefectList(defectList);
+
+        return response;
+    }
+
+    public DefectFactoryDataResponseDTO getDefectFactoryData(DefectListRequestDTO request) {
+        DefectFactoryDataResponseDTO response = new DefectFactoryDataResponseDTO();
+        List<DefectFactoryRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GFctryDfctRel> defectFactoryData = nonconformanceGeneralDAO.getDefectFactoryData(request.getDefectCode(), businessUnits);
+
+        for (int i = 0; i < defectFactoryData.size(); i++) {
+            DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
+            GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(defectFactoryData.get(i).getFactoryCode(), defectFactoryData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(defectFactoryData.get(i), obj);
+            obj.setFactoryDesc(factoryCodeData.getFactoryDesc());
+            res.add(obj);
+        }
+        response.setDefectFactoryData(res);
+
+        return response;
+    }
+
+    public DefectFactoryDataResponseDTO saveUpdateDefectToFactoryData(DefectFactoryRelSaveRequestDTO request) {
+        DefectFactoryDataResponseDTO response = new DefectFactoryDataResponseDTO();
+
+        for (int i = 0; i < request.getgFctryDfctRel().size(); i++) {
+            GFactoryCode factoryCodeData = nonconformanceGeneralDAO.getFactoryCodeData(request.getgFctryDfctRel().get(i).getFactoryCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(factoryCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
+                DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
+                defectListRequestDTO.setDefectCode(request.getDefectCode());
+                response = getDefectFactoryData(defectListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_FACTORY_CODE");
+            }
+        }
+        return response;
+    }
+
+    public DefectFactoryDataResponseDTO deleteDefectToFactoryCode(DefectFactoryRelDeleteRequestDTO request) {
+        DefectFactoryDataResponseDTO response = new DefectFactoryDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteDefectToFactoryCode(request.getGFctryDfctRelPk());
+        DefectListRequestDTO defectListRequestDTO = new DefectListRequestDTO();
+        defectListRequestDTO.setDefectCode(request.getDefectCode());
+        response = getDefectFactoryData(defectListRequestDTO);
+
+        return response;
+    }
+    
+        public FactoryListResponseDTO getFactoryList(FactoryListRequestDTO request) {
+        FactoryListResponseDTO response = new FactoryListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralFactoryDataDTO> factoryList = nonconformanceGeneralDAO.getFactoryList(request.getFactoryCode(), businessUnits);
+        response.setFactoryList(factoryList);
+
+        return response;
+    }
+
+    public FactoryDefectDataResponseDTO getFactoryDefectData(FactoryListRequestDTO request) {
+        FactoryDefectDataResponseDTO response = new FactoryDefectDataResponseDTO();
+        List<DefectFactoryRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GFctryDfctRel> factoryDefectData = nonconformanceGeneralDAO.getFactoryDefectData(request.getFactoryCode(), businessUnits);
+
+        for (int i = 0; i < factoryDefectData.size(); i++) {
+            DefectFactoryRelDTO obj = new DefectFactoryRelDTO();
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(factoryDefectData.get(i).getDefectCode(), factoryDefectData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(factoryDefectData.get(i), obj);
+            obj.setDefLongDesc(defectCodeData.getDefLongDesc());
+            res.add(obj);
+        }
+        response.setFactoryDefectData(res);
+
+        return response;
+    }
+
+    public FactoryDefectDataResponseDTO saveUpdateFactoryToDefect(DefectFactoryRelSaveRequestDTO request) {
+        FactoryDefectDataResponseDTO response = new FactoryDefectDataResponseDTO();
+
+        for (int i = 0; i < request.getgFctryDfctRel().size(); i++) {
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectData(request.getgFctryDfctRel().get(i).getDefectCode(), request.getgFctryDfctRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(defectCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateDefectFactoryData(request.getgFctryDfctRel().get(i));
+                FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+                factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+                response = getFactoryDefectData(factoryListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_DEFECT_CODE");
+            }
+        }
+        return response;
+    }
+
+    public FactoryDefectDataResponseDTO deleteFactoryToDefectCode(DefectFactoryRelDeleteRequestDTO request) {
+        FactoryDefectDataResponseDTO response = new FactoryDefectDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteDefectToFactoryCode(request.getGFctryDfctRelPk());
+        FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+        factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+        response = getFactoryDefectData(factoryListRequestDTO);
+
+        return response;
+    }
+    
+    public FactoryOperationDataResponseDTO getFactoryOperationData(FactoryListRequestDTO request) {
+        FactoryOperationDataResponseDTO response = new FactoryOperationDataResponseDTO();
+        List<FactoryOperationRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GFactoryOperationRel> factoryOperationData = nonconformanceGeneralDAO.getFactoryOperationData(request.getFactoryCode(), businessUnits);
+
+        for (int i = 0; i < factoryOperationData.size(); i++) {
+            FactoryOperationRelDTO obj = new FactoryOperationRelDTO();
+            GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(factoryOperationData.get(i).getOperationCode(), factoryOperationData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(factoryOperationData.get(i), obj);
+            obj.setOperationDesc(operationCodeData.getOperationDesc());
+            res.add(obj);
+        }
+        response.setFactoryOperationData(res);
+
+        return response;
+    }
+
+    public FactoryOperationDataResponseDTO saveUpdateFactoryToOperation(FactoryOperationRelSaveRequestDTO request) {
+        FactoryOperationDataResponseDTO response = new FactoryOperationDataResponseDTO();
+
+        for (int i = 0; i < request.getgFactoryOperationRel().size(); i++) {
+            GOperation operationCodeData = nonconformanceGeneralDAO.getOperationCodeData(request.getgFactoryOperationRel().get(i).getOperationCode(), request.getgFactoryOperationRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(operationCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateFactoryToOperation(request.getgFactoryOperationRel().get(i));
+                FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+                factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+                response = getFactoryOperationData(factoryListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_OPERATION_CODE");
+            }
+        }
+        return response;
+    }
+
+    public FactoryOperationDataResponseDTO deleteFactoryToOperationCode(FactoryOperationRelDeleteRequestDTO request) {
+        FactoryOperationDataResponseDTO response = new FactoryOperationDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteFactoryToOperationCode(request.getGFactoryOperationRelPk());
+        FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+        factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+        response = getFactoryOperationData(factoryListRequestDTO);
+
+        return response;
+    }
+    
+    public ProcessListResponseDTO getProcessList(ProcessListRequestDTO request) {
+        ProcessListResponseDTO response = new ProcessListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralProcessDataDTO> processList = nonconformanceGeneralDAO.getProcessList(request.getProcessCode(), businessUnits);
+        response.setProcessList(processList);
+
+        return response;
+    }
+
+    public ProcessDefectDataResponseDTO getProcessDefectData(ProcessListRequestDTO request) {
+        ProcessDefectDataResponseDTO response = new ProcessDefectDataResponseDTO();
+        List<ProcessToDefectRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GProcessToDefectRel> processDefectData = nonconformanceGeneralDAO.getProcessDefectData(request.getProcessCode(), businessUnits);
+
+        for (int i = 0; i < processDefectData.size(); i++) {
+            ProcessToDefectRelDTO obj = new ProcessToDefectRelDTO();
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(processDefectData.get(i).getDefectCode(), processDefectData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(processDefectData.get(i), obj);
+            obj.setDefLongDesc(defectCodeData.getDefLongDesc());
+            res.add(obj);
+        }
+        response.setProcessDefectData(res);
+
+        return response;
+    }
+
+    public ProcessDefectDataResponseDTO saveUpdateProcessToDefectData(ProcessDefectRelSaveRequestDTO request) {
+        ProcessDefectDataResponseDTO response = new ProcessDefectDataResponseDTO();
+
+        for (int i = 0; i < request.getgProcessToDefectRel().size(); i++) {
+            GDefectCodes defectCodeData = nonconformanceGeneralDAO.getDefectCodeData(request.getgProcessToDefectRel().get(i).getDefectCode(), request.getgProcessToDefectRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteProcessDefectData(request.getOldRecordKey());
+            }
+            if (!isNull(defectCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateProcessDefectData(request.getgProcessToDefectRel().get(i));
+                ProcessListRequestDTO processListRequestDTO = new ProcessListRequestDTO();
+                processListRequestDTO.setProcessCode(request.getProcessCode());
+                response = getProcessDefectData(processListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_DEFECT_CODE");
+            }
+        }
+        return response;
+    }
+
+    public ProcessDefectDataResponseDTO deleteProcessToDefectCode(ProcessDefectRelDeleteRequestDTO request) {
+        ProcessDefectDataResponseDTO response = new ProcessDefectDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteProcessDefectData(request.getGProcessToDefectRelPk());
+        ProcessListRequestDTO processListRequestDTO = new ProcessListRequestDTO();
+        processListRequestDTO.setProcessCode(request.getProcessCode());
+        response = getProcessDefectData(processListRequestDTO);
+
+        return response;
+    }
+    
+    public ProgramListResponseDTO getProgramList(ProgramListRequestDTO request) {
+        ProgramListResponseDTO response = new ProgramListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralProgramDataDTO> programList = nonconformanceGeneralDAO.getProgramList(request.getProgramCode(), request.getProgramDesc(), request.getUseProgramMrbAppr(), businessUnits);
+        response.setProgramList(programList);
+
+        return response;
+    }
+
+    public ProgramProjectDataResponseDTO getProgramProjectData(ProgramListRequestDTO request) {
+        ProgramProjectDataResponseDTO response = new ProgramProjectDataResponseDTO();
+        List<ProgramProjectRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GProgramProjectRel> programProjectData = nonconformanceGeneralDAO.getProgramProjectData(request.getProgramCode(), businessUnits);
+
+        for (int i = 0; i < programProjectData.size(); i++) {
+            ProgramProjectRelDTO obj = new ProgramProjectRelDTO();
+            GContract projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(programProjectData.get(i).getProject(), programProjectData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(programProjectData.get(i), obj);
+            obj.setProjectDesc(projectCodeData.getProjectDesc());
+            res.add(obj);
+        }
+        response.setProgramProjectData(res);
+
+        return response;
+    }
+
+    public ProgramProjectDataResponseDTO saveUpdateProgramToProjectData(ProgramProjectRelSaveRequestDTO request) {
+        ProgramProjectDataResponseDTO response = new ProgramProjectDataResponseDTO();
+
+        for (int i = 0; i < request.getgProgramProjectRel().size(); i++) {
+            GContract projectCodeData = nonconformanceGeneralDAO.getProjectCodeData(request.getgProgramProjectRel().get(i).getProject(), request.getgProgramProjectRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteProgramToProjectCode(request.getOldRecordKey());
+            }
+            if (!isNull(projectCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateProgramToProjectData(request.getgProgramProjectRel().get(i));
+                ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
+                programListRequestDTO.setProgramCode(request.getProgramCode());
+                response = getProgramProjectData(programListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_PROJECT_CODE");
+            }
+        }
+        return response;
+    }
+
+    public ProgramProjectDataResponseDTO deleteProgramToProjectCode(ProgramProjectRelDeleteRequestDTO request) {
+        ProgramProjectDataResponseDTO response = new ProgramProjectDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteProgramToProjectCode(request.getGProgramProjectRelPk());
+        ProgramListRequestDTO programListRequestDTO = new ProgramListRequestDTO();
+        programListRequestDTO.setProgramCode(request.getProgramCode());
+        response = getProgramProjectData(programListRequestDTO);
+
+        return response;
+    }
+    
+    public ProjectListResponseDTO getProjectList(ProjectListRequestDTO request) {
+        ProjectListResponseDTO response = new ProjectListResponseDTO();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        List<NcGeneralProjectDataDTO> projectList = nonconformanceGeneralDAO.getProjectList(request.getProject(), businessUnits);
+        response.setProjectList(projectList);
+
+        return response;
+    }
+
+    public ProjectProgramDataResponseDTO getProjectProgramData(ProjectListRequestDTO request) {
+        ProjectProgramDataResponseDTO response = new ProjectProgramDataResponseDTO();
+        List<ProjectProgramRelDTO> res = new ArrayList();
+
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<GProjectProgramRel> projectProgramData = nonconformanceGeneralDAO.getProjectProgramData(request.getProject(), businessUnits);
+
+        for (int i = 0; i < projectProgramData.size(); i++) {
+            ProjectProgramRelDTO obj = new ProjectProgramRelDTO();
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(projectProgramData.get(i).getProgramCode(), projectProgramData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(projectProgramData.get(i), obj);
+            obj.setProgramCode(programCodeData.getProgramDesc());
+            res.add(obj);
+        }
+        response.setProjectProgramData(res);
+        return response;
+    }
+
+    public ProjectProgramDataResponseDTO saveUpdateProjectToProgramData(ProjectProgramRelSaveRequestDTO request) {
+        ProjectProgramDataResponseDTO response = new ProjectProgramDataResponseDTO();
+
+        for (int i = 0; i < request.getgProjectProgramRel().size(); i++) {
+            GProgramCode programCodeData = nonconformanceGeneralDAO.getProgramCodeData(request.getgProjectProgramRel().get(i).getProgramCode(), request.getgProjectProgramRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(programCodeData)) {
+                nonconformanceGeneralDAO.saveUpdateProjectToProgramData(request.getgProjectProgramRel().get(i));
+                ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
+                projectListRequestDTO.setProject(request.getProject());
+                response = getProjectProgramData(projectListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_PROGRAM_CODE");
+            }
+        }
+        return response;
+    }
+
+    public ProjectProgramDataResponseDTO deleteProjectToProgramCode(ProjectProgramRelDeleteRequestDTO request) {
+        ProjectProgramDataResponseDTO response = new ProjectProgramDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteProjectToProgramCode(request.getGProjectProgramRelPk());
+        ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
+        projectListRequestDTO.setProject(request.getProject());
+        response = getProjectProgramData(projectListRequestDTO);
+
+        return response;
+    }
+
+
 
 }

@@ -1,3 +1,4 @@
+// LINT_TAG C401DEDF0DDB837E3218CAF7BA38D739F86987C20A2336532F8979B8E2AD5E45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -90,4 +92,85 @@ public class ProgramDAO extends BaseDAO {
         
         return programCodes;
     }
+    public GProgramCode getProgramRecord(String program, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GProgramCode.class);
+        cr.add(Restrictions.eq("programCode", program));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        return (GProgramCode) cr.uniqueResult();
+    }
+    
+    public void updateSaveProgramCode(GProgramCode programCode, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                programCode.setRStatus("A");
+                session.save(programCode);
+            }
+            else{
+                session.update(programCode);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public List<GProgramCode> getProgramCodeList(String programCode, String programDesc, String appliesToFracas, String useAutogenTraceInRi, String useProgramMrbAppr, String rStatus, List<String> businessUnits){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GProgramCode.class);
+        
+        if(!StringHelper.isNullorEmpty(rStatus)){
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
+        if(!StringHelper.isNullorEmpty(programCode)){
+            if(programCode.contains("%") || programCode.contains("_")){
+                cr.add(Restrictions.like("programCode", programCode));
+            }else{
+                cr.add(Restrictions.eq("programCode", programCode));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(programDesc)){
+            if(programDesc.contains("%") || programDesc.contains("_")){
+                cr.add(Restrictions.like("programDesc", programDesc));
+            }else{
+                cr.add(Restrictions.eq("programDesc", programDesc));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(appliesToFracas)){
+            cr.add(Restrictions.eq("appliesToFracas", appliesToFracas));
+        }
+        
+        if(!StringHelper.isNullorEmpty(useAutogenTraceInRi)){
+            cr.add(Restrictions.eq("useAutogenTraceInRi", useAutogenTraceInRi));
+        }
+        
+        if(!StringHelper.isNullorEmpty(useProgramMrbAppr)){
+            cr.add(Restrictions.eq("useProgramMrbAppr", useProgramMrbAppr));
+        }
+        
+
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<GProgramCode> response = cr.list();
+        return response;
+    }
+    
 }
