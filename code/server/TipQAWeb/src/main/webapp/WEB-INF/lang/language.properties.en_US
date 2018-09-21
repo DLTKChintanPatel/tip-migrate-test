@@ -4974,3 +4974,4 @@ PROGRAM_TO_NCR_APPROVAL_REL = Program To NCR Approval Relation
 ENTER_VALID_LOGIN_ID = Enter Valid Login Id
 DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST = A duplicate Program to Login Id Relation exist. Please re-enter.
 NCR_REL_APPROVING_PROGRAM = Use Program To NCR Relation for Approving This Program
+DEFAULT_TO_BUSINESS_UNIT = Default to Business Unit
