@@ -104,7 +104,7 @@ class programToNcrApprovalRelationListController extends programToNcrApprovalRel
             },
 			{
                 alignment: 'center',
-				dataType: "boolean"
+				dataType: "boolean",
                 dataField: 'useProgramMrbAppr' == "T" ? true : false,
                 caption: lang.NCR_REL_APPROVING_PROGRAM
             }, 
