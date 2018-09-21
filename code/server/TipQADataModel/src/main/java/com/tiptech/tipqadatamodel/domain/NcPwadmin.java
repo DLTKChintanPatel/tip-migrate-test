@@ -1,3 +1,4 @@
+// LINT_TAG 24E88BE6AD29EA505D387117DEBB1AF80571E10EB2F649CF185D526589D750F1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -65,7 +66,8 @@ public class NcPwadmin  implements java.io.Serializable {
      private String alwEditWoRevCls;
      private String allowMarkDispActionComp;
      private String allowMarkDispInspectComp;
-
+     private String allowViewPurchDetailsBtn;
+     
     public NcPwadmin() {
     }
 
@@ -523,6 +525,12 @@ public class NcPwadmin  implements java.io.Serializable {
         this.allowMarkDispInspectComp = allowMarkDispInspectComp;
     }
 
+    public String getAllowViewPurchDetailsBtn() {
+        return allowViewPurchDetailsBtn;
+    }
+
+    public void setAllowViewPurchDetailsBtn(String allowViewPurchDetailsBtn) {
+        this.allowViewPurchDetailsBtn = allowViewPurchDetailsBtn;
+    }
+
 }
-
-

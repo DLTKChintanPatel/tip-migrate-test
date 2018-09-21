@@ -1,4 +1,4 @@
-// LINT_TAG 6CCCF9C3CE4B7929B1351EB72F5A529CFB843D4EBE0D423F68C2E7EA9C000D37
+// LINT_TAG 753AE7C6187887A932C33A02CE04B2807BF9E75B69F3008631067515298CA390
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -57,6 +57,8 @@ import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcDispManager;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -3208,17 +3210,25 @@ public class NonconformanceService {
 
     private Nonconform processNcToWA(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHist ncTypeHistObj, List<NcApprovals> approvalGroups, NcProcessToNextStatusRequestDTO req) throws Exception {
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(aNonconformance.getBusinessUnit());
+            List<NcProgramToLogin> programLogins = nonconformanceDAO.getProgramToNCRRelation(businessUnitList, aNonconformance.getNcProgramcode());
+            List<NcProLog> projectLogins = nonconformanceDAO.getProjectToNCRRelation(businessUnitList, aNonconformance.getNcProject());
 
-                if(ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups)|| approvalGroups.isEmpty())){
+            if (ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroups) || approvalGroups.isEmpty()) &&
+                    programLogins.isEmpty() && projectLogins.isEmpty()) {
                     processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj);
-                }
-                else{
+            } else {
                     aNonconformance.setNcStatus("WA");
-                    if(!isNull(approvalGroups) && !approvalGroups.isEmpty()){
+                
+                if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !programLogins.isEmpty() || !projectLogins.isEmpty()) {
+                    boolean found = false;
+                    long lastAsmntOrder = 1;
+                    if (!isNull(approvalGroups)) {
                         for(int i=0; i<approvalGroups.size(); i++){
                             //Reassign to fist approval group in list
-                            if(i == 0){
+                            if (!found) {
                                 reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, approvalGroups.get(i).getApprovalGroup());
+                                found = true;
                             }
                             NcAppr ncAppr = new NcAppr();
                             ncAppr.setNcsn(aNonconformance.getNcsn());
@@ -3230,10 +3240,39 @@ public class NonconformanceService {
                             ncAppr.setRevision(aNonconformance.getNcRev());
                             ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
                             ncAppr.setAsmntOrder(approvalGroups.get(i).getAsmntOrder());
+                            if(approvalGroups.get(i).getAsmntOrder() > lastAsmntOrder) {
+                                lastAsmntOrder = approvalGroups.get(i).getAsmntOrder();
+                            }
                             nonconformanceDAO.saveNcAppr(ncAppr);
                         }
                     }
-                    else{
+                    for (NcProgramToLogin relation : programLogins) {
+                        if (!found) {
+                            reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid());
+                            found = true;
+                        }
+                        NcAppr ncAppr = new NcAppr();
+                        ncAppr.setNcsn(aNonconformance.getNcsn());
+                        ncAppr.setPresp(relation.getLoginid());
+                        ncAppr.setRevision(aNonconformance.getNcRev());
+                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                        ncAppr.setAsmntOrder(++lastAsmntOrder);
+                        nonconformanceDAO.saveNcAppr(ncAppr);
+                    }
+                    for (NcProLog relation : projectLogins) {
+                        if (!found) {
+                            reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, relation.getLoginid());
+                            found = true;
+                        }
+                        NcAppr ncAppr = new NcAppr();
+                        ncAppr.setNcsn(aNonconformance.getNcsn());
+                        ncAppr.setPresp(relation.getLoginid());
+                        ncAppr.setRevision(aNonconformance.getNcRev());
+                        ncAppr.setBusinessUnit(aNonconformance.getBusinessUnit());
+                        ncAppr.setAsmntOrder(++lastAsmntOrder);
+                        nonconformanceDAO.saveNcAppr(ncAppr);
+                    }
+                } else {
                         if(approvalGroups.isEmpty()){
                             NcAppr ncAppr = new NcAppr();
                             ncAppr.setNcsn(req.getNcsn());
@@ -3270,8 +3309,7 @@ public class NonconformanceService {
 //                        }
                     }
                 }
-        }
-        else{
+        } else {
             response.setMessage("NO_TASKPLAN_ASSOCIATED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
         }

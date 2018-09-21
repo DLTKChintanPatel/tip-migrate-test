@@ -1,4 +1,4 @@
-// LINT_TAG B573F855E290D123890AA860B9C3277513D45C693BAEB41A26B88D6080F0C8FE
+// LINT_TAG EF821D17D7E155641F7C24BF5884120D97DF2BB0CE12EECEE73734441E82770C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -1515,6 +1517,14 @@ public class NonconformanceDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(NcAppr.class);
+            cr.add(Restrictions.eq("ncsn", ncAppr.getNcsn()));
+            cr.add(Restrictions.eq("businessUnit", ncAppr.getBusinessUnit()));
+            cr.add(Restrictions.eq("presp", ncAppr.getPresp()));
+            NcAppr result = (NcAppr)cr.uniqueResult();
+            if(result != null) {
+                ncAppr.setNcApprPk(result.getNcApprPk());
+            }
             session.saveOrUpdate(ncAppr);
             tx.commit();
             session.close();
@@ -2097,6 +2107,22 @@ public class NonconformanceDAO extends BaseDAO {
         List<NcTaskCode> taskCodes = cr.list();
         
         return taskCodes;
+    }
+    
+    public List<NcProgramToLogin> getProgramToNCRRelation(List<String> businessUnitList, String programCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProgramToLogin>)cr.list();
+    }
+    
+    public List<NcProLog> getProjectToNCRRelation(List<String> businessUnitList, String project) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProLog.class);
+        cr.add(Restrictions.eq("ncProject", project));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProLog>)cr.list();        
     }
     
     public List<NcProcessReport> getNcProcessReportTypeList( List<String> businessUnits) {

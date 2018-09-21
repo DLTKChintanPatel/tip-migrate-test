@@ -1,3 +1,4 @@
+// LINT_TAG 157330D638BF2CF9E1EDFBEA527A47967105162F9DEA522390160F58383E7088
 package com.tiptech.tipqaservices.dto;
 
 public class SaveOrUpdateLoginIdSupplierAccessRequestDTO {

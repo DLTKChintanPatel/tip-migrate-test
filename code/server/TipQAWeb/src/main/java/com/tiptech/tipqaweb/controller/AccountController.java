@@ -1,3 +1,4 @@
+// LINT_TAG 2F29AC1BC195F255D6AFF33B38A57702E2C0B2B37FF223A9D96050F1487FB339
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
