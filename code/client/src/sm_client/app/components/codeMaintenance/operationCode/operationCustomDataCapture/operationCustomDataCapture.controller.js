@@ -1,4 +1,4 @@
-// LINT_TAG 1243E8361A621FFD9DDA824606CDCD5884414A1E006BAF179087419385B964BF
+// LINT_TAG 420879AB3E06DAACD284D62AD8AA5E2CD3F9556C6B06029151DAFC1F3F523DF3
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -196,7 +196,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     clickPlus () {
         // this.initializeVariables();
-        openDataSegmentFindForm(this);
+        let findFormParams = {
+            appliesTo: "OPERATION"
+        }
+        openDataSegmentFindForm(this, false, findFormParams);
     }
 
     openCustomElementEditingModal ( element ) {

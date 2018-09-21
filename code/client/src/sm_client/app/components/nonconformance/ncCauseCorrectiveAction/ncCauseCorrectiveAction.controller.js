@@ -1,4 +1,4 @@
-// LINT_TAG 8F91777EAEA491AF05B17CE232FB86E56603E5F35E91A0189312964E3D028A1C
+// LINT_TAG D3B3EB7C953087D55C3FE507C080846E108FCB47E322E2B8A690D6E2411DA009
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -12,7 +12,6 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
         super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
-        this.name = 'ncCauseCorrectiveAction';
         this.siState = this.domain.getSiStateData();
         this.processClick = false;
         this.ncCaCoService = ncCauseCorrectiveActionService;
@@ -105,7 +104,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
             "stop":        () => {
-                this.adminDrawerView.map( function ( i ) {
+                this.NCDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
             }
@@ -174,7 +173,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [];
+        this.NCDrawerView = [];
 
         this.generalView = [
             {
@@ -501,7 +500,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.assignViewDataSources( this.generalView, this.adminDrawerView );
+        this.assignViewDataSources( this.generalView, this.NCDrawerView );
     }
 
     updateMemosTextForLetter () {
@@ -603,7 +602,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.setIsStatusViewOnly( true );
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -820,74 +819,76 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     // /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
-        let ncType = this.ncType.typeCode;
-        let typeRev = this.ncType.typeRev;
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout( params ).then( result => {
-            if ( result && angular.isString( result.layoutObject ) ) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ] );
-                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.adminDrawerView ] );
-                    if ( uiLayoutObj.adminDrawerView ) {
-                        this.adminDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.generalView ) {
-                        this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
-                    }
-                }
-            } else {
-                this.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
-                }
-            }
-            this.assignViewDataSources( this.generalView, this.adminDrawerView );
-            let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            super.setHeaderInfo( this.ncRecord, this.parentScope );
-            if ( this.isFromNcUIConfig ) {
-                this.setIsStatusViewOnly( true );
-                this.scope.letterHighest = '';
-            } else {
-                let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
-                this.canEditWithoutReverse = false;
-                this.canEditThisStatus = false;
-                if ( userCanEdit ) {
-                    this.canEditThisStatus = ( this.ncRecord.ncStatus == "WCA" );
-                    if ( !this.canEditThisStatus ) {
-                        switch ( this.ncRecord.ncStatus ) {
-                            case "VD":
-                                this.canEditWithoutReverse = false;
-                                break;
-                            case "CLS":
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
-                                break;
-                            default:
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            let ncType = this.ncType.typeCode;
+            let typeRev = this.ncType.typeRev;
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     ncType,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout( params ).then( result => {
+                if ( result && angular.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = angular.fromJson( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.NCDrawerView ] );
+                        if ( uiLayoutObj.adminDrawerView ) {
+                            this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.generalView ) {
+                            this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
                         }
                     }
+                } else {
+                    $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + ncType );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
+                    }
                 }
-                if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
-                    this.setScreenViewOnly();
+                this.assignViewDataSources( this.generalView, this.NCDrawerView );
+                let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                if ( this.isFromNcUIConfig ) {
+                    this.setIsStatusViewOnly( true );
+                    this.scope.letterHighest = '';
+                } else {
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
+                    this.canEditWithoutReverse = false;
+                    this.canEditThisStatus = false;
+                    if ( userCanEdit ) {
+                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "WCA" );
+                        if ( !this.canEditThisStatus ) {
+                            switch ( this.ncRecord.ncStatus ) {
+                                case "VD":
+                                    this.canEditWithoutReverse = false;
+                                    break;
+                                case "CLS":
+                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
+                                    break;
+                                default:
+                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
+                            }
+                        }
+                    }
+                    if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+                        this.setScreenViewOnly();
+                    }
                 }
-            }
 
-            this.enableDisableFields();
-            if( this.isFromNcUIConfig ) {
-                this.uiConfigSetup(); //Only for NcType maintenance
-            }
-            // this.updateViews();
-        } );
+                this.enableDisableFields();
+                if( this.isFromNcUIConfig ) {
+                    this.uiConfigSetup(); //Only for NcType maintenance
+                }
+                // this.updateViews();
+            } );
+        });
     }
 
     setElementState ( element, readOnlyValue, validateValue, forceRequired, editWoRevValue ) {
@@ -929,22 +930,23 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
+        this.updateRecordsToElementsRelation();
+        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
         let generalView = this.getViewWithoutDataSources( this.generalView );
 
-        let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
+        let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
         let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -1120,6 +1122,11 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessNcCause' ).modal( 'show' );
     }
 }
 

@@ -1,3 +1,4 @@
+// LINT_TAG C9C5275A78E820CF9DF54D85A1D07F37D3553ECEDA03E47906B13B42B1AAD6C0
 'use strict';
 import $log from 'hlog';
 
@@ -282,6 +283,14 @@ class ncClosureService {
     //     ];
     //     return columns;
     // }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
 
     static factory(dataService) {
         return new ncClosureService(dataService);
