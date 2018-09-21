@@ -1,4 +1,4 @@
-// LINT_TAG 30BC17BBD68FCC63A49B23C74F0BF49BE543A9D9C8E6F1494E85F124DC469829
+// LINT_TAG C8781C5C8BFD26C89530E5C104B9491CD22686C8F27761B2A4427BA842178AD0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3709,6 +3709,18 @@ class DataService {
 
     deleteProgramToNcrApprovalCode ( params ) {
         return this.doPut( 'ncGeneral/deleteProgramToNcrApprovalCode', params );
+    }
+
+    getProjectNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectNcrApprovalData', params );
+    }
+
+	saveProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToNcrApprovalCode', params );
+    }
+
+    deleteProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
     }
 
     static factory ( $q, $http, restService ) {
