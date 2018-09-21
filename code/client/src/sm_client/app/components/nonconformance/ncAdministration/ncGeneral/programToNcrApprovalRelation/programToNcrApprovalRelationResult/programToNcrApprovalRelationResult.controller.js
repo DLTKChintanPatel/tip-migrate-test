@@ -341,7 +341,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
         this.newRec = this.selectedRelationIndex;
 
         let params = {
-            "ncProgramToLoginPk": [],
+            "ncProgramToLoginRel": [],
             "programCode": null
         };
         for (var i = 0; i < data.length; i++) {
@@ -368,7 +368,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };
-                params.ncProgramToLoginPk.push(ProgramNcrApprovalRel);
+                params.ncProgramToLoginRel.push(ProgramNcrApprovalRel);
                 params.oldRecordKey = this.oldRecord.ncProgramToLoginPk ? this.oldRecord.ncProgramToLoginPk : 0;
             } else {
                 if (data[i].ncProgramToLoginPk == 0) {
