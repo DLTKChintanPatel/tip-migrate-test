@@ -35,8 +35,10 @@ class programToProjectRelationQueryController extends programToProjectRelationCo
         let params = {
             businessUnit: this.userData.businessUnit,
             programCode: this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
+            programDesc:  "",
+            useProgramMrbAppr: null,
         }
-        this.dataService.getProgramList(params)
+        this.dataService.getNCProgramList(params)
             .then(data => {
                 $log.info('ProgramList: ', data);
                 if (data.data.message) {
