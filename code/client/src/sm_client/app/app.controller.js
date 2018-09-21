@@ -2562,7 +2562,12 @@ class AppController extends ComponentController {
                                                 "isVisible": this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
                                                 "name": lang.TASK_PLAN_TEMPLATE,
                                                 "url": "app.nctaskplantemplate.nctaskplantemplatequery"
-                                            }
+                                            },
+                                            {
+                                                "isVisible": this.userCanViewPage('NCfrmNcProgramToLogin199'),
+                                                "name": lang.PROGRAM_TO_NCR_APPROVAL_REL,
+                                                "url": "app.programtoncrapprovalrelation.programtoncrapprovalrelationquery"
+                                            },
                                         ]
                                     }
                                 ]
@@ -2916,7 +2921,7 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
                                         "name": lang.PROJECT_TO_PROGRAM_RELATION ,
                                         "url": "app.projecttoprogramrelation.projecttoprogramrelationquery"
-                                    },
+                                    }
                                 ]
                             }
                         ]

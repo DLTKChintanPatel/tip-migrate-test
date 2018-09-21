@@ -3667,7 +3667,7 @@ class DataService {
         return this.doPut( 'ncGeneral/deleteProcessToDefectCode', params );
     }
 
-    getProgramList ( params ) {
+    getNCProgramList ( params ) {
         return this.doPut( 'ncGeneral/getProgramList', params );
     }
 
@@ -3697,6 +3697,18 @@ class DataService {
 
     deleteProjectToProgramCode ( params ) {
         return this.doPut( 'ncGeneral/deleteProjectToProgramCode', params );
+    }
+
+    getProgramNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProgramNcrApprovalData', params );
+    }
+
+	saveProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProgramToNcrApprovalCode', params );
+    }
+
+    deleteProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToNcrApprovalCode', params );
     }
 
     static factory ( $q, $http, restService ) {

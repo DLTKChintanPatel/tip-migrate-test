@@ -12,6 +12,7 @@ import './nonconformance/ncadministration/ncGeneral/factoryToOperationRelation/f
 import './nonconformance/ncadministration/ncGeneral/processToDefectRelation/processToDefectRelation';
 import './nonconformance/ncadministration/ncGeneral/programToProjectRelation/programToProjectRelation';
 import './nonconformance/ncadministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
+import './nonconformance/ncadministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -66,6 +67,7 @@ export default angular.module( 'app.components', [
     'app.processtodefectrelation',
     'app.programtoprojectrelation',
     'app.projecttoprogramrelation',
+    'app.programtoncrapprovalrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
