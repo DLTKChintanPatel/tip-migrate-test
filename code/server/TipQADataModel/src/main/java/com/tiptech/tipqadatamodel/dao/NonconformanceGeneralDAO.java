@@ -1,7 +1,6 @@
-// LINT_TAG 8EC08007A67801989F2566D9201451B827B1FC91DA1C12EDFFF5DFA45762EE98
+// LINT_TAG 833538091CC6AD4CEEF92F596DF9B3B32F46D077EDB01FF22E0E3DE572BAA951
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GContractLocationRel;
 import com.tiptech.tipqadatamodel.domain.GContractProgramRel;
@@ -16,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
@@ -744,15 +744,21 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
     
-    public List<NcGeneralProjectDataDTO> getProjectList(String project, List<String> businessUnits) {
+    public List<NcGeneralProjectDataDTO> getProjectList(String project,String contract, String priorityRating,  List<String> businessUnits) {
         List<NcGeneralProjectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT PROJECT, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING,  BUSINESS_UNIT \n");
         sql.append(" FROM G_CONTRACT \n");
         if (!StringHelper.isNullorEmpty(project)) {
             sql.append(" WHERE PROJECT = :project \n");
         } else {
             sql.append(" WHERE PROJECT IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(contract)) {
+            sql.append(" WHERE CONTRACT = :contract \n");
+        }
+        if (!StringHelper.isNullorEmpty(priorityRating)) {
+            sql.append(" WHERE PRIORITY_RATING = :priorityRating \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" ORDER BY PROJECT \n");
@@ -763,11 +769,19 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(project)) {
             query.setParameter("project", project);
         }
+        if (!StringHelper.isNullorEmpty(contract)) {
+            query.setParameter("contract", contract);
+        }
+        if (!StringHelper.isNullorEmpty(priorityRating)) {
+            query.setParameter("priorityRating", priorityRating);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralProjectDataDTO temp = new NcGeneralProjectDataDTO();
             temp.setProject((String) item[0]);
             temp.setBusinessUnit((String) item[1]);
+            temp.setContract((String) item[2]);
+            temp.setPriorityRating((String) item[3]);
             response.add(temp);
         }
         return response;
@@ -827,15 +841,6 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         return programLoginData;
     }
 
-    public AcIds getLoginIdData(String loginid, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(AcIds.class);
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
-        AcIds loginIdData = (AcIds) cr.uniqueResult();
-        return loginIdData;
-    }
-
     public Boolean deleteProgramToNcrApprovalCode(Long ncProgramToLoginPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -848,7 +853,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         return true;
     }
 
-    public void saveUpdatesaveProgramNcrApprovalCodeData(NcProgramToLogin ncProgramToLogin) {
+    public void saveUpdateProgramNcrApprovalCodeData(NcProgramToLogin ncProgramToLogin) {
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -857,6 +862,51 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             tx.setTimeout(1000);
 
             session.saveOrUpdate(ncProgramToLogin);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    
+    public List<NcProLog> getProjectLoginIdData(String project, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProLog.class);
+        cr.add(Restrictions.eq("ncProject", project));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<NcProLog> projectLoginData = cr.list();
+        return projectLoginData;
+    }
+
+    public Boolean deleteProjectToNcrApprovalCode(Long ncProLogPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_PRO_LOG \n"
+                + "WHERE NC_PRO_LOG_PK = :NC_PRO_LOG_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NC_PRO_LOG_PK", ncProLogPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateProjectToNcrApprovalCode(NcProLog ncProLog) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(ncProLog);
             tx.commit();
             session.close();
 
