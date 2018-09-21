@@ -2347,7 +2347,7 @@ class AppController extends ComponentController {
                             {
                                 "name": lang.CODE_MAINTENANCE,
                                 "li": [
-  
+
                                 ]
                             },
                             {
@@ -2555,21 +2555,17 @@ class AppController extends ComponentController {
                             },
                             {
                                 "name": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
-                                "ul": [
+                                "li": [
                                     {
-                                        "li": [
-                                            {
-                                                "isVisible": this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
-                                                "name": lang.TASK_PLAN_TEMPLATE,
-                                                "url": "app.nctaskplantemplate.nctaskplantemplatequery"
-                                            },
-                                            {
-                                                "isVisible": this.userCanViewPage('NCfrmNcProgramToLogin199'),
-                                                "name": lang.PROGRAM_TO_NCR_APPROVAL_REL,
-                                                "url": "app.programtoncrapprovalrelation.programtoncrapprovalrelationquery"
-                                            },
-                                        ]
-                                    }
+                                        "isVisible": this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
+                                        "name": lang.TASK_PLAN_TEMPLATE,
+                                        "url": "app.nctaskplantemplate.nctaskplantemplatequery"
+                                    },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProgramToLogin199'),
+                                        "name": lang.PROGRAM_TO_NCR_APPROVAL_REL,
+                                        "url": "app.programtoncrapprovalrelation.programtoncrapprovalrelationquery"
+                                    },
                                 ]
                             }
                         ]
@@ -2854,19 +2850,19 @@ class AppController extends ComponentController {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.PROGRAM_CODE,
                                         "url": "app.codemaintenance.programcode.programcodequery",
-                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.WORK_CENTER,
                                         "url": "app.codemaintenance.workcenter.workcenterquery",
-                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.WORK_ORDER_TYPE,
                                         "url": "app.codemaintenance.workordertype.workordertypequery",
-                                        "accessType":   this.userData.menuAccessMap["NCfrmNcTaskCode188"]? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcTaskCode188"] ? this.userData.menuAccessMap["NCfrmNcTaskCode188"].accessType : "N"
                                     },
                                 ]
                             }
@@ -2894,32 +2890,32 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmDefectToFactory199'),
-                                        "name": lang.DEFECT_TO_FACTORY_REL ,
+                                        "name": lang.DEFECT_TO_FACTORY_REL,
                                         "url": "app.defecttofactoryrelation.defecttofactoryrelationquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmFactoryToDefect199'),
-                                        "name": lang.FACTORY_TO_DEFECT_RELATION ,
+                                        "name": lang.FACTORY_TO_DEFECT_RELATION,
                                         "url": "app.factorytodefectrelation.factorytodefectrelationquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmGFactoryToOperation199'),
-                                        "name": lang.FACTORY_TO_OPERATION_RELATION ,
+                                        "name": lang.FACTORY_TO_OPERATION_RELATION,
                                         "url": "app.factorytooperationrelation.factorytooperationrelationquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcProcessToDefect199'),
-                                        "name": lang.PROCESS_TO_DEFECT_RELATION ,
+                                        "name": lang.PROCESS_TO_DEFECT_RELATION,
                                         "url": "app.processtodefectrelation.processtodefectrelationquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmProgramToProject199'),
-                                        "name": lang.PROGRAM_TO_PROJECT_RELATION ,
+                                        "name": lang.PROGRAM_TO_PROJECT_RELATION,
                                         "url": "app.programtoprojectrelation.programtoprojectrelationquery"
                                     },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmProjectToProgram199'),
-                                        "name": lang.PROJECT_TO_PROGRAM_RELATION ,
+                                        "name": lang.PROJECT_TO_PROGRAM_RELATION,
                                         "url": "app.projecttoprogramrelation.projecttoprogramrelationquery"
                                     }
                                 ]
