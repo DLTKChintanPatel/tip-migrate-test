@@ -1,4 +1,4 @@
-// LINT_TAG B4586786D0B9A2DA5385A6DE8A15C206B5DF8354CEEB3C796E569D5672511FEE
+// LINT_TAG B8F8CF66DBEB26AFC86D9F85EEDD2F31E49C85776DE02087D527EF65AD768952
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -831,7 +831,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             if (!isNull(loginIdData)) {
                 nonconformanceGeneralDAO.saveUpdateProjectToNcrApprovalCode(request.getNcProjectToLoginRel().get(i));
                 ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
-                projectListRequestDTO.setProject(request.getProject());
+                projectListRequestDTO.setProject(request.getNcProject());
                 response = getProjectNcrApprovalData(projectListRequestDTO);
             } else {
                 response.setMessage("ENTER_VALID_LOGIN_ID");
@@ -845,7 +845,7 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         nonconformanceGeneralDAO.deleteProgramToNcrApprovalCode(request.getNcProLogPk());
         ProjectListRequestDTO projectListRequestDTO = new ProjectListRequestDTO();
-        projectListRequestDTO.setProject(request.getProject());
+        projectListRequestDTO.setProject(request.getNcProject());
         response = getProjectNcrApprovalData(projectListRequestDTO);
 
         return response;
