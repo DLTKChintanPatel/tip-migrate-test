@@ -1,4 +1,4 @@
-// LINT_TAG 49766536FDDE46211513631A1F210EF07B7C8EFDE5D01C095764663F8E7F3F4D
+// LINT_TAG 7115A9D55302752DA60B6A20CB9FA02782FE69F581E286C32CB709619A37E65F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2645,7 +2645,7 @@ class IpInspectResultController extends IpInspectController {
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
         if ( selectedRow ) {
-            this.tccData.operationCode = selectedRow.operationCode;
+            this.tccData.operationCode = selectedRow[0].operationCode;
         }
     }
 

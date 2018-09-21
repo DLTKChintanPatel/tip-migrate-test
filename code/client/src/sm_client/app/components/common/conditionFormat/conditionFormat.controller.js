@@ -1,3 +1,4 @@
+// LINT_TAG C99A121568ED1E050DE6646B42D623D1EB1F5CEB24E0280E1F80F632997C5690
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -979,7 +980,7 @@ class ConditionFormatController extends ComponentController {
                             }
                             break;
                         case "number":
-                            if (!criteriaValue[0]) {
+                            if (criteriaValue[0] === null || criteriaValue[0] === "")  {
                                 isValid = false;
                                 break validate;
                             }

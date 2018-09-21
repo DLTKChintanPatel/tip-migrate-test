@@ -1,4 +1,4 @@
-// LINT_TAG 6B248B56297D31009AFC8F96AA6AE85EE63C33FB06D5FBE97F5F6C4403351CB8
+// LINT_TAG C8781C5C8BFD26C89530E5C104B9491CD22686C8F27761B2A4427BA842178AD0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3041,10 +3041,6 @@ class DataService {
         return this.doPut( 'getLoginIdSupplierAccess', params );
     }
 
-    getAccessControlModuleData( params ) {
-        return this.doPut( 'getaccesscontrolmoduledata', params );
-    }
-
     saveOrUpdateAccessControlModule( params ) {
         return this.doPut( 'saveaccesscontrolmoduledata', params );
     }
@@ -3602,6 +3598,14 @@ class DataService {
     saveUpdateWorkCenter( params ){
         return this.doPut( 'cm/updateSaveWorkCenter', params );
     }
+    
+    getModuleSetupData(params) {
+        return this.doPut('getmodulesetupdata', params);
+    }
+
+    saveOrUpdateNonConformanceModule(params) {
+        return this.doPut('savenonconformancemoduledata', params);
+    }
 
     getWorkOrderTypeList( params ){
         return this.doPut( 'cm/getWorkOrderTypeList', params );
@@ -3611,7 +3615,7 @@ class DataService {
         return this.doPut( 'cm/updateSaveWorkOrderType', params );
     }
 
-	getFactoryList ( params ) {
+	getNcFactoryList ( params ) {
         return this.doPut( 'ncGeneral/getFactoryList', params );
     }
 
@@ -3632,6 +3636,91 @@ class DataService {
 
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
+    }
+	
+	
+    getFactoryOperationData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryOperationData', params );
+    }
+
+	saveFactoryToOperationCode ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToOperationCode', params );
+    }
+
+    deleteFactoryToOperationCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToOperationCode', params );
+    }
+
+    getProcessList ( params ) {
+        return this.doPut( 'ncGeneral/getProcessList', params );
+    }
+
+    getProcessDefectData ( params ) {
+        return this.doPut( 'ncGeneral/getProcessDefectData', params );
+    }
+
+	saveProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProcessToDefectCode', params );
+    }
+
+    deleteProcessToDefectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProcessToDefectCode', params );
+    }
+
+    getNCProgramList ( params ) {
+        return this.doPut( 'ncGeneral/getProgramList', params );
+    }
+
+    getProgramProjectData ( params ) {
+        return this.doPut( 'ncGeneral/getProgramProjectData', params );
+    }
+
+	saveProgramToProjectCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProgramToProjectCode', params );
+    }
+
+    deleteProgramToProjectCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToProjectCode', params );
+    }
+
+    getNCProjectList ( params ) {
+        return this.doPut( 'ncGeneral/getProjectList', params );
+    }
+
+    getProjectProgramData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectProgramData', params );
+    }
+
+	saveProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToProgramCode', params );
+    }
+
+    deleteProjectToProgramCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToProgramCode', params );
+    }
+
+    getProgramNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProgramNcrApprovalData', params );
+    }
+
+	saveProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProgramToNcrApprovalCode', params );
+    }
+
+    deleteProgramToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProgramToNcrApprovalCode', params );
+    }
+
+    getProjectNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectNcrApprovalData', params );
+    }
+
+	saveProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToNcrApprovalCode', params );
+    }
+
+    deleteProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
     }
 
     getNcProcessReportTypeList( params ){

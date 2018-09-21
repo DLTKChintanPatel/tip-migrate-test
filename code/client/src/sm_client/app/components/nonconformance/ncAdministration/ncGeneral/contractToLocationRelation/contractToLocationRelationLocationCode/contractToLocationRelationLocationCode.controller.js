@@ -1,4 +1,4 @@
-// LINT_TAG 92DA2B045F6CA7ACE41B6ACA73C8922EB53379313D5F2E93819B8FBBB5D5011E
+// LINT_TAG 582B8539799E7CD3AC64A039322AE19A3B47BEA21AC16A82916B5A22A3DD7781
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -23,8 +23,10 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.contractLocationData) {
+        if (this.domain.contractLocationData.length > 0) {
             this.contractToLocationRelationGridData = this.domain.contractLocationData;
+        }else{
+            this.loadContractToLocationData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     angular.element('#contractToLocationRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractLocationData = data.data.contractLocationData;
-                    this.contractToLocationRelationGridData = data.data.contractLocationData;
+                    if(data.data.contractLocationData){
+                        this.domain.contractLocationData = data.data.contractLocationData;
+                    }else{
+                        this.domain.contractLocationData = [];
+                    }  
+                    this.contractToLocationRelationGridData = this.domain.contractLocationData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -252,7 +258,12 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             self.gridDataCopyBeforeInserting = angular.copy(self.contractToLocationRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'locateCode') {
                     col.cellTemplate = (container, options) => {
@@ -322,8 +333,8 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
             this.saveContractToLocationRel(data);
         } else {
             this.LocationGridkey.locateCode = data[0].locateCode;
-            this.LocationGridkey.description = data[0].locateCodeDesc;
-            this.LocationGridkey.revisedBy = this.userData.loginId;
+            this.LocationGridkey.locateCodeDesc = data[0].locateCodeDesc;
+            this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateRevised = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;
@@ -349,7 +360,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                 if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].locateCode && (this.gridDataCopyBeforeInserting[j].locateCode == data[i].locateCode)) {
                     exists = true;
                     break;
-                } else if (this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
+                } else if (this.multiSelectLocationFindForm && this.contractToLocationRelationGridData[j].locateCode == data[i].locateCode) {
                     exists = true;
                     break;
                 }
@@ -360,8 +371,8 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                     "gcontractLocationRelPk": 0,
                     "contract": this.domain.selectedContract.contract,
                     "locateCode": data[i].locateCode,
-                    "revisedBy": this.userData.loginId,
-                    "dateRevised": this.getCurrentDate(),
+                    "whoModified": this.userData.loginId,
+                    "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };

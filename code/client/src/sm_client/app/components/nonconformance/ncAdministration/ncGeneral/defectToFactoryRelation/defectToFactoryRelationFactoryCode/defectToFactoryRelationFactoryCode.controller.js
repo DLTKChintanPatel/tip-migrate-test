@@ -1,4 +1,4 @@
-// LINT_TAG 92DA2B045F6CA7ACE41B6ACA73C8922EB53379313D5F2E93819B8FBBB5D5011E
+// LINT_TAG 8008A2EE729F3EF466FA0EE434987C5DA008123936EA2EA299ED3F1B4066487B
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -23,8 +23,10 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.defectFactoryData) {
+        if (this.domain.defectFactoryData.length > 0) {
             this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
+        }else{
+            this.loadDefectToFactoryData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                     angular.element('#defectToFactoryRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.defectFactoryData = data.data.defectFactoryData;
-                    this.defectToFactoryRelationGridData = data.data.defectFactoryData;
+                    if(data.data.defectFactoryData){
+                        this.domain.defectFactoryData = data.data.defectFactoryData;
+                    }else{
+                        this.domain.defectFactoryData = [];
+                    }
+                    this.defectToFactoryRelationGridData = this.domain.defectFactoryData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -252,7 +258,12 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             self.gridDataCopyBeforeInserting = angular.copy(self.defectToFactoryRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'factoryCode') {
                     col.cellTemplate = (container, options) => {
@@ -322,7 +333,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
             this.saveDefectToFactoryRel(data);
         } else {
             this.LocationGridkey.factoryCode = data[0].factoryCode;
-            this.LocationGridkey.description = data[0].factoryDesc;
+            this.LocationGridkey.factoryDesc = data[0].factoryDesc;
             this.LocationGridkey.whoModified = this.userData.loginId;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
@@ -349,7 +360,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
                 if (!this.multiSelectFactoryFindForm && this.gridDataCopyBeforeInserting[j].factoryCode && (this.gridDataCopyBeforeInserting[j].factoryCode == data[i].factoryCode)) {
                     exists = true;
                     break;
-                } else if (this.defectToFactoryRelationGridData[j].factoryCode == data[i].factoryCode) {
+                } else if (this.multiSelectFactoryFindForm && this.defectToFactoryRelationGridData[j].factoryCode == data[i].factoryCode) {
                     exists = true;
                     break;
                 }

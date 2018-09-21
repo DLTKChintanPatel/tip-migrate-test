@@ -1,4 +1,4 @@
-// LINT_TAG 8B7D333C9BC5CCE2FEF8D56AD8701CC09DA5CCFD344639BBD6806A8644E9C36
+// LINT_TAG A4304B2BCA7FF12B106ADF2EDAF60A60F211461DA108AA1324FF992B3EF66503
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1168,9 +1168,7 @@ class SerialAssignController extends ComponentController {
 
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        if ( selectedRow ) {
-            this.tccData.operationCode = selectedRow.operationCode;
-        }
+            this.tccData.operationCode = selectedRow[0].operationCode;
     }
 
     unassignSerials () {

@@ -1,11 +1,12 @@
+// LINT_TAG F8B6523790E7499DE06D81468931786857ED0A095E334D3DE3FA0D43C526BF54
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
 import GridController from '../../grid/grid.controller';
 
 class NcTypeListController extends NonconformanceController {
-    constructor ( ncTypeListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope ) {
-        super( 'ncTypeListService', dataService, nonconformancedomain, ncTypeListService, $state, $stateParams, $q, $scope );
+    constructor ( ncTypeListService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $timeout, $location ) {
+        super( 'ncTypeListService', dataService, nonconformancedomain, ncTypeListService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
 
         this.ncTypeListGridContainerUI = 'ncTypeListGridContainerUI';
         this.ncTypeListGridConfig = null;

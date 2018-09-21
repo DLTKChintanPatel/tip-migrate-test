@@ -1,4 +1,4 @@
-// LINT_TAG F5B4C036FADD46970A7358FB5D0A62D32F49833E1A514AC9F77A09DCB068582C
+// LINT_TAG 37C4A0619B697BCE4EAAFA11B25E58A29D9D5E0DF880CA52BA15F2B32F0F2345
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,7 +9,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 
 class NcApprovalsController extends NonconformanceController {
     constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -443,7 +443,7 @@ class NcApprovalsController extends NonconformanceController {
             } else {
                 angular.element( '#findAssigneeModel' ).modal( 'hide' );
                 this.ncData.ncRecord = data.ncRecord;
-                super.setHeaderInfo( this.ncData.ncRecord, this.parentScope );
+                this.updateWithNcRecord( this.ncData.ncRecord );
                 super.navigateToPage( 'ncapprovals', {}, true );
                 // this.$state.go('app.nonconformance.ncapprovals', {}, {reload: 'app.nonconformance.ncapprovals'});
             }

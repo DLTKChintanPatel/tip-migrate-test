@@ -1,4 +1,4 @@
-// LINT_TAG 259A09FBFD1C077480F43AB85C5954F944DA5131A3D7186942C1A38C22ED591E
+// LINT_TAG 2278AB074F8CF75032981F842D0C598D45CED5DF553C63A0426F7E6140737FF7
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -12,9 +12,8 @@ import {
     initGridStateStoring
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
-import {
-    openAccessControlModule
-} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller'
+import {openAccessControlModule} from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
+import { openNonConformanceModule } from "../../../common/moduleSetup/nonConformanceModule/nonConformanceModule.controller";
 
 class MenuItemAccessDetailsController extends MenuItemAccessController {
     constructor(dataService, menuItemAccessDomain, menuItemAccessDetailsService, $state, $stateParams, $q, $scope, $timeout) {
@@ -43,10 +42,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         this.currentSelectedMenuItemAccessRecord = null;
         this.currentRecordIndex = 0;
         this.menuTypeDefinition = {
-            'M': "Main Menu",
-            'S': "Submenu",
-            'F': "Form",
-            'T': "Tabsheet"
+            'M': this.vari[0].MAIN_MENU,
+            'S': this.vari[0].SUBMENU,
+            'F': this.vari[0].FORM,
+            'T': this.vari[0].TABSHEET
         };
         this.loadMenuItemAccessList();
         let self = this;
@@ -362,6 +361,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             }
         }
 
+        hierarchyList = hierarchyList.sort((itemA, itemB) => {
+            return itemA.moduleSeq - itemB.moduleSeq;
+        });
+
         return hierarchyList;
     }
 
@@ -370,6 +373,11 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "AC":
                 {
                     openAccessControlModule(this);
+                    break;
+                }
+            case "NC":
+                {
+                    openNonConformanceModule(this);
                     break;
                 }
         }

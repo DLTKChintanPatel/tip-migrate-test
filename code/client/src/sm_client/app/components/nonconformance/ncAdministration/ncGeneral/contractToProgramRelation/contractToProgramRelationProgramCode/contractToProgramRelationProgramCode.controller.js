@@ -1,4 +1,4 @@
-// LINT_TAG E68F9390FF10DBFAA0DBD75A3FABAC3BC1153811658062096FEC09E34804DF5C
+// LINT_TAG 69DED1F62BF9F6EB9434D9D65CCAF4DA9891A05F5094B03E0754228C9BA21451
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -23,8 +23,10 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs();
 
-        if (this.domain.contractProgramData) {
+        if (this.domain.contractProgramData.length > 0) {
             this.contractToProgramRelationGridData = this.domain.contractProgramData;
+        }else{
+            this.loadContractToProgramData();
         }
 
         this.relationDataEdited = false;
@@ -87,8 +89,12 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     angular.element('#contractToProgramRelWarningModal').modal('show');
                 }
                 else {
-                    this.domain.contractProgramData = data.data.contractProgramData;
-                    this.contractToProgramRelationGridData = data.data.contractProgramData;
+                    if(data.data.contractProgramData){
+                        this.domain.contractProgramData = data.data.contractProgramData;
+                    }else{
+                        this.domain.contractProgramData = [];
+                    }
+                    this.contractToProgramRelationGridData = this.domain.contractProgramData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -253,7 +259,12 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             self.gridDataCopyBeforeInserting = angular.copy(self.contractToProgramRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
@@ -322,9 +333,9 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             this.saveContractToProgramRel(data);
         } else {
             this.LocationGridkey.programCode = data[0].programCode;
-            this.LocationGridkey.description = data[0].programDesc;
-            this.LocationGridkey.revisedBy = this.userData.loginId;
-            this.LocationGridkey.dateRevised = this.getCurrentDate();
+            this.LocationGridkey.programDesc = data[0].programDesc;
+            this.LocationGridkey.whoModified = this.userData.loginId;
+            this.LocationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
@@ -349,7 +360,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                 if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
                     exists = true;
                     break;
-                } else if (this.contractToProgramRelationGridData[j].programCode == data[i].programCode) {
+                } else if (this.multiSelectProgramFindForm && this.contractToProgramRelationGridData[j].programCode == data[i].programCode) {
                     exists = true;
                     break;
                 }
@@ -360,8 +371,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     "gcontractProgramRelPk": 0,
                     "contract": this.domain.selectedContract.contract,
                     "programCode": data[i].programCode,
-                    "revisedBy": this.userData.loginId,
-                    "dateRevised": this.getCurrentDate(),
+                    "whoModified": this.userData.loginId,
+                    "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };
