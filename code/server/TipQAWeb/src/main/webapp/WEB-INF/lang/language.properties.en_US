@@ -5059,5 +5059,5 @@ ENTER_REPORT_SETUP_ORDER = Please Enter Report Setup Order
 DUPLICATE_NC_PROCESS_REPORT_TYPE = A duplicate Report Setup Type already exists in the database.
 NC_REPORT_USED_IN_TYPE = Cannot delete this NC Type as it is being used as a child NC Type for NC Type(s) (%1%)
 DATA_EXISTS = Data Exists 
-SELECT_MORE_THAN_ONE_RECORDS = Please selectr more than one records in order to perform mass update.
+SELECT_MORE_THAN_ONE_RECORDS = Please select more than one records in order to perform mass update.
 FIND_BIN_LOCATION = Find Bin Location Code
