@@ -2597,9 +2597,9 @@ class AppController extends ComponentController {
                                         "name": lang.NC_TYPE_SETUP,
                                         "url": "app.nctypesetup.nctypesetupnctypelist"
                                     }
-                        //         ]
-                        //     }
-                        // ]
+                                ]
+                            }
+                        ]
                     }
                 ]
             }

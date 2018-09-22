@@ -1674,10 +1674,6 @@ class DataService {
         return this.doPut( 'find/partCriticality', params );
     }
 
-    getItemMasterList(params){
-        return this.doPut( 'itemMaster/getItemMasterList', params );
-    }
-
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
@@ -2853,6 +2849,11 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
+    //Item master 
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     getItemMaster ( params ) {
         return this.doPut( 'itemMaster/getItemMaster', params );
     }
@@ -2877,6 +2878,10 @@ class DataService {
         return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
     }
 
+    massUpdateItemMaster ( params ) {
+        return this.doPut( 'itemMaster/massUpdateItemMaster', params );
+    }
+
     deleteItemMasterRecord ( params ) {
         return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
     }
@@ -2892,6 +2897,7 @@ class DataService {
     saveOrUpdateItemMasterHold( params ){
         return this.doPut( 'itemMaster/holdOrReleasePart', params );
     }
+    //Item Master End
 
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );

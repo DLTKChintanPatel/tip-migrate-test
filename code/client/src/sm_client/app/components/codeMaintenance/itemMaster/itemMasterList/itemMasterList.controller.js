@@ -3,7 +3,11 @@
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey } from '../../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 
 class ItemMasterListController extends ItemMasterController {
     constructor(itemMasterListService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -25,6 +29,7 @@ class ItemMasterListController extends ItemMasterController {
         this.qyeryButton = false;
         this.repaintGrid = false;
         this.firstLoad = true;
+        this.cotsItemArray = ["","T","F"];
 
         var self = this;
 
@@ -102,6 +107,7 @@ class ItemMasterListController extends ItemMasterController {
         gridConfig.scrolling = {
             "mode": "infinite"
         };
+        gridConfig.selection = { mode: 'multiple' },
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
@@ -214,6 +220,137 @@ class ItemMasterListController extends ItemMasterController {
         //     this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' ); 
         // }
         
+    }
+
+    massUpdateButtonClicked(){
+        let dataGrid = getGridInstance( this.itemMasterListGridContainer );
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys && keys.length > 1){
+            this.initializeMassUpdatePrompt();
+            angular.element("#massUpdateModal").modal("show")
+        }
+        else{
+            this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS
+            angular.element("#itemMasterListWarningModal").modal("show")
+        }
+    }
+
+    initializeMassUpdatePrompt(){
+        this.partFamily ="";
+        this.serialPattern = "";
+        this.partGroup = "";
+        this.routeCode = "";
+        this.routeNumber = null;
+        this.countryCode ="";
+        this.cotsItem ="";
+        this.clearPartFamily = "F";
+        this.clearRouteCode = "F";
+        this.clearPartGroup = "F";
+        this.clearCountryCode = "F";
+    }
+
+    massUpdateClickOk(){
+        //check for rputeNumber prompt
+        this.performMassUpdate();
+
+    }
+
+    performMassUpdate(){
+        let dataGrid = getGridInstance( this.itemMasterListGridContainer );
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys && keys.length >0){
+            let params ={
+                partFamily:         this.partFamily,
+                serialPattern:      this.serialPattern,
+                partGroup :         this.partGroup,
+                routeCode :         this.routeCode,
+                routeNumber:        this.routeNumber,
+                countryCode:        this.countryCode,
+                cotsItem:           this.cotsItem,
+                clearPartFamily :   this.clearPartFamily,
+                clearRouteCode :    this.clearRouteCode,
+                clearPartGroup :    this.clearPartGroup,
+                clearCountryCode :  this.clearCountryCode,
+                itemMasterList:     keys
+
+            }
+            this.itemMasterListService.massUpdateItemMaster(params).then(data =>{
+                if(data.message){
+                    if(data.message.includes("_")){
+                        this.warningMessage = this.vari[0][data.message];
+                    }
+                    else{
+                        this.warningMessage = data.message;
+                    }
+                    angular.element("#itemMasterListWarningModal").modal("show");
+                }
+                else{
+                    if(data.itemMasterList && data.itemMasterList.length > 0){
+                        this.firstLoad = true;
+                        for(let i=0;i<data.itemMasterList.length;i++){
+                            this.domain.currentGridResults[gridGetRowIndexByKey(this.itemMasterListGridContainer, keys[i])] = data.itemMasterList[i];
+                        }
+                        this.itemmasterdomain.selectedListRow =  this.domain.currentGridResults[this.itemmasterdomain.currentItemMasterRecordIndex]
+                    }
+                }
+
+            });
+        }
+    }
+
+    //Find Forms
+    openPartFind () {
+        angular.element( '#partNumberQuery' ).modal( 'show' );
+        openPartNumberFindForm( this, true );
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if(rowData && rowData[0].partNumber){
+            this.partFamily = rowData[0].partNumber;
+            this.serialPattern = rowData[0].snPatternNumber;
+        }
+    }
+
+    partNumberFindFormClickCancel(){
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+    }
+
+    openPartGroupForm(){
+        angular.element( '#partGroupQuery' ).modal( 'show' );
+        openPartGroupFindForm( this );
+    }
+
+    partGroupFindFormGridClickOK( selectedRow ){
+        angular.element( '#partGroupQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].partGroup){
+            this.partGroup = selectedRow[0].partGroup;
+        }
+    }
+
+    openRouteFindForm(){
+        angular.element( '#routeCodeQuery' ).modal( 'show' );
+        openRouteCodeFindForm( this );
+    }
+
+    routeCodeFindFormGridClickOK( selectedRow ){
+        angular.element( '#routeCodeQuery' ).modal( 'hide' );
+        if(selectedRow){
+            this.routeCode = selectedRow.routeCode;
+            this.routeNumber = selectedRow.routeNumber;
+        }
+    }
+
+    openCountryCodeFind(){
+        angular.element('#countryCodeQuery').modal('show');
+        openCountryCodeFindForm( this );
+    }
+    
+    countryCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#countryCodeQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].countryCode){
+            this.countryCode = selectedRow[0].countryCode;
+        }
     }
   
 }
