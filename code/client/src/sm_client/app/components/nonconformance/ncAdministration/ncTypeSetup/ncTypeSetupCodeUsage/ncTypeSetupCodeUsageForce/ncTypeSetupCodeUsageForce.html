@@ -1,1 +1,197 @@
-<div>FORCE CODE USAGE WORKS</div>
+<div class="container-fluid white-bk">
+    <div class="col-xs-12">
+        <div class="container-fluid tipitem margin-betn-divs">        
+            <div class="col-xs-6">
+                <label ng-attr-title="forceCcPre" class="ng-binding" title="Receiver Number">Force the Cause Code Field on NC Discrepancy tab to</label>
+            </div>
+            <div class="col-xs-2">
+                <input type="text" class="form-control" ng-model="vm.domain.ncType.forceCcPre"
+                ng-change="vm.domain.setEditedNcType('forceCcPre', vm.domain.ncType.forceCcPre);" >
+            </div>
+            <div class="col-xs-4">
+                <select class="form-control" ng-model="vm.domain.ncType.forceCcPre" style="max-width:60px" ng-options="x for x in vm.prcOptions"
+                ng-change="vm.setEditedNcType('forceCcPre', vm.domain.ncType.forceCcPre);" >
+            </div>
+            <div>
+                <div class="col-xs-6">
+                    <label ng-attr-title="forceDisPre" class="ng-binding" title="Receiver Number">Force the Disposition Code Field on NC Discrepancy tab to</label>
+                </div>
+                <div class="col-xs-2">
+                    <input type="text" class="form-control" ng-model="vm.domain.ncType.forceCcPre"
+                    ng-change="vm.domain.setEditedNcType('forceDisPre', vm.domain.ncType.forceDisPre);" >
+                </div>
+                <div class="col-xs-4">
+                    <select class="form-control" ng-model="vm.domain.ncType.forceDisPre" style="max-width:60px" ng-options="x for x in vm.prcOptions"
+                    ng-change="vm.setEditedNcType('forceDisPre', vm.domain.ncType.forceDisPre);" >
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <label ng-attr-title="forceProcessPre" class="ng-binding" title="Receiver Number">Force the Process Code Field on NC Discrepancy tab to</label>
+            </div>
+            <div class="col-xs-2">
+                <input type="text" class="form-control" ng-model="vm.domain.ncType.forceProcessPre"
+                ng-change="vm.domain.setEditedNcType('forceProcessPre', vm.domain.ncType.forceProcessPre);" >
+            </div>
+            <div class="col-xs-4">
+                <select class="form-control" ng-model="vm.domain.ncType.forceProcessPre" style="max-width:60px" ng-options="x for x in vm.prcOptions"
+                ng-change="vm.setEditedNcType('forceProcessPre', vm.domain.ncType.forceProcessPre);" >
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid tipitem margin-betn-divs">
+            <label class="section-font-size-header ng-binding">Require These Codes(s) to be Filled In Before Processing is Allowed from the Following Status</label>
+            <label class="section-font-size-header ng-binding">{{vm.vari[0].ENHANCED_NC_SECTIONS}}</label>
+        <div class="col-xs-12">
+            <div class="container-fluid tipitem margin-betn-divs col-xs-6">
+                <div>
+                    <label class="section-font-size-header ng-binding">STATUS_NEW</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+            </div>
+            <div class="container-fluid tipitem margin-betn-divs col-xs-6">
+                <div>
+                    <label class="section-font-size-header ng-binding">STATUS_NEW</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+            </div>
+            <div class="container-fluid tipitem margin-betn-divs col-xs-6">
+                <div>
+                    <label class="section-font-size-header ng-binding">STATUS_NEW</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+            </div>
+            <div class="container-fluid tipitem margin-betn-divs col-xs-6">
+                <div>
+                    <label class="section-font-size-header ng-binding">STATUS_NEW</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+            </div>
+            <div class="container-fluid tipitem margin-betn-divs col-xs-6">
+                <div>
+                    <label class="section-font-size-header ng-binding">STATUS_NEW</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="zxcv" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
+                    ng-model="vm.domain.ncType.zxcv" ng-change="vm.domain.setEditedNcType('zxcv', vm.domain.ncType.zxcv);"/>
+                    <label>{{vm.vari[0].WD}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

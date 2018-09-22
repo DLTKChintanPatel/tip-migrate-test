@@ -1,4 +1,4 @@
-// LINT_TAG 7487534FB0F1DF26155AB754979B339E7BD5DF0CA3053A7F8AC5908AE2B86C29
+// LINT_TAG 7C2633F882B888D587FA91E99B16DF09F8A6FC7DAF24966E0F1776834E5F796B
 'use strict';
 
 class ncIdentificationService {
@@ -516,6 +516,14 @@ class ncIdentificationService {
 
     updateAssociatedWorkOrders ( params ) {
         return this.dataService.updateAssociatedWorkOrders( params ).then( result => result.data );
+    }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
     }
 
     static factory ( dataService ) {

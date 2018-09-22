@@ -1,4 +1,4 @@
-// LINT_TAG F8FB07FD128681156DCC732094C64FA521C81E71B58867E5B3206B0A91CAF77F
+// LINT_TAG D1B386B2113803A7224847996AE1EF10FBA01459FC9C8F431FDD16E5402B62F9
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -84,6 +84,26 @@ let appModule = angular.module( 'app', [
                     event.preventDefault();
                 }
             } );
+        };
+    } )
+    .directive('contenteditable', function() {
+        return {
+            require: 'ngModel',
+            restrict: 'A',
+            link: function(scope, elm, attr, ngModel) {
+                function updateViewValue() {
+                    ngModel.$setViewValue(this.innerHTML);
+                }
+                //Or bind it to any other events
+                elm.on('keyup', updateViewValue);
+                scope.$on('$destroy', function() {
+                    elm.off('keyup', updateViewValue);
+                });
+                ngModel.$render = function() {
+                    elm.html(ngModel.$viewValue);
+                }
+
+            }
         };
     } )
     .run( [ 'PrintToConsole', function ( PrintToConsole ) {

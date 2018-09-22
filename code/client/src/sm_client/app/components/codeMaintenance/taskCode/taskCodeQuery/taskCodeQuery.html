@@ -1,0 +1,38 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label> {{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.taskCode" capitalize="true">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.taskDesc">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.skillLevel"><span style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback"></span><span ng-click="vm.findSkillLevel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Skill Level Find Form -->
+<tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 771B7D104737B0AC8F8C58E90EDE10F1F2FE67ADD29FB8587E1DE3B65858AC05
+// LINT_TAG FA1BDE56F59EA611E597BDA0513EFE279E4370CF04EA99669AF0B4E89E17ADE2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -10,11 +10,10 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 
 class ncDiscrepancyController extends NonconformanceController {
-    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( ncDiscrepancyService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
+        super( 'ncDiscrepancy', dataService, nonconformancedomain, ncDiscrepancyService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
-        this.name = 'ncDiscrepancy';
         this.domain = nonconformancedomain;
         this.ncDiscrepancyService = ncDiscrepancyService;
         if ( this.domain.getSiStateData() ) {
@@ -166,29 +165,30 @@ class ncDiscrepancyController extends NonconformanceController {
     initUISortingOptions () {
         this.sortableOptionsNCDrawer = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
-            'ui-floating': true,
-            "stop":        () => {
-                this.NCDrawerView.map( function ( i ) {
-                    return i.id;
-                } ).join( ', ' );
-            }
+            'ui-floating': true
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.generalView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCDiscrepancyParentId .tipitem',
             'ui-floating': true,
-            "stop":        () => {
+            "receive":        () => {
                 this.standardView.map( function ( i ) {
+                    if( i.validationType == 'D' ) {
+                        i.validationType = 'O';
+                    }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
@@ -778,10 +778,30 @@ class ncDiscrepancyController extends NonconformanceController {
             this.lookUpUIElementById[element].isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
-        this.lookUpUIElementById[element].validationType = validateValue;
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+        this.lookUpUIElementById[element].validationType = validateValue;
+        //If field is disabled then move that field to side drawer instead of hiding it completely
+        if ( validateValue == 'D' ) {
+            let alreadyHidden = false;
+            for(let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
+                if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
+                    alreadyHidden = true;
+                    this.lookUpUIElementById[element].isVisible = true;
+                }
+            }
+            if( !alreadyHidden ) {
+                //Field is on screen, then move field to side drawer
+                let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
+                delete this.lookUpUIElementById[element];
+                elmentToMove.isVisible = true;
+                this.NCDrawerView.push(elmentToMove);
+                this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
+            }
+        }
     }
 
     enableDisableFields() {
@@ -1922,73 +1942,75 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.ncType.typeCode,
-            "typeRev":      this.ncType.typeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout( params ).then( result =>{
-            if ( result && angular.isString( result.layoutObject ) ) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
-                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.NCDrawerView ] );
-                    if ( uiLayoutObj.generalView ) {
-                        this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.standardView ) {
-                        this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.NCDrawerView ) {
-                        this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
-                    }
-                }
-            } else {
-                this.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
-                }
-            }
-            this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
-            let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-            super.setHeaderInfo( this.ncRecord, this.parentScope );
-            if ( this.isFromNcUIConfig ) {
-                this.setIsStatusViewOnly( true );
-                this.scope.letterHighest = '';
-            } else {
-                let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
-                this.canEditWithoutReverse = false;
-                this.canEditThisStatus = false;
-                if ( userCanEdit ) {
-                    this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
-                    if ( !this.canEditThisStatus ) {
-                        switch ( this.ncRecord.ncStatus ) {
-                            case "VD":
-                                this.canEditWithoutReverse = false;
-                                break;
-                            case "CLS":
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
-                                break;
-                            default:
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     this.ncType.typeCode,
+                "typeRev":      this.ncType.typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout( params ).then( result =>{
+                if ( result && angular.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = angular.fromJson( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.NCDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.NCDrawerView ] );
+                        if ( uiLayoutObj.generalView ) {
+                            this.generalView = this.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.standardView ) {
+                            this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.NCDrawerView ) {
+                            this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.NCDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
                         }
                     }
+                } else {
+                    $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
+                    }
                 }
-                if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
-                    this.setScreenViewOnly();
+                this.assignViewDataSources( this.generalView, this.standardView, this.NCDrawerView );
+                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+                super.setHeaderInfo( this.ncRecord, this.parentScope );
+                if ( this.isFromNcUIConfig ) {
+                    this.setIsStatusViewOnly( true );
+                    this.scope.letterHighest = '';
+                } else {
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && !this.ncData.recordAlreadyLocked );
+                    this.canEditWithoutReverse = false;
+                    this.canEditThisStatus = false;
+                    if ( userCanEdit ) {
+                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
+                        if ( !this.canEditThisStatus ) {
+                            switch ( this.ncRecord.ncStatus ) {
+                                case "VD":
+                                    this.canEditWithoutReverse = false;
+                                    break;
+                                case "CLS":
+                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
+                                    break;
+                                default:
+                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
+                            }
+                        }
+                    }
+                    if ( !userCanEdit || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC ) ) ) {
+                        this.setScreenViewOnly();
+                    }
                 }
-            }
-            this.enableDisableFields();
-            if( this.isFromNcUIConfig ) {
-                this.uiConfigSetup(); //Only for NcType maintenance
-            }
-        } );
+                this.enableDisableFields();
+                if( this.isFromNcUIConfig ) {
+                    this.uiConfigSetup(); //Only for NcType maintenance
+                }
+            } );
+        });
     }
 
     validatePartNum () {
@@ -2012,6 +2034,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
+        this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
         let generalView = this.getViewWithoutDataSources( this.generalView );
@@ -2548,6 +2571,11 @@ class ncDiscrepancyController extends NonconformanceController {
         this.zoomElement = element;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EF13C2044383E15A761BBF01587829E2824588EA893EAA6B9839F24155783168
+// LINT_TAG 875C347C8CCC2DF083243C5849450F137DDDC997F4E1D771D64926D5FF0F523
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -26,12 +26,11 @@ import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manu
 
 class NcIdentificationController extends NonconformanceController {
     constructor ( ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain ) {
-        super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;
         this.$compile = $compile;
-        this.name = 'ncIdentification';
         $log.info( this.$state.includes.params );
         this.stateParams = $stateParams;
         this.location = $location;
@@ -278,48 +277,48 @@ class NcIdentificationController extends NonconformanceController {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsCriticalView.map( function ( i ) {
+                this.criticalView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsQuantityView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsQuantityView.map( function ( i ) {
+                this.quantityView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsStandardView.map( function ( i ) {
+                this.standardView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
         this.sortableOptionsPartView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "receive":        () => {
-                this.sortableOptionsPartView.map( function ( i ) {
+                this.partView.map( function ( i ) {
                     if( i.validationType == 'D' ) {
                         i.validationType = 'O';
                     }
                     return i.id;
-                } ).join( ', ' );
+                } )
             }
         };
 
@@ -369,7 +368,7 @@ class NcIdentificationController extends NonconformanceController {
         this.formatDate();
         this.populateCodes( this.lookUpUIElementById );
         this.ncRecordOrig = angular.copy( this.ncRecord );
-        this.assignViewDataSources( this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView );
+        this.assignViewDataSources( this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView );
     }
 
     clickWarningYes () {
@@ -628,7 +627,7 @@ class NcIdentificationController extends NonconformanceController {
     /**Set screen in view only mode */
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
         if ( this.ncData.message ) {
             this.warningMessage = this.ncData.message;
@@ -968,80 +967,81 @@ class NcIdentificationController extends NonconformanceController {
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout () {
         let self = this;
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   'ncIdentification',
-            "typeCode":     this.ncType.typeCode,
-            "typeRev":      this.ncType.typeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-
-        super.loadUILayout( params ).then( result => {
-            if ( result && angular.isString( result.layoutObject ) ) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson( result.layoutObject );
-                if ( uiLayoutObj ) {
-                    $log.info( "Loading custom layout from server" );
-                    let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView ] );
-                    let allDefaultElements = super.createAndLoadLookUpMap( [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ] );
-                    if ( uiLayoutObj.criticalView ) {
-                        this.criticalView = this.mergeUiLayout( uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.quantityView ) {
-                        this.quantityView = this.mergeUiLayout( uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.standardView ) {
-                        this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.partView ) {
-                        this.partView = this.mergeUiLayout( uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements );
-                    }
-                    if ( uiLayoutObj.adminDrawerView ) {
-                        this.adminDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements );
-                    }
-                }
-            } else {
-                this.defaultUiFields();
-                $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode );
-                if ( result && result.message ) {
-                    $log.warn( "Error from server on uiLoad: ", result.message );
-                }
-            }
-            this.assignViewDataSources( this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView );
-            let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
-
-            if ( this.isFromNcUIConfig ) {
-                this.setIsStatusViewOnly( true );
-            } else {
-                let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && ( this.domain.isNcCreating || !this.ncData.recordAlreadyLocked ) );
-                this.canEditWithoutReverse = false;
-                this.canEditThisStatus = false;
-                if ( userCanEdit ) {
-                    this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
-                    if ( !this.canEditThisStatus ) {
-                        switch ( this.ncRecord.ncStatus ) {
-                            case "VD":
-                                this.canEditWithoutReverse = false;
-                                break;
-                            case "CLS":
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
-                                break;
-                            default:
-                                this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all( [ loadCustomElementPromise ] ).then( () => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   this.name,
+                "typeCode":     this.ncType.typeCode,
+                "typeRev":      this.ncType.typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout( params ).then( result => {
+                if ( result && angular.isString( result.layoutObject ) ) {
+                    let uiLayoutObj = angular.fromJson( result.layoutObject );
+                    if ( uiLayoutObj ) {
+                        $log.info( "Loading custom layout from server" );
+                        let allSavedElements = super.createAndLoadLookUpMap( [ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView ] );
+                        let allDefaultElements = super.createAndLoadLookUpMap( [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ] );
+                        if ( uiLayoutObj.criticalView ) {
+                            this.criticalView = this.mergeUiLayout( uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.quantityView ) {
+                            this.quantityView = this.mergeUiLayout( uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.standardView ) {
+                            this.standardView = this.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.partView ) {
+                            this.partView = this.mergeUiLayout( uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements );
+                        }
+                        if ( uiLayoutObj.adminDrawerView ) {
+                            this.NCDrawerView = this.mergeUiLayout( uiLayoutObj.adminDrawerView, this.NCDrawerView, allSavedElements, allDefaultElements );
                         }
                     }
+                } else {
+                    $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + this.ncType.typeCode );
+                    if ( result && result.message ) {
+                        $log.warn( "Error from server on uiLoad: ", result.message );
+                    }
                 }
-                if ( !userCanEdit || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC ) ) ) {
-                    this.setScreenViewOnly();
+                this.assignViewDataSources( this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView );
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap( combinedArrayOfAllSection );
+    
+                if ( this.isFromNcUIConfig ) {
+                    this.setIsStatusViewOnly( true );
+                } else {
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.ncRecord && this.ncRecord.ncStatus && ( this.domain.isNcCreating || !this.ncData.recordAlreadyLocked ) );
+                    this.canEditWithoutReverse = false;
+                    this.canEditThisStatus = false;
+                    if ( userCanEdit ) {
+                        this.canEditThisStatus = ( this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" );
+                        if ( !this.canEditThisStatus ) {
+                            switch ( this.ncRecord.ncStatus ) {
+                                case "VD":
+                                    this.canEditWithoutReverse = false;
+                                    break;
+                                case "CLS":
+                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRevCls == 'T' ) ? true : false;
+                                    break;
+                                default:
+                                    this.canEditWithoutReverse = ( this.ncPwAdmin.alwEditWoRev == 'T' ) ? true : false;
+                            }
+                        }
+                    }
+                    if ( !userCanEdit || ( self.userData.restrictSupplier && !self.isSameLoginIdOrValidApprGrpMember( self.userData.loginId, self.ncRecord.ncWhoResp, self.enums.MODULE_NAME.NC ) ) ) {
+                        this.setScreenViewOnly();
+                    }
                 }
-            }
-            this.enableDisableFields();
-            if( this.isFromNcUIConfig ) {
-                this.uiConfigSetup(); //Only for NcType maintenance
-            }
-            this.updateViews();
-        } );
+                this.enableDisableFields();
+                if( this.isFromNcUIConfig ) {
+                    this.uiConfigSetup(); //Only for NcType maintenance
+                }
+                this.updateViews();
+            } );
+        });
     }
 
     /** Set element state based on NC type */
@@ -1055,22 +1055,25 @@ class NcIdentificationController extends NonconformanceController {
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T'? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T'? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
-
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+
+        //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            for(let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
+            for(let i = 0; i < this.NCDrawerView.length; i++) {
+                let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
+                    //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
                     this.lookUpUIElementById[element].isVisible = true;
                 }
             }
             if( !alreadyHidden ) {
+                //Field is on screen, then move field to side drawer
                 let elmentToMove = angular.copy(this.lookUpUIElementById[element]);
                 delete this.lookUpUIElementById[element];
                 elmentToMove.isVisible = true;
-                this.adminDrawerView.push(elmentToMove);
+                this.NCDrawerView.push(elmentToMove);
                 this.lookUpUIElementById[elmentToMove.id] = elmentToMove;
             }
         }
@@ -1251,22 +1254,23 @@ class NcIdentificationController extends NonconformanceController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.activateTypeCodeSetup( combinedArrayOfAllSection );
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateNcType );
     }
 
-    assignViewDataSources ( criticalView, quantityView, standardView, partView, adminDrawerView ) {
+    
+    assignViewDataSources ( criticalView, quantityView, standardView, partView, NCDrawerView ) {
         this.assignUILayoutDataSources( criticalView );
         this.assignUILayoutDataSources( standardView );
         this.assignUILayoutDataSources( quantityView );
         this.assignUILayoutDataSources( partView );
-        this.assignUILayoutDataSources( adminDrawerView );
+        this.assignUILayoutDataSources( NCDrawerView );
     }
 
     dataModified () {
@@ -1298,7 +1302,7 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [
+        this.NCDrawerView = [
 
         ];
 
@@ -2506,15 +2510,16 @@ class NcIdentificationController extends NonconformanceController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
+        this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
         let criticalView = this.getViewWithoutDataSources( this.criticalView );
         let quantityView = this.getViewWithoutDataSources( this.quantityView );
         let standardView = this.getViewWithoutDataSources( this.standardView );
         let partView = this.getViewWithoutDataSources( this.partView );
-        let adminDrawerView = this.getViewWithoutDataSources( this.adminDrawerView );
+        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
 
-        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView };
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
         let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -3216,7 +3221,7 @@ class NcIdentificationController extends NonconformanceController {
 
     selectOperationFind ( selectedRow ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        this.ncRecord.operationCode = selectedRow.operationCode;
+        this.ncRecord.operationCode = selectedRow[0].operationCode;
         this.dataModified();
     }
 
@@ -4165,6 +4170,11 @@ class NcIdentificationController extends NonconformanceController {
     manufacturerFindFormGridClickOK ( selectedRow ) {
         angular.element( '#manufacturerQuery' ).modal( 'hide' );
         this.ncRecord.manufacturer = selectedRow[0].manufacturer;
+    }
+
+    displayErrorMessage ( message ) {
+        this.warningMessage = message;
+        angular.element( '#warningMessNcIdent' ).modal( 'show' );
     }
 }
 

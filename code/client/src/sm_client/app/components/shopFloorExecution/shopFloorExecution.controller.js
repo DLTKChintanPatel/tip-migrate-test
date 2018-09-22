@@ -1,4 +1,4 @@
-// LINT_TAG 543054EA0F4149AE1F1609368E48F79391F1BB903EBBFC8E3F215FB781455FD6
+// LINT_TAG A67BC24F6491291AACA204712B9EE6F32177B2F7AF1AFBE9146043CE38C8ABEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -621,10 +621,8 @@ class ShopFloorExecutionController extends ComponentController {
 
     selectOperationFind ( selectedRow ) {
         $log.info( "selectOperationFind" );
-        if ( selectedRow ) {
-            this.QEValue = selectedRow.operationCode;
+            this.QEValue = selectedRow[0].operationCode;
             this.addQEMRUEntry( this.QEValue );
-        }
         angular.element( '#OperationFind' ).modal( 'hide' );
     }
 
@@ -2395,8 +2393,8 @@ class ShopFloorExecutionController extends ComponentController {
             deferred.reject();
         } else if ( completionQty > ( this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg ) ) {
             angular.element( "#nonSerializedCompletionModal" ).modal( "hide" );
-            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace( "%completionQty%", completionQty );
-            this.warningMessage = warningMessage.replace( "%highestQtyAllowed%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
+            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace( "%1%", completionQty );
+            this.warningMessage = warningMessage.replace( "%2%", this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty - this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg );
             angular.element( "#warningModalParent" ).modal( "show" );
             deferred.reject();
         } else if ( this.domain.currentOperationInfo.operation.launchExternalType == 'N' &&

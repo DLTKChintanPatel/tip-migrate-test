@@ -61,8 +61,8 @@ class StandardDispositionController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateStandardDisposition: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_STANDARD_DISPOSITION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_STANDARD_DISPOSITION);
+                    if ( data.data.message == "DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION);
                         angular.element('#warningMess').modal('show');
                     }else{
                         this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);

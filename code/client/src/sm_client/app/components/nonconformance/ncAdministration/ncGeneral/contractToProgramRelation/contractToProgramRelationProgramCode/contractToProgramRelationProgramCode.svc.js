@@ -1,4 +1,4 @@
-// LINT_TAG 989A276B6C35CD4380D143507375CB13E5C5203D57008DFA5EF98940304CA7F3
+// LINT_TAG A714872041AA2DBADB5DA6144B5928C284E1234DE353DE7FA20C4B243DEE6F57
 'use strict';
 import $log from 'hlog';
 
@@ -24,14 +24,14 @@ class contractToProgramRelationProgramCodeService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'revisedBy' ? 'revisedBy' : null,
+                "dataField":    'whoModified' ? 'whoModified' : null,
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateRevised' ? 'dateRevised' : null,
+                "dataField":    'dateModified' ? 'dateModified' : null,
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

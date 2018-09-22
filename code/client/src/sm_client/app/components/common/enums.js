@@ -267,7 +267,11 @@ class Enums {
 
         //Security Group List
         this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
-        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupListList";
+        this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupList";
+
+        //Menu Item Access List
+        this.MENU_ITEM_ACCESS_GRID_CONTAINER = "menuItemAccessListGridContainer";
+        this.MENU_ITEM_ACCESS_GENERIC_NAME = "menuItemAccessList";
 
         // IP Common Criteria
         this.IP_COMMON_CRITERIA_LIST_GRID_CONTAINER = "ipCommonCriteriaListGridContainer";

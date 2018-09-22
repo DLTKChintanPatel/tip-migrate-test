@@ -3499,6 +3499,10 @@ a.remove-chart-control {
   content: "\f121";
 }
 
+.fa-mobile:before {
+  content: "\f10b";
+}
+
 .fa-sort-up:before, .fa-sort-asc:before {
   content: "\f0de";
 }
@@ -3965,4 +3969,8 @@ ul.breadcrumb li a:hover {
 .bold-red {
   color: $tipweb-red-clr !important;
 	font-weight: bold !important;
+}
+
+.keepSpaces {
+    white-space: pre;
 }

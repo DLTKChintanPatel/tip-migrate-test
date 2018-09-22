@@ -189,7 +189,10 @@
                             <span class="title">Favorites</span>
                         </a>
                     </li>
-                    <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE">
+
+                    <!-- <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE"> -->
+                    <!-- Master Data is Global -->
+                    <li class="nav-item">
                         <a ng-click="vm.megaMenu('MASTER_DATA')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Favorites">

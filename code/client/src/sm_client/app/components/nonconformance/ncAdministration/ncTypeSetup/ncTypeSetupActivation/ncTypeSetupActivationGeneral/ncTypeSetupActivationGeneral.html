@@ -10,7 +10,7 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" style="max-width:60px" ng-options="x for x in vm.prcOptions"
-                ng-change="vm.domain.setEditedNcType('typeSrClass', vm.domain.ncType.typeSrClass);" />
+                ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
@@ -42,32 +42,32 @@
                 <div>
                     <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.activateSpr" ng-change="vm.activateSprEdit(vm.domain.ncType.activateSpr);"/>
-                    <label class "ng-binding">SPR - {{vm.vari[0].SPR}}</label>
+                    <label class="ng-binding">SPR - {{vm.vari[0].SPR}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.activateNca" ng-change="vm.activateNcaEdit(vm.domain.ncType.activateNca);"/>
-                    <label class "ng-binding">WCA - {{vm.vari[0].WCA}}</label>
+                    <label class="ng-binding">WCA - {{vm.vari[0].WCA}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="activatePre" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.activatePre" ng-change="vm.activatePreEdit(vm.domain.ncType.activatePre);"/>
-                    <label class "ng-binding">WPD - {{vm.vari[0].WPD}}</label>
+                    <label class="ng-binding">WPD - {{vm.vari[0].WPD}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="activateDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.activateDis" ng-change="vm.activateDisEdit(vm.domain.ncType.activateDis);"/>
-                    <label class "ng-binding">WD - {{vm.vari[0].WD}}</label>
+                    <label class="ng-binding">WD - {{vm.vari[0].WD}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="activateApp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.activateApp" ng-change="vm.activateAppEdit(vm.domain.ncType.activateApp)"/>
-                    <label class "ng-binding">WA - {{vm.vari[0].WA}}</label>
+                    <label class="ng-binding">WA - {{vm.vari[0].WA}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="activateCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.activateCls" ng-change="vm.activateClsEdit(vm.domain.ncType.activateCls);"/>
-                    <label class "ng-binding">WCL - {{vm.vari[0].WCL}}</label>
+                    <label class="ng-binding">WCL - {{vm.vari[0].WCL}}</label>
                 </div>
             </div>
         </div>
