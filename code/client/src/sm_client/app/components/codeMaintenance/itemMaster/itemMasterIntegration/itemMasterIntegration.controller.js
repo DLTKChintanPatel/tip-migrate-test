@@ -3,7 +3,8 @@
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
-import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openCountryCodeFindForm } from '../../../common/countryCodeFindForm/countryCodeFindForm.controller';
+import { openDesignAuthorityFindForm } from '../../../common/designAuthorityFindForm/designAuthorityFindForm.controller';
 
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
@@ -104,7 +105,6 @@ class ItemMasterIntegration extends ItemMasterController {
     updateDomainItemMasterObjectOnTabChange () {
         if ( this.itemMasterRecord ) {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
-                // this.assignBooleanFieldToStringProperty();
                 this.itemmasterdomain.modifiedItemMasterRecord = this.itemMasterRecord;
             }
             else{
@@ -112,18 +112,6 @@ class ItemMasterIntegration extends ItemMasterController {
             }
         }
     }
-
-    // assignBooleanFieldToStringProperty(){
-    //     this.itemMasterRecord.prvntIfPriorCritIncmp = this.convertBooleanPropertiesToString(this.prvntIfPriorCritIncmp);
-    //     this.itemMasterRecord.requireRevision = this.convertBooleanPropertiesToString(this.requireRevision);
-    //     this.itemMasterRecord.firstarticle = this.convertBooleanPropertiesToString(this.firstarticle);
-    //     this.itemMasterRecord.rework = this.convertBooleanPropertiesToString(this.rework);
-    //     this.itemMasterRecord.engineering = this.convertBooleanPropertiesToString(this.engineering);
-    //     this.itemMasterRecord.lotByLot =  this.convertBooleanPropertiesToString(this.lotByLot);
-    //     this.itemMasterRecord.measurementReq = this.convertBooleanPropertiesToString(this.measurementReq);
-    //     this.itemMasterRecord.allowAttributeSpecs = this.convertBooleanPropertiesToString(this.allowAttributeSpecs);
-    //     this.itemMasterRecord.toolNumbersRequired = this.convertBooleanPropertiesToString(this.toolNumbersRequired);
-    // }
 
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
@@ -134,61 +122,31 @@ class ItemMasterIntegration extends ItemMasterController {
         }
     }
 
-    createNewCrit (isFromCopyHeader) {
-        // this.itemmasterdomain.recordCreationInProcess = true;
-        // if(isFromCopyHeader){
-        //     this.itemmasterdomain.headerDisable = true
-        // }
-        // this.itemmasterdomain.deleteDisable = true;
-        // this.itemmasterdomain.createNewDisable = true;
-        // this.itemMasterRecord = {};
-        // this.itemMasterRecord.measurementType = "A";
-        // this.itemMasterRecord.planCode = this.itemmasterdomain.ipSetup.sampMthdDflt ? this.itemmasterdomain.ipSetup.sampMthdDflt : "";
-        // this.itemMasterRecord.aql = this.itemmasterdomain.ipSetup.aqlDflt ? this.itemmasterdomain.ipSetup.aqlDflt : "";
-        // this.itemMasterRecord.inspectionLevel = this.itemmasterdomain.ipSetup.inspLevelDflt ? this.itemmasterdomain.ipSetup.inspLevelDflt : "";
-        // this.itemMasterRecord.units2 = this.itemmasterdomain.ipSetup.defUnits ? this.itemmasterdomain.ipSetup.defUnits : "";
-        // this.itemMasterRecord.classification = this.itemmasterdomain.ipSetup.dfltClassification ? this.itemmasterdomain.ipSetup.dfltClassification : "";
-        // this.itemMasterRecord.firstarticle = this.itemmasterdomain.ipSetup.dfltFirstarticle == "T" ? "T" : "F";
-        // this.itemMasterRecord.lotByLot = this.itemmasterdomain.ipSetup.dfltLotByLot == "T" ? "T" : "F";
-        // this.itemMasterRecord.rework = this.itemmasterdomain.ipSetup.dfltRework == "T" ? "T" : "F";
-        // this.itemMasterRecord.engineering = this.itemmasterdomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
-        // this.itemMasterRecord.partNumber = this.getPartNumberBasedOnState();
-        // this.itemMasterRecord.operationCode = null;
-        // this.itemMasterRecord.processCode = null;
-        // this.itemMasterRecord.customerNumber = null;
-        // this.itemMasterRecord.preloadQtyType = "1";
-        // this.itemMasterRecord.forceCompReplacementCount = 0;
-        // this.itemMasterRecord.attachmentGrpViewable = 0;
-        // this.itemMasterRecord.attachmentGrp = 0;
-        // this.itemMasterRecord.attachmentGrpTemplate = 0;
-        // this.itemMasterRecord.toolNumbersRequired = "F";
-        // this.itemMasterRecord.minimumNumberToolsRequired = 0;
-        // this.itemMasterRecord.allowAttributeSpecs = "F";
-        // this.itemMasterRecord.requireRevision = "F";
-        // this.itemMasterRecord.isReviewTextRevised = "F";
-        // this.itemMasterRecord.prvntIfPriorCritIncmp = "F";
-        // this.itemMasterRecord.ipCriteriaPk = 0;
-        // this.itemMasterRecord.critSn = 0;
-        // this.itemMasterRecord.measurementReq = "F";
-        // this.itemMasterRecord.businessUnit = this.userData.businessUnit;
-        // this.itemMasterRecord.periodType = "N";
-        // this.itemMasterRecord.accountability = "C";
-        // this.itemMasterRecord.critStatus = this.getCritStatusBasedOnParams();
-        // this.itemMasterRecord.toleranceType = "T";
-        // this.itemMasterRecord.dateExpires = null;
-        // this.dateExpires = null;
-        // this.itemMasterRecord.critDate = null;
-        // this.critDate = null;
-        // this.dmTemplateAttachmentSettings.attachmentGrp = 0;
-        // this.instructionAttachSettings.attachmentGrp = 0;
-        // this.visibleAttachmentSettings.attachmentGrp = 0;
-        // this.isToolNumberDisable = true;
-        // if(isFromCopyHeader){
-        //     this.copyHeaderFromCurrentRecord();
-        // }
+    openCountryCodeFind(){
+        angular.element('#countryCodeQuery').modal('show');
+        openCountryCodeFindForm( this );
+    }
+    
+    countryCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#countryCodeQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].countryCode){
+            this.itemMasterRecord.countryCode = selectedRow[0].countryCode;
+            this.dataChanged();
+        }
+    }
 
-        // this.updateHeaderInfo( this.itemMasterRecord );
-        // this.dataChanged();
+    openDesignAuthFindForm(){
+        angular.element('#designAuthorityQuery').modal('show');
+        openDesignAuthorityFindForm( this );
+    }
+    
+    designAuthorityFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#designAuthorityQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].designAuthority){
+            this.itemMasterRecord.designAuthority = selectedRow[0].designAuthority;
+            this.dataChanged();
+        }
+
     }
     
 
@@ -202,7 +160,7 @@ class ItemMasterIntegration extends ItemMasterController {
                 if ( this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element( '#integrationWarningModal' ).modal( 'show' );
+                    angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.updateDomainItemMasterObjectOnTabChange();
                 }

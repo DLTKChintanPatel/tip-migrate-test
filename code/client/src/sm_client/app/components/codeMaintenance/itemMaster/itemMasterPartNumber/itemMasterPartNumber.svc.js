@@ -10,6 +10,14 @@ class itemMasterPartNumberService {
     //     return this.dataService.getItemMasterList(request).then(result => result.data);
     // }
 
+    validatePartNum(request){
+        return this.dataService.validatePartNum(request).then(result => result.data);
+    }
+
+    getSnSetup(request){
+        return this.dataService.getSnSetup(request).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new itemMasterPartNumberService( dataService );
     }

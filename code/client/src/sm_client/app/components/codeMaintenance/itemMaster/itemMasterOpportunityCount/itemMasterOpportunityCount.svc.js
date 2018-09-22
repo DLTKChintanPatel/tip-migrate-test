@@ -10,6 +10,14 @@ class itemMasterOpportunityCountService {
         return this.dataService.getOpportunityCountDataForItemMaster(request).then(result => result.data);
     }
 
+    saveOrUpdateOpportunityCount(request){
+        return this.dataService.saveOrUpdateOpportunityCount(request).then(result => result.data);
+    }
+
+    deleteOpportunityCount(request){
+        return this.dataService.deleteOpportunityCount(request).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new itemMasterOpportunityCountService( dataService );
     }

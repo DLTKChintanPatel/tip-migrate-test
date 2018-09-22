@@ -2546,6 +2546,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.TASK_CODE,
                                         "url": "app.codemaintenance.taskcode.taskcodequery",
@@ -2587,19 +2593,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"] ? this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"].accessType : "N"
                                     },
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
-                                        "name": "Item Master",
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
-                                    },
-                                    {
                                         "isVisible": true,
                                         "name": lang.NC_TYPE_SETUP,
                                         "url": "app.nctypesetup.nctypesetupnctypelist"
                                     }
-                                ]
-                            }
-                        ]
+                        //         ]
+                        //     }
+                        // ]
                     }
                 ]
             }

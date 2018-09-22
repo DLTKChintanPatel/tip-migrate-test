@@ -10,6 +10,10 @@ class itemMasterSnControlService {
     //     return this.dataService.getItemMasterList(request).then(result => result.data);
     // }
 
+    getValidateSerialPattern(request){
+        return this.dataService.getValidateSerialPattern(request).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new itemMasterSnControlService( dataService );
     }

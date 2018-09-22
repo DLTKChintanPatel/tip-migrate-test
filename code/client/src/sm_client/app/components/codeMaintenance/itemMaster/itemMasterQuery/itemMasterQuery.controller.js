@@ -9,6 +9,8 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { openPartGroupFindForm } from '../../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
+import { openCommodityFindForm } from '../../../common/commodityFindForm/commodityFindForm.controller';
+
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
 
 class ItemMasterQueryController extends ItemMasterController {
@@ -144,9 +146,9 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.dateModified = null;
         this.itemmasterdomain.queryObj.businessUnit = this.userData.businessUnit;
         this.itemmasterdomain.queryObj.rStatus = "A"
-        // this.domain.deleteDisable = true;
-        // this.domain.createNewDisable = true;
-        // this.domain.saveDataDisable = true;
+        this.itemmasterdomain.deleteDisable = true;
+        this.itemmasterdomain.createNewDisable = true;
+        this.itemmasterdomain.saveDataDisable = true;
     }
 
     performQuery(){
@@ -158,13 +160,13 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemMasterQueryService.getItemMasterList(params.itemMasterQueryObj).then(data =>{
             if(data.message){
                 this.warningMessage = data.message;
-                angular.element("#itemMasterQueryWarningModal").modal("show")
+                angular.element("#warningMess").modal("show")
             }
             else{
                 this.itemmasterdomain.clear();
                 this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
                 this.itemmasterdomain.newQueryExecuted = true
-                this.itemmasterdomain.modifiedCritRecord = null;
+                this.itemmasterdomain.modifiedItemMasterRecord = null;
                 // this.itemmasterdomain.clear();
                 this.$state.go( 'app.itemmaster.itemmasterlist' );
             }
@@ -252,7 +254,9 @@ class ItemMasterQueryController extends ItemMasterController {
 
     partNumberFindFormGridClickOK ( rowData ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.partFamily = rowData[0].partNumber;
+        if(rowData && rowData[0].partNumber){
+            this.itemmasterdomain.queryObj.partFamily = rowData[0].partNumber;
+        }
     }
 
     partNumberFindFormClickCancel(){
@@ -274,9 +278,11 @@ class ItemMasterQueryController extends ItemMasterController {
         openProductGroupFindForm( this );
     }
     
-    customerFindFormGridClickOK ( selectedRow ) {
+    productGroupFindFormGridClickOK ( selectedRow ) {
         angular.element( '#productGroupQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.prodGroup = selectedRow[0].productGroup;
+        if(selectedRow && selectedRow[0].productGroup){
+            this.itemmasterdomain.queryObj.prodGroup = selectedRow[0].productGroup;
+        }
     }
 
     productGroupFindFormClickCancel(){
@@ -290,7 +296,9 @@ class ItemMasterQueryController extends ItemMasterController {
 
     productSubGroupFindFormGridClickOK( selectedRow ){
         angular.element( '#productSubGroupQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.productSubgroup = selectedRow[0].productSubgroup;
+        if(selectedRow && selectedRow[0].productSubgroup){
+            this.itemmasterdomain.queryObj.productSubgroup = selectedRow[0].productSubgroup;
+        }
     }
 
     openRouteFindForm(){
@@ -312,7 +320,9 @@ class ItemMasterQueryController extends ItemMasterController {
 
     partGroupFindFormGridClickOK( selectedRow ){
         angular.element( '#partGroupQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.partGroup = selectedRow[0].partGroup;
+        if(selectedRow && selectedRow[0].partGroup){
+            this.itemmasterdomain.queryObj.partGroup = selectedRow[0].partGroup;
+        }
     }
 
     openFactoryForm(){
@@ -322,11 +332,26 @@ class ItemMasterQueryController extends ItemMasterController {
     
     factoryFindFormGridClickOK( selectedRow ){
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        this.itemmasterdomain.queryObj.factoryCode = selectedRow[0].factoryCode;
+        if(selectedRow && selectedRow[0].factoryCode){
+            this.itemmasterdomain.queryObj.factoryCode = selectedRow[0].factoryCode;
+        }
     }
 
     factoryFindFormClickCancel(){
         angular.element( '#factoryQuery' ).modal( 'hide' );
+    }
+
+    openCommodityCodeFindForm(){
+        angular.element( '#commodityQuery' ).modal( 'show' );
+        openCommodityFindForm( this );
+    }
+
+    commodityFindFormGridClickOK(selectedRow){
+        angular.element( '#commodityQuery' ).modal( 'hide' );
+        if(selectedRow && selectedRow[0].commRefNum){
+            this.itemMasterRecord.commRefNum = selectedRow[0].commRefNum;
+            this.dataChanged();
+        }
     }
 
   
