@@ -24,6 +24,7 @@ class ItemMasterDomain {
         this.modifiedItemMasterRecord = null
 
         this.headerData = {}
+        this.snSetupObj = null
         // this.isFromSfeWorkIns = false
 
         this.queryObj = {}

@@ -284,6 +284,8 @@ class Enums {
         this.ALTERNATE_PARTS_LIST_GENERIC_NAME = "alternatePartsListGenericName";
         this.ITEM_MASTER_CONTROL_LIST_GRID_CONTAINER = "itemMasterControlListGridContainer";
         this.ITEM_MASTER_CONTROL_LIST_GENERIC_NAME = "itemMasterControlListGenericName";
+        this.ITEM_MASTER_CONTROL_AUDIT_LIST_GRID_CONTAINER = "itemMasterControlAuditListGridContainer"
+        this.ITEM_MASTER_CONTROL__AUDIT_LIST_GENERIC_NAME = "itemMasterControlAuditListGenericName";
     }
 }
 

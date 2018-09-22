@@ -9,16 +9,11 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import itemMasterIntegrationComponent from './itemMasterIntegration.component';
 import itemMasterIntegrationService from './itemMasterIntegration.svc';
-import productGroupFindForm from '../../../common/productGroupFindForm/productGroupFindForm';
-import productSubGroupFindForm from '../../../common/productSubGroupFindForm/productSubGroupFindForm';
-import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';
-import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
-import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import countryCodeFindForm from '../../../common/countryCodeFindForm/countryCodeFindForm';
+import desginAuthorityFindForm from '../../../common/designAuthorityFindForm/designAuthorityFindForm';
 
 let itemMasterIntegration = angular.module('itemMasterIntegration', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
-    'partnumberfindform','customerfindform','productgroupfindform','productsubgroupfindform','routecodefindform',
-    'partgroupfindform'
+    'ui.router','dx','ngSanitize','app.common', 'grid','countrycodefindform','designauthorityfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

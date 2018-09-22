@@ -2651,6 +2651,12 @@ class AppController extends ComponentController {
                                         "url": "app.codemaintenance.standarddisposition.standarddispositionquery",
                                         "accessType":   this.userData.menuAccessMap["NCtsDisposition349"]? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
                                 ]
                             },
                             {
@@ -2660,19 +2666,19 @@ class AppController extends ComponentController {
                     },
                     {
                         "menuName": lang.SET_UP,
-                        "ul": [
-                            {
-                                "li": [
-                                    {
-                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
-                                        "name": "Item Master",
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
-                                    },
+                        // "ul": [
+                        //     {
+                        //         "li": [
+                        //             {
+                        //                 "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                        //                 "name": "Item Master",
+                        //                 "url": "app.itemmaster.itemmasterquery",
+                        //                 "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                        //             },
 
-                                ]
-                            }
-                        ]
+                        //         ]
+                        //     }
+                        // ]
                     }
                 ]
             }

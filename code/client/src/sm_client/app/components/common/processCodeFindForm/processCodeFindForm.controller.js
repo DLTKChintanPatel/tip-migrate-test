@@ -197,7 +197,6 @@ class ProcessCodeFindFormController{
     processCodeGridClickOK(){
         let dataGrid = getGridInstance(this.processCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-
         parentScope.processCodeFindFormGridClickOK(selectedRows);  
     }
 

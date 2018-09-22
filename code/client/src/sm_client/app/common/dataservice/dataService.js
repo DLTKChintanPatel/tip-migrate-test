@@ -2684,6 +2684,10 @@ class DataService {
         return this.doPut( 'find/findOperationList', params );
     }
 
+    findCountryCodeList ( params ) {
+        return this.doPut( 'find/countryCode', params );
+    }
+
     //PwAdmins
     getIPPwAdmin () {
         return this.doPut( 'ip/pwAdmin' );
@@ -2865,12 +2869,28 @@ class DataService {
         return this.doPut( 'itemMaster/getItemMasterHoldList', params );
     }
 
+    getItemMasterAuditTrail ( params ) {
+        return this.doPut( 'itemMaster/getItemMasterHoldAuditList', params );
+    }
+
     createOrUpdateItemMaster ( params ) {
         return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
     }
 
     deleteItemMasterRecord ( params ) {
         return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
+    }
+
+    saveOrUpdateOpportunityCount ( params ) {
+        return this.doPut( 'itemMaster/createOrUpdateOpportunityCount', params );
+    }
+
+    deleteOpportunityCount ( params ) {
+        return this.doPut( 'itemMaster/deleteOpportunityCount', params );
+    }
+
+    saveOrUpdateItemMasterHold( params ){
+        return this.doPut( 'itemMaster/holdOrReleasePart', params );
     }
 
     saveSFUserQuery ( params ) {

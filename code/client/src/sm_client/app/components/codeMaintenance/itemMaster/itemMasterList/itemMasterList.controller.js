@@ -56,8 +56,8 @@ class ItemMasterListController extends ItemMasterController {
          });
 
 
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
+        this.itemmasterdomain.createNewDisable = false;
+        this.itemmasterdomain.deleteDisable = true;
         this.loadListData()
         
 
@@ -76,6 +76,14 @@ class ItemMasterListController extends ItemMasterController {
             this.repaintGrid = true;
             this.itemmasterdomain.newQueryExecuted = false
             this.itemmasterdomain.currentRecordIndex = 0;
+            if(this.itemmasterdomain.accessType != 'E'){
+                this.itemmasterdomain.createNewDisable = true;
+                this.itemmasterdomain.deleteDisable = true;
+            }
+            else if(this.itemMasterList && this.itemMasterList.length > 0){
+                this.itemmasterdomain.createNewDisable = false;
+                this.itemmasterdomain.deleteDisable = false;
+            }
         }
         
     }
@@ -92,7 +100,7 @@ class ItemMasterListController extends ItemMasterController {
             "enabled": false
         };
         gridConfig.scrolling = {
-            "mode": "virtual"
+            "mode": "infinite"
         };
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
@@ -110,13 +118,13 @@ class ItemMasterListController extends ItemMasterController {
             if ( this.itemmasterdomain.itemMasterGridData && this.itemmasterdomain.itemMasterGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.itemMasterListGridContainer );
-                let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
-                let sortOptions = dataGrid.getDataSource().sort();
+                // let filter = dataGrid.getCombinedFilter();
+                // $log.info( 'filter', filter );
+                // let sortOptions = dataGrid.getDataSource().sort();
 
                 var lastSelectedRow = self.itemmasterdomain.getSelectedListRow();
-                self.mapSource.filter( filter ? filter : null );
-                self.mapSource.sort( sortOptions ? sortOptions : null );
+                // self.mapSource.filter( filter ? filter : null );
+                // self.mapSource.sort( sortOptions ? sortOptions : null );
                 self.itemmasterdomain.setCurrentGridResults( self.mapSource.store()._array );
                 var keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && lastSelectedRow == null ) {
@@ -130,23 +138,23 @@ class ItemMasterListController extends ItemMasterController {
                 }
                 
 
-                let self_ = this;
-                if ( filter || sortOptions ) {
-                    self_.mapSource.load()
-                        .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
-                            self_.itemmasterdomain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.itemmasterdomain.currentRecordIndex = 0;
-                                // self_.setRecord( ( self.itemmasterdomain.getCurrentGridResults()[self_.itemmasterdomain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.itemmasterdomain.createNewDisable = true
-                            } 
-                            // else {
-                            //     self_.firstLoad = false;
-                            // }
-                        } );
-                } 
+                // let self_ = this;
+                // if ( filter || sortOptions ) {
+                //     self_.mapSource.load()
+                //         .done( function ( items ) {
+                //             $log.info( 'My filtered datasource', items );
+                //             self_.itemmasterdomain.setCurrentGridResults( items );
+                //             if ( !self_.firstLoad ) {
+                //                 self_.itemmasterdomain.currentRecordIndex = 0;
+                //                 // self_.setRecord( ( self.itemmasterdomain.getCurrentGridResults()[self_.itemmasterdomain.currentRecordIndex] ), self.parentScope );
+                //                 self_.changeSelectedRow();
+                //                 self_.itemmasterdomain.createNewDisable = true
+                //             } 
+                //             // else {
+                //             //     self_.firstLoad = false;
+                //             // }
+                //         } );
+                // } 
                 // else {
                 //     self_.firstLoad = false;
                 // }
