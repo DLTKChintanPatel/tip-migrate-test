@@ -114,6 +114,7 @@ class NcListController extends NonconformanceController {
         }
 
         this.ncListgridCanEdit = this.gridCanEdit;
+        this.gridcanexport = false;
         this.userData = dataService.getUser().getUserData();
         this.domain.setIsStateFromNcUIConfig( false );
 
@@ -135,6 +136,21 @@ class NcListController extends NonconformanceController {
             self.domain.setSelectedListRow( null );
             self.loadNcListGrid( self.domain.query );
         } );
+    }
+
+    setGridOptions() {
+        let datagrid = getGridInstance(this.ncListGridContainer);
+        if ( this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessGridExport == 'T' ) {
+            datagrid.option("export.enabled", true);
+        } else {
+            datagrid.option("export.enabled", false);
+        }
+        if ( this.domain && this.domain.pwAdmin && this.domain.pwAdmin.alwProcessRptPrint == 'T') {
+            datagrid.option("selection.mode", "multiple");
+        } else {
+            datagrid.option("selection.mode", "single");
+        }
+        datagrid.repaint();
     }
 
     drilldownAssignedTo(index) {
@@ -231,7 +247,7 @@ class NcListController extends NonconformanceController {
             "mode": 'row'
         };
         gridConfig.export = {
-            "enabled": true
+            "enabled": false
         };
         gridConfig.paging = {
             "enabled": false
@@ -387,6 +403,7 @@ class NcListController extends NonconformanceController {
                     } );
                     self.domain.pwAdmin = data.data.ncPwadmin;
                     self.ncPwAdmin = data.data.ncPwadmin;
+                    self.setGridOptions();
                     self.domain.setNcList( data.data.ncList );
                     self.domain.currentRecordIndex = 0;
                     self.firstLoad = true;
