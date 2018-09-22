@@ -104,14 +104,11 @@ class PartCriticalityFindFormController{
 
     partCriticalityGridClickCancel(){
         this.clearFields();
-        if(parentScope.partCriticalityFindFormGridClickOK) {
-            parentScope.partCriticalityFindFormGridClickOK();
-        }
     }
 
     clearFields(){
         this.findForm = {};
-        this.correctiveActionRowData = {};
+        this.partCriticalityRowData = {};
     }
 }
 

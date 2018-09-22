@@ -6,6 +6,10 @@ class itemMasterListService {
         this.dataService = dataService;
     }
 
+    massUpdateItemMaster(request){
+        return this.dataService.massUpdateItemMaster(request).then(result => result.data);
+    }
+
     static factory ( dataService ) {
         return new itemMasterListService( dataService );
     }

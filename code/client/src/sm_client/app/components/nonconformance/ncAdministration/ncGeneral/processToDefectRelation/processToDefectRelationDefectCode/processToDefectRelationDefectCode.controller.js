@@ -1,4 +1,4 @@
-// LINT_TAG 92DA2B045F6CA7ACE41B6ACA73C8922EB53379313D5F2E93819B8FBBB5D5011E
+// LINT_TAG FBA85D4B81122807CED4D43A80A67F88BA70ACCAC14538701D3A52D51EE5515
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -259,7 +259,12 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             self.gridDataCopyBeforeInserting = angular.copy(self.processToDefectRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
                     col.cellTemplate = (container, options) => {
@@ -367,8 +372,8 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     "gprocessToDefectRelPk": 0,
                     "processCode": this.domain.selectedProcess.processCode,
                     "defectCode": data[i].defectCode,
-                    "revisedBy": this.userData.loginId,
-                    "dateRevised": this.getCurrentDate(),
+                    "whoModified": this.userData.loginId,
+                    "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };

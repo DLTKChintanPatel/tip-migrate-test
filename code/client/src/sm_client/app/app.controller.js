@@ -1,4 +1,4 @@
-// LINT_TAG 28134A114E50AD03B576D5E78EA305AE978FAF0A07BD7C83304945F90E0E37F
+// LINT_TAG 5A21357154B46F77F1C6B69ED1BCA129B9C8D01D2D4AE0ACB452D005292B4DCE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2546,6 +2546,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.TASK_CODE,
                                         "url": "app.codemaintenance.taskcode.taskcodequery",
@@ -2566,6 +2572,11 @@ class AppController extends ComponentController {
                                         "name": lang.PROGRAM_TO_NCR_APPROVAL_REL,
                                         "url": "app.programtoncrapprovalrelation.programtoncrapprovalrelationquery"
                                     },
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmNcProLog199'),
+                                        "name": lang.PROJECT_TO_NCR_APPROVAL_RELATION,
+                                        "url": "app.projecttoncrapprovalrelation.projecttoncrapprovalrelationquery"
+                                    },
                                 ]
                             }
                         ]
@@ -2576,10 +2587,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
-                                        "name": "Item Master",
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcessRptSetup372'),
+                                        "name": lang.NC_PROCESS_REPORT_TYPE,
+                                        "url": "app.ncprocessreporttype.ncprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"] ? this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,

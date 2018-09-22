@@ -9,10 +9,13 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import itemMasterOpportunityCountComponent from './itemMasterOpportunityCount.component';
 import itemMasterOpportunityCountService from './itemMasterOpportunityCount.svc';
+import processCodeFindForm from '../../../common/processCodeFindForm/processCodeFindForm';
+import operationCodeFindForm from '../../../common/operationFindForm/operationFindForm';
+import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 
 
 let itemMasterOpportunityCount = angular.module('itemMasterOpportunityCount', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
+    'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform','loginidfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

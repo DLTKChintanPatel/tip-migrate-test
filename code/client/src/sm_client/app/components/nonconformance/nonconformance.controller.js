@@ -1014,18 +1014,28 @@ class NonconformanceController extends ComponentController {
 
     allowNcSubscriptionFirst () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }
         if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
         } else {
-            return true;
+            return false;
         }
     }
 
     allowNcSubscriptionPrev () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }
         if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
@@ -1036,7 +1046,12 @@ class NonconformanceController extends ComponentController {
     
     allowNcSubscriptionNext () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }
         if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredNcSubscriptionData().length - 1;
@@ -1047,12 +1062,16 @@ class NonconformanceController extends ComponentController {
 
     allowNcSubscriptionLast () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredNcSubscriptionData().length - 1;
         } else {
-            return true;
+            return false;
         }
     }
 
