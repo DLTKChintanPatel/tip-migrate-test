@@ -2164,5 +2164,59 @@ public class ItemDAO extends BaseDAO {
         
         return (List<GPnToOperation>)  cr.list();
     }
+    
+    public GPnToOperation getPnToOperation(String businessUnit, String partNumber, String operationCode, String processCode) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GPnToOperation.class);
+        if(!isNullorEmpty(operationCode)){
+            cr.add(Restrictions.eq("operationCode", operationCode));
+        }
+        if(!isNullorEmpty(processCode)){
+            cr.add(Restrictions.eq("processCode", processCode));
+        }
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        
+        return (GPnToOperation)  cr.uniqueResult();
+    }
+    
+    public void createOrUpdateGPnToOperationRecord(GPnToOperation gPnToOperation, boolean isNew) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            if (isNew) {
+                session.save(gPnToOperation);
+            } else {
+                session.update(gPnToOperation);
+            }
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteGPnToOperationRecord(GPnToOperation gPnToOperation) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            session.delete(gPnToOperation);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+    
      
 }

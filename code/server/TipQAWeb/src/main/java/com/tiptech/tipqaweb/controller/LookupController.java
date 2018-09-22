@@ -58,6 +58,8 @@ import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
@@ -796,6 +798,19 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FindManufacturerResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/countryCode", method = RequestMethod.PUT)
+    public @ResponseBody FindFormCountryCodeListResponseDTO fineCountryCodes(@RequestBody FindFormCountryCodeListRequestDTO req) throws Exception{
+        FindFormCountryCodeListResponseDTO response = null;
+        try {
+            response = lookupService.getCountryCodeList(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindFormCountryCodeListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

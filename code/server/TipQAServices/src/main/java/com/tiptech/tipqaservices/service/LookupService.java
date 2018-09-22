@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -124,6 +126,8 @@ import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
@@ -275,6 +279,9 @@ public class LookupService {
     @Autowired
     private AttachmentsDAO attachmentsDAO;
 
+    @Autowired
+    private CountryCodeDAO countryCodeDAO;
+        
     final static Logger logger = LogManager.getLogger(LookupService.class);
 
 
@@ -828,6 +835,13 @@ public class LookupService {
         FindFormPartCriticalityListResponseDTO response = new FindFormPartCriticalityListResponseDTO();
         List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req);
         response.setPartCriticalityList(partCriticalityList);
+        return response;
+    }
+    
+    public FindFormCountryCodeListResponseDTO getCountryCodeList(FindFormCountryCodeListRequestDTO req) {
+        FindFormCountryCodeListResponseDTO response = new FindFormCountryCodeListResponseDTO();
+        List<GCountryCode> countryCodeList = countryCodeDAO.getCountryCodeList(req.getCountryCode(), req.getCountryName());
+        response.setgCountryCodeList(countryCodeList);
         return response;
     }
 }

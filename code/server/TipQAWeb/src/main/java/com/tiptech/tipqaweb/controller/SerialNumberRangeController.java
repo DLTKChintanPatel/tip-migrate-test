@@ -48,7 +48,7 @@ public class SerialNumberRangeController {
         try {
             if (req != null && req.validate()) {
                 if (!StringHelper.isNullorEmpty(req.getSerialPattern())) {
-                    result = serialNumberRangeService.serialPatternMatch(req.getStartingSerial(), req.getSerialPattern());
+                    result = serialNumberRangeService.serialPatternMatch(req.getSerialPattern(), req.getStartingSerial());
                 }                
                 if (!result) {
                     response.setMessageCode(1);

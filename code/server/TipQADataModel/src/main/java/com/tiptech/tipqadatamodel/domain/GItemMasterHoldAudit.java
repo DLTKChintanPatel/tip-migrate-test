@@ -2,6 +2,10 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -10,32 +14,42 @@ import java.util.Date;
 public class GItemMasterHoldAudit  implements java.io.Serializable {
 
 
-     private long GItemMasterHoldAuditPk;
-     private long holdsn;
-     private String partNumber;
-     private String businessUnit;
-     private long revision;
-     private String activeHold;
-     private String partIsOnHold;
-     private String holdWoClose;
-     private String holdSnAssign;
-     private String holdCompleteConfig;
-     private String holdDeviceApproval;
-     private String holdConfigLower;
-     private String holdInternalSn;
-     private String holdScanStock;
-     private String holdTestInspect;
-     private String holdCompleteInspect;
-     private String holdRiInspect;
-     private Long reasonForHoldMtsn;
-     private long attachGrpReason;
-     private String whoHeld;
-     private Date dateHeld;
-     private String whoReleased;
-     private Date dateReleased;
-     private String whoModified;
-     private Date dateModified;
-     private Long GItemMasterHoldPk;
+    private long GItemMasterHoldAuditPk;
+    private long holdsn;
+    private String partNumber;
+    private String businessUnit;
+    private long revision;
+    private String activeHold;
+    private String partIsOnHold;
+    private String holdWoClose;
+    private String holdSnAssign;
+    private String holdCompleteConfig;
+    private String holdDeviceApproval;
+    private String holdConfigLower;
+    private String holdInternalSn;
+    private String holdScanStock;
+    private String holdTestInspect;
+    private String holdCompleteInspect;
+    private String holdRiInspect;
+    private Long reasonForHoldMtsn;
+    private long attachGrpReason;
+    private String whoHeld;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateHeld;
+    private String whoReleased;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateReleased;
+    private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateModified;
+    private Long GItemMasterHoldPk;
+    private String holdCompleteSfeOperation;
+    private String holdBeginInspect;
+    private String holdBeginRiInspect;
+    private String holdBeginSfeOperation;
 
     public GItemMasterHoldAudit() {
     }
@@ -61,34 +75,41 @@ public class GItemMasterHoldAudit  implements java.io.Serializable {
         this.holdRiInspect = holdRiInspect;
         this.attachGrpReason = attachGrpReason;
     }
-    public GItemMasterHoldAudit(long GItemMasterHoldAuditPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, Long reasonForHoldMtsn, long attachGrpReason, String whoHeld, Date dateHeld, String whoReleased, Date dateReleased, String whoModified, Date dateModified, Long GItemMasterHoldPk) {
-       this.GItemMasterHoldAuditPk = GItemMasterHoldAuditPk;
-       this.holdsn = holdsn;
-       this.partNumber = partNumber;
-       this.businessUnit = businessUnit;
-       this.revision = revision;
-       this.activeHold = activeHold;
-       this.partIsOnHold = partIsOnHold;
-       this.holdWoClose = holdWoClose;
-       this.holdSnAssign = holdSnAssign;
-       this.holdCompleteConfig = holdCompleteConfig;
-       this.holdDeviceApproval = holdDeviceApproval;
-       this.holdConfigLower = holdConfigLower;
-       this.holdInternalSn = holdInternalSn;
-       this.holdScanStock = holdScanStock;
-       this.holdTestInspect = holdTestInspect;
-       this.holdCompleteInspect = holdCompleteInspect;
-       this.holdRiInspect = holdRiInspect;
-       this.reasonForHoldMtsn = reasonForHoldMtsn;
-       this.attachGrpReason = attachGrpReason;
-       this.whoHeld = whoHeld;
-       this.dateHeld = dateHeld;
-       this.whoReleased = whoReleased;
-       this.dateReleased = dateReleased;
-       this.whoModified = whoModified;
-       this.dateModified = dateModified;
-       this.GItemMasterHoldPk = GItemMasterHoldPk;
+
+    public GItemMasterHoldAudit(long GItemMasterHoldAuditPk, long holdsn, String partNumber, String businessUnit, long revision, String activeHold, String partIsOnHold, String holdWoClose, String holdSnAssign, String holdCompleteConfig, String holdDeviceApproval, String holdConfigLower, String holdInternalSn, String holdScanStock, String holdTestInspect, String holdCompleteInspect, String holdRiInspect, Long reasonForHoldMtsn, long attachGrpReason, String whoHeld, Date dateHeld, String whoReleased, Date dateReleased, String whoModified, Date dateModified, Long GItemMasterHoldPk, String holdCompleteSfeOperation, String holdBeginInspect, String holdBeginRiInspect, String holdBeginSfeOperation) {
+        this.GItemMasterHoldAuditPk = GItemMasterHoldAuditPk;
+        this.holdsn = holdsn;
+        this.partNumber = partNumber;
+        this.businessUnit = businessUnit;
+        this.revision = revision;
+        this.activeHold = activeHold;
+        this.partIsOnHold = partIsOnHold;
+        this.holdWoClose = holdWoClose;
+        this.holdSnAssign = holdSnAssign;
+        this.holdCompleteConfig = holdCompleteConfig;
+        this.holdDeviceApproval = holdDeviceApproval;
+        this.holdConfigLower = holdConfigLower;
+        this.holdInternalSn = holdInternalSn;
+        this.holdScanStock = holdScanStock;
+        this.holdTestInspect = holdTestInspect;
+        this.holdCompleteInspect = holdCompleteInspect;
+        this.holdRiInspect = holdRiInspect;
+        this.reasonForHoldMtsn = reasonForHoldMtsn;
+        this.attachGrpReason = attachGrpReason;
+        this.whoHeld = whoHeld;
+        this.dateHeld = dateHeld;
+        this.whoReleased = whoReleased;
+        this.dateReleased = dateReleased;
+        this.whoModified = whoModified;
+        this.dateModified = dateModified;
+        this.GItemMasterHoldPk = GItemMasterHoldPk;
+        this.holdCompleteSfeOperation = holdCompleteSfeOperation;
+        this.holdBeginInspect = holdBeginInspect;
+        this.holdBeginRiInspect = holdBeginRiInspect;
+        this.holdBeginSfeOperation = holdBeginSfeOperation;
     }
+
+    
    
     public long getGItemMasterHoldAuditPk() {
         return this.GItemMasterHoldAuditPk;
@@ -271,6 +292,38 @@ public class GItemMasterHoldAudit  implements java.io.Serializable {
     
     public void setGItemMasterHoldPk(Long GItemMasterHoldPk) {
         this.GItemMasterHoldPk = GItemMasterHoldPk;
+    }
+
+    public String getHoldCompleteSfeOperation() {
+        return holdCompleteSfeOperation;
+    }
+
+    public void setHoldCompleteSfeOperation(String holdCompleteSfeOperation) {
+        this.holdCompleteSfeOperation = holdCompleteSfeOperation;
+    }
+
+    public String getHoldBeginInspect() {
+        return holdBeginInspect;
+    }
+
+    public void setHoldBeginInspect(String holdBeginInspect) {
+        this.holdBeginInspect = holdBeginInspect;
+    }
+
+    public String getHoldBeginRiInspect() {
+        return holdBeginRiInspect;
+    }
+
+    public void setHoldBeginRiInspect(String holdBeginRiInspect) {
+        this.holdBeginRiInspect = holdBeginRiInspect;
+    }
+
+    public String getHoldBeginSfeOperation() {
+        return holdBeginSfeOperation;
+    }
+
+    public void setHoldBeginSfeOperation(String holdBeginSfeOperation) {
+        this.holdBeginSfeOperation = holdBeginSfeOperation;
     }
 
 

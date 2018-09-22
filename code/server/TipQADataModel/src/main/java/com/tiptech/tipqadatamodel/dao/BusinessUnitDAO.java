@@ -41,6 +41,15 @@ public class BusinessUnitDAO extends BaseDAO {
         AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
         return acIdsBum;
     }
+    
+    public AcIdsBum getAcIdsBum(String loginId, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdsBum.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        AcIdsBum acIdsBum = (AcIdsBum) cr.uniqueResult();
+        return acIdsBum;
+    }
 
     public AcIds getAcIds(String loginId) {
         Session session = sessionFactory.getCurrentSession();

@@ -304,49 +304,56 @@ public class SerialNumberRangeService {
         int pos = 0;
         char[] pattern = snPattern.toUpperCase().toCharArray();
         char[] serial = serialNumber.toUpperCase().toCharArray();
-
-        OUTER:
-        for ( int i = 0; i <= pattern.length - 1; i++ ) {
-            if ( serial.length < pos ) {
-                serialPassed = false;
-                break;
-            }
-
-            switch ( pattern[i] ) {
-                case '#': // numeric character expected
-                    if ( !Character.isDigit( serial[pos] ) ) {
-                        serialPassed = false;
-                        break OUTER;
-                    }
-                    break;
-                case '^': // alpha character expected
-                    if ( !Character.isLetter( serial[pos] ) ) {
-                        serialPassed = false;
-                        break OUTER;
-                    }
-                    break;
-                case '?': // numeric range 1-n expected
-                    if ( !Character.isDigit( serial[pos] ) ) {
-                        serialPassed = false;
-                        break OUTER;
-                    } else {
-                        for ( int x = pos; x <= serial.length - 1; x++ ) {
-                            if ( ( serial.length <= pos + 1 ) || !Character.isDigit( serial[pos + 1] ) ) {
-                                break;
-                            }
-                            pos++;
-                        }
-                    }
-                    break;
-                default: // liternal match expected
-                    if ( pattern[i] != serial[pos] ) {
-                        serialPassed = false;
-                        break OUTER;
-                    }
-                    break;
-            }
-            pos++;
+        
+        if(serialNumber.length() != snPattern.length() && !snPattern.contains("?")){ // DDD: might need refactoring. Do not have time to do that 9/21/18
+            serialPassed = false;
         }
+        else{
+            OUTER:
+            for ( int i = 0; i <= pattern.length - 1; i++ ) {
+                if ( serial.length < pos ) {
+                    serialPassed = false;
+                    break;
+                }
+
+                switch ( pattern[i] ) {
+                    case '#': // numeric character expected
+                        if ( !Character.isDigit( serial[pos] ) ) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                    case '^': // alpha character expected
+                        if ( !Character.isLetter( serial[pos] ) ) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                    case '?': // numeric range 1-n expected
+                        if ( !Character.isDigit( serial[pos] ) ) {
+                            serialPassed = false;
+                            break OUTER;
+                        } else {
+                            for ( int x = pos; x <= serial.length - 1; x++ ) {
+                                if ( ( serial.length <= pos + 1 ) || !Character.isDigit( serial[pos + 1] ) ) {
+                                    break;
+                                }
+                                pos++;
+                            }
+                        }
+                        break;
+                    default: // liternal match expected
+                        if ( pattern[i] != serial[pos] ) {
+                            serialPassed = false;
+                            break OUTER;
+                        }
+                        break;
+                }
+                pos++;
+            }
+        }
+
+        
 
         return serialPassed;
     }
