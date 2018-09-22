@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
@@ -21,7 +20,6 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
@@ -32,6 +30,8 @@ import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
@@ -329,4 +329,57 @@ public class ItemMasterService {
         return isValid;
         
     }
+    
+    public SaveItemMasterMassUpdateResponseDTO performMassUpdateForItemMasterData(SaveItemMasterMassUpdateRequestDTO request){
+        SaveItemMasterMassUpdateResponseDTO response = new SaveItemMasterMassUpdateResponseDTO();
+        List<GItemMaster> reqData = request.getItemMasterList();
+        if(!isNull(reqData) && !reqData.isEmpty()){
+            for(GItemMaster  itemMaster: reqData){
+                if(request.getClearRouteCode().equals("T") && isNullorEmpty(request.getRouteCode())){
+                    itemMaster.setRouteCodeSn("");
+//                    itemMaster.setRouteNumber(null);
+                }
+                else if(request.getClearRouteCode().equals("F") && !isNullorEmpty(request.getRouteCode())){
+                    itemMaster.setRouteCodeSn(request.getRouteCode());
+                    itemMaster.setRouteNumber(request.getRouteNumber());
+                }
+                
+                if(request.getClearPartFamily().equals("T") && isNullorEmpty(request.getPartFamily())){
+                    itemMaster.setPartFamily("");
+                }
+                else if(request.getClearPartFamily().equals("F") && !isNullorEmpty(request.getPartFamily())){
+                    itemMaster.setPartFamily(request.getPartFamily());
+                    itemMaster.setPatternNumber(request.getSerialPattern());
+                }
+                
+                if(request.getClearPartGroup().equals("T") && isNullorEmpty(request.getPartGroup())){
+                    itemMaster.setPartGroup("");
+                }
+                else if(request.getClearPartGroup().equals("F") && !isNullorEmpty(request.getPartGroup())){
+                    itemMaster.setPartGroup(request.getPartGroup());
+                }
+                
+                if(request.getClearCountryCode().equals("T") && isNullorEmpty(request.getCountryCode())){
+                    itemMaster.setCountryCode("");
+                }
+                else if(request.getClearCountryCode().equals("F") && !isNullorEmpty(request.getCountryCode())){
+                    itemMaster.setCountryCode(request.getCountryCode());
+                }
+                
+                if(!isNullorEmpty(request.getCotsItem())){
+                    itemMaster.setCotsItem(request.getCotsItem());
+                } 
+            }
+            
+            itemDAO.massUpdateItemMsater(reqData);
+            response.setItemMasterList(reqData);
+        }
+        else{
+            response.setMessage("REQUEST_HAS_EMPTY_DATA");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+       
+       return response; 
+    }
+    
 }

@@ -2218,5 +2218,24 @@ public class ItemDAO extends BaseDAO {
         }
     }
     
+    public void massUpdateItemMsater(List<GItemMaster> itemMasterList){
+    Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            
+            for(GItemMaster gItemMaster: itemMasterList){
+                session.update(gItemMaster);
+            }
+            
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
      
 }

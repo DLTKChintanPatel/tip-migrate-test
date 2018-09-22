@@ -1,6 +1,5 @@
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;

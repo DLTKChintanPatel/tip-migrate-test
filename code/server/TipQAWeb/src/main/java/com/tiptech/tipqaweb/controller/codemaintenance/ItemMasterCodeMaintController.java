@@ -14,12 +14,13 @@ import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -77,6 +78,21 @@ public class ItemMasterCodeMaintController {
             }
         } catch (Throwable e) {
             response = new SaveItemMasterRequestDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/massUpdateItemMaster", method = RequestMethod.PUT)
+    public @ResponseBody SaveItemMasterMassUpdateResponseDTO massUpdateItemMasterData(@RequestBody SaveItemMasterMassUpdateRequestDTO req) {
+        SaveItemMasterMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = itemMasterService.performMassUpdateForItemMasterData(req);
+            }
+        } catch (Throwable e) {
+            response = new SaveItemMasterMassUpdateResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
