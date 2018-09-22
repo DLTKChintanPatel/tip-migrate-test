@@ -4967,3 +4967,5 @@ PROJECT_CODE = Project Code
 ENTER_VALID_PROJECT_CODE = Enter Valid Project Code
 DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST = A duplicate Program to Project Code Relation exist. Please re-enter.
 DUPLICATE_PROJECT_TO_PROGRAM_REL_EXIST = A duplicate Project to Program Code Relation exist. Please re-enter.
+CANNOT_FIND_SERIAL_NUMBER_IN_KEY_DATA = Cannot find serial number in key data
+SERIAL_NUMBER_IS_NOT_UNIQUE_IN_KEY_DATA = Serial number is not unique in key data

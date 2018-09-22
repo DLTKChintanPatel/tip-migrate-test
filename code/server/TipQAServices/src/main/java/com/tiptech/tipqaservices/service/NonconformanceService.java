@@ -1,4 +1,4 @@
-// LINT_TAG 88A28DE5AD07FC285AF9E4A692F16D65878EC354A122E39E194133AA46BE082
+// LINT_TAG 94A0D71D14A4F9C0B53825686B86FDB9B9F7C4CC774854FBA959E6850AA285CE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -128,6 +128,9 @@ import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
@@ -815,6 +818,18 @@ public class NonconformanceService {
         }
 
         return aRequest;
+    }
+    
+    public NcKeyDataGetResponseDTO getNcKeyData(NcKeyDataGetRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        NcKeyDataGetResponseDTO response = new NcKeyDataGetResponseDTO();
+        response.setKeyData(nonconformanceDAO.getNcKeyData(req.getNcsn(), businessUnitList));
+        return response;
+    }
+    
+    public BaseDTO updateNcKeyData(NcKeyDataUpdateListRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        return nonconformanceDAO.updateNcKeyData(req.getUpdates(), businessUnitList);
     }
 
     private long updateNonconformance(Nonconform updates, String... updateProperties) throws Exception {

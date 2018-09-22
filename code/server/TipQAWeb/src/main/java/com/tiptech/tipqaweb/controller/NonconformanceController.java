@@ -1,4 +1,4 @@
-// LINT_TAG F2FA3E3FB96D4727DE98904494CCCB320AAD6CA78FAC1F3A25731C5EF5AB1471
+// LINT_TAG F2F2012FD798CAF1CBABBC594FB2DBD89E7686863E34D3C251F02FFA0984F1E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,9 @@ import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
@@ -177,6 +180,40 @@ public class NonconformanceController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new NonconformanceDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getKeyData", method = RequestMethod.PUT)
+    public @ResponseBody
+    NcKeyDataGetResponseDTO getNcKeyData(@RequestBody NcKeyDataGetRequestDTO req) {
+        NcKeyDataGetResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcKeyData(req);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new NcKeyDataGetResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/updateKeyData", method = RequestMethod.PUT)
+    public @ResponseBody
+    BaseDTO updateNcKeyData(@RequestBody NcKeyDataUpdateListRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.updateNcKeyData(req);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
