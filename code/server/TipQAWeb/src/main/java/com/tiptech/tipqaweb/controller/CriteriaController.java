@@ -175,11 +175,9 @@ public class CriteriaController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
         return response;
     }
     
-    //saveIpCommodityToCommonCriteria
     @RequestMapping(value = "/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
         BaseDTO response = null;
@@ -191,7 +189,6 @@ public class CriteriaController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
         return response;
     }
     

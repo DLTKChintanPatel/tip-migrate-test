@@ -6,6 +6,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
+import com.tiptech.tipqadatamodel.domain.GItemMasterHoldAudit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 
@@ -15,6 +16,7 @@ import java.util.List;
  */
 public class ItemMasterHoldListResponseDTO extends BaseDTO{
     private List<GItemMasterHold> gItemMasterHoldList;
+    private List<GItemMasterHoldAudit> gItemMasterHoldAuditList;
 
     public List<GItemMasterHold> getgItemMasterHoldList() {
         return gItemMasterHoldList;
@@ -22,6 +24,14 @@ public class ItemMasterHoldListResponseDTO extends BaseDTO{
 
     public void setgItemMasterHoldList(List<GItemMasterHold> gItemMasterHoldList) {
         this.gItemMasterHoldList = gItemMasterHoldList;
+    }
+
+    public List<GItemMasterHoldAudit> getgItemMasterHoldAuditList() {
+        return gItemMasterHoldAuditList;
+    }
+
+    public void setgItemMasterHoldAuditList(List<GItemMasterHoldAudit> gItemMasterHoldAuditList) {
+        this.gItemMasterHoldAuditList = gItemMasterHoldAuditList;
     }
 
 

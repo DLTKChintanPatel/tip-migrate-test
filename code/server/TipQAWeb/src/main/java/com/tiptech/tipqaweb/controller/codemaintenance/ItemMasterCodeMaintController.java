@@ -5,8 +5,11 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
@@ -107,6 +110,36 @@ public class ItemMasterCodeMaintController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/createOrUpdateOpportunityCount", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateOpportunityCountForItemMaster(@RequestBody CreateOrUpdateOpportunityCountRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = itemMasterService.createOrUpdateOpportunityCount(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+        @RequestMapping(value = "itemMaster/deleteOpportunityCount", method = RequestMethod.PUT)
+    public BaseDTO deleteOpportunityCountForItemMaster(@RequestBody CreateOrUpdateOpportunityCountRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = itemMasterService.deleteOpportunityCount(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
     }
 

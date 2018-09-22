@@ -3863,20 +3863,20 @@ public class NonconformanceService {
 
     }
 
-    public BaseDTO validateAssignToData(NcBaseDTO req) throws Exception{
+    public BaseDTO validateAssignToData(String loginId) throws Exception{
         BaseDTO response = new BaseDTO();
-        if(!isNull(req.getLoginId())){
+        if(!isNull(loginId)){
             String bu = userInfo.getBusinessUnit();
-            if((req.getLoginId().equals(req.getLoginId().toLowerCase()))){
-                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(req.getLoginId(), bu);
-                AcIds acIds = businessUnitDAO.getAcIds(req.getLoginId());
+            if((loginId.equals(loginId.toLowerCase()))){
+                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, bu);
+                AcIds acIds = businessUnitDAO.getAcIds(loginId);
                 if( isNull(acIdsBum) || !acIds.getRStatus().equals("A") ) {
                     response.setMessage("INVALID_LOGINID");
                 }
             }
-            else if((req.getLoginId().equals(req.getLoginId().toUpperCase()))){
+            else if((loginId.equals(loginId.toUpperCase()))){
                 List<String> buList = businessUnitService.getBusinessUnitList(bu);
-                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getLoginId());
+                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, loginId);
                 if( isNull(gApprGroupsRecord) || !gApprGroupsRecord.getRStatus().equals("A") ){
                     response.setMessage("INVALID_APPR_GROUP");
                 }

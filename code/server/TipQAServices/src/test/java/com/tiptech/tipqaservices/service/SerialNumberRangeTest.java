@@ -89,7 +89,7 @@ public class SerialNumberRangeTest {
         this.localTestRanges( "4DJ5144D", "4DJ5154D", 2, "4^^###4D", "Pattern 4^^###4D" );
         this.localTestRanges( "10AY", "10BC", 5, "##^^", "Pattern ##^^" );
         this.localTestRanges( "AA10", "AA13", 4, "^^##", "Pattern ^^##" );
-        this.localTestRanges( "SN95", "SN105", 11, "SN?", "Pattern SN?" );
+        this.localTestRanges( "SN095", "SN105", 11, "SN?", "Pattern SN?" );
         this.localTestRanges( "AA-101", "AA-102", 2, "AA-###", "Pattern AA-###" );
     }
 
