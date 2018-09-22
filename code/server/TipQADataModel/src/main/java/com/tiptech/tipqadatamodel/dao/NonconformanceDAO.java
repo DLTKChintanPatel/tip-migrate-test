@@ -1,4 +1,4 @@
-// LINT_TAG EB3FC0841FAFAF2C46878D413C3F1B1932F643D7EE1B5475F2161FC2C9C43E81
+// LINT_TAG FE3324B04144DD4D818B29FA3D7AF7ED493CEBB9CBA63D8E043E5BDFA282F097
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,12 +18,14 @@ import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
@@ -2306,5 +2308,76 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
         return response;
+    }
+
+    public List<NcProcessReport> getNcProcessReportTypeList( List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProcessReport.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<NcProcessReport> result = cr.list();
+        return result;
+    }
+    
+    public NcProcessReport getNcProcessReportType(String value, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProcessReport.class);
+        cr.add(Restrictions.eq("ncRptType", value));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        NcProcessReport result = (NcProcessReport) cr.uniqueResult();
+        return result;
+    }
+    
+    public List<NcTypeRptTypeRel> getNcProcessReportTypeRel(String value, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeRptTypeRel.class);
+        cr.add(Restrictions.eq("ncRptType", value));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<NcTypeRptTypeRel> result = cr.list();
+        return result;
+    }
+    
+    public void updateSaveNcProcessReportType(NcProcessReport processRecord, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(processRecord);
+            }
+            else{
+                session.update(processRecord);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcProcessReportType(NcProcessReport processRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.remove(processRecord);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

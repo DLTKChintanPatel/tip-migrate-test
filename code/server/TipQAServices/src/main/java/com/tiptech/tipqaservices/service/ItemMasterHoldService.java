@@ -1,15 +1,26 @@
+// LINT_TAG E6627B4F394CCCEAB68079CC6499FACA4AAA8C78D4D55DC8990AB3D46A0EFFCD
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ItemMasterHoldDAO;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
+import com.tiptech.tipqadatamodel.domain.GItemMasterHoldAudit;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
 import static java.util.Objects.isNull;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -23,6 +34,18 @@ public class ItemMasterHoldService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private ItemDAO itemDAO;
+
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private MemoService memoService;
     
     final static Logger logger = LogManager.getLogger(ItemMasterHoldService.class);
     
@@ -84,7 +107,119 @@ public class ItemMasterHoldService {
         ItemMasterHoldListResponseDTO response = new ItemMasterHoldListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());    
         List<GItemMasterHold> holdRecordList = itemMasterHoldDAO.getItemMasterHoldList(req.getPartNumber(), businessUnits);
+        if(!isNull(holdRecordList) && !holdRecordList.isEmpty()){
+            holdRecordList.get(0).setHighestRecord("T");
+        }
         response.setgItemMasterHoldList(holdRecordList);
         return response;
+    }
+    
+    public ItemMasterHoldListResponseDTO getItemMasterHoldAuditList(ItemMasterHoldRequestDTO req){
+        ItemMasterHoldListResponseDTO response = new ItemMasterHoldListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());    
+        List<GItemMasterHoldAudit> holdRecordAuditList = itemMasterHoldDAO.getItemMasterHoldAuditList(req.getHoldsn(), businessUnits);
+        response.setgItemMasterHoldAuditList(holdRecordAuditList);
+        return response;
+    }
+    
+    public CreateOrUpdateItemMasterHoldRequestDTO createOrUpdateItemMaster(CreateOrUpdateItemMasterHoldRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
+        CreateOrUpdateItemMasterHoldRequestDTO response = new CreateOrUpdateItemMasterHoldRequestDTO();
+        GItemMasterHold request = req.getgItemMasterHold();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getgItemMaster().getBusinessUnit());
+//        if(!isNullorEmpty(request.getNcType()) && !isNullorEmpty(request.getNcSupplier())){
+        if(!isNull(req.getgItemMaster().getBusinessUnit()) || req.getOperationType().equals("RELEASE")){
+            GItemMasterHold itemMasterHoldRecord = null;
+            long GItemMasterHoldPkTemp = 0;
+            if(req.isIsUpdating() || req.getOperationType().equals("RELEASE")){
+                if(req.getOperationType().equals("RELEASE")){
+                    itemMasterHoldRecord = itemMasterHoldDAO.getItemMasterHoldList(req.getgItemMaster().getPartNumber(), businessUnitList).get(0);
+                }
+                else{
+                    itemMasterHoldRecord = itemMasterHoldDAO.getItemMasterHoldRecord(request.getHoldsn(), request.getBusinessUnit(), request.getgItemMasterHoldPk());
+                    if(itemMasterHoldRecord == null){
+                        response.setMessage("ITEM_MASTER_HOLD_RECORD_NOT_FOUND");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }else{
+                        GItemMasterHoldPkTemp = itemMasterHoldRecord.getgItemMasterHoldPk();
+    //                    request.setRevision(itemMasterRecord.getR);
+                    }
+                }
+
+            }else if(req.isIsCreating()){
+                itemMasterHoldRecord = new GItemMasterHold();
+            }
+            if(isNullorEmpty(response.getMessage()) && (itemMasterHoldRecord != null)){          
+
+                if(req.isIsCreating() && req.getOperationType().equals("HOLD")){
+                    BeanUtils.copyProperties(request, itemMasterHoldRecord, PropertyHelper.getNullPropertyNames(request));
+                    this.initializeOrUpdateItemMasterHold(itemMasterHoldRecord);
+                    itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, true);
+                    req.getgItemMaster().setPartIsOnHold("T");
+                    req.getgItemMaster().setDateModified(dateUtils.getCurrentDBDate());
+                    req.getgItemMaster().setWhoModified(userInfo.getLoginId());
+                    this.updateHoldMemoText(itemMasterHoldRecord);
+                    itemDAO.saveOrUpdateItemMaster(req.getgItemMaster(), false);
+                    response.setgItemMaster(req.getgItemMaster());
+                }
+                else if(req.isIsUpdating() || req.getOperationType().equals("RELEASE")){
+                    if(GItemMasterHoldPkTemp != 0){
+                        itemMasterHoldRecord.setgItemMasterHoldPk(GItemMasterHoldPkTemp);
+                    }
+                    if(req.getOperationType().equals("RELEASE")){
+                        itemMasterHoldRecord.setWhoReleased(userInfo.getLoginId());
+                        itemMasterHoldRecord.setDateReleased(dateUtils.getCurrentDBDate());
+                        itemMasterHoldRecord.setActiveHold("F");
+                        itemMasterHoldRecord.setPartIsOnHold("F");
+                        itemMasterHoldRecord.setRevision(itemMasterHoldRecord.getRevision() + 1);
+                        itemMasterHoldRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        itemMasterHoldRecord.setWhoModified(userInfo.getLoginId());
+                        itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, false);
+                        req.getgItemMaster().setPartIsOnHold("F");
+                        req.getgItemMaster().setDateModified(dateUtils.getCurrentDBDate());
+                        req.getgItemMaster().setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMaster(req.getgItemMaster(), false);
+                        response.setgItemMaster(req.getgItemMaster());
+                        return response;
+                    }
+                    else{
+                        String[] excludedProperties = {"dateModified","dateHeld","dateReleased","isUpdating","isCreating","isTextRevised","isAttachmentRevised"};
+                        boolean canSave = (PropertyHelper.isModified(itemMasterHoldRecord, request, false, excludedProperties) || request.getIsAttachmentRevised().equals("T") || request.getIsTextRevised().equals("T"));
+                        if(canSave){
+                            BeanUtils.copyProperties(request, itemMasterHoldRecord, PropertyHelper.getNullPropertyNames(request));
+                            itemMasterHoldRecord.setRevision(itemMasterHoldRecord.getRevision() + 1);
+                            itemMasterHoldRecord.setDateModified(dateUtils.getCurrentDBDate());
+                            itemMasterHoldRecord.setWhoModified(userInfo.getLoginId());
+                            this.updateHoldMemoText(itemMasterHoldRecord);
+                            itemMasterHoldDAO.saveOrUpdateItemMasterHold(itemMasterHoldRecord, false);
+                            return response;
+                        }
+                    }
+
+                }
+            }
+        }else{
+            response.setMessage("BUSINESS_UNIT_BLANK");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+    
+    private void initializeOrUpdateItemMasterHold(GItemMasterHold gItemMasterHold) throws SQLException{
+        gItemMasterHold.setDateModified(dateUtils.getCurrentDBDate());
+        gItemMasterHold.setWhoModified(userInfo.getLoginId());
+        gItemMasterHold.setWhoHeld(userInfo.getLoginId());
+        gItemMasterHold.setDateHeld(dateUtils.getCurrentDBDate());
+        gItemMasterHold.setRevision(1);
+        gItemMasterHold.setActiveHold("T");
+        gItemMasterHold.setPartIsOnHold("T");
+        
+    }
+    
+    private void updateHoldMemoText(GItemMasterHold gItemMasterHold) {
+        if(gItemMasterHold.getIsTextRevised().equalsIgnoreCase("T")){
+            gItemMasterHold.setReasonForHoldMtsn(memoService.saveMemo("G", gItemMasterHold.getBusinessUnit(), gItemMasterHold.getMemoText(), gItemMasterHold.getReasonForHoldMtsn()));
+        }
     }
 }

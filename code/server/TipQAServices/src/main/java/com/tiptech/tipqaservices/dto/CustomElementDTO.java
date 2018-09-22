@@ -1,4 +1,4 @@
-// LINT_TAG EBA77D6D835114035C14E8520CC3644C1F8F9D061D2842B9C8FEA57307312F36
+// LINT_TAG FA7FF56FE7A7C55B21C99EB8AAE502BAB178A16B33A236FC663C27A6CF420D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class CustomElementDTO extends BaseDTO{
     private String attributes;
     private String mruCapable;
     private String isRequired;
+    private String screenName;
     private String groupName; 
     private String whoModified;
     @JsonSerialize(using=JsonDateSerializer.class)
@@ -30,6 +31,9 @@ public class CustomElementDTO extends BaseDTO{
     private Date dateModified;
     private long revision;
     private String businessUnit;
+    private String appliesToOperation;
+    private String appliesToNc;
+    private String appliesToRi;
 
     public long getElementId() {
         return elementId;
@@ -125,6 +129,38 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setIsRequired(String isRequired) {
         this.isRequired = isRequired;
+    }
+
+    public String getAppliesToOperation() {
+        return appliesToOperation;
+    }
+
+    public void setAppliesToOperation(String appliesToOperation) {
+        this.appliesToOperation = appliesToOperation;
+    }
+
+    public String getAppliesToNc() {
+        return appliesToNc;
+    }
+
+    public void setAppliesToNc(String appliesToNc) {
+        this.appliesToNc = appliesToNc;
+    }
+
+    public String getAppliesToRi() {
+        return appliesToRi;
+    }
+
+    public void setAppliesToRi(String appliesToRi) {
+        this.appliesToRi = appliesToRi;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
     
 }

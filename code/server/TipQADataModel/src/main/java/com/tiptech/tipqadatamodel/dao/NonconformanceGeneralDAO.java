@@ -1,4 +1,4 @@
-// LINT_TAG 72F527FCD1AE80F9B06C96EDBF3096CD7DD65A0EC1EAABDBB5B01000C2BA57E6
+// LINT_TAG 36874789CCF1E52A2C9C74EBC20F9AEE033B4CEC2D978F78A8F9A06583DAADC8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GContract;
@@ -15,6 +15,8 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -647,15 +649,21 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
     
-    public List<NcGeneralProgramDataDTO> getProgramList(String programCode, List<String> businessUnits) {
+    public List<NcGeneralProgramDataDTO> getProgramList(String programCode, String ProgramDesc, String useProgramMrbAppr, List<String> businessUnits) {
         List<NcGeneralProgramDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT PROGRAM_CODE, BUSINESS_UNIT, USE_PROGRAM_MRB_APPR\n");
         sql.append(" FROM G_PROGRAM_CODE \n");
         if (!StringHelper.isNullorEmpty(programCode)) {
             sql.append(" WHERE PROGRAM_CODE = :programCode \n");
         } else {
             sql.append(" WHERE PROGRAM_CODE IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(ProgramDesc)) {
+            sql.append(" WHERE PROGRAM_DESC = :ProgramDesc \n");
+        }
+        if (!StringHelper.isNullorEmpty(useProgramMrbAppr)) {
+            sql.append(" WHERE USE_PROGRAM_MRB_APPR = :useProgramMrbAppr \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" ORDER BY PROGRAM_CODE \n");
@@ -666,11 +674,18 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(programCode)) {
             query.setParameter("programCode", programCode);
         }
+        if (!StringHelper.isNullorEmpty(ProgramDesc)) {
+            query.setParameter("ProgramDesc", ProgramDesc);
+        }
+        if (!StringHelper.isNullorEmpty(programCode)) {
+            query.setParameter("useProgramMrbAppr", useProgramMrbAppr);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralProgramDataDTO temp = new NcGeneralProgramDataDTO();
             temp.setProgramCode((String) item[0]);
             temp.setBusinessUnit((String) item[1]);
+            temp.setUseProgramMrbAppr((String) item[2]);
             response.add(temp);
         }
         return response;
@@ -729,15 +744,21 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
     
-    public List<NcGeneralProjectDataDTO> getProjectList(String project, List<String> businessUnits) {
+    public List<NcGeneralProjectDataDTO> getProjectList(String project,String contract, String priorityRating,  List<String> businessUnits) {
         List<NcGeneralProjectDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT PROJECT, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT PROJECT, CONTRACT, PRIORITY_RATING,  BUSINESS_UNIT \n");
         sql.append(" FROM G_CONTRACT \n");
         if (!StringHelper.isNullorEmpty(project)) {
             sql.append(" WHERE PROJECT = :project \n");
         } else {
             sql.append(" WHERE PROJECT IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(contract)) {
+            sql.append(" WHERE CONTRACT = :contract \n");
+        }
+        if (!StringHelper.isNullorEmpty(priorityRating)) {
+            sql.append(" WHERE PRIORITY_RATING = :priorityRating \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" ORDER BY PROJECT \n");
@@ -748,11 +769,19 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(project)) {
             query.setParameter("project", project);
         }
+        if (!StringHelper.isNullorEmpty(contract)) {
+            query.setParameter("contract", contract);
+        }
+        if (!StringHelper.isNullorEmpty(priorityRating)) {
+            query.setParameter("priorityRating", priorityRating);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralProjectDataDTO temp = new NcGeneralProjectDataDTO();
             temp.setProject((String) item[0]);
             temp.setBusinessUnit((String) item[1]);
+            temp.setContract((String) item[2]);
+            temp.setPriorityRating((String) item[3]);
             response.add(temp);
         }
         return response;
@@ -789,6 +818,95 @@ public class NonconformanceGeneralDAO extends BaseDAO{
             tx.setTimeout(1000);
 
             session.saveOrUpdate(gProjectProgramRel);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public List<NcProgramToLogin> getProgramLoginIdData(String programCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<NcProgramToLogin> programLoginData = cr.list();
+        return programLoginData;
+    }
+
+    public Boolean deleteProgramToNcrApprovalCode(Long ncProgramToLoginPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_PROGRAM_TO_LOGIN \n"
+                + "WHERE NC_PROGRAM_TO_LOGIN_PK = :NC_PROGRAM_TO_LOGIN_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NC_PROGRAM_TO_LOGIN_PK", ncProgramToLoginPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateProgramNcrApprovalCodeData(NcProgramToLogin ncProgramToLogin) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(ncProgramToLogin);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    
+    public List<NcProLog> getProjectLoginIdData(String project, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProLog.class);
+        cr.add(Restrictions.eq("ncProject", project));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<NcProLog> projectLoginData = cr.list();
+        return projectLoginData;
+    }
+
+    public Boolean deleteProjectToNcrApprovalCode(Long ncProLogPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_PRO_LOG \n"
+                + "WHERE NC_PRO_LOG_PK = :NC_PRO_LOG_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NC_PRO_LOG_PK", ncProLogPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateProjectToNcrApprovalCode(NcProLog ncProLog) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(ncProLog);
             tx.commit();
             session.close();
 

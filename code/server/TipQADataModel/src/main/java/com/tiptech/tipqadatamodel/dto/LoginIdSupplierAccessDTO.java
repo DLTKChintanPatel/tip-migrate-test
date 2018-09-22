@@ -1,3 +1,4 @@
+// LINT_TAG 6A2CC88FB6F74F3B82EAD86A9D4D51FE1D1FD86325F39085E837762AB6344A2A
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;

@@ -1,4 +1,4 @@
-// LINT_TAG F2F2012FD798CAF1CBABBC594FB2DBD89E7686863E34D3C251F02FFA0984F1E8
+// LINT_TAG DDFBABA595909461BD12773461BEB47F26EED07E460E03D583E321160D583432
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,12 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
@@ -1038,7 +1042,7 @@ public class NonconformanceController {
         try {
               //njp: removed validation since it was not valid for this service
             if (request != null) {
-                response = nonconformanceService.validateAssignToData(request);
+                response = nonconformanceService.validateAssignToData(request.getLoginId());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -1474,6 +1478,38 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NonconformListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "/nc/getNcProcessReportTypeList", method = RequestMethod.PUT)
+    public @ResponseBody NcProcessReportTypeListResponseDTO getNcProcessReportTypeList(@RequestBody BaseRequestDTO req) {
+        NcProcessReportTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcProcessReportTypeList(req);
+            }
+        } catch (Exception e) {
+            response = new NcProcessReportTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "/nc/saveUpdateNcProcessReportType", method = RequestMethod.PUT)
+    public @ResponseBody NcProcessReportTypeResponseDTO saveUpdateNcProcessReportType(@RequestBody NcProcessReportTypeRequestDTO req) {
+        NcProcessReportTypeResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.saveUpdateNcProcessReportType(req);
+            }
+        } catch (Exception e) {
+            response = new NcProcessReportTypeResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

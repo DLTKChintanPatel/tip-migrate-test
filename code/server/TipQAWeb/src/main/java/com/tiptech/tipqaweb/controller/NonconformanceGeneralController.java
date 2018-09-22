@@ -1,4 +1,4 @@
-// LINT_TAG A5D7E3FF47033B91581616A8F5DED0FE286D6B1E891626CDC5AD3839ADCA9C37
+// LINT_TAG 494EE5FD5781D7B031ECBB29AC0C5B6123E3779341618D3D702999B6DB18828F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
@@ -40,11 +40,17 @@ import com.tiptech.tipqaservices.dto.ProcessListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramNcrApprovalDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProgramNcrApprovalRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProgramNcrApprovalRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProgramProjectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectListRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectListResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectNcrApprovalDataResponseDTO;
+import com.tiptech.tipqaservices.dto.ProjectNcrApprovalRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ProjectNcrApprovalRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramDataResponseDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
@@ -659,7 +665,7 @@ public class NonconformanceGeneralController {
     ProjectListResponseDTO getProjectList(@RequestBody ProjectListRequestDTO req) {
         ProjectListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if (req.validate()) {
                 response = nonconformanceGeneralService.getProjectList(req);
             }
         } catch (Exception e) {
@@ -719,5 +725,104 @@ public class NonconformanceGeneralController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/ncGeneral/getProgramNcrApprovalData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProgramNcrApprovalDataResponseDTO getProgramNcrApprovalData(@RequestBody ProgramListRequestDTO req) {
+        ProgramNcrApprovalDataResponseDTO response = null;
+        try {
+            if (req.getProgramCode() != null && req.validate()) {
+                response = nonconformanceGeneralService.getProgramNcrApprovalData(req);
+            }
+        } catch (Exception e) {
+            response = new ProgramNcrApprovalDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveProgramToNcrApprovalCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProgramNcrApprovalDataResponseDTO saveUpdateProgramNcrApprovalCodeData(@RequestBody ProgramNcrApprovalRelSaveRequestDTO req) {
+        ProgramNcrApprovalDataResponseDTO response = null;
+        try {
+            if (req.getNcProgramToLoginRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateProgramNcrApprovalCodeData(req);
+            }
+        } catch (Exception e) {
+            response = new ProgramNcrApprovalDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteProgramToNcrApprovalCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProgramNcrApprovalDataResponseDTO deleteProgramToNcrApprovalCode(@RequestBody ProgramNcrApprovalRelDeleteRequestDTO req) {
+        ProgramNcrApprovalDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteProgramToNcrApprovalCode(req);
+        } catch (Exception e) {
+            response = new ProgramNcrApprovalDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getProjectNcrApprovalData", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectNcrApprovalDataResponseDTO getProjectNcrApprovalData(@RequestBody ProjectListRequestDTO req) {
+        ProjectNcrApprovalDataResponseDTO response = null;
+        try {
+            if (req.getProject() != null && req.validate()) {
+                response = nonconformanceGeneralService.getProjectNcrApprovalData(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectNcrApprovalDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveProjectToNcrApprovalCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectNcrApprovalDataResponseDTO saveUpdateProjectToNcrApprovalCode(@RequestBody ProjectNcrApprovalRelSaveRequestDTO req) {
+        ProjectNcrApprovalDataResponseDTO response = null;
+        try {
+            if (req.getNcProjectToLoginRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateProjectToNcrApprovalCode(req);
+            }
+        } catch (Exception e) {
+            response = new ProjectNcrApprovalDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteProjectToNcrApprovalCode", method = RequestMethod.PUT)
+    public @ResponseBody
+    ProjectNcrApprovalDataResponseDTO deleteProjectToNcrApprovalCode(@RequestBody ProjectNcrApprovalRelDeleteRequestDTO req) {
+        ProjectNcrApprovalDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteProjectToNcrApprovalCode(req);
+        } catch (Exception e) {
+            response = new ProjectNcrApprovalDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 
 }

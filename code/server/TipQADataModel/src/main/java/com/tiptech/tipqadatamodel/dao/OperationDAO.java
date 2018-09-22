@@ -1,4 +1,4 @@
-// LINT_TAG 677DA23A92DFDE1FECBB936933877B23E86777C2900931510410A476806E7BED
+// LINT_TAG 28B458F2C352187271EBAD8B3BB22F6F4B74568BD763EC10E0B187E03C7905F8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -278,13 +278,13 @@ public class OperationDAO extends BaseDAO {
         
         if(!operations.isEmpty() && (!StringHelper.isNullorEmpty(request.getSegmentName()) || !StringHelper.isNullorEmpty(request.getSegmentType()))){
             //Find pk of all elements which are matched with query criteria
-            List<GUiElements> customElements = customElementDao.findCustomElements(request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit());
+            List<GUiElements> customElements = customElementDao.findCustomElements(request.getSegmentName(), request.getSegmentType(), request.getBusinessUnit(), "T", "F", "F");
             List<Long> elementsList = customElements.stream().map(GUiElements::getGUiElementsPk).collect(Collectors.toList());
             List<Long> operationElements = new ArrayList<>();
             Set<Long> operationToKeep = new  HashSet<>();
             for(GUiCustomRecords customRecord : customRecords){
                 //Find list of elements for each operation
-                List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(customRecord.getGUiCustomRecordsPk());
+                List<GUiRecordsToElements> recordsToElementsRel = customElementDao.getElementsByCustomRecord(customRecord.getGUiCustomRecordsPk(), "");
                 operationElements = recordsToElementsRel.stream().map(GUiRecordsToElements::getGUiElementsPk).collect(Collectors.toList());
                 //Remove those which didn't match with query criteria from operationElements
                 operationElements.retainAll(elementsList);

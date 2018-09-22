@@ -1,4 +1,4 @@
-// LINT_TAG 6CDC87919B79890494DC756E36FE160FD657DBC64224C7F168194D533326F645
+// LINT_TAG 846B9019277672047BB0EBEC20126C1339BBA6646CA8AF7B8F121CA08206B964
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -28,6 +28,9 @@ public class GUiElements  implements java.io.Serializable {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private String businessUnit;
+     private String appliesToOperation;
+     private String appliesToNc;
+     private String appliesToRi;
 
     public GUiElements() {
     }
@@ -143,6 +146,30 @@ public class GUiElements  implements java.io.Serializable {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getAppliesToOperation() {
+        return appliesToOperation;
+    }
+
+    public void setAppliesToOperation(String appliesToOperation) {
+        this.appliesToOperation = appliesToOperation;
+    }
+
+    public String getAppliesToNc() {
+        return appliesToNc;
+    }
+
+    public void setAppliesToNc(String appliesToNc) {
+        this.appliesToNc = appliesToNc;
+    }
+
+    public String getAppliesToRi() {
+        return appliesToRi;
+    }
+
+    public void setAppliesToRi(String appliesToRi) {
+        this.appliesToRi = appliesToRi;
     }
 
 }

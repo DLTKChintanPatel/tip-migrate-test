@@ -1,4 +1,4 @@
-// LINT_TAG DB6CB17BC2CE274C4D7A6109DFD69C24F396A43DD1E658FBA3D45F33BC709910
+// LINT_TAG D16C3E9C212261DACA99993135BB92173A55A38B0BFBA682AEA3CE7A5E3E1EEA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -526,7 +526,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("(SELECT PHYSICAL_ACCOUNTABILITY FROM NC_TYPE_HIST NT \n");
             sql.append(" WHERE NT.TYPE_CODE = NONCONFORM.NC_TYPE \n");
             sql.append(" AND NT.TYPE_REV = NONCONFORM.NC_TYPE_REV \n");
-            sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY");  
+            sql.append(" AND NT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS PHYSICAL_ACCOUNTABILITY, \n");
+            sql.append("(SELECT SUM(DELAY_MIN) FROM NC_AGING WHERE NC_AGING.NCSN = NONCONFORM.NCSN \n");
+            sql.append("  AND NC_AGING.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AS DELAY_MIN");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -647,10 +649,11 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setCheckedStatus((String) item[56]);
                 String physAcct = ((String) item[57]);
                 ncRecord.setPhysicalAccountability("T".equals(physAcct)? Boolean.TRUE: Boolean.FALSE);
+                ncRecord.setDelayMin((item[58] != null ? ((Number)item[58]).longValue() : 0));
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 57;
+                    int i = 58;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

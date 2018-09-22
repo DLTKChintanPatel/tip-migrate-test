@@ -1,4 +1,4 @@
-// LINT_TAG F946BAC9DAD79B880BC024FFCD2209BD03A9F39938FBB40AE27BD40747BB4961
+// LINT_TAG 483A4C5E1D0BD59A4F925024C8B2460355948C914D49EE618453071D6CB44F2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -324,7 +324,7 @@ public class ShopFloorService {
         Date currentTime = dateUtils.getCurrentDBDate();
         //Get custom elements
         for(SFEWorkOrderDTO row : newResponse) {
-            CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN");
+            CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(row.getGOperationPk(), row.getOpcodeRevision(), "SN", "");
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
             //Contains elements other than time controlled
             Map<String, OperationCustomElement> customDataSegments = new HashMap<>();
