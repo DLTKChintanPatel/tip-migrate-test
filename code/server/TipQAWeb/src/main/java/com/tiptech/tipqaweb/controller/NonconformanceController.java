@@ -8,8 +8,12 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
@@ -1437,6 +1441,38 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NonconformListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "/nc/getNcProcessReportTypeList", method = RequestMethod.PUT)
+    public @ResponseBody NcProcessReportTypeListResponseDTO getNcProcessReportTypeList(@RequestBody BaseRequestDTO req) {
+        NcProcessReportTypeListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcProcessReportTypeList(req);
+            }
+        } catch (Exception e) {
+            response = new NcProcessReportTypeListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;        
+    }
+    
+    @RequestMapping(value = "/nc/saveUpdateNcProcessReportType", method = RequestMethod.PUT)
+    public @ResponseBody NcProcessReportTypeResponseDTO saveUpdateNcProcessReportType(@RequestBody NcProcessReportTypeRequestDTO req) {
+        NcProcessReportTypeResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.saveUpdateNcProcessReportType(req);
+            }
+        } catch (Exception e) {
+            response = new NcProcessReportTypeResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

@@ -1,4 +1,4 @@
-// LINT_TAG 2A3A446E9EFF5344684421F378282CB4BE9298A353BC49AECA6AEAE3EAED4903
+// LINT_TAG 419CD587F29A0758E01AB3B95F92B740F2084C119C079B0E2527FD888E55630E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,10 @@
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
@@ -16,6 +20,10 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -24,6 +32,16 @@ import com.tiptech.tipqadatamodel.dto.StandardDispositionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -284,12 +302,12 @@ public class CommonCodeMaintController {
         return response;
     }
     
-    @RequestMapping(value = "/cm/getStandardDispositioneList", method = RequestMethod.PUT)
-    public StandardDispositionListResponseDTO getStandardDispositioneList(@RequestBody StandardDispositionListRequestDTO request) {
+    @RequestMapping(value = "/cm/getStandardDispositionList", method = RequestMethod.PUT)
+    public StandardDispositionListResponseDTO getStandardDispositionList(@RequestBody StandardDispositionListRequestDTO request) {
         StandardDispositionListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = commonCodeMaintService.getStandardDispositioneList(request);
+                response = commonCodeMaintService.getStandardDispositionList(request);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -316,4 +334,147 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/getTaskCodeList", method = RequestMethod.PUT)
+    public TaskCodeListResponseDTO getTaskCodeList(@RequestBody TaskCodeListRequestDTO request) {
+        TaskCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getTaskCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TaskCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveTaskCode", method = RequestMethod.PUT)
+    public TaskCodeUpdateResponseDTO updateSaveTaskCode(@RequestBody TaskCodeUpdateRequestDTO request) {
+        TaskCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveTaskCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TaskCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getComplaintCodeList", method = RequestMethod.PUT)
+    public ComplaintCodeListResponseDTO getComplaintCodeList(@RequestBody ComplaintCodeListRequestDTO request) {
+        ComplaintCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getComplaintCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ComplaintCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveComplaintCode", method = RequestMethod.PUT)
+    public ComplaintCodeUpdateResponseDTO updateSaveComplaintCode(@RequestBody ComplaintCodeUpdateRequestDTO request) {
+        ComplaintCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveComplaintCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ComplaintCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveWorkCenter", method = RequestMethod.PUT)
+    public WorkCenterUpdateResponseDTO updateSaveWorkCenter(@RequestBody WorkCenterUpdateRequestDTO request) {
+        WorkCenterUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveWorkCenter(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkCenterUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getWorkOrderTypeList", method = RequestMethod.PUT)
+    public WorkOrderTypeListResponseDTO getWorkOrderTypeList(@RequestBody WorkOrderTypeListRequestDTO request) {
+        WorkOrderTypeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getWorkOrderTypeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderTypeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveWorkOrderType", method = RequestMethod.PUT)
+    public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(@RequestBody WorkOrderTypeUpdateRequestDTO request) {
+        WorkOrderTypeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveWorkOrderType(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new WorkOrderTypeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getProgramCodeList", method = RequestMethod.PUT)
+    public ProgramCodeListResponseDTO getProgramCodeList(@RequestBody ProgramCodeListRequestDTO request) {
+        ProgramCodeListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getProgramCodeList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProgramCodeListResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/updateSaveProgramCode", method = RequestMethod.PUT)
+    public ProgramCodeUpdateResponseDTO updateSaveProgramCode(@RequestBody ProgramCodeUpdateRequestDTO request) {
+        ProgramCodeUpdateResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.updateSaveProgramCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProgramCodeUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
 }

@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +41,12 @@ public class WorkCenterDAO extends BaseDAO {
         
         Criteria cr = session.createCriteria(GWorkCenter.class);
         
+        if(!StringHelper.isNullorEmpty(req.getrStatus())){
+            cr.add(Restrictions.eq("RStatus", req.getrStatus()));
+        }else{
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        
         if(!StringHelper.isNullorEmpty(req.getWorkCenter())){
             if(req.getWorkCenter().contains("%") || req.getWorkCenter().contains("_")){
                 cr.add(Restrictions.like("workCenter", req.getWorkCenter()));
@@ -56,9 +63,44 @@ public class WorkCenterDAO extends BaseDAO {
         }
 
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.eq("RStatus", "A"));
         List<GWorkCenter> response = cr.list();
         return response;
+    }
+    
+    public GWorkCenter getWorkCenterRecord(String workCenter, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(GWorkCenter.class);
+        cr.add(Restrictions.eq("workCenter", workCenter));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        
+        return (GWorkCenter) cr.uniqueResult();
+    }
+    
+    public void updateSaveWorkCenter(GWorkCenter workCenter, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                workCenter.setRStatus("A");
+                session.save(workCenter);
+            }
+            else{
+                session.update(workCenter);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
     
 }

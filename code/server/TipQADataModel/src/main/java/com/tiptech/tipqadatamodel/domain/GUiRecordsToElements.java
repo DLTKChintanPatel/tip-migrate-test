@@ -1,4 +1,4 @@
-// LINT_TAG E7562F726C0F8C0198102F5F70D9CE3CE701B14521E2998A5A7E2E25E5D129A9
+// LINT_TAG E3D710D32CBB01059F8A63BF14D2A632E4DBABEEB192E474729445AD97C65D1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,14 +15,16 @@ public class GUiRecordsToElements implements java.io.Serializable {
     private long GUiCustomRecordsPk;
     private long GUiElementsPk;
     private String isRequired;
+    private String screenName;
 
     public GUiRecordsToElements() {
     }
 
-    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired) {
+    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName) {
         this.GUiCustomRecordsPk = GUiCustomRecordsPk;
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
+        this.screenName = screenName;
     }
 
     public long getGUiCustomRecordsPk() {
@@ -47,6 +49,14 @@ public class GUiRecordsToElements implements java.io.Serializable {
 
     public void setIsRequired(String isRequired) {
         this.isRequired = isRequired;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
 
 }

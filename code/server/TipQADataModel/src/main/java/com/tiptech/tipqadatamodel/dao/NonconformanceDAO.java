@@ -1,4 +1,4 @@
-// LINT_TAG FAABD17D5837BF16258FF3535A799FF30DBAE8CD86D502687ED97CE9A73BBA4C
+// LINT_TAG EF821D17D7E155641F7C24BF5884120D97DF2BB0CE12EECEE73734441E82770C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,11 +15,16 @@ import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcApprovals;
 import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
+import com.tiptech.tipqadatamodel.domain.NcProLog;
+import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
@@ -32,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
@@ -1511,6 +1517,14 @@ public class NonconformanceDAO extends BaseDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            Criteria cr = session.createCriteria(NcAppr.class);
+            cr.add(Restrictions.eq("ncsn", ncAppr.getNcsn()));
+            cr.add(Restrictions.eq("businessUnit", ncAppr.getBusinessUnit()));
+            cr.add(Restrictions.eq("presp", ncAppr.getPresp()));
+            NcAppr result = (NcAppr)cr.uniqueResult();
+            if(result != null) {
+                ncAppr.setNcApprPk(result.getNcApprPk());
+            }
             session.saveOrUpdate(ncAppr);
             tx.commit();
             session.close();
@@ -2057,5 +2071,128 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         List<Nonconform> ncList = cr.list();
         return ncList;
+    }
+    
+    public List<NcTaskCode> getTaskCodeList(List<String> businessUnitList, FindFormTaskCodeListRequestDTO req){
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(NcTaskCode.class);
+        
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        
+        if(!StringHelper.isNullorEmpty(req.getTaskCode())){
+            if(req.getTaskCode().contains("%") || req.getTaskCode().contains("_")){
+                cr.add(Restrictions.like("taskCode", req.getTaskCode()));
+            }else{
+                cr.add(Restrictions.eq("taskCode", req.getTaskCode()));
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getTaskDesc())){
+            if(req.getTaskDesc().contains("%") || req.getTaskDesc().contains("_")){
+                cr.add(Restrictions.like("taskDesc", req.getTaskDesc()));
+            }else{
+                cr.add(Restrictions.eq("taskDesc", req.getTaskDesc()));
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getSkillLevel())){
+            if(req.getSkillLevel().contains("%") || req.getSkillLevel().contains("_")){
+                cr.add(Restrictions.like("skillLevel", req.getSkillLevel()));
+            }else{
+                cr.add(Restrictions.eq("skillLevel", req.getSkillLevel()));
+            } 
+        }
+        
+        List<NcTaskCode> taskCodes = cr.list();
+        
+        return taskCodes;
+    }
+    
+    public List<NcProgramToLogin> getProgramToNCRRelation(List<String> businessUnitList, String programCode) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProgramToLogin.class);
+        cr.add(Restrictions.eq("programCode", programCode));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProgramToLogin>)cr.list();
+    }
+    
+    public List<NcProLog> getProjectToNCRRelation(List<String> businessUnitList, String project) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProLog.class);
+        cr.add(Restrictions.eq("ncProject", project));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        return (List<NcProLog>)cr.list();        
+    }
+    
+    public List<NcProcessReport> getNcProcessReportTypeList( List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProcessReport.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<NcProcessReport> result = cr.list();
+        return result;
+    }
+    
+    public NcProcessReport getNcProcessReportType(String value, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcProcessReport.class);
+        cr.add(Restrictions.eq("ncRptType", value));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        NcProcessReport result = (NcProcessReport) cr.uniqueResult();
+        return result;
+    }
+    
+    public List<NcTypeRptTypeRel> getNcProcessReportTypeRel(String value, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeRptTypeRel.class);
+        cr.add(Restrictions.eq("ncRptType", value));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        List<NcTypeRptTypeRel> result = cr.list();
+        return result;
+    }
+    
+    public void updateSaveNcProcessReportType(NcProcessReport processRecord, Boolean isNewRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            if(isNewRecord){
+                session.save(processRecord);
+            }
+            else{
+                session.update(processRecord);
+            }
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+    }
+    
+    public void deleteNcProcessReportType(NcProcessReport processRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.remove(processRecord);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 }

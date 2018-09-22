@@ -1,4 +1,4 @@
-// LINT_TAG E70386DD38623F30A2909F9B413E053D1C3A989918A31BC2E32828E90F75372C
+// LINT_TAG 538027982A8A9CB179ADB2A6D0D7071FB0988BA4A1A406279AA1B57B61C9B7FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,16 +13,34 @@ import com.tiptech.tipqadatamodel.dao.DesignAuthorityDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
+import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDesignAuthority;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
+import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
+import com.tiptech.tipqadatamodel.domain.GProgramCode;
+import com.tiptech.tipqadatamodel.domain.GStandardClosure;
+import com.tiptech.tipqadatamodel.domain.GStandardDisp;
+import com.tiptech.tipqadatamodel.domain.GWorkCenter;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.dto.CauseCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
@@ -32,6 +50,10 @@ import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -40,7 +62,18 @@ import com.tiptech.tipqadatamodel.dto.StandardDispositionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardDispositionUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
@@ -105,6 +138,24 @@ public class CommonCodeMaintService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private NonconformanceTaskDAO nonconformanceTaskDAO;
+    
+    @Autowired
+    private GInspSkillLevelDAO gInspSkillLevelDAO;
+    
+    @Autowired
+    private GComplaintCodeDAO gComplaintCodeDAO;
+    
+    @Autowired
+    private WorkCenterDAO workCenterDAO;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private ProgramDAO programDAO;
     
     public BinLocationListResponseDTO getBinLocationList(BinLocationListRequestDTO request) throws Exception{
         BinLocationListResponseDTO response = new BinLocationListResponseDTO();
@@ -245,17 +296,24 @@ public class CommonCodeMaintService {
     
     public StandardClosureUpdateResponseDTO updateSaveStandardClosure(StandardClosureUpdateRequestDTO request) throws Exception{
         StandardClosureUpdateResponseDTO response = new StandardClosureUpdateResponseDTO();
-        if(request.isTextUpdated() == true){
-            request.getClosureRecord().setStandCloseMtsn(memoService.saveMemo("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GStandardClosure standardClosure = standardClosureDAO.getStandardClosure(businessUnits, request.getClosureRecord().getShortDesc());
+        if(standardClosure != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_STANDARD_CLOSURE_DESCRIPTION");
         }
-        request.getClosureRecord().setLoginid(userInfo.getLoginId());
-        request.getClosureRecord().setNdate(dateUtils.getCurrentDBDate());
-        Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
-        response.setClosureRecord(standardClosureDAO.getStandardClosure(request.getClosureRecord().getBusinessUnit(), uniquesn));
+        else{
+            if(request.isTextUpdated() == true){
+                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
+            }
+            request.getClosureRecord().setLoginid(userInfo.getLoginId());
+            request.getClosureRecord().setNdate(dateUtils.getCurrentDBDate());
+            Long uniquesn = standardClosureDAO.updateSaveStandardClosure(request.getClosureRecord(), request.isIsNew());
+            response.setClosureRecord(standardClosureDAO.getStandardClosure(request.getClosureRecord().getBusinessUnit(), uniquesn));
+        }
         return response;
     }
     
-    public StandardDispositionListResponseDTO getStandardDispositioneList(StandardDispositionListRequestDTO request) throws Exception{
+    public StandardDispositionListResponseDTO getStandardDispositionList(StandardDispositionListRequestDTO request) throws Exception{
         StandardDispositionListResponseDTO response = new StandardDispositionListResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setDispositionRecordList(standardDispDAO.getStandardDispositionList(businessUnits, request.getrStatus(), request.getShortDesc()));
@@ -264,13 +322,127 @@ public class CommonCodeMaintService {
     
     public StandardDispositionUpdateResponseDTO updateSaveStandardDisposition(StandardDispositionUpdateRequestDTO request) throws Exception{
         StandardDispositionUpdateResponseDTO response = new StandardDispositionUpdateResponseDTO();
-        if(request.isTextUpdated() == true){
-            request.getDispositionRecord().setStandDispMtsn(memoService.saveMemo("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GStandardDisp standardDisp = standardDispDAO.getStandardDisposition(businessUnits, request.getDispositionRecord().getShortDesc());
+        if(standardDisp != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION");
         }
-         request.getDispositionRecord().setLoginid(userInfo.getLoginId());
-        request.getDispositionRecord().setNdate(dateUtils.getCurrentDBDate());
-        Long uniquesn = standardDispDAO.updateSaveStandardDisposition(request.getDispositionRecord(), request.isIsNew());
-        response.setDispositionRecord(standardDispDAO.getStandardDisposition(request.getDispositionRecord().getBusinessUnit(), uniquesn));
+        else{
+            if(request.isTextUpdated() == true){
+                request.getDispositionRecord().setStandDispMtsn(memoService.saveMemoHtml("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
+            }
+            request.getDispositionRecord().setLoginid(userInfo.getLoginId());
+            request.getDispositionRecord().setNdate(dateUtils.getCurrentDBDate());
+            Long uniquesn = standardDispDAO.updateSaveStandardDisposition(request.getDispositionRecord(), request.isIsNew());
+            response.setDispositionRecord(standardDispDAO.getStandardDisposition(request.getDispositionRecord().getBusinessUnit(), uniquesn));
+        }
+        return response;
+    }
+    
+    public TaskCodeListResponseDTO getTaskCodeList(TaskCodeListRequestDTO request) throws Exception{
+        TaskCodeListResponseDTO response = new TaskCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setTaskRecordList(nonconformanceTaskDAO.getTaskCodeList(businessUnits, request.getrStatus(), request.getTaskCode(), request.getTaskDesc(), request.getSkillLevel()));
+        return response;
+    }
+    
+    public TaskCodeUpdateResponseDTO updateSaveTaskCode(TaskCodeUpdateRequestDTO request) throws Exception{
+        TaskCodeUpdateResponseDTO response = new TaskCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        NcTaskCode taskCode = nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode());
+        if(taskCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_TASK_CODE");
+        }else{
+            boolean canSave = true;
+            if(!StringHelper.isNullorEmpty(request.getTaskRecord().getSkillLevel())){
+                GInspSkillLevel skill = gInspSkillLevelDAO.checkSkillLevel(request.getTaskRecord().getSkillLevel(), businessUnits);
+                if(skill == null){
+                    canSave = false;
+                    response.setMessage("ENTER_VALID_SKILL_LEVEL");
+                }
+            }
+            if(canSave == true){
+                if(request.isTextUpdated() == true){
+                   request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
+                }
+                nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
+                response.setTaskRecord(nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode()));
+            }
+        }
+        return response;
+    }
+    
+    public ComplaintCodeListResponseDTO getComplaintCodeList(ComplaintCodeListRequestDTO request){
+        ComplaintCodeListResponseDTO response = new ComplaintCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setComplaintRecordList(gComplaintCodeDAO.getComplaintCodes(request.getComplaintCode(), request.getComplaintDesc(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public ComplaintCodeUpdateResponseDTO updateSaveComplaintCode(ComplaintCodeUpdateRequestDTO request) throws Exception{
+        ComplaintCodeUpdateResponseDTO response = new ComplaintCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GComplaintCode complaintCode = gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits);
+        if(complaintCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_COMPLAINT_CODE");
+        }else{
+            gComplaintCodeDAO.updateSaveComplaintCode(request.getComplaintRecord(), request.isIsNew());
+            response.setComplaintRecord(gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits));
+        }
+        
+        return response;
+    }
+    
+    public WorkCenterUpdateResponseDTO updateSaveWorkCenter(WorkCenterUpdateRequestDTO request) throws Exception{
+        WorkCenterUpdateResponseDTO response = new WorkCenterUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GWorkCenter workCenter = workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), businessUnits);
+        if(workCenter != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_WORK_CENTER");
+        }else{
+            workCenterDAO.updateSaveWorkCenter(request.getWorkRecord(), request.isIsNew());
+            response.setWorkRecord(workCenterDAO.getWorkCenterRecord(request.getWorkRecord().getWorkCenter(), businessUnits));
+        }
+        return response;
+    }
+    
+    public WorkOrderTypeListResponseDTO getWorkOrderTypeList(WorkOrderTypeListRequestDTO request){
+        WorkOrderTypeListResponseDTO response = new WorkOrderTypeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setWorkRecordList(workOrderDAO.getWorkOrderTypeList(request.getWorkOrderType(), request.getWorkOrderTypeDesc(), request.getAutoAssignSerialNumbers(), request.getSuppressAutoCreateTc(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public WorkOrderTypeUpdateResponseDTO updateSaveWorkOrderType(WorkOrderTypeUpdateRequestDTO request) throws Exception{
+        WorkOrderTypeUpdateResponseDTO response = new WorkOrderTypeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GWorkOrderType workOrderType = workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits);
+        if(workOrderType != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_WORK_ORDER_TYPE");
+        }else{
+            workOrderDAO.updateSaveWorkOrderType(request.getWorkRecord(), request.isIsNew());
+            response.setWorkRecord(workOrderDAO.getWorkOrderType(request.getWorkRecord().getWorkOrderType(), businessUnits));
+        }
+        return response;
+    }
+    
+    public ProgramCodeListResponseDTO getProgramCodeList(ProgramCodeListRequestDTO request){
+        ProgramCodeListResponseDTO response = new ProgramCodeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        response.setProgramCodes(programDAO.getProgramCodeList(request.getProgramCode(), request.getProgramDesc(), request.getAppliesToFracas(), request.getUseAutogenTraceInRi(), request.getUseProgramMrbAppr(), request.getrStatus(), businessUnits));
+        return response;
+    }
+    
+    public ProgramCodeUpdateResponseDTO updateSaveProgramCode(ProgramCodeUpdateRequestDTO request) throws Exception{
+        ProgramCodeUpdateResponseDTO response = new ProgramCodeUpdateResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GProgramCode programCode = programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits);
+        if(programCode != null && request.isIsNew() == true){
+            response.setMessage("DUPLICATE_PROGRAM_CODE");
+        }else{
+            programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
+            response.setProgramRecord(programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits));
+        }
         return response;
     }
     

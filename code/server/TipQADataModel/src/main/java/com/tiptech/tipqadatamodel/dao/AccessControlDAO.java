@@ -1,11 +1,14 @@
-// LINT_TAG F20096CA6A0CEE01885CFB02B66CEEF3A50EEE1C604F02A12652D0A17AFC2B9
+// LINT_TAG 88BC93D8F159B66A2B9E3BB181D5E85AFCE0AB5EB37B796C53808072161885FA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -212,5 +215,43 @@ public class AccessControlDAO extends BaseDAO{
         }
         
         return response;
+    }
+
+    public List<LoginIdSupplierAccessDTO> getLoginIdSupplierAccess(String loginid, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT AISR.SUPPLIER_NUMBER, GV.V_NAME, AISR.IS_DEFAULT, AISR.WHO_MODIFIED, AISR.DATE_MODIFIED ");
+        sql.append(" FROM AC_ID_SUPPLIER_REL AISR ");
+        sql.append(" LEFT JOIN G_VENDOR GV ON (AISR.SUPPLIER_NUMBER = GV.V_NUMBER) ");
+        sql.append(" AND (GV.BUSINESS_UNIT IN ('ORA','MBU')) ");
+        sql.append(" WHERE AISR.LOGINID = :loginid ");
+        sql.append(" AND AISR.BUSINESS_UNIT = :businessUnit");
+        sql.append(" ORDER BY AISR.SUPPLIER_NUMBER ASC ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("loginid", loginid);
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> resultList = query.list();
+
+        List<LoginIdSupplierAccessDTO> result = resultList
+                .stream()
+                .map(loginIdSupplierSingleResult -> new LoginIdSupplierAccessDTO(loginIdSupplierSingleResult))
+                .collect(Collectors.toList());
+
+        return result;
+
+    }
+
+    public LoginIdSupplierAccessDTO saveLoginIdSupplierAccess(
+            String loginid, String supplier, String supplierName, String isDefault) {
+        return new LoginIdSupplierAccessDTO();
+    }
+
+    public LoginIdSupplierAccessDTO updateLoginIdSupplierAccess(
+            String acIdSupplierRelPk, String loginId, String supplier, String supplierName, String isDefault) {
+        return new LoginIdSupplierAccessDTO();
     }
 }

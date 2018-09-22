@@ -1,4 +1,4 @@
-// LINT_TAG B09A33849C8CBD070F01AA85A820148F481BEAF0B3AB8BE2BB63DA21E05FA673
+// LINT_TAG 809B78A8A80B1F201A39308CBF4BA14D0C582F92722D8A26E15665F31BE8AD63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Date;
@@ -42,10 +43,10 @@ public class SubscriptionDAO extends BaseDAO {
     public List<NcSubscriptionInfoDTO> getNcSubscriptionList(NcSubscriptionListRequestDTO req, List<String> businessUnitList){
         List<NcSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append("SELECT " +
+        sql.append("SELECT DISTINCT " +
                    " ns.ncsn,"+
                    " ns.SUBSCRIPTION_IDENT,"+
-                   " ac.loginid,"+
+                   " ns.loginid,"+
                    " ac.firstname,"+
                    " ac.lastname,"+
                    " ab.DEPT_NUM,"+
@@ -56,24 +57,23 @@ public class SubscriptionDAO extends BaseDAO {
                    " ac.email,"+
                    " ns.DATE_MODIFIED,"+
                    " ns.WHO_MODIFIED,"+
+                   " ns.BUSINESS_UNIT,"+
                    " ns.NC_SUBSCRIPTION_RELATION_PK"+
-                   " FROM NC_SUBSCRIPTION_RELATION NS INNER JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
+                   " FROM NC_SUBSCRIPTION_RELATION NS LEFT JOIN AC_IDS AC ON NS.LOGINID = AC.LOGINID"+
                    "      LEFT JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID LEFT JOIN G_DEPARTMENTS D ON AB.DEPT_NUM = D.DEPT_NUMBER"+
-                   " WHERE (AC.LOGINID IS NOT NULL)"+
-                   " AND (AB.BUSINESS_UNIT in (:businessUnits))"+
+                   " WHERE (AB.BUSINESS_UNIT in (:businessUnits))"+
                    " AND AC.R_STATUS = 'A'"+
                    " AND AB.ALLOW_BU_ACCESS = 'T'");
         if(!StringHelper.isNullorEmpty(req.getLoginId())){
             if(req.getLoginId().contains("%") || req.getLoginId().contains("_")){
-                sql.append(" AND AC.LOGINID LIKE :loginId");
+                sql.append(" AND NS.LOGINID LIKE :loginId");
               }else{
-                sql.append(" AND AC.LOGINID = :loginId");
+                sql.append(" AND NS.LOGINID = :loginId");
             } 
         }
         if(!Objects.isNull(req.getNcsn())){
             sql.append(" AND NS.NCSN = :ncsn");
         }
-        
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -90,9 +90,9 @@ public class SubscriptionDAO extends BaseDAO {
         List<Object[]> queryResult = query.list();
         for(Object[] element : queryResult){
             NcSubscriptionInfoDTO temp = new NcSubscriptionInfoDTO();
-            temp.setNcsn((Long) element[0]);
+            temp.setNcsn((BigDecimal) element[0]);
             temp.setSubscriptionIdent((String) element[1]);
-            temp.setLoginid((String) element[2]);
+            temp.setLoginId((String) element[2]);
             temp.setFirstName((String) element[3]);
             temp.setLastName((String) element[4]);
             temp.setDeptNum((String) element[5]);
@@ -103,7 +103,8 @@ public class SubscriptionDAO extends BaseDAO {
             temp.setEmail((String) element[10]);
             temp.setDateModified((Date) element[11]);
             temp.setWhoModified((String) element[12]);
-            temp.setNcSubscriptionRelationPk((Long) element[13]);
+            temp.setBusinessUnit((String) element[13]);
+            temp.setNcSubscriptionRelationPk((BigDecimal) element[14]);
             response.add(temp);
          }
         
@@ -112,7 +113,7 @@ public class SubscriptionDAO extends BaseDAO {
 
     public BaseDTO updateNcSubscriptionRelation(NcSubscriptionUpdateRequestDTO req, String whoModified) {
         BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
@@ -137,7 +138,7 @@ public class SubscriptionDAO extends BaseDAO {
     
     public BaseDTO saveNcSubscriptionRelation(NcSubscriptionRelation relation) {
         BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
@@ -165,7 +166,7 @@ public class SubscriptionDAO extends BaseDAO {
     
     public BaseDTO deleteNcSubscriptionRelation(NcSubscriptionDeleteRequestDTO req) {
         BaseDTO response = new BaseDTO();
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
 
