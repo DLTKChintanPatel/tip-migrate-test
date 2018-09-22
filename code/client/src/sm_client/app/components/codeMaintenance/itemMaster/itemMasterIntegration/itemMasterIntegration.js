@@ -1,4 +1,4 @@
-// LINT_TAG E050BB7E05E078FC8A6D37167444EC2A0F83009C00CCA35C33ADA72DCB5CCF68
+// LINT_TAG CD8E570DDF073851E3B2B31CB6EDEE4E399BB5EFB3D6DA42FDC8E073F63BD63E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,16 +9,11 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import itemMasterIntegrationComponent from './itemMasterIntegration.component';
 import itemMasterIntegrationService from './itemMasterIntegration.svc';
-import productGroupFindForm from '../../../common/productGroupFindForm/productGroupFindForm';
-import productSubGroupFindForm from '../../../common/productSubGroupFindForm/productSubGroupFindForm';
-import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';
-import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
-import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import countryCodeFindForm from '../../../common/countryCodeFindForm/countryCodeFindForm';
+import desginAuthorityFindForm from '../../../common/designAuthorityFindForm/designAuthorityFindForm';
 
 let itemMasterIntegration = angular.module('itemMasterIntegration', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
-    'partnumberfindform','customerfindform','productgroupfindform','productsubgroupfindform','routecodefindform',
-    'partgroupfindform'
+    'ui.router','dx','ngSanitize','app.common', 'grid','countrycodefindform','designauthorityfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

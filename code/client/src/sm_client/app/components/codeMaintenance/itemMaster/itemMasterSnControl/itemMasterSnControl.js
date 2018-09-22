@@ -1,4 +1,4 @@
-// LINT_TAG 48A791280432322180C9A41950B5559EA23A9CEAEF2E5781FEA17F9E8E2C3AC6
+// LINT_TAG 986AC1C687C6BF99157D8D8DA63AF56267037B7EFCF45FE6044570FB25B6932E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,16 +9,11 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import itemMasterSnControlComponent from './itemMasterSnControl.component';
 import itemMasterSnControlService from './itemMasterSnControl.svc';
-import productGroupFindForm from '../../../common/productGroupFindForm/productGroupFindForm';
-import productSubGroupFindForm from '../../../common/productSubGroupFindForm/productSubGroupFindForm';
-import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';
-import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let itemMasterSnControl = angular.module('itemMasterSnControl', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
-    'partnumberfindform','customerfindform','productgroupfindform','productsubgroupfindform','routecodefindform',
-    'partgroupfindform'
+    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'partnumberfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

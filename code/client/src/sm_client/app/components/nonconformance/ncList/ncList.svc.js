@@ -1,3 +1,4 @@
+// LINT_TAG F75C30D3B7C9E137940AF6F5730058E3DDF4FBFD4D1A0B811680EA6A0A49F3
 'use strict';
 import $log from 'hlog';
 
@@ -28,7 +29,7 @@ class ncListService {
     }
 
 
-     getNcData(data) {
+    getNcData(data) {
         let userData = this.dataService.getUser().getUserData();
         let request = {
             loginId: userData.loginId,
@@ -90,6 +91,31 @@ class ncListService {
                 dataField: 'ncDateCreated',
                 dataType: "date",
                 caption: lang.DATE_CREATED
+            },
+            {
+                alignment: 'center',
+                dataField: 'delayMin',
+                caption: lang.DELAY_HOURS,
+                format: {
+                    formatter: function (value) {
+                        let hours = Math.trunc(value / 60);
+                        let mins = value % 60;
+                        return hours + " " + lang.HOUR_ABBREV + " " + mins + " " + lang.MIN_ABBREV;
+                    }
+                }
+            },
+            {
+                alignment: 'center',
+                dataField: 'delayMin',
+                caption: lang.DELAY_DAYS,
+                format: {
+                    formatter: function (value) {
+                        let days = Math.trunc(value / (24 * 60));
+                        let remmin = value - (days * 24 * 60)
+                        let dayHours = Math.round(remmin / 60);
+                        return days + " " + lang.DAY_ABBREV + " " + dayHours + " " + lang.HOUR_ABBREV;
+                    }
+                }
             },
             {
                 alignment: 'center',

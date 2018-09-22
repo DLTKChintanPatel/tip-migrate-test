@@ -1,4 +1,4 @@
-// LINT_TAG A402A5E077CFA3CF1D0210377DADA444941254839014D792AA67F3F6A7E5EB76
+// LINT_TAG 3933D515321945FACD7AF6E32B221BF5965A46D4A78E869C64167B3CE812BFAD
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -391,7 +391,12 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             // self.gridDataCopyBeforeInserting = angular.copy(self.templateTaskCodeGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'taskCode') {
                     col.cellTemplate = (container, options) => {
@@ -502,8 +507,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 "taskSequence": data[i].taskSequence ? data[i].taskSequence : 1,
                 "preventPriorTaskEditSeq": "N",
                 "taskPlanType": "B",
-                "revisedBy": this.userData.loginId,
-                "dateRevised": this.getCurrentDate(),
+                "whoModified": this.userData.loginId,
+                "dateModified": this.getCurrentDate(),
                 "businessUnit": data[i].businessUnit,
                 "assignTo": data[i].assignTo,
                 "attachGrpTaskPlan": this.selectedTaskCode.attachGrpTaskPlan,

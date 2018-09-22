@@ -1,3 +1,4 @@
+// LINT_TAG F4F2BCF5854A8E6174BE45A72E47369D8E6DFD8154639F18397B3B0B9CD3B985
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -104,14 +105,11 @@ class PartCriticalityFindFormController{
 
     partCriticalityGridClickCancel(){
         this.clearFields();
-        if(parentScope.partCriticalityFindFormGridClickOK) {
-            parentScope.partCriticalityFindFormGridClickOK();
-        }
     }
 
     clearFields(){
         this.findForm = {};
-        this.correctiveActionRowData = {};
+        this.partCriticalityRowData = {};
     }
 }
 

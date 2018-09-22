@@ -1,4 +1,4 @@
-// LINT_TAG 695AC2493D3D4481756BF9BF740B2867BD0693D258DBB57F8CE063F2CEC2EF21
+// LINT_TAG 22706A69E9751DF9F3EAC576B899F1F6E6737CD5D722678ADDE1C5ADFFF17DE3
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -259,7 +259,12 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
             self.gridDataCopyBeforeInserting = angular.copy(self.defectLocationToDefectRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
                     col.cellTemplate = (container, options) => {
@@ -364,8 +369,8 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                     "gdefectLocRelPk": 0,
                     "defectLocation": this.domain.selectedDefectLocation.defectLocation,
                     "defectCode": data[i].defectCode,
-                    "revisedBy": this.userData.loginId,
-                    "dateRevised": this.getCurrentDate(),
+                    "whoModified": this.userData.loginId,
+                    "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };

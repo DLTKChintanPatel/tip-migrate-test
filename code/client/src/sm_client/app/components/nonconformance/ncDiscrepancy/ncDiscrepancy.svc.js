@@ -1,4 +1,4 @@
-// LINT_TAG 9515EF4686510B5A05C033B65815D42C91979C1B881C5673B5C176B91B22E479
+// LINT_TAG EB7CBD38EB35BE28FF6E2417EB76933AAEB7C7EB10709818A1DF1EB111238C5A
 'use strict';
 import $log from 'hlog';
 
@@ -270,6 +270,14 @@ class ncDiscrepancyService {
     //     ];
     //     return columns;
     // }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
 
     static factory(dataService) {
         return new ncDiscrepancyService(dataService);

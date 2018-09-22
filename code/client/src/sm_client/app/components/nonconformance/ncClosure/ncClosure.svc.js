@@ -1,3 +1,4 @@
+// LINT_TAG EC850F6CAC200E7481D9AD986F88F3B317D68F4B68EA17BB341463BC9C771488
 'use strict';
 import $log from 'hlog';
 
@@ -282,6 +283,14 @@ class ncClosureService {
     //     ];
     //     return columns;
     // }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
 
     static factory(dataService) {
         return new ncClosureService(dataService);

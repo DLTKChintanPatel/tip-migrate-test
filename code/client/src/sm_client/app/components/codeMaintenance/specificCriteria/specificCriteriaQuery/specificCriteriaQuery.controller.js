@@ -1,3 +1,4 @@
+// LINT_TAG 2C5226CD9E8976269063D4728A32D26ADC3B3AE1CEB1212FAF4A45AA99588C45
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';

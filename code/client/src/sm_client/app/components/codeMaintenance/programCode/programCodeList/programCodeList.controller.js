@@ -1,3 +1,4 @@
+// LINT_TAG E706FCBB5189FF826FE2F6BCCDE006CBCD9FD680B1A1D470F3141374B4440D30
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller'

@@ -1,14 +1,16 @@
-// LINT_TAG 1340A53A451B0A71169AA421F6BB0D5718671C16FE85324AAAC5E3383569A493
+// LINT_TAG 2E368979F0B2D2BB0DC834F25B4E4F81F76D5C987CDA5B4C6D1202B4038F5CBB
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
 import GridController from '../../../grid/grid.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 
 class ItemMasterOpportunityCount extends ItemMasterController {
-    constructor ( itemMasterOpportunityCountService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( itemMasterOpportunityCountService, dataService, $state, itemmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
         super( 'itemMasterOpportunityCount', dataService, itemmasterdomain, itemMasterOpportunityCountService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
@@ -19,7 +21,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
         this.$state = $state
-
+        this.$compile = $compile;
         var self = this;
 
 
@@ -52,22 +54,23 @@ class ItemMasterOpportunityCount extends ItemMasterController {
 
         $scope.$on( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
+            self.selectedRelationIndex = 0;
+            self.newRecIndex = 0;
             self.loadDataOnScreen();
         } );
 
         this.opportunityCountListGridContainer = this.enums.OPPORTUNITY_COUNT_LIST_GRID_CONTAINER
         this.opportunityCountListGenericName = this.enums.OPPORTUNITY_COUNT_LIST_GENERIC_NAME
         this.opportunityCountList = []
+        this.newRecIndex = 0;
 
-        if ( this.vari ) {
-            this.opportunityCountListGridConfig = this.listGetGridConfig( this );
-        } else {
-            $scope.$on( 'LANGUAGE_READY', function () {
-                self.vari = self.dataService.returnLanguage();
-                self.opportunityCountListGridConfig = self.listGetGridConfig( self );
-            } );
-        }
 
+        $scope.$on( 'LANGUAGE_READY', function () {
+            self.vari = self.dataService.returnLanguage();
+            self.opportunityCountListGridConfig = self.listGetGridConfig( self );
+        } );
+
+        this.isDataModified = false;
         this.gridCanEdit = true;
         // this.itemmasterdomain.createNewDisable = false
         // this.itemmasterdomain.deleteDisable = false
@@ -85,6 +88,29 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
+        if ( this.vari ) {
+            this.opportunityCountListGridConfig = this.listGetGridConfig( this );
+        }
+    }
+
+    manageScreenAccess () {
+        this.isScreenReadOnly = false;
+        this.gridCanEdit = true;
+        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
+        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+            this.isScreenReadOnly = true;
+            this.itemmasterdomain.deleteDisable = true
+            if(this.itemmasterdomain.accessType != "E"){
+                this.itemmasterdomain.createNewDisable = true
+                this.itemmasterdomain.deleteDisable = true
+            }
+            this.gridCanEdit = false;
+        }
+        else if(this.itemmasterdomain.modifiedItemMasterRecord){
+            this.itemmasterdomain.createNewDisable = true
+            this.itemmasterdomain.deleteDisable = true
+            this.gridCanEdit = false;
+        }
     }
 
     loadOpportunityCountData(){
@@ -99,6 +125,7 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             }
             else{
                 this.opportunityCountList = data.pnToOperationList? data.pnToOperationList : [];
+                this.orignalGridData = angular.copy(this.opportunityCountList);
             }
         });
     }
@@ -120,10 +147,13 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.height = 500;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': 'vm.gridcanedit',
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
+            "dataSource":            'vm.results',
+        };
+        gridConfig.editing = {
+            "mode": 'cell',
+            "allowUpdating": this.gridCanEdit,
+            // "allowDeleting": this.gridCanEdit,
+            // "allowAdding":   this.gridCanEdit,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -132,23 +162,213 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             this.firstLoad = false;
             var dataGrid = getGridInstance( self.opportunityCountListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0) {
+            if ( keys.length == 0 && !this.newRecIndex) {
+                self.selectedRelationIndex = 0;
+                self.selectedRelation = self.opportunityCountList[self.selectedRelationIndex];
                 e.component.selectRowsByIndexes( 0 );
-            } 
+            } else {
+                e.component.selectRowsByIndexes(this.newRecIndex);
+            }
         
         };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
+            superCustomizeColumns( columns );
+            if ( refreshColumnOnly ) {
+                return;
+            }
+            $.each( columns, function ( index, col ) {
+                if(col.dataField === 'processCode'){
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.processCode) {
+                            container.append(`${options.data.processCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+                if(col.dataField === 'operationCode'){
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.operationCode) {
+                            container.append(`${options.data.operationCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridOperationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+                if(col.dataField === 'emailTo'){
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.emailTo) {
+                            container.append(`${options.data.emailTo} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                }
+                if ( col.dataField === 'applyToDpm' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'T', "value": 'T' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+                if ( col.dataField === 'processDefault' ) {
+                    col.lookup = {
+                        "dataSource": [
+                            { "key": 'T', "value": 'T' },
+                            { "key": 'F', "value": 'F' },
+                            { "key": '', "value": '' } ],
+                        "valueExpr":   'key',
+                        "displayExpr": 'value'
+                    };
+                }
+            } );
+        };
+        gridConfig.onEditorPreparing = ( e ) => {
+            $log.info( 'onEditorPreparing', e );
+            // if ( e.parentType == 'dataRow' ) {
+                if ( e.dataField == 'operationCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.maxLength = 15;
+                    self.columnValueChanged(e, "operationCode");
+                }
+                if ( e.dataField == 'processCode' ) {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.maxLength = 20;
+                    self.columnValueChanged(e, "processCode");
+                }
+                if ( e.dataField == 'opportunityCount' ) {
+                    self.columnValueChanged(e, "opportunityCount");
+                }
+                if ( e.dataField == 'applyToDpm' ) {
+                    self.columnValueChanged(e, "applyToDpm");
+                }
+                if ( e.dataField == 'processDefault' ) {
+                    self.columnValueChanged(e, "processDefault");
+                }
+                if ( e.dataField == 'groupSize' ) {
+                    self.columnValueChanged(e, "groupSize");
+                }
+                if ( e.dataField == 'calcFrequency' ) {
+                    self.columnValueChanged(e, "calcFrequency");
+                }
+                if ( e.dataField == 'cpv' ) {
+                    self.columnValueChanged(e, "cpv");
+                }
+                if ( e.dataField == 'emailTo' ) {
+                    self.columnValueChanged(e, "emailTo");
+                }
+            // }
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            let index = self.opportunityCountList.indexOf(e.data);
+            if ((self.isDataModified == true && index != self.selectedRelationIndex) || this.itemMasterRecord.businessUnit != this.userData.businessUnit) {
+                e.cancel = true;
+            }
+            // self.oldRecord.gcontractProgramRelPk = e.data.gcontractProgramRelPk;
+            // self.gridDataCopyBeforeInserting = angular.copy(self.contractToProgramRelationGridData);
+        };
+        gridConfig.onCellClick = (e) => {
+            if (e.data && (e.data.businessUnit != self.userData.businessUnit || !e.data.isNew) ) {
+                self.disableDeleteButton = true;
+                e.component.columnOption("processCode", "allowEditing", false);
+                e.component.columnOption("operationCode", "allowEditing", false);
+            } else {
+                self.disableDeleteButton = false;
+                e.component.columnOption("processCode", "allowEditing", true);
+                e.component.columnOption("operationCode", "allowEditing", true);
+            }
+            if ( self.isDataModified == false) {
+                self.newRecIndex = self.opportunityCountList.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRecIndex);
+            } else {
+                e.cancel = true;
+            }
+            // self.selectedRelationCopy = angular.copy(self.selectedRelation);
+
+        }
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            // self.domain.clear();
+            if (self.isDataModified == false) {
+                self.selectedRelationIndex = self.opportunityCountList.indexOf(e.selectedRowsData[0]);
+                // self.selectedRelation = self.opportunityCountList[self.selectedRelationIndex];
+            } else {
+                e.component.selectRowsByIndexes(self.selectedRelationIndex);
+            }
         };
-        gridConfig.onRowClick = ( e ) => {
+        gridConfig.onRowUpdating = ( e ) => {
+            if ( e.newData.processCode ) {
+                e.newData.processCode = e.newData.processCode ? e.newData.processCode.toUpperCase() : null;
+            }
+            if ( e.newData.operationCode ) {
+                e.newData.operationCode = e.newData.operationCode ? e.newData.operationCode.toUpperCase() : null;
+            }
+        };
+        // gridConfig.onInitNewRow = ( e ) =>{
+        //     $log.info( 'onInitNewRow', e );
+        //     e.component.columnOption( "processCode", "allowEditing", true );
+        //     e.component.columnOption( "operationCode", "allowEditing", true );
+        //     e.component.columnOption( "opportunityCount", "allowEditing", true );
+        //     e.component.columnOption( "applyToDpm", "allowEditing", true );
+        //     e.component.columnOption( "processDefault", "allowEditing", true );
+        //     e.component.columnOption( "groupSize", "allowEditing", true );
+        //     e.component.columnOption( "calcFrequency", "allowEditing", true );
+        //     e.component.columnOption( "cpv", "allowEditing", true );
+        //     e.component.columnOption( "emailTo", "allowEditing", true );
+        //     e.component.columnOption( "cpv", "allowEditing", true );
+        // };
+        // gridConfig.onCellPrepared = ( e ) =>{
+        //     if ( e.rowType == "data" && e.column.command == "edit" ) {
+        //         var $links = e.cellElement.find( ".dx-link" );
+        //         if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
+        //             $links.filter( ".dx-link-edit" ).remove();
+        //             $links.filter( ".dx-link-delete" ).remove();
+        //         }
+        //     }
 
-        };
+        //     if ( e.rowType != "data" || !e.row.isEditing ) {
+        //         return;
+        //     }
+        //     if ( e.column.dataField === 'critCode' && !e.row.inserted ) {
+        //         // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
+        //         // e.component.columnOption("criteriaCode", "allowEditing", false);
+        //     }
+
+        //     // }
+        // };
+        // gridConfig.onRowInserted = ( e ) => {
+        //     if(!e.data.isNew){
+        //         e.component.columnOption( "processCode", "allowEditing", false );
+        //         e.component.columnOption( "operationCode", "allowEditing", false );
+        //     }
+        //     else{
+        //         e.component.columnOption( "processCode", "allowEditing", true );
+        //         e.component.columnOption( "operationCode", "allowEditing", true );
+        //     }
+            
+        // };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
-        };
-        gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
+            //     e.cancel = true;
+            // } else {
+                let defer = $.Deferred();
+                this.deleteRow( e.data, defer, e);
+                e.cancel = defer.promise();
+            // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.opportunityCountListGridContainer, self.opportunityCountListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -164,98 +384,332 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             {
                 alignment: 'center',
                 dataField: 'operationCode',
+                "allowEditing": false,
                 caption: lang.OPERATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'processCode',
+                "allowEditing": false,
                 caption: lang.PROCESS_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
+                "allowEditing": false,
                 caption: lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'opportunityCount',
-                caption: lang.OPPORTUNITY_COUNT
+                "allowEditing": true,
+                caption: lang.OPPORTUNITY_COUNT,
+                dataType: 'number',
             },
             {
                 alignment: 'center',
-                dataField: 'applyForDpm',
+                dataField: 'applyToDpm',
+                "allowEditing": true,
                 caption: lang.USE_FOR_DPM_OPERATION_CALCULATION
             },
             {
                 alignment: 'center',
                 dataField: 'processDefault',
+                "allowEditing": true,
                 caption: lang.AUTOFILL_PROCESS_CODE_FOR_NEW_IN_PROCESS_INSPECTION
             },
             {
                 alignment: 'center',
                 dataField: 'groupSize',
-                caption: lang.CALCULATION_GROUP_SIZE
+                "allowEditing": true,
+                caption: lang.CALCULATION_GROUP_SIZE,
+                dataType: 'number',
             },
             {            
                 alignment: 'center',
                 dataField: 'calcFrequency',
+                "allowEditing": true,
                 caption: lang.CALCULATION_FREQUENCY,
+                dataType: 'number',
             },
             {
                 alignment: 'center',
                 dataField: 'cpv',
-                caption: lang.CONTROL_POINT_VALUE
+                "allowEditing": true,
+                caption: lang.CONTROL_POINT_VALUE,
+                dataType: 'number',
             },
             {
                 alignment: 'center',
                 dataField: 'emailTo',
+                "allowEditing": true,
                 caption: lang.NOTIFICATION
             },
             {
                 alignment: 'center',
                 dataField: 'lastCalcDate',
-                caption: lang.LAST_CALCULATION
+                "allowEditing": false,
+                caption: lang.LAST_CALCULATION,
+                cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'loginid',
-                caption: lang.REVISED_BY
+                "allowEditing": false,
+                caption: lang.REVISED_BY,
+                cssClass: 'readonly'
             },
             {
                 alignment: 'center',
-                dataField: 'dateRevised',
+                dataField: 'dateModified',
+                "allowEditing": false,
                 caption: lang.DATE_REVISED,
-                dataType: "date"
+                dataType: "date",
+                cssClass: 'readonly'
             },
         ];
         return columns;
     }
 
-    manageScreenAccess () {
-        this.isScreenReadOnly = false;
-        this.gridCanEdit = true;
-        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
-        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
-            this.isScreenReadOnly = true;
-            this.itemmasterdomain.deleteDisable = true
-            if(this.itemmasterdomain.accessType != "E"){
-                this.itemmasterdomain.createNewDisable = true
-                this.itemmasterdomain.deleteDisable = true
-            }
-            this.gridCanEdit = false;
-        }
-        else if(this.itemmasterdomain.modifiedItemMasterRecord){
-            this.itemmasterdomain.createNewDisable = true
-            this.itemmasterdomain.deleteDisable = true
-        }
+    columnValueChanged(e, fieldName){
+        let self = this;
+        e.editorOptions.onValueChanged = function (args) {
+            $log.info('onValueChanged', args);
+            e.row.data[fieldName] = args.value;
+            e.row.data.isModified = true;
+            self.dataChanged();
+        };
     }
 
     dataChanged () {
         if ( !this.dataLoading && !this.isScreenReadOnly ) {
             this.isDataModified = true;
-            this.itemmasterdomain.saveDataDisable = false;
-            this.itemmasterdomain.createNewDisable = true;
-            this.itemmasterdomain.deleteDisable = true
+        }
+    }
+
+
+
+    cancelChange(){
+        this.opportunityCountList = angular.copy(this.orignalGridData);
+        getGridInstance(this.opportunityCountListGridContainer).refresh();
+        this.isDataModified = false;
+    }
+
+    addRow(){
+        let row ={            
+            "GPnToOperationPk":     0,
+            "processCode":          "",
+            "operationCode":        "",
+            "partNumber":           this.itemMasterRecord.partNumber,
+            "opportunityCount":     null,
+            "businessUnit":         this.itemMasterRecord.businessUnit,
+            "loginid":              this.userData.loginId,
+            "groupSize":            null,
+            "emailTo":              "",
+            "cpv":                  null,
+            "calcFrequency":        null,
+            "processDefault":       "F",
+            "applyToDpm":           "F",
+            "isNew":                true
+        }
+        this.opportunityCountList.push(row);
+        this.selectedRelationIndex = this.opportunityCountList.length - 1;
+        this.newRecIndex = this.selectedRelationIndex;
+        let dataGrid = getGridInstance(this.opportunityCountListGridContainer);
+        dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
+        this.dataChanged();
+
+    }
+
+    deleteData () {
+        let dataGrid = getGridInstance( this.opportunityCountListGridContainer );
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if ( selectedRows ) {
+            let rowKeys = dataGrid.getSelectedRowKeys();
+            let self = this;
+            angular.forEach( rowKeys, ( row ) => {
+                $log.info( 'clickDelete row', row );
+                let rIndex = gridGetRowIndexByKey( self.opportunityCountListGridContainer, row );
+                gridDeleteRow( self.opportunityCountListGridContainer, rIndex );
+            } );
+        }
+    }
+
+    saveData () {
+        let error = false;
+        for(let i = 0;i<this.opportunityCountList.length;i++){
+            if(!this.opportunityCountList[i].operationCode){
+                this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION
+                angular.element( "#warningMess" ).modal( "show" );
+                error = true;
+                break;
+            }
+        }
+        if(!error){
+            for(let i = 0;i<this.opportunityCountList.length && !error;i++){
+                for(let j =0;j<this.orignalGridData.length && this.opportunityCountList[i].isNew && !error;j++){
+                    if( this.orignalGridData[j].operationCode == this.opportunityCountList[i].operationCode && this.orignalGridData[j].processCode == this.opportunityCountList[i].processCode){
+                        this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST
+                        angular.element( "#warningMess" ).modal( "show" );
+                        error = true;
+                        break;
+                    }
+                }
+            }
+        }
+        if(!error){
+            let params = {
+                gPnToOperationList: this.opportunityCountList,
+                businessUnit: this.itemMasterRecord.businessUnit,
+                partNumber: this.itemMasterRecord.partNumber
+            };
+            this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount( params ).then( data =>{
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    if ( data.message == "RELATION_EXIST" ) {
+                        this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
+                    } else if ( data.message == "INVALID_PROCESS_CODE" ) {
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE;
+                    } else if ( data.message == "INVALID_OPERATION" ) {
+                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+                    } else if ( data.message == "INVALID_LOGINID" ) {
+                        this.warningMessage = this.vari[0].INVALID_LOGINID;
+                    }
+                    else{
+                        this.warningMessage = data.message;
+                    }
+                    angular.element( "#warningMess" ).modal( "show" );
+                } else {
+                    this.loadOpportunityCountData();
+                    getGridInstance( this.opportunityCountListGridContainer ).refresh();
+                    this.isDataModified = false;
+                }
+            } );
+        }
+    }
+
+    // insertRow ( row, defer, e ) {
+    //     if ( row && row.operationCode ) {
+    //         let params = {
+    //             "GPnToOperationPk":     row.GPnToOperationPk ? row.GPnToOperationPk : 0,
+    //             "processCode":          row.processCode,
+    //             "operationCode":        row.operationCode,
+    //             "partNumber":           this.itemMasterRecord.partNumber,
+    //             "opportunityCount":     row.opportunityCount,
+    //             "businessUnit":         row.businessUnit,
+    //             "loginid":              this.userData.loginId,
+    //             "groupSize":            row.groupSize,
+    //             "emailTo":              row.emailTo,
+    //             "cpv":                  row.cpv,
+    //             "calcFrequency":        row.calcFrequency,
+    //             "processDefault":       row.processDefault,
+    //             "applyToDpm":           row.applyToDpm,
+    //             "isNew":                true
+    //         };
+            
+    //         this.itemMasterOpportunityCountService.saveOrUpdateOpportunityCount( params ).then( data =>{
+    //             $log.info( 'inserting row: ', data );
+    //             if ( data.message ) {
+    //                 if ( data.message == "RELATION_EXIST" ) {
+    //                     this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
+    //                     row.critCode =""
+    //                 } else if ( data.message == "INVALID_PROCESS_CODE" ) {
+    //                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_PROCESS_CODE;
+    //                     row.critCode =""
+    //                 } else if ( data.message == "INVALID_OPERATION" ) {
+    //                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+    //                     row.operationCode =""
+    //                 }
+    //                 else{
+    //                     this.warningMessage = data.message;
+    //                 }
+    //                 defer.reject( this.warningMessage );
+    //                 angular.element( "#warningMess" ).modal( "show" );
+    //             } else {
+    //                 defer.resolve();
+    //                 this.loadIpCommodityCommonCriteriaList();
+    //                 getGridInstance( this.ipCommodityToCommonCriteriaGridContainer ).refresh();
+    //             }
+    //         } );
+    //     } else {
+    //         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
+    //         angular.element( "#warningMess" ).modal( "show" );
+    //         defer.reject( this.warningMessage );
+    //     }
+    // }
+
+    deleteRow ( row, defer, e) {
+        if ( row ) {
+            let params = {
+                "partNumber":           this.itemMasterRecord.partNumber,
+                "operationCode":        row.operationCode,
+                "processCode":          row.processCode,
+                "businessUnit":         row.businessUnit,
+            };
+            this.itemMasterOpportunityCountService.deleteOpportunityCount( params ).then( data =>{
+                if ( data.message ) {
+                    this.warningMessage = data.message;
+                    angular.element( "#warningMess" ).modal( "show" );
+                    defer.reject( this.warningMessage );
+                    e.cancel();
+                } else {
+                    defer.resolve();
+                }
+            } );
+        } else {
+            defer.reject();
+            e.cancel();
+        }
+    }
+
+    //Find Form Start
+    openGridProcessCodeFindForm(index) {
+        let datagrid = getGridInstance(this.opportunityCountListGridContainer);
+        this.gridDataKey = datagrid.getKeyByRowIndex(index);
+        if(this.gridDataKey.isNew){
+            angular.element('#processCodeQuery').modal('show');
+            openProcessCodeFindForm(this);  
+        }
+    }
+
+    processCodeFindFormGridClickOK(data) {
+        angular.element('#programQuery').modal('hide');
+        if(data && data[0].processCode){
+            this.gridDataKey.processCode = data[0].processCode;
+            this.dataChanged()
+        }
+    }
+
+    openGridOperationCodeFindForm(index) {
+        let datagrid = getGridInstance(this.opportunityCountListGridContainer);
+        this.gridDataKey = datagrid.getKeyByRowIndex(index);
+        if(gridDataKey.isNew){
+            let params = {}
+            params.appliesTo = ["APPLIES_TO_NC"]
+            openOperationFindForm(this, params);
+        }
+    }
+
+    selectOperationFind(data) {
+        if(data && data.operationCode){
+            this.gridDataKey.operationCode = data.operationCode;
+            this.dataChanged()
+        }
+    }
+
+    openLoginIdForm(index){
+        let datagrid = getGridInstance(this.opportunityCountListGridContainer);
+        this.gridDataKey = datagrid.getKeyByRowIndex(index);
+        angular.element("#loginIdQuery").modal("show")
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(data){
+        angular.element('#loginIdQuery').modal('hide');
+        if(data && data[0].loginId){
+            this.gridDataKey.emailTo = data[0].loginId;
+            this.gridDataKey.isModified = true;
+            this.dataChanged()
         }
     }
 
@@ -266,13 +720,11 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                // if ( this.checkGoingToStateToSaveModifiedData()  && (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord )) {
-                //     event.preventDefault();
-                //     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                //     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
-                // } else {
-                //     this.updateDomainCritObjectOnTabChange();
-                // }
+                if (this.isDataModified || this.itemmasterdomain.modifiedItemMasterRecord ) {
+                    event.preventDefault();
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element( '#warningMess' ).modal( 'show' );
+                }
                 doLogout = false;
 
                 break;

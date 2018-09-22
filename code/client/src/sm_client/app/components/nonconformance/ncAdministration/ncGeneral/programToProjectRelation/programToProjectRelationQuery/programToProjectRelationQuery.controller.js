@@ -1,3 +1,4 @@
+// LINT_TAG C0EDC99BDE8E8BF653BFDF0C44B9223931BC23236C71E1264E846CEFDF877C8A
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -34,8 +35,10 @@ class programToProjectRelationQueryController extends programToProjectRelationCo
         let params = {
             businessUnit: this.userData.businessUnit,
             programCode: this.queryData.programCode ? this.queryData.programCode.toUpperCase() : "",
+            programDesc:  "",
+            useProgramMrbAppr: null,
         }
-        this.dataService.getProgramList(params)
+        this.dataService.getNCProgramList(params)
             .then(data => {
                 $log.info('ProgramList: ', data);
                 if (data.data.message) {

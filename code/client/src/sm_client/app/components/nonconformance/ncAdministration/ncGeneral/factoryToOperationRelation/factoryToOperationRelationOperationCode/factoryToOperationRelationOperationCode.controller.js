@@ -1,4 +1,4 @@
-// LINT_TAG 92DA2B045F6CA7ACE41B6ACA73C8922EB53379313D5F2E93819B8FBBB5D5011E
+// LINT_TAG F80130B05DECB90BE855D20A4E258A36AB6FD3C7CA3EC134542416E8AFDD61B8
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -258,7 +258,12 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             self.gridDataCopyBeforeInserting = angular.copy(self.factoryToOperationRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'operationCode') {
                     col.cellTemplate = (container, options) => {
@@ -368,8 +373,8 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                     "gfactoryOperationRelPk": 0,
                     "factoryCode": this.domain.selectedFactory.factoryCode,
                     "operationCode": data[i].operationCode,
-                    "revisedBy": this.userData.loginId,
-                    "dateRevised": this.getCurrentDate(),
+                    "whoModified": this.userData.loginId,
+                    "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };

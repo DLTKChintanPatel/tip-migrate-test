@@ -1,3 +1,4 @@
+// LINT_TAG 66264575C453021DCB32FB169961E7EBB0753119D6DD939D371A0399EF9E4BD0
 'use strict';
 
 import template from './factoryToDefectRelationQuery.html!text';

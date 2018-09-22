@@ -1,4 +1,4 @@
-// LINT_TAG E68F9390FF10DBFAA0DBD75A3FABAC3BC1153811658062096FEC09E34804DF5C
+// LINT_TAG FE18D0309D6F99FC136E99252F67F62CD60247B8C353ED9F330061368F352F06
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -259,7 +259,12 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             self.gridDataCopyBeforeInserting = angular.copy(self.contractToProgramRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'programCode') {
                     col.cellTemplate = (container, options) => {
@@ -366,8 +371,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                     "gcontractProgramRelPk": 0,
                     "contract": this.domain.selectedContract.contract,
                     "programCode": data[i].programCode,
-                    "revisedBy": this.userData.loginId,
-                    "dateRevised": this.getCurrentDate(),
+                    "whoModified": this.userData.loginId,
+                    "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };

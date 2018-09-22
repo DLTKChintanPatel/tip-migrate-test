@@ -1,9 +1,10 @@
-// LINT_TAG 91CD7B2DEC518CE18B86DF5156C4E6F1E87D3B89F247E22E12805DEF7241F3FE
+// LINT_TAG E29B160584341AFE796F0DC74D03D3F2D57C1391C7CC452BAD46A1318782036B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
+var lookupParams = {};
 var singleSelect = false;
 
 class DataSegmentFindFormController{
@@ -37,7 +38,10 @@ class DataSegmentFindFormController{
         let params = {
             label: this.segmentName,
             elementType: this.segmentType? this.segmentType.id : "",
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            appliesToNc: lookupParams.appliesTo == 'NC' ? "T" : null,
+            appliesToRi: lookupParams.appliesTo == 'RI' ? "T" : null,
+            appliesToOperation: lookupParams.appliesTo == 'OPERATION' ? 'T' : null
         };
         this.dataService.findCustomElement(params).then(data =>{
             if(data.data.message){
@@ -104,6 +108,34 @@ class DataSegmentFindFormController{
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToOperation',
+                caption: lang.APPLIES_TO_OPERATION,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToOperation == 'T' || data.appliesToOperation == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToNc',
+                caption: lang.APPLIES_TO_NC_NAME,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+                    return cellvalue;
+                }
+            },
+            {            
+                alignment: 'center',
+                dataField: 'appliesToRi',
+                caption: lang.APPLIES_TO_RI,
+                calculateCellValue: function (data) {
+                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+                    return cellvalue;
+                }
             }
         ]
         return columns;
@@ -133,10 +165,11 @@ class DataSegmentFindFormController{
 
 }
 
-export function openDataSegmentFindForm(pageScope, selectionModeSingle) {
+export function openDataSegmentFindForm( pageScope, selectionModeSingle, params ) {
     angular.element('#dataSegmentQuery').modal('show');
     angular.element('#fdatasegmentQuery').trigger('click');
     parentScope = pageScope;
+    lookupParams = params;
     if ( selectionModeSingle ) {
         if ( selectionModeSingle == true ) {
             singleSelect = true;

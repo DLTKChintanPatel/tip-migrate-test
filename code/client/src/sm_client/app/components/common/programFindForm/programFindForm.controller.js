@@ -1,4 +1,4 @@
-// LINT_TAG 584F045357BEB8A808897891F97D7F406944906890D5A066872B765CD0E2CA8
+// LINT_TAG 9A9B539D3E3E8B7FE80358DB6FD739F9680690130B86E2F0EEC9338378B39FF5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -63,7 +63,7 @@ class ProgramFindFormController{
             }
             else{
                 this.programListGridConfig = this.getProgramListGridConfig();
-                this.programListGridData = data.data.programList;
+                this.programListGridData = data.data.programCodes;
                 if(!this.programListGridData || !(this.programListGridData.length > 0) ){
                     this.isOKDisabled = true
                 }
