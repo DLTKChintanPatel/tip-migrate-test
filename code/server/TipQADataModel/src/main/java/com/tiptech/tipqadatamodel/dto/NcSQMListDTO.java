@@ -101,6 +101,7 @@ public class NcSQMListDTO {
     private String releasedBy;
     private String checkedStatus;
     private Boolean physicalAccountability;
+    private Long delayMin;
     private List<CustomDataDTO> additionalFields;
 
     public String getNcSupplier() {
@@ -556,6 +557,14 @@ public class NcSQMListDTO {
 
     public void setPartOnHold(String partOnHold) {
         this.partOnHold = partOnHold;
+    }
+
+    public Long getDelayMin() {
+        return delayMin;
+    }
+
+    public void setDelayMin(Long delayMin) {
+        this.delayMin = delayMin;
     }
 
     public List<CustomDataDTO> getAdditionalFields() {
