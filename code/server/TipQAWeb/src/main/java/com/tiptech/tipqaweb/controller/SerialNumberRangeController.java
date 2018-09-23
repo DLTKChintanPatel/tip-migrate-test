@@ -1,3 +1,4 @@
+// LINT_TAG 1D5BBF21CE7C75CA5EEDD7CD6291BC3D7FCC5FD39BF5E04D1DB938077739EB2
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -48,7 +49,7 @@ public class SerialNumberRangeController {
         try {
             if (req != null && req.validate()) {
                 if (!StringHelper.isNullorEmpty(req.getSerialPattern())) {
-                    result = serialNumberRangeService.serialPatternMatch(req.getStartingSerial(), req.getSerialPattern());
+                    result = serialNumberRangeService.serialPatternMatch(req.getSerialPattern(), req.getStartingSerial());
                 }                
                 if (!result) {
                     response.setMessageCode(1);

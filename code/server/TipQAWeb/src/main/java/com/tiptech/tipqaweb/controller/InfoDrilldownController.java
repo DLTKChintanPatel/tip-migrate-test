@@ -1,6 +1,6 @@
+// LINT_TAG 4B0C40ACC99BE46D1AAF6AF973C6651DC5C81F73114BFED4B093F16C0CBF635B
 package com.tiptech.tipqaweb.controller;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 /**

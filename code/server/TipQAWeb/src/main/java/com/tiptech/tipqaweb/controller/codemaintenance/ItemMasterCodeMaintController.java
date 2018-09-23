@@ -1,3 +1,4 @@
+// LINT_TAG B4C6AB9B16DAC42128F452184B8EA8ACE00C2A81C7FD96B34F3442E6590A9E4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,18 +6,22 @@
  */
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -80,6 +85,21 @@ public class ItemMasterCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "itemMaster/massUpdateItemMaster", method = RequestMethod.PUT)
+    public @ResponseBody SaveItemMasterMassUpdateResponseDTO massUpdateItemMasterData(@RequestBody SaveItemMasterMassUpdateRequestDTO req) {
+        SaveItemMasterMassUpdateResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = itemMasterService.performMassUpdateForItemMasterData(req);
+            }
+        } catch (Throwable e) {
+            response = new SaveItemMasterMassUpdateResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "itemMaster/getOpportunityCountList", method = RequestMethod.PUT)
     public @ResponseBody GetPnToOpeationRelListResponseDTO getOpportunityCountList(@RequestBody GetPnToOpeationRelListRequestDTO req) {
         GetPnToOpeationRelListResponseDTO response = null;
@@ -107,6 +127,36 @@ public class ItemMasterCodeMaintController {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
+        return response;
+    }
+    
+    @RequestMapping(value = "itemMaster/createOrUpdateOpportunityCount", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateOpportunityCountForItemMaster(@RequestBody CreateOrUpdateOpportunityCountRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = itemMasterService.createOrUpdateOpportunityCount(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+        @RequestMapping(value = "itemMaster/deleteOpportunityCount", method = RequestMethod.PUT)
+    public BaseDTO deleteOpportunityCountForItemMaster(@RequestBody CreateOrUpdateOpportunityCountRequestDTO request){
+        BaseDTO response = null;
+        try {
+            response = itemMasterService.deleteOpportunityCount(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
         return response;
     }
 

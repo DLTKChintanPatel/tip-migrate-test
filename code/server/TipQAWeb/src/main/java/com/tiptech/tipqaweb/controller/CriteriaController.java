@@ -1,4 +1,4 @@
-// LINT_TAG 7A4F6307B54F909C24D0AFF1DE0F8466A71408189CE4C2D3B30E12C2AF48948
+// LINT_TAG 4A384507BACEE7C19DC5358996F745A639A33A3BD4B321A709F5503F7132C904
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -175,11 +175,9 @@ public class CriteriaController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
         return response;
     }
     
-    //saveIpCommodityToCommonCriteria
     @RequestMapping(value = "/createOrUpdateIpCommodityToCommonCriteria", method = RequestMethod.PUT)
     public BaseDTO createOrUpdateIpCommodityToCommonCrit(@RequestBody IpCommodityToCommonCritRequestDTO request){
         BaseDTO response = null;
@@ -191,7 +189,6 @@ public class CriteriaController {
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
-        
         return response;
     }
     

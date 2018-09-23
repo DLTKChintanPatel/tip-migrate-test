@@ -1,4 +1,4 @@
-// LINT_TAG 9BB9441961A1F5E890EDEDB22241FE516E5ECC1C9AE9FF0BF4B41AFF0ACBA9D4
+// LINT_TAG EE44A90D481C3DCB758FF40D42A825F910DC38FF88A460C10E6160F722209D41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import java.lang.reflect.InvocationTargetException;
@@ -126,7 +127,9 @@ public class DMDocumentService {
 
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> dmTypes = allowDenyMap.get( "DMTypesCreate" );
-
+        if(dmTypes == null || dmTypes.isEmpty()) {
+            throw new IllegalStateException(PropertyUtil.getString("NO_DOC_TYPE_DEFINED"));        
+        }
         List<DmType> dmTypeList = dmTypeDAO.getDmTypeList( request.getBusinessUnit(), dmTypes );
         DMTypeListResponseDTO response = new DMTypeListResponseDTO();
         response.setDmTypeList( dmTypeList );
@@ -321,7 +324,7 @@ public class DMDocumentService {
         return msgText;
     }
 
-    private String getDocumentNotifyEmailText ( DmDocument document, String by, String fullName, String email ) {
+    private String getDocumentNotifyEmailText ( DmDocument document /*, String by, String fullName, String email*/ ) {
         String msgText = null;
         String base = null;
 
@@ -333,7 +336,7 @@ public class DMDocumentService {
         if ( !StringHelper.isUpperCase( document.getWhoResp() ) ) {
             AcIds assigned = userDAO.getAcIds( document.getWhoResp() );
             String fullAssign = assigned.getFirstname() + " " + assigned.getLastname();
-            String emailAssign = StringUtils.isNotEmpty( assigned.getEmail() ) ? assigned.getEmail() : "Email not on file";
+//            String emailAssign = StringUtils.isNotEmpty( assigned.getEmail() ) ? assigned.getEmail() : "Email not on file";
             base = "DM document %1$d Title %2$s at Status %3$s in Business Unit %4$s was assigned to %5$s ( %6$s ) has been released at version %7$s and is available for viewing on %8$Tm/%8$Td/%8$TY %8$Tr.";
             msgText = String.format( base, dmsn, title, status, bu, assigned.getLoginid(), fullAssign, document.getDocRev(), document.getDateModified() );
         } else {
@@ -361,7 +364,7 @@ public class DMDocumentService {
         if ( "approval".equals( type ) ) {
             msgText = getDocumentApprovalEmailText( document, by.getLoginid(), fullBy, emailBy );
         } else if ( "notify".equals( type ) ) {
-            msgText = getDocumentNotifyEmailText( document, by.getLoginid(), fullBy, emailBy );
+            msgText = getDocumentNotifyEmailText( document/*, by.getLoginid(), fullBy, emailBy*/ );
         } else {
             msgText = "DM Document " + document.getDmsn();
         }

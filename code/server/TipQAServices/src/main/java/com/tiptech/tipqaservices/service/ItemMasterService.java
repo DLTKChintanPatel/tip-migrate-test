@@ -1,3 +1,4 @@
+// LINT_TAG EDBC56515C8FCA7D64BB0B6FFFFF8990A36D90F755447FD1690E949C6B90E049
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,10 +6,14 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GPnToOperation;
+import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
@@ -16,8 +21,8 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListRequestDTO;
@@ -25,10 +30,13 @@ import com.tiptech.tipqaservices.dto.GetPnToOpeationRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterGetItemRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -52,6 +60,18 @@ public class ItemMasterService {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private OperationCodeService operationCodeService;
+    
+    @Autowired
+    private GProcessCodesDAO gProcessCodesDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
+    
+    @Autowired
+    private SerialNumberRangeService serialNumberRangeService;
 
     final static Logger logger = LogManager.getLogger( ItemMasterService.class );
 
@@ -115,7 +135,7 @@ public class ItemMasterService {
                 if(itemMasterRecord == null){
                     response.setMessage("ITEM_MASTER_RECORD_NOT_FOUND");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-                    return req;
+                    return response;
                 }else{
                     GItemMasterPkTemp = itemMasterRecord.getGItemMasterPk();
 //                    request.setRevision(itemMasterRecord.getR);
@@ -123,14 +143,18 @@ public class ItemMasterService {
             }else if(req.isIsCreating()){
                 itemMasterRecord = new GItemMaster();
             }
-            if(isNullorEmpty(req.getMessage()) && (itemMasterRecord != null)){          
+            if(isNullorEmpty(response.getMessage()) && (itemMasterRecord != null)){          
 
                 if(req.isIsCreating()){
-                    BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                    //                this.initializeOrUpdateItemMaster(request, itemMasterRecord);
-                    itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
-                    itemMasterRecord.setWhoModified(userInfo.getLoginId());
-                    itemDAO.saveOrUpdateItemMaster(itemMasterRecord, true);
+                    if(hasValidSnBasedOnSNpattern(request, response)){
+                        BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
+                        itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
+                        itemMasterRecord.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveOrUpdateItemMaster(itemMasterRecord, true);
+                    }
+                    else{
+                     return response;                   
+                    }
                 }
                 else if(req.isIsUpdating()){
                     if(GItemMasterPkTemp != 0){
@@ -139,10 +163,15 @@ public class ItemMasterService {
                     String[] excludedProperties = {"dateModified","itemMakeBoolean","itemBuyBoolean","inspRequiredBoolean","riPlanningRequiredBoolean","itemTypeFullName","isUpdating","isCreating"};
                     boolean canSave = (PropertyHelper.isModified(itemMasterRecord, request, false, excludedProperties));
                     if(canSave){
-                        BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
-                        itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
-                        itemMasterRecord.setWhoModified(userInfo.getLoginId());
-                        itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
+                        if(hasValidSnBasedOnSNpattern(request, response)){
+                            BeanUtils.copyProperties(request, itemMasterRecord, PropertyHelper.getNullPropertyNames(request));
+                            itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
+                            itemMasterRecord.setWhoModified(userInfo.getLoginId());
+                            itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
+                        }
+                        else{
+                            return response;                   
+                        }
                     }
                 }
                 response.setgItemMaster(itemMasterRecord);
@@ -152,7 +181,7 @@ public class ItemMasterService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
 
-        return req;
+        return response;
     }
     
     public SaveItemMasterRequestDTO deleteItemMasterRecord(SaveItemMasterRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -166,9 +195,15 @@ public class ItemMasterService {
     }
     
     public GetPnToOpeationRelListResponseDTO getPnToOperationByPnList(GetPnToOpeationRelListRequestDTO request){
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit()); ?? TODO: BU LIST
+//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit()); ?? TODO: BU LIST??
         GetPnToOpeationRelListResponseDTO response = new GetPnToOpeationRelListResponseDTO(); 
         List<GPnToOperation> pnToOperationList =  itemDAO.getPnToOperationByPnList(request.getBusinessUnit(), request.getPartNumber());
+        if(!isNull(pnToOperationList)){
+            for(GPnToOperation record: pnToOperationList){
+                record.setIsNew(Boolean.FALSE);
+                record.setIsModified(Boolean.FALSE);
+            }
+        }
         response.setPnToOperationList(pnToOperationList);
         return response;
     }
@@ -180,4 +215,171 @@ public class ItemMasterService {
         response.setgAltnatePartList(altenatePartList);
         return response;
     }
+    
+    public BaseDTO createOrUpdateOpportunityCount(CreateOrUpdateOpportunityCountRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GPnToOperation> gPnToOperationRequestList =  request.getgPnToOperationList();
+        for(GPnToOperation element: gPnToOperationRequestList){
+            if(!isNull(element.getIsNew()) && element.getIsNew()){
+                if(!isNullorEmpty(element.getOperationCode())){
+                    if(element.getOperationCode().contains("%") || element.getOperationCode().contains("_")){
+                        response.setMessage("INVALID_OPERATION");
+                        return response;
+                    }
+                    boolean opCodeExists = operationCodeService.doesOperationCodeExist(element.getOperationCode(), businessUnitList);
+                    if(!opCodeExists){
+                        response.setMessage("INVALID_OPERATION");
+                        return response;
+                    }
+                }
+                if(!isNullorEmpty(element.getProcessCode())){
+                    if(element.getProcessCode().contains("%") || element.getProcessCode().contains("_")){
+                        response.setMessage("INVALID_PROCESS_CODE");
+                        return response;
+                    }
+                    GProcessCodes aRecord = gProcessCodesDAO.getProcessCode(element.getProcessCode(), businessUnitList, null, false);
+                    boolean processCodeExist = !isNull(aRecord) && aRecord.getRStatus().equals("A");
+                    if(!processCodeExist){
+                        response.setMessage("INVALID_PROCESS_CODE");
+                        return response;
+                    }
+                }
+
+                boolean realtionExist = isNewOpportunityCountExist(request.getPartNumber(),element.getOperationCode(), element.getProcessCode(), element.getBusinessUnit(), response);
+                if(realtionExist){
+                    return response;
+                }
+            }
+            
+            if(!isNullorEmpty(element.getEmailTo())){
+                if(element.getEmailTo().contains("%") || element.getEmailTo().contains("_")){
+                    response.setMessage("INVALID_LOGINID");
+                    return response;
+                }
+                boolean isValidEmailTo = !isNull(businessUnitDAO.getAcIdsBum(element.getEmailTo(), businessUnitList));
+                if(!isValidEmailTo){
+                    response.setMessage("INVALID_LOGINID");
+                    return response;
+                }
+            }
+        }
+        
+        for(GPnToOperation element: gPnToOperationRequestList){
+            if(!isNull(element.getIsNew()) && element.getIsNew()){
+                element.setDateModified(dateUtils.getCurrentDBDate());
+                if(isNullorEmpty(element.getProcessCode())){
+                    element.setProcessCode("N/A");
+                }
+                itemDAO.createOrUpdateGPnToOperationRecord(element, true);
+            }
+            else{
+                if(!isNull(element.getIsModified()) && element.getIsModified()){
+                    element.setDateModified(dateUtils.getCurrentDBDate());
+                    itemDAO.createOrUpdateGPnToOperationRecord(element, false);
+                }
+            }
+        }
+        
+        return response;
+    }
+    
+    public BaseDTO deleteOpportunityCount(CreateOrUpdateOpportunityCountRequestDTO request)throws Exception{
+        BaseDTO response = new BaseDTO();
+        GPnToOperation record = itemDAO.getPnToOperation( request.getBusinessUnit(),  request.getPartNumber(),  request.getOperationCode(),  request.getProcessCode());
+        itemDAO.deleteGPnToOperationRecord(record);
+        return response;
+    }
+    
+    private boolean isNewOpportunityCountExist(String partNumber, String operationCode, String processCode, String businessUnit, BaseDTO response){
+        boolean isRelationExist = false;
+        GPnToOperation result = itemDAO.getPnToOperation( businessUnit,  partNumber,  operationCode,  processCode);
+        if(result != null){
+            isRelationExist = true;
+            response.setMessage("RELATION_EXIST");
+        }
+        return isRelationExist;
+        
+    }
+    
+    private boolean hasValidSnBasedOnSNpattern(GItemMaster gItemMaster, SaveItemMasterRequestDTO response){
+        boolean isValid = true;
+        if(!isNullorEmpty(gItemMaster.getPatternNumber())){
+            if(!isNullorEmpty(gItemMaster.getStartingSerialNumber())){
+               isValid = serialNumberRangeService.serialPatternMatch(gItemMaster.getPatternNumber(), gItemMaster.getStartingSerialNumber());
+               if(!isValid){
+                   response.setMessage("SN_MATCH_PATTERN_FIRST_SN");
+               }
+            }
+            
+            if(isValid && !isNullorEmpty(gItemMaster.getLastSerialNumberUsed())){
+                isValid = serialNumberRangeService.serialPatternMatch(gItemMaster.getPatternNumber(), gItemMaster.getLastSerialNumberUsed());
+                if(!isValid){
+                   response.setMessage("SN_MATCH_PATTERN_LAST_SN");
+               }
+            }
+            
+            if(isValid && !isNullorEmpty(gItemMaster.getEndingSerialNumber())){
+                isValid = serialNumberRangeService.serialPatternMatch(gItemMaster.getPatternNumber(), gItemMaster.getEndingSerialNumber());
+                if(!isValid){
+                   response.setMessage("SN_MATCH_PATTERN_END_SN");
+               }
+            }
+        }
+        return isValid;
+        
+    }
+    
+    public SaveItemMasterMassUpdateResponseDTO performMassUpdateForItemMasterData(SaveItemMasterMassUpdateRequestDTO request){
+        SaveItemMasterMassUpdateResponseDTO response = new SaveItemMasterMassUpdateResponseDTO();
+        List<GItemMaster> reqData = request.getItemMasterList();
+        if(!isNull(reqData) && !reqData.isEmpty()){
+            for(GItemMaster  itemMaster: reqData){
+                if(request.getClearRouteCode().equals("T") && isNullorEmpty(request.getRouteCode())){
+                    itemMaster.setRouteCodeSn("");
+//                    itemMaster.setRouteNumber(null);
+                }
+                else if(request.getClearRouteCode().equals("F") && !isNullorEmpty(request.getRouteCode())){
+                    itemMaster.setRouteCodeSn(request.getRouteCode());
+                    itemMaster.setRouteNumber(request.getRouteNumber());
+                }
+                
+                if(request.getClearPartFamily().equals("T") && isNullorEmpty(request.getPartFamily())){
+                    itemMaster.setPartFamily("");
+                }
+                else if(request.getClearPartFamily().equals("F") && !isNullorEmpty(request.getPartFamily())){
+                    itemMaster.setPartFamily(request.getPartFamily());
+                    itemMaster.setPatternNumber(request.getSerialPattern());
+                }
+                
+                if(request.getClearPartGroup().equals("T") && isNullorEmpty(request.getPartGroup())){
+                    itemMaster.setPartGroup("");
+                }
+                else if(request.getClearPartGroup().equals("F") && !isNullorEmpty(request.getPartGroup())){
+                    itemMaster.setPartGroup(request.getPartGroup());
+                }
+                
+                if(request.getClearCountryCode().equals("T") && isNullorEmpty(request.getCountryCode())){
+                    itemMaster.setCountryCode("");
+                }
+                else if(request.getClearCountryCode().equals("F") && !isNullorEmpty(request.getCountryCode())){
+                    itemMaster.setCountryCode(request.getCountryCode());
+                }
+                
+                if(!isNullorEmpty(request.getCotsItem())){
+                    itemMaster.setCotsItem(request.getCotsItem());
+                } 
+            }
+            
+            itemDAO.massUpdateItemMsater(reqData);
+            response.setItemMasterList(reqData);
+        }
+        else{
+            response.setMessage("REQUEST_HAS_EMPTY_DATA");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+       
+       return response; 
+    }
+    
 }

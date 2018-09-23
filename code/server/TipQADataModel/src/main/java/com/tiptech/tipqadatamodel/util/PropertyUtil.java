@@ -1,4 +1,4 @@
-// LINT_TAG 7D1B88E0309693A584ABBC7AA94604C1A39669E4BBE6471FEBBA64C1EE9B58AD
+// LINT_TAG F13B4C55F580ED6CD448436A85DCEF7966950F8979C50249E46EE6E0899AF41B
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -130,7 +130,9 @@ public final class PropertyUtil {
         }
         return propertyObjectAsJSON;
     }
-        
+    public static void resetLoadedUIStrings() {
+        languageProperties = null;
+    }    
     public static Object getAllPropertyObjectsAsJSON(String contextPath, String extensionOfLanguageToUpload) {
         Object propertyObjectAsJSON = "ERROR";
         if (contextPath == null || contextPath.trim().length() <= 0) {

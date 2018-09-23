@@ -1,4 +1,4 @@
-// LINT_TAG D5B0B633576AB049BD0321ED83E2793023BB405AAA72780111CCD004276A64C0
+// LINT_TAG D443FC0F143D0895758BB58BB60012BC636BA8C9085AFC9734770E5687933300
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
-import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.GOperation;
@@ -58,7 +57,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import org.antlr.stringtemplate.StringTemplate;
 import org.apache.logging.log4j.LogManager;
@@ -147,9 +145,6 @@ public class CustomDataCaptureService {
     
     @Autowired
     private OperationDAO operationDAO;
-    
-    @Autowired
-    private GUserSettingsDAO gUserSettingsDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -391,7 +386,7 @@ public class CustomDataCaptureService {
         uiElement.setAppliesToRi(request.getAppliesToRi());
     }
     
-    private boolean processFormatCriteria(QueryCriteria crit, List<CustomElementDataDTO> elementDataList,  String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
+    private boolean processFormatCriteria(QueryCriteria crit, List<CustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
         switch(crit.getColumnValue()) {
             case "segmentType":
                 for ( CustomElementDataDTO cd : elementDataList ) {
@@ -510,7 +505,7 @@ public class CustomDataCaptureService {
                     } else {
                         List<QueryCriteria> tc = new ArrayList<>();
                         QueryCriteria crit = mapper.treeToValue(nextNode, QueryCriteria.class);
-                        boolean res = processFormatCriteria(crit, elementDataList, workOrder, workCenter, operationCode, stepOrder, operationStatus, partNumber,  tc);
+                        boolean res = processFormatCriteria(crit, elementDataList, workCenter, operationCode, operationStatus, partNumber,  tc);
                         if ( !res ) {
                             return false;
                         }
@@ -533,7 +528,7 @@ public class CustomDataCaptureService {
                     } else {
                         List<QueryCriteria> tc = new ArrayList<>();
                         QueryCriteria crit = mapper.treeToValue(nextNode, QueryCriteria.class);
-                        boolean res = processFormatCriteria(crit, elementDataList, workOrder, workCenter, operationCode, stepOrder, operationStatus, partNumber,  tc);
+                        boolean res = processFormatCriteria(crit, elementDataList, workCenter, operationCode, operationStatus, partNumber,  tc);
                         if ( res ) {
                             retval = true;
                             accum.addAll(tc);

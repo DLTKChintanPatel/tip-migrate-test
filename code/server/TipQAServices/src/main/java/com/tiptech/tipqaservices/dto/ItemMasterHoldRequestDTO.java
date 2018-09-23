@@ -1,3 +1,4 @@
+// LINT_TAG 657C793669431486EE53D901DBD60E9B52F13E16A1ECF1C5C5AF316EC7C0EFE7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
@@ -5,6 +6,8 @@ import com.tiptech.tipqadatamodel.enums.ItemMasterHoldCheck;
 public class ItemMasterHoldRequestDTO extends UserLoginResponseDTO{
     public String partNumber;
     public ItemMasterHoldCheck holdCheck;
+    
+    private long holdsn; // This is to get Item master hold Audit List
 
     public String getPartNumber() {
         return partNumber;
@@ -25,6 +28,16 @@ public class ItemMasterHoldRequestDTO extends UserLoginResponseDTO{
     public void setHoldCheck(int value) {
         this.holdCheck = ItemMasterHoldCheck.forValue(value);
     }
+
+    public long getHoldsn() {
+        return holdsn;
+    }
+
+    public void setHoldsn(long holdsn) {
+        this.holdsn = holdsn;
+    }
+    
+    
     
     @Override
     public String toString(){

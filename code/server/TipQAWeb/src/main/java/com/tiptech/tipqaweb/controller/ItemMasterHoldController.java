@@ -1,5 +1,7 @@
+// LINT_TAG E03F891A6E03165E3254BB2396FB96C1E7C7FAC842CA11240730F3EC9C2B9BF0
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqaservices.dto.CreateOrUpdateItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldListResponseDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
@@ -49,4 +51,35 @@ public class ItemMasterHoldController {
         }
         return response;
     }   
+    
+    @RequestMapping(value = "itemMaster/getItemMasterHoldAuditList", method = RequestMethod.PUT)
+    public @ResponseBody ItemMasterHoldListResponseDTO getItemMasterHoldAuditList(@RequestBody ItemMasterHoldRequestDTO req){
+        ItemMasterHoldListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                return itemMasterHoldService.getItemMasterHoldAuditList(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ItemMasterHoldListResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }  
+    
+    @RequestMapping(value = "itemMaster/holdOrReleasePart", method = RequestMethod.PUT)
+    public @ResponseBody CreateOrUpdateItemMasterHoldRequestDTO holdOrReleasePart(@RequestBody CreateOrUpdateItemMasterHoldRequestDTO req){
+        CreateOrUpdateItemMasterHoldRequestDTO response = null;
+        try {
+            return itemMasterHoldService.createOrUpdateItemMaster(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CreateOrUpdateItemMasterHoldRequestDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    } 
+    
+    
+    
 }
