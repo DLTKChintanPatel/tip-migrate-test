@@ -1,4 +1,4 @@
-// LINT_TAG B8F8CF66DBEB26AFC86D9F85EEDD2F31E49C85776DE02087D527EF65AD768952
+// LINT_TAG 8B4ECC0F659F88420EA4FFF1D4376001651C16E87E5B2705017FC5A99A06AD23
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -19,8 +19,10 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
+import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -33,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.DefectFactoryRelDTO;
 import com.tiptech.tipqadatamodel.dto.DefectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationDefectRelDTO;
+import com.tiptech.tipqadatamodel.dto.FactoryDisposionCommentRelDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryOperationDataResponseDTO;
@@ -73,6 +76,9 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryDispCommentlRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryDispositionCommentDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryDispositionCommentRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -460,11 +466,11 @@ public class NonconformanceGeneralService extends BaseDAO {
         return response;
     }
     
-        public FactoryListResponseDTO getFactoryList(FactoryListRequestDTO request) {
+    public FactoryListResponseDTO getFactoryList(FactoryListRequestDTO request) {
         FactoryListResponseDTO response = new FactoryListResponseDTO();
 
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        List<NcGeneralFactoryDataDTO> factoryList = nonconformanceGeneralDAO.getFactoryList(request.getFactoryCode(), businessUnits);
+        List<NcGeneralFactoryDataDTO> factoryList = nonconformanceGeneralDAO.getFactoryList(request.getFactoryCode(), request.getFactoryDesc(), businessUnits);
         response.setFactoryList(factoryList);
 
         return response;
@@ -850,6 +856,74 @@ public class NonconformanceGeneralService extends BaseDAO {
 
         return response;
     }
+    
+    public FactoryDispositionCommentDataResponseDTO getFactoryDispCommentsData(FactoryListRequestDTO request) {
+        FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
+        List<FactoryDisposionCommentRelDTO> res = new ArrayList();
 
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+        List<NcStdDspToFct> factoryDispData = nonconformanceGeneralDAO.getFactoryDispCommentsData(request.getFactoryCode(), businessUnits);
+
+        for (int i = 0; i < factoryDispData.size(); i++) {
+            FactoryDisposionCommentRelDTO obj = new FactoryDisposionCommentRelDTO();
+            GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentData(factoryDispData.get(i).getUniquesn(), factoryDispData.get(i).getBusinessUnit());
+            PropertyHelper.copyProperties(factoryDispData.get(i), obj);
+            obj.setShortDesc(dispCommentData.getShortDesc());
+            obj.setStandDispMtsn(dispCommentData.getStandDispMtsn());
+            
+            if ((dispCommentData.getStandDispMtsn()) != 0) {
+                MemoRequestDTO memoReq = new MemoRequestDTO();
+                memoReq.setModuleType("NC");
+                memoReq.setMtsn(dispCommentData.getStandDispMtsn());
+                memoReq.setrStatus("A");
+                memoReq.setBusinessUnit(userInfo.getBusinessUnit());
+                MemoResponseDTO memoText = memoService.getMemoText(memoReq, dispCommentData.getBusinessUnit());
+                obj.setMemoText(memoText.getText());
+            }
+            obj.setAttachmentGrp(dispCommentData.getAttachmentGrp());
+            res.add(obj);
+        }
+        response.setFactoryDispositionData(res);
+
+        return response;
+    }
+
+    public FactoryDispositionCommentDataResponseDTO saveUpdateFactoryToDispComment(FactoryDispositionCommentRelSaveRequestDTO request) {
+        FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
+
+        for (int i = 0; i < request.getgFactoryDispositionRel().size(); i++) {
+             GStandardDisp dispCommentData = nonconformanceGeneralDAO.getDispCommentData(request.getgFactoryDispositionRel().get(i).getUniquesn(), request.getgFactoryDispositionRel().get(i).getBusinessUnit());
+            if (request.getOldRecordKey() != 0) {
+                nonconformanceGeneralDAO.deleteContractLocationData(request.getOldRecordKey());
+            }
+            if (!isNull(dispCommentData)) {
+                NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
+                PropertyHelper.copyProperties(request.getgFactoryDispositionRel().get(i), ncStdDspToFct);
+//                if(memo Text update){
+                    dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
+//                }
+
+                nonconformanceGeneralDAO.saveUpdateFactoryToDispComment(ncStdDspToFct);
+                nonconformanceGeneralDAO.saveUpdateStandardDispComment(dispCommentData);
+                FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+                factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+                response = getFactoryDispCommentsData(factoryListRequestDTO);
+            } else {
+                response.setMessage("ENTER_VALID_DISP_COMMENT");
+            }
+        }
+        return response;
+    }
+
+    public FactoryDispositionCommentDataResponseDTO deleteFactoryToDispositionComment(FactoryDispCommentlRelDeleteRequestDTO request) {
+        FactoryDispositionCommentDataResponseDTO response = new FactoryDispositionCommentDataResponseDTO();
+
+        nonconformanceGeneralDAO.deleteFactoryToDispositionComment(request.getNcStdDspToFctPk());
+        FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
+        factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
+        response = getFactoryDispCommentsData(factoryListRequestDTO);
+
+        return response;
+    }
 
 }

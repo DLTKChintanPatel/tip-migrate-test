@@ -1,4 +1,4 @@
-// LINT_TAG 234309B3497C3681CB5C887B2FDFC061F52E1BF2A8CC92D17A7B89BC0E90102C
+// LINT_TAG 8F2B4705074583C0F771160FC539EA9889CFBA96837616FF8763F55DF1CE2478
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
@@ -31,6 +31,9 @@ import com.tiptech.tipqaservices.dto.DefectLocationDefectRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryDefectDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryDispCommentlRelDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.FactoryDispositionCommentDataResponseDTO;
+import com.tiptech.tipqaservices.dto.FactoryDispositionCommentRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.FactoryOperationRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ProcessDefectDataResponseDTO;
@@ -418,7 +421,7 @@ public class NonconformanceGeneralController {
     FactoryListResponseDTO getFactoryList(@RequestBody FactoryListRequestDTO req) {
         FactoryListResponseDTO response = null;
         try {
-            if (req != null && req.validate()) {
+            if (req.validate()) {
                 response = nonconformanceGeneralService.getFactoryList(req);
             }
         } catch (Exception e) {
@@ -817,6 +820,55 @@ public class NonconformanceGeneralController {
             response = nonconformanceGeneralService.deleteProjectToNcrApprovalCode(req);
         } catch (Exception e) {
             response = new ProjectNcrApprovalDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ncGeneral/getFactoryDispCommentsData", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryDispositionCommentDataResponseDTO getFactoryDispCommentsData(@RequestBody FactoryListRequestDTO req) {
+        FactoryDispositionCommentDataResponseDTO response = null;
+        try {
+            if (req.getFactoryCode() != null && req.validate()) {
+                response = nonconformanceGeneralService.getFactoryDispCommentsData(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryDispositionCommentDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/saveFactoryToDispComment", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryDispositionCommentDataResponseDTO saveUpdateFactoryToDispComment(@RequestBody FactoryDispositionCommentRelSaveRequestDTO req) {
+        FactoryDispositionCommentDataResponseDTO response = null;
+        try {
+            if (req.getgFactoryDispositionRel() != null) {
+                response = nonconformanceGeneralService.saveUpdateFactoryToDispComment(req);
+            }
+        } catch (Exception e) {
+            response = new FactoryDispositionCommentDataResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ncGeneral/deleteFactoryToDispositionComment", method = RequestMethod.PUT)
+    public @ResponseBody
+    FactoryDispositionCommentDataResponseDTO deleteFactoryToDispositionComment(@RequestBody FactoryDispCommentlRelDeleteRequestDTO req) {
+        FactoryDispositionCommentDataResponseDTO response = null;
+        try {
+            response = nonconformanceGeneralService.deleteFactoryToDispositionComment(req);
+        } catch (Exception e) {
+            response = new FactoryDispositionCommentDataResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setMessage(e.getMessage());

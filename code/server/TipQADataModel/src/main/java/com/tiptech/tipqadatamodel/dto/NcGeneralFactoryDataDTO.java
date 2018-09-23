@@ -1,4 +1,4 @@
-// LINT_TAG D1FE08A7A513FB6346D32C3A0E3D91752DB37E28D640A9D6396E5D8A62C985C5
+// LINT_TAG 5CC85CC943C63BB9B39671BCEDB53372A9CA14B23CB0A5D078E7E7A04E2CDC1A
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class NcGeneralFactoryDataDTO {
     private String factoryCode;
+    private String factoryDesc;
     private String businessUnit;
 
     public String getFactoryCode() {
@@ -16,6 +17,14 @@ public class NcGeneralFactoryDataDTO {
 
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
+    }
+
+    public String getFactoryDesc() {
+        return factoryDesc;
+    }
+
+    public void setFactoryDesc(String factoryDesc) {
+        this.factoryDesc = factoryDesc;
     }
 
     public String getBusinessUnit() {
