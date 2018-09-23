@@ -1,4 +1,4 @@
-// LINT_TAG C0338914819F77027E09EBA060833B6FCA3219EDA662F326517CC06FE6E548F4
+// LINT_TAG 8C7AED2EC659E098830A7578DA07157FEFA3F11E116741FBD56CF4A0B7D181EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1412,7 +1412,7 @@ class NonconformanceController extends ComponentController {
         let uiElementsPks = {};
         for ( let element in this.lookUpUIElementById) {
             if( this.lookUpUIElementById[element].isCustomElement ) {
-                uiElementsPks[this.lookUpUIElementById[element].id] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                uiElementsPks[this.lookUpUIElementById[element].guiElementsPk] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 30BC17BBD68FCC63A49B23C74F0BF49BE543A9D9C8E6F1494E85F124DC469829
+// LINT_TAG A8F31C35BB77A07EDBA051C719CB2A265B767D73E0541CA68931741EC1AD0359
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1842,6 +1842,14 @@ class DataService {
 
     getNcTypeListForCodeMaintenance ( params ) {
         return this.doPut( 'maint/getNcTypeListForBU', params );
+    }
+
+    getCauseCodesForNcType ( params ) {
+        return this.doPut( 'nc/getCauseCodesForNcType', params );
+    }
+
+    getDispositionCodesForNcType ( params ) {
+        return this.doPut( 'nc/getDispositionCodesForNcType', params );
     }
 
     findSupplierList ( params ) {

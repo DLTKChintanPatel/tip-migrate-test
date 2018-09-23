@@ -1,4 +1,4 @@
-// LINT_TAG DE31EF3CB759F33E646A1CE035EB3D8CD7C0D66E41BE79E70B51775A553142E6
+// LINT_TAG 415464F08B81542BFA544146E6CA829219E346596E637EBF4D1C3559A87A36EA
 'use strict';
 
 class Enums {
@@ -278,6 +278,10 @@ class Enums {
         this.IP_COMMON_CRITERIA_LIST_GENERIC_NAME = "ipCommonCriteriaList";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER = "ipCommonCriteriaHistoryListGridContainer";
         this.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME = "ipCommonCriteriaHistoryList";
+
+        //NC Type
+        this.NC_TYPE_LIST_GRID_CONTAINER = "ncTypeListGridContainer"
+        this.NC_TYPE_LIST_GRID_GENERIC_NAME = "ncTypeList";
 
         //Item Master
         this.ITEM_MASTER_LIST_GRID_CONTAINER = "itemMasterListGridContainer";
