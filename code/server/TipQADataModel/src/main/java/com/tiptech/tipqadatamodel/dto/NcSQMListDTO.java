@@ -1,4 +1,4 @@
-// LINT_TAG 460DD8FF84256D50663B55D60FFB7C4BC8739AD7B655C803C0B088925024C2D1
+// LINT_TAG 9867ECD23FDA3D14ED31ED1035A2E111EDE759A1AC5D278A8ECDD8E202D6FAD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,7 @@ public class NcSQMListDTO {
     private String releasedBy;
     private String checkedStatus;
     private Boolean physicalAccountability;
+    private Long delayMin;
     private List<CustomDataDTO> additionalFields;
 
     public String getNcSupplier() {
@@ -556,6 +557,14 @@ public class NcSQMListDTO {
 
     public void setPartOnHold(String partOnHold) {
         this.partOnHold = partOnHold;
+    }
+
+    public Long getDelayMin() {
+        return delayMin;
+    }
+
+    public void setDelayMin(Long delayMin) {
+        this.delayMin = delayMin;
     }
 
     public List<CustomDataDTO> getAdditionalFields() {

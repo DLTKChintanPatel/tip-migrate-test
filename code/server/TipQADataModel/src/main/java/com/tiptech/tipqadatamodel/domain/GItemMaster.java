@@ -1,7 +1,9 @@
+// LINT_TAG 5FCB6F4A796DCF9078530EC4CD72B25F4D607297880F1EEC9A3E3B077F0BD15F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -24,6 +26,7 @@ public class GItemMaster  implements java.io.Serializable {
     private String invCode;
     private String partBuyer;
     private String partPlanner;
+    @JsonProperty("RStatus") 
     private String RStatus;
     private String prodGroup;
     private String routeCodeSn;

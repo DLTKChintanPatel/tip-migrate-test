@@ -1,4 +1,4 @@
-// LINT_TAG D70381E9BC98C9A66D596F0F9E9AEB9A8A2904C26A76B4CECED10A8E9DD59521
+// LINT_TAG A48C5F0C538DD354CD7022F2F8D3CFED9F876FD682D6F7172CBFA41DB498ECB5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.NcMultipleReceivers;
 import com.tiptech.tipqadatamodel.domain.NcMultipleWorkOrders;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
 import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
@@ -67,6 +68,7 @@ import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcType;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
+import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
@@ -78,6 +80,7 @@ import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SrSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
@@ -85,6 +88,9 @@ import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
@@ -130,6 +136,9 @@ import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCreateRequestDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
@@ -164,9 +173,11 @@ import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
+import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -817,6 +828,18 @@ public class NonconformanceService {
         }
 
         return aRequest;
+    }
+
+    public NcKeyDataGetResponseDTO getNcKeyData(NcKeyDataGetRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        NcKeyDataGetResponseDTO response = new NcKeyDataGetResponseDTO();
+        response.setKeyData(nonconformanceDAO.getNcKeyData(req.getNcsn(), businessUnitList));
+        return response;
+    }
+    
+    public BaseDTO updateNcKeyData(NcKeyDataUpdateListRequestDTO req) {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        return nonconformanceDAO.updateNcKeyData(req.getUpdates(), businessUnitList);
     }
 
     private long updateNonconformance(Nonconform updates, String... updateProperties) throws Exception {
@@ -3873,20 +3896,20 @@ public class NonconformanceService {
 
     }
 
-    public BaseDTO validateAssignToData(NcBaseDTO req) throws Exception{
+    public BaseDTO validateAssignToData(String loginId) throws Exception{
         BaseDTO response = new BaseDTO();
-        if(!isNull(req.getLoginId())){
+        if(!isNull(loginId)){
             String bu = userInfo.getBusinessUnit();
-            if((req.getLoginId().equals(req.getLoginId().toLowerCase()))){
-                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(req.getLoginId(), bu);
-                AcIds acIds = businessUnitDAO.getAcIds(req.getLoginId());
+            if((loginId.equals(loginId.toLowerCase()))){
+                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, bu);
+                AcIds acIds = businessUnitDAO.getAcIds(loginId);
                 if( isNull(acIdsBum) || !acIds.getRStatus().equals("A") ) {
                     response.setMessage("INVALID_LOGINID");
                 }
             }
-            else if((req.getLoginId().equals(req.getLoginId().toUpperCase()))){
+            else if((loginId.equals(loginId.toUpperCase()))){
                 List<String> buList = businessUnitService.getBusinessUnitList(bu);
-                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getLoginId());
+                GApprGroups gApprGroupsRecord = gApprovalGroupsDAO.getGApprovalGroups(buList, loginId);
                 if( isNull(gApprGroupsRecord) || !gApprGroupsRecord.getRStatus().equals("A") ){
                     response.setMessage("INVALID_APPR_GROUP");
                 }
@@ -4855,6 +4878,60 @@ public class NonconformanceService {
         }
         
         
+        return response;
+    }
+
+    public NcProcessReportTypeListResponseDTO getNcProcessReportTypeList(BaseRequestDTO req){
+        NcProcessReportTypeListResponseDTO response = new NcProcessReportTypeListResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        response.setProcessReportList(nonconformanceDAO.getNcProcessReportTypeList(businessUnits));
+        return response;
+    }
+    
+    public NcProcessReportTypeResponseDTO saveUpdateNcProcessReportType(NcProcessReportTypeRequestDTO req) throws InvalidParameterException, IOException, Exception{
+        NcProcessReportTypeResponseDTO response = new NcProcessReportTypeResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        NcProcessReport processReport = nonconformanceDAO.getNcProcessReportType(req.getProcessRecord().getNcRptType(), businessUnits);
+        
+        if(req.isDelete()){
+            List<NcTypeRptTypeRel> typeRel = nonconformanceDAO.getNcProcessReportTypeRel(req.getProcessRecord().getNcRptType(), businessUnits);
+            if(typeRel.size() > 0){
+                response.setMessage("NC_REPORT_USED_IN_TYPE");
+                List<String> ncTypeList = new ArrayList<>();
+                for(NcTypeRptTypeRel temp: typeRel){
+                    ncTypeList.add(temp.getNcType());
+                }
+                response.setTypeList(ncTypeList);
+            }
+            else{
+                nonconformanceDAO.deleteNcProcessReportType(req.getProcessRecord());
+            }
+            return response;
+        }
+        
+        if(processReport != null && req.isIsNew()){
+            response.setMessage("DUPLICATE_NC_PROCESS_REPORT_TYPE");
+            return response;
+        }
+        
+        if(req.isClosingEdited()){
+            req.getProcessRecord().setCloseMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getClosingMemo(), req.getProcessRecord().getCloseMtsn()));
+        }
+        
+        if(req.isFooterEdited()){
+            req.getProcessRecord().setPageFooterMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getFooterMemo(), req.getProcessRecord().getPageFooterMtsn()));
+        }
+        
+        if(req.isHeaderEdited()){
+            req.getProcessRecord().setPageHeaderMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getHeaderMemo(), req.getProcessRecord().getPageHeaderMtsn()));
+        }
+        
+        if(req.isIntroductionEdited()){
+            req.getProcessRecord().setIntroMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getIntroductionMemo(), req.getProcessRecord().getIntroMtsn()));
+        }
+        
+        nonconformanceDAO.updateSaveNcProcessReportType(req.getProcessRecord(), req.isIsNew());
+        response.setProcessRecord(nonconformanceDAO.getNcProcessReportType(req.getProcessRecord().getNcRptType(), businessUnits));
         return response;
     }
 

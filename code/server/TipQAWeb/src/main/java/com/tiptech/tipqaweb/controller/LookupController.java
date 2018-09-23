@@ -1,3 +1,4 @@
+// LINT_TAG 94E30CFD677827038E911E2F0A994C2921B77C3E39DC047CF1D31068647FE617
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,6 +62,8 @@ import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
@@ -800,6 +803,19 @@ public class LookupController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new FindManufacturerResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/find/countryCode", method = RequestMethod.PUT)
+    public @ResponseBody FindFormCountryCodeListResponseDTO fineCountryCodes(@RequestBody FindFormCountryCodeListRequestDTO req) throws Exception{
+        FindFormCountryCodeListResponseDTO response = null;
+        try {
+            response = lookupService.getCountryCodeList(req);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new FindFormCountryCodeListResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

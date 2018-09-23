@@ -1,3 +1,4 @@
+// LINT_TAG F2D027E79D91F189A25583B6049A8D6AF47DAF9B9CB8B3C81EB6088A4963B3BB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -9,7 +10,9 @@ import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 import static java.util.Objects.isNull;
 import java.util.regex.Pattern;
 
@@ -89,7 +92,7 @@ public class SerialNumberRangeTest {
         this.localTestRanges( "4DJ5144D", "4DJ5154D", 2, "4^^###4D", "Pattern 4^^###4D" );
         this.localTestRanges( "10AY", "10BC", 5, "##^^", "Pattern ##^^" );
         this.localTestRanges( "AA10", "AA13", 4, "^^##", "Pattern ^^##" );
-        this.localTestRanges( "SN95", "SN105", 11, "SN?", "Pattern SN?" );
+        this.localTestRanges( "SN095", "SN105", 11, "SN?", "Pattern SN?" );
         this.localTestRanges( "AA-101", "AA-102", 2, "AA-###", "Pattern AA-###" );
     }
 

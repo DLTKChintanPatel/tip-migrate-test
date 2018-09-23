@@ -1,4 +1,4 @@
-// LINT_TAG CF4A6241B6CAD73121ED4BC3D37FDEDF4507BA4F7A67D827D29AF5D271A9CFB7
+// LINT_TAG 9BF7572EB3711D482C63AB60EAFC1700452CB7E879F5362725582539C27D7FCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GContract;
+import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectLocation;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -129,6 +131,8 @@ import com.tiptech.tipqaservices.dto.FindAssigneeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormInspectionSkillLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormAltItemResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormCauseCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListRequestDTO;
+import com.tiptech.tipqaservices.dto.FindFormCountryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormIpCommonCriteriaResponseDTO;
@@ -282,6 +286,9 @@ public class LookupService {
     @Autowired
     private AttachmentsDAO attachmentsDAO;
 
+    @Autowired
+    private CountryCodeDAO countryCodeDAO;
+        
     @Autowired
     private MemoService memoService;
 
@@ -829,6 +836,13 @@ public class LookupService {
         FindFormPartCriticalityListResponseDTO response = new FindFormPartCriticalityListResponseDTO();
         List<FindFormPartCriticalityResponseDTO> partCriticalityList = partCriticalityDAO.getPartCriticalityList(req);
         response.setPartCriticalityList(partCriticalityList);
+        return response;
+    }
+    
+    public FindFormCountryCodeListResponseDTO getCountryCodeList(FindFormCountryCodeListRequestDTO req) {
+        FindFormCountryCodeListResponseDTO response = new FindFormCountryCodeListResponseDTO();
+        List<GCountryCode> countryCodeList = countryCodeDAO.getCountryCodeList(req.getCountryCode(), req.getCountryName());
+        response.setgCountryCodeList(countryCodeList);
         return response;
     }
 
