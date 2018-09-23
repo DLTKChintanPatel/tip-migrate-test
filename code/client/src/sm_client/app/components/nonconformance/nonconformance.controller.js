@@ -1,4 +1,4 @@
-// LINT_TAG C0338914819F77027E09EBA060833B6FCA3219EDA662F326517CC06FE6E548F4
+// LINT_TAG C992CDC012CADCEA0FF15BE76FEB34B98B3668C2E6B6BAD9D4083AFBF892B09C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -47,10 +47,10 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
 
         this.setReassignButton();
-
+        let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
-            this.vari = this.dataService.returnLanguage();
-        } );
+            self.vari = self.dataService.returnLanguage();
+        });
 
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
             $state.go( this.$state.previousState.name );

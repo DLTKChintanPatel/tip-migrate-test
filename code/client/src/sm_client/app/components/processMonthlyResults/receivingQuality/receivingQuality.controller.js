@@ -1,3 +1,4 @@
+// LINT_TAG BBBED2AA0339E4E5E9D63B8C8B034C96BA8D624943AB48EB644606669D1D26B4
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -9,10 +10,7 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingQualityService, $state, $stateParams, $q, $scope, $timeout);
 
         this.vari = this.dataService.returnLanguage();
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
-        });
-
+        let self = this;
         this.domain = processmonthlyresultsdomain;
         this.receivingQualityService = receivingQualityService;
         this.gridContainer = 'gridContainer';
@@ -21,14 +19,16 @@ class ReceivingQualityController extends ProcessMonthlyResultsController {
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+        });
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
         this.activate(self);
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;

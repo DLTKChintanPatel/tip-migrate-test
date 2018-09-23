@@ -1,3 +1,4 @@
+// LINT_TAG 681EED1ECA048101C4A808F75BF93A345DE040FA7AA7BE63FF9C2AB2238FD09A
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -32,9 +33,9 @@ class ViewMonthlyResultsController extends SupplierManagementController{
         if (this.userData.restrictSupplier) {
             this.userCanEdit = false;
         }
-       
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });      
         
         

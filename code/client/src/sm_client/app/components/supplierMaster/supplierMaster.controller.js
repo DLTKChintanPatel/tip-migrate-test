@@ -1,3 +1,4 @@
+// LINT_TAG 1F0C1E3F63DF493C0505D85E61EC69D35CE3C35660E201DCD8A3F171A4711A2A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -18,8 +19,9 @@ class SupplierMasterController extends ComponentController{
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false;
         this.buildAccessMap();
 
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });
 
         $scope.$on('tip:logout', (event) => {

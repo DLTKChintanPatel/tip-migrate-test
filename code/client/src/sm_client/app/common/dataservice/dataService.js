@@ -1,4 +1,4 @@
-// LINT_TAG C8781C5C8BFD26C89530E5C104B9491CD22686C8F27761B2A4427BA842178AD0
+// LINT_TAG A6E5E389982588B4971565A6B7F33D292219A115E9A504794245A4EBD7507C47
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -181,7 +181,6 @@ class DataService {
     }
 
     updateLanguagePreferanceToDB ( language ) {
-        this.MRU.language = language;
         let lang = {
             "language": language
         };

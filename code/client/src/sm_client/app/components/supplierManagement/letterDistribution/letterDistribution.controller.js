@@ -1,3 +1,4 @@
+// LINT_TAG F57EFE44E1F78C30E44C7D9872D5FFC4E876333874A9EC1A753EA5500249CC9A
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -22,8 +23,9 @@ class LetterDistributionController extends SupplierManagementController{
         this.siteCode = '<ALL>';
         this.clear();
         
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
          
         this.getSetupData();    

@@ -1,3 +1,4 @@
+// LINT_TAG 8CB38B8E80419F5834DF98C6D9F9D3BE12B0F512BE0C2467780EC4C0D1D18598
 'use strict';
 
 class documentViewerListService {
@@ -202,7 +203,8 @@ class documentViewerListService {
             {
                 alignment: "center",
                 dataField: '', // NEED TO FIND
-                caption: lang.DISPLAY_DOC_PAST_DUE_DATE
+                caption: lang.DISPLAY_DOC_PAST_DUE_DATE,
+                width: 200
             },
             {
                 alignment: "center",

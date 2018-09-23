@@ -1,3 +1,4 @@
+// LINT_TAG 5DA8518D56DFE5A59D75541FD7B0C8E6B021A37232B3DEF693EB929DD8B33841
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -16,7 +17,7 @@ class SupplierCategoryController extends ComponentController {
         this.$compile = $compile;
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
+        let self = this;
         this.goingToState = null;
         this.domain = suppliercategorydomain;
         /*Based on menu item access set following flag*/
@@ -38,8 +39,8 @@ class SupplierCategoryController extends ComponentController {
             this.initLanguage($timeout);
         }
         this.supplierCategoryService = supplierCategoryService;
-        $scope.$on('UPDATE_LANG', function (event, arg) {
-            this.vari = this.dataService.returnLanguage();
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
         });
 
         this.partNumberValidations = ["L", "V"];
@@ -170,7 +171,6 @@ class SupplierCategoryController extends ComponentController {
             this.qicWeightsGridConfig = this.getQualitativeScaleFactorsGridConfig(this); //Need to pass this variable to access scope in customizeColumns property
 
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.setLanguageAfterInit();
@@ -887,7 +887,7 @@ class SupplierCategoryController extends ComponentController {
             } else {
                 defer.resolve();
             }
-        });;
+        });
     }
 
     donotUpdatePnCert() {

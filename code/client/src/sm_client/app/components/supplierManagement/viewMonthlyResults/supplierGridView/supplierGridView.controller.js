@@ -1,3 +1,4 @@
+// LINT_TAG 9B4B6E7A495C1A45CBC329365C45C4431DD0DEAE3417140ADCE5E781FB7CB053
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -28,7 +29,8 @@ class SupplierGridViewController extends ViewMonthlyResultsController{
         this.gridcanedit = false;  
         
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
         }); 
 
         $log.info("listLoaded: " + this.supplierGridViewService.listLoaded);

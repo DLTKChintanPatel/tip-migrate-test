@@ -1,4 +1,4 @@
-// LINT_TAG 59B6762DF8E7CC8761CC709993E5CD3D8AE93BADCEF8036D680AF6783DE28CC4
+// LINT_TAG 93644D385DC0A5EA86A684A6A8CAFA30162F574A1329AC35BD1FB9E030522351
 'use strict';
 import $log from 'hlog';
 
@@ -34,7 +34,22 @@ class OperationToCommonCriteriaService {
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
                 "caption":      lang.SPECIFIC_CRIT_CODE,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : null
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                /*cellTemplate = (container, options) => {
+                    if (options.data.criteriaCode) {
+                        container.append(`${options.data.criteriaCode} `);
+                    } else {
+                        container.append(`${""} `);
+                    }
+                   container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                    
+                },
+                validationRules = [
+                    {
+                        type: "required",
+                        message: self.vari[0].ENTER_VALID_CRITERIA_CODE
+                    },
+                ]*/
             },
             {
                 "alignment":    'center',
