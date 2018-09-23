@@ -1,3 +1,4 @@
+// LINT_TAG 7C044F582E345291AFE1FA1ABE6FFEC9399C6CCBF40E0CDE093C0B31FFD36F7C
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.ItemDAO;

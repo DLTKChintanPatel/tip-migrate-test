@@ -1,3 +1,4 @@
+// LINT_TAG F494A1E924CE9F518087458A5755E4570DE10B4F289A0F1546E7DDF737BCCD71
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
@@ -9,7 +10,9 @@ import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 import static java.util.Objects.isNull;
 import java.util.regex.Pattern;
 

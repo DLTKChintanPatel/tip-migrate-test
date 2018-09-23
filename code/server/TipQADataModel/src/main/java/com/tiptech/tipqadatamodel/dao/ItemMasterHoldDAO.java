@@ -1,10 +1,9 @@
+// LINT_TAG B4031702DA0B0765F01B2AB1C216726A73A92F9AA218809DEA9D1F527C0C688
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHold;
 import com.tiptech.tipqadatamodel.domain.GItemMasterHoldAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;

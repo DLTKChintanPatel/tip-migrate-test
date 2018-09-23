@@ -1,3 +1,4 @@
+// LINT_TAG EDBC56515C8FCA7D64BB0B6FFFFF8990A36D90F755447FD1690E949C6B90E049
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +21,6 @@ import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.CreateOrUpdateOpportunityCountRequestDTO;
 import com.tiptech.tipqaservices.dto.GetAlternatePartListRequestDTO;
@@ -222,7 +222,7 @@ public class ItemMasterService {
         List<GPnToOperation> gPnToOperationRequestList =  request.getgPnToOperationList();
         for(GPnToOperation element: gPnToOperationRequestList){
             if(!isNull(element.getIsNew()) && element.getIsNew()){
-                if(!StringHelper.isNullorEmpty(element.getOperationCode())){
+                if(!isNullorEmpty(element.getOperationCode())){
                     if(element.getOperationCode().contains("%") || element.getOperationCode().contains("_")){
                         response.setMessage("INVALID_OPERATION");
                         return response;
@@ -233,7 +233,7 @@ public class ItemMasterService {
                         return response;
                     }
                 }
-                if(!StringHelper.isNullorEmpty(element.getProcessCode())){
+                if(!isNullorEmpty(element.getProcessCode())){
                     if(element.getProcessCode().contains("%") || element.getProcessCode().contains("_")){
                         response.setMessage("INVALID_PROCESS_CODE");
                         return response;
@@ -252,7 +252,7 @@ public class ItemMasterService {
                 }
             }
             
-            if(!StringHelper.isNullorEmpty(element.getEmailTo())){
+            if(!isNullorEmpty(element.getEmailTo())){
                 if(element.getEmailTo().contains("%") || element.getEmailTo().contains("_")){
                     response.setMessage("INVALID_LOGINID");
                     return response;

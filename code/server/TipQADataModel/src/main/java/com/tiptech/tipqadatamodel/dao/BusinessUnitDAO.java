@@ -1,3 +1,4 @@
+// LINT_TAG 6924AB12F791FDE4D95034CBB3977D55D2CF2A5BD3A2DEFF9AD5252A62EC711A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
