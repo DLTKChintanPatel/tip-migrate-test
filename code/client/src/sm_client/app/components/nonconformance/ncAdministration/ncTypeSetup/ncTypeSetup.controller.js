@@ -1,4 +1,4 @@
-// LINT_TAG E8A512ADE4019A36683BD87680DC27827283C0DBD2205F12917E281759431A7E
+// LINT_TAG C48F31048568272120869C8CD104E63F032B32BB4727C7205BA7D28608C32859
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,6 +14,10 @@ class NcTypeSetupController extends ComponentController {
         this.ncscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
+        
+        if ( !this.vari ) {
+            this.initLanguage( $timeout );
+        }
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "ncCauseCorrective tip:logout" );
@@ -28,6 +32,87 @@ class NcTypeSetupController extends ComponentController {
                 this.springlogout();
             }
         } );
+        
+        // $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        //     self.loadData();
+        // } );
+        // $scope.$on( 'SAVE_DATA', function ( event, arg ) {
+        //     self.addCustomElement();
+        // } );
+        // $scope.$on( 'CANCEL_DATA', function ( event, arg ) {
+        //     self.cancelChanges();
+        // } );
+        // $scope.$on( 'CREATE_SEGMENT', function ( event, arg ) {
+        //     self.initNew();
+        // } );
+        // $scope.$on( 'DELETE_SEGMENT', function ( event, arg ) {
+        //     self.deleteCustomElement();
+        // } );
+    }
+
+    // save data
+    saveData(){
+        this.ncscope.$broadcast('SAVE_DATA');
+    }
+
+    cancelData(){
+        this.domain.resetNcType();
+        this.ncscope.$broadcast('CANCEL_DATA');
+    }
+
+    createNewNcType(){
+        this.domain.setDefaults();
+        this.ncscope.$broadcast('CREATE_NC_TYPE');
+    }
+
+    deleteNcType(){
+        this.ncscope.$broadcast('DELETE_NC_TYPE');
+    }
+
+    prevRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.ncType = record;
+        this.domain.ncTypeOriginal = angular.copy(this.domain.ncType);
+        this.ncscope.$broadcast('RECORD_CHANGED');
+    }
+
+    allowPrev () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+    }
+
+    dataModified() {
+        this.domain.saveDataDisable = false;
     }
 }
 

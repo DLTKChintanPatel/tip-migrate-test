@@ -1,9 +1,13 @@
-// LINT_TAG 69BF0C09B33D7C7021D25EBD1E9388C200138FCBF1627ED780070155CD07FF3B
+// LINT_TAG 9B3525F29C06B7DD6738C20D46E13AEE4F94BF77168FE6A59E447E83C64E25D5
 'use strict';
 
 class itemMasterListService {
     constructor ( dataService ) {
         this.dataService = dataService;
+    }
+
+    massUpdateItemMaster(request){
+        return this.dataService.massUpdateItemMaster(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

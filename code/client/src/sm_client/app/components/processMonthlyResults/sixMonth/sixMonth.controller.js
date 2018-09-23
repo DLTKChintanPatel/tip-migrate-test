@@ -1,3 +1,4 @@
+// LINT_TAG D5AE8018E857E6F45A6C35B9C49BCEEA49697E9D1B99A2B6A5091DAC1BB5CF85
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -8,9 +9,10 @@ class SixMonthController extends ProcessMonthlyResultsController {
     constructor(sixMonthService, dataService, $state, processmonthlyresultsdomain, $stateParams, $q, $scope, $timeout) {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, sixMonthService, $state, $stateParams, $q, $scope, $timeout);
 
-        this.vari = this.dataService.returnLanguage();  
+        this.vari = this.dataService.returnLanguage();
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         }); 
         
         this.domain = processmonthlyresultsdomain;

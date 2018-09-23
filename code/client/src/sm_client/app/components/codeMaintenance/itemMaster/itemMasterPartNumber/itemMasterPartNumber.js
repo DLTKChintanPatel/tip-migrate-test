@@ -1,4 +1,4 @@
-// LINT_TAG 89D75C7C4F073D3E5C1E4A6FE63F73CFDA8BE40404D6684E30DD44A4CDA448E0
+// LINT_TAG FAAF874E25F72B22DF2465F277AD71E6F945769F9F1F076CE336FC8113961B25
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,11 +14,14 @@ import productSubGroupFindForm from '../../../common/productSubGroupFindForm/pro
 import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';
 import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
+import partCriticalityFindForm from '../../../common/partCriticalityFindForm/partCriticalityFindForm'
+import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm'
 
 let itemMasterPartNumber = angular.module('itemMasterPartNumber', [
     'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
     'partnumberfindform','customerfindform','productgroupfindform','productsubgroupfindform','routecodefindform',
-    'partgroupfindform'
+    'partgroupfindform','commodityfindform','partcriticalityfindform','infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

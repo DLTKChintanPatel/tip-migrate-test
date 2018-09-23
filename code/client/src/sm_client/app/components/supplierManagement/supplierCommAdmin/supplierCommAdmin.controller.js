@@ -1,3 +1,4 @@
+// LINT_TAG 460FF21990104373271AEDC9887156B87EA2CA7DBAC15E1843977FD2138DC88A
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
@@ -13,8 +14,9 @@ class SupplierCommAdminController extends SupplierManagementController{
         this.vari = this.dataService.returnLanguage();  
         
 
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });
 
     }

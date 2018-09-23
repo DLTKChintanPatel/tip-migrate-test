@@ -1,3 +1,4 @@
+// LINT_TAG 85C7D0C7A431CC5FED8E5458D3ECD28F91AA982B82C2C5538E991C824D3153A
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
@@ -12,8 +13,9 @@ class VmrQueryBuildController extends ViewMonthlyResultsController{
         this.vmrQueryBuildService = vmrQueryBuildService;   
         this.vari = this.dataService.returnLanguage();    
         
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });  
         
         if ( !this.userCanEdit ) {

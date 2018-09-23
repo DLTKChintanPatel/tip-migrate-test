@@ -1,4 +1,4 @@
-// LINT_TAG 83F3A34C38F133BD6004BD60A633216AFC4010732F2D4EA3CB6357F4F5AAAF8
+// LINT_TAG B2898A621A3C2C0E9868DEBE2F066AE69BFC43E028A16AA918A3491AB6F1DFA2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -217,7 +217,6 @@ class AppController extends ComponentController {
         //     }
         // }
         // this.isSFS = false;
-        // $timeout(function(){self.setInitialData();self.setHeaderFooterInfo();},10000);
         Layout.init();
         this.dropdownSettings = {
             "scrollableHeight": '300px',
@@ -241,39 +240,6 @@ class AppController extends ComponentController {
             return dashboardQueries;
         };
 
-        this.setInitialData = () => {
-            this.MRUData = this.dataService.getMRU().workorder;
-            this.vari = this.dataService.returnLanguage();
-            $("#txtworkOrder").removeAttr("readonly");
-            $("#refreshImage").removeClass("inactiveLink");
-        };
-
-        this.setHeaderFooterInfo = () => {
-            this.headerBusinessUnitImage = this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage ? "data:image/jpg;base64," + this.dataService.getUser().getUserData().businessUnitObj.reportHeaderImage : "images/default.png";
-            this.userObj.loginId = this.dataService.getUser().getUserData().loginId;
-            this.userObj.businessUnit = this.dataService.getUser().getUserData().businessUnitObj.businessUnit;
-            this.userObj.businessUnitDesc = this.dataService.getUser().getUserData().businessUnitObj.businessUnitDesc;
-            this.companyName = this.dataService.getUser().getUserData().businessUnitObj.businessName;
-        };
-
-        //this.loginId = super.getUser().getUserData().loginId;  uncomment when log in done
-        //this.BU = super.getUser().getUserData().businessUnit;  uncomment when log in done
-
-        // let userObj = dataService.getUserFromServer();
-        // dataService.setUser(userObj);
-        // console.log("User obj" + userObj);
-        $(document).on('UPDATE_HEADER_AND_FOOTER_LANGUAGE', () => {
-            console.log("UPDATE_HEADER_AND_FOOTER_LANGUAGE");
-            self.setInitialData();
-            self.setHeaderFooterInfo();
-        });
-        $(document).delegate('#txtworkOrder', 'keydown', (e) => {
-            var keyCode = e.keyCode || e.which;
-            if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault();
-                this.getWorkOrderList();
-            }
-        });
         $(document).on('FORCE_PASSWORD_CHANGE', () => {
             this.frcPasswordChange = true;
             this.cleanData();
@@ -368,7 +334,7 @@ class AppController extends ComponentController {
                     }
                     this.dataService.setLanguage(result.data);
                     this.dataService.updateLanguagePreferanceToDB(this.languageLocaleCode);
-                    this.setInitialData();
+                    this.vari = this.dataService.returnLanguage();
                     angular.element("#selectLang").modal("hide");
                     super.updateLang();
                 });
@@ -394,7 +360,6 @@ class AppController extends ComponentController {
                     this.dataService.getUser().setUserData(result.data);
                     console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
                     this.userData = this.dataService.getUser().getUserData();
-                    this.setHeaderFooterInfo();
                     super.updateUserData(this.newBU);
                     angular.element("#selectBU").modal("hide");
                     document.getElementById("defaultBUBtn").disabled = true;
@@ -2546,6 +2511,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap["NCtsDisposition349"] ? this.userData.menuAccessMap["NCtsDisposition349"].accessType : "N"
                                     },
                                     {
+                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
+                                        "name": "Item Master",
+                                        "url": "app.itemmaster.itemmasterquery",
+                                        "accessType":  this.userData.menuAccessMap["NCfrmGItemMaster188"]? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                    },
+                                    {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskCode188'),
                                         "name": lang.TASK_CODE,
                                         "url": "app.codemaintenance.taskcode.taskcodequery",
@@ -2586,10 +2557,10 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible": this.userCanViewPage('NCfrmGItemMaster188'),
-                                        "name": "Item Master",
-                                        "url": "app.itemmaster.itemmasterquery",
-                                        "accessType": this.userData.menuAccessMap["NCfrmGItemMaster188"] ? this.userData.menuAccessMap["NCfrmGItemMaster188"].accessType : "N"
+                                        "isVisible": this.userCanViewPage('NCfrmNcProcessRptSetup372'),
+                                        "name": lang.NC_PROCESS_REPORT_TYPE,
+                                        "url": "app.ncprocessreporttype.ncprocessreporttypelist",
+                                        "accessType": this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"] ? this.userData.menuAccessMap["NCfrmNcProcessRptSetup372"].accessType : "N"
                                     },
                                     {
                                         "isVisible": true,

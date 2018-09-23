@@ -1,4 +1,4 @@
-// LINT_TAG B15CCFE96DFBEAADCB4B70ECB183AD24A19E91BFA96155FE7CA2E8F95DF21347
+// LINT_TAG CA13DC18463985992F10F55EECF3FB7080E9595899454B1B6FC61A57842D203F
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,7 +6,7 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import factoryToDispositionRelationResultComponent from './factoryToDispositionRelationResult.component';
 import factoryToDispositionRelationResultService from './factoryToDispositionRelationResult.svc';
-import OperationFindForm from '../../../../../common/operationFindForm/operationFindForm';
+import StandardDispositionFindForm from '../../../../../common/standardDispositionFindForm/standardDispositionFindForm.controller';
 
 let factorytodispositionrelationresult = angular.module( 'factorytodispositionrelationresult', [
     'ui.router',

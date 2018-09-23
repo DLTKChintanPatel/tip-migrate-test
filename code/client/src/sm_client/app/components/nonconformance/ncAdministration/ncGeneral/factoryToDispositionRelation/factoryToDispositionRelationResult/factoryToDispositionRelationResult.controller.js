@@ -1,8 +1,8 @@
-// LINT_TAG B9AA1DB528F3F4A1775A22879565C44DD447230808E7EB1E7A4874C4E64ABFBA
+// LINT_TAG E937B306EE5407CFDCEA38602C322356F1A523E073765D53AA48F6E6C1EE0360
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
-import { openOperationFindForm } from '../../../../../common/operationFindForm/operationFindForm.controller';
+import { openStandardDispositionFindForm } from '../../../../../common/standardDispositionFindForm/standardDispositionFindForm.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 
@@ -319,46 +319,38 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     }
 
     //Find Form Start
-   /*  openGridOperationFindForm(index) {
+    openGridOperationFindForm(index) {
 
         let datagrid = getGridInstance(this.gridListContainer);
         this.OperationGridkey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.factoryToDispositionRelationGridData);
         this.oldRecord = this.OperationGridkey;
 
-        let findFormParams = {};
-        findFormParams.appliesTo = [];
-        findFormParams.appliesTo.push( "APPLIES_TO_NC" );
-
         this.multiSelectDispCommentFindForm = false;
-        angular.element('#OperationFind').modal('show');
-        openOperationFindForm(this, findFormParams, false);
+        angular.element('#dispositionDataQuery').modal('show');
+        openStandardDispositionFindForm(this, false);
     }
 
-    openOperationFindForm() {
-        angular.element('#OperationFind').modal('show');
-        let findFormParams = {};
-        findFormParams.appliesTo = [];
-        findFormParams.appliesTo.push( "APPLIES_TO_NC" );
+    openStandardDispositionFindForm() {
+        angular.element('#dispositionDataQuery').modal('show');
 
         this.multiSelectDispCommentFindForm = true;
-        openOperationFindForm(this, findFormParams, true);
+        openStandardDispositionFindForm(this, true);
     }
 
-    selectOperationFind(data) {
-        angular.element('#OperationFind').modal('hide');
+    standardDispositionFindFormGridClickOK(data) {
+        angular.element('#dispositionDataQuery').modal('hide');
         if (this.multiSelectDispCommentFindForm) {
             this.saveFactoryToDispositionRel(data);
         } else {
-            this.OperationGridkey.operationCode = data[0].operationCode;
-            this.OperationGridkey.operationDesc = data[0].operationDesc;
+            this.OperationGridkey.shortDesc = data[0].shortDesc;
             this.OperationGridkey.whoModified = this.userData.loginId;
             this.OperationGridkey.dateModified = this.getCurrentDate();
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
 
-    } */
+    }
     //Find Form End
 
     saveFactoryToDispositionRel(data) {

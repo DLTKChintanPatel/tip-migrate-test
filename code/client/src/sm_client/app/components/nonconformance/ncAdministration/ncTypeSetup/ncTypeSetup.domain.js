@@ -1,4 +1,4 @@
-// LINT_TAG 478AD85D70978E8AED35FCD6C13F854EFE2664C6D2146AA05AE34089A9230EC2
+// LINT_TAG 2B2707CB8AFFB26535E6B181CB814530FC1318CE8D279F91C9E26F4DABA64004
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -11,6 +11,7 @@ class ncTypeSetupDomain{
         this.ncTypeHist = {};
         this.ncTypeNameList = [];
         this.edited = false;
+        this.saveDataDisable = true;
     }
 
     /**Call on new NC Type creation */
@@ -380,10 +381,18 @@ class ncTypeSetupDomain{
             "rnmbrValidate": "D"
         }
     }
+
+    setNcType( ncType ) {
+        this.ncType = ncType;
+        this.originalNcType = angular.copy( ncType );
+        this.editedNcType = {};
+        this.edited = false;
+        this.saveDataDisable = true;
+    }
     
     resetNcType(){
         if(this.originalNcType.typeCode != null){
-            this.ncType = this.originalNcType;
+            this.ncType = angular.copy(this.originalNcType);
         }else{
             this.ncType = {
                 autoAssignTaskplanWcl: 'F'
@@ -391,11 +400,14 @@ class ncTypeSetupDomain{
             this.setDefaults();
         }
         this.editedNcType = {};
+        this.edited = false;
+        this.saveDataDisable = true;
     }
     //used to set message on save
     setEditedNcType(param, value){
         this.editedNcType[param] = value;
         this.edited = true;
+        this.saveDataDisable = false;
     }
 
     setNcTypeAndEditedType(param, value){

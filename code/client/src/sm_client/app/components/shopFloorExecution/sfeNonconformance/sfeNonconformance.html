@@ -43,7 +43,8 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseNc()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
             </div>
 		</div>
 
@@ -332,6 +333,40 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.ncSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.ncSubscriptionClickCancel()">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].MODIFY_KEY_DATA}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row" style="margin-bottom: 15px;">
+                        <div class="pull-right">
+                            <button class="btn" title="Beginning" ng-disabled="!vm.allowKeyDataFirst()" ng-click="vm.firstKeyData()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                            <button class="btn" title="Back" ng-disabled="!vm.allowKeyDataPrev()" ng-click="vm.prevKeyData()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                            <button class="btn" title="Forward" ng-disabled="!vm.allowKeyDataNext()" ng-click="vm.nextKeyData()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                            <button class="btn" title="End" ng-disabled="!vm.allowKeyDataLast()" ng-click="vm.lastKeyData()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                            <button class="btn" title="Save" ng-disabled="!vm.canSaveKeyData()" ng-click="vm.saveKeyData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                            <button class="btn" title="Cancel" ng-disabled="!vm.canCancelKeyData()" ng-click="vm.cancelKeyDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                        </div>
+                </div>
+                <div class="row">
+                    <tipgrid
+                        gridcontainer="vm.keyDataGridContainer"
+                        gridconfig="vm.keyDataGridConfig"
+                        results="vm.keyDataGridData"
+                        gridcanedit="true">
+                    </tipgrid>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.modifyKeyDataClickOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.modifyKeyDataClickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

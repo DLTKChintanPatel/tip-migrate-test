@@ -1,3 +1,4 @@
+// LINT_TAG 3AA28315947252ECD29CF646B7481CEC0801C6A2214891B9097AB20F86A12024
 'use strict';
 import $log from 'hlog';
 import ProcessMonthlyResultsController from '../processMonthlyResults.controller';
@@ -9,19 +10,16 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         super('processMonthlyResults', dataService, processmonthlyresultsdomain, receivingDeliveryService, $state, $stateParams, $q, $scope, $timeout);
         
         this.vari = this.dataService.returnLanguage();  
-        $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });  
-
+        
         this.receivingDeliveryService = receivingDeliveryService;
         this.domain = processmonthlyresultsdomain;
         this.gridContainer = 'gridContainer';
         this.receivingDeliveryGenericName = this.enums.SUPPLIER_PMR_DELIVERY_GENERIC_NAME;
         this.gridInstance = null;
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -30,14 +28,17 @@ class ReceivingDeliveryController extends ProcessMonthlyResultsController {
         if (this.vari) {
             this.gridConfigEarlyLate = this.listGridConfigEarlyLate(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfigEarlyLate = self.listGridConfigEarlyLate(self.vari);
             });
         }
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+            self.gridConfig = self.listGridConfig(self.vari);
+            self.gridConfigEarlyLate = self.listGridConfigEarlyLate(self.vari);
+        }); 
         this.userData = this.dataService.getUser().getUserData();
-        var self = this;
         this.activate(self);        
         this.gridCanEdit = false;
         this.isRecordViewOnly = true;

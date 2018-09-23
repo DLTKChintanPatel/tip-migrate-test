@@ -1,4 +1,4 @@
-// LINT_TAG BDBA1577B4FF5D16703A80A644A2871A46C5BEACF626AB7958F7749DA2A89B17
+// LINT_TAG 3B658D91B89F9CA3A5E7A605800B0EACBE1C5022C4215327AA63EA58B5374F18
 'use strict';
 
 class itemMasterControlService {
@@ -8,6 +8,14 @@ class itemMasterControlService {
 
     getItemMasterHoldList(request){
         return this.dataService.getItemMasterHoldList(request).then(result => result.data);
+    }
+
+    getItemMasterAuditTrail(request){
+        return this.dataService.getItemMasterAuditTrail(request).then(result => result.data);
+    }
+
+    saveOrUpdateItemMasterHold(request){
+        return this.dataService.saveOrUpdateItemMasterHold(request).then(result => result.data);
     }
 
     static factory ( dataService ) {

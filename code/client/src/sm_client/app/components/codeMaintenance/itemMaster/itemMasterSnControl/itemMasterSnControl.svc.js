@@ -1,4 +1,4 @@
-// LINT_TAG F3C94CA5C06AD4F97AE1974C29919E4378E19EDA98F0B593B879D9764BDA8C0C
+// LINT_TAG 57956240E39FD9A0E2163A9AD6C256E036A15ABA56F2D16425937993CDBD45E1
 'use strict';
 
 class itemMasterSnControlService {
@@ -9,6 +9,10 @@ class itemMasterSnControlService {
     // getItemMasterList(request){
     //     return this.dataService.getItemMasterList(request).then(result => result.data);
     // }
+
+    getValidateSerialPattern(request){
+        return this.dataService.getValidateSerialPattern(request).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new itemMasterSnControlService( dataService );
