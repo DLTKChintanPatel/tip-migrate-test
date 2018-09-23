@@ -1,4 +1,4 @@
-// LINT_TAG F0E4438B43D16C182C9787B568D973FDCA973BA1A8B264CBF3B9256DABF6563
+// LINT_TAG 6143F664C8A89C7077F48010E89AF15A61DEC35817A43A9E165F49CE15CB510
 
 'use strict';
 import $log from 'hlog';
@@ -155,24 +155,7 @@ class ItemMasterController extends ComponentController {
 
     saveRecord () {
         this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        // if ( this.domain.modifiedItemMasterRecord ) {
-        //     this.domain.modifiedItemMasterRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.instText );
-        //     this.domain.modifiedItemMasterRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.reviewText );
-        //     if ( this.domain.recordCreationInProcess ) {
-        //         this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedItemMasterRecord );
-        //         if ( !this.domain.modifiedItemMasterRecord.critCode || this.domain.modifiedItemMasterRecord.critCode.trim() == '' ) {
-        //             this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-        //             angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-        //             return;
-        //         } else if ( this.checkIfHeaderValuesEmpty() ) {
-        //             this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-        //             angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
-        //             return;
-        //         }
-        //     }
-        //     this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
-        // }
+        this.saveDataToDb();
     }
 
     saveDataToDb () {

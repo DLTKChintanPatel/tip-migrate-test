@@ -1,4 +1,4 @@
-// LINT_TAG A6E5E389982588B4971565A6B7F33D292219A115E9A504794245A4EBD7507C47
+// LINT_TAG FFD110E74845CA9C4843822F64A244CE6A8692C90FD512142B92125466AA1ED2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1749,6 +1749,14 @@ class DataService {
 
     deleteNcSubscriptionRelation ( params ) {
         return this.doPut( 'subscription/deleteNcSubscriptionRelation', params );
+    }
+
+    getNcKeyData ( params ) {
+        return this.doPut( 'nc/getKeyData', params );
+    }
+
+    updateNcKeyData ( params ) {
+        return this.doPut( 'nc/updateKeyData', params );
     }
 
     validateApprovedGrp ( params ) {

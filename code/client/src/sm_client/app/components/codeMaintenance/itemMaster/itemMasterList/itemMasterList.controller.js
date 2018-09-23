@@ -1,4 +1,4 @@
-// LINT_TAG 16D6FAF74FD367D9DDAC91542BBC95EB632C287638259F00B8251B2AAFFCF8A
+// LINT_TAG 676FC610D77EF8BE6962AC740FB09F5D91C6FD9AE091F75EEC5C756D03287F39
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -222,6 +222,9 @@ class ItemMasterListController extends ItemMasterController {
         
     }
 
+
+    //Mass Update Code
+
     massUpdateButtonClicked(){
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
         let keys = dataGrid.getSelectedRowKeys();
@@ -251,8 +254,16 @@ class ItemMasterListController extends ItemMasterController {
 
     massUpdateClickOk(){
         //check for rputeNumber prompt
-        this.performMassUpdate();
+        if(this.routeCode && (this.routeNumber == null || !(this.routeNumber > 0))){
+            angular.element("#routeNumberModal").modal("show");
+        }
+        else{
+            this.performMassUpdate();
+        } 
+    }
 
+    routeNumberClickOk(){
+        angular.element("#massUpdateModal").modal("show");
     }
 
     performMassUpdate(){

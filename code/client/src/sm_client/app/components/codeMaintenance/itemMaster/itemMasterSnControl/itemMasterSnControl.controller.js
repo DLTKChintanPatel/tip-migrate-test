@@ -1,4 +1,4 @@
-// LINT_TAG 9E388CDD986FB86CA156675335247FA98E3525C0D56674C4D3AA9943360D9165
+// LINT_TAG DE5DE0A26B78DC04D2435710EDF025159855BB44A4307172AD6016D352B0F513
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -204,8 +204,8 @@ class ItemMasterSnControl extends ItemMasterController {
                     angular.element( '#warningMess' ).modal( 'show' );
                     let self = this;
                     this.clickOk = function(){ 
-                                setTimeout( function (self) {
-                                $("#"+self.fieldId).focus();
+                                setTimeout( () => {
+                                $("#" + self.fieldId).focus();
                             }, 300 );}
                 }
             })
