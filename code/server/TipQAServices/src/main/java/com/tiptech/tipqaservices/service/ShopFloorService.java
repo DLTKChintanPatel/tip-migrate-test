@@ -1,4 +1,4 @@
-// LINT_TAG FD16FAAFE3D76223441B083C2C85FD7B87C3773090079B20A456D7BF8763E82
+// LINT_TAG 2682941148410C8B293E805D50B34028728ADD4E9E4B3B6DD24D2625B795A442
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -96,6 +96,7 @@ import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
@@ -774,7 +775,7 @@ public class ShopFloorService {
                 }
                 
                 if ( !isSuccessWoSteps ) {
-                    response.setMessage( "SAVE_FAILED" );
+                    response.setMessage( PropertyUtil.getString("SAVE_FAILED"));
                 }
             }
         } catch ( Exception e ) {

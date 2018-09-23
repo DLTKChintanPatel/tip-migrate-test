@@ -1,4 +1,4 @@
-// LINT_TAG B6350CE41790A462FABE56920E6F21338881F115BE312ACAC6A564F7F3F2B822
+// LINT_TAG EFBB2AF8B41945124C89BE406356193BCC1C576139F5897F195D7CEBA17CE19D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -250,7 +250,7 @@ public class InspectionUtilService {
                 }
 
                 if(isAcceptOrScrap){
-                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAccepedOrScrap(
+                    BigDecimal inspectionQtyToAcceptOrScrap = snProcService.quantityToAddOrRemoveAsAcceptedOrScrap(
                         ipInspection.getWorkOrder(),
                         ipInspection.getOperationCode(),
                         ((ipInspection.getStepOrder() != null) ? ipInspection.getStepOrder(): 0),
