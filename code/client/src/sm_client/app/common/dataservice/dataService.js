@@ -1,4 +1,4 @@
-// LINT_TAG C8781C5C8BFD26C89530E5C104B9491CD22686C8F27761B2A4427BA842178AD0
+// LINT_TAG AFCAF6EC43F4D8C1DC90ED7D4C99449CA5FE69072550BA89D66BB4E8C526A0DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3721,6 +3721,18 @@ class DataService {
 
     deleteProjectToNcrApprovalCode ( params ) {
         return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
+    }
+
+    getFactoryDispCommentsData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDispCommentsData', params );
+    }
+
+	saveFactoryToDispComment ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDispComment', params );
+    }
+
+    deleteFactoryToDispositionComment ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDispositionComment', params );
     }
 
     static factory ( $q, $http, restService ) {

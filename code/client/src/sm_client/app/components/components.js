@@ -1,4 +1,4 @@
-// LINT_TAG 80E2DE1ED904FDCA451FCC51B284B4FEF0D540EA5C41D91A69F63C937E06C994
+// LINT_TAG BA5A2490473D6E90BD4226622FC842054353A6B593400355BCFF52FCF01915B1
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -14,6 +14,7 @@ import './nonconformance/ncadministration/ncGeneral/programToProjectRelation/pro
 import './nonconformance/ncadministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncadministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
 import './nonconformance/ncadministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
+import './nonconformance/ncadministration/ncGeneral/factoryToDispositionRelation/factoryToDispositionRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './transfer/transfer';
 import './dashboard/dashboard';
@@ -70,6 +71,7 @@ export default angular.module( 'app.components', [
     'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
     'app.projecttoncrapprovalrelation',
+    'app.factorytodispositionrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',

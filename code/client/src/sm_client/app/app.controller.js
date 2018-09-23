@@ -1,4 +1,4 @@
-// LINT_TAG 5A21357154B46F77F1C6B69ED1BCA129B9C8D01D2D4AE0ACB452D005292B4DCE
+// LINT_TAG 83F3A34C38F133BD6004BD60A633216AFC4010732F2D4EA3CB6357F4F5AAAF8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2556,6 +2556,11 @@ class AppController extends ComponentController {
                             {
                                 "name": "General", //TODO: need to cahange as lang.Server_Menu_Key_Name
                                 "li": [
+                                    {
+                                        "isVisible": this.userCanViewPage('NCfrmFactoryToDispCmnts199'),
+                                        "name": lang.FACTORY_DISP_COMMENTS_REL,
+                                        "url": "app.factorytodispositionrelation.factorytodispositionrelationquery"
+                                    },
                                     {
                                         "isVisible": this.userCanViewPage('NCfrmNcTaskPlanTemplates199'),
                                         "name": lang.TASK_PLAN_TEMPLATE,
