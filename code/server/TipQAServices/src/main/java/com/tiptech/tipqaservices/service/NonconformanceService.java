@@ -1,4 +1,4 @@
-// LINT_TAG 753AE7C6187887A932C33A02CE04B2807BF9E75B69F3008631067515298CA390
+// LINT_TAG D70381E9BC98C9A66D596F0F9E9AEB9A8A2904C26A76B4CECED10A8E9DD59521
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -109,10 +109,12 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
+import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
@@ -2533,6 +2535,22 @@ public class NonconformanceService {
         }
 
         return ncResponse;
+    }
+    
+    public CauseCodeListResponseDTO getCauseCodeByNcType(SimpleCodeRequestDTO request) {
+        CauseCodeListResponseDTO response = new CauseCodeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, request.getTypeCode(), request.getUseRelation());  
+        response.setCauseRecordList(ncCauseCodes);
+        return response;
+    }
+    
+    public FindFormDispositionResponseDTO getDispositionCodeByNcType(SimpleCodeRequestDTO request) {
+        FindFormDispositionResponseDTO response = new FindFormDispositionResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GDispCodes> ncDispCodes = dispositionCodesDAO.getDispositionCodes(businessUnitList, request.getUseRelation(), request.getTypeCode());
+        response.setDispositionCodeList(ncDispCodes);
+        return response;
     }
 
     public GDefectCodesListDTO getDefectCodesBasedOnProcCodeForNc(GDefectCodeFromProcessCodeAndDefLocRequestDTO req){
