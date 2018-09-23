@@ -1,4 +1,4 @@
-// LINT_TAG 5D928865BDFBCCAB2F2E88B21A6A135B18C721481BC34EFFF7B7A09A27BD1EFC
+// LINT_TAG 46C0865C6F5381846797DE44AA5308D1602CB7439C69ED5DCE0FB92FECFEBC05
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -95,6 +95,8 @@ class mdRoutingOpStepController extends mdRoutingController {
             opControlManufacturing: 'F',
             opControlOsp: 'F',
             fromHost: 'F',
+            reworkStep: 'F'
+           
         }
         this.opStepListGridData.push(params);
         this.selectedStepIndex = this.opStepListGridData.length-1;

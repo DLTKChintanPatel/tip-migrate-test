@@ -1,4 +1,4 @@
-// LINT_TAG A8F31C35BB77A07EDBA051C719CB2A265B767D73E0541CA68931741EC1AD0359
+// LINT_TAG FD2995210DA0180B22B09AD2CAC702F3B3916D86FA015D98F2684D40ED31F8CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -181,7 +181,6 @@ class DataService {
     }
 
     updateLanguagePreferanceToDB ( language ) {
-        this.MRU.language = language;
         let lang = {
             "language": language
         };
@@ -1674,10 +1673,6 @@ class DataService {
         return this.doPut( 'find/partCriticality', params );
     }
 
-    getItemMasterList(params){
-        return this.doPut( 'itemMaster/getItemMasterList', params );
-    }
-
     //Corrective Action
     // TODO Remove
     getCAList ( params ) {
@@ -1754,6 +1749,14 @@ class DataService {
 
     deleteNcSubscriptionRelation ( params ) {
         return this.doPut( 'subscription/deleteNcSubscriptionRelation', params );
+    }
+
+    getNcKeyData ( params ) {
+        return this.doPut( 'nc/getKeyData', params );
+    }
+
+    updateNcKeyData ( params ) {
+        return this.doPut( 'nc/updateKeyData', params );
     }
 
     validateApprovedGrp ( params ) {
@@ -2692,6 +2695,10 @@ class DataService {
         return this.doPut( 'find/findOperationList', params );
     }
 
+    findCountryCodeList ( params ) {
+        return this.doPut( 'find/countryCode', params );
+    }
+
     //PwAdmins
     getIPPwAdmin () {
         return this.doPut( 'ip/pwAdmin' );
@@ -2857,6 +2864,11 @@ class DataService {
         return this.doPut( '/getItemMasterOnHold', params );
     }
 
+    //Item master 
+    getItemMasterList(params){
+        return this.doPut( 'itemMaster/getItemMasterList', params );
+    }
+
     getItemMaster ( params ) {
         return this.doPut( 'itemMaster/getItemMaster', params );
     }
@@ -2873,13 +2885,34 @@ class DataService {
         return this.doPut( 'itemMaster/getItemMasterHoldList', params );
     }
 
+    getItemMasterAuditTrail ( params ) {
+        return this.doPut( 'itemMaster/getItemMasterHoldAuditList', params );
+    }
+
     createOrUpdateItemMaster ( params ) {
         return this.doPut( 'itemMaster/createOrUpdateItemMaster', params );
+    }
+
+    massUpdateItemMaster ( params ) {
+        return this.doPut( 'itemMaster/massUpdateItemMaster', params );
     }
 
     deleteItemMasterRecord ( params ) {
         return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
     }
+
+    saveOrUpdateOpportunityCount ( params ) {
+        return this.doPut( 'itemMaster/createOrUpdateOpportunityCount', params );
+    }
+
+    deleteOpportunityCount ( params ) {
+        return this.doPut( 'itemMaster/deleteOpportunityCount', params );
+    }
+
+    saveOrUpdateItemMasterHold( params ){
+        return this.doPut( 'itemMaster/holdOrReleasePart', params );
+    }
+    //Item Master End
 
     saveSFUserQuery ( params ) {
         return this.doPut( 'sfquery/saveUserQuery', params );
@@ -3717,6 +3750,26 @@ class DataService {
 
     deleteProgramToNcrApprovalCode ( params ) {
         return this.doPut( 'ncGeneral/deleteProgramToNcrApprovalCode', params );
+    }
+
+    getProjectNcrApprovalData ( params ) {
+        return this.doPut( 'ncGeneral/getProjectNcrApprovalData', params );
+    }
+
+	saveProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/saveProjectToNcrApprovalCode', params );
+    }
+
+    deleteProjectToNcrApprovalCode ( params ) {
+        return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
+    }
+
+    getNcProcessReportTypeList( params ){
+        return this.doPut( 'nc/getNcProcessReportTypeList', params );
+    }
+
+    saveUpdateNcProcessReportType( params ){
+        return this.doPut( 'nc/saveUpdateNcProcessReportType', params );
     }
 
     static factory ( $q, $http, restService ) {

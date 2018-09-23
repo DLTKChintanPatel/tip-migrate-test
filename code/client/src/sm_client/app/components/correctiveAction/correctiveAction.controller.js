@@ -1,3 +1,4 @@
+// LINT_TAG 1825BD2E3C2FDB5AC0E0B72C00D2E16790021C849C1DEE99994F11ACF5D527E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -651,6 +652,12 @@ class CorrectiveActionController extends ComponentController {
 
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)
+    }
+
+    setRecord(record, scope) {
+        this.setHeaderInfo(record, scope);
+        this.domain.setCaType([]);
+        this.domain.setSelectedListRow(record);
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 79108C4C292695E96A79B359E6D1C9559BB00A4ED5A1E4433871644B04D3808C
+// LINT_TAG 5BFBC789C0C378D5E17FB198D23872F3451710BB6D11B0C353E5DBD185D87D25
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,11 +14,12 @@ import productSubGroupFindForm from '../../../common/productSubGroupFindForm/pro
 import partGroupFindForm from '../../../common/partGroupFindForm/partGroupFindForm';
 import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import commodityFindForm from '../../../common/commodityFindForm/commodityFindForm';
 
 let itemMasterQuery = angular.module('itemMasterQuery', [
     'ui.router','dx','ngSanitize','app.common', 'grid','operationfindform','processcodefindform',
     'partnumberfindform','customerfindform','productgroupfindform','productsubgroupfindform','routecodefindform',
-    'partgroupfindform'
+    'partgroupfindform','commodityfindform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

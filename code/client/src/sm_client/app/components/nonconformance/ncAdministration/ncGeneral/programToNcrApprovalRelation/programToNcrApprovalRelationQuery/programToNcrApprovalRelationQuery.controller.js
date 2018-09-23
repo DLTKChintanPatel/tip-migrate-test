@@ -1,3 +1,4 @@
+// LINT_TAG 92DE2308CC5AE5DA61A406EE787BE979A0BE8C2E60AE1CC1EA12BC58E6278D21
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -45,7 +46,7 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
                     angular.element('#generalProgramWarningModal').modal('show');
                 }
                 else {
-                    this.domain.programCodeList = data.data.programCodeList;
+                    this.domain.programCodeList = data.data.programList;
                     this.navigateToListTab();
                 }
             });
@@ -62,7 +63,7 @@ class programToNcrApprovalRelationQueryController extends programToNcrApprovalRe
         openProgramFindForm( this );
     }
 
-    contractFindFormGridClickOK ( selectedRow ) {
+    programFindFormGridClickOK ( selectedRow ) {
         angular.element( '#programQuery' ).modal( 'hide' );
         this.queryData.programCode = selectedRow[0].programCode;
     }

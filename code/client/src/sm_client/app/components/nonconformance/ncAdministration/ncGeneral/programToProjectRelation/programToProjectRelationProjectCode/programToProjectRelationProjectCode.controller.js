@@ -1,4 +1,4 @@
-// LINT_TAG 92DA2B045F6CA7ACE41B6ACA73C8922EB53379313D5F2E93819B8FBBB5D5011E
+// LINT_TAG 69FD2A46696FE87D7566ACD846C4007B5E36B61B4DC14B451D09B58C242B0657
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -258,7 +258,12 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             self.gridDataCopyBeforeInserting = angular.copy(self.programToProjectRelationGridData);
         };
 
-        gridConfig.customizeColumns = (columns, index) => {
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if(refreshColumnOnly){
+                return;
+            } 
             $.each(columns, function (index, col) {
                 if (col.dataField === 'project') {
                     col.cellTemplate = (container, options) => {
@@ -364,8 +369,8 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                     "gprogramProjectRelPk": 0,
                     "programCode": this.domain.selectedProgram.programCode,
                     "project": data[i].project,
-                    "revisedBy": this.userData.loginId,
-                    "dateRevised": this.getCurrentDate(),
+                    "whoModified": this.userData.loginId,
+                    "dateModified": this.getCurrentDate(),
                     "businessUnit": data[i].businessUnit,
                     "origBusinessUnit": data[i].businessUnit,
                 };

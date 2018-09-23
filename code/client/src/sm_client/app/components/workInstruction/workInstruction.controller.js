@@ -1,4 +1,4 @@
-// LINT_TAG 865E66D91E54DBD4EF2DB83552F251A53DC2B8FCE6563E61C6C694EBF24CC81E
+// LINT_TAG 486F4870D589E30665B34FAC333740D80DF0631732CDEB0BB34210859522F0B7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -33,6 +33,9 @@ class WorkInstructionController extends ComponentController {
         $scope.$on( 'OPERATION_CHANGED', function () {
             self.activate();
         } );
+        $scope.$on('UPDATE_LANG',function(event,arg){
+            self.vari = self.dataService.returnLanguage();
+        });
     }
 
     activate () {

@@ -1,4 +1,4 @@
-// LINT_TAG 5612C555C56714334D6F076C4CB264CC848835C2D5E007F5F51DE9C21709C1CB
+// LINT_TAG AEF98C208B8EC6E67C38A6D5E429089631641DE56FB45B85B5DC0D0743422B0A
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 import './nonconformance/nonconformance';
@@ -13,7 +13,9 @@ import './nonconformance/ncadministration/ncGeneral/processToDefectRelation/proc
 import './nonconformance/ncadministration/ncGeneral/programToProjectRelation/programToProjectRelation';
 import './nonconformance/ncadministration/ncGeneral/projectToProgramRelation/projectToProgramRelation';
 import './nonconformance/ncadministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelation';
+import './nonconformance/ncadministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelation';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
+import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './transfer/transfer';
 import './dashboard/dashboard';
 import './auditprocess/auditprocess';
@@ -68,6 +70,7 @@ export default angular.module( 'app.components', [
     'app.programtoprojectrelation',
     'app.projecttoprogramrelation',
     'app.programtoncrapprovalrelation',
+    'app.projecttoncrapprovalrelation',
     'app.auditprocess',
     'app.auditscheduling',
     'app.operationcode',
@@ -102,6 +105,7 @@ export default angular.module( 'app.components', [
     'app.datasegment',
     'app.workinstruction',
     'app.itemmaster',
+    'app.ncprocessreporttype',
     error.name,
     'angularjs-dropdown-multiselect',
     'app.accessControl'

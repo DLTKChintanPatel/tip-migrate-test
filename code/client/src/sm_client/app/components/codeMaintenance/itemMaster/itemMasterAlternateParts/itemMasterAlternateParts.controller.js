@@ -1,4 +1,4 @@
-// LINT_TAG FB548E896808A6679814B5F8F7B2C675F8DB56315AA5E7962B374C787BDDC032
+// LINT_TAG E661308CD1AA62C78488BE21F7664486EAD0967339A715CCBF4DAF553C1028F7
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -230,25 +230,20 @@ class ItemMasterAlternateParts extends ItemMasterController {
     }
 
     manageScreenAccess () {
-        // this.isToolNumberDisable = false;
-        // this.isScreenReadOnly = false;
-        // this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedCritRecord ? false : true;
-        // if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
-        //     this.isScreenReadOnly = true;
-        //     $('#instructionsMemo').attr('contenteditable',!this.isScreenReadOnly);
-        //     this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly
-        //     this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        //     this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly
-        //     this.itemmasterdomain.deleteDisable = true
-        //     if(this.itemmasterdomain.accessType != "E"){
-        //         this.itemmasterdomain.createNewDisable = true
-        //         this.itemmasterdomain.deleteDisable = true
-        //     }
-        // }
-        // else if(this.itemmasterdomain.modifiedCritRecord){
-        //     this.itemmasterdomain.createNewDisable = true
-        //     this.itemmasterdomain.deleteDisable = true
-        // }
+        this.isScreenReadOnly = false;
+        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
+        if ( this.itemmasterdomain.accessType != "E" || ( this.itemMasterRecord && this.itemMasterRecord.businessUnit != this.userData.businessUnit ) ) {
+            this.isScreenReadOnly = true;
+            this.itemmasterdomain.deleteDisable = true
+            if(this.itemmasterdomain.accessType != "E"){
+                this.itemmasterdomain.createNewDisable = true
+                this.itemmasterdomain.deleteDisable = true
+            }
+        }
+        else if(this.itemmasterdomain.modifiedItemMasterRecord){
+            this.itemmasterdomain.createNewDisable = true
+            this.itemmasterdomain.deleteDisable = true
+        }
     }
 
     dataChanged () {

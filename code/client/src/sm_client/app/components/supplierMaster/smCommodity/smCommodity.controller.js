@@ -1,3 +1,4 @@
+// LINT_TAG 1D09074B882CD456C661B504836E89A49A6D352484FEDC675928D7E4E4E65AD9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -37,11 +38,11 @@ class SmCommodityController extends SupplierMasterController {
         this.comodityCodeList = [];
         this.supplierStatusList1 = [];
         this.smCommodityGridData = []
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });   
-
-        let self = this;                
+            self.vari = self.dataService.returnLanguage();
+        });
+                        
         $scope.$on('SITE_CODE_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
@@ -94,7 +95,6 @@ class SmCommodityController extends SupplierMasterController {
         if (this.vari) {
             this.smCommodityGridConfig = this.getListGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.smCommodityGridConfig = self.getListGridConfig(self.vari);
@@ -385,7 +385,7 @@ activate() {
         angular.element('#SmTypeSelect').modal('show'); */
         // this.domain.setDomainData([]);
         // this.navigateToIdentificationTab();  
-    };
+    }
 
     navigateToIdentificationTab(rowData) {
         var params = {auditDTO: rowData, fromState: this.fromState};
@@ -521,7 +521,7 @@ activate() {
                     "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
                     "loginId": this.userData.loginId
                 }
-                this.dataService.processCommodityStatusMassUpdate(params).then(data => {
+                this.dataService.processCommodityStatusMassUpdate(params).then(result => {
                     this.loadSMCommodityGrid();
                 })
             }

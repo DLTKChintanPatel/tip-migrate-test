@@ -1,3 +1,4 @@
+// LINT_TAG EB4EDF9F7C5339F397757DCEC2EAC78C52B6D40D021B390CAAFE3092CBB260E8
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -15,10 +16,10 @@ class LetterListController extends SupplierCommAdminController{
         $log.info('letterListService', letterListService); 
 
         this.gridContainer = 'gridContainer';
+        let self = this;
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.gridConfig = self.listGridConfig(self.vari);
@@ -32,7 +33,7 @@ class LetterListController extends SupplierCommAdminController{
         this.loadData();
         
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

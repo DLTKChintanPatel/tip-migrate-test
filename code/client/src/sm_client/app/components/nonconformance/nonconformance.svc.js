@@ -1,4 +1,4 @@
-// LINT_TAG 44AC3220DD9E487F54BD89EAAE828493C45FD3F73D17A66DDA228A7E7EFCEE2
+// LINT_TAG F463438A573EA153E18E9E5648AF3FAE72DA6DF4E0AE0C70B6F620F627FC59E9
 'use strict';
 
 class NonconformanceService {
@@ -34,6 +34,14 @@ class NonconformanceService {
 
     deleteNcSubscriptionRelation ( params ) {
         return this.dataService.deleteNcSubscriptionRelation( params ).then( result => result.data );
+    }
+
+    getNcKeyData ( params ) {
+        return this.dataService.getNcKeyData ( params ).then( result => result.data  );
+    }
+
+    updateNcKeyData ( params ) {
+        return this.dataService.updateNcKeyData ( params ).then( result => result.data  );
     }
 
     getNcTypeListGridColumns ( lang ) {
@@ -139,6 +147,32 @@ class NonconformanceService {
                 "caption":   lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":  'readonly'
+            }
+        ];
+        return columns;
+    }
+
+    getKeyDataGridColumns ( lang ) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'serialNum',
+                "caption":   lang.SERIAL_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption":   lang.HEAT_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption":   lang.DATE_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption":   lang.LOT_CODE
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG E0CDA1529871E59C2ED40DF36BB6466AD5E49132674198010912C70B7A91060
+// LINT_TAG BDDF2991DC14B45F69AB572501686A99D7BF03053B485010A0814FEEF46A5DD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,8 +33,8 @@ class ProgramToNcrApprovalRelationController extends ComponentController {
                     angular.element('#generalProgramNcrApprovalWarningModal').modal('show');
                 }
                 else {
-                    if(data.data.programCodeNcrApprovalData){
-                        this.domain.programCodeNcrApprovalData = data.data.programCodeNcrApprovalData;
+                    if(data.data.programNcrApprovalData){
+                        this.domain.programCodeNcrApprovalData = data.data.programNcrApprovalData;
                     }else{
                         this.domain.programCodeNcrApprovalData = [];
                     }

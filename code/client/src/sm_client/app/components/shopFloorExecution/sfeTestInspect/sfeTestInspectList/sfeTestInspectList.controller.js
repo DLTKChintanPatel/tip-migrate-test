@@ -1,3 +1,4 @@
+// LINT_TAG E34F6B6BDFF355A170EDCD973528426C90E1C8CE98AB4D7D27842276F28CDC6D
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -231,7 +232,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
         };
         */
         this.clockOnOrClockOff( true );
-        this.createTestInspect();
+
     }
 
     clockOnOrClockOff ( clockOn ) {
@@ -255,7 +256,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
                 "workOrder":       this.domain.woInfo.workOrder,
                 "operationStatus": this.domain.step.operationStatus,
                 "whoModifiedStep": this.userData.loginId,
-                "stepOrder":       this.domain.step.stepOrder ? this.domain.stepstepOrder : 0,
+                "stepOrder":       this.domain.step.stepOrder ? this.domain.step.stepOrder : 0,
                 "stepOrderSub":    this.domain.step.stepOrderSub ? this.domain.step.stepOrderSub : 0,
                 "businessUnit":    this.userData.businessUnit,
                 "routeRev":        this.domain.step.routeRev ? this.domain.step.routeRev : 0,
@@ -285,6 +286,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
                     }
                     angular.element( "#tiClockOnModal" ).modal( "hide" );
                     this.getClockState();
+                    this.createTestInspect();
                     // this.scope.$broadcast('LOAD_OPERATIONS');
                 }
             } );

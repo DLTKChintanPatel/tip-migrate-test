@@ -1,3 +1,4 @@
+// LINT_TAG A68F301EC308C73613819713ABAABDE459D1625609D4556EA99E088D9C2D297A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -197,7 +198,6 @@ class ProcessCodeFindFormController{
     processCodeGridClickOK(){
         let dataGrid = getGridInstance(this.processCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-
         parentScope.processCodeFindFormGridClickOK(selectedRows);  
     }
 

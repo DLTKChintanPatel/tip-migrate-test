@@ -1,3 +1,4 @@
+// LINT_TAG 6C48D54DC4A2D47A55AB541D48DE479025287F8E14441FCB97947E9970596D8E
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
@@ -10,8 +11,9 @@ class ClosingController extends SupplierCommAdminController{
         this.closingService = closingService;   
         this.vari = this.dataService.returnLanguage();  
                
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
                           
     }

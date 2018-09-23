@@ -1,4 +1,4 @@
-// LINT_TAG B0C00B862C4FAF3102E4FD80A6CD67980ED786943E2462F266A067901C9F7127
+// LINT_TAG D5D9F05AE1BF3E2B2B558A3E83A0EEAE2DE6BD4470BCC9BD9CCDFC82D64EBBAC
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -79,6 +79,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
         } else {
             this.getSpecificInstructions();
         }
+        this.showSideBar();
     }
 
     getSpecificInstructions () {

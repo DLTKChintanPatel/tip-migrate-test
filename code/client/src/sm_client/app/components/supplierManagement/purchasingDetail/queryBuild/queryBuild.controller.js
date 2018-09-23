@@ -1,3 +1,4 @@
+// LINT_TAG F10E29926C38D6FBA8F863F704CE024245076545248908439488CDC23639EE7
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -13,8 +14,9 @@ class QueryBuildController extends PurchasingDetailController{
         
         this.purchaseData = this.queryBuildService.purchaseData;
 
+        let self = this;
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         });          
         this.queryBuildService.shipFirst = false;
         this.queryBuildService.shipPrev = false;

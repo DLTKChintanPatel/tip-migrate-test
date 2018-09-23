@@ -1,3 +1,4 @@
+// LINT_TAG C68EC3C0AD7B51D77C34FD4773326E84BAB0BD6C28B301E5E3656E679BA9517
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -38,7 +39,7 @@ class GridViewController extends PurchasingDetailController{
         });
 
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         }); 
 
         $log.info('gvc:poLineList-' + this.gridViewService.poLineList.length); 
@@ -121,7 +122,7 @@ class GridViewController extends PurchasingDetailController{
                 options: {
                     hint: self.vari[0].REFRESH,
                     icon: "refresh",
-                    onClick: function (e) {
+                    onClick: function (evt) {
                         self.refreshData();
                     }
                 }

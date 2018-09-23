@@ -1,4 +1,4 @@
-// LINT_TAG 8C7AED2EC659E098830A7578DA07157FEFA3F11E116741FBD56CF4A0B7D181EF
+// LINT_TAG 2264A5123D6F34BFE7F68847B9F1E1C9F8B1B9B6DFBC93BD0B1E9C65EDA6217C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -33,6 +33,14 @@ class NonconformanceController extends ComponentController {
         this.ncSubscriptionModified = false;
         this.ncSubscriptionModifiedRow = null;
         this.ncSubscriptionSavedRow = null;
+        this.keyDataGridContainer = 'keyDataGridContainer';
+        this.keyDataGridConfig = null;
+        this.keyDataGridData = [];
+        this.keyDataCurrentData = [];
+        this.keyDataOriginalData = []
+        this.keyDataModified = false;
+        this.keyDataModifiedRow = null;
+        this.keyDataSavedRow = null;
         this.focusId = null;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -47,9 +55,9 @@ class NonconformanceController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
 
         this.setReassignButton();
-
+        let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
-            this.vari = this.dataService.returnLanguage();
+            self.vari = self.dataService.returnLanguage();
         } );
 
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
@@ -83,6 +91,7 @@ class NonconformanceController extends ComponentController {
             thisScope.ncnumber = ( rowData.ncNumber ? rowData.ncNumber : rowData.ncnumber );
             thisScope.ncsn = rowData.ncsn;
             thisScope.ncSubscriptionNcsn = rowData.ncsn;
+            thisScope.keyDataNcsn = rowData.ncsn;
         }
     }
 
@@ -101,6 +110,7 @@ class NonconformanceController extends ComponentController {
         thisScope.ncnumber = "";
         thisScope.ncsn = "";
         thisScope.ncSubscriptionNcsn = "";
+        thisScope.keyDataNcsn = "";
     }
 
     setReassignButton () {
@@ -381,6 +391,10 @@ class NonconformanceController extends ComponentController {
 
     allowSubscription () {
         return this.ncSubscriptionNcsn && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
+    }
+
+    allowModifyKeyData () {
+        return this.ncSubscriptionNcsn && this.domain.getPwadmin().allowEditKeyData === 'T';
     }
 
     checkCurrentPage ( pageName ) {
@@ -1014,18 +1028,28 @@ class NonconformanceController extends ComponentController {
 
     allowNcSubscriptionFirst () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }
         if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
         } else {
-            return true;
+            return this.getFilteredNcSubscriptionData().length > 0;
         }
     }
 
     allowNcSubscriptionPrev () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }
         if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index > 0;
@@ -1036,7 +1060,12 @@ class NonconformanceController extends ComponentController {
     
     allowNcSubscriptionNext () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }
         if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredNcSubscriptionData().length - 1;
@@ -1047,12 +1076,16 @@ class NonconformanceController extends ComponentController {
 
     allowNcSubscriptionLast () {
         let dataGrid = getGridInstance(this.ncSubscriptionGridContainer);
-        let keys = dataGrid.getSelectedRowKeys();
-        if(keys.length > 0) {
+        let keys;
+        if ( dataGrid ) {
+            keys = dataGrid.getSelectedRowKeys();
+        } else {
+            keys = [];
+        }if(keys.length > 0) {
             let index = dataGrid.getRowIndexByKey(keys[0]);
             return index < this.getFilteredNcSubscriptionData().length - 1;
         } else {
-            return true;
+            return this.getFilteredNcSubscriptionData().length > 0;
         }
     }
 
@@ -1256,7 +1289,7 @@ class NonconformanceController extends ComponentController {
                 this.ncSubscriptionGridData.splice(this.ncSubscriptionGridData.length - 1, 1);
             } else if (this.ncSubscriptionSavedRow) {
                 for(let i = 0; i < this.ncSubscriptionGridData.length; i++) {
-                    if(this.ncSubscriptionGridData[i].ncSubscriptionRelationPk === this.ncSubscriptionSavedRow.ncSubscriptionSRelationPk) {
+                    if(this.ncSubscriptionGridData[i].ncSubscriptionRelationPk === this.ncSubscriptionSavedRow.ncSubscriptionRelationPk) {
                         this.ncSubscriptionGridData[i] = this.ncSubscriptionSavedRow;
                     }
                 }
@@ -1290,6 +1323,237 @@ class NonconformanceController extends ComponentController {
                 }
             }
         } );
+    }
+
+    showModifyKeyData () {
+        if (this.keyDataNcsn) {
+            if (!this.keyDataGridConfig) {
+                this.keyDataGridConfig = this.getKeyDataGridConfig();
+            }
+            this.keyDataModified = false;
+            this.keyDataModifiedRow = null;
+            this.keyDataSavedRow = null;
+            let params = {
+                ncsn: this.keyDataNcsn,
+                businessUnit: this.userData.businessUnit
+            };
+            this.nonconformanceservice.getNcKeyData(params).then(data => {
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessNc').modal('show');
+                } else {
+                    for(let i = 0; i < data.keyData.length; i++) {
+                        data.keyData[i].index = i;
+                    }
+                    this.keyDataOriginalData = angular.copy(data.keyData);
+                    this.keyDataCurrentData = angular.copy(data.keyData);
+                    this.keyDataGridData = data.keyData;
+                    angular.element('#modifyKeyDataModal').modal('show');
+                }
+            });
+        }
+    }
+
+    modifyKeyDataClickOk () {
+        this.saveKeyDataToDb();
+    }
+
+    modifyKeyDataClickCancel () {
+        angular.element('#modifyKeyDataModal').modal('hide');
+    }
+
+    getFilteredKeyDataGridData () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let filterExpr = dataGrid.getCombinedFilter();
+        let sortColumn = dataGrid.columnOption("sortIndex:0") || { dataField: "" };
+
+        let query = dx.data.query(this.keyDataGridData);
+        if(filterExpr) {
+            query = query.filter(filterExpr);
+        }
+        return query.sortBy(sortColumn.dataField, sortColumn.sortOrder == "desc").toArray();
+    }
+
+    getKeyDataGridConfig () {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.nonconformanceservice.getKeyDataGridColumns( this.vari[0] );
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.editing = {
+            mode: 'cell',
+            allowUpdating: true
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady( e );
+        };
+        gridConfig.onRowUpdating = (e) => {
+            if(!this.keyDataModified && !this.keyDataSavedRow) {
+                this.keyDataSavedRow = e.oldData;
+            }
+        };
+        gridConfig.onRowUpdated = (e) => {
+            e.component.byKey(e.key).then(data => {
+                this.keyDataModified = true;
+                this.keyDataModifiedRow = data;
+            });
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+        };
+        return gridConfig;
+    }
+
+    allowKeyDataFirst () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index > 0;
+        } else {
+            return this.getFilteredKeyDataGridData().length > 0;
+        }
+    }
+
+    allowKeyDataPrev () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index > 0;
+        } else {
+            return false;
+        }
+    }
+    
+    allowKeyDataNext () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index < this.getFilteredKeyDataGridData().length - 1;
+        } else {
+            return false;
+        }
+    }
+
+    allowKeyDataLast () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            let index = dataGrid.getRowIndexByKey(keys[0]);
+            return index < this.getFilteredKeyDataGridData().length - 1;
+        } else {
+            return this.getFilteredKeyDataGridData().length > 0;
+        }
+    }
+
+    canSaveKeyData () {
+        return this.keyDataModified;
+    }
+
+    canCancelKeyData () {
+        return this.keyDataModified;
+    }
+
+    firstKeyData () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        dataGrid.selectRows(dataGrid.getKeyByRowIndex(0), false);
+    }
+
+    prevKeyData () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) - 1), false);
+        }
+    }
+
+    nextKeyData () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        let keys = dataGrid.getSelectedRowKeys();
+        if(keys.length > 0) {
+            dataGrid.selectRows(dataGrid.getKeyByRowIndex(dataGrid.getRowIndexByKey(keys[0]) + 1), false);
+        }
+    }
+
+    lastKeyData () {
+        let dataGrid = getGridInstance(this.keyDataGridContainer);
+        dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
+    }
+    
+    saveKeyData () {
+        if (this.canSaveKeyData()) {
+            for(let i = 0; i < this.keyDataCurrentData.length; i++) {
+                if(this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
+                    this.keyDataCurrentData[i] = angular.copy(this.keyDataModifiedRow);
+                }
+            }
+            this.keyDataModified = false;
+            this.keyDataModifiedRow = null;
+            this.keyDataSavedRow = null;
+        }
+    }
+
+    cancelKeyDataChanges () {
+        if (this.canCancelKeyData()) {
+            if (this.keyDataModifiedRow.ncSubscriptionRelationPk === 0) {
+                this.keyDataGridData.splice(this.keyDataGridData.length - 1, 1);
+            } else if (this.keyDataSavedRow) {
+                for(let i = 0; i < this.keyDataGridData.length; i++) {
+                    if(this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
+                        this.keyDataGridData[i] = this.keyDataSavedRow;
+                    }
+                }
+            }
+            this.keyDataModified = false;
+            this.keyDataModifiedRow = null;
+            this.keyDataSavedRow = null;
+        }
+    }
+
+    saveKeyDataToDb () {
+        let params = {
+            updates: [],
+            businessUnit: this.userData.businessUnit
+        };
+        for(let row1 of this.keyDataOriginalData) {
+            for(let row2 of this.keyDataCurrentData) {
+                if(row1.index === row2.index) {
+                    let different = false;
+                    for(let name of Object.getOwnPropertyNames(row1)) {
+                        if(row1[name] !== row2[name]) {
+                            different = true;
+                            break;
+                        }
+                    }
+                    if(different) {
+                        let saveRow = {
+                            ipTransact: row2.ipTransact,
+                            riTransact: row2.riTransact,
+                            ncsn: row2.ncsn,
+                            oldSerialNum: row1.serialNum,
+                            newSerialNum: row2.serialNum,
+                            dateCode: row2.dateCode,
+                            heatCode: row2.heatCode,
+                            lotCode: row2.lotCode,
+                            traceCode: row2.traceCode
+                        };
+                        params.updates.push(row2);
+                    }
+                    break;
+                }
+            }
+        }
+        this.nonconformanceservice.updateNcKeyData(params).then(data => {
+            if(data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessNc').modal('show');
+            } else {
+                angular.element('#modifyKeyDataModal').modal('hide');
+            }
+        });
     }
 
     drilldownAssignedTo() {

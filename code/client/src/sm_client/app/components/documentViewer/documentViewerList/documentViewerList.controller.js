@@ -1,3 +1,4 @@
+// LINT_TAG C222B9F981F0F493FDE3AC1F7D195447C9A16CAE10489473B78214F9FCA50E8E
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -17,6 +18,7 @@ class DocumentViewerListController extends DocumentViewerController {
         this.documentViewerListService = documentViewerListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
+        this.dmViewerListGenericName = this.enums.DV_LIST_GENERIC_NAME;
         this.dmViewerListgridCanEdit = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
         this.rowClickCount = 0;
@@ -102,6 +104,10 @@ class DocumentViewerListController extends DocumentViewerController {
                 this.temp_dmsn = dmsn;
             }
         }
+        gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton );
+        };
         return gridConfig;
     }
 
@@ -204,7 +210,7 @@ class DocumentViewerListController extends DocumentViewerController {
         form.submit();
         document.body.removeChild(form);
         return form.data;
-    };
+    }
     
 
     modalContinue(){
@@ -279,12 +285,12 @@ class DocumentViewerListController extends DocumentViewerController {
         }
         
         this.tcManageIndentureService.getTraceableIndenturedLists(params)
-        .then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
+        .then(result => {
+            if (result.message) {
+                this.warningMessage = result.message;
                 angular.element('#warningMessageTcDetail').modal('show');
             } else {
-                this.traceableconfigurationdomain.manageIndenturedListsData = data;
+                this.traceableconfigurationdomain.manageIndenturedListsData = result;
                 this.scope.$broadcast('tcManageIndentureRowChange');
             }
         });

@@ -1,3 +1,4 @@
+// LINT_TAG 6ED65C3C54F8F872AB5C047F15EF4921C4BF95C4B3E5714DC05CFEB54D47CBA6
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -25,19 +26,20 @@ class SupplierQueryController extends SupplierMasterController {
         
        // this.smListGridConfig = this.getListGridConfig();
         //
-        this.vari = this.dataService.returnLanguage();        
+        this.vari = this.dataService.returnLanguage();
+        let self = this;
         if (this.vari) {
             this.smListGridConfig = this.getListGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.smListGridConfig = self.getListGridConfig(self.vari);
             });
         }
         $scope.$on('UPDATE_LANG',function(event,arg){
-            this.vari = this.dataService.returnLanguage();
-        });       
+            self.vari = self.dataService.returnLanguage();
+            self.smListGridConfig = self.getListGridConfig(self.vari);
+        });      
         
         this.fromState = $stateParams.fromState;
         this.domain = suppliermasterdomain;
@@ -70,8 +72,6 @@ class SupplierQueryController extends SupplierMasterController {
         //this.isQueryBuilderExpanded = false;
         this.populateCodes();
         this.bindDataToScreen();
-        
-        let self = this;
         
         $scope.$on('SUPPLIER_CHANGED',function(event,arg){
             //self variable is a workaround to access scope variable in events
