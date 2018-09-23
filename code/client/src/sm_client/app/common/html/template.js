@@ -1,4 +1,4 @@
-// LINT_TAG F8792B925866877053B191CC9C2C1F4B4F88BE676926F17905A251C6C8077389
+// LINT_TAG 4363AE857474694871DB7CAA2D8C7A434E2BF1A7E98FC3BC9ED8E128DBD57B53
 // As we include all the HTML as part of the bundle ng-include will not be able to find the html files and will get 404 error
 // So we have put the template html's as part of bundle. Then we need to put them  in templateCache to use by ng-include directive
 // Please see the ng-include documentation from here: https://docs.angularjs.org/api/ng/directive/ngInclude
@@ -20,7 +20,7 @@ import clockONOFFhandler from './sfe/clockONOFFhandler.html!text';
 import auditTrail from './global/auditTrail.html!text';
 import validationSetup from './global/validationSetup.html!text';
 import validationTypeInfo from './global/validationTypeInfo.html!text';
-import appModule from './app/app';
+import appModule from './../../app';
 
 appModule
 .run( function( $templateCache ) {
