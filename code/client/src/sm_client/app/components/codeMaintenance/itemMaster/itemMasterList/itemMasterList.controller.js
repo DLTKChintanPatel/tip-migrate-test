@@ -222,6 +222,9 @@ class ItemMasterListController extends ItemMasterController {
         
     }
 
+
+    //Mass Update Code
+
     massUpdateButtonClicked(){
         let dataGrid = getGridInstance( this.itemMasterListGridContainer );
         let keys = dataGrid.getSelectedRowKeys();
@@ -251,8 +254,16 @@ class ItemMasterListController extends ItemMasterController {
 
     massUpdateClickOk(){
         //check for rputeNumber prompt
-        this.performMassUpdate();
+        if(this.routeCode && (this.routeNumber == null || !(this.routeNumber > 0))){
+            angular.element("#routeNumberModal").modal("show");
+        }
+        else{
+            this.performMassUpdate();
+        } 
+    }
 
+    routeNumberClickOk(){
+        angular.element("#massUpdateModal").modal("show");
     }
 
     performMassUpdate(){

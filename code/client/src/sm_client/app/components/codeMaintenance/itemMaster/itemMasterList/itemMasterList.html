@@ -27,7 +27,7 @@
 
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
 
-<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipproductgroupfindform>
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartgroupfindform>
 
 <tiproutecodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiproutecodefindform>
 
@@ -62,7 +62,31 @@
     </div>
 </div>
 
-<!-- Warning Modal -->
+<!-- Route Number Modal -->
+<div class="modal fade" id="routeNumberModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ENTER_ROUTE_NUMBER}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3 col-sm-3">
+                        <label class="pull-right">{{ vm.vari[0].ROUTING_NUMBER }}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6 ">
+                        <input type="text" class="form-control" ng-model="vm.routeNumber" >
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.routeNumberClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mass Update Modal -->
 <div class="modal fade" id="massUpdateModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -75,7 +99,7 @@
                         <label class="pull-right">{{ vm.vari[0].PART_FAMILY }}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.partFamily" ng-disabled="vm.clearPartFamily == 'T'"><span ng-disabled="vm.clearPartFamily == 'T'" ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.partFamily" ng-disabled="vm.clearPartFamily == 'T'" capitalize="true"><span ng-disabled="vm.clearPartFamily == 'T'" ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -88,7 +112,7 @@
                         <label class="pull-right">{{ vm.vari[0].ROUTE_CODE }}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.routeCode" ng-disabled="vm.clearRouteCode == 'T'"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.routeCode" ng-disabled="vm.clearRouteCode == 'T'" capitalize="true"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -101,7 +125,7 @@
                         <label class="pull-right">{{ vm.vari[0].PART_GROUP }}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.partGroup" ng-disabled="vm.clearPartGroup == 'T'"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.partGroup" ng-disabled="vm.clearPartGroup == 'T'" capitalize="true"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -114,7 +138,7 @@
                         <label class="pull-right">{{ vm.vari[0].COUNTRY_CODE }}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.countryCode" ng-disabled="vm.clearCountryCode == 'T'"><span ng-disabled="vm.clearCountryCode == 'T'" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.countryCode" ng-disabled="vm.clearCountryCode == 'T'" capitalize="true"><span ng-disabled="vm.clearCountryCode == 'T'" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

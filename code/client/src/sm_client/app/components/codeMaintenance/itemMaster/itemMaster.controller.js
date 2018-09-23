@@ -155,24 +155,7 @@ class ItemMasterController extends ComponentController {
 
     saveRecord () {
         this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
-        // if ( this.domain.modifiedItemMasterRecord ) {
-        //     this.domain.modifiedItemMasterRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.instText );
-        //     this.domain.modifiedItemMasterRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.modifiedItemMasterRecord.reviewText );
-        //     if ( this.domain.recordCreationInProcess ) {
-        //         this.mergeHeaderInfoToDataToBeSaved( this.domain.headerData, this.domain.modifiedItemMasterRecord );
-        //         if ( !this.domain.modifiedItemMasterRecord.critCode || this.domain.modifiedItemMasterRecord.critCode.trim() == '' ) {
-        //             this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
-        //             angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
-        //             return;
-        //         } else if ( this.checkIfHeaderValuesEmpty() ) {
-        //             this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
-        //             angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
-        //             return;
-        //         }
-        //     }
-        //     this.domain.userAcceptedWarnings = [];
-            this.saveDataToDb();
-        // }
+        this.saveDataToDb();
     }
 
     saveDataToDb () {
