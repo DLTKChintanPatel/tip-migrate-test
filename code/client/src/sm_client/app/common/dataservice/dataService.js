@@ -2890,8 +2890,8 @@ class DataService {
         return this.doPut( 'itemMaster/massUpdateItemMaster', params );
     }
 
-    deleteItemMasterRecord ( params ) {
-        return this.doPut( 'itemMaster/deleteItemMasterRecord', params );
+    activateDeactivateItemMasterRecord ( params ) {
+        return this.doPut( 'itemMaster/deactivateActivateItemMasterRecord', params );
     }
 
     saveOrUpdateOpportunityCount ( params ) {
