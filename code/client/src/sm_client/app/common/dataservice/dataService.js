@@ -1,4 +1,4 @@
-// LINT_TAG FD2995210DA0180B22B09AD2CAC702F3B3916D86FA015D98F2684D40ED31F8CC
+// LINT_TAG EF6183E8B99313DB028DF94786ECF883982EE4DCA25BDA88C46D8B165D7E1BD0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3762,6 +3762,18 @@ class DataService {
 
     deleteProjectToNcrApprovalCode ( params ) {
         return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
+    }
+
+    getFactoryDispCommentsData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDispCommentsData', params );
+    }
+
+	saveFactoryToDispComment ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDispComment', params );
+    }
+
+    deleteFactoryToDispositionComment ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDispositionComment', params );
     }
 
     getNcProcessReportTypeList( params ){
