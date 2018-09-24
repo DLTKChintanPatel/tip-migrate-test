@@ -1,13 +1,10 @@
-// LINT_TAG A5FFF4562EBCFD079D05BDF00DB2EE3AF506E01E6DFEA7185C304270DCE26C77
+// LINT_TAG EDF7C8E650FD3BBAB96664147F8918E1A38C95E488AF8486FF8A629F088F9183
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
 import 'angular-ui-router';
 import loginIdComponent from './loginId.component';
 import 'angular-sanitize';
-import * as jQuery from 'jquery';
-import * as Globalize from 'jquery/globalize';
-import * as dx from 'DevExpress';
 import loginIdService from './loginId.svc';
 import loginIdQuery from './loginIdQuery/loginIdQuery';
 import loginIdList from './loginIdList/loginIdList';
@@ -15,6 +12,7 @@ import loginIdDomain from './loginId.domain';
 import loginIdDetails from './loginIdDetails/loginIdDetails'
 import currentBusinessUnit from './currentBusinessUnit/currentBusinessUnit'
 import loginIdSupplierAccess from './loginIdSupplierAccess/loginIdSupplierAccess';
+import exportLicenseList from './exportLicenseList/exportLicenseList';
 
 import 'angular-ui-sortable';
 
@@ -25,7 +23,8 @@ let loginId = angular.module('app.accessControl.loginId', [
     loginIdList.name,
     loginIdDetails.name,
     currentBusinessUnit.name,
-    loginIdSupplierAccess.name
+    loginIdSupplierAccess.name,
+    exportLicenseList.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
