@@ -1,4 +1,4 @@
-// LINT_TAG BBB59A14F70BEACB8B78BE6DED8699BAF3AE47DCBF24A0938CB5DC09AEE74E85
+// LINT_TAG 7617481DC386DF3D26B72C3288A1248514569A83AC5B85329EA5687DDE635DB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,9 +21,9 @@ let exportLicenseList = angular.module('exportLicenseList', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.accesscontrol.loginid.exportLicenseList', {
-                url: '/exportLicenseList',
-                template: '<exportLicenseList></exportLicenseList>'
+            .state('app.accesscontrol.loginid.exportlicenselist', {
+                url: '/exportlicenselist',
+                template: '<exportlicenselist></exportlicenselist>'
             });
     })
 .directive('exportLicenseList', exportLicenseListComponent)
