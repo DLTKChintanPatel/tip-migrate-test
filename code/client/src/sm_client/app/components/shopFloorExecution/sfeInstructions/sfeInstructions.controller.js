@@ -130,7 +130,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.instructionAttachSettings.attachmentGrp = 0;
                 this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
                 this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
-                $("#instructionsMemo").html(this.memoText);
+                //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 if(this.instructionData.instructionConcatenated.visableAttatchment.length == 0){
@@ -148,7 +148,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         $("#instructionsMemo").css("height", 735);
                     }
                     this.memoText = thisInstruction.memoText;
-                    $("#instructionsMemo").html(this.memoText);
+                    //$("#instructionsMemo").html(this.memoText);
                     this.instructionAttachSettings.attachmentGrpList = 0;
                     this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
                     this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
