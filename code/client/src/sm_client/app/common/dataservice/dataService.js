@@ -1,4 +1,4 @@
-// LINT_TAG FFD110E74845CA9C4843822F64A244CE6A8692C90FD512142B92125466AA1ED2
+// LINT_TAG EF6183E8B99313DB028DF94786ECF883982EE4DCA25BDA88C46D8B165D7E1BD0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1845,6 +1845,14 @@ class DataService {
 
     getNcTypeListForCodeMaintenance ( params ) {
         return this.doPut( 'maint/getNcTypeListForBU', params );
+    }
+
+    getCauseCodesForNcType ( params ) {
+        return this.doPut( 'nc/getCauseCodesForNcType', params );
+    }
+
+    getDispositionCodesForNcType ( params ) {
+        return this.doPut( 'nc/getDispositionCodesForNcType', params );
     }
 
     findSupplierList ( params ) {
@@ -3754,6 +3762,18 @@ class DataService {
 
     deleteProjectToNcrApprovalCode ( params ) {
         return this.doPut( 'ncGeneral/deleteProjectToNcrApprovalCode', params );
+    }
+
+    getFactoryDispCommentsData ( params ) {
+        return this.doPut( 'ncGeneral/getFactoryDispCommentsData', params );
+    }
+
+	saveFactoryToDispComment ( params ) {
+        return this.doPut( 'ncGeneral/saveFactoryToDispComment', params );
+    }
+
+    deleteFactoryToDispositionComment ( params ) {
+        return this.doPut( 'ncGeneral/deleteFactoryToDispositionComment', params );
     }
 
     getNcProcessReportTypeList( params ){

@@ -1,4 +1,4 @@
-// LINT_TAG D7F74BB6A509A7DC1FFD99042FDA57C5A2A5DEFE132277CA6041EBC1EC381742
+// LINT_TAG F10C9222C9B3281BE33FD6141C11CE4901ABC02E2AC4F4A8CEC8A3DB5435790D
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -130,7 +130,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.instructionAttachSettings.attachmentGrp = 0;
                 this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
                 this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
-                $("#instructionsMemo").html(this.memoText);
+                //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 if(this.instructionData.instructionConcatenated.visableAttatchment.length == 0){
@@ -148,7 +148,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         $("#instructionsMemo").css("height", 735);
                     }
                     this.memoText = thisInstruction.memoText;
-                    $("#instructionsMemo").html(this.memoText);
+                    //$("#instructionsMemo").html(this.memoText);
                     this.instructionAttachSettings.attachmentGrpList = 0;
                     this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
                     this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;

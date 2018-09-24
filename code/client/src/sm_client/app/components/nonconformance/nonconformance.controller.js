@@ -1,4 +1,4 @@
-// LINT_TAG EB37460FA336C73F4695125F7D2BB9AB9F03338F8CFAFC6FD58AE54B1CA480CF
+// LINT_TAG 6EE4D7AF57292017E7B946E9932BEF60B024A4F2861905C35BC2A31A1A567DA3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -58,7 +58,7 @@ class NonconformanceController extends ComponentController {
         let self = this;
         $scope.$on( 'UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
-        });
+        } );
 
         if ( this.objectIsEmpty( this.userData.menuAccessMap.NCfrmNcProcess65 ) || this.userData.menuAccessMap.NCfrmNcProcess65 == 'N' ) {
             $state.go( this.$state.previousState.name );
@@ -274,6 +274,10 @@ class NonconformanceController extends ComponentController {
     saveAndCleanup ( request, cleanup ) {
         this.ncDataWasSaved() ;
         return this.dataService.saveAndCleanupNc( request, cleanup );
+    }
+
+    processReport () {
+        angular.element( '#processReport' ).modal( 'show' );
     }
 
     downloadReport () {
@@ -1676,7 +1680,7 @@ class NonconformanceController extends ComponentController {
         let uiElementsPks = {};
         for ( let element in this.lookUpUIElementById) {
             if( this.lookUpUIElementById[element].isCustomElement ) {
-                uiElementsPks[this.lookUpUIElementById[element].id] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                uiElementsPks[this.lookUpUIElementById[element].guiElementsPk] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
         if ( this.hasCustomElement && this.isCustomElementUpdated ) {
