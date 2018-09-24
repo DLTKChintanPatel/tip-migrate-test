@@ -15,8 +15,10 @@ import com.tiptech.tipqadatamodel.domain.GProcessToDefectRel;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
+import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.NcProLog;
 import com.tiptech.tipqadatamodel.domain.NcProgramToLogin;
+import com.tiptech.tipqadatamodel.domain.NcStdDspToFct;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -474,15 +476,18 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
     
-    public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode, List<String> businessUnits) {
+    public List<NcGeneralFactoryDataDTO> getFactoryList(String factoryCode,String factoryDesc, List<String> businessUnits) {
         List<NcGeneralFactoryDataDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
-        sql.append(" SELECT DISTINCT FACTORY_CODE, BUSINESS_UNIT \n");
+        sql.append(" SELECT DISTINCT FACTORY_CODE, FACTORY_DESC, BUSINESS_UNIT \n");
         sql.append(" FROM G_FACTORY_CODE \n");
         if (!StringHelper.isNullorEmpty(factoryCode)) {
             sql.append(" WHERE FACTORY_CODE = :factoryCode \n");
         } else {
             sql.append(" WHERE FACTORY_CODE IS NOT NULL  \n");
+        }
+        if (!StringHelper.isNullorEmpty(factoryDesc)) {
+            sql.append(" WHERE FACTORY_DESC = :factoryDesc \n");
         }
         sql.append(" AND (BUSINESS_UNIT IN :businessUnit) \n");
         sql.append(" AND (R_STATUS = 'A') \n");
@@ -494,11 +499,15 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         if (!StringHelper.isNullorEmpty(factoryCode)) {
             query.setParameter("factoryCode", factoryCode);
         }
+        if (!StringHelper.isNullorEmpty(factoryDesc)) {
+            query.setParameter("factoryDesc", factoryDesc);
+        }
         List<Object[]> qlist = query.list();
         for (Object item[] : qlist) {
             NcGeneralFactoryDataDTO temp = new NcGeneralFactoryDataDTO();
             temp.setFactoryCode((String) item[0]);
-            temp.setBusinessUnit((String) item[1]);
+            temp.setFactoryDesc((String) item[1]);
+            temp.setBusinessUnit((String) item[2]);
             response.add(temp);
         }
         return response;
@@ -779,9 +788,9 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         for (Object item[] : qlist) {
             NcGeneralProjectDataDTO temp = new NcGeneralProjectDataDTO();
             temp.setProject((String) item[0]);
-            temp.setBusinessUnit((String) item[1]);
-            temp.setContract((String) item[2]);
-            temp.setPriorityRating((String) item[3]);
+            temp.setContract((String) item[1]);
+            temp.setPriorityRating((String) item[2]);
+            temp.setBusinessUnit((String) item[3]);
             response.add(temp);
         }
         return response;
@@ -885,7 +894,7 @@ public class NonconformanceGeneralDAO extends BaseDAO{
         List<NcProLog> projectLoginData = cr.list();
         return projectLoginData;
     }
-
+       
     public Boolean deleteProjectToNcrApprovalCode(Long ncProLogPk) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -920,4 +929,85 @@ public class NonconformanceGeneralDAO extends BaseDAO{
 
     }
     
+    public GStandardDisp getDispCommentData(long uniquesn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GStandardDisp.class);
+        cr.add(Restrictions.eq("uniquesn", uniquesn));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        GStandardDisp dispCommentData = (GStandardDisp) cr.uniqueResult();
+        return dispCommentData;
+    }
+
+    
+    public List<NcStdDspToFct> getFactoryDispCommentsData(String factoryCode, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcStdDspToFct.class);
+        cr.add(Restrictions.eq("factoryCode", factoryCode));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+//        cr.addOrder(Order.asc("locateCode"));
+        List<NcStdDspToFct> factoryDispData = cr.list();
+        return factoryDispData;
+    }
+    
+    
+    public Boolean deleteFactoryToDispositionComment(Long ncStdDspToFctPk) {
+        Session session = sessionFactory.getCurrentSession();
+
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("DELETE FROM NC_STD_DSP_TO_FCT \n"
+                + "WHERE NC_STD_DSP_TO_FCT_PK = :NC_STD_DSP_TO_FCT_PK");
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("NC_STD_DSP_TO_FCT_PK", ncStdDspToFctPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public void saveUpdateFactoryToDispComment(NcStdDspToFct ncStdDspToFct) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            session.saveOrUpdate(ncStdDspToFct);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+    
+    public void saveUpdateStandardDispComment(GStandardDisp gStandardDisp) {
+
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        ZNextId gStandardDispNext = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if (gStandardDisp.getStandDispMtsn() == 0) {
+                gStandardDispNext = getNext("NC_TASK_PLAN_TEMPLATE_LOWER", gStandardDisp.getBusinessUnit(), "STAND_DISP_MTSN");
+                gStandardDisp.setStandDispMtsn(gStandardDispNext.getNextId());
+            }
+            session.saveOrUpdate(gStandardDisp);
+            tx.commit();
+            session.close();
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
+
+    }
+
 }

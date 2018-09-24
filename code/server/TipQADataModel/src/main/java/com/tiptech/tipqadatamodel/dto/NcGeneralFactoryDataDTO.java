@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class NcGeneralFactoryDataDTO {
     private String factoryCode;
+    private String factoryDesc;
     private String businessUnit;
 
     public String getFactoryCode() {
@@ -16,6 +17,14 @@ public class NcGeneralFactoryDataDTO {
 
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
+    }
+
+    public String getFactoryDesc() {
+        return factoryDesc;
+    }
+
+    public void setFactoryDesc(String factoryDesc) {
+        this.factoryDesc = factoryDesc;
     }
 
     public String getBusinessUnit() {

@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class FactoryListRequestDTO extends BaseRequestDTO{
     private String factoryCode;
+    private String factoryDesc;
 
     public String getFactoryCode() {
         return factoryCode;
@@ -16,4 +17,13 @@ public class FactoryListRequestDTO extends BaseRequestDTO{
     public void setFactoryCode(String factoryCode) {
         this.factoryCode = factoryCode;
     }
+
+    public String getFactoryDesc() {
+        return factoryDesc;
+    }
+
+    public void setFactoryDesc(String factoryDesc) {
+        this.factoryDesc = factoryDesc;
+    }
+
 }
