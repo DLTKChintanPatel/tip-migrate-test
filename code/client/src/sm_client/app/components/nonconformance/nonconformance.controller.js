@@ -1,4 +1,4 @@
-// LINT_TAG 6EE4D7AF57292017E7B946E9932BEF60B024A4F2861905C35BC2A31A1A567DA3
+// LINT_TAG AFAA63B385FD70F38C4D43A864BF0A9DE6CA6C22D9C5BD58777FF922EA70EA39
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1330,6 +1330,7 @@ class NonconformanceController extends ComponentController {
             if (!this.keyDataGridConfig) {
                 this.keyDataGridConfig = this.getKeyDataGridConfig();
             }
+            this.keyDataGridData = [];
             this.keyDataModified = false;
             this.keyDataModifiedRow = null;
             this.keyDataSavedRow = null;
@@ -1540,12 +1541,13 @@ class NonconformanceController extends ComponentController {
                             lotCode: row2.lotCode,
                             traceCode: row2.traceCode
                         };
-                        params.updates.push(row2);
+                        params.updates.push(saveRow);
                     }
                     break;
                 }
             }
         }
+        console.log(`STUFF: ${JSON.stringify(params)}`);
         this.nonconformanceservice.updateNcKeyData(params).then(data => {
             if(data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
