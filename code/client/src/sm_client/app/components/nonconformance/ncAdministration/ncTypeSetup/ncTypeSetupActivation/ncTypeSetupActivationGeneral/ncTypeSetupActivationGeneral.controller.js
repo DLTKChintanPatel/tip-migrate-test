@@ -1,4 +1,4 @@
-// LINT_TAG 6FEC7EF8722811D1138C6164F1D587E3E0609F13E47AB9B7CCF3638623BA58CA
+// LINT_TAG D09EFA18A1E0C01250FF0D2D2E8241544525A6D02AE667377371A41475474022
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -36,6 +36,12 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignAuthorSpr','F');
             this.domain.setNcTypeAndEditedType('autoAssignBuyerSpr','F');
             this.domain.setNcTypeAndEditedType('autoAssignPlannerSpr','F');
+            //Update code usage tab
+            this.domain.ncType.fillDefSpr = 'F';
+            this.domain.ncType.fillDefLocSpr = 'F';
+            this.domain.ncType.fillDisSpr = 'F';
+            this.domain.ncType.fillCcSpr = 'F';
+            this.domain.ncType.fillPcSpr = 'F';
         }
     }
     activateNcaEdit(val){
@@ -48,6 +54,9 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignAuthorWca','F');
             this.domain.setNcTypeAndEditedType('autoAssignBuyerWca','F');
             this.domain.setNcTypeAndEditedType('autoAssignPlannerWca','F');
+            //Update code usage tab
+            this.domain.ncType.fillCcWca = 'F';
+            this.domain.ncType.fillCaWca = 'F';
         }
     }
     activatePreEdit(val){
@@ -58,6 +67,12 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignAuthorWpd','F');
             this.domain.setNcTypeAndEditedType('autoAssignBuyerWpd','F');
             this.domain.setNcTypeAndEditedType('autoAssignPlannerWpd','F');
+            //Update code usage tab
+            this.domain.ncType.fillDefWpd = 'F';
+            this.domain.ncType.fillDefLocWpd = 'F';
+            this.domain.ncType.fillDisWpd = 'F';
+            this.domain.ncType.fillCcWpd = 'F';
+            this.domain.ncType.fillPcWpd = 'F';
         }
     }
     activateDisEdit(val){
@@ -71,8 +86,10 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
             this.domain.setNcTypeAndEditedType('autoAssignAuthorWd','F');
             this.domain.setNcTypeAndEditedType('autoAssignBuyerWd','F');
             this.domain.setNcTypeAndEditedType('autoAssignPlannerWd','F');
-
             this.domain.setNcTypeAndEditedType('allowConfigUpdateWd','F');
+            //Update code usage tab
+            this.domain.ncType.fillCcWd = 'F';
+            this.domain.ncType.fillDisWd = 'F';
         }
         
     }

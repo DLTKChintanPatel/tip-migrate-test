@@ -1,4 +1,4 @@
-// LINT_TAG AA97729B71B58B1BCCD24A43EF5DB8BF67234CE4EE5C8E52E2A949C928C9A49B
+// LINT_TAG FE27FD375ED6FD60B5172B4638CDAE56335228D5BC1E79DD442D9A35496C336
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
@@ -39,10 +39,10 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                         if( this.causeCodeList.length == 0 && useRelation === 'T') {
                             this.loadCauseCodeByNcType("F");
                         } else {
-                            this.causeCodeList.push({causeCode:"", causeLongDesc: ""});
                             for(let i=0; i<this.causeCodeList.length; i++) {
                                 this.causeCodeList[i].causeLongDesc = this.causeCodeList[i].causeCode + " - " +this.causeCodeList[i].causeLongDesc;
                             }
+                            this.causeCodeList.push({causeCode:"", causeLongDesc: ""});
                         }
                     }
                 } );
@@ -67,10 +67,10 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                         if( this.dispositionCodeList.length == 0 && useRelation === 'T') {
                             this.loadDispositionCodeByNcType("F");
                         } else {
-                            this.dispositionCodeList.push({disCode:"", disLongDesc: ""});
                             for(let i=0; i<this.dispositionCodeList.length; i++) {
                                 this.dispositionCodeList[i].disLongDesc = this.dispositionCodeList[i].disCode + " - " +this.dispositionCodeList[i].disLongDesc;
                             }
+                            this.dispositionCodeList.push({disCode:"", disLongDesc: ""});
                         }
                     }
                 } );
@@ -89,10 +89,10 @@ class ncTypeSetupCodeUsageForceController extends ncTypeSetupController {
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                     } else {
                         this.processCodeList = data.processCodeList;
-                        this.processCodeList.push({processCoder:"", processDesc: ""});
                         for(let i=0; i<this.processCodeList.length; i++) {
                             this.processCodeList[i].processDesc = this.processCodeList[i].processCode + " - " +this.processCodeList[i].processDesc;
                         }
+                        this.processCodeList.push({processCode:"", processDesc: ""});
                     }
                 } );
         }
