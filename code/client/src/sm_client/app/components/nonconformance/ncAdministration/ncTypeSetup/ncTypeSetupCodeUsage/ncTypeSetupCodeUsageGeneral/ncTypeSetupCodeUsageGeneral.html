@@ -1,1 +1,52 @@
-<div>GENERAL CODE USAGE WORKS</div>
+<div class="container-fluid white-bk">
+    <div class="col-sm-12">
+        <div class="row container-fluid form-group form-group-sm">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
+                <div class="col-xs-6">
+                    <div class="row equal-margin">
+                        <!-- <div class="col-xs-6"> -->
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useContractToLocation" ng-change="vm.dataModified();"/>
+                            <label>{{vm.vari[0].USE_CONTRACT_TO_LOCATION_RELATION}}</label>
+                        <!-- </div> -->
+                    </div>
+                    <div class="row equal-margin">
+                        <!-- <div class="col-xs-6"> -->
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useFactoryToOperation" ng-change="vm.dataModified();"/>
+                            <label>{{vm.vari[0].USE_FACTORY_TO_OPERATION_RELATION}}</label>
+                        <!-- </div> -->
+                    </div>
+                    <div class="row equal-margin">
+                        <!-- <div class="col-xs-6"> -->
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.autofillNcdescWithSummary" ng-change="vm.dataModified();"/>
+                            <label>{{vm.vari[0].AUTOFILL_NC_DESC_FOR_LINE_A}}</label>
+                        <!-- </div> -->
+                    </div>
+                </div>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SELECT_ONLY_ONE}}">{{vm.vari[0].SELECT_ONLY_ONE}}</legend>
+                    <div class="col-xs-12">
+                        <div class="row equal-margin">
+                            <!-- <div class="col-xs-6"> -->
+                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useContractToProgram" ng-change="vm.dataModified();"/>
+                                <label>{{vm.vari[0].USE_CONTRACT_TO_PROGRAM_CODE_RELATION}}</label>
+                            <!-- </div> -->
+                        </div>
+                        <div class="row equal-margin">
+                            <!-- <div class="col-xs-6"> -->
+                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useProjectToProgram" ng-change="vm.dataModified();"/>
+                                <label>{{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                            <!-- </div> -->
+                        </div>
+                        <div class="row equal-margin">
+                            <!-- <div class="col-xs-6"> -->
+                                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.useProgramToProject" ng-change="vm.dataModified();"/>
+                                <label>{{vm.vari[0].USE_PROGRAM_CODE_TO_PROJECT_RELATION}}</label>
+                            <!-- </div> -->
+                        </div>
+                    </div>
+                </fieldset>
+            </fieldset>
+        </div>
+    </div>
+</div>
