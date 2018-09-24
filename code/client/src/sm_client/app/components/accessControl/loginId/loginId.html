@@ -60,6 +60,12 @@
                     {{vm.vari[0].SUPPLIER_ACCESS}}
                 </a>
             </li>
+            <li id="security-group-list" role="presentation" ui-sref-active="active">
+                <a id="tab_7" ng-attr-title="{{vm.vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" ui-sref="app.accesscontrol.loginid.loginidsecuritygrouplist" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].SECURITY_GROUP_LIST}}
+                </a>
+            </li>
         </ul>
         <ui-view></ui-view>
     </div>

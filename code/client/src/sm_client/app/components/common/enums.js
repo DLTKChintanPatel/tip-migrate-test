@@ -264,7 +264,10 @@ class Enums {
         this.LOGIN_ID_LIST_GENERIC_NAME = "loginIdListGenericName";
         this.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer";
         this.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList";
-
+        this.LOGIN_ID_SECURITY_GROUP_LIST_GRID_CONTAINER = "loginIdSecurityGroupListGridContainer";
+        this.LOGIN_ID_SECURITY_GROUP_LIST_GENERIC_NAME = "loginIdSecurityGroupList";
+        this.SECURITY_GROUP_AUDIT_TRAIL_GRID_CONTAINER = "securityGroupAuditTrailGridContainer";
+        this.SECURITY_GROUP_AUDIT_TRAIL_GENERIC_NAME = "securityGroupAuditTrail";
         //Security Group List
         this.SECURITY_GROUP_LIST_GRID_CONTAINER = "securityGroupListGridContainer";
         this.SECURITY_GROUP_LIST_GENERIC_NAME = "securityGroupList";

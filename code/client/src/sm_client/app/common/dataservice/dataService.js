@@ -3671,7 +3671,14 @@ class DataService {
     getProgramCodeList( params ){
         return this.doPut( 'cm/getProgramCodeList', params );
     }
+    
+    getAllBusinessUnitsDataForSecurityGroup(params){
+        return this.doPut('getLoginIdSecurityGroupListAllBusinessUnitsData',params);
+    }
 	
+    getAuditTrailDataForSecurityGroup(params) {
+        return this.doPut('getLoginIdSecurityGroupListAuditTrailData',params);
+    }
 	
     getFactoryOperationData ( params ) {
         return this.doPut( 'ncGeneral/getFactoryOperationData', params );
