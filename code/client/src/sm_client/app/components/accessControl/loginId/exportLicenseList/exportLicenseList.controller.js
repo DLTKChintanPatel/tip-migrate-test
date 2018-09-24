@@ -1,4 +1,4 @@
-// LINT_TAG F332A94B890CF38435C176E10E8ECEE6DA48C923DFA6DF1EFD4102B60EA19251
+// LINT_TAG A35EC54AC7BCAA65204B22BBC7B07802BF7472A0926FCB50862F107605905F76
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -19,8 +19,8 @@ class ExportLicenseListController extends LoginIdController {
         this.exportLicenseListGridCanEdit = this.gridCanEdit;
         
         var self = this;
-        if ( this.vari ) {
-            this.exportLicenseListGridConfig = this.listGetGridConfig( this );
+        if ( self.vari ) {
+            self.exportLicenseListGridConfig = self.listGetGridConfig( self );
         } else {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
@@ -56,7 +56,7 @@ class ExportLicenseListController extends LoginIdController {
 
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.exportLicenseListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = self.exportLicenseListService.getListGridColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
