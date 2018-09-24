@@ -4,6 +4,8 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupAllBusinessUnitsDTO;
+import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -253,5 +255,56 @@ public class AccessControlDAO extends BaseDAO{
     public LoginIdSupplierAccessDTO updateLoginIdSupplierAccess(
             String acIdSupplierRelPk, String loginId, String supplier, String supplierName, String isDefault) {
         return new LoginIdSupplierAccessDTO();
+    }
+    
+    public List<SecurityGroupAllBusinessUnitsDTO> getLoginIdSecurityGroupListAllBusinessUnitsData(String loginid){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT REL.BUSINESS_UNIT, BUM.ALLOW_BU_ACCESS, REL.SECURITY_GROUP, AC.SECURITY_DESC ");
+        sql.append(" FROM AC_ID_SECGRP_REL REL, AC_SECURITY_GROUP AC, AC_IDS_BUM BUM ");
+        sql.append(" WHERE REL.SECURITY_GROUP = AC.SECURITY_GROUP ");
+        sql.append(" AND REL.LOGINID = :LOGINID ");
+        sql.append(" AND REL.BUSINESS_UNIT = AC.BUSINESS_UNIT ");
+        sql.append(" AND BUM.BUSINESS_UNIT = REL.BUSINESS_UNIT ");
+        sql.append(" AND BUM.LOGINID = :LOGINID ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        List<SecurityGroupAllBusinessUnitsDTO> allBusinessUnits = new ArrayList<SecurityGroupAllBusinessUnitsDTO>();
+        
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SecurityGroupAllBusinessUnitsDTO record = new SecurityGroupAllBusinessUnitsDTO(element);
+            allBusinessUnits.add(record);
+        }
+        return allBusinessUnits;
+    }
+    public List<SecurityGroupAuditTrailDTO> getLoginIdSecurityGroupListAuditTrailData(String loginid, String businessUnit){
+        StringBuilder sql = new StringBuilder();
+
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.RECORD_STATUS ");
+        sql.append(" FROM AC_ID_SECGRP_REL_AUDIT a, AC_SECURITY_GROUP s ");
+        sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
+        sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");
+        sql.append(" AND a.BUSINESS_UNIT = :BUSINESS_UNIT ");
+        sql.append(" AND a.LOGINID = :LOGINID ");
+        sql.append(" ORDER BY a.DATE_MODIFIED ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+
+        query.setParameter("LOGINID", loginid);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        
+        List<SecurityGroupAuditTrailDTO> auditTrail = new ArrayList<SecurityGroupAuditTrailDTO>();
+        
+        List<Object[]> resultList = query.list();
+        for(Object[] element: resultList) {
+            SecurityGroupAuditTrailDTO record = new SecurityGroupAuditTrailDTO(element);
+            auditTrail.add(record);
+        }
+        return auditTrail;
     }
 }

@@ -8,6 +8,9 @@ import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitResponseDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.service.AccessControlService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -63,6 +66,36 @@ public class AccountController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SaveOrUpdateLoginIdSupplierAccessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdSecurityGroupListAllBusinessUnitsData", method = RequestMethod.PUT)
+    SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(@RequestBody SecurityGroupAllBusinessUnitsRequestDTO request) {
+        SecurityGroupAllBusinessUnitResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdSecurityGroupListAllBusinessUnitsData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecurityGroupAllBusinessUnitResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "/getLoginIdSecurityGroupListAuditTrailData", method = RequestMethod.PUT)
+    SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(@RequestBody LoginIdSupplierAccessRequestDTO request) {
+        SecurityGroupAuditTrailResponseDTO response = null;
+        try {
+            response = accessControlService.getLoginIdSecurityGroupListAuditTrailData(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SecurityGroupAuditTrailResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

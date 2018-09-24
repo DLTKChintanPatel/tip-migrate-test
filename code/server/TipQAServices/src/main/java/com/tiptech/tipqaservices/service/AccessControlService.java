@@ -12,6 +12,9 @@ import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.LoginIdSupplierAccessResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateLoginIdSupplierAccessResponseDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitResponseDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAllBusinessUnitsRequestDTO;
+import com.tiptech.tipqaservices.dto.SecurityGroupAuditTrailResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -27,7 +30,7 @@ public class AccessControlService {
     
     @Autowired
     AccessControlDAO accessControlDAO;
-
+    
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
         List<LoginIdDTO> loginIdDTOs = accessControlDAO.getLoginIdQueryResult(request);
@@ -63,6 +66,18 @@ public class AccessControlService {
         }
 
         response.setLoginIdSupplierAccess(loginIdSupplierAccessDTO);
+        return response;
+    }
+            
+    public SecurityGroupAllBusinessUnitResponseDTO getLoginIdSecurityGroupListAllBusinessUnitsData(SecurityGroupAllBusinessUnitsRequestDTO request){
+        SecurityGroupAllBusinessUnitResponseDTO response = new SecurityGroupAllBusinessUnitResponseDTO();
+        response.setAllBusinessUnitsData(accessControlDAO.getLoginIdSecurityGroupListAllBusinessUnitsData(request.getLoginid()));
+        return response;
+    }
+    
+    public SecurityGroupAuditTrailResponseDTO getLoginIdSecurityGroupListAuditTrailData(LoginIdSupplierAccessRequestDTO request){
+        SecurityGroupAuditTrailResponseDTO response = new SecurityGroupAuditTrailResponseDTO();
+        response.setAuditTrail(accessControlDAO.getLoginIdSecurityGroupListAuditTrailData(request.getLoginId(),request.getBusinessUnit()));
         return response;
     }
 }
