@@ -1,4 +1,4 @@
-// LINT_TAG B9D14E5D58298EDC8F7452D4303CCE6AF9189E4F91A2A7F7433DC4DC38CC87E7
+// LINT_TAG 78838012287B372C734D54B43C455227CB9B9C66A0F79D7052B920D79A456705
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2160,7 +2160,7 @@ public class NonconformanceDAO extends BaseDAO {
                 cr.add(Restrictions.eq("riNcsn", ncsn));
                 cr.add(Restrictions.in("businessUnit", businessUnitList));
                 if (cr.uniqueResult() != null) {
-                    isRiTransact = false;
+                    isRiTransact = true;
                     found = true;
                 }
                 if (found) {
@@ -2204,8 +2204,8 @@ public class NonconformanceDAO extends BaseDAO {
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
                     }
-                    cr = session.createCriteria(IpTransact.class);
                     if(!update.getOldSerialNum().equals(update.getNewSerialNum())) {
+                        cr = session.createCriteria(IpTransact.class);
                         cr.add(Restrictions.eq("serialNum", update.getNewSerialNum()));
                         cr.add(Restrictions.eq("childNcsn", update.getNcsn()));
                         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -2226,9 +2226,9 @@ public class NonconformanceDAO extends BaseDAO {
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
                     }
-                    cr = session.createCriteria(RiTransact.class);
                     if(!update.getOldSerialNum().equals(update.getNewSerialNum())) {
-                        cr.add(Restrictions.eq("beginningNc", update.getNewSerialNum()));
+                        cr = session.createCriteria(RiTransact.class);
+                        cr.add(Restrictions.eq("beginningSn", update.getNewSerialNum()));
                         cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
                         cr.add(Restrictions.in("businessUnit", businessUnitList));
                         if(cr.list().size() != 0) {
@@ -2247,8 +2247,8 @@ public class NonconformanceDAO extends BaseDAO {
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                     return response;
                 }
-                cr = session.createCriteria(NcSerialMaster.class);
                 if (!update.getOldSerialNum().equals(update.getNewSerialNum())) {
+                    cr = session.createCriteria(NcSerialMaster.class);
                     cr.add(Restrictions.eq("sn", update.getNewSerialNum()));
                     cr.add(Restrictions.eq("ncsn", update.getNcsn()));
                     cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -2271,13 +2271,16 @@ public class NonconformanceDAO extends BaseDAO {
                     ipTransact.setHeatCode(update.getHeatCode());
                     ipTransact.setLotCode(update.getLotCode());
                     session.update(ipTransact);
-                } else {
+                }
+                if(update.isRiTransact())
+                {
                     Criteria cr = session.createCriteria(RiTransact.class);
                     cr.add(Restrictions.eq("beginningSn", update.getOldSerialNum()));
                     cr.add(Restrictions.eq("riNcsn", update.getNcsn()));
                     cr.add(Restrictions.in("businessUnit", businessUnitList));
                     RiTransact riTransact = (RiTransact)cr.uniqueResult();
                     riTransact.setBeginningSn(update.getNewSerialNum());
+                    riTransact.setEndingSn(update.getNewSerialNum());
                     riTransact.setDateCode(update.getDateCode());
                     riTransact.setHeatCode(update.getHeatCode());
                     riTransact.setLotCode(update.getLotCode());

@@ -1,4 +1,4 @@
-// LINT_TAG 9BCB74923C51CF81ACFAFFD50B59C575CDB696F590D12C0B971936786EE50599
+// LINT_TAG 4B141CC4041940F604FF71596D7EAA692BED0183CDED5ACBD35E144DC4D2A51F
 package com.tiptech.tipqadatamodel.dto;
 
 public class NcKeyDataDTO {
@@ -19,7 +19,7 @@ public class NcKeyDataDTO {
         this.ipTransact = ipTransact;
     }
 
-    public boolean isRiransact() {
+    public boolean isRiTransact() {
         return riTransact;
     }
 
